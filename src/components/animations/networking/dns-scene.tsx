@@ -102,9 +102,8 @@ function StepChain({ labels }: { labels: DNSLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.4 }}>
         <path d="M 500 300 C 600 280 680 240 740 200" fill="none" stroke="var(--net-violet)" strokeWidth={2} strokeDasharray="6 6" />
         <path d="M 732 196 L 744 192 L 738 204" fill="none" stroke="var(--net-violet)" strokeWidth={2} />
-        <Lbl x={600} y={250} size={14} fill="var(--net-violet)">
-          {labels.recursion}
-        </Lbl>
+        {/* FL1: the recursion caption lifted ABOVE the curve (it struck the glyphs at x=600). */}
+        <Lbl x={556} y={238} size={14} fill="var(--net-violet)">{labels.recursion}</Lbl>
       </motion.g>
       <Lbl x={480} y={130} size={15} fill="var(--ink-2)">
         {labels.chainHint}
@@ -139,14 +138,12 @@ function StepRoot({ labels }: { labels: DNSLabels }) {
         transition={{ delay: 1.1, duration: 0.4 }}
       />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.3 }}>
-        {/* Q3.5: MixedLbl isolates ".com" as an LTR mono island — the
-            dot can no longer glue to the Arabic word */}
-        <MixedLbl x={700} y={218} size={14} fill="var(--net-violet)" text={labels.referral} />
+        {/* Q3.5 mono island. FL1: phys="end" grows the caption LEFTWARD from 776 (the middle anchor reached x≈795, under the referral dashes). */}
+        <MixedLbl x={776} y={218} size={14} fill="var(--net-violet)" phys="end" text={labels.referral} />
       </motion.g>
       <Note x={140} y={140} w={280} title={labels.rootNote} lines={[labels.rootNoteText]} color="var(--net-amber)" />
-      <Lbl x={480} y={520} size={15} fill="var(--ink-2)">
-        {labels.rootHint}
-      </Lbl>
+      {/* FL1: the hint lifts clear of the frame's bottom centre tick (480, 522..534). */}
+      <Lbl x={480} y={506} size={15} fill="var(--ink-2)">{labels.rootHint}</Lbl>
     </motion.g>
   );
 }
@@ -172,10 +169,11 @@ function StepAuth({ labels }: { labels: DNSLabels }) {
           example.com → 93.184.216.34
         </text>
       </motion.g>
-      {/* answer ← */}
+      {/* answer ← — FL1: the return stroke BROKE behind the pill (the w3 dns-s4 class on desktop); segments stop 8 u short of it. */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1, duration: 0.4 }}>
         <Chip x={450} y={336} label="93.184.216.34" color="var(--net-cyan)" fontSize={14} lift />
-        <path d="M 620 336 L 290 336" stroke="var(--net-cyan)" strokeWidth={2} fill="none" markerEnd="none" strokeDasharray="6 6" />
+        <path d="M 620 336 L 519 336" stroke="var(--net-cyan)" strokeWidth={2} fill="none" markerEnd="none" strokeDasharray="6 6" />
+        <path d="M 381 336 L 290 336" stroke="var(--net-cyan)" strokeWidth={2} fill="none" strokeDasharray="6 6" />
         <path d="M 298 330 L 284 336 L 298 342" fill="none" stroke="var(--net-cyan)" strokeWidth={2} />
       </motion.g>
       <Check x={870} y={300} size={22} color="var(--net-green)" />

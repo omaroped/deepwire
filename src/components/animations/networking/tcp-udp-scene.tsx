@@ -111,36 +111,43 @@ function StepHandshake({ labels }: { labels: TcpUdpLabels }) {
   /* client left, server right, timeline vertical */
   const cx = 240;
   const sx = 720;
-  const t0 = 150; // SYN departs
+  const t0 = 178; // SYN departs (FL1: below the device label — the old y=150 start grazed «العميل»'s box)
   const t1 = 250; // SYN arrives / SYN-ACK departs
   const t2 = 350; // SYN-ACK arrives / ACK departs
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      {/* lifelines */}
+      {/* lifelines — FL1: start BELOW the device labels (the label at
+          y+44 spans ≈ 155..173; the old y=160 start ran through it) */}
       <Device x={cx} y={120} kind="laptop" label={labels.client} color="var(--net-green)" />
       <Device x={sx} y={120} kind="server" label={labels.server} color="var(--net-green)" />
-      <line x1={cx} y1={160} x2={cx} y2={470} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="4 6" />
-      <line x1={sx} y1={160} x2={sx} y2={470} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="4 6" />
+      <line x1={cx} y1={178} x2={cx} y2={470} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="4 6" />
+      <line x1={sx} y1={178} x2={sx} y2={470} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="4 6" />
 
       {/* SYN: seq=1000 */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2, duration: 0.3 }}>
         <line x1={cx} y1={t0} x2={sx} y2={t1} stroke="var(--net-green)" strokeWidth={2} />
         <path d={`M ${sx - 12} ${t1 - 6} L ${sx} ${t1} L ${sx - 12} ${t1 + 6}`} fill="none" stroke="var(--net-green)" strokeWidth={2} />
-        <Chip x={480} y={t0 - 26} label="SYN seq=1000" color="var(--net-green)" fontSize={14} glow />
+        <Chip x={480} y={t0 - 26} label="SYN seq=1000" color="var(--net-green)" fontSize={14} w={150} glow />
       </motion.g>
 
-      {/* SYN-ACK: seq=2000 ack=1001 — departs exactly at arrival */}
+      {/* SYN-ACK: seq=2000 ack=1001 — departs exactly at arrival.
+          FL1 (§1 box 2): the wire BROKE behind the pill (dns-s4 class) —
+          authored w so the break gap is pinned, two segments stop 8 u
+          short of the pill box (360..600 at y 271..301) on each side. */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.3 }}>
-        <line x1={sx} y1={t1} x2={cx} y2={t2} stroke="var(--net-cyan)" strokeWidth={2} />
+        <path d="M 720 250 L 608 273" stroke="var(--net-cyan)" strokeWidth={2} fill="none" />
+        <path d="M 352 327 L 240 350" stroke="var(--net-cyan)" strokeWidth={2} fill="none" />
         <path d={`M ${cx + 12} ${t2 - 6} L ${cx} ${t2} L ${cx + 12} ${t2 + 6}`} fill="none" stroke="var(--net-cyan)" strokeWidth={2} />
-        <Chip x={480} y={(t1 + t2) / 2 - 14} label="SYN-ACK seq=2000 ack=1001" color="var(--net-cyan)" fontSize={14} glow />
+        <Chip x={480} y={(t1 + t2) / 2 - 14} label="SYN-ACK seq=2000 ack=1001" color="var(--net-cyan)" fontSize={14} w={240} glow />
       </motion.g>
 
-      {/* ACK */}
+      {/* ACK — FL1: same break behind the authored-w pill (405..555 at
+          y 361..391); segments stop 8 u short on each side */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.3 }}>
-        <line x1={cx} y1={t2} x2={sx} y2={430} stroke="var(--net-violet)" strokeWidth={2} />
+        <path d="M 240 350 L 397 376" stroke="var(--net-violet)" strokeWidth={2} fill="none" />
+        <path d="M 563 404 L 720 430" stroke="var(--net-violet)" strokeWidth={2} fill="none" />
         <path d={`M ${sx - 12} 424 L ${sx} 430 L ${sx - 12} 436`} fill="none" stroke="var(--net-violet)" strokeWidth={2} />
-        <Chip x={480} y={(t2 + 430) / 2 - 14} label="ACK ack=2001" color="var(--net-violet)" fontSize={14} glow />
+        <Chip x={480} y={(t2 + 430) / 2 - 14} label="ACK ack=2001" color="var(--net-violet)" fontSize={14} w={150} glow />
       </motion.g>
 
       {/* established badge — state-sync rulebook */}
@@ -163,13 +170,14 @@ function StepReliability({ labels }: { labels: TcpUdpLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Device x={cx} y={110} kind="laptop" label={labels.client} color="var(--net-green)" />
       <Device x={sx} y={110} kind="server" label={labels.server} color="var(--net-green)" />
-      <line x1={cx} y1={150} x2={cx} y2={480} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="4 6" />
-      <line x1={sx} y1={150} x2={sx} y2={480} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="4 6" />
+      {/* FL1: lifelines start below the device labels (label ≈ y 145..163) */}
+      <line x1={cx} y1={168} x2={cx} y2={480} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="4 6" />
+      <line x1={sx} y1={168} x2={sx} y2={480} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="4 6" />
 
       {/* packet 1 delivered */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2, duration: 0.3 }}>
         <line x1={cx} y1={190} x2={sx} y2={240} stroke="var(--net-green)" strokeWidth={2} />
-        <Chip x={480} y={196} label="seq=1000 ✓" color="var(--net-green)" fontSize={13} />
+        <Chip x={480} y={192} label="seq=1000 ✓" color="var(--net-green)" fontSize={13} w={130} />
         <Check x={sx} y={240} size={18} color="var(--net-green)" />
       </motion.g>
 
@@ -191,10 +199,12 @@ function StepReliability({ labels }: { labels: TcpUdpLabels }) {
         </Lbl>
       </motion.g>
 
-      {/* retransmission after the gap */}
+      {/* retransmission after the gap — FL1: the wire breaks behind the
+          authored-w pill (410..550 at y 425..455); segments stop 8 u short */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5, duration: 0.3 }}>
-        <line x1={cx} y1={418} x2={sx} y2={462} stroke="var(--net-amber)" strokeWidth={2} />
-        <Chip x={480} y={440} label="seq=2000 ⟳" color="var(--net-amber)" fontSize={13} glow />
+        <path d="M 200 418 L 402 434" stroke="var(--net-amber)" strokeWidth={2} fill="none" />
+        <path d="M 558 447 L 740 462" stroke="var(--net-amber)" strokeWidth={2} fill="none" />
+        <Chip x={480} y={440} label="seq=2000 ⟳" color="var(--net-amber)" fontSize={13} w={140} glow />
         <Check x={sx} y={462} size={18} color="var(--net-green)" />
       </motion.g>
     </motion.g>
@@ -211,9 +221,12 @@ function StepSpeed({ labels }: { labels: TcpUdpLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Device x={cx} y={110} kind="laptop" label={labels.client} color="var(--net-amber)" />
       <Device x={sx} y={110} kind="server" label={labels.server} color="var(--net-amber)" />
-      <line x1={cx} y1={150} x2={cx} y2={470} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="4 6" />
-      <line x1={sx} y1={150} x2={sx} y2={470} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="4 6" />
-      {/* continuous stream, no acks, one lost without ceremony */}
+      {/* FL1: lifelines start below the device labels */}
+      <line x1={cx} y1={168} x2={cx} y2={470} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="4 6" />
+      <line x1={sx} y1={168} x2={sx} y2={470} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="4 6" />
+      {/* continuous stream, no acks, one lost without ceremony.
+          FL1: the datagram captions sit 22 u BELOW their wire (was y+8 —
+          the wire's y+5.5 at the caption's x ran through the glyphs). */}
       {rows.map((y, i) => (
         <motion.g
           key={i}
@@ -238,7 +251,7 @@ function StepSpeed({ labels }: { labels: TcpUdpLabels }) {
               </Lbl>
             </>
           ) : (
-            <Lbl x={570} y={y + 8} size={12.5} fill="var(--ink-2)">
+            <Lbl x={570} y={y + 22} size={12.5} fill="var(--ink-2)">
               {`datagram ${i + 1}`}
             </Lbl>
           )}

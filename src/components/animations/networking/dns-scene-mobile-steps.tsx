@@ -175,11 +175,14 @@ export function MStepAuth({ labels: L }: { labels: DNSLabels }) {
         <Lbl x={740} y={222} size={38} weight={700} fill="var(--ink)">
           {L.auth}
         </Lbl>
-        {/* the A record card */}
+        {/* the A record card — FL1 (§1 box 2): the two rows were 7 u
+            apart centre-to-centre at 38/40 u text (the glyph boxes
+            intruded ~2 px at 360); the card grows 8 u and the rows
+            split to a 58 u rhythm (type bottom ≈ 344, value top ≈ 349). */}
         <motion.g initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, ...EASE }}>
-          <rect x={60} y={280} width={840} height={120} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
-          <MixedLbl x={480} y={322} size={38} fill="var(--ink-2)" text={L.recordType} />
-          <MixedLbl x={480} y={368} size={40} weight={600} fill={GREEN} text="example.com → 93.184.216.34" />
+          <rect x={60} y={280} width={840} height={128} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
+          <MixedLbl x={480} y={316} size={38} fill="var(--ink-2)" text={L.recordType} />
+          <MixedLbl x={480} y={374} size={40} weight={600} fill={GREEN} text="example.com → 93.184.216.34" />
         </motion.g>
         {/* the answer rides back — ORDERS 04:45 fix: the return stroke
             BREAKS behind the pill instead of striking through the label

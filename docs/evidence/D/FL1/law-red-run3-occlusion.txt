@@ -1,0 +1,392 @@
+… building (standalone missing or stale — src/ newer than BUILD_ID)
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 15 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  · ar@1440 ip-address: done
+  RED dns s2 ar@1440 [label-crosses-line] «استعلام تِكراري» (811,457) crossed by a path sw=2.0 near (889,479)
+  RED dns s3 ar@1440 [label-crosses-line] «الجذر يُحيل، والخادم المرجع…» (584,759) crossed by a line sw=1.5 near (720,774)
+  RED dns s3 ar@1440 [label-crosses-line] «الخادم الجذري» (1024,383) crossed by a path sw=2.0 near (1068,390)
+  RED dns s4 ar@1440 [label-crosses-line] «93.184.216.34» (630,554) crossed by a path sw=2.0 near (742,565)
+  RED dns s4 ar@1440 [line-through-pill] a path sw=2.0 runs through a pill (618,548 137×34) between t=0.34..0.69 — break the stroke behind the pill (dns-s4 class)
+  · ar@1440 dns: done
+  RED ports s0 ar@1440 [label-crosses-line] «جهازكم» (780,504) crossed by a path sw=1.6 near (810,532)
+  RED ports s1 ar@1440 [label-crosses-line] «جهازكم» (780,504) crossed by a path sw=1.6 near (810,532)
+  · ar@1440 ports: done
+  · ar@1440 mac-address: done
+  · ar@1440 packets: done
+  · ar@1440 nat: done
+  RED dhcp s2 ar@1440 [label-crosses-line] «كيف يسأل من لا عنوان له؟ يب…» (540,288) crossed by a path sw=1.6 near (802,308)
+  RED dhcp s2 ar@1440 [label-crosses-line] «كيف يسأل من لا عنوان له؟ يب…» (540,288) crossed by a path sw=1.6 near (689,307)
+  RED dhcp s2 ar@1440 [label-crosses-line] «التهيئة الآلية للعناوين DHCP» (599,232) crossed by a path sw=1.6 near (819,260)
+  RED dhcp s4 ar@1440 [label-crosses-line] «DHCP» (1009,416) crossed by a line sw=1.4 near (1034,418)
+  · ar@1440 dhcp: done
+  RED osi s0 ar@1440 [label-crosses-line] «وظيفة واحدة لكل طابق» (653,758) crossed by a line sw=1.5 near (720,774)
+  RED osi s1 ar@1440 [label-crosses-line] «وظيفة واحدة لكل طابق» (653,758) crossed by a line sw=1.5 near (720,774)
+  · ar@1440 osi: done
+  RED subnetting s0 ar@1440 [label-crosses-line] «.16» (869,594) crossed by a circle sw=2.0 near (872,596)
+  RED subnetting s0 ar@1440 [label-crosses-line] «.12» (869,436) crossed by a circle sw=2.0 near (870,447)
+  RED subnetting s1 ar@1440 [label-crosses-line] «.16» (869,594) crossed by a circle sw=2.0 near (872,596)
+  RED subnetting s1 ar@1440 [label-crosses-line] «.12» (869,436) crossed by a circle sw=2.0 near (870,447)
+  · ar@1440 subnetting: done
+  RED router-switch s0 ar@1440 [label-crosses-line] «المبدِّل» (688,581) crossed by a path sw=1.4 near (720,609)
+  RED router-switch s1 ar@1440 [label-crosses-line] «المبدِّل» (688,581) crossed by a path sw=1.4 near (720,609)
+  RED router-switch s2 ar@1440 [label-crosses-line] «المبدِّل» (490,575) crossed by a path sw=1.3 near (518,602)
+  RED router-switch s3 ar@1440 [label-crosses-line] «رسالة بث» (551,435) crossed by a path sw=2.0 near (574,452)
+  RED router-switch s3 ar@1440 [line-through-pill] a path sw=2.0 runs through a pill (539,430 71×28) between t=0.39..0.52 — break the stroke behind the pill (dns-s4 class)
+  · ar@1440 router-switch: done
+  RED tcp-udp s2 ar@1440 [label-crosses-line] «العميل» (430,360) crossed by a line sw=2.0 near (470,361)
+  · ar@1440 tcp-udp: done
+  RED http-https s3 ar@1440 [label-crosses-line] «articles/7» (539,389) crossed by a path sw=2.4 near (554,406)
+  RED http-https s3 ar@1440 [label-crosses-line] «articles/7» (539,614) crossed by a path sw=2.4 near (554,630)
+  · ar@1440 http-https: done
+  RED tls s0 ar@1440 [label-crosses-line] «العميل» (346,403) crossed by a line sw=1.3 near (372,406)
+  RED tls s0 ar@1440 [label-crosses-line] «الخادم» (1042,403) crossed by a line sw=1.3 near (1068,406)
+  RED tls s1 ar@1440 [label-crosses-line] «العميل» (346,403) crossed by a line sw=1.3 near (372,406)
+  RED tls s1 ar@1440 [label-crosses-line] «الخادم» (1042,403) crossed by a line sw=1.3 near (1068,406)
+  RED tls s2 ar@1440 [label-crosses-line] «العميل» (346,403) crossed by a line sw=1.3 near (372,406)
+  RED tls s2 ar@1440 [label-crosses-line] «الخادم» (1042,403) crossed by a line sw=1.3 near (1068,406)
+  · ar@1440 tls: done
+  RED firewall s2 ar@1440 [label-crosses-line] «أول تطابق يحسم» (881,478) crossed by a path sw=2.4 near (894,489)
+  · ar@1440 firewall: done
+  RED vpn s0 ar@1440 [line-through-pill] a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)
+  RED vpn s0 ar@1440 [line-through-pill] a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)
+  RED vpn s1 ar@1440 [line-through-pill] a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)
+  RED vpn s1 ar@1440 [line-through-pill] a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)
+  · ar@1440 vpn: done
+  · en@1440 ip-address: done
+  RED dns s2 en@1440 [label-crosses-line] «Recursive query» (797,457) crossed by a path sw=2.0 near (895,477)
+  RED dns s3 en@1440 [label-crosses-line] «The root refers; the author…» (538,759) crossed by a line sw=1.5 near (720,774)
+  RED dns s3 en@1440 [label-crosses-line] «Referral to the .com server» (870,421) crossed by a path sw=2.0 near (871,428)
+  RED dns s3 en@1440 [label-crosses-line] «Root server» (1026,383) crossed by a path sw=2.0 near (1068,390)
+  RED dns s4 en@1440 [label-crosses-line] «93.184.216.34» (630,554) crossed by a path sw=2.0 near (742,565)
+  RED dns s4 en@1440 [line-through-pill] a path sw=2.0 runs through a pill (618,548 137×34) between t=0.34..0.69 — break the stroke behind the pill (dns-s4 class)
+  · en@1440 dns: done
+  RED ports s0 en@1440 [label-crosses-line] «your device» (753,504) crossed by a path sw=1.6 near (850,532)
+  RED ports s0 en@1440 [label-crosses-line] «your device» (753,504) crossed by a path sw=1.6 near (810,532)
+  RED ports s0 en@1440 [label-crosses-line] «your device» (753,504) crossed by a path sw=1.6 near (769,532)
+  RED ports s1 en@1440 [label-crosses-line] «your device» (753,504) crossed by a path sw=1.6 near (850,532)
+  RED ports s1 en@1440 [label-crosses-line] «your device» (753,504) crossed by a path sw=1.6 near (810,532)
+  RED ports s1 en@1440 [label-crosses-line] «your device» (753,504) crossed by a path sw=1.6 near (769,532)
+  · en@1440 ports: done
+  · en@1440 mac-address: done
+  · en@1440 packets: done
+  · en@1440 nat: done
+  RED dhcp s2 en@1440 [label-crosses-line] «how can the address-less as…» (459,288) crossed by a path sw=1.6 near (802,308)
+  RED dhcp s2 en@1440 [label-crosses-line] «how can the address-less as…» (459,288) crossed by a path sw=1.6 near (689,307)
+  RED dhcp s2 en@1440 [label-crosses-line] «Dynamic Host Configuration …» (538,232) crossed by a path sw=1.6 near (819,260)
+  RED dhcp s4 en@1440 [label-crosses-line] «DHCP» (1009,416) crossed by a line sw=1.4 near (1034,418)
+  · en@1440 dhcp: done
+  RED osi s0 en@1440 [label-crosses-line] «one function per floor» (646,758) crossed by a line sw=1.5 near (720,774)
+  RED osi s1 en@1440 [label-crosses-line] «one function per floor» (646,758) crossed by a line sw=1.5 near (720,774)
+  · en@1440 osi: done
+  RED subnetting s0 en@1440 [label-crosses-line] «.16» (869,594) crossed by a circle sw=2.0 near (872,596)
+  RED subnetting s0 en@1440 [label-crosses-line] «one broadcast domain» (655,364) crossed by a circle sw=2.0 near (657,369)
+  RED subnetting s0 en@1440 [label-crosses-line] «.12» (869,436) crossed by a circle sw=2.0 near (870,447)
+  RED subnetting s1 en@1440 [label-crosses-line] «.16» (869,594) crossed by a circle sw=2.0 near (872,596)
+  RED subnetting s1 en@1440 [label-crosses-line] «one broadcast domain» (655,364) crossed by a circle sw=2.0 near (657,369)
+  RED subnetting s1 en@1440 [label-crosses-line] «.12» (869,436) crossed by a circle sw=2.0 near (870,447)
+  RED subnetting s3 en@1440 [label-crosses-line] «4 × 64 = 256 — the original…» (545,517) crossed by a path sw=2.4 near (894,529)
+  · en@1440 subnetting: done
+  RED router-switch s0 en@1440 [label-crosses-line] «Switch» (684,581) crossed by a path sw=1.4 near (720,609)
+  RED router-switch s1 en@1440 [label-crosses-line] «Switch» (684,581) crossed by a path sw=1.4 near (720,609)
+  · en@1440 router-switch: done
+  · en@1440 tcp-udp: done
+  · en@1440 http-https: done
+  · en@1440 tls: done
+  · en@1440 firewall: done
+  · en@1440 vpn: done
+  RED ip-address s3 ar@390 [label-crosses-pill] «64» (165,285) rides a pill at (170,266) by 11×2 px
+  RED ip-address s3 ar@390 [label-crosses-pill] «32» (209,285) rides a pill at (170,266) by 11×2 px
+  · ar@390 ip-address: done
+  · ar@390 dns: done
+  RED ports s0 ar@390 [label-crosses-line] «جهازكم» (268,309) crossed by a line sw=2.0 near (280,309)
+  RED ports s0 ar@390 [label-crosses-line] «جهازكم» (268,309) crossed by a line sw=2.0 near (293,309)
+  RED ports s0 ar@390 [label-crosses-line] «جهازكم» (268,309) crossed by a line sw=2.0 near (274,309)
+  RED ports s1 ar@390 [label-crosses-line] «جهازكم» (268,309) crossed by a line sw=2.0 near (280,309)
+  RED ports s1 ar@390 [label-crosses-line] «جهازكم» (268,309) crossed by a line sw=2.0 near (293,309)
+  RED ports s1 ar@390 [label-crosses-line] «جهازكم» (268,309) crossed by a line sw=2.0 near (274,309)
+  · ar@390 ports: done
+  RED mac-address s4 ar@390 [label-crosses-line] «الهاتف» (199,329) crossed by a path sw=2.4 near (232,329)
+  RED mac-address s4 ar@390 [label-crosses-label] «MAC الهاتف → منفذ 2» (125,289) ∩ «MAC الحاسوب → منفذ 5» (125,304) by 116×3 px
+  · ar@390 mac-address: done
+  RED packets s2 ar@390 [label-crosses-label] «192.168.1.10» (49,326) ∩ «الوجهة» (49,341) by 33×3 px
+  RED packets s2 ar@390 [label-crosses-label] «93.184.216.34» (49,357) ∩ «الترتيب» (49,373) by 33×3 px
+  · ar@390 packets: done
+  · ar@390 nat: done
+  · ar@390 dhcp: done
+  · ar@390 osi: done
+  · ar@390 subnetting: done
+  · ar@390 router-switch: done
+  · ar@390 tcp-udp: done
+  · ar@390 http-https: done
+  · ar@390 tls: done
+  · ar@390 firewall: done
+  · ar@390 vpn: done
+  RED ip-address s0 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ip-address s1 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ip-address s2 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ip-address s3 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ip-address s4 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@390 ip-address: done
+  RED dns s0 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dns s1 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dns s2 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dns s3 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dns s4 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@390 dns: done
+  RED ports s0 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ports s1 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ports s2 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ports s3 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ports s4 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@390 ports: done
+  RED mac-address s0 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED mac-address s1 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED mac-address s2 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED mac-address s3 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED mac-address s4 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@390 mac-address: done
+  RED packets s0 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED packets s1 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED packets s2 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED packets s3 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED packets s4 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@390 packets: done
+  · en@390 nat: done
+  RED dhcp s0 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dhcp s1 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dhcp s2 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dhcp s3 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dhcp s4 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@390 dhcp: done
+  RED osi s0 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED osi s1 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED osi s2 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED osi s3 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED osi s4 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@390 osi: done
+  RED subnetting s0 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED subnetting s1 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED subnetting s2 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED subnetting s3 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED subnetting s4 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@390 subnetting: done
+  RED router-switch s0 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED router-switch s1 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED router-switch s2 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED router-switch s3 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED router-switch s4 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@390 router-switch: done
+  RED tcp-udp s0 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tcp-udp s1 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tcp-udp s2 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tcp-udp s3 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tcp-udp s4 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@390 tcp-udp: done
+  RED http-https s0 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED http-https s1 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED http-https s2 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED http-https s3 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED http-https s4 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@390 http-https: done
+  RED tls s0 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tls s1 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tls s2 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tls s3 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tls s4 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@390 tls: done
+  RED firewall s0 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED firewall s1 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED firewall s2 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED firewall s3 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED firewall s4 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@390 firewall: done
+  RED vpn s0 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED vpn s1 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED vpn s2 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED vpn s3 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED vpn s4 en@390 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@390 vpn: done
+  RED ip-address s0 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ip-address s1 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ip-address s2 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ip-address s3 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ip-address s4 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · ar@360 ip-address: done
+  RED dns s0 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dns s1 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dns s2 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dns s3 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dns s4 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · ar@360 dns: done
+  RED ports s0 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ports s1 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ports s2 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ports s3 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ports s4 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · ar@360 ports: done
+  RED mac-address s0 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED mac-address s1 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED mac-address s2 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED mac-address s3 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED mac-address s4 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · ar@360 mac-address: done
+  RED packets s0 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED packets s1 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED packets s2 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED packets s3 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED packets s4 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · ar@360 packets: done
+  · ar@360 nat: done
+  RED dhcp s0 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dhcp s1 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dhcp s2 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dhcp s3 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dhcp s4 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · ar@360 dhcp: done
+  RED osi s0 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED osi s1 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED osi s2 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED osi s3 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED osi s4 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · ar@360 osi: done
+  RED subnetting s0 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED subnetting s1 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED subnetting s2 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED subnetting s3 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED subnetting s4 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · ar@360 subnetting: done
+  RED router-switch s0 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED router-switch s1 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED router-switch s2 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED router-switch s3 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED router-switch s4 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · ar@360 router-switch: done
+  RED tcp-udp s0 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tcp-udp s1 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tcp-udp s2 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tcp-udp s3 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tcp-udp s4 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · ar@360 tcp-udp: done
+  RED http-https s0 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED http-https s1 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED http-https s2 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED http-https s3 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED http-https s4 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · ar@360 http-https: done
+  RED tls s0 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tls s1 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tls s2 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tls s3 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tls s4 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · ar@360 tls: done
+  RED firewall s0 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED firewall s1 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED firewall s2 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED firewall s3 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED firewall s4 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · ar@360 firewall: done
+  RED vpn s0 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED vpn s1 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED vpn s2 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED vpn s3 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED vpn s4 ar@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · ar@360 vpn: done
+  RED ip-address s0 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ip-address s1 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ip-address s2 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ip-address s3 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ip-address s4 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@360 ip-address: done
+  RED dns s0 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dns s1 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dns s2 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dns s3 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dns s4 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@360 dns: done
+  RED ports s0 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ports s1 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ports s2 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ports s3 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED ports s4 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@360 ports: done
+  RED mac-address s0 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED mac-address s1 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED mac-address s2 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED mac-address s3 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED mac-address s4 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@360 mac-address: done
+  RED packets s0 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED packets s1 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED packets s2 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED packets s3 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED packets s4 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@360 packets: done
+  · en@360 nat: done
+  RED dhcp s0 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dhcp s1 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dhcp s2 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dhcp s3 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED dhcp s4 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@360 dhcp: done
+  RED osi s0 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED osi s1 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED osi s2 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED osi s3 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED osi s4 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@360 osi: done
+  RED subnetting s0 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED subnetting s1 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED subnetting s2 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED subnetting s3 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED subnetting s4 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@360 subnetting: done
+  RED router-switch s0 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED router-switch s1 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED router-switch s2 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED router-switch s3 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED router-switch s4 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@360 router-switch: done
+  RED tcp-udp s0 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tcp-udp s1 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tcp-udp s2 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tcp-udp s3 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tcp-udp s4 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@360 tcp-udp: done
+  RED http-https s0 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED http-https s1 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED http-https s2 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED http-https s3 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED http-https s4 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@360 http-https: done
+  RED tls s0 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tls s1 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tls s2 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tls s3 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED tls s4 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@360 tls: done
+  RED firewall s0 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED firewall s1 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED firewall s2 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED firewall s3 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED firewall s4 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@360 firewall: done
+  RED vpn s0 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED vpn s1 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED vpn s2 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED vpn s3 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  RED vpn s4 en@360 [stage-missing] no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)
+  · en@360 vpn: done
+  catalog rows → /home/z/deepwire-work/deepwire/docs/evidence/D/FL1/law-red-rows.json
+  stage-missing: 210
+  probe-error: 79
+  label-crosses-line: 63
+  line-through-pill: 7
+  label-crosses-label: 3
+  label-crosses-pill: 2
+net-label-crossing: 15 concepts × 5 steps × 1440/390/360 px × ar+en — 364 finding row(s) across 15 concepts (worst: subnetting = 31) — 15 phoneHidden page(s) skipped-with-reason (w3's un-hide lane) — 80 birth frame(s) in /tmp/dw-fl1-shots-Hj0p1F
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim

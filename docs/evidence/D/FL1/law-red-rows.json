@@ -1,0 +1,3278 @@
+[
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«استعلام تِكراري» (811,457) crossed by a path sw=2.0 near (889,479)",
+  "sig": "استعلام تِكراري@811,457|path@742,413,270x112"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«الجذر يُحيل، والخادم المرجع…» (584,759) crossed by a line sw=1.5 near (720,774)",
+  "sig": "الجذر يُحيل، والخادم المرجع…@584,759|line@720,774,0x13"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم الجذري» (1024,383) crossed by a path sw=2.0 near (1068,390)",
+  "sig": "الخادم الجذري@1024,383|path@1068,390,0x85"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«93.184.216.34» (630,554) crossed by a path sw=2.0 near (742,565)",
+  "sig": "93.184.216.34@630,554|path@507,565,371x0"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "line-through-pill",
+  "detail": "a path sw=2.0 runs through a pill (618,548 137×34) between t=0.34..0.69 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@618,548|path@507,565,371x0"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (780,504) crossed by a path sw=1.6 near (810,532)",
+  "sig": "جهازكم@780,504|path@720,532,90x90"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (780,504) crossed by a path sw=1.6 near (810,532)",
+  "sig": "جهازكم@780,504|path@720,532,90x90"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«كيف يسأل من لا عنوان له؟ يب…» (540,288) crossed by a path sw=1.6 near (802,308)",
+  "sig": "كيف يسأل من لا عنوان له؟ يب…@540,288|path@462,272,493x237"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«كيف يسأل من لا عنوان له؟ يب…» (540,288) crossed by a path sw=1.6 near (689,307)",
+  "sig": "كيف يسأل من لا عنوان له؟ يب…@540,288|path@462,223,459x334"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«التهيئة الآلية للعناوين DHCP» (599,232) crossed by a path sw=1.6 near (819,260)",
+  "sig": "التهيئة الآلية للعناوين DHCP@599,232|path@462,223,459x334"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«DHCP» (1009,416) crossed by a line sw=1.4 near (1034,418)",
+  "sig": "DHCP@1009,416|line@1034,418,0x241"
+ },
+ {
+  "id": "osi",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«وظيفة واحدة لكل طابق» (653,758) crossed by a line sw=1.5 near (720,774)",
+  "sig": "وظيفة واحدة لكل طابق@653,758|line@720,774,0x13"
+ },
+ {
+  "id": "osi",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«وظيفة واحدة لكل طابق» (653,758) crossed by a line sw=1.5 near (720,774)",
+  "sig": "وظيفة واحدة لكل طابق@653,758|line@720,774,0x13"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.16» (869,594) crossed by a circle sw=2.0 near (872,596)",
+  "sig": ".16@869,594|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (869,436) crossed by a circle sw=2.0 near (870,447)",
+  "sig": ".12@869,436|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.16» (869,594) crossed by a circle sw=2.0 near (872,596)",
+  "sig": ".16@869,594|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (869,436) crossed by a circle sw=2.0 near (870,447)",
+  "sig": ".12@869,436|circle@552,356,337x337"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«المبدِّل» (688,581) crossed by a path sw=1.4 near (720,609)",
+  "sig": "المبدِّل@688,581|path@720,525,0x202"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«المبدِّل» (688,581) crossed by a path sw=1.4 near (720,609)",
+  "sig": "المبدِّل@688,581|path@720,525,0x202"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«المبدِّل» (490,575) crossed by a path sw=1.3 near (518,602)",
+  "sig": "المبدِّل@490,575|path@518,525,0x202"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«رسالة بث» (551,435) crossed by a path sw=2.0 near (574,452)",
+  "sig": "رسالة بث@551,435|path@574,345,0x180"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=2.0 runs through a pill (539,430 71×28) between t=0.39..0.52 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@539,430|path@574,345,0x180"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (430,360) crossed by a line sw=2.0 near (470,361)",
+  "sig": "العميل@430,360|line@451,356,539x112"
+ },
+ {
+  "id": "http-https",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«articles/7» (539,389) crossed by a path sw=2.4 near (554,406)",
+  "sig": "articles/7@539,389|path@554,406,0x20"
+ },
+ {
+  "id": "http-https",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«articles/7» (539,614) crossed by a path sw=2.4 near (554,630)",
+  "sig": "articles/7@539,614|path@554,630,0x20"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (346,403) crossed by a line sw=1.3 near (372,406)",
+  "sig": "العميل@346,403|line@372,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (1042,403) crossed by a line sw=1.3 near (1068,406)",
+  "sig": "الخادم@1042,403|line@1068,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (346,403) crossed by a line sw=1.3 near (372,406)",
+  "sig": "العميل@346,403|line@372,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (1042,403) crossed by a line sw=1.3 near (1068,406)",
+  "sig": "الخادم@1042,403|line@1068,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (346,403) crossed by a line sw=1.3 near (372,406)",
+  "sig": "العميل@346,403|line@372,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (1042,403) crossed by a line sw=1.3 near (1068,406)",
+  "sig": "الخادم@1042,403|line@1068,406,0x310"
+ },
+ {
+  "id": "firewall",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«أول تطابق يحسم» (881,478) crossed by a path sw=2.4 near (894,489)",
+  "sig": "أول تطابق يحسم@881,478|path@894,485,12x8"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "line-through-pill",
+  "detail": "a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@456,411|line@379,419,207x27"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "line-through-pill",
+  "detail": "a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@456,411|line@379,410,207x11"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "line-through-pill",
+  "detail": "a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@456,411|line@379,419,207x27"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "line-through-pill",
+  "detail": "a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@456,411|line@379,410,207x11"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Recursive query» (797,457) crossed by a path sw=2.0 near (895,477)",
+  "sig": "Recursive query@797,457|path@742,413,270x112"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«The root refers; the author…» (538,759) crossed by a line sw=1.5 near (720,774)",
+  "sig": "The root refers; the author…@538,759|line@720,774,0x13"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Referral to the .com server» (870,421) crossed by a path sw=2.0 near (871,428)",
+  "sig": "Referral to the .com server@870,421|path@585,345,433x157"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Root server» (1026,383) crossed by a path sw=2.0 near (1068,390)",
+  "sig": "Root server@1026,383|path@1068,390,0x85"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«93.184.216.34» (630,554) crossed by a path sw=2.0 near (742,565)",
+  "sig": "93.184.216.34@630,554|path@507,565,371x0"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "line-through-pill",
+  "detail": "a path sw=2.0 runs through a pill (618,548 137×34) between t=0.34..0.69 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@618,548|path@507,565,371x0"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (753,504) crossed by a path sw=1.6 near (850,532)",
+  "sig": "your device@753,504|path@439,532,415x90"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (753,504) crossed by a path sw=1.6 near (810,532)",
+  "sig": "your device@753,504|path@720,532,90x90"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (753,504) crossed by a path sw=1.6 near (769,532)",
+  "sig": "your device@753,504|path@764,532,239x90"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (753,504) crossed by a path sw=1.6 near (850,532)",
+  "sig": "your device@753,504|path@439,532,415x90"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (753,504) crossed by a path sw=1.6 near (810,532)",
+  "sig": "your device@753,504|path@720,532,90x90"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (753,504) crossed by a path sw=1.6 near (769,532)",
+  "sig": "your device@753,504|path@764,532,239x90"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«how can the address-less as…» (459,288) crossed by a path sw=1.6 near (802,308)",
+  "sig": "how can the address-less as…@459,288|path@462,272,493x237"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«how can the address-less as…» (459,288) crossed by a path sw=1.6 near (689,307)",
+  "sig": "how can the address-less as…@459,288|path@462,223,459x334"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Dynamic Host Configuration …» (538,232) crossed by a path sw=1.6 near (819,260)",
+  "sig": "Dynamic Host Configuration …@538,232|path@462,223,459x334"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«DHCP» (1009,416) crossed by a line sw=1.4 near (1034,418)",
+  "sig": "DHCP@1009,416|line@1034,418,0x241"
+ },
+ {
+  "id": "osi",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«one function per floor» (646,758) crossed by a line sw=1.5 near (720,774)",
+  "sig": "one function per floor@646,758|line@720,774,0x13"
+ },
+ {
+  "id": "osi",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«one function per floor» (646,758) crossed by a line sw=1.5 near (720,774)",
+  "sig": "one function per floor@646,758|line@720,774,0x13"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.16» (869,594) crossed by a circle sw=2.0 near (872,596)",
+  "sig": ".16@869,594|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«one broadcast domain» (655,364) crossed by a circle sw=2.0 near (657,369)",
+  "sig": "one broadcast domain@655,364|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (869,436) crossed by a circle sw=2.0 near (870,447)",
+  "sig": ".12@869,436|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.16» (869,594) crossed by a circle sw=2.0 near (872,596)",
+  "sig": ".16@869,594|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«one broadcast domain» (655,364) crossed by a circle sw=2.0 near (657,369)",
+  "sig": "one broadcast domain@655,364|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (869,436) crossed by a circle sw=2.0 near (870,447)",
+  "sig": ".12@869,436|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«4 × 64 = 256 — the original…» (545,517) crossed by a path sw=2.4 near (894,529)",
+  "sig": "4 × 64 = 256 — the original…@545,517|path@894,525,12x9"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Switch» (684,581) crossed by a path sw=1.4 near (720,609)",
+  "sig": "Switch@684,581|path@720,525,0x202"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Switch» (684,581) crossed by a path sw=1.4 near (720,609)",
+  "sig": "Switch@684,581|path@720,525,0x202"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "http-https",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "http-https",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "http-https",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "http-https",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "http-https",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "firewall",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "firewall",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "firewall",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "firewall",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "firewall",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "ip-address",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-pill",
+  "detail": "«64» (165,285) rides a pill at (170,266) by 11×2 px",
+  "sig": "64@165,285|pill@170,266"
+ },
+ {
+  "id": "ip-address",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-pill",
+  "detail": "«32» (209,285) rides a pill at (170,266) by 11×2 px",
+  "sig": "32@209,285|pill@170,266"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (268,309) crossed by a line sw=2.0 near (280,309)",
+  "sig": "جهازكم@268,309|line@280,304,0x5"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (268,309) crossed by a line sw=2.0 near (293,309)",
+  "sig": "جهازكم@268,309|line@293,304,0x5"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (268,309) crossed by a line sw=2.0 near (274,309)",
+  "sig": "جهازكم@268,309|line@274,309,25x0"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (268,309) crossed by a line sw=2.0 near (280,309)",
+  "sig": "جهازكم@268,309|line@280,304,0x5"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (268,309) crossed by a line sw=2.0 near (293,309)",
+  "sig": "جهازكم@268,309|line@293,304,0x5"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (268,309) crossed by a line sw=2.0 near (274,309)",
+  "sig": "جهازكم@268,309|line@274,309,25x0"
+ },
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الهاتف» (199,329) crossed by a path sw=2.4 near (232,329)",
+  "sig": "الهاتف@199,329|path@95,309,202x21"
+ },
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«MAC الهاتف → منفذ 2» (125,289) ∩ «MAC الحاسوب → منفذ 5» (125,304) by 116×3 px",
+  "sig": "MAC الهاتف → منفذ 2@125,289|MAC الحاسوب → منفذ 5@125,304"
+ },
+ {
+  "id": "packets",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«192.168.1.10» (49,326) ∩ «الوجهة» (49,341) by 33×3 px",
+  "sig": "192.168.1.10@49,326|الوجهة@49,341"
+ },
+ {
+  "id": "packets",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«93.184.216.34» (49,357) ∩ «الترتيب» (49,373) by 33×3 px",
+  "sig": "93.184.216.34@49,357|الترتيب@49,373"
+ },
+ {
+  "id": "packets",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: waitForTimeout: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "nat",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "nat",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "nat",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "nat",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "nat",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "osi",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "osi",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "osi",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "osi",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "osi",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "firewall",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "firewall",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "firewall",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "firewall",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "firewall",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: goto: Page crashed",
+  "sig": "err"
+ },
+ {
+  "id": "ip-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ip-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ip-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ip-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ip-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dns",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dns",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dns",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dns",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dns",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "packets",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "packets",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "packets",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "packets",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "packets",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "osi",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "osi",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "osi",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "osi",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "osi",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "firewall",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "firewall",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "firewall",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "firewall",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "firewall",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dns",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dns",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dns",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dns",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dns",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ports",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ports",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ports",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ports",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ports",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "mac-address",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "mac-address",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "mac-address",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "mac-address",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "mac-address",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "packets",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "packets",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "packets",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "packets",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "packets",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "osi",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "osi",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "osi",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "osi",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "osi",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "firewall",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "firewall",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "firewall",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "firewall",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "firewall",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "vpn",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "vpn",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "vpn",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "vpn",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "vpn",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dns",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dns",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dns",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dns",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dns",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ports",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ports",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ports",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ports",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "ports",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "mac-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "mac-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "mac-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "mac-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "mac-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "packets",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "packets",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "packets",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "packets",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "packets",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "osi",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "osi",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "osi",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "osi",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "osi",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "firewall",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "firewall",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "firewall",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "firewall",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "firewall",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "vpn",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "vpn",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "vpn",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "vpn",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ },
+ {
+  "id": "vpn",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered stage svg on the page (the concept may be phoneHidden — the CSS-swapped phone note renders instead)",
+  "sig": "stage"
+ }
+]

@@ -1,0 +1,4412 @@
+[
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«استعلام تِكراري» (811,457) crossed by a path sw=2.0 near (889,479)",
+  "sig": "استعلام تِكراري@811,457|path@742,413,270x112"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«الجذر يُحيل، والخادم المرجع…» (584,759) crossed by a line sw=1.5 near (720,774)",
+  "sig": "الجذر يُحيل، والخادم المرجع…@584,759|line@720,774,0x13"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم الجذري» (1024,383) crossed by a path sw=2.0 near (1068,390)",
+  "sig": "الخادم الجذري@1024,383|path@1068,390,0x85"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«93.184.216.34» (630,554) crossed by a path sw=2.0 near (742,565)",
+  "sig": "93.184.216.34@630,554|path@507,565,371x0"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "line-through-pill",
+  "detail": "a path sw=2.0 runs through a pill (618,548 137×34) between t=0.34..0.69 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@618,548|path@507,565,371x0"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (780,504) crossed by a path sw=1.6 near (810,532)",
+  "sig": "جهازكم@780,504|path@720,532,90x90"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (780,504) crossed by a path sw=1.6 near (810,532)",
+  "sig": "جهازكم@780,504|path@720,532,90x90"
+ },
+ {
+  "id": "mac-address",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "line-through-pill",
+  "detail": "a path sw=2.0 runs through a pill (619,525 382×45) between t=0.21..0.45 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@619,525|path@552,475,118x130"
+ },
+ {
+  "id": "nat",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«192.168.1.10:51034» (526,396) crossed by a path sw=2.4 near (526,406)",
+  "sig": "192.168.1.10:51034@526,396|path@507,406,119x0"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«DISCOVER» (668,333) crossed by a path sw=1.6 near (729,355)",
+  "sig": "DISCOVER@668,333|path@462,321,526x139"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«DISCOVER» (668,333) crossed by a path sw=1.6 near (668,341)",
+  "sig": "DISCOVER@668,333|path@462,272,493x237"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«كيف يسأل من لا عنوان له؟ يب…» (540,288) crossed by a path sw=1.6 near (802,308)",
+  "sig": "كيف يسأل من لا عنوان له؟ يب…@540,288|path@462,272,493x237"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«كيف يسأل من لا عنوان له؟ يب…» (540,288) crossed by a path sw=1.6 near (689,307)",
+  "sig": "كيف يسأل من لا عنوان له؟ يب…@540,288|path@462,223,459x334"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«التهيئة الآلية للعناوين DHCP» (599,232) crossed by a path sw=1.6 near (819,260)",
+  "sig": "التهيئة الآلية للعناوين DHCP@599,232|path@462,223,459x334"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.6 runs through a pill (655,327 107×36) between t=0.20..0.28 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@655,327|path@462,321,526x139"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.6 runs through a pill (655,327 107×36) between t=0.20..0.26 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@655,327|path@462,272,493x237"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«DHCP» (1009,416) crossed by a line sw=1.4 near (1034,418)",
+  "sig": "DHCP@1009,416|line@1034,418,0x241"
+ },
+ {
+  "id": "osi",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«وظيفة واحدة لكل طابق» (653,758) crossed by a line sw=1.5 near (720,774)",
+  "sig": "وظيفة واحدة لكل طابق@653,758|line@720,774,0x13"
+ },
+ {
+  "id": "osi",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«وظيفة واحدة لكل طابق» (653,758) crossed by a line sw=1.5 near (720,774)",
+  "sig": "وظيفة واحدة لكل طابق@653,758|line@720,774,0x13"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.16» (869,594) crossed by a circle sw=2.0 near (872,596)",
+  "sig": ".16@869,594|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (869,436) crossed by a circle sw=2.0 near (870,447)",
+  "sig": ".12@869,436|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.16» (869,594) crossed by a circle sw=2.0 near (872,596)",
+  "sig": ".16@869,594|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (869,436) crossed by a circle sw=2.0 near (870,447)",
+  "sig": ".12@869,436|circle@552,356,337x337"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«المبدِّل» (688,581) crossed by a path sw=1.4 near (720,609)",
+  "sig": "المبدِّل@688,581|path@720,525,0x202"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«المبدِّل» (688,581) crossed by a path sw=1.4 near (720,609)",
+  "sig": "المبدِّل@688,581|path@720,525,0x202"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«المبدِّل» (490,575) crossed by a path sw=1.3 near (518,602)",
+  "sig": "المبدِّل@490,575|path@518,525,0x202"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«رسالة بث» (551,435) crossed by a path sw=1.3 near (574,435)",
+  "sig": "رسالة بث@551,435|path@574,345,0x180"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.3 runs through a pill (539,430 71×28) between t=0.48..0.61 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@539,430|path@574,345,0x180"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (430,360) crossed by a line sw=1.6 near (451,368)",
+  "sig": "العميل@430,360|line@451,368,0x348"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (969,360) crossed by a line sw=1.6 near (989,368)",
+  "sig": "الخادم@969,360|line@990,368,0x348"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (430,360) crossed by a line sw=2.0 near (470,361)",
+  "sig": "العميل@430,360|line@451,356,539x112"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«SYN-ACK seq=2000 ack=1001» (608,498) crossed by a line sw=2.0 near (832,502)",
+  "sig": "SYN-ACK seq=2000 ack=1001@608,498|line@451,469,539x112"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«ACK ack=2001» (666,599) crossed by a line sw=2.0 near (665,617)",
+  "sig": "ACK ack=2001@666,599|line@451,581,539x90"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "line-through-pill",
+  "detail": "a line sw=2.0 runs through a pill (596,492 249×34) between t=0.27..0.50 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@596,492|line@451,469,539x112"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "line-through-pill",
+  "detail": "a line sw=2.0 runs through a pill (653,593 134×34) between t=0.38..0.50 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@653,593|line@451,581,539x90"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (385,349) crossed by a line sw=1.6 near (406,356)",
+  "sig": "العميل@385,349|line@406,356,0x371"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (992,349) crossed by a line sw=1.6 near (1012,356)",
+  "sig": "الخادم@992,349|line@1012,356,0x371"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«seq=2000 ⟳» (677,671) crossed by a line sw=2.0 near (677,679)",
+  "sig": "seq=2000 ⟳@677,671|line@406,657,606x49"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a line sw=2.0 runs through a pill (665,665 111×34) between t=0.43..0.61 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@665,665|line@406,657,606x49"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (385,349) crossed by a line sw=1.6 near (406,356)",
+  "sig": "العميل@385,349|line@406,356,0x359"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (992,349) crossed by a line sw=1.6 near (1012,356)",
+  "sig": "الخادم@992,349|line@1012,356,0x359"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 1» (787,400) crossed by a line sw=2.0 near (787,407)",
+  "sig": "datagram 1@787,400|line@406,401,606x9"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 2» (787,445) crossed by a line sw=2.0 near (787,452)",
+  "sig": "datagram 2@787,445|line@406,446,606x9"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 3» (787,490) crossed by a line sw=2.0 near (787,497)",
+  "sig": "datagram 3@787,490|line@406,491,606x9"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 5» (787,580) crossed by a line sw=2.0 near (787,587)",
+  "sig": "datagram 5@787,580|line@406,581,606x9"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 6» (787,625) crossed by a line sw=2.0 near (787,632)",
+  "sig": "datagram 6@787,625|line@406,626,606x9"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 7» (787,669) crossed by a line sw=2.0 near (787,677)",
+  "sig": "datagram 7@787,669|line@406,671,606x9"
+ },
+ {
+  "id": "http-https",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«articles/7» (539,389) crossed by a path sw=2.4 near (554,406)",
+  "sig": "articles/7@539,389|path@554,406,0x20"
+ },
+ {
+  "id": "http-https",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«articles/7» (539,614) crossed by a path sw=2.4 near (554,630)",
+  "sig": "articles/7@539,614|path@554,630,0x20"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (346,403) crossed by a line sw=1.3 near (372,406)",
+  "sig": "العميل@346,403|line@372,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (1042,403) crossed by a line sw=1.3 near (1068,406)",
+  "sig": "الخادم@1042,403|line@1068,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (346,403) crossed by a line sw=1.3 near (372,406)",
+  "sig": "العميل@346,403|line@372,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (1042,403) crossed by a line sw=1.3 near (1068,406)",
+  "sig": "الخادم@1042,403|line@1068,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (346,403) crossed by a line sw=1.3 near (372,406)",
+  "sig": "العميل@346,403|line@372,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«شهادة example.com» (334,577) crossed by a line sw=1.3 near (372,578)",
+  "sig": "شهادة example.com@334,577|line@372,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (1042,403) crossed by a line sw=1.3 near (1068,406)",
+  "sig": "الخادم@1042,403|line@1068,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«مخزن الثقة في المتصفح» (1001,544) crossed by a line sw=1.3 near (1068,544)",
+  "sig": "مخزن الثقة في المتصفح@1001,544|line@1068,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=2.0 runs through a pill (741,443 71×29) between t=0.25..0.40 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@741,443|path@592,435,256x12"
+ },
+ {
+  "id": "firewall",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«أول تطابق يحسم» (881,478) crossed by a path sw=2.4 near (894,489)",
+  "sig": "أول تطابق يحسم@881,478|path@894,485,12x8"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "line-through-pill",
+  "detail": "a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@456,411|line@379,419,207x27"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "line-through-pill",
+  "detail": "a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@456,411|line@379,410,207x11"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "line-through-pill",
+  "detail": "a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@456,411|line@379,419,207x27"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "line-through-pill",
+  "detail": "a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@456,411|line@379,410,207x11"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Recursive query» (797,457) crossed by a path sw=2.0 near (895,477)",
+  "sig": "Recursive query@797,457|path@742,413,270x112"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«The root refers; the author…» (538,759) crossed by a line sw=1.5 near (720,774)",
+  "sig": "The root refers; the author…@538,759|line@720,774,0x13"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Referral to the .com server» (870,421) crossed by a path sw=2.0 near (871,428)",
+  "sig": "Referral to the .com server@870,421|path@585,345,433x157"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Root server» (1026,383) crossed by a path sw=2.0 near (1068,390)",
+  "sig": "Root server@1026,383|path@1068,390,0x85"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«93.184.216.34» (630,554) crossed by a path sw=2.0 near (742,565)",
+  "sig": "93.184.216.34@630,554|path@507,565,371x0"
+ },
+ {
+  "id": "dns",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "line-through-pill",
+  "detail": "a path sw=2.0 runs through a pill (618,548 137×34) between t=0.34..0.69 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@618,548|path@507,565,371x0"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«each one addressed to a dif…» (278,386) crossed by a path sw=2.0 near (489,404)",
+  "sig": "each one addressed to a dif…@278,386|path@400,395,356x29"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (753,504) crossed by a path sw=1.6 near (850,532)",
+  "sig": "your device@753,504|path@439,532,415x90"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (753,504) crossed by a path sw=1.6 near (810,532)",
+  "sig": "your device@753,504|path@720,532,90x90"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (753,504) crossed by a path sw=1.6 near (769,532)",
+  "sig": "your device@753,504|path@764,532,239x90"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«each one addressed to a dif…» (278,386) crossed by a path sw=2.0 near (489,404)",
+  "sig": "each one addressed to a dif…@278,386|path@400,395,356x29"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (753,504) crossed by a path sw=1.6 near (850,532)",
+  "sig": "your device@753,504|path@439,532,415x90"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (753,504) crossed by a path sw=1.6 near (810,532)",
+  "sig": "your device@753,504|path@720,532,90x90"
+ },
+ {
+  "id": "ports",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (753,504) crossed by a path sw=1.6 near (769,532)",
+  "sig": "your device@753,504|path@764,532,239x90"
+ },
+ {
+  "id": "mac-address",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "line-through-pill",
+  "detail": "a path sw=2.0 runs through a pill (619,525 382×45) between t=0.21..0.45 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@619,525|path@552,475,118x130"
+ },
+ {
+  "id": "nat",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«192.168.1.10:51034» (526,396) crossed by a path sw=2.4 near (526,406)",
+  "sig": "192.168.1.10:51034@526,396|path@507,406,119x0"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«DISCOVER» (668,333) crossed by a path sw=1.6 near (729,355)",
+  "sig": "DISCOVER@668,333|path@462,321,526x139"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«DISCOVER» (668,333) crossed by a path sw=1.6 near (668,341)",
+  "sig": "DISCOVER@668,333|path@462,272,493x237"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«how can the address-less as…» (459,288) crossed by a path sw=1.6 near (802,308)",
+  "sig": "how can the address-less as…@459,288|path@462,272,493x237"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«how can the address-less as…» (459,288) crossed by a path sw=1.6 near (689,307)",
+  "sig": "how can the address-less as…@459,288|path@462,223,459x334"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Dynamic Host Configuration …» (538,232) crossed by a path sw=1.6 near (819,260)",
+  "sig": "Dynamic Host Configuration …@538,232|path@462,223,459x334"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.6 runs through a pill (655,327 107×36) between t=0.20..0.28 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@655,327|path@462,321,526x139"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.6 runs through a pill (655,327 107×36) between t=0.20..0.26 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@655,327|path@462,272,493x237"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«DHCP» (1009,416) crossed by a line sw=1.4 near (1034,418)",
+  "sig": "DHCP@1009,416|line@1034,418,0x241"
+ },
+ {
+  "id": "osi",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«one function per floor» (646,758) crossed by a line sw=1.5 near (720,774)",
+  "sig": "one function per floor@646,758|line@720,774,0x13"
+ },
+ {
+  "id": "osi",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«one function per floor» (646,758) crossed by a line sw=1.5 near (720,774)",
+  "sig": "one function per floor@646,758|line@720,774,0x13"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.16» (869,594) crossed by a circle sw=2.0 near (872,596)",
+  "sig": ".16@869,594|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«one broadcast domain» (655,364) crossed by a circle sw=2.0 near (657,369)",
+  "sig": "one broadcast domain@655,364|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (869,436) crossed by a circle sw=2.0 near (870,447)",
+  "sig": ".12@869,436|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.16» (869,594) crossed by a circle sw=2.0 near (872,596)",
+  "sig": ".16@869,594|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«one broadcast domain» (655,364) crossed by a circle sw=2.0 near (657,369)",
+  "sig": "one broadcast domain@655,364|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (869,436) crossed by a circle sw=2.0 near (870,447)",
+  "sig": ".12@869,436|circle@552,356,337x337"
+ },
+ {
+  "id": "subnetting",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«4 × 64 = 256 — the original…» (545,517) crossed by a path sw=2.4 near (894,529)",
+  "sig": "4 × 64 = 256 — the original…@545,517|path@894,525,12x9"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Switch» (684,581) crossed by a path sw=1.4 near (720,609)",
+  "sig": "Switch@684,581|path@720,525,0x202"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Switch» (684,581) crossed by a path sw=1.4 near (720,609)",
+  "sig": "Switch@684,581|path@720,525,0x202"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Switch» (486,575) crossed by a path sw=1.3 near (518,602)",
+  "sig": "Switch@486,575|path@518,525,0x202"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«a broadcast message» (512,435) crossed by a path sw=1.3 near (574,435)",
+  "sig": "a broadcast message@512,435|path@574,345,0x180"
+ },
+ {
+  "id": "router-switch",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.3 runs through a pill (500,430 149×28) between t=0.48..0.61 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@500,430|path@574,345,0x180"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Client» (430,360) crossed by a line sw=1.6 near (451,368)",
+  "sig": "Client@430,360|line@451,368,0x348"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Server» (966,360) crossed by a line sw=1.6 near (989,368)",
+  "sig": "Server@966,360|line@990,368,0x348"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Client» (430,360) crossed by a line sw=2.0 near (470,361)",
+  "sig": "Client@430,360|line@451,356,539x112"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«SYN-ACK seq=2000 ack=1001» (608,498) crossed by a line sw=2.0 near (832,502)",
+  "sig": "SYN-ACK seq=2000 ack=1001@608,498|line@451,469,539x112"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«ACK ack=2001» (666,599) crossed by a line sw=2.0 near (665,617)",
+  "sig": "ACK ack=2001@666,599|line@451,581,539x90"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "line-through-pill",
+  "detail": "a line sw=2.0 runs through a pill (596,492 249×34) between t=0.27..0.50 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@596,492|line@451,469,539x112"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "line-through-pill",
+  "detail": "a line sw=2.0 runs through a pill (653,593 134×34) between t=0.38..0.50 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@653,593|line@451,581,539x90"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Client» (385,349) crossed by a line sw=1.6 near (406,356)",
+  "sig": "Client@385,349|line@406,356,0x371"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Server» (988,349) crossed by a line sw=1.6 near (1012,356)",
+  "sig": "Server@988,349|line@1012,356,0x371"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«seq=2000 ⟳» (677,671) crossed by a line sw=2.0 near (677,679)",
+  "sig": "seq=2000 ⟳@677,671|line@406,657,606x49"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a line sw=2.0 runs through a pill (665,665 111×34) between t=0.43..0.61 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@665,665|line@406,657,606x49"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«Client» (385,349) crossed by a line sw=1.6 near (406,356)",
+  "sig": "Client@385,349|line@406,356,0x359"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«Server» (988,349) crossed by a line sw=1.6 near (1012,356)",
+  "sig": "Server@988,349|line@1012,356,0x359"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 1» (787,400) crossed by a line sw=2.0 near (787,407)",
+  "sig": "datagram 1@787,400|line@406,401,606x9"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 2» (787,445) crossed by a line sw=2.0 near (787,452)",
+  "sig": "datagram 2@787,445|line@406,446,606x9"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 3» (787,490) crossed by a line sw=2.0 near (787,497)",
+  "sig": "datagram 3@787,490|line@406,491,606x9"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 5» (787,580) crossed by a line sw=2.0 near (787,587)",
+  "sig": "datagram 5@787,580|line@406,581,606x9"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 6» (787,625) crossed by a line sw=2.0 near (787,632)",
+  "sig": "datagram 6@787,625|line@406,626,606x9"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 7» (787,669) crossed by a line sw=2.0 near (787,677)",
+  "sig": "datagram 7@787,669|line@406,671,606x9"
+ },
+ {
+  "id": "http-https",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«articles/7» (539,389) crossed by a path sw=2.4 near (554,406)",
+  "sig": "articles/7@539,389|path@554,406,0x20"
+ },
+ {
+  "id": "http-https",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«articles/7» (539,614) crossed by a path sw=2.4 near (554,630)",
+  "sig": "articles/7@539,614|path@554,630,0x20"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«client» (347,403) crossed by a line sw=1.3 near (372,406)",
+  "sig": "client@347,403|line@372,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«server» (1040,403) crossed by a line sw=1.3 near (1068,406)",
+  "sig": "server@1040,403|line@1068,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«client» (347,403) crossed by a line sw=1.3 near (372,406)",
+  "sig": "client@347,403|line@372,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«server» (1040,403) crossed by a line sw=1.3 near (1068,406)",
+  "sig": "server@1040,403|line@1068,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«client» (347,403) crossed by a line sw=1.3 near (372,406)",
+  "sig": "client@347,403|line@372,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«example.com cert» (334,577) crossed by a line sw=1.3 near (372,578)",
+  "sig": "example.com cert@334,577|line@372,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«server» (1040,403) crossed by a line sw=1.3 near (1068,406)",
+  "sig": "server@1040,403|line@1068,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«browser trust store» (1001,544) crossed by a line sw=1.3 near (1068,544)",
+  "sig": "browser trust store@1001,544|line@1068,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=2.0 runs through a pill (741,443 71×29) between t=0.25..0.40 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@741,443|path@592,435,256x12"
+ },
+ {
+  "id": "firewall",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«the first match decides» (855,478) crossed by a path sw=2.4 near (894,489)",
+  "sig": "the first match decides@855,478|path@894,485,12x8"
+ },
+ {
+  "id": "firewall",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«stopped at the threshold» (648,658) crossed by a path sw=2.4 near (790,664)",
+  "sig": "stopped at the threshold@648,658|path@790,664,9x9"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "line-through-pill",
+  "detail": "a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@456,411|line@379,419,207x27"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "line-through-pill",
+  "detail": "a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@456,411|line@379,410,207x11"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "line-through-pill",
+  "detail": "a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@456,411|line@379,419,207x27"
+ },
+ {
+  "id": "vpn",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "line-through-pill",
+  "detail": "a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@456,411|line@379,410,207x11"
+ },
+ {
+  "id": "ip-address",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-pill",
+  "detail": "«64» (165,285) rides a pill at (170,266) by 11×2 px",
+  "sig": "64@165,285|pill@170,266"
+ },
+ {
+  "id": "ip-address",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-pill",
+  "detail": "«32» (209,285) rides a pill at (170,266) by 11×2 px",
+  "sig": "32@209,285|pill@170,266"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (268,309) crossed by a line sw=2.0 near (280,309)",
+  "sig": "جهازكم@268,309|line@280,304,0x5"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (268,309) crossed by a line sw=2.0 near (293,309)",
+  "sig": "جهازكم@268,309|line@293,304,0x5"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (268,309) crossed by a line sw=2.0 near (274,309)",
+  "sig": "جهازكم@268,309|line@274,309,25x0"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (268,309) crossed by a line sw=2.0 near (280,309)",
+  "sig": "جهازكم@268,309|line@280,304,0x5"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (268,309) crossed by a line sw=2.0 near (293,309)",
+  "sig": "جهازكم@268,309|line@293,304,0x5"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (268,309) crossed by a line sw=2.0 near (274,309)",
+  "sig": "جهازكم@268,309|line@274,309,25x0"
+ },
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الهاتف» (199,329) crossed by a path sw=2.4 near (232,329)",
+  "sig": "الهاتف@199,329|path@95,309,202x21"
+ },
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«MAC الهاتف → منفذ 2» (125,289) ∩ «MAC الحاسوب → منفذ 5» (125,304) by 116×3 px",
+  "sig": "MAC الهاتف → منفذ 2@125,289|MAC الحاسوب → منفذ 5@125,304"
+ },
+ {
+  "id": "packets",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«192.168.1.10» (49,326) ∩ «الوجهة» (49,341) by 33×3 px",
+  "sig": "192.168.1.10@49,326|الوجهة@49,341"
+ },
+ {
+  "id": "packets",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«93.184.216.34» (49,357) ∩ «الترتيب» (49,373) by 33×3 px",
+  "sig": "93.184.216.34@49,357|الترتيب@49,373"
+ },
+ {
+  "id": "nat",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "nat",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "nat",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "nat",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "nat",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«DISCOVER» (167,250) crossed by a path sw=1.8 near (192,268)",
+  "sig": "DISCOVER@167,250|path@114,245,178x105"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.8 runs through a pill (128,250 141×20) between t=0.38..0.43 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@128,250|path@104,260,188x74"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.8 runs through a pill (128,250 141×20) between t=0.27..0.44 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@128,250|path@114,245,178x105"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«باقة العرض (Offer)» (144,322) ∩ «العنوان: ⁦192.168.1.50⁩» (175,337) by 71×2 px",
+  "sig": "باقة العرض (Offer)@144,322|العنوان: ⁦192.168.1.50⁩@175,337"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«العنوان: ⁦192.168.1.50⁩» (175,337) ∩ «القناع: ⁦255.255.255.0⁩» (173,351) by 126×4 px",
+  "sig": "العنوان: ⁦192.168.1.50⁩@175,337|القناع: ⁦255.255.255.0⁩@173,351"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«القناع: ⁦255.255.255.0⁩» (173,351) ∩ «البوابة: ⁦192.168.1.1⁩» (187,365) by 114×4 px",
+  "sig": "القناع: ⁦255.255.255.0⁩@173,351|البوابة: ⁦192.168.1.1⁩@187,365"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«البوابة: ⁦192.168.1.1⁩» (187,365) ∩ «⁦DNS: 8.8.8.8 · 1.1.1.1⁩» (169,380) by 114×4 px",
+  "sig": "البوابة: ⁦192.168.1.1⁩@187,365|⁦DNS: 8.8.8.8 · 1.1.1.1⁩@169,380"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«⁦DNS: 8.8.8.8 · 1.1.1.1⁩» (169,380) ∩ «مدة الإيجار: 24 ساعة» (192,394) by 109×4 px",
+  "sig": "⁦DNS: 8.8.8.8 · 1.1.1.1⁩@169,380|مدة الإيجار: 24 ساعة@192,394"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«DHCP» (54,296) crossed by a line sw=1.6 near (72,301)",
+  "sig": "DHCP@54,296|line@72,301,0x95"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«⁦ACK⁩ · الإيجار مثبَّت» (149,349) crossed by a line sw=2.8 near (148,356)",
+  "sig": "⁦ACK⁩ · الإيجار مثبَّت@149,349|line@72,347,246x28"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "line-through-pill",
+  "detail": "a line sw=2.8 runs through a pill (103,350 183×19) between t=0.15..0.75 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@103,350|line@72,347,246x28"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (168,317) crossed by a circle sw=2.0 near (179,334)",
+  "sig": ".11@168,317|circle@179,319,32x32"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (168,363) crossed by a circle sw=2.0 near (188,366)",
+  "sig": ".15@168,363|circle@163,303,63x63"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (168,317) crossed by a circle sw=2.0 near (168,318)",
+  "sig": ".11@168,317|circle@163,303,63x63"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (240,317) crossed by a circle sw=2.0 near (241,335)",
+  "sig": ".12@240,317|circle@149,289,92x92"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (168,363) crossed by a circle sw=2.0 near (188,380)",
+  "sig": ".15@168,363|circle@149,289,92x92"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (168,317) crossed by a circle sw=2.0 near (179,334)",
+  "sig": ".11@168,317|circle@179,319,32x32"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (168,363) crossed by a circle sw=2.0 near (188,366)",
+  "sig": ".15@168,363|circle@163,303,63x63"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (168,317) crossed by a circle sw=2.0 near (168,318)",
+  "sig": ".11@168,317|circle@163,303,63x63"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (240,317) crossed by a circle sw=2.0 near (241,335)",
+  "sig": ".12@240,317|circle@149,289,92x92"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (168,363) crossed by a circle sw=2.0 near (188,380)",
+  "sig": ".15@168,363|circle@149,289,92x92"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«محجوز» (101,350) ∩ «192.168.1.0» (81,365) by 36×3 px",
+  "sig": "محجوز@101,350|192.168.1.0@81,365"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«192.168.1.0» (81,365) ∩ «عنوان الشبكة» (87,381) by 65×3 px",
+  "sig": "192.168.1.0@81,365|عنوان الشبكة@87,381"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«محجوز» (252,350) ∩ «192.168.1.63» (229,365) by 36×3 px",
+  "sig": "محجوز@252,350|192.168.1.63@229,365"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«192.168.1.63» (229,365) ∩ «عنوان البث» (244,381) by 54×3 px",
+  "sig": "192.168.1.63@229,365|عنوان البث@244,381"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«إطار إلى MAC الهاتف» (144,304) crossed by a path sw=1.6 near (148,304)",
+  "sig": "إطار إلى MAC الهاتف@144,304|path@132,284,63x77"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.6 runs through a pill (96,305 197×19) between t=0.28..0.49 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@96,305|path@132,284,63x77"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«إطار إلى MAC الهاتف» (144,304) crossed by a path sw=1.6 near (148,304)",
+  "sig": "إطار إلى MAC الهاتف@144,304|path@132,284,63x77"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.6 runs through a pill (96,305 197×19) between t=0.28..0.49 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@96,305|path@132,284,63x77"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«رسالة بث» (91,329) crossed by a path sw=1.5 near (91,343)",
+  "sig": "رسالة بث@91,329|path@54,313,60x49"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«رسالة بث» (91,329) crossed by a path sw=1.5 near (114,329)",
+  "sig": "رسالة بث@91,329|path@114,288,0x74"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«رسالة بث» (91,329) crossed by a path sw=1.5 near (137,343)",
+  "sig": "رسالة بث@91,329|path@114,313,60x49"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.5 runs through a pill (46,330 136×19) between t=0.38..0.70 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@46,330|path@54,313,60x49"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.5 runs through a pill (46,330 136×19) between t=0.59..0.80 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@46,330|path@114,288,0x74"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.5 runs through a pill (46,330 136×19) between t=0.38..0.70 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@46,330|path@114,313,60x49"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a line sw=3.0 runs through a pill (187,386 156×19) between t=0.71..0.84 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@187,386|line@223,302,0x120"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (49,283) crossed by a line sw=2.4 near (68,300)",
+  "sig": "العميل@49,283|line@68,300,0x111"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (304,283) crossed by a line sw=2.4 near (322,300)",
+  "sig": "الخادم@304,283|line@322,300,0x111"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«SYN seq=1000» (151,306) crossed by a line sw=3.0 near (150,321)",
+  "sig": "SYN seq=1000@151,306|line@68,314,254x23"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«SYN-ACK seq=2000 ack=1001» (104,341) crossed by a line sw=3.0 near (285,341)",
+  "sig": "SYN-ACK seq=2000 ack=1001@104,341|line@68,336,254x30"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«ACK ack=2001» (151,372) crossed by a line sw=3.0 near (151,374)",
+  "sig": "ACK ack=2001@151,372|line@68,366,254x23"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (51,276) crossed by a line sw=2.4 near (68,293)",
+  "sig": "العميل@51,276|line@68,293,0x120"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (304,276) crossed by a line sw=2.4 near (322,293)",
+  "sig": "الخادم@304,276|line@322,293,0x120"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«seq=1000 ✓» (158,296) crossed by a line sw=3.0 near (158,311)",
+  "sig": "seq=1000 ✓@158,296|line@68,307,254x13"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«seq=2000 ✗» (94,320) crossed by a line sw=3.0 near (93,337)",
+  "sig": "seq=2000 ✗@94,320|line@68,335,109x8"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«seq=2000 ⟳» (158,384) crossed by a line sw=3.0 near (158,395)",
+  "sig": "seq=2000 ⟳@158,384|line@68,390,254x14"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (51,281) crossed by a line sw=2.4 near (68,297)",
+  "sig": "العميل@51,281|line@68,297,0x115"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (304,281) crossed by a line sw=2.4 near (322,297)",
+  "sig": "الخادم@304,281|line@322,297,0x115"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«ضاعت — ولا إعادة إرسال» (213,345) crossed by a line sw=2.4 near (322,345)",
+  "sig": "ضاعت — ولا إعادة إرسال@213,345|line@322,297,0x115"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 1» (213,300) crossed by a line sw=3.2 near (212,310)",
+  "sig": "datagram 1@213,300|line@68,310,254x0"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 2» (213,322) crossed by a line sw=3.2 near (212,333)",
+  "sig": "datagram 2@213,322|line@68,333,254x0"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 4» (213,367) crossed by a line sw=3.2 near (212,378)",
+  "sig": "datagram 4@213,367|line@68,378,254x0"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 5» (213,390) crossed by a line sw=3.2 near (212,400)",
+  "sig": "datagram 5@213,390|line@68,400,254x0"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-label",
+  "detail": "«Host: example.com» (91,366) ∩ «User-Agent: Firefox» (91,381) by 113×3 px",
+  "sig": "Host: example.com@91,366|User-Agent: Firefox@91,381"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-label",
+  "detail": "«User-Agent: Firefox» (91,381) ∩ «Accept-Language: ar» (91,395) by 113×3 px",
+  "sig": "User-Agent: Firefox@91,381|Accept-Language: ar@91,395"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«Host: example.com» (91,366) ∩ «User-Agent: Firefox» (91,381) by 113×3 px",
+  "sig": "Host: example.com@91,366|User-Agent: Firefox@91,381"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«User-Agent: Firefox» (91,381) ∩ «Accept-Language: ar» (91,395) by 113×3 px",
+  "sig": "User-Agent: Firefox@91,381|Accept-Language: ar@91,395"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«HTTP/1.1 200 OK» (84,263) ∩ «Content-Type: text/html» (84,278) by 125×5 px",
+  "sig": "HTTP/1.1 200 OK@84,263|Content-Type: text/html@84,278"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«أفعال الطلب —» (157,234) ∩ «كل فعل تصرف مختلف على المور…» (100,249) by 76×3 px",
+  "sig": "أفعال الطلب —@157,234|كل فعل تصرف مختلف على المور…@100,249"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«200» (51,254) ∩ «نجاح» (51,278) by 24×4 px",
+  "sig": "200@51,254|نجاح@51,278"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«301» (213,254) ∩ «تحويل دائم» (213,278) by 42×4 px",
+  "sig": "301@213,254|تحويل دائم@213,278"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«404» (51,328) ∩ «لا وجود للعنوان» (51,352) by 42×4 px",
+  "sig": "404@51,328|لا وجود للعنوان@51,352"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«500» (213,328) ∩ «تعثر في الخادم» (213,352) by 42×4 px",
+  "sig": "500@213,328|تعثر في الخادم@213,352"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (56,277) crossed by a line sw=2.4 near (75,294)",
+  "sig": "العميل@56,277|line@75,294,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«أطقم التشفير» (74,344) crossed by a line sw=2.4 near (75,345)",
+  "sig": "أطقم التشفير@74,344|line@75,294,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«TLS_AES_128_GCM_SHA256 …» (75,363) crossed by a line sw=2.4 near (75,362)",
+  "sig": "TLS_AES_128_GCM_SHA256 …@75,363|line@75,294,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«مفتاح مؤقت (ECDHE)» (75,379) crossed by a line sw=2.4 near (75,379)",
+  "sig": "مفتاح مؤقت (ECDHE)@75,379|line@75,294,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (297,277) crossed by a line sw=2.4 near (315,294)",
+  "sig": "الخادم@297,277|line@315,294,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (56,277) crossed by a line sw=2.4 near (75,294)",
+  "sig": "العميل@56,277|line@75,294,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«أطقم التشفير» (74,344) crossed by a line sw=2.4 near (75,345)",
+  "sig": "أطقم التشفير@74,344|line@75,294,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«TLS_AES_128_GCM_SHA256 …» (75,363) crossed by a line sw=2.4 near (75,362)",
+  "sig": "TLS_AES_128_GCM_SHA256 …@75,363|line@75,294,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«مفتاح مؤقت (ECDHE)» (75,379) crossed by a line sw=2.4 near (75,379)",
+  "sig": "مفتاح مؤقت (ECDHE)@75,379|line@75,294,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (297,277) crossed by a line sw=2.4 near (315,294)",
+  "sig": "الخادم@297,277|line@315,294,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«A = g^a» (109,367) crossed by a line sw=2.6 near (109,377)",
+  "sig": "A = g^a@109,367|line@75,377,239x0"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«B = g^b» (235,367) crossed by a line sw=2.6 near (236,377)",
+  "sig": "B = g^b@235,367|line@75,377,239x0"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«المتلصص» (44,281) crossed by a path sw=2.0 near (59,281)",
+  "sig": "المتلصص@44,281|path@54,264,29x19"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«المتلصص» (44,281) crossed by a path sw=2.0 near (59,281)",
+  "sig": "المتلصص@44,281|path@54,264,29x19"
+ },
+ {
+  "id": "ip-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-pill",
+  "detail": "«64» (165,277) rides a pill at (170,259) by 11×2 px",
+  "sig": "64@165,277|pill@170,259"
+ },
+ {
+  "id": "ip-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-pill",
+  "detail": "«32» (209,277) rides a pill at (170,259) by 11×2 px",
+  "sig": "32@209,277|pill@170,259"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (202,306) crossed by a line sw=2.0 near (231,306)",
+  "sig": "your device@202,306|line@231,300,0x5"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (202,306) crossed by a line sw=2.0 near (243,306)",
+  "sig": "your device@202,306|line@243,300,0x5"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (202,306) crossed by a line sw=2.0 near (225,306)",
+  "sig": "your device@202,306|line@225,306,25x0"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (202,306) crossed by a line sw=2.0 near (231,306)",
+  "sig": "your device@202,306|line@231,300,0x5"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (202,306) crossed by a line sw=2.0 near (243,306)",
+  "sig": "your device@202,306|line@243,300,0x5"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (202,306) crossed by a line sw=2.0 near (225,306)",
+  "sig": "your device@202,306|line@225,306,25x0"
+ },
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«switch» (47,304) crossed by a path sw=2.4 near (89,304)",
+  "sig": "switch@47,304|path@87,300,105x30"
+ },
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«phone» (199,326) crossed by a path sw=2.4 near (235,326)",
+  "sig": "phone@199,326|path@95,306,202x21"
+ },
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«phone MAC → port 2» (125,286) ∩ «laptop MAC → port 5» (125,301) by 121×3 px",
+  "sig": "phone MAC → port 2@125,286|laptop MAC → port 5@125,301"
+ },
+ {
+  "id": "packets",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«192.168.1.10» (49,323) ∩ «Destination» (49,338) by 66×3 px",
+  "sig": "192.168.1.10@49,323|Destination@49,338"
+ },
+ {
+  "id": "packets",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«93.184.216.34» (49,354) ∩ «Sequence» (49,370) by 58×3 px",
+  "sig": "93.184.216.34@49,354|Sequence@49,370"
+ },
+ {
+  "id": "nat",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "nat",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "nat",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "nat",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "nat",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«DISCOVER» (160,268) crossed by a path sw=1.8 near (198,286)",
+  "sig": "DISCOVER@160,268|path@98,264,178x105"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«broadcast to 255.255.255.255» (102,366) crossed by a path sw=1.8 near (268,366)",
+  "sig": "broadcast to 255.255.255.255@102,366|path@98,264,178x105"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.8 runs through a pill (121,268 141×20) between t=0.38..0.43 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@121,268|path@98,279,188x74"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.8 runs through a pill (121,268 141×20) between t=0.27..0.44 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@121,268|path@98,264,178x105"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«the Offer bundle» (145,340) ∩ «Address: 192.168.1.50» (89,356) by 84×2 px",
+  "sig": "the Offer bundle@145,340|Address: 192.168.1.50@89,356"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«Address: 192.168.1.50» (89,356) ∩ «Mask: 255.255.255.0» (89,370) by 130×4 px",
+  "sig": "Address: 192.168.1.50@89,356|Mask: 255.255.255.0@89,370"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«Mask: 255.255.255.0» (89,370) ∩ «Gateway: 192.168.1.1» (89,384) by 130×4 px",
+  "sig": "Mask: 255.255.255.0@89,370|Gateway: 192.168.1.1@89,384"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«Gateway: 192.168.1.1» (89,384) ∩ «DNS: 8.8.8.8 · 1.1.1.1» (89,398) by 132×4 px",
+  "sig": "Gateway: 192.168.1.1@89,384|DNS: 8.8.8.8 · 1.1.1.1@89,398"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«DNS: 8.8.8.8 · 1.1.1.1» (89,398) ∩ «Lease: 24 hours» (89,412) by 94×4 px",
+  "sig": "DNS: 8.8.8.8 · 1.1.1.1@89,398|Lease: 24 hours@89,412"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«DHCP» (301,315) crossed by a line sw=1.6 near (318,319)",
+  "sig": "DHCP@301,315|line@318,319,0x95"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«ACK · lease confirmed» (132,367) crossed by a line sw=2.8 near (258,372)",
+  "sig": "ACK · lease confirmed@132,367|line@72,365,246x28"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "line-through-pill",
+  "detail": "a line sw=2.8 runs through a pill (103,368 183×19) between t=0.15..0.75 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@103,368|line@72,365,246x28"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (168,314) crossed by a circle sw=2.0 near (179,331)",
+  "sig": ".11@168,314|circle@179,316,32x32"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (168,359) crossed by a circle sw=2.0 near (188,363)",
+  "sig": ".15@168,359|circle@163,300,63x63"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (168,314) crossed by a circle sw=2.0 near (168,315)",
+  "sig": ".11@168,314|circle@163,300,63x63"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (240,314) crossed by a circle sw=2.0 near (241,332)",
+  "sig": ".12@240,314|circle@149,286,92x92"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (168,359) crossed by a circle sw=2.0 near (188,377)",
+  "sig": ".15@168,359|circle@149,286,92x92"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«one broadcast domain» (58,275) crossed by a circle sw=2.0 near (170,293)",
+  "sig": "one broadcast domain@58,275|circle@149,286,92x92"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (168,314) crossed by a circle sw=2.0 near (179,331)",
+  "sig": ".11@168,314|circle@179,316,32x32"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (168,359) crossed by a circle sw=2.0 near (188,363)",
+  "sig": ".15@168,359|circle@163,300,63x63"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (168,314) crossed by a circle sw=2.0 near (168,315)",
+  "sig": ".11@168,314|circle@163,300,63x63"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (240,314) crossed by a circle sw=2.0 near (241,332)",
+  "sig": ".12@240,314|circle@149,286,92x92"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (168,359) crossed by a circle sw=2.0 near (188,377)",
+  "sig": ".15@168,359|circle@149,286,92x92"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«one broadcast domain» (58,275) crossed by a circle sw=2.0 near (170,293)",
+  "sig": "one broadcast domain@58,275|circle@149,286,92x92"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«reserved» (93,346) ∩ «192.168.1.0» (81,362) by 53×3 px",
+  "sig": "reserved@93,346|192.168.1.0@81,362"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«192.168.1.0» (81,362) ∩ «network address» (70,377) by 76×3 px",
+  "sig": "192.168.1.0@81,362|network address@70,377"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«reserved» (244,346) ∩ «192.168.1.63» (229,362) by 53×3 px",
+  "sig": "reserved@244,346|192.168.1.63@229,362"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«192.168.1.63» (229,362) ∩ «broadcast address» (216,377) by 84×3 px",
+  "sig": "192.168.1.63@229,362|broadcast address@216,377"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«a frame to the phone's MAC» (116,297) crossed by a path sw=1.6 near (148,297)",
+  "sig": "a frame to the phone's MAC@116,297|path@132,277,63x77"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.6 runs through a pill (96,298 197×19) between t=0.28..0.49 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@96,298|path@132,277,63x77"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«a frame to the phone's MAC» (116,297) crossed by a path sw=1.6 near (148,297)",
+  "sig": "a frame to the phone's MAC@116,297|path@132,277,63x77"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.6 runs through a pill (96,298 197×19) between t=0.28..0.49 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@96,298|path@132,277,63x77"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«a broadcast message» (52,322) crossed by a path sw=1.5 near (74,322)",
+  "sig": "a broadcast message@52,322|path@54,305,60x49"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«a broadcast message» (52,322) crossed by a path sw=1.5 near (114,322)",
+  "sig": "a broadcast message@52,322|path@114,281,0x74"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«a broadcast message» (52,322) crossed by a path sw=1.5 near (154,322)",
+  "sig": "a broadcast message@52,322|path@114,305,60x49"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«broadcast-domain fence» (194,378) crossed by a line sw=3.0 near (223,378)",
+  "sig": "broadcast-domain fence@194,378|line@223,295,0x120"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.5 runs through a pill (46,323 136×19) between t=0.38..0.70 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@46,323|path@54,305,60x49"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.5 runs through a pill (46,323 136×19) between t=0.59..0.80 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@46,323|path@114,281,0x74"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.5 runs through a pill (46,323 136×19) between t=0.38..0.70 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@46,323|path@114,305,60x49"
+ },
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a line sw=3.0 runs through a pill (187,379 156×19) between t=0.71..0.84 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@187,379|line@223,295,0x120"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Client» (49,280) crossed by a line sw=2.4 near (68,296)",
+  "sig": "Client@49,280|line@68,296,0x111"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Server» (299,280) crossed by a line sw=2.4 near (322,296)",
+  "sig": "Server@299,280|line@322,296,0x111"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«SYN seq=1000» (151,303) crossed by a line sw=3.0 near (150,318)",
+  "sig": "SYN seq=1000@151,303|line@68,310,254x23"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«SYN-ACK seq=2000 ack=1001» (104,338) crossed by a line sw=3.0 near (285,337)",
+  "sig": "SYN-ACK seq=2000 ack=1001@104,338|line@68,333,254x30"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«ACK ack=2001» (151,368) crossed by a line sw=3.0 near (151,371)",
+  "sig": "ACK ack=2001@151,368|line@68,363,254x23"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Client» (50,273) crossed by a line sw=2.4 near (68,289)",
+  "sig": "Client@50,273|line@68,289,0x120"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«… silence … no retransmit u…» (49,351) crossed by a line sw=2.4 near (68,352)",
+  "sig": "… silence … no retransmit u…@49,351|line@68,289,0x120"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Server» (302,273) crossed by a line sw=2.4 near (322,289)",
+  "sig": "Server@302,273|line@322,289,0x120"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«… silence … no retransmit u…» (49,351) crossed by a line sw=2.4 near (322,352)",
+  "sig": "… silence … no retransmit u…@49,351|line@322,289,0x120"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«seq=1000 ✓» (158,292) crossed by a line sw=3.0 near (158,308)",
+  "sig": "seq=1000 ✓@158,292|line@68,303,254x13"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«seq=2000 ✗» (94,316) crossed by a line sw=3.0 near (93,333)",
+  "sig": "seq=2000 ✗@94,316|line@68,332,109x8"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«seq=2000 ⟳» (158,381) crossed by a line sw=3.0 near (158,391)",
+  "sig": "seq=2000 ⟳@158,381|line@68,387,254x14"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«Client» (50,277) crossed by a line sw=2.4 near (68,294)",
+  "sig": "Client@50,277|line@68,294,0x115"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«Server» (302,277) crossed by a line sw=2.4 near (322,294)",
+  "sig": "Server@302,277|line@322,294,0x115"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«Lost — and never retried» (213,342) crossed by a line sw=2.4 near (322,342)",
+  "sig": "Lost — and never retried@213,342|line@322,294,0x115"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 1» (213,297) crossed by a line sw=3.2 near (212,307)",
+  "sig": "datagram 1@213,297|line@68,307,254x0"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 2» (213,319) crossed by a line sw=3.2 near (212,329)",
+  "sig": "datagram 2@213,319|line@68,329,254x0"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 4» (213,364) crossed by a line sw=3.2 near (212,375)",
+  "sig": "datagram 4@213,364|line@68,375,254x0"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 5» (213,387) crossed by a line sw=3.2 near (212,397)",
+  "sig": "datagram 5@213,387|line@68,397,254x0"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-label",
+  "detail": "«Host: example.com» (91,363) ∩ «User-Agent: Firefox» (91,377) by 113×3 px",
+  "sig": "Host: example.com@91,363|User-Agent: Firefox@91,377"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-label",
+  "detail": "«User-Agent: Firefox» (91,377) ∩ «Accept-Language: ar» (91,392) by 113×3 px",
+  "sig": "User-Agent: Firefox@91,377|Accept-Language: ar@91,392"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«Host: example.com» (91,363) ∩ «User-Agent: Firefox» (91,377) by 113×3 px",
+  "sig": "Host: example.com@91,363|User-Agent: Firefox@91,377"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«User-Agent: Firefox» (91,377) ∩ «Accept-Language: ar» (91,392) by 113×3 px",
+  "sig": "User-Agent: Firefox@91,377|Accept-Language: ar@91,392"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«HTTP/1.1 200 OK» (84,260) ∩ «Content-Type: text/html» (84,275) by 125×5 px",
+  "sig": "HTTP/1.1 200 OK@84,260|Content-Type: text/html@84,275"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«the request verbs —» (138,231) ∩ «each a different action on …» (67,246) by 115×3 px",
+  "sig": "the request verbs —@138,231|each a different action on …@67,246"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«200» (51,250) ∩ «success» (51,275) by 42×4 px",
+  "sig": "200@51,250|success@51,275"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«301» (213,250) ∩ «permanent redirect» (213,275) by 42×4 px",
+  "sig": "301@213,250|permanent redirect@213,275"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«404» (51,324) ∩ «not found» (51,349) by 42×4 px",
+  "sig": "404@51,324|not found@51,349"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«500» (213,324) ∩ «server stumbled» (213,349) by 42×4 px",
+  "sig": "500@213,324|server stumbled@213,349"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«client» (57,296) crossed by a line sw=2.4 near (75,312)",
+  "sig": "client@57,296|line@75,312,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«cipher suites» (75,363) crossed by a line sw=2.4 near (75,363)",
+  "sig": "cipher suites@75,363|line@75,312,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«TLS_AES_128_GCM_SHA256 …» (75,381) crossed by a line sw=2.4 near (75,381)",
+  "sig": "TLS_AES_128_GCM_SHA256 …@75,381|line@75,312,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«ephemeral key (ECDHE)» (75,398) crossed by a line sw=2.4 near (75,398)",
+  "sig": "ephemeral key (ECDHE)@75,398|line@75,312,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«server» (293,296) crossed by a line sw=2.4 near (315,312)",
+  "sig": "server@293,296|line@315,312,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«client» (57,296) crossed by a line sw=2.4 near (75,312)",
+  "sig": "client@57,296|line@75,312,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«cipher suites» (75,363) crossed by a line sw=2.4 near (75,363)",
+  "sig": "cipher suites@75,363|line@75,312,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«TLS_AES_128_GCM_SHA256 …» (75,381) crossed by a line sw=2.4 near (75,381)",
+  "sig": "TLS_AES_128_GCM_SHA256 …@75,381|line@75,312,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«ephemeral key (ECDHE)» (75,398) crossed by a line sw=2.4 near (75,398)",
+  "sig": "ephemeral key (ECDHE)@75,398|line@75,312,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«server» (293,296) crossed by a line sw=2.4 near (315,312)",
+  "sig": "server@293,296|line@315,312,0x119"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«A = g^a» (109,385) crossed by a line sw=2.6 near (109,395)",
+  "sig": "A = g^a@109,385|line@75,395,239x0"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«B = g^b» (235,385) crossed by a line sw=2.6 near (236,395)",
+  "sig": "B = g^b@235,385|line@75,395,239x0"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«the snoop» (40,299) crossed by a path sw=2.0 near (59,299)",
+  "sig": "the snoop@40,299|path@54,283,29x19"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the snoop» (40,299) crossed by a path sw=2.0 near (59,299)",
+  "sig": "the snoop@40,299|path@54,283,29x19"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«VPN gateway» (204,365) crossed by a line sw=1.8 near (216,366)",
+  "sig": "VPN gateway@204,365|line@216,274,0x155"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«the reply returns wrapped» (96,417) crossed by a line sw=1.8 near (216,418)",
+  "sig": "the reply returns wrapped@96,417|line@216,274,0x155"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-pill",
+  "detail": "«64» (152,282) rides a pill at (158,265) by 11×2 px",
+  "sig": "64@152,282|pill@158,265"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-pill",
+  "detail": "«32» (192,282) rides a pill at (158,265) by 11×2 px",
+  "sig": "32@192,282|pill@158,265"
+ },
+ {
+  "id": "dns",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«سجل نوع A» (153,376) ∩ «example.com → 93.184.216.34» (75,390) by 54×2 px",
+  "sig": "سجل نوع A@153,376|example.com → 93.184.216.34@75,390"
+ },
+ {
+  "id": "mac-address",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الهاتف» (184,321) crossed by a path sw=3.4 near (214,321)",
+  "sig": "الهاتف@184,321|path@89,302,184x19"
+ },
+ {
+  "id": "nat",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "nat",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "nat",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "nat",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "nat",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«DISCOVER» (154,274) crossed by a path sw=1.8 near (174,289)",
+  "sig": "DISCOVER@154,274|path@106,269,162x95"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.8 runs through a pill (119,274 128×19) between t=0.38..0.43 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@119,274|path@97,283,171x68"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.8 runs through a pill (119,274 128×19) between t=0.27..0.44 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@119,274|path@106,269,162x95"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«العنوان: ⁦192.168.1.50⁩» (162,354) ∩ «القناع: ⁦255.255.255.0⁩» (161,367) by 115×2 px",
+  "sig": "العنوان: ⁦192.168.1.50⁩@162,354|القناع: ⁦255.255.255.0⁩@161,367"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«القناع: ⁦255.255.255.0⁩» (161,367) ∩ «البوابة: ⁦192.168.1.1⁩» (174,380) by 103×2 px",
+  "sig": "القناع: ⁦255.255.255.0⁩@161,367|البوابة: ⁦192.168.1.1⁩@174,380"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«البوابة: ⁦192.168.1.1⁩» (174,380) ∩ «⁦DNS: 8.8.8.8 · 1.1.1.1⁩» (156,393) by 103×2 px",
+  "sig": "البوابة: ⁦192.168.1.1⁩@174,380|⁦DNS: 8.8.8.8 · 1.1.1.1⁩@156,393"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«⁦DNS: 8.8.8.8 · 1.1.1.1⁩» (156,393) ∩ «مدة الإيجار: 24 ساعة» (180,406) by 97×2 px",
+  "sig": "⁦DNS: 8.8.8.8 · 1.1.1.1⁩@156,393|مدة الإيجار: 24 ساعة@180,406"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«DHCP» (51,317) crossed by a line sw=1.6 near (68,320)",
+  "sig": "DHCP@51,317|line@68,320,0x87"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«⁦ACK⁩ · الإيجار مثبَّت» (137,365) crossed by a line sw=2.8 near (137,370)",
+  "sig": "⁦ACK⁩ · الإيجار مثبَّت@137,365|line@68,362,225x26"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "line-through-pill",
+  "detail": "a line sw=2.8 runs through a pill (97,365 167×17) between t=0.15..0.74 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@97,365|line@68,362,225x26"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (156,310) crossed by a circle sw=2.0 near (166,325)",
+  "sig": ".11@156,310|circle@166,311,29x29"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (156,352) crossed by a circle sw=2.0 near (173,353)",
+  "sig": ".15@156,352|circle@151,297,58x58"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (156,352) crossed by a circle sw=2.0 near (173,367)",
+  "sig": ".15@156,352|circle@138,284,83x83"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (222,310) crossed by a circle sw=2.0 near (222,324)",
+  "sig": ".12@222,310|circle@138,284,83x83"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (156,310) crossed by a circle sw=2.0 near (166,325)",
+  "sig": ".11@156,310|circle@166,311,29x29"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (156,352) crossed by a circle sw=2.0 near (173,353)",
+  "sig": ".15@156,352|circle@151,297,58x58"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (156,352) crossed by a circle sw=2.0 near (173,367)",
+  "sig": ".15@156,352|circle@138,284,83x83"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (222,310) crossed by a circle sw=2.0 near (222,324)",
+  "sig": ".12@222,310|circle@138,284,83x83"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«إطار إلى MAC الهاتف» (134,300) crossed by a path sw=1.6 near (137,300)",
+  "sig": "إطار إلى MAC الهاتف@134,300|path@122,282,58x71"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.6 runs through a pill (90,300 180×17) between t=0.28..0.49 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@90,300|path@122,282,58x71"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«إطار إلى MAC الهاتف» (134,300) crossed by a path sw=1.6 near (137,300)",
+  "sig": "إطار إلى MAC الهاتف@134,300|path@122,282,58x71"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.6 runs through a pill (90,300 180×17) between t=0.28..0.49 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@90,300|path@122,282,58x71"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«رسالة بث» (86,323) crossed by a path sw=1.5 near (86,336)",
+  "sig": "رسالة بث@86,323|path@52,308,55x45"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«رسالة بث» (86,323) crossed by a path sw=1.5 near (106,324)",
+  "sig": "رسالة بث@86,323|path@106,285,0x67"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«رسالة بث» (86,323) crossed by a path sw=1.5 near (126,336)",
+  "sig": "رسالة بث@86,323|path@106,308,55x45"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.5 runs through a pill (44,323 124×17) between t=0.38..0.70 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@44,323|path@52,308,55x45"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.5 runs through a pill (44,323 124×17) between t=0.59..0.80 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@44,323|path@106,285,0x67"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.5 runs through a pill (44,323 124×17) between t=0.38..0.70 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@44,323|path@106,308,55x45"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a line sw=3.0 runs through a pill (173,374 142×17) between t=0.71..0.84 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@173,374|line@206,298,0x109"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (47,278) crossed by a line sw=2.4 near (65,293)",
+  "sig": "العميل@47,278|line@65,293,0x101"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (278,278) crossed by a line sw=2.4 near (296,293)",
+  "sig": "الخادم@278,278|line@296,293,0x101"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«SYN seq=1000» (140,300) crossed by a line sw=3.0 near (139,313)",
+  "sig": "SYN seq=1000@140,300|line@65,306,231x21"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«SYN-ACK seq=2000 ack=1001» (98,332) crossed by a line sw=3.0 near (256,332)",
+  "sig": "SYN-ACK seq=2000 ack=1001@98,332|line@65,327,231x28"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«ACK ack=2001» (141,360) crossed by a line sw=3.0 near (140,361)",
+  "sig": "ACK ack=2001@141,360|line@65,354,231x21"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (49,272) crossed by a line sw=2.4 near (65,287)",
+  "sig": "العميل@49,272|line@65,287,0x110"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (281,272) crossed by a line sw=2.4 near (296,287)",
+  "sig": "الخادم@281,272|line@296,287,0x110"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«seq=1000 ✓» (146,291) crossed by a line sw=3.0 near (146,304)",
+  "sig": "seq=1000 ✓@146,291|line@65,300,231x12"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«seq=2000 ✗» (88,312) crossed by a line sw=3.0 near (88,327)",
+  "sig": "seq=2000 ✗@88,312|line@65,326,99x7"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«seq=2000 ⟳» (146,371) crossed by a line sw=3.0 near (146,380)",
+  "sig": "seq=2000 ⟳@146,371|line@65,376,231x13"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (49,277) crossed by a line sw=2.4 near (65,292)",
+  "sig": "العميل@49,277|line@65,292,0x105"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (281,277) crossed by a line sw=2.4 near (296,292)",
+  "sig": "الخادم@281,277|line@296,292,0x105"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«ضاعت — ولا إعادة إرسال» (196,334) crossed by a line sw=2.4 near (296,335)",
+  "sig": "ضاعت — ولا إعادة إرسال@196,334|line@296,292,0x105"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 1» (196,293) crossed by a line sw=3.2 near (195,303)",
+  "sig": "datagram 1@196,293|line@65,303,231x0"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 2» (196,314) crossed by a line sw=3.2 near (195,324)",
+  "sig": "datagram 2@196,314|line@65,324,231x0"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 4» (196,355) crossed by a line sw=3.2 near (195,365)",
+  "sig": "datagram 4@196,355|line@65,365,231x0"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 5» (196,376) crossed by a line sw=3.2 near (195,385)",
+  "sig": "datagram 5@196,376|line@65,385,231x0"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«HTTP/1.1 200 OK» (79,261) ∩ «Content-Type: text/html» (79,275) by 110×4 px",
+  "sig": "HTTP/1.1 200 OK@79,261|Content-Type: text/html@79,275"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«200» (48,252) ∩ «نجاح» (48,275) by 21×4 px",
+  "sig": "200@48,252|نجاح@48,275"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«301» (196,252) ∩ «تحويل دائم» (196,275) by 39×4 px",
+  "sig": "301@196,252|تحويل دائم@196,275"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«404» (48,319) ∩ «لا وجود للعنوان» (48,342) by 39×4 px",
+  "sig": "404@48,319|لا وجود للعنوان@48,342"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«500» (196,319) ∩ «تعثر في الخادم» (196,342) by 39×4 px",
+  "sig": "500@196,319|تعثر في الخادم@196,342"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (53,273) crossed by a line sw=2.4 near (71,288)",
+  "sig": "العميل@53,273|line@71,288,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«أطقم التشفير» (70,334) crossed by a line sw=2.4 near (71,333)",
+  "sig": "أطقم التشفير@70,334|line@71,288,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«TLS_AES_128_GCM_SHA256 …» (71,351) crossed by a line sw=2.4 near (71,351)",
+  "sig": "TLS_AES_128_GCM_SHA256 …@71,351|line@71,288,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«مفتاح مؤقت (ECDHE)» (71,366) crossed by a line sw=2.4 near (71,366)",
+  "sig": "مفتاح مؤقت (ECDHE)@71,366|line@71,288,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (272,273) crossed by a line sw=2.4 near (289,288)",
+  "sig": "الخادم@272,273|line@289,288,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (53,273) crossed by a line sw=2.4 near (71,288)",
+  "sig": "العميل@53,273|line@71,288,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«أطقم التشفير» (70,334) crossed by a line sw=2.4 near (71,333)",
+  "sig": "أطقم التشفير@70,334|line@71,288,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«TLS_AES_128_GCM_SHA256 …» (71,351) crossed by a line sw=2.4 near (71,351)",
+  "sig": "TLS_AES_128_GCM_SHA256 …@71,351|line@71,288,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«مفتاح مؤقت (ECDHE)» (71,366) crossed by a line sw=2.4 near (71,366)",
+  "sig": "مفتاح مؤقت (ECDHE)@71,366|line@71,288,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (272,273) crossed by a line sw=2.4 near (289,288)",
+  "sig": "الخادم@272,273|line@289,288,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«A = g^a» (100,355) crossed by a line sw=2.6 near (100,364)",
+  "sig": "A = g^a@100,355|line@71,364,218x0"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«B = g^b» (215,355) crossed by a line sw=2.6 near (215,364)",
+  "sig": "B = g^b@215,355|line@71,364,218x0"
+ },
+ {
+  "id": "vpn",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«المتلصص» (42,303) crossed by a path sw=2.0 near (58,303)",
+  "sig": "المتلصص@42,303|path@51,287,27x17"
+ },
+ {
+  "id": "vpn",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«المتلصص» (42,303) crossed by a path sw=2.0 near (58,303)",
+  "sig": "المتلصص@42,303|path@51,287,27x17"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-pill",
+  "detail": "«64» (152,275) rides a pill at (158,258) by 11×2 px",
+  "sig": "64@152,275|pill@158,258"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-pill",
+  "detail": "«32» (192,275) rides a pill at (158,258) by 11×2 px",
+  "sig": "32@192,275|pill@158,258"
+ },
+ {
+  "id": "mac-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«switch» (46,298) crossed by a path sw=3.4 near (84,297)",
+  "sig": "switch@46,298|path@81,293,96x27"
+ },
+ {
+  "id": "mac-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«phone» (184,318) crossed by a path sw=3.4 near (219,317)",
+  "sig": "phone@184,318|path@89,299,184x19"
+ },
+ {
+  "id": "nat",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "nat",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "nat",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "nat",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "nat",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "stage-missing",
+  "detail": "no rendered 960×540 stage svg on the page",
+  "sig": "stage"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«DISCOVER» (148,267) crossed by a path sw=1.8 near (186,282)",
+  "sig": "DISCOVER@148,267|path@92,262,162x95"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«broadcast to 255.255.255.255» (95,356) crossed by a path sw=1.8 near (249,356)",
+  "sig": "broadcast to 255.255.255.255@95,356|path@92,262,162x95"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.8 runs through a pill (113,267 128×19) between t=0.38..0.43 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@113,267|path@92,276,171x68"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.8 runs through a pill (113,267 128×19) between t=0.27..0.44 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@113,267|path@92,262,162x95"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«Address: 192.168.1.50» (83,347) ∩ «Mask: 255.255.255.0» (83,360) by 119×2 px",
+  "sig": "Address: 192.168.1.50@83,347|Mask: 255.255.255.0@83,360"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«Mask: 255.255.255.0» (83,360) ∩ «Gateway: 192.168.1.1» (83,373) by 119×2 px",
+  "sig": "Mask: 255.255.255.0@83,360|Gateway: 192.168.1.1@83,373"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«Gateway: 192.168.1.1» (83,373) ∩ «DNS: 8.8.8.8 · 1.1.1.1» (83,386) by 121×2 px",
+  "sig": "Gateway: 192.168.1.1@83,373|DNS: 8.8.8.8 · 1.1.1.1@83,386"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«DNS: 8.8.8.8 · 1.1.1.1» (83,386) ∩ «Lease: 24 hours» (83,398) by 89×2 px",
+  "sig": "DNS: 8.8.8.8 · 1.1.1.1@83,386|Lease: 24 hours@83,398"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«DHCP» (276,310) crossed by a line sw=1.6 near (292,313)",
+  "sig": "DHCP@276,310|line@292,313,0x87"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«ACK · lease confirmed» (120,358) crossed by a line sw=2.8 near (240,361)",
+  "sig": "ACK · lease confirmed@120,358|line@68,355,225x26"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "line-through-pill",
+  "detail": "a line sw=2.8 runs through a pill (97,358 167×17) between t=0.15..0.74 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@97,358|line@68,355,225x26"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (156,307) crossed by a circle sw=2.0 near (166,322)",
+  "sig": ".11@156,307|circle@166,308,29x29"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (156,348) crossed by a circle sw=2.0 near (173,350)",
+  "sig": ".15@156,348|circle@151,293,58x58"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (156,348) crossed by a circle sw=2.0 near (173,363)",
+  "sig": ".15@156,348|circle@138,281,83x83"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«one broadcast domain» (55,272) crossed by a circle sw=2.0 near (158,287)",
+  "sig": "one broadcast domain@55,272|circle@138,281,83x83"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (222,307) crossed by a circle sw=2.0 near (222,320)",
+  "sig": ".12@222,307|circle@138,281,83x83"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (156,307) crossed by a circle sw=2.0 near (166,322)",
+  "sig": ".11@156,307|circle@166,308,29x29"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (156,348) crossed by a circle sw=2.0 near (173,350)",
+  "sig": ".15@156,348|circle@151,293,58x58"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (156,348) crossed by a circle sw=2.0 near (173,363)",
+  "sig": ".15@156,348|circle@138,281,83x83"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«one broadcast domain» (55,272) crossed by a circle sw=2.0 near (158,287)",
+  "sig": "one broadcast domain@55,272|circle@138,281,83x83"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (222,307) crossed by a circle sw=2.0 near (222,320)",
+  "sig": ".12@222,307|circle@138,281,83x83"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«a frame to the phone's MAC» (105,293) crossed by a path sw=1.6 near (137,293)",
+  "sig": "a frame to the phone's MAC@105,293|path@122,275,58x71"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.6 runs through a pill (90,293 180×17) between t=0.28..0.49 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@90,293|path@122,275,58x71"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«a frame to the phone's MAC» (105,293) crossed by a path sw=1.6 near (137,293)",
+  "sig": "a frame to the phone's MAC@105,293|path@122,275,58x71"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.6 runs through a pill (90,293 180×17) between t=0.28..0.49 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@90,293|path@122,275,58x71"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«a broadcast message» (50,316) crossed by a path sw=1.5 near (71,316)",
+  "sig": "a broadcast message@50,316|path@52,300,55x45"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«a broadcast message» (50,316) crossed by a path sw=1.5 near (106,316)",
+  "sig": "a broadcast message@50,316|path@106,278,0x67"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«a broadcast message» (50,316) crossed by a path sw=1.5 near (142,316)",
+  "sig": "a broadcast message@50,316|path@106,300,55x45"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«broadcast-domain fence» (178,367) crossed by a line sw=3.0 near (206,366)",
+  "sig": "broadcast-domain fence@178,367|line@206,291,0x109"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.5 runs through a pill (44,316 124×17) between t=0.38..0.70 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@44,316|path@52,300,55x45"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.5 runs through a pill (44,316 124×17) between t=0.59..0.80 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@44,316|path@106,278,0x67"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a path sw=1.5 runs through a pill (44,316 124×17) between t=0.38..0.70 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@44,316|path@106,300,55x45"
+ },
+ {
+  "id": "router-switch",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "line-through-pill",
+  "detail": "a line sw=3.0 runs through a pill (173,367 142×17) between t=0.71..0.84 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@173,367|line@206,291,0x109"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Client» (47,275) crossed by a line sw=2.4 near (65,290)",
+  "sig": "Client@47,275|line@65,290,0x101"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Server» (276,275) crossed by a line sw=2.4 near (296,290)",
+  "sig": "Server@276,275|line@296,290,0x101"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«SYN seq=1000» (140,297) crossed by a line sw=3.0 near (139,310)",
+  "sig": "SYN seq=1000@140,297|line@65,303,231x21"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«SYN-ACK seq=2000 ack=1001» (98,329) crossed by a line sw=3.0 near (256,328)",
+  "sig": "SYN-ACK seq=2000 ack=1001@98,329|line@65,324,231x28"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«ACK ack=2001» (141,357) crossed by a line sw=3.0 near (140,358)",
+  "sig": "ACK ack=2001@141,357|line@65,351,231x21"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Client» (48,269) crossed by a line sw=2.4 near (65,284)",
+  "sig": "Client@48,269|line@65,284,0x110"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«… silence … no retransmit u…» (42,341) crossed by a line sw=2.4 near (65,341)",
+  "sig": "… silence … no retransmit u…@42,341|line@65,284,0x110"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Server» (277,269) crossed by a line sw=2.4 near (296,284)",
+  "sig": "Server@277,269|line@296,284,0x110"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«… silence … no retransmit u…» (42,341) crossed by a line sw=2.4 near (296,341)",
+  "sig": "… silence … no retransmit u…@42,341|line@296,284,0x110"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«seq=1000 ✓» (146,287) crossed by a line sw=3.0 near (146,301)",
+  "sig": "seq=1000 ✓@146,287|line@65,297,231x12"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«seq=2000 ✗» (88,309) crossed by a line sw=3.0 near (88,324)",
+  "sig": "seq=2000 ✗@88,309|line@65,322,99x7"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«seq=2000 ⟳» (146,368) crossed by a line sw=3.0 near (146,377)",
+  "sig": "seq=2000 ⟳@146,368|line@65,372,231x13"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«Client» (48,274) crossed by a line sw=2.4 near (65,288)",
+  "sig": "Client@48,274|line@65,288,0x105"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«Server» (277,274) crossed by a line sw=2.4 near (296,288)",
+  "sig": "Server@277,274|line@296,288,0x105"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«Lost — and never retried» (196,331) crossed by a line sw=2.4 near (296,331)",
+  "sig": "Lost — and never retried@196,331|line@296,288,0x105"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 1» (196,290) crossed by a line sw=3.2 near (195,300)",
+  "sig": "datagram 1@196,290|line@65,300,231x0"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 2» (196,311) crossed by a line sw=3.2 near (195,320)",
+  "sig": "datagram 2@196,311|line@65,320,231x0"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 4» (196,352) crossed by a line sw=3.2 near (195,361)",
+  "sig": "datagram 4@196,352|line@65,361,231x0"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 5» (196,372) crossed by a line sw=3.2 near (195,382)",
+  "sig": "datagram 5@196,372|line@65,382,231x0"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«HTTP/1.1 200 OK» (79,258) ∩ «Content-Type: text/html» (79,272) by 110×4 px",
+  "sig": "HTTP/1.1 200 OK@79,258|Content-Type: text/html@79,272"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«200» (48,248) ∩ «success» (48,272) by 39×4 px",
+  "sig": "200@48,248|success@48,272"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«301» (196,248) ∩ «permanent redirect» (196,272) by 39×4 px",
+  "sig": "301@196,248|permanent redirect@196,272"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«404» (48,316) ∩ «not found» (48,339) by 39×4 px",
+  "sig": "404@48,316|not found@48,339"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«500» (196,316) ∩ «server stumbled» (196,339) by 39×4 px",
+  "sig": "500@196,316|server stumbled@196,339"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«client» (53,291) crossed by a line sw=2.4 near (71,307)",
+  "sig": "client@53,291|line@71,307,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«cipher suites» (71,352) crossed by a line sw=2.4 near (71,352)",
+  "sig": "cipher suites@71,352|line@71,307,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«TLS_AES_128_GCM_SHA256 …» (71,369) crossed by a line sw=2.4 near (71,369)",
+  "sig": "TLS_AES_128_GCM_SHA256 …@71,369|line@71,307,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«ephemeral key (ECDHE)» (71,384) crossed by a line sw=2.4 near (71,384)",
+  "sig": "ephemeral key (ECDHE)@71,384|line@71,307,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«server» (270,291) crossed by a line sw=2.4 near (289,307)",
+  "sig": "server@270,291|line@289,307,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«client» (53,291) crossed by a line sw=2.4 near (71,307)",
+  "sig": "client@53,291|line@71,307,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«cipher suites» (71,352) crossed by a line sw=2.4 near (71,352)",
+  "sig": "cipher suites@71,352|line@71,307,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«TLS_AES_128_GCM_SHA256 …» (71,369) crossed by a line sw=2.4 near (71,369)",
+  "sig": "TLS_AES_128_GCM_SHA256 …@71,369|line@71,307,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«ephemeral key (ECDHE)» (71,384) crossed by a line sw=2.4 near (71,384)",
+  "sig": "ephemeral key (ECDHE)@71,384|line@71,307,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«server» (270,291) crossed by a line sw=2.4 near (289,307)",
+  "sig": "server@270,291|line@289,307,0x108"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«A = g^a» (100,373) crossed by a line sw=2.6 near (100,382)",
+  "sig": "A = g^a@100,373|line@71,382,218x0"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«B = g^b» (215,373) crossed by a line sw=2.6 near (215,382)",
+  "sig": "B = g^b@215,373|line@71,382,218x0"
+ },
+ {
+  "id": "vpn",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«the snoop» (37,295) crossed by a path sw=2.0 near (58,296)",
+  "sig": "the snoop@37,295|path@51,280,27x17"
+ },
+ {
+  "id": "vpn",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the snoop» (37,295) crossed by a path sw=2.0 near (58,296)",
+  "sig": "the snoop@37,295|path@51,280,27x17"
+ },
+ {
+  "id": "vpn",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«VPN gateway» (186,356) crossed by a line sw=1.8 near (199,356)",
+  "sig": "VPN gateway@186,356|line@199,272,0x141"
+ },
+ {
+  "id": "vpn",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«the reply returns wrapped» (89,403) crossed by a line sw=1.8 near (199,404)",
+  "sig": "the reply returns wrapped@89,403|line@199,272,0x141"
+ }
+]

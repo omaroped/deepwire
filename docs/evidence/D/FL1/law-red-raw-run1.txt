@@ -1,0 +1,279 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through FIRES
+  · ar@1440 ip-address: done
+  RED dns s2 ar@1440: 1 — «استعلام تِكراري» (811,457) crossed by a path sw=2.0 near (889,479)
+  RED dns s3 ar@1440: 2 — «الجذر يُحيل، والخادم المرجع…» (584,759) crossed by a line sw=1.5 near (720,774)
+  RED dns s4 ar@1440: 2 — «93.184.216.34» (630,554) crossed by a path sw=2.0 near (742,565)
+  · ar@1440 dns: done
+  RED ports s0 ar@1440: 1 — «جهازكم» (780,504) crossed by a path sw=1.6 near (810,532)
+  RED ports s1 ar@1440: 1 — «جهازكم» (780,504) crossed by a path sw=1.6 near (810,532)
+  · ar@1440 ports: done
+  RED mac-address s4 ar@1440: 1 — a path sw=2.0 runs through a pill (619,525 382×45) between t=0.21..0.45 — break the stroke behind the pill (dns-s4 class)
+  · ar@1440 mac-address: done
+  · ar@1440 packets: done
+  RED nat s3 ar@1440: 1 — «192.168.1.10:51034» (526,396) crossed by a path sw=2.4 near (526,406)
+  · ar@1440 nat: done
+  RED dhcp s2 ar@1440: 7 — «DISCOVER» (668,333) crossed by a path sw=1.6 near (729,355)
+  RED dhcp s4 ar@1440: 1 — «DHCP» (1009,416) crossed by a line sw=1.4 near (1034,418)
+  · ar@1440 dhcp: done
+  RED osi s0 ar@1440: 1 — «وظيفة واحدة لكل طابق» (653,758) crossed by a line sw=1.5 near (720,774)
+  RED osi s1 ar@1440: 1 — «وظيفة واحدة لكل طابق» (653,758) crossed by a line sw=1.5 near (720,774)
+  · ar@1440 osi: done
+  RED subnetting s0 ar@1440: 2 — «.16» (869,594) crossed by a circle sw=2.0 near (872,596)
+  RED subnetting s1 ar@1440: 2 — «.16» (869,594) crossed by a circle sw=2.0 near (872,596)
+  · ar@1440 subnetting: done
+  RED router-switch s0 ar@1440: 1 — «المبدِّل» (688,581) crossed by a path sw=1.4 near (720,609)
+  RED router-switch s1 ar@1440: 1 — «المبدِّل» (688,581) crossed by a path sw=1.4 near (720,609)
+  RED router-switch s2 ar@1440: 1 — «المبدِّل» (490,575) crossed by a path sw=1.3 near (518,602)
+  RED router-switch s3 ar@1440: 2 — «رسالة بث» (551,435) crossed by a path sw=1.3 near (574,435)
+  · ar@1440 router-switch: done
+  RED tcp-udp s2 ar@1440: 7 — «العميل» (430,360) crossed by a line sw=1.6 near (451,368)
+  RED tcp-udp s3 ar@1440: 4 — «العميل» (385,349) crossed by a line sw=1.6 near (406,356)
+  RED tcp-udp s4 ar@1440: 8 — «العميل» (385,349) crossed by a line sw=1.6 near (406,356)
+  · ar@1440 tcp-udp: done
+  RED http-https s3 ar@1440: 2 — «articles/7» (539,389) crossed by a path sw=2.4 near (554,406)
+  · ar@1440 http-https: done
+  RED tls s0 ar@1440: 2 — «العميل» (346,403) crossed by a line sw=1.3 near (372,406)
+  RED tls s1 ar@1440: 2 — «العميل» (346,403) crossed by a line sw=1.3 near (372,406)
+  RED tls s2 ar@1440: 4 — «العميل» (346,403) crossed by a line sw=1.3 near (372,406)
+  RED tls s3 ar@1440: 1 — a path sw=2.0 runs through a pill (741,443 71×29) between t=0.25..0.40 — break the stroke behind the pill (dns-s4 class)
+  · ar@1440 tls: done
+  RED firewall s2 ar@1440: 1 — «أول تطابق يحسم» (881,478) crossed by a path sw=2.4 near (894,489)
+  · ar@1440 firewall: done
+  RED vpn s0 ar@1440: 2 — a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)
+  RED vpn s1 ar@1440: 2 — a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)
+  · ar@1440 vpn: done
+  · en@1440 ip-address: done
+  RED dns s2 en@1440: 1 — «Recursive query» (797,457) crossed by a path sw=2.0 near (895,477)
+  RED dns s3 en@1440: 3 — «The root refers; the author…» (538,759) crossed by a line sw=1.5 near (720,774)
+  RED dns s4 en@1440: 2 — «93.184.216.34» (630,554) crossed by a path sw=2.0 near (742,565)
+  · en@1440 dns: done
+  RED ports s0 en@1440: 4 — «each one addressed to a dif…» (278,386) crossed by a path sw=2.0 near (489,404)
+  RED ports s1 en@1440: 4 — «each one addressed to a dif…» (278,386) crossed by a path sw=2.0 near (489,404)
+  · en@1440 ports: done
+  RED mac-address s4 en@1440: 1 — a path sw=2.0 runs through a pill (619,525 382×45) between t=0.21..0.45 — break the stroke behind the pill (dns-s4 class)
+  · en@1440 mac-address: done
+  · en@1440 packets: done
+  RED nat s3 en@1440: 1 — «192.168.1.10:51034» (526,396) crossed by a path sw=2.4 near (526,406)
+  · en@1440 nat: done
+  RED dhcp s2 en@1440: 7 — «DISCOVER» (668,333) crossed by a path sw=1.6 near (729,355)
+  RED dhcp s4 en@1440: 1 — «DHCP» (1009,416) crossed by a line sw=1.4 near (1034,418)
+  · en@1440 dhcp: done
+  RED osi s0 en@1440: 1 — «one function per floor» (646,758) crossed by a line sw=1.5 near (720,774)
+  RED osi s1 en@1440: 1 — «one function per floor» (646,758) crossed by a line sw=1.5 near (720,774)
+  · en@1440 osi: done
+  RED subnetting s0 en@1440: 3 — «.16» (869,594) crossed by a circle sw=2.0 near (872,596)
+  RED subnetting s1 en@1440: 3 — «.16» (869,594) crossed by a circle sw=2.0 near (872,596)
+  RED subnetting s3 en@1440: 1 — «4 × 64 = 256 — the original…» (545,517) crossed by a path sw=2.4 near (894,529)
+  · en@1440 subnetting: done
+  RED router-switch s0 en@1440: 1 — «Switch» (684,581) crossed by a path sw=1.4 near (720,609)
+  RED router-switch s1 en@1440: 1 — «Switch» (684,581) crossed by a path sw=1.4 near (720,609)
+  RED router-switch s2 en@1440: 1 — «Switch» (486,575) crossed by a path sw=1.3 near (518,602)
+  RED router-switch s3 en@1440: 2 — «a broadcast message» (512,435) crossed by a path sw=1.3 near (574,435)
+  · en@1440 router-switch: done
+  RED tcp-udp s2 en@1440: 7 — «Client» (430,360) crossed by a line sw=1.6 near (451,368)
+  RED tcp-udp s3 en@1440: 4 — «Client» (385,349) crossed by a line sw=1.6 near (406,356)
+  RED tcp-udp s4 en@1440: 8 — «Client» (385,349) crossed by a line sw=1.6 near (406,356)
+  · en@1440 tcp-udp: done
+  RED http-https s3 en@1440: 2 — «articles/7» (539,389) crossed by a path sw=2.4 near (554,406)
+  · en@1440 http-https: done
+  RED tls s0 en@1440: 2 — «client» (347,403) crossed by a line sw=1.3 near (372,406)
+  RED tls s1 en@1440: 2 — «client» (347,403) crossed by a line sw=1.3 near (372,406)
+  RED tls s2 en@1440: 4 — «client» (347,403) crossed by a line sw=1.3 near (372,406)
+  RED tls s3 en@1440: 1 — a path sw=2.0 runs through a pill (741,443 71×29) between t=0.25..0.40 — break the stroke behind the pill (dns-s4 class)
+  · en@1440 tls: done
+  RED firewall s2 en@1440: 1 — «the first match decides» (855,478) crossed by a path sw=2.4 near (894,489)
+  RED firewall s4 en@1440: 1 — «stopped at the threshold» (648,658) crossed by a path sw=2.4 near (790,664)
+  · en@1440 firewall: done
+  RED vpn s0 en@1440: 2 — a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)
+  RED vpn s1 en@1440: 2 — a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)
+  · en@1440 vpn: done
+  RED ip-address s3 ar@390: 2 — «64» (165,285) rides a pill at (170,266) by 11×2 px
+  · ar@390 ip-address: done
+  · ar@390 dns: done
+  RED ports s0 ar@390: 3 — «جهازكم» (268,309) crossed by a line sw=2.0 near (280,309)
+  RED ports s1 ar@390: 3 — «جهازكم» (268,309) crossed by a line sw=2.0 near (280,309)
+  · ar@390 ports: done
+  RED mac-address s4 ar@390: 2 — «الهاتف» (199,329) crossed by a path sw=2.4 near (232,329)
+  · ar@390 mac-address: done
+  RED packets s2 ar@390: 2 — «192.168.1.10» (49,326) ∩ «الوجهة» (49,341) by 33×3 px
+  · ar@390 packets: done
+  RED nat s0 ar@390: 1 — no rendered 960×540 stage svg on the page
+  RED nat s1 ar@390: 1 — no rendered 960×540 stage svg on the page
+  RED nat s2 ar@390: 1 — no rendered 960×540 stage svg on the page
+  RED nat s3 ar@390: 1 — no rendered 960×540 stage svg on the page
+  RED nat s4 ar@390: 1 — no rendered 960×540 stage svg on the page
+  · ar@390 nat: done
+  RED dhcp s2 ar@390: 3 — «DISCOVER» (167,250) crossed by a path sw=1.8 near (192,268)
+  RED dhcp s3 ar@390: 5 — «باقة العرض (Offer)» (144,322) ∩ «العنوان: ⁦192.168.1.50⁩» (175,337) by 71×2 px
+  RED dhcp s4 ar@390: 3 — «DHCP» (54,296) crossed by a line sw=1.6 near (72,301)
+  · ar@390 dhcp: done
+  · ar@390 osi: done
+  RED subnetting s0 ar@390: 5 — «.11» (168,317) crossed by a circle sw=2.0 near (179,334)
+  RED subnetting s1 ar@390: 5 — «.11» (168,317) crossed by a circle sw=2.0 near (179,334)
+  RED subnetting s4 ar@390: 4 — «محجوز» (101,350) ∩ «192.168.1.0» (81,365) by 36×3 px
+  · ar@390 subnetting: done
+  RED router-switch s0 ar@390: 2 — «إطار إلى MAC الهاتف» (144,304) crossed by a path sw=1.6 near (148,304)
+  RED router-switch s1 ar@390: 2 — «إطار إلى MAC الهاتف» (144,304) crossed by a path sw=1.6 near (148,304)
+  RED router-switch s3 ar@390: 7 — «رسالة بث» (91,329) crossed by a path sw=1.5 near (91,343)
+  · ar@390 router-switch: done
+  RED tcp-udp s2 ar@390: 5 — «العميل» (49,283) crossed by a line sw=2.4 near (68,300)
+  RED tcp-udp s3 ar@390: 5 — «العميل» (51,276) crossed by a line sw=2.4 near (68,293)
+  RED tcp-udp s4 ar@390: 7 — «العميل» (51,281) crossed by a line sw=2.4 near (68,297)
+  · ar@390 tcp-udp: done
+  RED http-https s0 ar@390: 2 — «Host: example.com» (91,366) ∩ «User-Agent: Firefox» (91,381) by 113×3 px
+  RED http-https s1 ar@390: 2 — «Host: example.com» (91,366) ∩ «User-Agent: Firefox» (91,381) by 113×3 px
+  RED http-https s2 ar@390: 1 — «HTTP/1.1 200 OK» (84,263) ∩ «Content-Type: text/html» (84,278) by 125×5 px
+  RED http-https s3 ar@390: 1 — «أفعال الطلب —» (157,234) ∩ «كل فعل تصرف مختلف على المور…» (100,249) by 76×3 px
+  RED http-https s4 ar@390: 4 — «200» (51,254) ∩ «نجاح» (51,278) by 24×4 px
+  · ar@390 http-https: done
+  RED tls s0 ar@390: 5 — «العميل» (56,277) crossed by a line sw=2.4 near (75,294)
+  RED tls s1 ar@390: 5 — «العميل» (56,277) crossed by a line sw=2.4 near (75,294)
+  RED tls s3 ar@390: 2 — «A = g^a» (109,367) crossed by a line sw=2.6 near (109,377)
+  · ar@390 tls: done
+  · ar@390 firewall: done
+  RED vpn s0 ar@390: 1 — «المتلصص» (44,281) crossed by a path sw=2.0 near (59,281)
+  RED vpn s1 ar@390: 1 — «المتلصص» (44,281) crossed by a path sw=2.0 near (59,281)
+  · ar@390 vpn: done
+  RED ip-address s3 en@390: 2 — «64» (165,277) rides a pill at (170,259) by 11×2 px
+  · en@390 ip-address: done
+  · en@390 dns: done
+  RED ports s0 en@390: 3 — «your device» (202,306) crossed by a line sw=2.0 near (231,306)
+  RED ports s1 en@390: 3 — «your device» (202,306) crossed by a line sw=2.0 near (231,306)
+  · en@390 ports: done
+  RED mac-address s4 en@390: 3 — «switch» (47,304) crossed by a path sw=2.4 near (89,304)
+  · en@390 mac-address: done
+  RED packets s2 en@390: 2 — «192.168.1.10» (49,323) ∩ «Destination» (49,338) by 66×3 px
+  · en@390 packets: done
+  RED nat s0 en@390: 1 — no rendered 960×540 stage svg on the page
+  RED nat s1 en@390: 1 — no rendered 960×540 stage svg on the page
+  RED nat s2 en@390: 1 — no rendered 960×540 stage svg on the page
+  RED nat s3 en@390: 1 — no rendered 960×540 stage svg on the page
+  RED nat s4 en@390: 1 — no rendered 960×540 stage svg on the page
+  · en@390 nat: done
+  RED dhcp s2 en@390: 4 — «DISCOVER» (160,268) crossed by a path sw=1.8 near (198,286)
+  RED dhcp s3 en@390: 5 — «the Offer bundle» (145,340) ∩ «Address: 192.168.1.50» (89,356) by 84×2 px
+  RED dhcp s4 en@390: 3 — «DHCP» (301,315) crossed by a line sw=1.6 near (318,319)
+  · en@390 dhcp: done
+  · en@390 osi: done
+  RED subnetting s0 en@390: 6 — «.11» (168,314) crossed by a circle sw=2.0 near (179,331)
+  RED subnetting s1 en@390: 6 — «.11» (168,314) crossed by a circle sw=2.0 near (179,331)
+  RED subnetting s4 en@390: 4 — «reserved» (93,346) ∩ «192.168.1.0» (81,362) by 53×3 px
+  · en@390 subnetting: done
+  RED router-switch s0 en@390: 2 — «a frame to the phone's MAC» (116,297) crossed by a path sw=1.6 near (148,297)
+  RED router-switch s1 en@390: 2 — «a frame to the phone's MAC» (116,297) crossed by a path sw=1.6 near (148,297)
+  RED router-switch s3 en@390: 8 — «a broadcast message» (52,322) crossed by a path sw=1.5 near (74,322)
+  · en@390 router-switch: done
+  RED tcp-udp s2 en@390: 5 — «Client» (49,280) crossed by a line sw=2.4 near (68,296)
+  RED tcp-udp s3 en@390: 7 — «Client» (50,273) crossed by a line sw=2.4 near (68,289)
+  RED tcp-udp s4 en@390: 7 — «Client» (50,277) crossed by a line sw=2.4 near (68,294)
+  · en@390 tcp-udp: done
+  RED http-https s0 en@390: 2 — «Host: example.com» (91,363) ∩ «User-Agent: Firefox» (91,377) by 113×3 px
+  RED http-https s1 en@390: 2 — «Host: example.com» (91,363) ∩ «User-Agent: Firefox» (91,377) by 113×3 px
+  RED http-https s2 en@390: 1 — «HTTP/1.1 200 OK» (84,260) ∩ «Content-Type: text/html» (84,275) by 125×5 px
+  RED http-https s3 en@390: 1 — «the request verbs —» (138,231) ∩ «each a different action on …» (67,246) by 115×3 px
+  RED http-https s4 en@390: 4 — «200» (51,250) ∩ «success» (51,275) by 42×4 px
+  · en@390 http-https: done
+  RED tls s0 en@390: 5 — «client» (57,296) crossed by a line sw=2.4 near (75,312)
+  RED tls s1 en@390: 5 — «client» (57,296) crossed by a line sw=2.4 near (75,312)
+  RED tls s3 en@390: 2 — «A = g^a» (109,385) crossed by a line sw=2.6 near (109,395)
+  · en@390 tls: done
+  · en@390 firewall: done
+  RED vpn s0 en@390: 1 — «the snoop» (40,299) crossed by a path sw=2.0 near (59,299)
+  RED vpn s1 en@390: 1 — «the snoop» (40,299) crossed by a path sw=2.0 near (59,299)
+  RED vpn s4 en@390: 2 — «VPN gateway» (204,365) crossed by a line sw=1.8 near (216,366)
+  · en@390 vpn: done
+  RED ip-address s3 ar@360: 2 — «64» (152,282) rides a pill at (158,265) by 11×2 px
+  · ar@360 ip-address: done
+  RED dns s4 ar@360: 1 — «سجل نوع A» (153,376) ∩ «example.com → 93.184.216.34» (75,390) by 54×2 px
+  · ar@360 dns: done
+  · ar@360 ports: done
+  RED mac-address s4 ar@360: 1 — «الهاتف» (184,321) crossed by a path sw=3.4 near (214,321)
+  · ar@360 mac-address: done
+  · ar@360 packets: done
+  RED nat s0 ar@360: 1 — no rendered 960×540 stage svg on the page
+  RED nat s1 ar@360: 1 — no rendered 960×540 stage svg on the page
+  RED nat s2 ar@360: 1 — no rendered 960×540 stage svg on the page
+  RED nat s3 ar@360: 1 — no rendered 960×540 stage svg on the page
+  RED nat s4 ar@360: 1 — no rendered 960×540 stage svg on the page
+  · ar@360 nat: done
+  RED dhcp s2 ar@360: 3 — «DISCOVER» (154,274) crossed by a path sw=1.8 near (174,289)
+  RED dhcp s3 ar@360: 4 — «العنوان: ⁦192.168.1.50⁩» (162,354) ∩ «القناع: ⁦255.255.255.0⁩» (161,367) by 115×2 px
+  RED dhcp s4 ar@360: 3 — «DHCP» (51,317) crossed by a line sw=1.6 near (68,320)
+  · ar@360 dhcp: done
+  · ar@360 osi: done
+  RED subnetting s0 ar@360: 4 — «.11» (156,310) crossed by a circle sw=2.0 near (166,325)
+  RED subnetting s1 ar@360: 4 — «.11» (156,310) crossed by a circle sw=2.0 near (166,325)
+  · ar@360 subnetting: done
+  RED router-switch s0 ar@360: 2 — «إطار إلى MAC الهاتف» (134,300) crossed by a path sw=1.6 near (137,300)
+  RED router-switch s1 ar@360: 2 — «إطار إلى MAC الهاتف» (134,300) crossed by a path sw=1.6 near (137,300)
+  RED router-switch s3 ar@360: 7 — «رسالة بث» (86,323) crossed by a path sw=1.5 near (86,336)
+  · ar@360 router-switch: done
+  RED tcp-udp s2 ar@360: 5 — «العميل» (47,278) crossed by a line sw=2.4 near (65,293)
+  RED tcp-udp s3 ar@360: 5 — «العميل» (49,272) crossed by a line sw=2.4 near (65,287)
+  RED tcp-udp s4 ar@360: 7 — «العميل» (49,277) crossed by a line sw=2.4 near (65,292)
+  · ar@360 tcp-udp: done
+  RED http-https s2 ar@360: 1 — «HTTP/1.1 200 OK» (79,261) ∩ «Content-Type: text/html» (79,275) by 110×4 px
+  RED http-https s4 ar@360: 4 — «200» (48,252) ∩ «نجاح» (48,275) by 21×4 px
+  · ar@360 http-https: done
+  RED tls s0 ar@360: 5 — «العميل» (53,273) crossed by a line sw=2.4 near (71,288)
+  RED tls s1 ar@360: 5 — «العميل» (53,273) crossed by a line sw=2.4 near (71,288)
+  RED tls s3 ar@360: 2 — «A = g^a» (100,355) crossed by a line sw=2.6 near (100,364)
+  · ar@360 tls: done
+  · ar@360 firewall: done
+  RED vpn s0 ar@360: 1 — «المتلصص» (42,303) crossed by a path sw=2.0 near (58,303)
+  RED vpn s1 ar@360: 1 — «المتلصص» (42,303) crossed by a path sw=2.0 near (58,303)
+  · ar@360 vpn: done
+  RED ip-address s3 en@360: 2 — «64» (152,275) rides a pill at (158,258) by 11×2 px
+  · en@360 ip-address: done
+  · en@360 dns: done
+  · en@360 ports: done
+  RED mac-address s4 en@360: 2 — «switch» (46,298) crossed by a path sw=3.4 near (84,297)
+  · en@360 mac-address: done
+  · en@360 packets: done
+  RED nat s0 en@360: 1 — no rendered 960×540 stage svg on the page
+  RED nat s1 en@360: 1 — no rendered 960×540 stage svg on the page
+  RED nat s2 en@360: 1 — no rendered 960×540 stage svg on the page
+  RED nat s3 en@360: 1 — no rendered 960×540 stage svg on the page
+  RED nat s4 en@360: 1 — no rendered 960×540 stage svg on the page
+  · en@360 nat: done
+  RED dhcp s2 en@360: 4 — «DISCOVER» (148,267) crossed by a path sw=1.8 near (186,282)
+  RED dhcp s3 en@360: 4 — «Address: 192.168.1.50» (83,347) ∩ «Mask: 255.255.255.0» (83,360) by 119×2 px
+  RED dhcp s4 en@360: 3 — «DHCP» (276,310) crossed by a line sw=1.6 near (292,313)
+  · en@360 dhcp: done
+  · en@360 osi: done
+  RED subnetting s0 en@360: 5 — «.11» (156,307) crossed by a circle sw=2.0 near (166,322)
+  RED subnetting s1 en@360: 5 — «.11» (156,307) crossed by a circle sw=2.0 near (166,322)
+  · en@360 subnetting: done
+  RED router-switch s0 en@360: 2 — «a frame to the phone's MAC» (105,293) crossed by a path sw=1.6 near (137,293)
+  RED router-switch s1 en@360: 2 — «a frame to the phone's MAC» (105,293) crossed by a path sw=1.6 near (137,293)
+  RED router-switch s3 en@360: 8 — «a broadcast message» (50,316) crossed by a path sw=1.5 near (71,316)
+  · en@360 router-switch: done
+  RED tcp-udp s2 en@360: 5 — «Client» (47,275) crossed by a line sw=2.4 near (65,290)
+  RED tcp-udp s3 en@360: 7 — «Client» (48,269) crossed by a line sw=2.4 near (65,284)
+  RED tcp-udp s4 en@360: 7 — «Client» (48,274) crossed by a line sw=2.4 near (65,288)
+  · en@360 tcp-udp: done
+  RED http-https s2 en@360: 1 — «HTTP/1.1 200 OK» (79,258) ∩ «Content-Type: text/html» (79,272) by 110×4 px
+  RED http-https s4 en@360: 4 — «200» (48,248) ∩ «success» (48,272) by 39×4 px
+  · en@360 http-https: done
+  RED tls s0 en@360: 5 — «client» (53,291) crossed by a line sw=2.4 near (71,307)
+  RED tls s1 en@360: 5 — «client» (53,291) crossed by a line sw=2.4 near (71,307)
+  RED tls s3 en@360: 2 — «A = g^a» (100,373) crossed by a line sw=2.6 near (100,382)
+  · en@360 tls: done
+  · en@360 firewall: done
+  RED vpn s0 en@360: 1 — «the snoop» (37,295) crossed by a path sw=2.0 near (58,296)
+  RED vpn s1 en@360: 1 — «the snoop» (37,295) crossed by a path sw=2.0 near (58,296)
+  RED vpn s4 en@360: 2 — «VPN gateway» (186,356) crossed by a line sw=1.8 near (199,356)
+  · en@360 vpn: done
+  label-crosses-line: 337
+  label-crosses-label: 63
+  line-through-pill: 62
+  stage-missing: 20
+  label-crosses-pill: 8
+net-label-crossing: 15 concepts × 5 steps × 1440/390/360 px × ar+en — 490 finding row(s) across 15 concepts (worst: tcp-udp = 110) — 80 birth frame(s) in /tmp/dw-fl1-shots-0klybc
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim

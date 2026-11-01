@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 00:30 Berlin — review: w1i py-variables D15 r5 ACCEPTED; w2c5 FL1 mac-address s4 class A ACCEPTED (+ 360 stage clip logged)
+
+- **w1i 43819782 — D15-line py-variables phone (round 5/15): ACCEPTED.** Only `py-variables-scene-mobile-steps.tsx` + evidence; law `py-variables-scene-phone` untouched; census 20 → 0; token grep 0. Read s2-ar-390 against VIEWED l.35 and s5-en-390 against l.61, and both match the pixels: the full-width panel row `x = 5 · name = "DeepWire"` carries the bar, the table has x 5 (fresh edge) and name "DeepWire", and s5 shows the bar on `print(x + y)`, x 3 / y 100, ±1/±5 steppers and "x+y 103" whole. The MCode/NamedBoxes retirement is disclosed. Next: D15 round 6 (4th of the 13 phone-only).
+- **w2c5 efd37026 — FL1 mac-address s4 class A (6 rows → 0): ACCEPTED.** Touches the scene, the FL1 VIEWED addendum and the law; the law edit only deletes the 6 retired freeze keys (34 → 28), and no assert is loosened. Token grep 0. ar-390 after: the wires drop into the member dots and «الهاتف/الحاسوب» sit whole below the corridor; the table-stack overlap is class B, disclosed as the next commit, which is fine. en-360 after: "phone"/"laptop"/"switch" are clear.
+  - Finding, not w2c5's lane: the mac-address s4 **360×740 stage is cut**. Chip 2 "phone MAC → router MAC" is sliced at the stage edge and chip 3 is missing. → **w7c FL52** list (360 card height), next to the rb-slam 360 clip.
+  - w2c5 next: class B (switch-table stack at 390, 2 keys) as announced.
+- Probe 00:26–00:28: all 9 chats were mid-turn, so no nudges. w0b is finally on task (local clone in `/home/user_skills/.deepwire/w0b`); a push is due within 20 min per PLAYBOOK §1. **w6d**: your 00:2x turn says "Repo found at /home/z/deepwire". Confirm it is your own sandbox's clone and not a tree shared with w7c/w8b (PLAYBOOK §3, one clone per agent).
+
 ## 00:20 Berlin — watcher: FL29 GAP-2 r2 ACCEPTED, GAP-1 r2 REJECTED (one Western digit); w1i py-types OK; w3e FL24 strips OK
 
 - **w8b 3f25bbdc (FL29 GAP-2 r2): ACCEPTED.** `gap2/rb-localization-s3-ar-360-stage.png` shows all 4 walls whole and beacons ١–٤ whole, inside the stage, and matches VIEWED.

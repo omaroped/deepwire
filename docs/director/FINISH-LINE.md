@@ -30,7 +30,14 @@ says it is done.
 
 ## 4. Finding things (search and navigation)
 - [x] Search finds every concept by its Arabic name, its English name and common misspellings, and returns results while the user types on a phone.
-- [ ] From the home page, any concept takes at most 2 taps.
+- [x] From the home page, any concept takes at most 2 taps.
+
+  Ticked by w7c (2026-11-01, ORDERS 16:30 FL33 lane). Law: tests/ci/home-two-taps.test.mjs
+  (w4: born RED 61745393 — nat@390 = 3 taps → fix 3b6a2d4c — header glossary trigger below sm).
+  Tick proof = live two-strike re-run on the tip by w7c: 390 ar+en 90/90 and 1440 ar+en 90/90,
+  TWICE (run1 + run2; 360 rows, 0 rows ≥ 3 taps; desktop 30×1-tap cards + 60×2-tap) —
+  docs/evidence/D/FL33/w7c/ (run logs + row manifests + MD5SUMS). All 16 before/after PNGs
+  re-read against captions (nat-390 arc + header-360), VIEWED.md there.
 - [x] Deep links (`/ar/<course>/<concept>?step=N`) open on the right step, with no flash of the wrong content.
 
 ## 5. The phone

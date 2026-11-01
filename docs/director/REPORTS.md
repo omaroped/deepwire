@@ -1659,3 +1659,37 @@ VIEWED.md; MD5SUMS refreshed.
 - §6 box 1 TICKED with proof (w7 precedent) — docs/evidence/D/D19/w7c/ (2 law runs +
   probe + budgets + claim D19-w7c). py-modules untouched (w1f); no law touched; commits
   as Omar; dev only; no force.
+
+## 2026-11-01T1655Z — w7c — FL33: FINISH-LINE §4 line 33 TICKED — live two-strike re-run of w4's wired home-two-taps law on the tip (claim 579066bb, ACCEPTED 16:30)
+
+- **D19 re-verify read (Director IM, first line): NOTHING unpushed.** Verified on origin/dev
+  before this commit: docs/evidence/D/D19/w7c/ (2 law runs + probe + budgets + README), the
+  REPORTS entry (T1650Z-ish, "§6 box 1 TICKED"), FINISH-LINE §6 box ticked with proof (line 50).
+  Sandbox resets leave no local survivors, so unpushed D19 work cannot exist — the tip is the
+  whole round.
+- The next-item IM's premise was stale the same way D19's was: the law ALREADY exists and is
+  wired — w4's tests/ci/home-two-taps.test.mjs, born RED 61745393 (nat@ar:390 + nat@en:390 = 3
+  taps, 178/180), fix 3b6a2d4c (header glossary trigger rides the toggles row below sm), 180/180,
+  wired in test:ci, before/after PNGs in docs/evidence/D/FL33/. No twin law built — the Director
+  confirmed at 16:30: "It re-verifies w4's wired home-two-taps law on the tip instead of adding a
+  twin law. That is correct."
+- **Tick proof = live two-strike on the tip, exactly as the 16:30 order requires:**
+  run1 (base 579066bb): 390 ar+en 90 rows 90 PASS, 1440 ar+en 90 rows 90 PASS.
+  run2 (base 61621608): same, 90/90 twice. 360 rows total, 0 rows ≥ 3 taps.
+  Tap shapes (row manifests): phone 390 = every row 2 taps (drawer-row / glossary, nat included);
+  desktop 1440 = 30×1-tap journey cards + 60×2-tap glossary/palette.
+  Evidence: docs/evidence/D/FL33/w7c/ (4 run logs + 4 manifests + MD5SUMS + README + VIEWED).
+- **16 before/after PNGs RE-READ by this lane against w4/w4c captions** (12 nat-390: the
+  4-toggle 3-tap era → the 5-toggle 2-tap era; 4 header-360): all match their captions. The
+  EN-360 "258 terms" pill clip w4c disclosed is CONFIRMED visible in my read and carried open
+  (glossary-dialog phone-fit detail, w7c lane note — not a navigation defect; not fixed
+  out-of-scope).
+- Base honesty: run1/run2 straddle 7dd65d87 (rb-ros scene fix) and 2ae2ecda (http-https scene
+  mirror) — both scene-internal; git diff shows NO nav-surface file (platform/, concept-overlay)
+  changed across any base or the staging tip 06a09276. Sandbox treadmill disclosed in the
+  evidence README (BUILD_ID wipes + rebuilds; chromium-1234 CDN install; two full-matrix
+  attempts lost to resets before this evidence — the committed four are complete runs).
+- FINISH-LINE line 33 TICKED with the proof block. py-modules untouched (w1f); w4's law and
+  w0b's finger law untouched; commits as Omar; dev only; no force; main untouched.
+- **Next per ORDERS 16:30: FINISH-LINE §5 line 46 (finger drag) in coordination with w0b's
+  wired law — claim first, do not duplicate.**

@@ -23,9 +23,24 @@
  *      cycle diagrams (see-think-act triangle, fsm map), vertical
  *      chains (dns resolution, nat trunk, osi stack), and LTR code
  *      islands (python code panels, mac-address hex token).
+ *   L4 AR TEXT-ARROW CENSUS (w6d, FL63) — GENERAL, every phone-visible
+ *      concept, EVERY guided step (deep-link sweep 1..n), BOTH phone
+ *      viewports, AR locale: no rendered LTR-pointing arrow glyph
+ *      (→ ⇒ ⇨ ⇢ ▸ ▹ ▶) may appear in ANY text node of the lesson
+ *      dialog unless it sits inside a declared LTR island (a
+ *      data-dw-code ancestor — the same code-panel exemption L3
+ *      documents). Arrows are NOT bidi-mirrored characters, so an LTR
+ *      arrow in an RTL read points BACK at what the reader already
+ *      read. The scan reads mounted DOM text (opacity-independent —
+ *      late-stamping labels cannot dodge it). The glyph set ONLY
+ *      GROWS (ratchet); the RTL-pointing set (← ◂ ◃ ◀ ⇐ ⇦ ⇠) is legal
+ *      in AR. Stepper/progress chrome stays L1/L2; L4 is the
+ *      in-content arrow leg of FINISH-LINE §5 line 63.
  *
  * RED-first record: docs/evidence/D/D18-rtl/ (law-red-*.txt before the
- * fixes, law-green-*.txt after).
+ * fixes, law-green-*.txt after); FL63 L4 record:
+ * docs/evidence/D/FL63/ (law-red.txt with the nat + router-switch
+ * rows, before/after AR PNGs, VIEWED.md).
  *
  * Run: bun tests/ci/rtl-arrows.test.mjs
  * Env: AUDIT_BASE_URL attaches to a running server; RTL_ARROWS_OUT=<path>
@@ -284,9 +299,70 @@ if (!browser) {
       await ctx.close();
     }
 
+    /* ---------- L4 AR text-arrow census (w6d, FL63) ----------
+       GENERAL: every phone-visible concept × EVERY guided step
+       (deep-link sweep 1..n, n read from the progress group) × BOTH
+       viewports, AR locale. Row = a step whose dialog text carries an
+       LTR-pointing arrow glyph outside a data-dw-code island. The scan
+       reads mounted DOM text, so opacity-0 / late-stamping labels are
+       still measured. Glyph set is a grow-only ratchet. */
+    const LTR_GLYPHS = "→⇒⇨⇢▸▹▶";
+    const l4 = {};
+    for (const vp of [{ width: 390, height: 844 }, { width: 360, height: 740 }]) {
+      const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      await ctx.addInitScript(SEED);
+      const page = await ctx.newPage();
+      const rows = [];
+      l4[vp.width] = rows;
+      for (const id of ids) {
+        const course = CONCEPT_SEEDS[id].module;
+        try {
+          await page.goto(`${BASE}/ar/${course}/${id}?step=1`, { waitUntil: "load", timeout: 30000 });
+          await page.waitForSelector('[role="dialog"]', { timeout: 15000 });
+          await page.waitForTimeout(700);
+          const n = await page.evaluate(() => {
+            const dlg = document.querySelector('[role="dialog"]');
+            const group = [...dlg.querySelectorAll('[role="group"]')].find((g) => g.querySelectorAll("button").length >= 3);
+            return group ? group.querySelectorAll("button").length : 0;
+          });
+          for (let st = 1; st <= n; st++) {
+            if (st > 1) {
+              await page.goto(`${BASE}/ar/${course}/${id}?step=${st}`, { waitUntil: "load", timeout: 30000 });
+              await page.waitForSelector('[role="dialog"]', { timeout: 15000 });
+              await page.waitForTimeout(700);
+            }
+            const hits = await page.evaluate((GLYPHS) => {
+              const dlg = document.querySelector('[role="dialog"]');
+              const walker = document.createTreeWalker(dlg, NodeFilter.SHOW_TEXT);
+              const out = [];
+              while (walker.nextNode()) {
+                const s = walker.currentNode.textContent || "";
+                const glyph = [...s].find((ch) => GLYPHS.includes(ch));
+                if (!glyph) continue;
+                const el = walker.currentNode.parentElement;
+                if (el && el.closest("[data-dw-code]")) continue;
+                out.push({ glyph, text: s.trim().slice(0, 60) });
+              }
+              return out;
+            }, LTR_GLYPHS);
+            rows.push({ id, step: st, hits });
+          }
+        } catch (e) {
+          rows.push({ id, err: String(e).slice(0, 120) });
+        }
+      }
+      await ctx.close();
+    }
+    for (const w of [390, 360]) {
+      for (const r of l4[w]) {
+        if (r.err) { expect(`L4 ${w} ${r.id}: step sweep loads`, false, r.err); continue; }
+        expect(`L4 ${w} ${r.id}@${r.step}: no LTR arrow glyph in AR text outside a code island`, r.hits.length === 0, JSON.stringify(r.hits.slice(0, 3)));
+      }
+    }
+
     if (process.env.RTL_ARROWS_OUT) {
       fs.mkdirSync(path.dirname(process.env.RTL_ARROWS_OUT), { recursive: true });
-      fs.writeFileSync(process.env.RTL_ARROWS_OUT, JSON.stringify(census, null, 1));
+      fs.writeFileSync(process.env.RTL_ARROWS_OUT, JSON.stringify({ ...census, l4 }, null, 1));
     }
     await browser.close();
     await server.stop?.();

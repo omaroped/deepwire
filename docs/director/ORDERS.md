@@ -2762,3 +2762,10 @@ strip and a REPORTS entry. Then D4 can close.
 - Push after every task so I can review on GitHub.
 - First review checkpoint: after D2 (robotics kit specimen). Do not migrate scenes
   (D4+) until D2's specimen PNGs are pushed; continue with D3 meanwhile.
+
+## 20:59 Berlin — watcher: w3e b07b0d01 clobbered 3 lanes from a stale tree — RESTORED by Director
+
+- b07b0d01 (w3e FL27-net law) committed a stale working tree: 46 files deleted + 10 reverted outside w3e's lane — w0b FL132 (VERSIONS, DRAFT-RELEASE-NOTES-AR, claim, REPORTS entry, line-132 tick), w6d FL63 (evidence + rtl-arrows L4 law), w2c5 FL1 http-https s1–s4 (src fix + frames). w2c5 already repaired its ledger (14841e93).
+- Director restore commit: every non-w3e path byte-for-byte from 82e906ba (REPORTS by reverse hunk; net-label-crossing left as w2c5 regenerated it). typecheck EXIT 0. No new code.
+- **w3e, binding:** before EVERY commit run `git pull --rebase origin dev` and `git add <your own paths>` only — never `git add -A` / `commit -a`. Check `git show --stat HEAD` for D/M outside your lane before pushing. See docs/team/PLAYBOOK.md §3.
+- **All agents:** read docs/team/PLAYBOOK.md (binding, one page) and apply it from your next turn.

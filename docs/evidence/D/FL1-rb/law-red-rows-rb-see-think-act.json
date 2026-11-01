@@ -1,0 +1,20 @@
+[
+ {
+  "id": "rb-see-think-act",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«DWG RBT-07 · SEE THINK ACT» (206,748) crossed by a path sw=1.8 near (471,748)",
+  "sig": "DWG RBT-07 · SEE THINK ACT@206,748|path@448,725,27x27"
+ },
+ {
+  "id": "rb-see-think-act",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«DWG RBT-07 · SEE THINK ACT» (206,748) crossed by a path sw=1.8 near (471,748)",
+  "sig": "DWG RBT-07 · SEE THINK ACT@206,748|path@448,725,27x27"
+ }
+]

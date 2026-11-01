@@ -70,6 +70,7 @@ import {
   SRV_POS,
   TABLE,
   TABLE_MID_X,
+  ROW_CODE_U,
   CAPTION_Y,
   CHIP_BEFORE_POS,
   CHIP_AFTER_POS,
@@ -147,8 +148,9 @@ export function NatLoop({ lang }: AmbientSceneProps) {
   const L = NAT_LOOP_TEXTS[lang ?? "ar"];
   /* D4l: below 520 px the 480-wide stage renders ≈ 340 px, so 12 u
      text lands near 8 px — scale ×1.42 so it RENDERs ≥ 12 px (the
-     accepted rb-ik/rb-kinematics law). The table cells stay fixed
-     (code tokens inside a 272 px geometry — samples string law). */
+     accepted rb-ik/rb-kinematics law). The row's code tokens stay
+     fixed at ROW_CODE_U (17 u — the one size that clears the shared
+     shell floor AND fits its 200 u cell; samples string law). */
   const small = useNarrowViewport(520);
   const fs = (u: number): number => (small ? u * 1.42 : u);
   const caps = [L.capBeat1, L.capBeat2, L.capBeat3];
@@ -174,10 +176,10 @@ export function NatLoop({ lang }: AmbientSceneProps) {
         <line x1={SRV_POS.x - 6} y1={SRV_POS.y - 6} x2={SRV_POS.x + 6} y2={SRV_POS.y - 6} stroke="var(--ink-3)" strokeWidth={1.2} opacity={0.8} />
         <line x1={SRV_POS.x - 6} y1={SRV_POS.y} x2={SRV_POS.x + 6} y2={SRV_POS.y} stroke="var(--ink-3)" strokeWidth={1.2} opacity={0.8} />
       </g>
-      <ALbl x={HOST_POS.x} y={HOST_POS.y + 33} size={fs(10.5)} fill="var(--ink-2)">
+      <ALbl x={HOST_POS.x} y={HOST_POS.y + 33} size={fs(12)} fill="var(--ink-2)">
         {L.hostName}
       </ALbl>
-      <ALbl x={SRV_POS.x} y={SRV_POS.y + 33} size={fs(10.5)} fill="var(--ink-2)">
+      <ALbl x={SRV_POS.x} y={SRV_POS.y + 33} size={fs(12)} fill="var(--ink-2)">
         {L.srvName}
       </ALbl>
 
@@ -192,7 +194,7 @@ export function NatLoop({ lang }: AmbientSceneProps) {
         stroke={ACC}
         strokeWidth={1.8}
       />
-      <ALbl x={GATE_X} y={106} size={fs(11.5)} weight={700} fill={ACC_TEXT}>
+      <ALbl x={GATE_X} y={106} size={fs(12)} weight={700} fill={ACC_TEXT}>
         NAT
       </ALbl>
       {/* the static rewrite glyph: private in, public out — and back */}
@@ -204,18 +206,18 @@ export function NatLoop({ lang }: AmbientSceneProps) {
       {/* the translation table — ONE row, two cells; the row's base
           glow is STATIC (the entry persists — the calm's truth) */}
       <rect x={TABLE.x} y={TABLE.y} width={TABLE.w} height={TABLE.h} rx={9} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.2} />
-      <ALbl x={172} y={213} size={fs(10)} fill="var(--ink-2)">
+      <ALbl x={TABLE.x + TABLE.w / 4} y={213} size={fs(12)} fill="var(--ink-2)">
         {L.colInside}
       </ALbl>
-      <ALbl x={308} y={213} size={fs(10)} fill="var(--ink-2)">
+      <ALbl x={TABLE.x + (3 * TABLE.w) / 4} y={213} size={fs(12)} fill="var(--ink-2)">
         {L.colOutside}
       </ALbl>
       <line x1={TABLE_MID_X} y1={TABLE.y + 6} x2={TABLE_MID_X} y2={TABLE.y + TABLE.h - 4} stroke="var(--ink-3)" strokeWidth={1} strokeDasharray="2 3" opacity={0.5} />
       <rect x={TABLE.x + 6} y={221} width={TABLE.w - 12} height={16} rx={5} fill="none" stroke={ACC} strokeWidth={1} opacity={0.35} />
-      <ALbl x={172} y={230} size={11.5} weight={600} fill={CYAN}>
+      <ALbl x={TABLE.x + TABLE.w / 4} y={230} size={ROW_CODE_U} weight={600} fill={CYAN}>
         {ROW_INSIDE}
       </ALbl>
-      <ALbl x={308} y={230} size={11.5} weight={600} fill={AMBER}>
+      <ALbl x={TABLE.x + (3 * TABLE.w) / 4} y={230} size={ROW_CODE_U} weight={600} fill={AMBER}>
         {ROW_OUTSIDE}
       </ALbl>
       {/* pulse 1 = the row is WRITTEN; pulse 2 = the row is READ
@@ -244,10 +246,10 @@ export function NatLoop({ lang }: AmbientSceneProps) {
           small-mode widths can never collide; the crossfade AT the
           rewrite instant IS the field rewrite */}
       <Timed start={CHIP_BEFORE_WINDOW[0]} end={CHIP_BEFORE_WINDOW[1]} dur={DUR} motionMap="chip-swap:nat-translate+chip-swap">
-        <AChip x={CHIP_BEFORE_POS.x} y={CHIP_BEFORE_POS.y} label={HDR_BEFORE} color={CYAN} fontSize={fs(11)} />
+        <AChip x={CHIP_BEFORE_POS.x} y={CHIP_BEFORE_POS.y} label={HDR_BEFORE} color={CYAN} fontSize={fs(12)} />
       </Timed>
       <Timed start={CHIP_AFTER_WINDOW[0]} end={CHIP_AFTER_WINDOW[1]} dur={DUR} motionMap="chip-swap:nat-translate+chip-swap">
-        <AChip x={CHIP_AFTER_POS.x} y={CHIP_AFTER_POS.y} label={HDR_AFTER} color={AMBER} fontSize={fs(11)} />
+        <AChip x={CHIP_AFTER_POS.x} y={CHIP_AFTER_POS.y} label={HDR_AFTER} color={AMBER} fontSize={fs(12)} />
       </Timed>
 
       {/* the four legs — cyan out, amber out, amber back, cyan back;

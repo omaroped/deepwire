@@ -62,9 +62,33 @@ for (const lang of ["ar", "en"]) {
   await page.close();
 }
 
+/* ---------- 1b. the desktop page shots (1280×800, ar + en, both modes) ---------- */
+for (const lang of ["ar", "en"]) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await page.goto(`${BASE}/${lang}/networking/${concept}?mode=loop`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(700);
+  await acceptCookies(page);
+  await page.waitForTimeout(1800);
+  const file = `${concept}-loop-${lang}-1280-${mode}.png`;
+  const path = resolve(OUT, file);
+  await page.screenshot({ path });
+  const buf = readFileSync(path);
+  const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
+  const hash = md5(buf);
+  if (w !== 1280 || h !== 800) failures.push(`${file}: IHDR ${w}x${h}`);
+  if (seen.has(hash)) failures.push(`${file}: duplicate of ${seen.get(hash)}`);
+  seen.set(hash, file);
+  console.log(`${file}  ${w}x${h}  ${hash.slice(0, 8)}`);
+  await page.close();
+}
+
 /* ---------- 2. the 8-frame loop strips (1280 + 390) ---------- */
 if (mode === "after") {
-  const truth = samples.ADDR ? `bits of ${samples.ADDR}` : concept;
+  const truth = samples.ADDR
+    ? `bits of ${samples.ADDR}`
+    : samples.NAT_ROW
+      ? `row ${samples.NAT_ROW.inside} → ${samples.NAT_ROW.outside}`
+      : concept;
   const phaseOf = samples.phaseOf ?? (() => "");
   /* seek + VERIFY: a paused-SMIL seek keeps a stale compositor
      texture (captures race the raster — frames came back duplicated).

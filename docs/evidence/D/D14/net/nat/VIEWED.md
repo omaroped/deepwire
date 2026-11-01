@@ -109,3 +109,56 @@ pill 99.8 px vs text 76 px = 23.8). The bar: ≥ 16 px (8 px/side). Exit 0.
   router-switch s4, vpn s4) — their order per 16:44; untouched here.
 - The phoneHidden flag stays ON in meta.yaml (comes off when the P1
   row passes — Omar's call).
+
+## NAT LOOP — §2.1 one-clock law (FINISH-LINE §2.1 / GAPS "nat covered only inside nat-table", w3, 31 Oct)
+
+Law: `tests/ci/nat-loop.test.mjs` (NEW, wired in test:ci right after nat-table).
+Born red TWICE, both captured in this dir:
+- `law-red.txt` — 155 ✓ / 9 ✗ on the untouched tip: seven prose sites authored
+  10/10.5/11/11.5 u below the seven sibling loop laws' 12 u bar; the back-lane
+  ripple (y 172 + R 32 = 204) poking the table top (202) the samples module
+  claims it clears; `phaseOf` missing (the strip captions' beat truth).
+- `law-red2-row-tokens.txt` — 169 ✓ / 7 ✗ after fix 1, caught by the required
+  frame-by-frame read (not by the first law): at 390 the row's two code tokens
+  OVERPRINTED at the divider ("…:51034" into "203.0…") — the shared ALbl shell
+  floor (LOOP_FLOOR_U = 17) silently inflates the fixed 11.5 u tokens on the
+  phone, blowing the 272 px table the samples' string law assumed. Fix: table
+  272→400 px (cells 200 u), tokens authored AT the floor (`ROW_CODE_U = 17`,
+  the one size that renders 12.04 px at the 340 px 390 stage AND fits its cell),
+  column centres derived from TABLE in the tsx (no re-typed x literals).
+`law-green-final.txt` — 176 ✓ / 0 ✗ on the final tree.
+
+The frames (all opened one by one this run):
+- before/nat-loop-ar-390-before.png — the row overprint VISIBLE (the law-red2 defect, live)
+- before/nat-loop-en-390-before.png — same defect, EN
+- before/nat-loop-ar-1280-before.png / -en- — desktop pre-fix: prose at authored
+  10–11.5 u, row tokens fine at 11.5 u (no shell floor at desktop)
+- after/nat-loop-ar-390-after.png — row reads "192.168.1.10:51034 | 203.0.113.7:40001",
+  complete, separated by the dashed divider; chips/NAT title/labels clean
+- after/nat-loop-en-390-after.png — same, EN ("inside | public", host | server)
+- after/nat-loop-ar-1280-after.png / -en- — the wider table (400 px), 17 u tokens
+  readable at desktop, prose at 12 u, no new collisions
+- after/nat-loop-strip.png — 1280, 8 frames × 3 s, captions from phaseOf: f0 calm →
+  f1 BEAT 1 (cyan chip + cyan packet in) → f2 BEAT 2 (amber chip, amber packet out,
+  row lit) → f3 server thinks → f4 BEAT 3 (amber reply) → f5 inverse lookup (row lit
+  again, cyan delivered) → f6/f7 calm. Colour code cyan→amber→amber→cyan at the gate
+  in every frame — the translation is the colour.
+- after/nat-loop-strip-390.png — same 8 beats at the 340 px stage; the row reads
+  cleanly in ALL EIGHT frames (the pre-fix strip could not have).
+
+Shot provenance: fresh prod build -RJrm-iYeyg3uJvqw1oNy, standalone server on :3000
+(started with exec, chunk probe 200 BEFORE shooting, EADDRINUSE grep 0, pkill +
+port-refused verify AFTER). The first after-run was DISCARDED: a stale `next-server`
+from a previous session held :3000 and served the PRE-fix build (EADDRINUSE in the
+new server's log exposed it); `kill $SRV` had only killed a subshell wrapper, not
+node — the shot calls now start node with exec and verify the port is refused after.
+
+Honest notes:
+- The first after/ set (4 shots, stale server) never entered this dir; before/ was
+  shot by its own clean server (srv-before.log has no EADDRINUSE, 6-try cold start).
+- test:ci ran SPLIT on this machine (600 s call cap): 136 pure + 5 browser entries,
+  0 reds on the final tree; the earlier single-run failure of visual-truth-fixture
+  was a missing PLAYWRIGHT_BROWSERS_PATH in that shell, green on rerun.
+- The loop's code tokens render 11.6 px at the 360 stage (17 u × 0.683) — the shared
+  loop-stage scale for EVERY loop's fixed tokens, unchanged by this lane; flagged
+  for the shell owner if the 360 bar ever applies to loop routes.

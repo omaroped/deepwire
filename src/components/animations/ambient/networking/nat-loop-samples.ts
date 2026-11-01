@@ -65,11 +65,17 @@
    the lanes alone span LANE_SPAN_PX = 328 px = 68.3 % — all
    ≥ 55 %.
 
-   STRING LAWS: the table cells keep their fixed 11.5 u size at
-   every viewport (code tokens inside a 272 px two-cell table —
-   scaling them ×1.42 would overflow the cell geometry); the
-   ×1.42 small-mode law applies to the loop's PROSE (captions,
-   labels, chips), which the tsx routes through its fs() helper.
+   STRING LAWS: the row's code tokens are the ONE fixed-size class —
+   authored AT the shared ALbl shell floor (LOOP_FLOOR_U = 17 u,
+   never fs()-scaled): the floor silently inflates any smaller size
+   on the phone, and 17 u is the one size that both renders ≥ 12 px
+   at the 390 stage (340/480) and fits its 200 u cell (18 chars ×
+   0.6 advance = 183.6 u ≤ 200 − 16). The old 11.5 u / 272 px table
+   contract broke against that floor — the two tokens overprinted at
+   the divider at 390 (frame-by-frame catch, 31 Oct) — so the table
+   is 400 px wide and the cells 200 u. The ×1.42 small-mode law
+   applies to the loop's PROSE (captions, labels, chips), which the
+   tsx routes through its fs() helper.
    No Math.random anywhere; every number here is derived, never
    hand-placed.
    ============================================================ */
@@ -131,7 +137,7 @@ export const SRV_X = 428;
 export const ENDPOINT_INSET = 14; /* glyph half-width, for the scene span */
 
 /* the translation table (one row, two cells) + the caption lane */
-export const TABLE = { x: 104, y: 202, w: 272, h: 38 } as const;
+export const TABLE = { x: 40, y: 202, w: 400, h: 38 } as const;
 export const TABLE_MID_X = GATE_X; /* the column divider */
 export const CAPTION_Y = 252;
 
@@ -170,7 +176,7 @@ export const RIPPLES: Array<{ x: number; y: number; start: number; at: "out" | "
   { x: GATE_X, y: LANE_OUT_Y, start: REWRITE_AT, at: "out" },
   { x: GATE_X, y: LANE_BACK_Y, start: INVERSE_AT, at: "back" },
 ];
-export const RIPPLE_R = 32; /* clears the chips above and the table below */
+export const RIPPLE_R = 28; /* clears the chips above (out lane, 118−28 = 90 ≥ chip bottom 86) AND the table below (back lane, 172+28 = 200 ≤ table top 202) — 32 poked the table by 2 u */
 
 /* ---- caption windows — one per beat, the single centred lane;
    each holds ≥ 2.5 s at full contrast after Timed's 3 % fades
@@ -285,6 +291,27 @@ export const SCENE_SPAN_PX = SRV_X + ENDPOINT_INSET - (HOST_X - ENDPOINT_INSET);
 export const SCENE_SPAN_PCT = +((SCENE_SPAN_PX / STAGE_W) * 100).toFixed(1); /* 84.2 */
 export const LANE_SPAN_PX = LANE_X1 - LANE_X0; /* 328 */
 export const LANE_SPAN_PCT = +((LANE_SPAN_PX / STAGE_W) * 100).toFixed(1); /* 68.3 */
+
+/* ---- the beat captions (the strip script's truth line, the law's
+   phaseOf probes) — built from the SAME beat constants above, never
+   re-typed: a beat edit flows into every caption ---- */
+const BEATS: Array<{ until: number; cap: string }> = [
+  { until: B1_START, cap: "calm: the table holds its row" },
+  { until: REWRITE_AT, cap: "BEAT 1: the private packet rides to the gate" },
+  { until: OUT_END, cap: "BEAT 2: the row lights, the src field rewrites, the amber packet crosses out" },
+  { until: BACK_START, cap: "the server thinks; the row stays" },
+  { until: INVERSE_AT, cap: "BEAT 3: the reply rides back, addressed to the outside half" },
+  { until: RET_END, cap: "the inverse lookup lights the row; the cyan packet is delivered" },
+  { until: 1.001, cap: "calm: the row holds until the next packet" },
+];
+export function phaseOf(u: number): string {
+  for (const b of BEATS) if (u < b.until) return b.cap;
+  return BEATS[BEATS.length - 1].cap;
+}
+
+/* the row's code-token size — the ONE fixed-size class (see the
+   string law above); the tsx authors both cells at this export */
+export const ROW_CODE_U = 17;
 
 /* ---- static stage anchors (px, derived — never hand-placed) ---- */
 export const HOST_POS = { x: HOST_X, y: (LANE_OUT_Y + LANE_BACK_Y) / 2 }; /* 145 */

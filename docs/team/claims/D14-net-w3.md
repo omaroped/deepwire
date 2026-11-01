@@ -1,7 +1,7 @@
-task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-26T1417Z
-files: src/components/animations/ambient/networking/*-loop* (except nat-loop*) src/components/animations/networking/*-labels.ts (net concepts) tests/ci/<concept>-loop.test.mjs (net) docs/evidence/D/D14/net/ docs/evidence/D/D16/<concept>/
+task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-11-01T0045Z
+files: src/components/animations/ambient/networking/*-loop* (nat-loop per GAPS 2.1, 2026-10-30) src/components/animations/networking/*-labels.ts (net concepts) tests/ci/<concept>-loop.test.mjs (net) docs/evidence/D/D14/net/ docs/evidence/D/D16/<concept>/
 status: review
- (fix(D14-net): nat pill∩line redo — Law 12 (ride paint-order + no-strike-through), s5 knock lifted (ORDERS 04:45) (w3))
+ (feat(D14-net): nat-loop — the §6 loop law born red twice (prose sites + ripple + the 390 row-token overprint the frame-by-frame read caught), table 272→400, ROW_CODE_U 17, wired after nat-table (FINISH-LINE §2.1 / GAPS 2.1) (w3))
 progress: ORDERS 04:45 round — dns s4 FIXED+pushed (cf6225f7), mac s4 FIXED+pushed (fc9a84ce), nat redo DONE (Law 12 pill∩line family: selftest + s4 ride paint-order + s5 knock lift, red→green; 10 frames re-shot+read, this commit). tcp-udp audit DONE (Law 10 pill∩line family born-green + selftest; 10 frames re-shot+read, zero defects, this commit). NEXT: idle — awaiting Director. NOTE: shared checkout cannot pull --rebase (multiple lanes' unstaged work); pushes are surgical via a detached worktree; package.json test:ci conflict policy = keep both sides append-only (n/a — no package.json edits).
  (audit(D14-net): tcp-udp — the pill∩line family law (born green, selftest-proven) + independent 10-frame re-shoot, zero defects (ORDERS 04:45) (w3))
 read-up-to: 20261025T0937Z-orders.md

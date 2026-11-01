@@ -1,0 +1,177 @@
+✓ period 24 s is inside the 20–40 s band (L6)
+✓ the period sits on the 0.25 s grid (gate A)
+✓ the tsx declares the SAME DUR in lockstep
+✓ the tsx header states the period
+✓ ROW_INSIDE parses as IPv4:port (192.168.1.10:51034)
+✓ ROW_INSIDE octets are 0–255 (192.168.1.10)
+✓ ROW_INSIDE port is unprivileged 1024–65535 (51034)
+✓ ROW_OUTSIDE parses as IPv4:port (203.0.113.7:40001)
+✓ ROW_OUTSIDE octets are 0–255 (203.0.113.7)
+✓ ROW_OUTSIDE port is unprivileged 1024–65535 (40001)
+✓ the inside half is RFC 1918 private (192.168.x.x)
+✓ the outside half is the documented TEST-NET-3 stand-in (203.0.113.x, RFC 5737)
+✓ HDR_BEFORE is the src field before the rewrite
+✓ HDR_AFTER is the src field after the rewrite
+✓ the outbound flow rewrites inside → outside
+✓ the outbound flow rewrites the src field
+✓ the reply arrives addressed to the OUTSIDE half
+✓ the inverse lookup resolves the INSIDE half
+✓ the inverse map round-trips pub → priv
+✓ the loop renders exactly ONE translation row
+✓ that row is the story's row
+✓ NAT_ROW carries the same pair
+✓ B1 0.05 < rewrite 0.2 < out-end 0.35 < back-start 0.45 < inverse 0.6 < ret-end 0.75
+✓ the cyan leg ends exactly at the rewrite
+✓ the amber leg departs exactly at the rewrite
+✓ the reply departs at BACK_START
+✓ the reply lands at the inverse lookup
+✓ the delivery departs exactly at the inverse lookup
+✓ the delivery ends at RET_END
+✓ the row pulses at the WRITE and the READ (the same row twice)
+✓ the ripples fire at the same two instants
+✓ both ripples sit on the gate centre
+✓ each ripple rides its own lane
+✓ the colour code is private-cyan → public-amber → amber → cyan AT the gate
+✓ leg 0 is out-in
+✓ leg out-in path is a straight lane segment
+✓ leg out-in rides y=118 start→end
+✓ leg out-in spans x 76 → 216
+✓ leg 1 is out-out
+✓ leg out-out path is a straight lane segment
+✓ leg out-out rides y=118 start→end
+✓ leg out-out spans x 264 → 404
+✓ leg 2 is back-in
+✓ leg back-in path is a straight lane segment
+✓ leg back-in rides y=172 start→end
+✓ leg back-in spans x 404 → 264
+✓ leg 3 is back-out
+✓ leg back-out path is a straight lane segment
+✓ leg back-out rides y=172 start→end
+✓ leg back-out spans x 216 → 76
+✓ the gate holds four static direction arrows
+✓ two arrows ride the OUT lane
+✓ two arrows ride the BACK lane
+✓ every arrow stays inside the gate box [214, 266]
+✓ three captions, one per beat
+✓ caption 1 lives strictly inside the cycle (0 < 0.04 ≤ 0.21 < 1)
+✓ caption 2 lives strictly inside the cycle (0 < 0.215 ≤ 0.395 < 1)
+✓ caption 2 starts after caption 1 ends (no overlap)
+✓ caption 3 lives strictly inside the cycle (0 < 0.44 ≤ 0.675 < 1)
+✓ caption 3 starts after caption 2 ends (no overlap)
+✓ the exported full-contrast spans match the recomputation
+✓ caption 1 holds 2.64 s at full contrast ≥ 2.5 s (L3)
+✓ caption 2 holds 2.88 s at full contrast ≥ 2.5 s (L3)
+✓ caption 3 holds 4.2 s at full contrast ≥ 2.5 s (L3)
+✓ the last caption ends at 0.675 before the delivery (0.75) — the calm wraps caption-free
+✓ the captions share ONE lane (3 caption Timed groups)
+✓ the caption lane sits below the table
+✓ the caption lane stays inside the stage
+✓ leg out-in: SMIL lists match count-for-count (mismatched lists are IGNORED)
+✓ leg out-in: opacity rests at 0 on BOTH cycle ends (L4)
+✓ leg out-in: keyTimes span the whole cycle
+✓ leg out-in: keyPoints rest at the path ends
+✓ leg out-in: the opacity ramps live strictly inside (0,1)
+✓ leg out-out: SMIL lists match count-for-count (mismatched lists are IGNORED)
+✓ leg out-out: opacity rests at 0 on BOTH cycle ends (L4)
+✓ leg out-out: keyTimes span the whole cycle
+✓ leg out-out: keyPoints rest at the path ends
+✓ leg out-out: the opacity ramps live strictly inside (0,1)
+✓ leg back-in: SMIL lists match count-for-count (mismatched lists are IGNORED)
+✓ leg back-in: opacity rests at 0 on BOTH cycle ends (L4)
+✓ leg back-in: keyTimes span the whole cycle
+✓ leg back-in: keyPoints rest at the path ends
+✓ leg back-in: the opacity ramps live strictly inside (0,1)
+✓ leg back-out: SMIL lists match count-for-count (mismatched lists are IGNORED)
+✓ leg back-out: opacity rests at 0 on BOTH cycle ends (L4)
+✓ leg back-out: keyTimes span the whole cycle
+✓ leg back-out: keyPoints rest at the path ends
+✓ leg back-out: the opacity ramps live strictly inside (0,1)
+✓ the chip-before window lives strictly inside (0,1) — the wrap is invisible by construction
+✓ the chip-after window lives strictly inside (0,1) — the wrap is invisible by construction
+✓ the caption-1 window lives strictly inside (0,1) — the wrap is invisible by construction
+✓ the caption-2 window lives strictly inside (0,1) — the wrap is invisible by construction
+✓ the caption-3 window lives strictly inside (0,1) — the wrap is invisible by construction
+✓ the chip handover straddles the rewrite (crossfade AT the rewrite instant)
+✓ the handover overlap is a crossfade (≤ 0.05), not a double-show
+✓ pulse 1 closes before the cycle ends (no wrap-clamped flash)
+✓ pulse 2 closes before the cycle ends (no wrap-clamped flash)
+✓ the pulse rise/fall survive the shared clamp unclamped
+✓ both ripples close inside the cycle (shared 0.25 window)
+✓ no <animateTransform> element anywhere in the loop (composition-safe)
+✓ the base glow rect is STATIC (no animate child — the entry persists)
+✓ the exported journey pct matches the px
+✓ the exported scene pct matches the px
+✓ the exported lane pct matches the px
+✓ the journey spans 78.3 % of the stage ≥ 55 % (L2 desktop)
+✓ the composed scene spans 84.2 % ≥ 80 % (L2 phone)
+✓ the lanes alone span 68.3 % ≥ 55 %
+✓ both endpoints sit fully inside the stage
+✓ the two lanes are ordered inside the stage
+✓ the gate box straddles both lanes (the rewrite sits between them)
+✓ the gate box clears the table (bottom 192 ≤ table top 202)
+✓ the table sits inside the stage (x 104..376 in 0..480)
+✓ the table divider stays on the gate centre line
+✓ the chips stack above the gate, before over after
+✓ both chips hang on the gate centre
+✓ the table divider continues the gate centre line
+✓ host, server and gate share one centre height
+✓ the loop scales labels below 520 px (the D4l/nat law)
+✓ the scale factor is ×1.42 (the accepted law)
+✓ the tsx routes 10 prose label sites through fs() (≥ 8: col headers, names, NAT title, chips, captions)
+✓ prose site 0 is authored 12 u ≥ 12 u (renders ≥ 12 px at 390 with ×1.42)
+✓ prose site 1 is authored 12 u ≥ 12 u (renders ≥ 12 px at 390 with ×1.42)
+✓ prose site 2 is authored 12 u ≥ 12 u (renders ≥ 12 px at 390 with ×1.42)
+✓ prose site 3 is authored 12 u ≥ 12 u (renders ≥ 12 px at 390 with ×1.42)
+✓ prose site 4 is authored 12 u ≥ 12 u (renders ≥ 12 px at 390 with ×1.42)
+✓ prose site 5 is authored 12 u ≥ 12 u (renders ≥ 12 px at 390 with ×1.42)
+✓ prose site 6 is authored 12 u ≥ 12 u (renders ≥ 12 px at 390 with ×1.42)
+✓ prose site 7 is authored 12 u ≥ 12 u (renders ≥ 12 px at 390 with ×1.42)
+✓ prose site 8 is authored 12 u ≥ 12 u (renders ≥ 12 px at 390 with ×1.42)
+✓ prose site 9 is authored 12 u ≥ 12 u (renders ≥ 12 px at 390 with ×1.42)
+✓ no raw font-size attribute in the tsx (sizes route through the kit)
+✗ the samples export the row-token size — got undefined, want 17
+✗ the row tokens render NaN px at the 390 stage ≥ 12 px — got false, want true
+✗ the token fits its cell (18 × 0.6 × undefined = NaN u ≤ cell 136 − 16) — got false, want true
+✗ no raw numeric size left in the tsx (the tokens ride ROW_CODE_U) — got 2, want 0
+✗ exactly TWO row cells ride ROW_CODE_U — got 0, want 2
+✓ the out-lane ripple clears the chips above (top 90 ≥ chip bottom 86; AChip h=24)
+✓ the back-lane ripple clears the table below (bottom 200 ≤ table top 202)
+✓ phaseOf(0) is the calm
+✓ just after B1_START is BEAT 1
+✓ just after the rewrite is BEAT 2
+✓ just after BACK_START is BEAT 3
+✓ after RET_END the cycle breathes again (calm)
+✓ phaseOf(0.999) is still the calm
+✓ the clock holds 23 unique stops (≥ 9 documented)
+✓ the stops start at 0 and end at 1
+✓ the stops strictly increase (valid SMIL keyTimes)
+✓ ar.ariaTitle is a non-empty string
+✓ ar.hostName is a non-empty string
+✓ ar.srvName is a non-empty string
+✓ ar.colInside is a non-empty string
+✓ ar.colOutside is a non-empty string
+✓ ar.capBeat1 is a non-empty string
+✓ ar.capBeat2 is a non-empty string
+✓ ar.capBeat3 is a non-empty string
+✓ en.ariaTitle is a non-empty string
+✓ en.hostName is a non-empty string
+✓ en.srvName is a non-empty string
+✓ en.colInside is a non-empty string
+✓ en.colOutside is a non-empty string
+✓ en.capBeat1 is a non-empty string
+✓ en.capBeat2 is a non-empty string
+✓ en.capBeat3 is a non-empty string
+✓ the AR captions differ from the EN captions
+✓ no Latin letters in the AR captions (English-in-Arabic class)
+✗ the col headers derive their x from the table — got 0, want 2
+✗ the row cells derive their x from the table — got 0, want 2
+✓ the tsx imports the samples module
+✓ no hand-typed private address in the tsx CODE (the row comes from the module)
+✓ no hand-typed public address in the tsx CODE
+✓ no hand-typed port in the tsx CODE
+✓ no literal beat instant in the tsx props (the beats come from the module)
+✓ the loop takes the lang prop
+✓ the texts resolve per lang with the AR default
+✓ the tsx re-exports the loop labels (the journey grid's aria)
+✓ no Arabic literals in the tsx
+nat-loop: 7 FAILURES

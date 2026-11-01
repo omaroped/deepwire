@@ -52,6 +52,7 @@ import {
   WALLS_S, LM_S, ROBOT_B, CH_W, CH_H,
   CAP_MOVE, CAP_SENSE, CAP_RES, CAP_KID,
 } from "./rb-localization-loop-samples";
+import { LoopRobotGlyph } from "@/components/animations/robotics/rb-kit";
 
 const ACC = "var(--mod-robotics)";
 const AMBER = "var(--net-amber)";
@@ -68,19 +69,6 @@ const VIOLET = "var(--net-violet)";
 /* the simplified top-down robot glyph (kit style): 0.40 × 0.30 m
    chassis to scale, two dark drive-wheel bars, ONE heading notch at
    the front (+x local). Shapes only — the texts law holds here. */
-function RobotGlyph() {
-  const hw = CH_W / 2;
-  const hh = CH_H / 2;
-  return (
-    <>
-      <rect x={-CH_W * 0.18} y={-hh - 1.4} width={CH_W * 0.36} height={3.2} rx={1.4} fill="var(--ink)" opacity={0.9} />
-      <rect x={-CH_W * 0.18} y={hh - 1.8} width={CH_W * 0.36} height={3.2} rx={1.4} fill="var(--ink)" opacity={0.9} />
-      <rect x={-hw} y={-hh} width={CH_W} height={CH_H} rx={2} fill={ACC} stroke="var(--ink)" strokeWidth={1.4} opacity={0.95} />
-      <polygon points={`${hw + 4.6},0 ${hw - 1.5},-3 ${hw - 1.5},3`} fill="var(--net-green)" stroke="var(--ink)" strokeWidth={0.8} />
-    </>
-  );
-}
-
 export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
   const L = RB_LOCALIZATION_LOOP_TEXTS[lang ?? "ar"];
   /* D4l: at 390 the 480-wide stage renders ≈ 340 px, so 12 u captions
@@ -135,7 +123,7 @@ export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
       <g data-motion-map="robot-b:filter-cycle">
         <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.75;0.7625;0.9875;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
         <g transform={`translate(${ROBOT_B.x} ${ROBOT_B.y}) rotate(${ROBOT_B.rot})`}>
-          <RobotGlyph />
+          <LoopRobotGlyph CH_W={CH_W} CH_H={CH_H} ACC={ACC} />
         </g>
       </g>
 
@@ -148,7 +136,7 @@ export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
           <animateTransform attributeName="transform" type="translate" values={R_T} keyTimes={KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
           <g data-motion-map="robot-a-heading:filter-cycle">
             <animateTransform attributeName="transform" type="rotate" values={R_ROT} keyTimes={KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
-            <RobotGlyph />
+            <LoopRobotGlyph CH_W={CH_W} CH_H={CH_H} ACC={ACC} />
           </g>
         </g>
       </g>

@@ -69,3 +69,43 @@ steps, every frame read against its step caption, MD5SUMS.txt per folder)
   the desktop surface.
 - phone s4: the record card grows 120→128 and the rows split to a 58 u rhythm (the ~2 px
   intrusion at 360 gone).
+
+## AFTER frames — tcp-udp (w2c2, ORDERS 04:28 item 2 / 06:08 item 1)
+
+18 after frames: `tcp-udp/after/fl1-tcp-udp-s{2,3,4}-{ar,en}-{1440,390,360}.png`
+(?step=2/3/4 deep links — the 1-based grammar; AR+EN × 1440/390/360), shot in
+the law's context (reduced motion, fonts ready, 2.4 s settle + the w0 settle
+guard: every stage label ≥ 0.9 opacity), every frame opened at 100 % against
+its step's caption, every frame probed with the law's own detector.
+
+- Desktop (1440, AR+EN, s2/s3/s4): the e4a0c030 fix round holds — the device
+  labels sit clear of the lifelines, the SYN-ACK/ACK/retransmit wires break
+  behind their authored-w pills (visible gaps), the datagram captions ride
+  22 u below their wires, every pill text whole («SYN-ACK seq=2000 ack=1001»,
+  «seq=2000 ⟳»…). Matches the captions (المصافحة الثلاثية / the three-way
+  handshake; ثمن الموثوقية / the price of reliability; سرعة UDP / UDP speed).
+- Phone (390/360, AR+EN) — FIXED IN THIS COMMIT (the birth run never scanned
+  this surface: its catalog rows for tcp-udp phone are probe-error /
+  stage-missing flakes — the lazy-chunk lesson — so the 44 rows my per-frame
+  probe found are the FIRST honest measurement of it, three classes):
+  1. the device labels' rendered boxes (baseline+21 u) were grazed by the
+     lifeline tops (196/176/190) at every step — the lifelines now start at
+     206/186/200, 7 u clear, AR+EN;
+  2. the s4 row captions sat with their baselines ON their lines (the
+     rendered 51 u box, a visible strike-through) — they drop 34 u below
+     their lines (the desktop round's own pattern), 3 u clear above (stroke
+     grace 0.85), 9 u clear of the next row below;
+  3. the wide lost caption (AR box to x=896, EN to ≈ 882, measured getBBox)
+     crossed the server lifeline at x=840 — the lifeline BREAKS around the
+     caption's band (segments 200..350 / 414..518; the router-switch fence
+     class), leaving the caption whole at both locales.
+  tcp-udp-scene.test.mjs pins moved WITH the fix, disclosed: the s2 lifeline
+  sample band 196 → 206 (intent unchanged), the s4 literal count 3 → 4 (the
+  server lifeline in two segments). Law green (PASS), eslint + typecheck 0.
+- Disclosed, NOT this lane: at 360 the d18 one-screen fit (w0's lane) rides
+  the narration card over the stage's lower band (stage-y ≥ ≈ 400 u) — the
+  s4 rows below the first are under it before and after alike; the probe
+  sees all 7 texts (DOM truth), the overlay is HTML (outside this law's
+  SVG scope). The 390 frames show the whole composition.
+- Detector verdict: 0 finding rows on all 18 frames (per-frame probe with
+  the law's probe source).

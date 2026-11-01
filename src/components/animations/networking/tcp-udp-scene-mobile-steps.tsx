@@ -81,8 +81,11 @@ export function MStepHandshake({ labels: L }: { labels: TcpUdpLabels }) {
         <Lbl x={sx} y={178} size={40} weight={700} fill="var(--ink)">
           {L.server}
         </Lbl>
-        <line x1={cx} y1={196} x2={cx} y2={512} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
-        <line x1={sx} y1={196} x2={sx} y2={512} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        {/* FL1 (§1 box 2): the lifelines start BELOW the device labels' rendered
+            boxes (baseline 178 → box bottom ≈ 199; the old 196 top poked 3 u
+            into both labels at 390 AND 360, AR+EN) — 206 leaves 7 u. */}
+        <line x1={cx} y1={206} x2={cx} y2={512} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        <line x1={sx} y1={206} x2={sx} y2={512} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
         {/* SYN: seq=1000 */}
         <line x1={cx} y1={236} x2={sx} y2={300} stroke={GREEN} strokeWidth={3} />
         <path d={`M ${sx - 18} ${292} L ${sx} ${300} L ${sx - 18} ${308}`} fill="none" stroke={GREEN} strokeWidth={3} />
@@ -123,8 +126,10 @@ export function MStepReliability({ labels: L }: { labels: TcpUdpLabels }) {
         <Lbl x={sx} y={158} size={38} weight={700} fill="var(--ink)">
           {L.server}
         </Lbl>
-        <line x1={cx} y1={176} x2={cx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
-        <line x1={sx} y1={176} x2={sx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        {/* FL1: lifelines start below the labels' rendered boxes (baseline 158 →
+            box bottom ≈ 179; the old 176 poked 3 u) — 186 leaves 7 u. */}
+        <line x1={cx} y1={186} x2={cx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        <line x1={sx} y1={186} x2={sx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
         {/* delivered */}
         <line x1={cx} y1={216} x2={sx} y2={252} stroke={GREEN} strokeWidth={3} />
         <Chip x={480} y={214} label="seq=1000 ✓" color={GREEN} fontSize={38} h={62} w={400} />
@@ -180,20 +185,35 @@ export function MStepSpeed({ labels: L }: { labels: TcpUdpLabels }) {
         <Lbl x={sx} y={172} size={38} weight={700} fill="var(--ink)">
           {L.server}
         </Lbl>
-        <line x1={cx} y1={190} x2={cx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
-        <line x1={sx} y1={190} x2={sx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        {/* FL1: lifelines start below the labels' rendered boxes (baseline 172 →
+            box bottom ≈ 193; the old 190 poked 3 u) — 200 leaves 7 u. The
+            SERVER lifeline breaks around the lost caption's band (the
+            router-switch fence class): the wide lost label (AR box to 896,
+            EN to ≈ 882 — measured getBBox) rides y 358..409 after the
+            +34 caption drop below, and the lifeline at x=840 crossed it;
+            segments end 350 / resume 414 — 8 u and 5 u clear of the box
+            band (+ the 0.85 u stroke grace). */}
+        <line x1={cx} y1={200} x2={cx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        <line x1={sx} y1={200} x2={sx} y2={350} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        <line x1={sx} y1={414} x2={sx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
         {rows.map((y, i) => (
           <g key={i}>
             <line x1={cx} y1={y} x2={i === 2 ? 470 : sx} y2={y} stroke={i === 2 ? DANGER : AMBER} strokeWidth={3.2} strokeDasharray={i === 2 ? "8 8" : undefined} />
             {i === 2 ? (
               <>
                 <Cross x={492} y={y} size={38} color={DANGER} />
-                <Lbl x={530} y={y} size={40} fill={DANGER} anchor="start">
+                {/* FL1: the caption drops BELOW its line (the desktop fix's own
+                    pattern — the rows are 64 u apart and the rendered 51 u text
+                    box sat with its baseline ON the line, a visible
+                    strike-through at 390 AND 360): baseline y+34 puts the box
+                    at y+4..y+55 — 3 u clear of its line above (stroke grace
+                    0.85), 9 u clear of the next line below. */}
+                <Lbl x={530} y={y + 34} size={40} fill={DANGER} anchor="start">
                   {L.lostNoRetry}
                 </Lbl>
               </>
             ) : (
-              <Lbl x={530} y={y} size={40} fill="var(--ink-2)" anchor="start">
+              <Lbl x={530} y={y + 34} size={40} fill="var(--ink-2)" anchor="start">
                 {`datagram ${i + 1}`}
               </Lbl>
             )}

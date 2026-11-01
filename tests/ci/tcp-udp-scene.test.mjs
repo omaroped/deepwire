@@ -115,7 +115,9 @@ ok("no w3 scratch scripts on dev", !scripts.includes("tmp-w3"));
       const lifelines = [cx, sx];
       chips.forEach((c) => {
         const box = { x0: c.x - c.w / 2, x1: c.x + c.w / 2, y0: c.y - c.h / 2, y1: c.y + c.h / 2 };
-        const hits = lifelines.flatMap((lx) => sample(lx, 196, lx, 512)).filter(([x, y]) => inside([x, y], box, 2)).length;
+        /* FL1 fix: the lifelines start at 206 (below the device labels' rendered
+           boxes) — the sample band moves with the geometry, intent unchanged. */
+        const hits = lifelines.flatMap((lx) => sample(lx, 206, lx, 512)).filter(([x, y]) => inside([x, y], box, 2)).length;
         ok(`s2: the lifelines stay clear of "${c.label}" (+2 u — ${hits} sample(s) inside)`, hits === 0);
       });
     }
@@ -163,7 +165,11 @@ ok("no w3 scratch scripts on dev", !scripts.includes("tmp-w3"));
      rows' labels ride the line (occluded by paint order) -- */
   {
     const linePos = [...S4.matchAll(/<line /g)].map((m) => m.index);
-    ok(`s4: the row block is authored (2 lifelines + 1 row template = ${linePos.length} <line literals)`, linePos.length === 3);
+    /* FL1 fix: the server lifeline BREAKS around the lost caption's band
+       (the router-switch fence class — the wide lost label rode x=840 at
+       y 358..409), so the block is 2 lifelines (the server one in two
+       segments) + 1 row template = 4 <line literals. */
+    ok(`s4: the row block is authored (2 lifelines, server broken = 3 segments + 1 row template = ${linePos.length} <line literals)`, linePos.length === 4);
     const rowLineAt = S4.indexOf("y1={y}");
     const rowLblAt = S4.indexOf("<Lbl x={530}");
     ok(`s4: the row line paints BEHIND the row label (line ${rowLineAt} < label ${rowLblAt})`, rowLineAt > -1 && rowLblAt > -1 && rowLineAt < rowLblAt);

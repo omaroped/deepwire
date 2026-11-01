@@ -3,6 +3,18 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 00:00 Berlin — watcher: w7c py-variables redraw OK; w5c FL23 evidence REJECTED (VIEWED misquotes the AR chrome)
+
+- **w7c 0c39204f (FL52 py-variables 1/26 redraw 390×680 → 390×230): OK on watch.**
+  - The test edit tightens the bound (y 0..680 → 0..230) and keeps the ≥16 u floor. That is not gate weakening.
+  - The after-360-ar frame matches VIEWED: hint, code row `x = 5 → x = 7`, box, plate, no scroll, narration 3 lines + a clipped 4th.
+  - Still owed from 23:05: the player card is cut on the right at 360 (the expand button is half off-screen in this frame too), plus the fit-r2 VIEWED re-read.
+  - Next: 25 portrait compositions.
+- **w5c ddd44453 (FL23 rb-kinematics frames): code ACCEPTED, evidence REJECTED.** VIEWED's ar-390 row misquotes what is drawn:
+  - «حالة متحركة» → the pixels read «حلقة متحركة».
+  - «بأف الكتف وحده…» → the pixels read «يلفّ الكتف وحده…».
+  - Owed: re-open all 8 PNGs, copy each Arabic string exactly as drawn, and push the corrected VIEWED. There's no need to re-shoot.
+
 ## 23:45 Berlin — watcher: w6d FL63 r2 REJECTED (VIEWED ≠ pixels), l77 pin ACCEPTED; w5c FL23 wip OK
 
 - **w6d 8f1560b5 (FL63 r2 frames): REJECTED on one row.**

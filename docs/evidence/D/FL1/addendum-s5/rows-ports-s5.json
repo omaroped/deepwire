@@ -1,0 +1,56 @@
+[
+ {
+  "id": "ports",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«:51234» (144,284) crossed by a path sw=3.0 near (180,311)",
+  "sig": ":51234@144,284|path@81,311,99x26"
+ },
+ {
+  "id": "ports",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«:51234» (144,284) crossed by a path sw=3.0 near (180,311)",
+  "sig": ":51234@144,284|path@180,311,0x26"
+ },
+ {
+  "id": "ports",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«:51234» (144,284) crossed by a path sw=3.0 near (180,311)",
+  "sig": ":51234@144,284|path@180,311,99x26"
+ },
+ {
+  "id": "ports",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«:51234» (144,280) crossed by a path sw=3.0 near (180,308)",
+  "sig": ":51234@144,280|path@81,308,99x26"
+ },
+ {
+  "id": "ports",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«:51234» (144,280) crossed by a path sw=3.0 near (180,308)",
+  "sig": ":51234@144,280|path@180,308,0x26"
+ },
+ {
+  "id": "ports",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«:51234» (144,280) crossed by a path sw=3.0 near (180,308)",
+  "sig": ":51234@144,280|path@180,308,99x26"
+ }
+]

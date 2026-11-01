@@ -1,0 +1,26 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  RED dhcp s5 ar@1440 [line-through-pill] a line sw=2.0 runs through a pill (451,525 539×29) between t=0.25..0.75 — break the stroke behind the pill (dns-s4 class)
+  · ar@1440 dhcp: done
+  RED dhcp s5 en@1440 [line-through-pill] a line sw=2.0 runs through a pill (451,525 539×29) between t=0.25..0.75 — break the stroke behind the pill (dns-s4 class)
+  · en@1440 dhcp: done
+  RED dhcp s5 ar@390 [label-crosses-line] «T1 · منتصف المدة» (149,322) crossed by a line sw=2.2 near (195,339)
+  · ar@390 dhcp: done
+  RED dhcp s5 en@390 [label-crosses-line] «T1 · halfway» (160,341) crossed by a line sw=2.2 near (195,357)
+  · en@390 dhcp: done
+  RED dhcp s5 ar@360 [label-crosses-line] «T1 · منتصف المدة» (137,340) crossed by a line sw=2.2 near (180,355)
+  · ar@360 dhcp: done
+  RED dhcp s5 en@360 [label-crosses-line] «T1 · halfway» (148,333) crossed by a line sw=2.2 near (180,348)
+  · en@360 dhcp: done
+  catalog rows → docs/evidence/D/FL1/addendum-s5/rows-dhcp-s5.json
+  label-crosses-line: 4
+  line-through-pill: 2
+net-label-crossing: 1 concepts × 1 steps × 1440/390/360 px × ar+en — 6 finding row(s) across 1 concepts (worst: dhcp = 6) — 6 birth frame(s) in /tmp/dw-fl1-shots-VkC6MX
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim
+EXIT=1

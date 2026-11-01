@@ -1,0 +1,110 @@
+[
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (346,403) crossed by a line sw=1.3 near (372,406)",
+  "sig": "العميل@346,403|line@372,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (1042,403) crossed by a line sw=1.3 near (1068,406)",
+  "sig": "الخادم@1042,403|line@1068,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«client» (347,403) crossed by a line sw=1.3 near (372,406)",
+  "sig": "client@347,403|line@372,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«server» (1040,403) crossed by a line sw=1.3 near (1068,406)",
+  "sig": "server@1040,403|line@1068,406,0x310"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (56,270) crossed by a line sw=2.4 near (75,287)",
+  "sig": "العميل@56,270|line@75,287,0x126"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (297,270) crossed by a line sw=2.4 near (315,287)",
+  "sig": "الخادم@297,270|line@315,287,0x126"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«client» (57,289) crossed by a line sw=2.4 near (75,305)",
+  "sig": "client@57,289|line@75,305,0x126"
+ },
+ {
+  "id": "tls",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«server» (293,289) crossed by a line sw=2.4 near (315,305)",
+  "sig": "server@293,289|line@315,305,0x126"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (53,267) crossed by a line sw=2.4 near (71,282)",
+  "sig": "العميل@53,267|line@71,282,0x115"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (272,267) crossed by a line sw=2.4 near (289,282)",
+  "sig": "الخادم@272,267|line@289,282,0x115"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«client» (53,285) crossed by a line sw=2.4 near (71,300)",
+  "sig": "client@53,285|line@71,300,0x115"
+ },
+ {
+  "id": "tls",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«server» (270,285) crossed by a line sw=2.4 near (289,300)",
+  "sig": "server@270,285|line@289,300,0x115"
+ }
+]

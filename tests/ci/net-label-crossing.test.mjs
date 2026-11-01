@@ -59,7 +59,18 @@ import { GENERATED_CONCEPTS } from "../../src/generated/manifest.ts";
 
 const COURSE = "networking";
 const VIEWPORTS = [[1440, 900], [390, 844], [360, 740]];
-const STEPS = [0, 1, 2, 3, 4];
+/* DEEP-LINK CORRECTNESS (w8's 97741dc0 pattern, the rb-label-crossing twin):
+   the concept island's ?step= grammar is 1-BASED (parseStepParam clamps <1 → 1
+   — src/lib/deep-link.ts; concept-player onStepChange writes step1Based). The
+   birth scans deep-linked ?step=0..4: step 0 clamped onto index 0 (a duplicate
+   scan) and the LAST step (index 4 = ?step=5) of every networking concept was
+   NEVER scanned. Rows' `step` field is the DEEP-LINKED ?step value (1-based;
+   rendered index = step − 1). NET_STEP=<n> scans a single deep-linked step
+   (the addendum driver knob, like w8's RB_STEP / the CONCEPTS filter). */
+const NET_STEP = parseInt(process.env.NET_STEP || "0", 10);
+const STEPS = [1, 2, 3, 4, 5].filter((s) => !NET_STEP || s === NET_STEP);
+const NET_VW = parseInt(process.env.NET_VW || "0", 10);
+const VIEWPORTS_RUN = VIEWPORTS.filter(([w]) => !NET_VW || w === NET_VW);
 const TEXT_TOL = 2;      // px intrusion on BOTH axes → label∩label
 const BAND_GRACE = 0.75; // px of stroke-band/glyph-box graze tolerated
 const SETTLE_MS = 2400;  // past every one-shot entrance at reduce (d18 bar)
@@ -362,7 +373,7 @@ if (!skipped) {
      fail the run in seconds, not after a 26-minute corpus pass. */
   const sctx0 = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const spage = await sctx0.newPage();
-  await spage.goto(`${server.base}/ar/networking/dns?step=0`, { waitUntil: "domcontentloaded", timeout: 30000 });
+  await spage.goto(`${server.base}/ar/networking/dns?step=1`, { waitUntil: "domcontentloaded", timeout: 30000 });
   await spage.waitForSelector("svg", { timeout: 20000 }).catch(() => {});
   await spage.waitForTimeout(SETTLE_MS);
   const st = await spage.evaluate(selftestFn);
@@ -373,14 +384,13 @@ if (!skipped) {
   ok("selftest: the injected overlapping-label pair FIRES", kinds.has("label-crosses-label"));
   ok("selftest: the injected pill pass-through (stroke over pill) FIRES", kinds.has("line-through-pill"));
   ok("selftest: the occluded pass-through (pill over stroke) stays SILENT", Boolean(st.occludedSilent));
-  await sctx0.close();
   if (failures() > 0) {
     console.log("net-label-crossing: ✗ the detector failed its own selftest — no corpus numbers are trustworthy this run");
     await browser.close();
     process.exit(1);
   }
 
-  for (const [w, h] of VIEWPORTS) {
+  for (const [w, h] of VIEWPORTS_RUN) {
     for (const lang of ["ar", "en"]) {
       /* a FRESH browser per pass: ~450 navigations degrade the renderers
          (the run-3 lesson — the en@360 pass flaked stage-after-stage on
@@ -475,7 +485,7 @@ for (const [k, v] of [...byKind.entries()].sort((a, b) => b[1] - a[1])) console.
 const perConcept = new Map();
 for (const r of rows) perConcept.set(r.id, (perConcept.get(r.id) || 0) + 1);
 console.log(
-  `net-label-crossing: ${concepts.length} concepts × ${STEPS.length} steps × ${VIEWPORTS.map((v) => v[0]).join("/")} px × ar+en — ` +
+  `net-label-crossing: ${concepts.length} concepts × ${STEPS.length} steps × ${VIEWPORTS_RUN.map((v) => v[0]).join("/")} px × ar+en — ` +
     `${rows.length} finding row(s) across ${perConcept.size} concepts` +
     (rows.length ? ` (worst: ${[...perConcept.entries()].sort((a, b) => b[1] - a[1])[0].join(" = ")})` : "") +
     (hiddenSkips ? ` — ${hiddenSkips} phoneHidden page(s) skipped-with-reason (w3's un-hide lane)` : "") +

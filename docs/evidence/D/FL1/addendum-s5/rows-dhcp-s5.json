@@ -1,0 +1,56 @@
+[
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "line-through-pill",
+  "detail": "a line sw=2.0 runs through a pill (451,525 539×29) between t=0.25..0.75 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@451,525|line@720,514,0x52"
+ },
+ {
+  "id": "dhcp",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "line-through-pill",
+  "detail": "a line sw=2.0 runs through a pill (451,525 539×29) between t=0.25..0.75 — break the stroke behind the pill (dns-s4 class)",
+  "sig": "pill@451,525|line@720,514,0x52"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«T1 · منتصف المدة» (149,322) crossed by a line sw=2.2 near (195,339)",
+  "sig": "T1 · منتصف المدة@149,322|line@195,339,0x23"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«T1 · halfway» (160,341) crossed by a line sw=2.2 near (195,357)",
+  "sig": "T1 · halfway@160,341|line@195,357,0x23"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«T1 · منتصف المدة» (137,340) crossed by a line sw=2.2 near (180,355)",
+  "sig": "T1 · منتصف المدة@137,340|line@180,355,0x21"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«T1 · halfway» (148,333) crossed by a line sw=2.2 near (180,348)",
+  "sig": "T1 · halfway@148,333|line@180,348,0x21"
+ }
+]

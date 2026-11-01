@@ -1,0 +1,24 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  RED http-https s5 ar@1440 [label-crosses-line] «https://example.com» (285,439) crossed by a path sw=2.4 near (292,441)
+  · ar@1440 http-https: done
+  RED http-https s5 en@1440 [label-crosses-line] «https://example.com» (285,439) crossed by a path sw=2.4 near (292,441)
+  · en@1440 http-https: done
+  RED http-https s5 ar@390 [label-crosses-label] «الحوار ذاته داخل نفق ⁦TLS⁩ —» (127,234) ∩ «لا وسيط يقرأه» (163,249) by 65×3 px
+  · ar@390 http-https: done
+  RED http-https s5 en@390 [label-crosses-label] «the same dialogue inside a …» (80,231) ∩ «no intermediary reads it» (126,246) by 138×3 px
+  · en@390 http-https: done
+  · ar@360 http-https: done
+  · en@360 http-https: done
+  catalog rows → docs/evidence/D/FL1/addendum-s5/rows-http-https-s5.json
+  label-crosses-line: 2
+  label-crosses-label: 2
+net-label-crossing: 1 concepts × 1 steps × 1440/390/360 px × ar+en — 4 finding row(s) across 1 concepts (worst: http-https = 4) — 4 birth frame(s) in /tmp/dw-fl1-shots-w5TRfm
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim
+EXIT=1

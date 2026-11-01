@@ -1,0 +1,22 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  · ar@1440 osi: done
+  · en@1440 osi: done
+  RED osi s5 ar@390 [label-crosses-label] «الرسالة عارية» (98,317) ∩ «كما كُتبت تمامًا» (97,332) by 68×3 px
+  · ar@390 osi: done
+  RED osi s5 en@390 [label-crosses-label] «the message, bare» (76,314) ∩ «exactly as it was written» (61,329) by 111×3 px
+  · en@390 osi: done
+  RED osi s5 ar@360 [label-crosses-label] «الرسالة عارية» (93,310) ∩ «كما كُتبت تمامًا» (91,323) by 58×3 px
+  · ar@360 osi: done
+  · en@360 osi: done
+  catalog rows → docs/evidence/D/FL1/addendum-s5/rows-osi-s5.json
+  label-crosses-label: 3
+net-label-crossing: 1 concepts × 1 steps × 1440/390/360 px × ar+en — 3 finding row(s) across 1 concepts (worst: osi = 3) — 3 birth frame(s) in /tmp/dw-fl1-shots-p72THC
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim
+EXIT=1

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "http-https",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«https://example.com» (285,439) crossed by a path sw=2.4 near (292,441)",
+  "sig": "https://example.com@285,439|path@279,432,12x12"
+ },
+ {
+  "id": "http-https",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«https://example.com» (285,439) crossed by a path sw=2.4 near (292,441)",
+  "sig": "https://example.com@285,439|path@279,432,12x12"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-label",
+  "detail": "«الحوار ذاته داخل نفق ⁦TLS⁩ —» (127,234) ∩ «لا وسيط يقرأه» (163,249) by 65×3 px",
+  "sig": "الحوار ذاته داخل نفق ⁦TLS⁩ —@127,234|لا وسيط يقرأه@163,249"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-label",
+  "detail": "«the same dialogue inside a …» (80,231) ∩ «no intermediary reads it» (126,246) by 138×3 px",
+  "sig": "the same dialogue inside a …@80,231|no intermediary reads it@126,246"
+ }
+]

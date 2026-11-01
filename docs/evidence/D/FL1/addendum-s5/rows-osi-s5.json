@@ -1,0 +1,29 @@
+[
+ {
+  "id": "osi",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-label",
+  "detail": "«الرسالة عارية» (98,317) ∩ «كما كُتبت تمامًا» (97,332) by 68×3 px",
+  "sig": "الرسالة عارية@98,317|كما كُتبت تمامًا@97,332"
+ },
+ {
+  "id": "osi",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-label",
+  "detail": "«the message, bare» (76,314) ∩ «exactly as it was written» (61,329) by 111×3 px",
+  "sig": "the message, bare@76,314|exactly as it was written@61,329"
+ },
+ {
+  "id": "osi",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-label",
+  "detail": "«الرسالة عارية» (93,310) ∩ «كما كُتبت تمامًا» (91,323) by 58×3 px",
+  "sig": "الرسالة عارية@93,310|كما كُتبت تمامًا@91,323"
+ }
+]

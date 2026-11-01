@@ -1,0 +1,20 @@
+[
+ {
+  "id": "mac-address",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«كل نبضة بحث تكشف العنوان ال…» (492,287) crossed by a circle sw=1.4 near (638,309)",
+  "sig": "كل نبضة بحث تكشف العنوان ال…@492,287|circle@574,285,292x292"
+ },
+ {
+  "id": "mac-address",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«every probe reveals the ori…» (430,288) crossed by a circle sw=1.4 near (641,308)",
+  "sig": "every probe reveals the ori…@430,288|circle@574,285,292x292"
+ }
+]

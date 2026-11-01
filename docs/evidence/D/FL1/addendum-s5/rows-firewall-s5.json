@@ -1,0 +1,38 @@
+[
+ {
+  "id": "firewall",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«سلّة المنع» (136,401) crossed by a path sw=2.0 near (147,401)",
+  "sig": "سلّة المنع@136,401|path@142,378,37x25"
+ },
+ {
+  "id": "firewall",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«the deny bin» (125,398) crossed by a path sw=2.0 near (147,398)",
+  "sig": "the deny bin@125,398|path@142,375,37x25"
+ },
+ {
+  "id": "firewall",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«سلّة المنع» (126,387) crossed by a path sw=2.0 near (136,387)",
+  "sig": "سلّة المنع@126,387|path@132,365,34x22"
+ },
+ {
+  "id": "firewall",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«the deny bin» (114,383) crossed by a path sw=2.0 near (136,384)",
+  "sig": "the deny bin@114,383|path@132,362,34x22"
+ }
+]

@@ -1,0 +1,18 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  · ar@1440 subnetting: done
+  · en@1440 subnetting: done
+  · ar@390 subnetting: done
+  · en@390 subnetting: done
+  · ar@360 subnetting: done
+  · en@360 subnetting: done
+  catalog rows → docs/evidence/D/FL1/addendum-s5/rows-subnetting-s5.json
+net-label-crossing: 1 concepts × 1 steps × 1440/390/360 px × ar+en — 0 finding row(s) across 0 concepts
+net-label-crossing: ✓ bbox ∩ polyline = ∅ and label ∩ label = ∅ on every scanned frame
+EXIT=0

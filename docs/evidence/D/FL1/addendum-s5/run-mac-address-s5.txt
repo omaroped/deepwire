@@ -1,0 +1,21 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  RED mac-address s5 ar@1440 [label-crosses-line] «كل نبضة بحث تكشف العنوان ال…» (492,287) crossed by a circle sw=1.4 near (638,309)
+  · ar@1440 mac-address: done
+  RED mac-address s5 en@1440 [label-crosses-line] «every probe reveals the ori…» (430,288) crossed by a circle sw=1.4 near (641,308)
+  · en@1440 mac-address: done
+  · ar@390 mac-address: done
+  · en@390 mac-address: done
+  · ar@360 mac-address: done
+  · en@360 mac-address: done
+  catalog rows → docs/evidence/D/FL1/addendum-s5/rows-mac-address-s5.json
+  label-crosses-line: 2
+net-label-crossing: 1 concepts × 1 steps × 1440/390/360 px × ar+en — 2 finding row(s) across 1 concepts (worst: mac-address = 2) — 2 birth frame(s) in /tmp/dw-fl1-shots-r8sX9A
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim
+EXIT=1

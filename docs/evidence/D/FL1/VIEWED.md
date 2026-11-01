@@ -310,3 +310,85 @@ ar-360, en-390 AND en-360 (a third identical pair beyond the two the Director na
   after2/DOM-PROBE-after2.txt (the 4 phone combos × measured rects).
 - after2/MD5SUMS-vs-rejected.txt — after2 vs the rejected round: all 6 full frames distinct
   from BOTH s4fit/before/ and s4fit/after/ (no byte-identical pair this time).
+
+## Round 3 — the ?step off-by-one addendum: the last step of every networking concept scanned for the first time (2026-11-01T~1230Z, w2c4)
+
+w8's msg 1035Z (docs/team/msgs/20261101T1035Z-w8-to-w2c.md) + ORDERS 10:20: the concept
+island's ?step grammar is 1-BASED (parseStepParam clamps <1 → 1 — src/lib/deep-link.ts), but
+this law deep-linked ?step=0..4: step 0 clamped onto index 0 (a duplicate of step 1's view)
+and the LAST step (?step=5, index 4) of every networking concept was NEVER scanned. The
+driver now deep-links ?step=1..5 (w8's 97741dc0 pattern; rows' `step` field = the deep-linked
+value, rendered index = step − 1), with NET_STEP/NET_VW driver knobs (w8's RB_STEP/RB_VW
+twins).
+
+**Catalog remap on the corrected keys** (applies to the run-3 catalog above): old s0 rows and
+old s1 rows rendered the SAME view (?step=0 clamps to 1) — sig-identical pairs collapse to
+?s=1; old s2/s3/s4 rows already carry the correct deep-linked key; ?s=5 rows are NEW below.
+The old run-3 catalog stays untouched above for honesty; the corrected-key re-merge into a
+frozen FL1_RED_BIRTH stays the standing lane item (w3b's 0700Z stale-rows note stands:
+firewall/nat/dns rows in the run-3 catalog pre-date their accepted fix rounds).
+
+**The addendum scan (born RED, this commit):** NET_STEP=5, one concept per run
+(CONCEPTS=<id>), 3 viewports × ar+en per concept, production standalone + chromium, reduced
+motion, fonts ready. Runs + per-concept row JSONs in addendum-s5/. **43 new finding rows
+across 8 concepts** (tls 12, dns 6, ports 6, dhcp 6, http-https 4, firewall 4, osi 3,
+mac-address 2) — clean at s5: subnetting, router-switch, tcp-udp, vpn, packets, ip-address,
+nat@1440 (nat is phoneHidden: phone widths are the disclosed skip, w3's un-hide lane).
+By kind: 34 label-crosses-line, 7 label-crosses-label, 2 line-through-pill.
+By viewport: 10×1440, 16×390, 17×360.
+
+Birth frames read (opened at 100 %, each against the s5 caption visible in the frame):
+- tls/before/fl1-tls-s5-ar-1440.png / -en-1440.png — «الختام والقفل» / "two Finished messages
+  cross — and the padlock appears in one round trip": the dashed lifelines start INSIDE the
+  «العميل»/«الخادم» ("client"/"server") device labels' boxes (the tcp-udp s2 lifeline class);
+  both Finished arrows read whole, the seal + https/1-RTT pills clear. Matches 4 rows @1440.
+- tls/before/fl1-tls-s5-ar-390.png — phone: «العميل»/«الخادم» labels sit ON their arrow
+  starts (sw 2.4) above the Finished pills; caption band whole below. Matches 4 rows @390.
+  (en-390/en-360/ar-360 the same class; at 360 the caption card covers the lower stage —
+  the w0b card-over-scene class — while the label×line geometry stays real in the stage.)
+- dns/before/fl1-dns-s5-ar-390.png / -en-360.png — «الذاكرة المؤقتة» / "The cache": the
+  record pill «example.com · 93.184.216.34» is crossed by the cache-chain curve (sw 2.2), and
+  «الذاكرة المؤقتة (Cache)» ∩ the record pill by 118×3 px (390 ar) — the cache card's two
+  labels ride each other while the chain runs through. Real and visible at 390 (stage top).
+  At 360 the card band covers the stage — rows measured beneath it (w0b visibility class,
+  real stage geometry kept).
+- ports/before/fl1-ports-s5-en-360.png (+ar-360) — "Dispatch on arrival": the stage band is
+  card-covered at 360; the probe measures «:51234» crossed by THREE registry-wire paths
+  (sw 3.0, identical sig ×3) — real scene geometry beneath the card (w0b visibility class).
+  Matches 6 rows @360.
+- dhcp/before/fl1-dhcp-s5-ar-1440.png / -en-1440 — «الإيجار 24 ساعة» / "The lease and its
+  renewal": the orange T1 midpoint tick (sw 2.0) ENTERS and EXITS the green 24-hour lease bar
+  (539×29, rx≈h/2 → the probe's pill class) between t=0.25..0.75 — the dns-s4 stroke-over-pill
+  class, orange dashes visible ON the green bar. Matches 2 rows @1440.
+- dhcp/before/fl1-dhcp-s5-en-390.png (+ar-390, 360 pair) — phone: the lease bar + «T1 ·
+  halfway»/«T1 · منتصف المدة» sit beneath the caption card; the label×bar crossing is real
+  stage geometry (w0b visibility class). Matches 4 rows @390/360.
+- http-https/before/fl1-http-https-s5-en-1440.png / -ar-1440 — "The sealed envelope": the
+  padlock glyph (a stroked path, sw 2.4) is drawn ON the URL text «https://example.com»
+  inside the browser chrome — the lock covers the «h»/"h". Matches 2 rows @1440.
+- http-https/before/fl1-http-https-s5-en-390.png / -ar-390 — phone: the stage's two subtitle
+  lines ("the same dialogue inside a TLS tunnel —" ∩ "no intermediary reads it") intrude
+  138×3 px / 65×3 px — line boxes tighter than the 2 px tolerance. Matches 2 rows @390.
+- firewall/before/fl1-firewall-s5-en-390.png / -ar-360 — "Deny by default": the drop-path to
+  the deny bin crosses «the deny bin»/«سلّة المنع» (sw 2.0) at the bin's label — at 390 the
+  stage top is visible, at 360 the card covers it (w0b visibility class). Matches 4 rows.
+- osi/before/fl1-osi-s5-ar-390.png / -en-390 — "Ascending and unwrapping": the violet
+  bare-message pill's two lines («الرسالة عارية» ∩ «كما كُتبت تمامًا» / "the message, bare" ∩
+  "exactly as it was written") overlap by 58–111 × 3 px — real, visible, line-boxes too tight
+  in the pill. Matches 3 rows @390 (+ar-360 beneath the card, w0b visibility class).
+- mac-address/before/fl1-mac-address-s5-en-1440.png (+ar-1440) — "Randomization": the
+  outermost probe ring (circle sw 1.4) reaches up into the subtitle «every probe reveals the
+  original address — randomization mints one per network» near its top arc. Matches 2 rows.
+
+**Disclosures:** (a) the terms consent banner rode some birth frames (the runs did not seed
+the flat consent store) — the banner sits at the frame bottom and hides no stage defect
+above; fix-round before/after frames will be re-shot clean with the flat-store seed (w2c3's
+1c095e6c pattern). (b) The rows on card-covered stages (dns/ports/dhcp/firewall/osi at
+360; dhcp T1 at 390) are real stage geometry the card currently hides — the card-over-scene
+class itself is w0b's 08:58 law; these rows stay in this law's catalog (they may only
+shrink) and the scene-local fixes proceed in this lane without touching any card.
+(c) nat s5 was scanned at 1440 only (the phoneHidden disclosed skip); subnetting,
+router-switch, tcp-udp, vpn, packets, ip-address are s5-CLEAN at all three viewports ×
+ar+en — no row to fix there.
+
+The law stays UNWIRED (ORDERS 04:28: wire only when the whole corpus is green).

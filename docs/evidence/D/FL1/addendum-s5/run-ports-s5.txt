@@ -1,0 +1,25 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  · ar@1440 ports: done
+  · en@1440 ports: done
+  · ar@390 ports: done
+  · en@390 ports: done
+  RED ports s5 ar@360 [label-crosses-line] «:51234» (144,284) crossed by a path sw=3.0 near (180,311)
+  RED ports s5 ar@360 [label-crosses-line] «:51234» (144,284) crossed by a path sw=3.0 near (180,311)
+  RED ports s5 ar@360 [label-crosses-line] «:51234» (144,284) crossed by a path sw=3.0 near (180,311)
+  · ar@360 ports: done
+  RED ports s5 en@360 [label-crosses-line] «:51234» (144,280) crossed by a path sw=3.0 near (180,308)
+  RED ports s5 en@360 [label-crosses-line] «:51234» (144,280) crossed by a path sw=3.0 near (180,308)
+  RED ports s5 en@360 [label-crosses-line] «:51234» (144,280) crossed by a path sw=3.0 near (180,308)
+  · en@360 ports: done
+  catalog rows → docs/evidence/D/FL1/addendum-s5/rows-ports-s5.json
+  label-crosses-line: 6
+net-label-crossing: 1 concepts × 1 steps × 1440/390/360 px × ar+en — 6 finding row(s) across 1 concepts (worst: ports = 6) — 2 birth frame(s) in /tmp/dw-fl1-shots-2oavLb
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim
+EXIT=1

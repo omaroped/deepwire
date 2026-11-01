@@ -64,3 +64,50 @@ after/ (8 PNG, read at 100 %, pill bottom 704 = 844−140 → the 8.75rem band, 
 - dock-vpn-s4-en-360.png: play clear; BETA pill lifted; 4/5 counter clear.
 
 law-green-rows.json: empty array — 0 failing rows on the full matrix.
+
+---
+
+# ROUND 4 — r4: the lifted launchers vs the narration text (ORDERS 00:40 item 1 + 02:40 item 5 + 03:00 item 1 + 05:38 item 1; w7c; read 2026-11-01T063xZ)
+
+Law: tests/ci/dock-clearance-r4.test.mjs (checks 6–8 MOVED out of the parent per ORDERS
+05:38(b); unwired while red; wired at the END of test:ci once green). Born RED at ea9da7ed:
+100 rows / 20 positive cases — the launchers (8.75rem line) float INSIDE the narration card's
+visible band (card box ends y=710 vs launcher top 652 at 390; 606 vs 548 at 360): body lines
+4–5 under the pill + FAB at rest, the scroll-end footer hint under them too; title and the
+dock's Play were already clear (play centre-hit clean — the birth's pill-on-Play frame was a
+stale-frame artifact, matching w0's fit census). Fix: ONE additive globals.css block after
+w0's d18-fit block — the lesson row reserves the launcher band (height −4.25rem; the band
+intrudes 58 px into the row, +8 px check-7 clearance + 2 px slack); the narration keeps its
+FULL 12.5rem share (d18-fit F3 floor 4/3 lines), the stage frame keeps ≥ 120 px (F1). GREEN:
+0 rows on all 20 cases (law-green-r4.txt); parent law (checks 1–5) + d18-fit + d18-phone +
+d18-landscape re-run PASS on the same tree.
+
+before-r4/ (the ea9da7ed birth frames; these four read at 100 %, the other 16 law-verified):
+- dock-round4-networking-router-switch-ar-390.png: AR 390 — the tutor FAB (start) and the β
+  pill (end) sit ON the body's lines 4–5 («عنوان MAC للإطار…» behind the FAB); the card's
+  white band runs behind both launchers down to the dock; title «داخل الی الواحد» + Play clear.
+- dock-round4-networking-router-switch-en-390.png: EN 390 mirror — BETA pill covers the start
+  of body line 4 («a frame fr…»), the FAB covers the end of line 5 («…MAC addres» cut); Play clear.
+- dock-round4-networking-router-switch-ar-360.png: AR 360 — body line 4 «عنوان MAC…» rides
+  under both launchers mid-card; title + Play clear.
+- dock-round4-networking-router-switch-en-360.png: EN 360 — body lines 4–5 under the BETA pill
+  and FAB («…switch in», «…laptop carrie» cut); Play clear.
+
+after-r4/ (the fix frames; all 20 matrix frames present, these five read frame-by-frame):
+- dock-round4-networking-router-switch-ar-390.png: AR 390 — the card's band now ends ABOVE the
+  launcher row: all 5 body lines readable end-to-end («…5 أجهزة و5 منافذ» whole); FAB + β pill
+  in their own reserved band below the card; the deepwire:// footer hint shows BELOW the
+  launchers (scroll-end clear of them); title + Play clear.
+- dock-round4-networking-router-switch-en-390.png: EN 390 mirror — 5 full body lines readable
+  («…the phone's MAC address,» whole), launchers in the reserved band, footer hint below them,
+  Play clear.
+- dock-round4-networking-router-switch-ar-360.png: AR 360 — same at 360: card ends above the
+  band, 5 lines readable, launchers + footer hint clear of all text, Play clear. Honest trade:
+  the stage frame is 66 px shorter — the portrait composition shows its top at rest and scrolls
+  INSIDE the bounded frame at authored scale (d18-fit's disclosed per-concept scroll debt rows;
+  the law stays green).
+- dock-round4-networking-router-switch-en-360.png: EN 360 — mirror of the AR 360 after frame;
+  5 lines readable; launchers + hint clear; Play clear; stage scrolls internally, unshrunk svg.
+- dock-round4-python-py-loops-ar-390.png: py-loops AR 390 — python's portrait composition
+  (for-line, item pill, basket arc) renders inside the shorter frame; narration title + 5 lines
+  clear of the launchers; footer hint below the band; Play clear.

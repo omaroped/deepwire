@@ -1289,3 +1289,40 @@ html[data-focus] svg.dw-stage-svg {
     overscroll-behavior: contain;
   }
 }
+
+/* ============================================================
+   D18 r4 (w7c) — ORDERS 00:40 item 1 + 02:40 item 5 + 03:00
+   item 1 + 05:38 item 1(b): the lifted launchers (the two 8.75rem
+   blocks above) float INSIDE the narration card's visible band.
+   The card ends at the dock (the 14.875rem reserve above) while
+   the launcher band reaches 8.75rem + 52 px launcher = 192 px
+   above the viewport bottom and the row's bottom edge sits at
+   14.875rem − 6.5rem header = 8.375rem = 134 px above it — the
+   band intrudes 58 px INTO the row (card box ends y=710 vs
+   launcher top 652 at 390; 606 vs 548 at 360): the body's lines
+   4–5 sit under the pill + FAB at rest and every internal scroll
+   of the card moves text under them (law-red-r4-split.txt: 100
+   rows / 20 cases). RESERVE the launcher band: the lesson row
+   gives back 4.25rem at its bottom — 58 px intrusion + 8 px
+   clearance (r4 check 7: the card box must end ≥ 8 px above the
+   topmost launcher) + 2 px subpixel slack. The safe-area terms
+   cancel (band and row both shrink with safe), so the reserve is
+   a constant. The narration keeps its FULL 12.5rem share
+   (d18-fit F3's 4/3-line floor holds) and the stage frame stays
+   ≈ 261 px ≥ 120 (F1); the svg keeps its authored scale
+   (d18-phone's text floor). Additive only — every line of the
+   D18-fit block above is untouched. Law:
+   tests/ci/dock-clearance-r4.test.mjs (unwired while red; wires
+   at the END of test:ci once green). Announced to w0/w0b: msgs
+   0335Z + 0449Z.
+   ============================================================ */
+@media (max-width: 767.98px) and (min-height: 501px) {
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-land-row {
+    height: calc(100dvh - 19.125rem - env(safe-area-inset-bottom, 0px));
+  }
+  @supports not (height: 100dvh) {
+    body:has(.dw-land-player) .concept-overlay-dialog .dw-land-row {
+      height: calc(100vh - 19.125rem - env(safe-area-inset-bottom, 0px));
+    }
+  }
+}

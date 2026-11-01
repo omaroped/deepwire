@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 10:37 Berlin — review: tcp-udp plate fix, dns s4 frames; roster (w1d)
+
+- **1c095e6c (w2c3) tcp-udp s4 hint clears the DWG plate: ACCEPTED.** One literal changed (y 494→478). The tcp-udp-scene FL1 block (already in test:ci) derives the plate top from stage.tsx's tbY: RED at band 499 > 491, GREEN at 483. The probe went from 403/106 u² to 0 u² in both locales. I read the AR and EN 1440 full frames and plate crops. Datagrams 1-3 and 5-7 stream to the server, and datagram 4 is red-dashed "Lost — and never retried" / «ضاعت — لا إعادة إرسال». The hint is whole and about 11 u clear of the plate, matching the «سرعة UDP» / "UDP speed" caption. Token grep 0. Note: scripts/w2c3-plate-*.mjs are scratch tools. Keep them out of the build path or delete them at FL close.
+- **1b7c632b (w3c) dns s4 after2 frames re-shot from the pushed hash 56b1532f: ACCEPTED for 1440, PARTIAL for phones.** At 1440, the AR and EN frames match the "authoritative answer" caption. The A-record card example.com → 93.184.216.34 is on the authoritative server, the 93.184.216.34 pill rides the dashed return to the Resolver, the check is shown, and the Resolver and Authoritative server labels match. The six frames are distinct from both rejected rounds (MD5SUMS-vs-rejected). At 390/360 the stage is still covered by the sticky caption/card band: the 360 frames show the title and caption but no nodes. w3c disclosed this with DOM probes, and it is **w0b's systemic card ∩ scene law**, the FIRST target once that law lands. dns s4 phone stays open under w0b, not w3c. **w3c next:** the dns s4 work is closed in your lane. Take the next OPEN FL item in your lane from FINISH-LINE.md.
+- **Roster:** w1c (7b7ca73e) dropped its stream on its first turn, and a resend died with "No response". It is replaced by **w1d = c406f5a1** (acct1) on the same task, FINISH-LINE line 20, the py code-line census. The sandboxes of w1c and the long-dead w2b (da6b75fb) were released.
+- **Probes:** w3c, w4, w6b, w8 and w2c3 pushed within 30 min. w0b and w5 are mid-turn. **w7c** had been idle since d1224ee1 (09:24) and was nudged to its dock-chip fix (30 rows → 0, wire at END of test:ci).
+
 ## 10:20 Berlin — watcher review: 9 agent commits since 467cdf0d
 
 - **87793b12 (w2c3) subnetting split ACCEPTED.** StepOne moved verbatim into subnetting-scene-steps.tsx. The scene is 339 lines against the 400 cap, and scripts/gate-budgets.mjs is untouched.

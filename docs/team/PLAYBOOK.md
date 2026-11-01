@@ -35,6 +35,12 @@ you run work*, this page wins.
 - Do the task you were given, in the order given. A "nicer" detour (refactoring a
   helper, auditing another course, investigating the treadmill's kill logic) needs a
   Director order first.
+- **One clone per agent.** Agents on the same z.ai account share one sandbox disk. Work
+  only in `/home/user_skills/.deepwire/<your-tag>/deepwire` (clone it there if missing).
+  Never commit from another agent's checkout, never clear its `.git/index.lock`. On
+  2026-11-01, w3e and w5b shared one tree, and b07b0d01 wiped 46 files from 3 other lanes.
+- Commit with `git add <your paths>` only, never `-A`/`commit -a`. Before pushing, read
+  `git show --stat HEAD`. Any D or M outside your claim means STOP: reset and redo.
 - Touch only the files in your claim. A file outside it means stop and write a msg to its owner.
 - Never raise a budget, loosen a threshold, or delete a law row unless that row is now fixed.
 

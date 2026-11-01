@@ -61,6 +61,7 @@ import path from "node:path";
 const repo = path.resolve(import.meta.dirname, "..", "..");
 const { CONCEPT_SEEDS } = await import("file://" + path.join(repo, "src/content/seeds.ts"));
 const { isPhoneHidden } = await import("file://" + path.join(repo, "src/content/modules.ts"));
+const { ROBOTICS_LAB_LABELS } = await import("file://" + path.join(repo, "src/components/playground/robotics-labels.ts"));
 
 let failures = 0;
 const expect = (name, cond, extra = "") => {
@@ -115,7 +116,7 @@ if (!browser) {
     const ids = Object.keys(CONCEPT_SEEDS).filter((x) => !isPhoneHidden(x));
     const only = process.env.DRAG_ONLY || null;
     const d1ids = only ? ids.filter((x) => x === only) : ids;
-    const runD1 = d1ids.length > 0;
+    const runD1 = d1ids.length > 0 && process.env.DRAG_SKIP_D1 !== "1";
     const runChecks = !only; // DRAG_ONLY is a D1 loop affordance — D2–D5 ride the full run only
     const census = { d1: [], d2: [], d3: [], d4: [], d5: [] };
     let rowCount = 0;
@@ -305,54 +306,74 @@ if (!browser) {
             expect(`D3 ${vp.width}x${vp.height} ${lang}: one finger drags the lab target`, row3.checks.D3, `before=${JSON.stringify(lab3.cross)} after=${JSON.stringify(after3)}`);
           }
 
-          /* D4 — tap the "manual" φ button (aria-checked="false" in the
-             radiogroup), then touch-drag the range track left→right.
-             dir="ltr" is hardcoded on the input, so left = min in BOTH
-             langs. The value must move ≥ 100. */
-          await page.evaluate(() => {
-            document.querySelector('[data-lab="robotics"] [role="radiogroup"]')?.scrollIntoView({ block: "center" });
-          });
-          await page.waitForTimeout(300);
-          const grp = await page.evaluate(() => {
-            const g = document.querySelector('[data-lab="robotics"] [role="radiogroup"]');
+          /* D4 — tap the "manual" φ button, then touch-drag the range
+             track left→right. The φ group is scoped by its aria-label
+             (L.math.phiLabel, per lang) AND the button by the φManual
+             label text — v1 grabbed the FIRST [role=radiogroup] (the
+             elbow toggle) and its red rows were a driver bug, disclosed
+             in the claim. dir="ltr" is hardcoded on the input, so left
+             = min in BOTH langs. The value must move ≥ 100. */
+          const phiGroup = await page.evaluate(({ phiLabel, phiManual }) => {
+            const g = [...document.querySelectorAll('[data-lab="robotics"] [role="radiogroup"]')]
+              .find((x) => (x.getAttribute("aria-label") || "").trim() === phiLabel);
             if (!g) return null;
-            const b = [...g.querySelectorAll("button")].find((x) => x.getAttribute("aria-checked") === "false");
+            const b = [...g.querySelectorAll("button")].find((x) => x.textContent.trim() === phiManual);
             if (!b) return null;
             const r = b.getBoundingClientRect();
             return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-          });
-          if (!grp) {
+          }, { phiLabel: ROBOTICS_LAB_LABELS[lang].math.phiLabel, phiManual: ROBOTICS_LAB_LABELS[lang].math.phiManual });
+          if (!phiGroup) {
             row4.checks.D4 = false;
-            row4.err = "no-radiogroup/inactive-button";
+            row4.err = "no-phi-radiogroup/manual-button";
             expect(`D4 ${vp.width}x${vp.height} ${lang}: φ manual button present`, false, row4.err);
           } else {
-            await touchTap(cdp, grp.x, grp.y);
-            const r4 = await page.evaluate(() => {
-              const inp = document.querySelector('[data-lab="robotics"] input[type="range"]');
-              if (!inp) return null;
-              const rr = inp.getBoundingClientRect();
-              return {
-                value: inp.value,
-                rect: { l: rr.left, r: rr.right, cy: rr.top + rr.height / 2 },
-              };
-            });
-            if (!r4 || !r4.rect || r4.rect.r - r4.rect.l < 40) {
+            await page.evaluate(({ phiLabel }) => {
+              const g = [...document.querySelectorAll('[data-lab="robotics"] [role="radiogroup"]')]
+                .find((x) => (x.getAttribute("aria-label") || "").trim() === phiLabel);
+              g?.scrollIntoView({ block: "center" });
+            }, { phiLabel: ROBOTICS_LAB_LABELS[lang].math.phiLabel });
+            await page.waitForTimeout(300);
+            const gp = await page.evaluate(({ phiLabel, phiManual }) => {
+              const g = [...document.querySelectorAll('[data-lab="robotics"] [role="radiogroup"]')]
+                .find((x) => (x.getAttribute("aria-label") || "").trim() === phiLabel);
+              const b = [...(g?.querySelectorAll("button") ?? [])].find((x) => x.textContent.trim() === phiManual);
+              if (!b) return null;
+              const r = b.getBoundingClientRect();
+              return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+            }, { phiLabel: ROBOTICS_LAB_LABELS[lang].math.phiLabel, phiManual: ROBOTICS_LAB_LABELS[lang].math.phiManual });
+            if (!gp) {
               row4.checks.D4 = false;
-              row4.err = `slider absent or too narrow after manual tap: ${JSON.stringify(r4)}`;
-              expect(`D4 ${vp.width}x${vp.height} ${lang}: φ slider appears`, false, row4.err);
+              row4.err = "phi-manual-button-unmeasurable-after-scroll";
+              expect(`D4 ${vp.width}x${vp.height} ${lang}: φ manual button present`, false, row4.err);
             } else {
-              await touchDrag(cdp, r4.rect.l + 8, r4.rect.cy, r4.rect.r - r4.rect.l - 16, 0);
-              await page.waitForTimeout(300);
-              const after4 = await page.evaluate(() => {
+              await touchTap(cdp, gp.x, gp.y);
+              const r4 = await page.evaluate(() => {
                 const inp = document.querySelector('[data-lab="robotics"] input[type="range"]');
-                return inp ? inp.value : null;
+                if (!inp) return null;
+                const rr = inp.getBoundingClientRect();
+                return {
+                  value: inp.value,
+                  rect: { l: rr.left, r: rr.right, cy: rr.top + rr.height / 2 },
+                };
               });
-              const v0 = Number(r4.value);
-              const v1 = Number(after4);
-              row4.checks.D4 = after4 !== null && v1 - v0 >= 100;
-              row4.before = r4.value;
-              row4.after = after4;
-              expect(`D4 ${vp.width}x${vp.height} ${lang}: one finger drives the φ slider`, row4.checks.D4, `value ${r4.value} → ${after4}`);
+              if (!r4 || !r4.rect || r4.rect.r - r4.rect.l < 40) {
+                row4.checks.D4 = false;
+                row4.err = `slider absent or too narrow after manual tap: ${JSON.stringify(r4)}`;
+                expect(`D4 ${vp.width}x${vp.height} ${lang}: φ slider appears`, false, row4.err);
+              } else {
+                await touchDrag(cdp, r4.rect.l + 8, r4.rect.cy, r4.rect.r - r4.rect.l - 16, 0);
+                await page.waitForTimeout(300);
+                const after4 = await page.evaluate(() => {
+                  const inp = document.querySelector('[data-lab="robotics"] input[type="range"]');
+                  return inp ? inp.value : null;
+                });
+                const v0 = Number(r4.value);
+                const v1 = Number(after4);
+                row4.checks.D4 = after4 !== null && v1 - v0 >= 100;
+                row4.before = r4.value;
+                row4.after = after4;
+                expect(`D4 ${vp.width}x${vp.height} ${lang}: one finger drives the φ slider`, row4.checks.D4, `value ${r4.value} → ${after4}`);
+              }
             }
           }
         } catch (e) {

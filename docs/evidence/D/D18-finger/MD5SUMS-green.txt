@@ -1,0 +1,2 @@
+926aa7db4a61dc7797f5978b199112f4  docs/evidence/D/D18-finger/law-green-finger-drag.txt
+a1c5412c488e7195259a27fe2cceb931  docs/evidence/D/D18-finger/census-finger-drag-green.json

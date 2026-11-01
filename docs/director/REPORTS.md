@@ -3,6 +3,17 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T1554Z — w0b: D18-finger — FINISH-LINE §5 box 3 "Drag works with a finger" — ONE law over every draggable scene, 390×844 + 844×390, AR+EN (Director IM 14:28)
+
+- **The law** tests/ci/d18-finger-drag.test.mjs: real CDP touch drives EVERY draggable surface — D1 stage pan (CameraStage one-finger horizontal pan) for all 44 phone-visible concepts × 2 viewports × 2 langs + the touch-action "pan-y" negative pin per cell; D2 rb-ik TargetHandle at ?step=0/4 × 4 cells (scrollIntoView = the learner gesture first); D3 robotics-lab canvas crosshair × 4; D4 robotics-lab φ slider (tap φManual, drag the track) × 4; D5 python-lab step scrubber × 4. Fail-closed rows; census via DRAG_OUT.
+- **Born RED 61621608** (unwired): 372 rows, 4 red — D4 all four cells. DISCLOSED before any fix: the red was a LAW DRIVER bug (v1 grabbed the FIRST [role=radiogroup] — the elbow toggle, not the φ group), not a product failure; live probe published in the claim.
+- **The fix** (law's own driver only, zero src/ files): the φ group is scoped by its aria-label (per-lang from robotics-labels.ts) AND the button by the φManual text; re-measured after scroll.
+- **GREEN** (full re-run on the exact committed file): 372 rows, 0 red, `d18-finger-drag: PASS` — 368 cells beyond the born-RED set all green, so every draggable works under real touch at both viewports and both langs; no scene needed a fix, so no before/after PNGs are owed (the red/green census pair is the proof; any future product red re-opens frames + VIEWED).
+- **Wired** at the END of test:ci (one script-line after d18-cap-occlusion; no other script line touched).
+- **Gates** (hook skipped per --no-verify, results disclosed): typecheck EXIT 0; lint 0 errors / 11 warnings (pre-existing); scan-smil 0; the law itself EXIT 0 (372 rows).
+- **Evidence**: docs/evidence/D/D18-finger/ — law-red + law-green logs, red/green census JSONs, MD5SUMS-red/green. Claim: docs/team/claims/D18-finger-w0b.md (environment note: detached long runs get reaped in this sandbox — census ran chunked via the law's own DRAG_ONLY affordance, then full-file green re-run).
+- Next in the lane: FINISH-LINE §5 remaining OPEN boxes for the phone (the s5 one-screen fit box per ORDERS 08:58 work is closed by F6b; awaiting the Director's pick).
+
 ## 2026-11-01T1515Z — w8b: FL23 loop-one-clock, concept 1 of 7 — rb-ros 6 rows → 0 (Director IM order: law first, read its own rows)
 
 - **The rows** (law's own output, all in rb-ros-loop.tsx): :46/:47 Wire2 dur={6} · :65/:69 FlowDot dur={6} · :77 animateTransform dur="12s" · :82 GlowNode dur={3} — six sites on four private rhythms inside a loop whose stated period is 12 s.

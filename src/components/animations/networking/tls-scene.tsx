@@ -77,8 +77,12 @@ function Pair({ labels, y = 150 }: { labels: TlsLabels; y?: number }) {
     <g>
       <Device x={170} y={y} kind="laptop" label={labels.client} color={CYAN} scale={1.25} />
       <Device x={790} y={y} kind="server" label={labels.server} color={GREEN} scale={1.25} />
-      <line x1={170} y1={y + 44} x2={170} y2={470} stroke="var(--ink-3)" strokeWidth={1.3} strokeDasharray="4 6" opacity={0.6} />
-      <line x1={790} y1={y + 44} x2={790} y2={470} stroke="var(--ink-3)" strokeWidth={1.3} strokeDasharray="4 6" opacity={0.6} />
+      {/* FL1 s5 addendum: lifelines start BELOW the device labels (the
+          scale-1.25 label's Arabic descender box reaches ≈ y+61; the old
+          y+44 start ran straight through the label box — the tcp-udp
+          lifeline class). Bottom stays y2=470. */}
+      <line x1={170} y1={y + 66} x2={170} y2={470} stroke="var(--ink-3)" strokeWidth={1.3} strokeDasharray="4 6" opacity={0.6} />
+      <line x1={790} y1={y + 66} x2={790} y2={470} stroke="var(--ink-3)" strokeWidth={1.3} strokeDasharray="4 6" opacity={0.6} />
     </g>
   );
 }

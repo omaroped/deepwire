@@ -38,8 +38,12 @@ function Endpoints({ labels: L, y }: { labels: TlsLabels; y: number }) {
       <Lbl x={820} y={y + 78} size={40} weight={700} fill="var(--ink)">
         {L.server}
       </Lbl>
-      <line x1={140} y1={y + 96} x2={140} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
-      <line x1={820} y1={y + 96} x2={820} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+      {/* FL1 s5 addendum: lifelines start BELOW the device labels (the
+          size-40 Arabic label's descender box reaches ≈ y+100; the old
+          y+96 start touched it — the tcp-udp lifeline class). Bottom
+          stays y2=518. */}
+      <line x1={140} y1={y + 108} x2={140} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+      <line x1={820} y1={y + 108} x2={820} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
     </g>
   );
 }

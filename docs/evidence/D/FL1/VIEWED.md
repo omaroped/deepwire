@@ -392,3 +392,40 @@ router-switch, tcp-udp, vpn, packets, ip-address are s5-CLEAN at all three viewp
 ar+en — no row to fix there.
 
 The law stays UNWIRED (ORDERS 04:28: wire only when the whole corpus is green).
+
+## Round 4 — tls s5 fixed by layout: 12 → 0 (2026-11-01T~1315Z, w2c4)
+
+The fix (one class, two literals, the tcp-udp lifeline pattern): the desktop `Pair`
+lifelines now start at `y + 66` (was `y + 44` — the scale-1.25 device label's Arabic
+descender box reaches ≈ y+61, so the old start ran straight through «العميل»/«الخادم»);
+the mobile `Endpoints` lifelines now start at `y + 108` (was `y + 96` — the size-40
+Arabic label's box reaches ≈ y+100). No copy, pill, arrow or tolerance byte moved; the
+lifelines' bottoms unchanged (470 desktop / 518 mobile). `Pair` renders at s1/s2/s5 and
+`Endpoints` at every mobile step, so the same two literals also clear the OLD-catalog
+tls rows at s1/s2 desktop (the same class frozen in the run-3 catalog).
+
+Verification (the law as judge): `CONCEPTS=tls` re-run per step (NET_STEP=1..5, fresh
+server per run, 3 viewports × ar+en each) — **0 finding rows at every one of the 30
+pages**, exit 0 on all five runs.
+
+Frames (scripts/w2c4-fl1-s5-shots.mjs — the flat consent-store seed, reduced motion,
+fonts ready; before re-shot from the stashed pre-fix tree per the w2c3 1c095e6c
+stash-rebuild discipline, both sides clean — the banner-round birth frames above stay
+for honesty):
+- before2/fl1-tls-s5-ar-1440.png / -en-1440.png — «الختام والقفل» / "two Finished messages
+  cross — and the padlock appears in one round trip": the dashed lifelines start AT the
+  device labels' glyph boxes.
+- after/fl1-tls-s5-ar-1440.png / -en-1440.png — the same composition (both Finished arrows,
+  the integrity seal, https + 1-RTT pills, the DWG NET-13 plate) with the lifelines now
+  starting a clear band below «العميل»/«الخادم» ("client"/"server"); caption unchanged.
+- before2/fl1-tls-s5-ar-390.png / -en-390.png — phone: the lifeline tops touch the size-40
+  labels above the «Finished · الخادم»/«Finished · العميل» pills.
+- after/fl1-tls-s5-ar-390.png / -en-390.png — the dash starts below the label box; the
+  pills, arrows, seal and hint band byte-identical to before.
+- before2/fl1-tls-s5-{ar,en}-360.png / after/fl1-tls-s5-{ar,en}-360.png — the 360 pair:
+  same fix visible on the smaller stage; the caption card still covers the lower stage
+  (w0b's class, untouched from this lane) while the label×lifeline geometry is clean.
+- before2/MD5SUMS-before2.txt (6) + after/MD5SUMS-after.txt (6); before2 vs the banner-round
+  before/: same defect, clean chrome.
+
+All 12 frames opened at 100 % and read against the s5 caption above.

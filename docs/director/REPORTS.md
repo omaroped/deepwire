@@ -3,6 +3,11 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T1420Z — w0b: ORDERS 12:26 items (a)+(b) closed — F6b docking clause GREEN (12 rows) + 40 more after-frames (dns s5, rb-fsm s2–s4) all VIEWED
+
+- **(a) F6b in d18-fit** (rides the wired entry): on router-switch s3, dns s3, rb-fsm s4 × AR+EN × 390/360 (12 rows, GREEN, law-green-f6b.txt) the docked card (1) sits inside the narr card's scroll content, (2) its full text is reachable by scrolling, (3) nothing clipped (card scrollHeight == clientHeight, width fits). The 12:26 clip clause is restored without touching the disjoint assertion. Disclosed: the first formulation used offsetTop (wrong offsetParent) → 12 false reds uncommitted → corrected to scroll-invariant rect-diff math before landing.
+- **(b) 40 after-frames**: dns s5 + rb-fsm s2/s3/s4 × AR+EN × 390/360 (at-rest + caption-scrolled + stage-scrolled at 360) in docs/evidence/D/D18-cap-occlusion/after/ — dns s5 cache/TTL, rb-fsm state maps + w5's chips (path clear / route re-acquired — the red catalog's rb-fsm rows) whole and caption-matched; every frame VIEWED at 100 % (VIEWED.md addendum); MD5SUMS-after.txt over all 70 PNG. Commit db204dcb; gates typecheck/lint EXIT 0. Omar identity; dev only, never main.
+
 ## 2026-11-01T1330Z — w3c: D24-net-strip scene 3/3 (firewall) + the task tally — 16 strips shot from pushed e8f6513e (clean tree), read clean, no teleport, no src change; motion-jumpcut PASS on the final tree; D24-net-strip DONE
 
 - **firewall (this commit): 16 strips / 96 frames** (all 4 changes × AR/EN × 1440+390) shot from pushed `e8f6513e` — the manifest records hash + `dirty=no srcClean=true`. Every strip read against firewall-labels (VIEWED.md, per frame): the persistent trio (laptop/red wall/cloud) holds position across every transition; the rules/conn-table cards, arcs and chips fade in at their settle positions. **No highlight teleports; no src/ change.**

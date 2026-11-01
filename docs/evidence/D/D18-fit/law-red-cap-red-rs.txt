@@ -1,0 +1,7 @@
+# d18-fit red — 2026-11-01T05:30:43.042Z
+concepts: 1 (FIT_ONLY=router-switch)
+failures: 4
+caption ar-390 router-switch: cap-outside-stage
+caption en-390 router-switch: cap-outside-stage
+caption ar-360 router-switch: cap-outside-stage
+caption en-360 router-switch: cap-outside-stage

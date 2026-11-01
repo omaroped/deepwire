@@ -1,0 +1,248 @@
+{
+ "390x844": [
+  {
+   "id": "router-switch",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 492,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 308,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 606,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 308
+      }
+     }
+    },
+    "narration": {
+     "t": 563.8,
+     "b": 905.8,
+     "visibleH": 155.2,
+     "lineHeight": 28.5,
+     "lines": 5.45,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  }
+ ],
+ "360x740": [
+  {
+   "id": "router-switch",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 388,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 204,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 502,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 204
+      }
+     }
+    },
+    "narration": {
+     "t": 459.8,
+     "b": 830.3,
+     "visibleH": 155.2,
+     "lineHeight": 28.5,
+     "lines": 5.45,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  }
+ ],
+ "caption": {
+  "ar-390": {
+   "frame": {
+    "t": 184,
+    "b": 492,
+    "l": 25,
+    "r": 365
+   },
+   "cap": {
+    "t": 446.3,
+    "b": 546.6,
+    "l": 26,
+    "r": 364
+   },
+   "capText": "البث يخرج من كل المنافذ في آن واحد — ولا يتوقف إلا",
+   "capScroll": "0|100|100",
+   "svgH": 190.1
+  },
+  "en-390": {
+   "frame": {
+    "t": 184,
+    "b": 492,
+    "l": 25,
+    "r": 365
+   },
+   "cap": {
+    "t": 439.1,
+    "b": 539.4,
+    "l": 26,
+    "r": 364
+   },
+   "capText": "broadcast leaves every port at once — and stops on",
+   "capScroll": "0|100|100",
+   "svgH": 190.1
+  },
+  "ar-360": {
+   "frame": {
+    "t": 184,
+    "b": 388,
+    "l": 25,
+    "r": 335
+   },
+   "cap": {
+    "t": 429.4,
+    "b": 529.7,
+    "l": 26,
+    "r": 334
+   },
+   "capText": "البث يخرج من كل المنافذ في آن واحد — ولا يتوقف إلا",
+   "capScroll": "0|100|100",
+   "svgH": 173.3
+  },
+  "en-360": {
+   "frame": {
+    "t": 184,
+    "b": 388,
+    "l": 25,
+    "r": 335
+   },
+   "cap": {
+    "t": 422.3,
+    "b": 522.5,
+    "l": 26,
+    "r": 334
+   },
+   "capText": "broadcast leaves every port at once — and stops on",
+   "capScroll": "0|100|100",
+   "svgH": 173.3
+  }
+ }
+}

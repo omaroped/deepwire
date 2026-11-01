@@ -70,7 +70,8 @@ const VIEWPORTS = [
   { width: 360, height: 740, narrationFloor: 3 },
 ];
 
-const ids = Object.keys(CONCEPT_SEEDS).filter((x) => !isPhoneHidden(x));
+const ids = Object.keys(CONCEPT_SEEDS).filter((x) => !isPhoneHidden(x)
+  && (!process.env.FIT_ONLY || process.env.FIT_ONLY.split(",").includes(x)));
 
 let browser = await launchChromium();
 if (!browser) {
@@ -257,6 +258,67 @@ if (!browser) {
       await ctx.close();
     }
 
+    /* ---- F6: the in-scene caption card fits inside the stage ----
+       ORDERS 03:00 item 1 (→ 06:08 task): «Make the in-scene caption
+       card fit inside the stage at 390/360 AR+EN.» The scene's own
+       caption card (the MPanel teaching panel the mobile compositions
+       render under their stage svg, marker class dw-scene-cap) was
+       measured CUT at the stage frame's bottom edge on every
+       router-switch step (frame scrollHeight 342–411 vs 204–308 client
+       — the Director's fit-after-390-ar-router-switch.png finding).
+       The assertion: the caption card's rect is fully inside the stage
+       frame's rect (± 1 px) at rest — no clipping, no below-the-fold —
+       AR AND EN, at BOTH portrait viewports, on the lawed step
+       (?step=3, the long-narration mid-lesson step). Fail-closed: a
+       missing marker or frame is red, never a skip. */
+    const CAP_LOCALES = ["ar", "en"];
+    const capMeasure = () => {
+      const frame = document.querySelector(".dw-stage-frame");
+      const cap = document.querySelector(".dw-stage-frame .dw-scene-cap");
+      const rr = (x) => x ? { t: +x.top.toFixed(1), b: +x.bottom.toFixed(1), l: +x.left.toFixed(1), r: +x.right.toFixed(1) } : null;
+      const svg = document.querySelector(".dw-stage-frame svg");
+      return {
+        frame: rr(frame && frame.getBoundingClientRect()),
+        cap: rr(cap && cap.getBoundingClientRect()),
+        capText: cap ? (cap.textContent || "").trim().slice(0, 50) : null,
+        capScroll: cap ? `${cap.scrollTop}|${cap.scrollHeight}|${cap.clientHeight}` : null,
+        svgH: svg ? +svg.getBoundingClientRect().height.toFixed(1) : null,
+      };
+    };
+    const capRows = {};
+    census.caption = capRows;
+    for (const vp of VIEWPORTS) {
+      for (const loc of CAP_LOCALES) {
+        const key = `${loc}-${vp.width}`;
+        const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+        await ctx.addInitScript(SEED);
+        const page = await ctx.newPage();
+        try {
+          await page.goto(`${BASE}/${loc}/networking/router-switch?step=3`, { waitUntil: "load", timeout: 30000 });
+          await page.waitForSelector('[role="dialog"]', { timeout: 15000 });
+          await page.waitForTimeout(2200);
+          await page.evaluate(capMeasure);
+          await page.waitForTimeout(900);
+          const m = await page.evaluate(capMeasure);
+          capRows[key] = m;
+          const ok = !!(m.frame && m.cap && m.capText &&
+            m.cap.t >= m.frame.t - 1 && m.cap.b <= m.frame.b + 1 &&
+            m.cap.l >= m.frame.l - 1 && m.cap.r <= m.frame.r + 1);
+          if (!ok) {
+            redRows.push(`caption ${key} router-switch: cap-outside-stage`);
+            expect(`caption ${key} router-switch: card fits inside stage`, false,
+              `— ${JSON.stringify(m)}`);
+          } else {
+            expect(`caption ${key} router-switch: card fits inside stage`, true);
+          }
+        } catch (e) {
+          redRows.push(`caption ${key} router-switch: ERROR ${String(e).slice(0, 80)}`);
+          expect(`caption ${key} router-switch: card fits inside stage`, false, String(e).slice(0, 80));
+        }
+        await ctx.close();
+      }
+    }
+
     if (process.env.FIT_OUT) {
       fs.mkdirSync(path.dirname(path.resolve(process.env.FIT_OUT)), { recursive: true });
       fs.writeFileSync(process.env.FIT_OUT, JSON.stringify(census, null, 1) + "\n");
@@ -265,7 +327,7 @@ if (!browser) {
     const outDir = path.join(repo, "docs/evidence/D/D18-fit");
     fs.mkdirSync(outDir, { recursive: true });
     const tag = failures ? "red" : "green";
-    fs.writeFileSync(path.join(outDir, `law-${tag}-${vpTag()}.txt`), `# d18-fit ${tag} — ${new Date().toISOString()}\nconcepts: ${ids.length}\nfailures: ${failures}\n${redRows.join("\n")}\n`);
+    fs.writeFileSync(path.join(outDir, `law-${tag}-${vpTag()}.txt`), `# d18-fit ${tag} — ${new Date().toISOString()}\nconcepts: ${ids.length}${process.env.FIT_ONLY ? ` (FIT_ONLY=${process.env.FIT_ONLY})` : ""}\nfailures: ${failures}\n${redRows.join("\n")}\n`);
     console.log(`\nd18-fit: ${failures === 0 ? "PASS" : `FAIL (${failures} rows red)`} — ${tag} written to docs/evidence/D/D18-fit/law-${tag}-${vpTag()}.txt`);
     await server.stop();
   }

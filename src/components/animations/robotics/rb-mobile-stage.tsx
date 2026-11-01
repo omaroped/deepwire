@@ -51,14 +51,16 @@ export function StageBg() {
 
 /* ---------- mobile chrome (the rb-ik/rb-slam stacked pattern) ---------- */
 
-/** the teaching panel card, stacked under the stage (HTML, 12–16 px) */
+/** the teaching panel card, stacked under the stage (HTML, 12–16 px).
+    dw-scene-cap: passive measurement marker (w0b, D18-fit F6 — the
+    in-scene caption card law); no behaviour of its own. Announced. */
 export function MPanel({ children }: { children: ReactNode }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.35, ...EASE }}
-      className="px-3 pb-3"
+      className="dw-scene-cap px-3 pb-3"
     >
       <div className="rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-4">{children}</div>
     </motion.div>

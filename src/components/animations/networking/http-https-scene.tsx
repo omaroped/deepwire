@@ -79,7 +79,11 @@ function BrowserGlyph({ x, y, w = 190, h = 130, label, showWeather }: { x: numbe
       <circle cx={x + 14} cy={y + 13} r={3.4} fill={DANGER} opacity={0.7} />
       <circle cx={x + 26} cy={y + 13} r={3.4} fill={AMBER} opacity={0.7} />
       <circle cx={x + 38} cy={y + 13} r={3.4} fill={GREEN} opacity={0.7} />
-      <Lbl x={x + w / 2} y={y + 13} size={12} fill="var(--ink-2)">
+      {/* FL1 s5 addendum: anchor the URL after the bar chrome — the old
+          middle-anchored box (x+w/2 ± 70) ran under the padlock (the
+          shackle path crossed the glyphs at 1440, sw 2.4). Starts 5 u
+          right of the lock's right edge; bar edge stays clear. */}
+      <Lbl x={x + 54} y={y + 13} size={12} fill="var(--ink-2)" anchor="start">
         {`https://example.com`}
       </Lbl>
       {showWeather ? (

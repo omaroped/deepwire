@@ -1,0 +1,22 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  · ar@1440 http-https: done
+  · en@1440 http-https: done
+  RED http-https s1 ar@390 [label-crosses-label] «Host: example.com» (91,366) ∩ «User-Agent: Firefox» (91,381) by 113×3 px
+  RED http-https s1 ar@390 [label-crosses-label] «User-Agent: Firefox» (91,381) ∩ «Accept-Language: ar» (91,395) by 113×3 px
+  · ar@390 http-https: done
+  RED http-https s1 en@390 [label-crosses-label] «Host: example.com» (91,363) ∩ «User-Agent: Firefox» (91,377) by 113×3 px
+  RED http-https s1 en@390 [label-crosses-label] «User-Agent: Firefox» (91,377) ∩ «Accept-Language: ar» (91,392) by 113×3 px
+  · en@390 http-https: done
+  · ar@360 http-https: done
+  · en@360 http-https: done
+  label-crosses-label: 4
+net-label-crossing: 1 concepts × 1 steps × 1440/390/360 px × ar+en — 4 finding row(s) across 1 concepts (worst: http-https = 4) — 2 birth frame(s) in /tmp/dw-fl1-shots-0MB1J6
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim
+EXIT=1

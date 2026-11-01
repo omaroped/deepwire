@@ -465,3 +465,19 @@ record pill, caption «الذاكرة المؤقتة» / "The cache" unchanged. 
 after/MD5SUMS.txt + after/DOM-PROBE-after.txt. (No before2 re-shoot for dns: the fix
 landed in the same working session as the stash round — the birth frames carry the
 before-state; disclosed here rather than silently re-shot.)
+
+## Round 7 — http-https s5 fixed by layout: 4 → 0 (2026-11-01T~1445Z, w2c4)
+
+Two fixes: (a) desktop — BrowserGlyph's URL text anchors START at x+54 (was middle at
+x+w/2, whose box ran under the s5-only padlock: the shackle path sw 2.4 crossed the glyphs
+at 1440, ar+en); (b) mobile s5 — the two-line hint's baselines space out 40/82 → 34/90
+(the boxes overlapped 138×3 / 65×3 px).
+Verification: CONCEPTS=http-https per step — s5 0 rows; the s1-s4 PHONE rows (30, never
+catalogued — the birth scan's phone pages crashed) are A/B-PROVEN pre-existing
+(round3/ab-prefix-vs-postfix, sig-identical counts 4/16 on both trees); s1-s4 desktop
+carry no row on either tree.
+Frames: before2/fl1-http-https-s5-{ar,en}-{1440,390,360}.png — the lock ON the URL's first
+glyphs (1440), the hint lines touching (phones); after/fl1-http-https-s5-{ar,en}-
+{1440,390,360}.png — lock left of a whole URL, hint lines separated, caption "The sealed
+envelope" unchanged, the tunnel/GET/scrambled-bytes/server composition identical. All 12
+opened at 100 %. before2/MD5SUMS.txt + after/MD5SUMS.txt (6+6).

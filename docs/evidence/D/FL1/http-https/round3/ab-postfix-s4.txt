@@ -1,0 +1,33 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  · ar@1440 http-https: done
+  · en@1440 http-https: done
+  RED http-https s4 ar@390 [label-crosses-label] «200» (51,254) ∩ «نجاح» (51,278) by 24×4 px
+  RED http-https s4 ar@390 [label-crosses-label] «301» (213,254) ∩ «تحويل دائم» (213,278) by 42×4 px
+  RED http-https s4 ar@390 [label-crosses-label] «404» (51,328) ∩ «لا وجود للعنوان» (51,352) by 42×4 px
+  RED http-https s4 ar@390 [label-crosses-label] «500» (213,328) ∩ «تعثر في الخادم» (213,352) by 42×4 px
+  · ar@390 http-https: done
+  RED http-https s4 en@390 [label-crosses-label] «200» (51,250) ∩ «success» (51,275) by 42×4 px
+  RED http-https s4 en@390 [label-crosses-label] «301» (213,250) ∩ «permanent redirect» (213,275) by 42×4 px
+  RED http-https s4 en@390 [label-crosses-label] «404» (51,324) ∩ «not found» (51,349) by 42×4 px
+  RED http-https s4 en@390 [label-crosses-label] «500» (213,324) ∩ «server stumbled» (213,349) by 42×4 px
+  · en@390 http-https: done
+  RED http-https s4 ar@360 [label-crosses-label] «200» (48,252) ∩ «نجاح» (48,275) by 21×4 px
+  RED http-https s4 ar@360 [label-crosses-label] «301» (196,252) ∩ «تحويل دائم» (196,275) by 39×4 px
+  RED http-https s4 ar@360 [label-crosses-label] «404» (48,319) ∩ «لا وجود للعنوان» (48,342) by 39×4 px
+  RED http-https s4 ar@360 [label-crosses-label] «500» (196,319) ∩ «تعثر في الخادم» (196,342) by 39×4 px
+  · ar@360 http-https: done
+  RED http-https s4 en@360 [label-crosses-label] «200» (48,248) ∩ «success» (48,272) by 39×4 px
+  RED http-https s4 en@360 [label-crosses-label] «301» (196,248) ∩ «permanent redirect» (196,272) by 39×4 px
+  RED http-https s4 en@360 [label-crosses-label] «404» (48,316) ∩ «not found» (48,339) by 39×4 px
+  RED http-https s4 en@360 [label-crosses-label] «500» (196,316) ∩ «server stumbled» (196,339) by 39×4 px
+  · en@360 http-https: done
+  label-crosses-label: 16
+net-label-crossing: 1 concepts × 1 steps × 1440/390/360 px × ar+en — 16 finding row(s) across 1 concepts (worst: http-https = 16) — 4 birth frame(s) in /tmp/dw-fl1-shots-csFaUE
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim

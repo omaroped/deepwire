@@ -305,11 +305,13 @@ export function MStepHttps({ labels: L }: { labels: HttpHttpsLabels }) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        {/* the two-line hint — the EN string clips one line at 38 u */}
-        <Lbl x={480} y={40} size={38} fill="var(--ink-2)">
+        {/* the two-line hint — FL1 s5 addendum: the baselines space out
+            (40/82 → 34/90) — the size-38 line boxes overlapped ~3 px page
+            (the law's tolerance fired at 390/360, ar+en). Text unchanged. */}
+        <Lbl x={480} y={34} size={38} fill="var(--ink-2)">
           {L.tunnelLine1}
         </Lbl>
-        <Lbl x={480} y={82} size={38} fill="var(--ink-2)">
+        <Lbl x={480} y={90} size={38} fill="var(--ink-2)">
           {L.tunnelLine2}
         </Lbl>
         <MBrowser x={36} y={120} w={300} h={154} weather showDots={false} />

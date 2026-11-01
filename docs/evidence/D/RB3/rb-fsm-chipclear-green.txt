@@ -1,0 +1,154 @@
+✓ five states, in the scene's pill order
+✓ INITIAL_STATE is a real state (idle)
+✓ no terminal state — mission done closes the cycle back to idle
+✓ six transitions (the six beats the steps teach)
+✓ the table pinned exactly (from → to via event)
+✓ every transition's from/to is a real state, every event has its one flag
+✓ EVENT_FLAG maps each event to a distinct FsmInput bit (all six flags, one per event)
+✓ the loop hop sequence chains hop to hop and starts at the initial state
+✓ fsm loop: every pill ALbl size ≥ 18 u (worst 18 of 1 source elements → 5 pills drawn ≥ 12.7 px rendered at 390 — PRODUCT §2)
+✓ fsm loop: every event chip fontSize ≥ 18 u (worst 18 of 1 source elements → 5 chips drawn)
+✓ fsm loop: every pill ⊂ the 480×270 canvas with its 18 u text inside (width ≥ widest string + 14 u, half-width fit)
+✓ input space enumerated: 2^6 = 64 FsmInput combos
+✓ guard "start" fires exactly on its "started" bit (all 64 combos)
+✓ guard "see" fires exactly on its "obstacleAhead" bit (all 64 combos)
+✓ guard "avoidCmd" fires exactly on its "avoidCommanded" bit (all 64 combos)
+✓ guard "clear" fires exactly on its "pathClear" bit (all 64 combos)
+✓ guard "resume" fires exactly on its "routeReacquired" bit (all 64 combos)
+✓ guard "done" fires exactly on its "missionDone" bit (all 64 combos)
+✓ guard law over all 384 (transition, input) pairs: 0 violations
+✓ firing law over 35 (state, input) pairs (7 inputs × 5 states): exactly one guard per event, from+guard → to everywhere, 0 wrong landings
+✓ the empty input holds the machine at every state (guards need their event)
+✓ every state reachable from "idle" through the table (idle → patrol → obstacle → avoid → resume)
+✓ state "idle" has 1 outgoing transition(s)
+✓ state "patrol" has 2 outgoing transition(s)
+✓ state "obstacle" has 1 outgoing transition(s)
+✓ state "avoid" has 1 outgoing transition(s)
+✓ state "resume" has 1 outgoing transition(s)
+✓ every transition lands on a reachable state (no orphan targets)
+✓ patrol route is 8 m
+✓ the chassis is the rb-kit 0.40 × 0.30 m box
+✓ obstacle rect pinned: x 4.0..4.5, 0.30 m tall, base on the route
+✓ the obstacle sits ON the route (inside 0..8)
+✓ detour path height 0.6 m
+✓ detour waypoints pinned (leave, climb, cross, rejoin)
+✓ detour clears the box top: chassis bottom 0.44999999999999996 − box top 0.3 = 0.15 m ≥ 0.15
+✓ freeze pose pinned on the route (y 0, facing east)
+✓ freeze gap is the module's worked number: 0.10 m
+✓ freeze footprint clear: front edge 3.9000000000000004 m sits 0.09999999999999964 m short of the box
+✓ view bounds pinned: the corridor + detour + 0.2 m margin
+✓ the bounds enclose route, obstacle and detour
+✓ bounds extents: 8.4 × 1.0 m
+✓ missionPose is deterministic (two calls, same stepT, deep-equal)
+✓ ridePose is deterministic (two calls, same stepT, deep-equal)
+✓ the ride keeps the old wall-clock shape (times [0,.12,.3,.55,.7,.85])
+✓ ride waypoints pinned: hold at the detour entry, climb, cross, rejoin, roll east
+✓ mission ride spans the corridor run 0.3 → 6.5 m
+✓ suspension bob amplitude 5 cm
+✓ poses continuous along both rides (max consecutive jump mission 0.022 m, ride 0.060 m ≤ 0.1 over 400 samples — no teleports)
+✓ all 802 sampled poses (mission + ride) stay inside BOUNDS
+✓ the freeze pose stays inside BOUNDS too
+✓ from the event step on the chassis never overlaps the box (0 overlaps over 401 ride samples, 0.2 m half-length footprint)
+✓ the ride ends east of the box, back on the route (rejoined)
+✓ the ride holds at the detour entry before it starts (op 0, parked at the first waypoint)
+✓ the mission ride starts at MISSION_X0 on the route
+✓ all 334 module floats (corridor constants + 41-sample pose outputs) pass q2 — v·100 integral within 1e-6
+✓ rb-fsm-scene imports its world from @/lib/fsm/fsm (the ONE pure module)
+✓ the scene imports its poses from the module (missionPose, ridePose, FREEZE)
+✓ the scene hand-places NO metre numbers (0 owned-constant assignments in live code)
+✓ the scene runs the module's transition table (LOOP_SEQUENCE drives the loop beat)
+✓ the scene's glyphs still come from ./rb-kit (the D13 kit swap holds)
+✓ rb-fsm-scene derives ONE view via fitView (module-scope, the d13 metre-view law)
+✓ hygiene: /drone/i → 0 matches across fsm module + scene + labels [src/lib/fsm/fsm.ts (0), src/components/animations/robotics/rb-fsm-scene.tsx (0), src/components/animations/robotics/rb-fsm-scene-labels.ts (0)]
+✓ the phone composition file(s) exist
+✓ every in-svg text ≥ 12 px rendered at 390 (pills 44/40 u, chips 40 u → worst 14.1 px)
+✓ the state map spans the card width (pills 640 u full / 600 u strip ≥ 600 u of the 960 u stage)
+✓ strip rover ≥ 24 px rendered (0.40 m × 234 px/m × 0.352 = 32.9 px)
+✓ strip box ≥ 24 px rendered on its smallest side (0.30 m × 234 × 0.352 = 24.7 px high, 41.2 px wide)
+✓ every HTML panel font ≥ 12 CSS px (worst 12; 2 classes)
+✓ the desktop scene carries the useNarrowViewport(640) phone switch
+✓ the shared mobile stage width constant is 960 u
+✓ the chip font constant is present in the mobile steps
+✓ the event chips render at the accepted 40 u
+✓ CHIP_RX and PILL_X are present
+✓ every RideChip call site is caught by the law (5: s2 start, s3 see, s4 avoidCmd + clear, s5 resume)
+✓ STRIP_YS is present
+✓ the strip constants are present (H_PILL/H/PAD/WIN_M/W)
+✓ STRIP_Y is present
+✓ the corridor is width-bound at 234 px/m (the accepted STRIP_PXM)
+✓ the corridor mapping: the detour peak at 335.8, the route at 476.2 (derived, ±1)
+✓ the clear band fits the 48 u chip (pills bottom + 8 … detour top − 8)
+✓ the step-attributed ride sites match the flat parse (5)
+✓ the chip height constant is present
+✓ chip evStart (MStepMission): every ride token resolved
+✓ chip evStart label resolves in ar
+✓ chip evStart (ar): bbox inside the stage (x 386.0..574.0, y 277.4..325.4)
+✓ chip evStart (ar): clears all 5 state pills (0 rect hits)
+✓ chip evStart (ar): clears the elbow/arrow envelope (x 780..840)
+✓ chip evStart (ar): stays below the pill column (top 277.4 ≥ 275.0)
+✓ chip evStart (ar): stays above the detour peak (bottom 325.4 ≤ 327.8)
+✓ chip evStart label resolves in en
+✓ chip evStart (en): bbox inside the stage (x 352.8..607.2, y 277.4..325.4)
+✓ chip evStart (en): clears all 5 state pills (0 rect hits)
+✓ chip evStart (en): clears the elbow/arrow envelope (x 780..840)
+✓ chip evStart (en): stays below the pill column (top 277.4 ≥ 275.0)
+✓ chip evStart (en): stays above the detour peak (bottom 325.4 ≤ 327.8)
+✓ chip evSee (MStepEvent): every ride token resolved
+✓ chip evSee label resolves in ar
+✓ chip evSee (ar): bbox inside the stage (x 330.7..629.3, y 277.4..325.4)
+✓ chip evSee (ar): clears all 5 state pills (0 rect hits)
+✓ chip evSee (ar): clears the elbow/arrow envelope (x 780..840)
+✓ chip evSee (ar): stays below the pill column (top 277.4 ≥ 275.0)
+✓ chip evSee (ar): stays above the detour peak (bottom 325.4 ≤ 327.8)
+✓ chip evSee label resolves in en
+✓ chip evSee (en): bbox inside the stage (x 344.4..615.6, y 277.4..325.4)
+✓ chip evSee (en): clears all 5 state pills (0 rect hits)
+✓ chip evSee (en): clears the elbow/arrow envelope (x 780..840)
+✓ chip evSee (en): stays below the pill column (top 277.4 ≥ 275.0)
+✓ chip evSee (en): stays above the detour peak (bottom 325.4 ≤ 327.8)
+✓ chip evAvoidCmd (MStepReact): every ride token resolved
+✓ chip evAvoidCmd label resolves in ar
+✓ chip evAvoidCmd (ar): bbox inside the stage (x 72.7..277.3, y 277.4..325.4)
+✓ chip evAvoidCmd (ar): clears all 5 state pills (0 rect hits)
+✓ chip evAvoidCmd (ar): clears the elbow/arrow envelope (x 780..840)
+✓ chip evAvoidCmd (ar): stays below the pill column (top 277.4 ≥ 275.0)
+✓ chip evAvoidCmd (ar): stays above the detour peak (bottom 325.4 ≤ 327.8)
+✓ chip evAvoidCmd label resolves in en
+✓ chip evAvoidCmd (en): bbox inside the stage (x 72.0..278.0, y 277.4..325.4)
+✓ chip evAvoidCmd (en): clears all 5 state pills (0 rect hits)
+✓ chip evAvoidCmd (en): clears the elbow/arrow envelope (x 780..840)
+✓ chip evAvoidCmd (en): stays below the pill column (top 277.4 ≥ 275.0)
+✓ chip evAvoidCmd (en): stays above the detour peak (bottom 325.4 ≤ 327.8)
+✓ chip evClear (MStepReact): every ride token resolved
+✓ chip evClear label resolves in ar
+✓ chip evClear (ar): bbox inside the stage (x 314.0..566.0, y 277.4..325.4)
+✓ chip evClear (ar): clears all 5 state pills (0 rect hits)
+✓ chip evClear (ar): clears the elbow/arrow envelope (x 780..840)
+✓ chip evClear (ar): stays below the pill column (top 277.4 ≥ 275.0)
+✓ chip evClear (ar): stays above the detour peak (bottom 325.4 ≤ 327.8)
+✓ chip evClear label resolves in en
+✓ chip evClear (en): bbox inside the stage (x 339.2..540.8, y 277.4..325.4)
+✓ chip evClear (en): clears all 5 state pills (0 rect hits)
+✓ chip evClear (en): clears the elbow/arrow envelope (x 780..840)
+✓ chip evClear (en): stays below the pill column (top 277.4 ≥ 275.0)
+✓ chip evClear (en): stays above the detour peak (bottom 325.4 ≤ 327.8)
+✓ chip evResume (MStepReact): every ride token resolved
+✓ chip evResume label resolves in ar
+✓ chip evResume (ar): bbox inside the stage (x 638.7..891.3, y 277.4..325.4)
+✓ chip evResume (ar): clears all 5 state pills (0 rect hits)
+✓ chip evResume (ar): clears the elbow/arrow envelope (x 780..840)
+✓ chip evResume (ar): stays below the pill column (top 277.4 ≥ 275.0)
+✓ chip evResume (ar): stays above the detour peak (bottom 325.4 ≤ 327.8)
+✓ chip evResume label resolves in en
+✓ chip evResume (en): bbox inside the stage (x 596.2..933.8, y 277.4..325.4)
+✓ chip evResume (en): clears all 5 state pills (0 rect hits)
+✓ chip evResume (en): clears the elbow/arrow envelope (x 780..840)
+✓ chip evResume (en): stays below the pill column (top 277.4 ≥ 275.0)
+✓ chip evResume (en): stays above the detour peak (bottom 325.4 ≤ 327.8)
+✓ chips evAvoidCmd/evClear (ar) bboxes disjoint
+✓ chips evAvoidCmd/evResume (ar) bboxes disjoint
+✓ chips evAvoidCmd/evClear (en) bboxes disjoint
+✓ chips evAvoidCmd/evResume (en) bboxes disjoint
+✓ chips evClear/evResume (ar) bboxes disjoint
+✓ chips evClear/evResume (en) bboxes disjoint
+✓ every chip-label character is modeled by the calibration tables (no fallback guesses)

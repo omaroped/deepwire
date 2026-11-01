@@ -407,25 +407,99 @@ strictEq("suspension bob amplitude 5 cm", BOB_M, 0.05);
     "PILL_X": px ? Number(px[1]) : NaN,
   };
 
-  const sites = [...stepsSrc.matchAll(/<RideChip\s+label=\{L\.([A-Za-z0-9_]+)\}[\s\S]*?xs=\{([^}]*)\}\s*,?\s*ys=/g)];
+  const sites = [...stepsSrc.matchAll(/<RideChip\s+label=\{L\.([A-Za-z0-9_]+)\}[\s\S]*?xs=\{([^}]*)\}\s*,?\s*ys=\{([^}]*)\}/g)];
   ok("every RideChip call site is caught by the law (5: s2 start, s3 see, s4 avoidCmd + clear, s5 resume)", sites.length === 5, `found ${sites.length}`);
 
-  for (const m of sites) {
-    const key = m[1];
-    const xs = m[2].replace(/^\s*\[/, "").replace(/\]\s*$/, "").split(",").map((t) => {
-      const k = t.trim();
-      return k in consts ? consts[k] : Number(k);
-    });
-    ok(`chip ${key}: every xs token resolved to a number`, xs.every((v) => Number.isFinite(v)), xs.join(","));
-    const maxX = Math.max(...xs);
-    for (const loc of ["ar", "en"]) {
-      const label = LBL[loc][key];
-      ok(`chip ${key} label resolves in ${loc}`, typeof label === "string" && label.length > 0);
-      const w = textW(label, CHIP_FONT) + 22;
-      const right = maxX + w / 2;
-      ok(`chip ${key} (${loc}): right edge ${right.toFixed(1)} ≤ ${EDGE - PAD} (pause x ${maxX} + half pill ${(w / 2).toFixed(1)})`,
-        right <= EDGE - PAD);
+  /* the ride arrays: resolve consts + the strip row aliases (y1..y5 = STRIP_YS) + simple ± arithmetic */
+  const ysM = stepsSrc.match(/const STRIP_YS = \[([\d.,\s]+)\]/);
+  ok("STRIP_YS is present", !!ysM);
+  const stripYs = ysM ? ysM[1].split(",").map((s) => Number(s.trim())) : [];
+  const pillHM = stepsSrc.match(/const STRIP_H_PILL = (\d+(?:\.\d+)?)/);
+  const stripHM = stepsSrc.match(/const STRIP_H = (\d+(?:\.\d+)?)/);
+  const stripPadM = stepsSrc.match(/const STRIP_PAD = (\d+(?:\.\d+)?)/);
+  const winMm = stepsSrc.match(/const STRIP_WIN_M = ([\d.]+)/);
+  const stripWM = stepsSrc.match(/const STRIP_W = (\d+(?:\.\d+)?)/);
+  ok("the strip constants are present (H_PILL/H/PAD/WIN_M/W)", !!pillHM && !!stripHM && !!stripPadM && !!winMm && !!stripWM);
+  const pillH = pillHM ? Number(pillHM[1]) : 46;
+  const stripH = stripHM ? Number(stripHM[1]) : 260;
+  const stripPad = stripPadM ? Number(stripPadM[1]) : 12;
+  const winLen = winMm ? Number(winMm[1]) : 4.0;
+  const stripW = stripWM ? Number(stripWM[1]) : 600;
+  const stripYM = stepsSrc.match(/const STRIP_Y = (\d+(?:\.\d+)?)/);
+  ok("STRIP_Y is present", !!stripYM);
+  const stripY = stripYM ? Number(stripYM[1]) : 276;
+  const pxm = Math.min((EDGE - 2 * stripPad) / winLen, (stripH - 2 * stripPad) / (BOUNDS.maxY - BOUNDS.minY));
+  ok("the corridor is width-bound at 234 px/m (the accepted STRIP_PXM)", Math.abs(pxm - 234) < 0.5, `pxm ${pxm.toFixed(1)}`);
+  const cyM = (BOUNDS.minY + BOUNDS.maxY) / 2;
+  const routeStageY = stripY + stripH / 2 + cyM * pxm; /* fitView: the metre origin's stage y (width-bound) */
+  const detourStageY = routeStageY - DETOUR_Y * pxm;
+  ok("the corridor mapping: the detour peak at 335.8, the route at 476.2 (derived, ±1)",
+    Math.abs(detourStageY - 335.8) < 1 && Math.abs(routeStageY - 476.2) < 1, `detour ${detourStageY.toFixed(1)} route ${routeStageY.toFixed(1)}`);
+  const pillsBottom = Math.max(...stripYs) + pillH / 2;
+  const bandTop = pillsBottom + 8;
+  const bandBottom = detourStageY - 8;
+  ok("the clear band fits the 48 u chip (pills bottom + 8 … detour top − 8)", bandBottom - bandTop >= 48, `band [${bandTop.toFixed(1)}, ${bandBottom.toFixed(1)}] = ${(bandBottom - bandTop).toFixed(1)} u`);
+
+  /* the row-region connector envelope: the elbows' stubs + the 828→840 rail + the arrowheads */
+  const rowConn = { x1: consts["PILL_X"] + stripW / 2, x2: 840, y1: stripYs[0] - pillH / 2, y2: stripYs[4] + pillH / 2 };
+  const pillRects = stripYs.map((y) => ({ x1: consts["PILL_X"] - stripW / 2, x2: consts["PILL_X"] + stripW / 2, y1: y - pillH / 2, y2: y + pillH / 2 }));
+  const hit = (a, b) => a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2;
+
+  /* the sites with their step (the MStep function each tag sits in) */
+  const segments = stepsSrc.split(/export function (MStep\w+)/);
+  const fullSites = [];
+  for (let i = 1; i < segments.length; i += 2) {
+    for (const m of segments[i + 1].matchAll(/<RideChip\s+label=\{L\.([A-Za-z0-9_]+)\}[\s\S]*?xs=\{([^}]*)\}\s*,?\s*ys=\{([^}]*)\}/g)) {
+      fullSites.push({ step: segments[i], key: m[1], xsRaw: m[2], ysRaw: m[3] });
     }
+  }
+  ok("the step-attributed ride sites match the flat parse (5)", fullSites.length === sites.length && fullSites.length === 5, `found ${fullSites.length}`);
+
+  const yAlias = { y1: stripYs[0], y2: stripYs[1], y3: stripYs[2], y4: stripYs[3], y5: stripYs[4] };
+  for (let i = 0; i < 5; i++) yAlias[`STRIP_YS[${i}]`] = stripYs[i];
+  const resolveTok = (raw) => {
+    const k = raw.trim();
+    if (k in consts) return consts[k];
+    if (k in yAlias) return yAlias[k];
+    const num = Number(k);
+    if (k !== "" && Number.isFinite(num)) return num;
+    const ar = /^([\S]+)\s*([+-])\s*([\S]+)$/.exec(k);
+    if (ar) {
+      const a = resolveTok(ar[1]), b = resolveTok(ar[3]);
+      if (Number.isFinite(a) && Number.isFinite(b)) return ar[2] === "+" ? a + b : a - b;
+    }
+    return NaN;
+  };
+  const arr = (s) => s.replace(/^\s*\[/, "").replace(/\]\s*$/, "").split(",").map(resolveTok);
+
+  const chipHM = stepsSrc.match(/const CHIP_H = (\d+(?:\.\d+)?)/);
+  ok("the chip height constant is present", !!chipHM, `CHIP_H ${chipHM ? chipHM[1] : "missing"}`);
+  const CHIP_H = chipHM ? Number(chipHM[1]) : 48;
+
+  const boxes = [];
+  for (const site of fullSites) {
+    const xs = arr(site.xsRaw), ys = arr(site.ysRaw);
+    ok(`chip ${site.key} (${site.step}): every ride token resolved`, xs.concat(ys).every((v) => Number.isFinite(v)), `xs ${site.xsRaw.trim()} | ys ${site.ysRaw.trim()}`);
+    for (const loc of ["ar", "en"]) {
+      const label = LBL[loc][site.key];
+      ok(`chip ${site.key} label resolves in ${loc}`, typeof label === "string" && label.length > 0);
+      const w = textW(label, CHIP_FONT) + 22;
+      const box = { x1: Math.min(...xs) - w / 2, x2: Math.max(...xs) + w / 2, y1: Math.min(...ys) - CHIP_H / 2, y2: Math.max(...ys) + CHIP_H / 2 };
+      boxes.push({ ...box, key: site.key, loc, step: site.step });
+      ok(`chip ${site.key} (${loc}): bbox inside the stage (x ${box.x1.toFixed(1)}..${box.x2.toFixed(1)}, y ${box.y1.toFixed(1)}..${box.y2.toFixed(1)})`,
+        box.x1 >= 8 && box.x2 <= EDGE - PAD && box.y1 >= 8 && box.y2 <= 532);
+      const pillHits = pillRects.filter((r) => hit(box, r)).length;
+      ok(`chip ${site.key} (${loc}): clears all 5 state pills (${pillHits} rect hits)`, pillHits === 0);
+      ok(`chip ${site.key} (${loc}): clears the elbow/arrow envelope (x ${rowConn.x1}..${rowConn.x2})`, !hit(box, rowConn));
+      ok(`chip ${site.key} (${loc}): stays below the pill column (top ${box.y1.toFixed(1)} ≥ ${bandTop.toFixed(1)})`, box.y1 >= bandTop);
+      ok(`chip ${site.key} (${loc}): stays above the detour peak (bottom ${box.y2.toFixed(1)} ≤ ${(bandBottom).toFixed(1)})`, box.y2 <= bandBottom);
+    }
+  }
+  /* the coexisting chips must also clear EACH OTHER (same step, same locale) */
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+    const a = boxes[i], b = boxes[j];
+    if (a.step !== b.step || a.loc !== b.loc) continue;
+    ok(`chips ${a.key}/${b.key} (${a.loc}) bboxes disjoint`, !hit(a, b), `${a.key} x ${a.x1.toFixed(0)}..${a.x2.toFixed(0)} vs ${b.key} x ${b.x1.toFixed(0)}..${b.x2.toFixed(0)}`);
   }
   ok("every chip-label character is modeled by the calibration tables (no fallback guesses)", unmodeled.size === 0, `unmodeled: ${[...unmodeled].join(" ") || "none"}`);
 }

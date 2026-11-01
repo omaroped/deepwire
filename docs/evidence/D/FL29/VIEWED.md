@@ -64,3 +64,38 @@ Manifest + MD5SUMS in both dirs. Every PNG below was opened by w8b.
 Not defects (checked): slam s1 mobile omission of room/grid is the authored puzzle-step
 simplification (grid born at s2, true walls at s3 — desktop s1 shows both); s4 AR 390
 mid-convergence is honest animation; loop caption «فلتر الجسيمات…» verified against source.
+
+## GAP-2 r2 — re-pin + re-shoot (ORDERS 22:40 owed, Director 23:19 "fix first")
+
+MEASURED, not assumed this time (read-only DOM probe, /ar/robotics/rb-localization,
+scrollTop 0): the phone stage frame is a BOUNDED SCROLLER — .dw-stage-frame
+overflow-y auto; its visible band ends at viewBox y **275.3 @390×844** and
+**231.5 @360×740** (svg 340×592.8 CSS / scale 0.8718 @390; 310×540.5 / 0.7949
+@360). The r1 claim "the narration card overlays the svg from y≈296" was a WRONG
+model — nothing overlays; the r1 map (walls 83..287, beacon-١/٢ halo bottoms
+≈266) simply sat past both folds, so the bottom wall never painted at rest and
+the two bottom chips cut in half. The r1 frames said so and I read them wrong.
+
+FIX (rb-localization-scene-mobile.tsx, one view): MVIEW re-pinned pxPerM 34 →
+**22**, origin (59, 287) → **(107, 216.5)** — walls y 84.5..216.5, wall+hatch ink
+75..226 (≤ 228 = 360 fold − 3.5), beacon halos (world y 0.55/5.45) y 72.6..216.4,
+clear of the hint lane (2-line block bottom = 73; Lbl centers on y). Chip lane
+372 → **252** (below hatch ink; at 390 the state chip is visible at rest, at 360
+one scroll away). Everything still routes through the ONE MVIEW.
+
+SHOT (gap2/, full matrix, full-viewport at scrollTop 0, seeded terms accepted,
+6.5 s pinned-step settle): 20 PNGs = s1..s5 × {ar,en} × {390,360} + gap2-frames.json
++ MD5SUMS. Opened and read: s1-ar-360 (BINDING width: 4 walls whole, ٤/٣/١/٢ halos
+whole, «؟» whole), s1-ar-390 (room whole + «٢٠٠ فرضية» chip visible at rest),
+s3-ar-390 + s3-en-360 (rays land on all 4 beacons, 2-line hints clear the wall),
+s5-en-390 (robot + trail inside the whole room).
+
+DISCLOSED: the shots were served from a local-disk mirror of this clone
+(/home/z/w8b-run, rsync byte-identical — `cmp` verified) because `bunx next dev`
+pulled next 16.4.3 over the project's pinned 16.1.3 and Turbopack panicked on the
+middleware endpoint in the clone; the mirror runs the project's own
+node_modules/next 16.1.3. The probe and shot scripts live outside the repo
+(/home/z/w8b-tmp); the shot script is scripts/fl29-audit-shots.mjs adapted (360
+viewport added, same seeds/flow). Panel/plot bands (y ≥ 330) stay under the fold
+at rest on both widths — reachable by the frame's own scroll, same disclosed debt
+class as the portrait python compositions (d18-fit), NOT part of this gap.

@@ -7,9 +7,10 @@
    (viewBox 390×680): nothing authored under 16 u — the vt
    stage scale lands 16 u at ≈12.7 px @360 / ≈13.9 px @390
    (the 17:25 fix lane). The room rides the ONE pinned MVIEW below
-   (walls y 83..287 — clear of the hint lane and of the HTML
-   narration card that overlays the svg from y ≈ 296), the step's readouts stacked
-   BELOW the map (chip lane y ≈ 372 + panel 446..636) — the
+   (walls y 84.5..216.5 — the whole room, hatch ink 75..226, fits the
+   phone stage frame's visible band, fold 275.3 @390 / 231.5 @360), the
+   step's readouts stacked
+   BELOW the map (chip lane y ≈ 252 + panel 446..636) — the
    rb-ik D4l stacked-card architecture: same kit, same scenario,
    same beat-for-beat story, phone-shaped. One importer:
    rb-localization-scene.tsx (useNarrowViewport(640)). The tick
@@ -33,18 +34,23 @@ import {
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 /* ---------- the ONE mobile world→screen map (R4) ----------
-   GAP-2 (FL29 §11 @390): the page's HTML narration card overlays this
-   svg from viewBox y ≈ 296 (measured on the live 390 page: card top
-   442 px on the 0.872-scaled 340×593 stage — the same geometry on
-   rb-kinematics, whose content is authored to fit above it). The old
-   width-bound fitView left the walls at y 84..328, so the card covered
-   the room's bottom edge, beacons ١/٢ and half the «؟» chip, and the
-   s3 down-rays ran off the frame. One map, pinned by hand: pxPerM 34
-   puts the walls at y 83..287 (hatches ≈76/294) — clear of the hint
-   lane (bottom 70.4) and of the card (296) — centred on 390. Every
-   drawn element (ticks, trails, robot, chips, rays) still routes
-   through this ONE view, so nothing else moves. */
-const MVIEW: View = makeView({ x: 195 - 4 * 34, y: 287 }, 34);
+   GAP-2 r2 (FL29 §11 @390+360, ORDERS 22:40): the stage frame is a
+   BOUNDED SCROLLER on phones (globals.css body:has(.dw-land-player)
+   block: .dw-stage-frame overflow-y auto, height = row − narration
+   share − titlebar). Measured on the live pages (DOM probe, scrollTop 0):
+   the visible band ends at viewBox y 275.3 @390×844 and y 231.5
+   @360×740 — the BINDING fold. The r1 map (pxPerM 34, walls y
+   83..287) put the bottom wall + hatches (ink to 296.5) and beacon
+   chips ١/٢ (halo bottom ≈266) past both folds: the wall never
+   rendered at rest and the chips cut in half. Re-pinned by hand so
+   the WHOLE room (all 4 walls + all 4 beacon halos, hatch ink
+   included) fits above the 360 fold with margin:
+   pxPerM 22 → walls y 84.5..216.5, wall ink 75..226 (≤ 228),
+   beacons (world y 0.55/5.45) halos y 72.6..216.4 — clear of the
+   hint lane (2-line block bottom = 73, Lbl centers on y) and of
+   both folds. Every drawn element (ticks, trails, robot, chips,
+   rays) still routes through this ONE view, so nothing else moves. */
+const MVIEW: View = makeView({ x: 195 - 4 * 22, y: 216.5 }, 22);
 
 /* ---------- the shared run (memoized inside scenario — one build) ----------
    Mirrors of the desktop scene's module constants: one story, two
@@ -183,9 +189,9 @@ function MStageRoom({ lang }: { lang: "ar" | "en" }) {
   );
 }
 
-/* the hint lane: the room's top wall sits at y ≈ 78 and its hatches
-   reach y ≈ 71, so the wrapped 16-u block (42-char greedy wrap) holds
-   two lines at y 42/63 — 70.4 bottom clears the hatches */
+/* the hint lane: Lbl centers on y, so the 2-line block (44/65) paints
+   36..73 and the 1-line (55) 47..63; the room's top wall ink reaches
+   y 75 (wall 84.5, hatches to 75), clearing the 2-line bottom by 2 */
 const wrapLines = (s: string): string[] => {
   if (s.length <= 42) return [s];
   const out: string[] = [];
@@ -215,13 +221,15 @@ function MHint({ text }: { text: string }) {
   );
 }
 
-/* the chip lane under the map (y 372 — below the hatches, above the band) */
+/* the chip lane under the map (y 252 — below the hatch ink 226, above
+   the panel band; at 390 the fold is 275.3 so the state chip is visible
+   at rest, at 360 it is one scroll away) */
 function MLaneChip({ label, color, glow = false, delay = 0.6 }: {
   label: string; color: string; glow?: boolean; delay?: number;
 }) {
   return (
     <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, ...EASE }}>
-      <Chip x={195} y={372} label={label} color={color} fontSize={16} h={30} glow={glow} />
+      <Chip x={195} y={252} label={label} color={color} fontSize={16} h={30} glow={glow} />
     </motion.g>
   );
 }

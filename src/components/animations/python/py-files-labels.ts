@@ -44,7 +44,7 @@ export const PY_FILES_SCENE_LABELS: Record<"ar" | "en", PyFilesLabels> = {
     doorRead: "قراءة فقط",
     doorWrite: "كتابة من الصفر",
     doorAppend: "إلحاق في النهاية",
-    bufferToDisk: "المخزن → القرص",
+    bufferToDisk: "المخزن ← القرص",
     readAll: "read()",
     readLine: "readline()",
     readLines: "readlines()",

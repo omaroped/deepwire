@@ -364,11 +364,13 @@ export function StepTry({ labels: L }: { labels: PyVariablesLabels }) {
       <MCard>
         <Lbl x={195} y={478} size={16} fill={INK2}>{L.consoleLabel}</Lbl>
         <motion.g key={`${val}-${other}`} initial={{ scale: 1.35, opacity: 0.3 }} animate={{ scale: 1, opacity: 1 }} transition={EASE} style={{ transformOrigin: "195px 520px" }}>
-          <Lbl x={195} y={520} size={18} fill="var(--stage-ink)">
+          {/* the console row is python code + its live result — a code
+              island (the py-modules file→module row precedent; FL63) */}
+          <g data-dw-code="true"><Lbl x={195} y={520} size={18} fill="var(--stage-ink)">
             <tspan fill={VIOLET}>x + y</tspan>
             <tspan fill={INK2}> → </tspan>
             <tspan fill={GREEN}>{val + other}</tspan>
-          </Lbl>
+          </Lbl></g>
         </motion.g>
         <Check x={330} y={514} size={20} color={GREEN} />
       </MCard>

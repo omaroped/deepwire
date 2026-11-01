@@ -1,0 +1,146 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ networking/router-switch@390:ar: narration card + title/body/footer render (anti-vacuous r4)
+✗ networking/router-switch@390:ar: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ networking/router-switch@390:ar: no launcher on visible narration text at rest (r4) — got false, want true
+✗ networking/router-switch@390:ar: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ networking/router-switch@390:ar: dock play centre-hit lands inside the play button (r4)
+✓ networking/vpn@s4@390:ar: narration card + title/body/footer render (anti-vacuous r4)
+✗ networking/vpn@s4@390:ar: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ networking/vpn@s4@390:ar: no launcher on visible narration text at rest (r4) — got false, want true
+✗ networking/vpn@s4@390:ar: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ networking/vpn@s4@390:ar: dock play centre-hit lands inside the play button (r4)
+✓ networking/packets@390:ar: narration card + title/body/footer render (anti-vacuous r4)
+✗ networking/packets@390:ar: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ networking/packets@390:ar: no launcher on visible narration text at rest (r4) — got false, want true
+✗ networking/packets@390:ar: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ networking/packets@390:ar: dock play centre-hit lands inside the play button (r4)
+✓ python/py-loops@390:ar: narration card + title/body/footer render (anti-vacuous r4)
+✗ python/py-loops@390:ar: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ python/py-loops@390:ar: no launcher on visible narration text at rest (r4) — got false, want true
+✗ python/py-loops@390:ar: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ python/py-loops@390:ar: dock play centre-hit lands inside the play button (r4)
+✓ robotics/rb-pid@390:ar: narration card + title/body/footer render (anti-vacuous r4)
+✗ robotics/rb-pid@390:ar: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ robotics/rb-pid@390:ar: no launcher on visible narration text at rest (r4) — got false, want true
+✗ robotics/rb-pid@390:ar: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ robotics/rb-pid@390:ar: dock play centre-hit lands inside the play button (r4)
+✓ networking/router-switch@390:en: narration card + title/body/footer render (anti-vacuous r4)
+✗ networking/router-switch@390:en: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ networking/router-switch@390:en: no launcher on visible narration text at rest (r4) — got false, want true
+✗ networking/router-switch@390:en: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ networking/router-switch@390:en: dock play centre-hit lands inside the play button (r4)
+✓ networking/vpn@s4@390:en: narration card + title/body/footer render (anti-vacuous r4)
+✗ networking/vpn@s4@390:en: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ networking/vpn@s4@390:en: no launcher on visible narration text at rest (r4) — got false, want true
+✗ networking/vpn@s4@390:en: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ networking/vpn@s4@390:en: dock play centre-hit lands inside the play button (r4)
+✓ networking/packets@390:en: narration card + title/body/footer render (anti-vacuous r4)
+✗ networking/packets@390:en: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ networking/packets@390:en: no launcher on visible narration text at rest (r4) — got false, want true
+✗ networking/packets@390:en: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ networking/packets@390:en: dock play centre-hit lands inside the play button (r4)
+✓ python/py-loops@390:en: narration card + title/body/footer render (anti-vacuous r4)
+✗ python/py-loops@390:en: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ python/py-loops@390:en: no launcher on visible narration text at rest (r4) — got false, want true
+✗ python/py-loops@390:en: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ python/py-loops@390:en: dock play centre-hit lands inside the play button (r4)
+✓ robotics/rb-pid@390:en: narration card + title/body/footer render (anti-vacuous r4)
+✗ robotics/rb-pid@390:en: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ robotics/rb-pid@390:en: no launcher on visible narration text at rest (r4) — got false, want true
+✗ robotics/rb-pid@390:en: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ robotics/rb-pid@390:en: dock play centre-hit lands inside the play button (r4)
+✓ networking/router-switch@360:ar: narration card + title/body/footer render (anti-vacuous r4)
+✗ networking/router-switch@360:ar: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ networking/router-switch@360:ar: no launcher on visible narration text at rest (r4) — got false, want true
+✗ networking/router-switch@360:ar: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ networking/router-switch@360:ar: dock play centre-hit lands inside the play button (r4)
+✓ networking/vpn@s4@360:ar: narration card + title/body/footer render (anti-vacuous r4)
+✗ networking/vpn@s4@360:ar: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ networking/vpn@s4@360:ar: no launcher on visible narration text at rest (r4) — got false, want true
+✗ networking/vpn@s4@360:ar: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ networking/vpn@s4@360:ar: dock play centre-hit lands inside the play button (r4)
+✓ networking/packets@360:ar: narration card + title/body/footer render (anti-vacuous r4)
+✗ networking/packets@360:ar: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ networking/packets@360:ar: no launcher on visible narration text at rest (r4) — got false, want true
+✗ networking/packets@360:ar: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ networking/packets@360:ar: dock play centre-hit lands inside the play button (r4)
+✓ python/py-loops@360:ar: narration card + title/body/footer render (anti-vacuous r4)
+✗ python/py-loops@360:ar: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ python/py-loops@360:ar: no launcher on visible narration text at rest (r4) — got false, want true
+✗ python/py-loops@360:ar: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ python/py-loops@360:ar: dock play centre-hit lands inside the play button (r4)
+✓ robotics/rb-pid@360:ar: narration card + title/body/footer render (anti-vacuous r4)
+✗ robotics/rb-pid@360:ar: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ robotics/rb-pid@360:ar: no launcher on visible narration text at rest (r4) — got false, want true
+✗ robotics/rb-pid@360:ar: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ robotics/rb-pid@360:ar: dock play centre-hit lands inside the play button (r4)
+✓ networking/router-switch@360:en: narration card + title/body/footer render (anti-vacuous r4)
+✗ networking/router-switch@360:en: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ networking/router-switch@360:en: no launcher on visible narration text at rest (r4) — got false, want true
+✗ networking/router-switch@360:en: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ networking/router-switch@360:en: dock play centre-hit lands inside the play button (r4)
+✓ networking/vpn@s4@360:en: narration card + title/body/footer render (anti-vacuous r4)
+✗ networking/vpn@s4@360:en: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ networking/vpn@s4@360:en: no launcher on visible narration text at rest (r4) — got false, want true
+✗ networking/vpn@s4@360:en: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ networking/vpn@s4@360:en: dock play centre-hit lands inside the play button (r4)
+✓ networking/packets@360:en: narration card + title/body/footer render (anti-vacuous r4)
+✗ networking/packets@360:en: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ networking/packets@360:en: no launcher on visible narration text at rest (r4) — got false, want true
+✗ networking/packets@360:en: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ networking/packets@360:en: dock play centre-hit lands inside the play button (r4)
+✓ python/py-loops@360:en: narration card + title/body/footer render (anti-vacuous r4)
+✗ python/py-loops@360:en: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ python/py-loops@360:en: no launcher on visible narration text at rest (r4) — got false, want true
+✗ python/py-loops@360:en: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ python/py-loops@360:en: dock play centre-hit lands inside the play button (r4)
+✓ robotics/rb-pid@360:en: narration card + title/body/footer render (anti-vacuous r4)
+✗ robotics/rb-pid@360:en: narration card box ends above the launcher band (structural r4) — got false, want true
+✗ robotics/rb-pid@360:en: no launcher on visible narration text at rest (r4) — got false, want true
+✗ robotics/rb-pid@360:en: no launcher on narration text at card scroll-end (r4) — got false, want true
+✓ robotics/rb-pid@360:en: dock play centre-hit lands inside the play button (r4)
+dock-clearance-r4 catalog: 100 failing rows
+   ✗ networking/router-switch@390:ar r4-card-box: card box ends y=710 below launcher top y=652−8 — text can scroll under the launchers
+   ✗ networking/router-switch@390:ar r4-narr-rest: body «الفكرة: المبدِّل» visible 564..710 under feedback-pill (y 656..704) at-rest
+   ✗ networking/router-switch@390:ar r4-narr-rest: body «الفكرة: المبدِّل» visible 564..710 under tutor-fab (y 652..704) at-rest
+   ✗ networking/router-switch@390:ar r4-narr-end: body «الفكرة: المبدِّل» visible 564..710 under feedback-pill (y 656..704) at-card-scroll-end
+   ✗ networking/router-switch@390:ar r4-narr-end: body «الفكرة: المبدِّل» visible 564..710 under tutor-fab (y 652..704) at-card-scroll-end
+   ✗ networking/vpn@s4@390:ar r4-card-box: card box ends y=710 below launcher top y=652−8 — text can scroll under the launchers
+   ✗ networking/vpn@s4@390:ar r4-narr-rest: body «الفكرة: عند البو» visible 564..710 under feedback-pill (y 656..704) at-rest
+   ✗ networking/vpn@s4@390:ar r4-narr-rest: body «الفكرة: عند البو» visible 564..710 under tutor-fab (y 652..704) at-rest
+   ✗ networking/vpn@s4@390:ar r4-narr-end: body «الفكرة: عند البو» visible 564..710 under feedback-pill (y 656..704) at-card-scroll-end
+   ✗ networking/vpn@s4@390:ar r4-narr-end: body «الفكرة: عند البو» visible 564..710 under tutor-fab (y 652..704) at-card-scroll-end
+   ✗ networking/packets@390:ar r4-card-box: card box ends y=710 below launcher top y=652−8 — text can scroll under the launchers
+   ✗ networking/packets@390:ar r4-narr-rest: body «الفكرة: لا يسافر» visible 564..710 under feedback-pill (y 656..704) at-rest
+   ✗ networking/packets@390:ar r4-narr-rest: body «الفكرة: لا يسافر» visible 564..710 under tutor-fab (y 652..704) at-rest
+   ✗ networking/packets@390:ar r4-narr-end: body «الفكرة: لا يسافر» visible 564..710 under feedback-pill (y 656..704) at-card-scroll-end
+   ✗ networking/packets@390:ar r4-narr-end: body «الفكرة: لا يسافر» visible 564..710 under tutor-fab (y 652..704) at-card-scroll-end
+   ✗ python/py-loops@390:ar r4-card-box: card box ends y=710 below launcher top y=652−8 — text can scroll under the launchers
+   ✗ python/py-loops@390:ar r4-narr-rest: body «الفكرة: حلقة ⁦fo» visible 564..710 under feedback-pill (y 656..704) at-rest
+   ✗ python/py-loops@390:ar r4-narr-rest: body «الفكرة: حلقة ⁦fo» visible 564..710 under tutor-fab (y 652..704) at-rest
+   ✗ python/py-loops@390:ar r4-narr-end: body «الفكرة: حلقة ⁦fo» visible 564..710 under feedback-pill (y 656..704) at-card-scroll-end
+   ✗ python/py-loops@390:ar r4-narr-end: body «الفكرة: حلقة ⁦fo» visible 564..710 under tutor-fab (y 652..704) at-card-scroll-end
+   ✗ robotics/rb-pid@390:ar r4-card-box: card box ends y=710 below launcher top y=652−8 — text can scroll under the launchers
+   ✗ robotics/rb-pid@390:ar r4-narr-rest: body «الفكرة: تُقارن ح» visible 593..710 under feedback-pill (y 656..704) at-rest
+   ✗ robotics/rb-pid@390:ar r4-narr-rest: body «الفكرة: تُقارن ح» visible 593..710 under tutor-fab (y 652..704) at-rest
+   ✗ robotics/rb-pid@390:ar r4-narr-end: body «الفكرة: تُقارن ح» visible 593..710 under feedback-pill (y 656..704) at-card-scroll-end
+   ✗ robotics/rb-pid@390:ar r4-narr-end: body «الفكرة: تُقارن ح» visible 593..710 under tutor-fab (y 652..704) at-card-scroll-end
+   ✗ networking/router-switch@390:en r4-card-box: card box ends y=710 below launcher top y=652−8 — text can scroll under the launchers
+   ✗ networking/router-switch@390:en r4-narr-rest: body «The idea: the sw» visible 563..710 under feedback-pill (y 656..704) at-rest
+   ✗ networking/router-switch@390:en r4-narr-rest: body «The idea: the sw» visible 563..710 under tutor-fab (y 652..704) at-rest
+   ✗ networking/router-switch@390:en r4-narr-end: body «The idea: the sw» visible 563..710 under feedback-pill (y 656..704) at-card-scroll-end
+   ✗ networking/router-switch@390:en r4-narr-end: body «The idea: the sw» visible 563..710 under tutor-fab (y 652..704) at-card-scroll-end
+   ✗ networking/vpn@s4@390:en r4-card-box: card box ends y=710 below launcher top y=652−8 — text can scroll under the launchers
+   ✗ networking/vpn@s4@390:en r4-narr-rest: body «The idea: the tu» visible 563..710 under feedback-pill (y 656..704) at-rest
+   ✗ networking/vpn@s4@390:en r4-narr-rest: body «The idea: the tu» visible 563..710 under tutor-fab (y 652..704) at-rest
+   ✗ networking/vpn@s4@390:en r4-narr-end: body «The idea: the tu» visible 563..710 under feedback-pill (y 656..704) at-card-scroll-end
+   ✗ networking/vpn@s4@390:en r4-narr-end: body «The idea: the tu» visible 563..710 under tutor-fab (y 652..704) at-card-scroll-end
+   ✗ networking/packets@390:en r4-card-box: card box ends y=710 below launcher top y=652−8 — text can scroll under the launchers
+   ✗ networking/packets@390:en r4-narr-rest: body «The idea: a file» visible 563..710 under feedback-pill (y 656..704) at-rest
+   ✗ networking/packets@390:en r4-narr-rest: body «The idea: a file» visible 563..710 under tutor-fab (y 652..704) at-rest
+   ✗ networking/packets@390:en r4-narr-end: body «The idea: a file» visible 563..710 under feedback-pill (y 656..704) at-card-scroll-end
+   ✗ networking/packets@390:en r4-narr-end: body «The idea: a file» visible 563..710 under tutor-fab (y 652..704) at-card-scroll-end
+shots: /tmp/dw-dock-r4-shots-nU0Z9n (20 frames)
+✗ DOCK CLEARANCE R4: no launcher ever covers the narration text, the card box clears the launcher band, play centre-hit lands in play (all viewports × locales) — got false, want true
+Dock clearance r4 law: 100 RED rows

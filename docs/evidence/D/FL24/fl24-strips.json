@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-01T23:05:47.031Z",
-  "base": "http://127.0.0.1:3100",
+  "generatedAt": "2026-11-01T23:42:40.324Z",
+  "base": "http://127.0.0.1:3107",
   "window": {
     "midTargetsMs": [
       60,
@@ -22,20 +22,20 @@
       "mode": "screencast",
       "msClock": "cdp",
       "pickedMs": [
-        -138,
+        -103,
         116,
-        149,
-        259,
-        311,
-        1851
+        152,
+        254,
+        310,
+        1843
       ],
       "pickedLabels": [
         "pre-click",
         "+116 ms",
-        "+149 ms",
-        "+259 ms",
-        "+311 ms",
-        "+1851 ms (settled)"
+        "+152 ms",
+        "+254 ms",
+        "+310 ms",
+        "+1843 ms (settled)"
       ],
       "midTargetsMs": [
         60,
@@ -45,15 +45,15 @@
       ],
       "driftMs": [
         56,
-        -1,
-        19,
-        -19
+        2,
+        14,
+        -20
       ],
       "distinctVerified": true,
-      "framesDelivered": 29,
+      "framesDelivered": 26,
       "metricCells": "51x23",
-      "changedCells": 258,
-      "maxJumpFraction": 0.38,
+      "changedCells": 257,
+      "maxJumpFraction": 0.089,
       "verdict": "continuous"
     },
     {
@@ -67,20 +67,20 @@
       "mode": "screencast",
       "msClock": "cdp",
       "pickedMs": [
-        -197,
-        70,
-        144,
-        243,
-        327,
-        1810
+        -188,
+        63,
+        147,
+        234,
+        330,
+        1823
       ],
       "pickedLabels": [
         "pre-click",
-        "+70 ms",
-        "+144 ms",
-        "+243 ms",
-        "+327 ms",
-        "+1810 ms (settled)"
+        "+63 ms",
+        "+147 ms",
+        "+234 ms",
+        "+330 ms",
+        "+1823 ms (settled)"
       ],
       "midTargetsMs": [
         60,
@@ -89,13 +89,13 @@
         330
       ],
       "driftMs": [
-        10,
-        -6,
         3,
-        -3
+        -3,
+        -6,
+        0
       ],
       "distinctVerified": true,
-      "framesDelivered": 58,
+      "framesDelivered": 59,
       "metricCells": "16x12",
       "changedCells": 54,
       "maxJumpFraction": 0.426,
@@ -112,20 +112,20 @@
       "mode": "screencast",
       "msClock": "cdp",
       "pickedMs": [
-        -108,
-        119,
-        153,
-        255,
-        336,
-        1848
+        -101,
+        126,
+        157,
+        231,
+        320,
+        1846
       ],
       "pickedLabels": [
         "pre-click",
-        "+119 ms",
-        "+153 ms",
-        "+255 ms",
-        "+336 ms",
-        "+1848 ms (settled)"
+        "+126 ms",
+        "+157 ms",
+        "+231 ms",
+        "+320 ms",
+        "+1846 ms (settled)"
       ],
       "midTargetsMs": [
         60,
@@ -134,16 +134,16 @@
         330
       ],
       "driftMs": [
-        59,
-        3,
-        15,
-        6
+        66,
+        7,
+        -9,
+        -10
       ],
       "distinctVerified": true,
-      "framesDelivered": 27,
+      "framesDelivered": 25,
       "metricCells": "51x23",
-      "changedCells": 304,
-      "maxJumpFraction": 0.322,
+      "changedCells": 303,
+      "maxJumpFraction": 0.261,
       "verdict": "continuous"
     },
     {
@@ -157,20 +157,20 @@
       "mode": "screencast",
       "msClock": "cdp",
       "pickedMs": [
-        -175,
-        62,
-        149,
-        233,
-        332,
-        1806
+        -186,
+        56,
+        156,
+        239,
+        322,
+        1821
       ],
       "pickedLabels": [
         "pre-click",
-        "+62 ms",
-        "+149 ms",
-        "+233 ms",
-        "+332 ms",
-        "+1806 ms (settled)"
+        "+56 ms",
+        "+156 ms",
+        "+239 ms",
+        "+322 ms",
+        "+1821 ms (settled)"
       ],
       "midTargetsMs": [
         60,
@@ -179,16 +179,16 @@
         330
       ],
       "driftMs": [
-        2,
+        -4,
+        6,
         -1,
-        -7,
-        2
+        -8
       ],
       "distinctVerified": true,
       "framesDelivered": 58,
       "metricCells": "16x12",
-      "changedCells": 50,
-      "maxJumpFraction": 0.54,
+      "changedCells": 49,
+      "maxJumpFraction": 0.49,
       "verdict": "continuous"
     },
     {
@@ -202,20 +202,20 @@
       "mode": "screencast",
       "msClock": "cdp",
       "pickedMs": [
-        -99,
-        224,
-        249,
-        279,
-        354,
-        1825
+        -132,
+        154,
+        258,
+        293,
+        414,
+        1872
       ],
       "pickedLabels": [
         "pre-click",
-        "+224 ms",
-        "+249 ms",
-        "+279 ms",
-        "+354 ms",
-        "+1825 ms (settled)"
+        "+154 ms",
+        "+258 ms",
+        "+293 ms",
+        "+414 ms",
+        "+1872 ms (settled)"
       ],
       "midTargetsMs": [
         60,
@@ -224,16 +224,16 @@
         330
       ],
       "driftMs": [
-        164,
-        99,
-        39,
-        24
+        94,
+        108,
+        53,
+        84
       ],
       "distinctVerified": true,
-      "framesDelivered": 20,
+      "framesDelivered": 23,
       "metricCells": "51x23",
-      "changedCells": 97,
-      "maxJumpFraction": 0.01,
+      "changedCells": 99,
+      "maxJumpFraction": 0.03,
       "verdict": "continuous"
     },
     {
@@ -247,20 +247,20 @@
       "mode": "screencast",
       "msClock": "cdp",
       "pickedMs": [
-        -138,
-        63,
-        147,
-        246,
-        329,
-        1804
+        -168,
+        54,
+        148,
+        240,
+        334,
+        1807
       ],
       "pickedLabels": [
         "pre-click",
-        "+63 ms",
-        "+147 ms",
-        "+246 ms",
-        "+329 ms",
-        "+1804 ms (settled)"
+        "+54 ms",
+        "+148 ms",
+        "+240 ms",
+        "+334 ms",
+        "+1807 ms (settled)"
       ],
       "midTargetsMs": [
         60,
@@ -269,16 +269,16 @@
         330
       ],
       "driftMs": [
-        3,
-        -3,
-        6,
-        -1
+        -6,
+        -2,
+        0,
+        4
       ],
       "distinctVerified": true,
       "framesDelivered": 34,
       "metricCells": "16x12",
       "changedCells": 29,
-      "maxJumpFraction": 0.276,
+      "maxJumpFraction": 0.103,
       "verdict": "continuous"
     },
     {
@@ -292,20 +292,20 @@
       "mode": "screencast",
       "msClock": "cdp",
       "pickedMs": [
-        -102,
-        132,
-        204,
-        307,
-        399,
-        1880
+        -100,
+        136,
+        206,
+        280,
+        337,
+        1819
       ],
       "pickedLabels": [
         "pre-click",
-        "+132 ms",
-        "+204 ms",
-        "+307 ms",
-        "+399 ms",
-        "+1880 ms (settled)"
+        "+136 ms",
+        "+206 ms",
+        "+280 ms",
+        "+337 ms",
+        "+1819 ms (settled)"
       ],
       "midTargetsMs": [
         60,
@@ -314,16 +314,16 @@
         330
       ],
       "driftMs": [
-        72,
-        54,
-        67,
-        69
+        76,
+        56,
+        40,
+        7
       ],
       "distinctVerified": true,
-      "framesDelivered": 22,
+      "framesDelivered": 21,
       "metricCells": "51x23",
       "changedCells": 105,
-      "maxJumpFraction": 0.038,
+      "maxJumpFraction": 0.029,
       "verdict": "continuous"
     },
     {
@@ -337,20 +337,20 @@
       "mode": "screencast",
       "msClock": "cdp",
       "pickedMs": [
-        -143,
-        61,
-        151,
-        246,
-        323,
-        1809
+        -141,
+        63,
+        164,
+        233,
+        328,
+        1812
       ],
       "pickedLabels": [
         "pre-click",
-        "+61 ms",
-        "+151 ms",
-        "+246 ms",
-        "+323 ms",
-        "+1809 ms (settled)"
+        "+63 ms",
+        "+164 ms",
+        "+233 ms",
+        "+328 ms",
+        "+1812 ms (settled)"
       ],
       "midTargetsMs": [
         60,
@@ -359,10 +359,10 @@
         330
       ],
       "driftMs": [
-        1,
-        1,
-        6,
-        -7
+        3,
+        14,
+        -7,
+        -2
       ],
       "distinctVerified": true,
       "framesDelivered": 35,
@@ -382,20 +382,20 @@
       "mode": "screencast",
       "msClock": "cdp",
       "pickedMs": [
-        -135,
-        159,
-        186,
-        275,
-        347,
-        1856
+        -100,
+        145,
+        176,
+        248,
+        339,
+        1838
       ],
       "pickedLabels": [
         "pre-click",
-        "+159 ms",
-        "+186 ms",
-        "+275 ms",
-        "+347 ms",
-        "+1856 ms (settled)"
+        "+145 ms",
+        "+176 ms",
+        "+248 ms",
+        "+339 ms",
+        "+1838 ms (settled)"
       ],
       "midTargetsMs": [
         60,
@@ -404,16 +404,16 @@
         330
       ],
       "driftMs": [
-        99,
-        36,
-        35,
-        17
+        85,
+        26,
+        8,
+        9
       ],
       "distinctVerified": true,
-      "framesDelivered": 29,
+      "framesDelivered": 27,
       "metricCells": "51x23",
       "changedCells": 142,
-      "maxJumpFraction": 0.19,
+      "maxJumpFraction": 0.176,
       "verdict": "continuous"
     },
     {
@@ -427,20 +427,20 @@
       "mode": "screencast",
       "msClock": "cdp",
       "pickedMs": [
-        -136,
-        66,
+        -130,
+        54,
         149,
-        247,
+        236,
         332,
-        1824
+        1834
       ],
       "pickedLabels": [
         "pre-click",
-        "+66 ms",
+        "+54 ms",
         "+149 ms",
-        "+247 ms",
+        "+236 ms",
         "+332 ms",
-        "+1824 ms (settled)"
+        "+1834 ms (settled)"
       ],
       "midTargetsMs": [
         60,
@@ -449,13 +449,13 @@
         330
       ],
       "driftMs": [
-        6,
+        -6,
         -1,
-        7,
+        -4,
         2
       ],
       "distinctVerified": true,
-      "framesDelivered": 55,
+      "framesDelivered": 56,
       "metricCells": "16x12",
       "changedCells": 43,
       "maxJumpFraction": 0.395,
@@ -472,20 +472,20 @@
       "mode": "screencast",
       "msClock": "cdp",
       "pickedMs": [
-        -100,
-        117,
-        173,
-        222,
-        320,
-        1859
+        -106,
+        135,
+        185,
+        260,
+        317,
+        1865
       ],
       "pickedLabels": [
         "pre-click",
-        "+117 ms",
-        "+173 ms",
-        "+222 ms",
-        "+320 ms",
-        "+1859 ms (settled)"
+        "+135 ms",
+        "+185 ms",
+        "+260 ms",
+        "+317 ms",
+        "+1865 ms (settled)"
       ],
       "midTargetsMs": [
         60,
@@ -494,16 +494,16 @@
         330
       ],
       "driftMs": [
-        57,
-        23,
-        -18,
-        -10
+        75,
+        35,
+        20,
+        -13
       ],
       "distinctVerified": true,
-      "framesDelivered": 29,
+      "framesDelivered": 30,
       "metricCells": "51x23",
       "changedCells": 147,
-      "maxJumpFraction": 0.027,
+      "maxJumpFraction": 0.293,
       "verdict": "continuous"
     },
     {
@@ -517,20 +517,20 @@
       "mode": "screencast",
       "msClock": "cdp",
       "pickedMs": [
-        -126,
-        66,
-        147,
-        247,
-        329,
-        1824
+        -158,
+        61,
+        145,
+        244,
+        328,
+        1828
       ],
       "pickedLabels": [
         "pre-click",
-        "+66 ms",
-        "+147 ms",
-        "+247 ms",
-        "+329 ms",
-        "+1824 ms (settled)"
+        "+61 ms",
+        "+145 ms",
+        "+244 ms",
+        "+328 ms",
+        "+1828 ms (settled)"
       ],
       "midTargetsMs": [
         60,
@@ -539,10 +539,10 @@
         330
       ],
       "driftMs": [
-        6,
-        -3,
-        7,
-        -1
+        1,
+        -5,
+        4,
+        -2
       ],
       "distinctVerified": true,
       "framesDelivered": 56,
@@ -552,5 +552,5 @@
       "verdict": "continuous"
     }
   ],
-  "provenance": "w3e re-shoot on tip ebd2ef2b (ORDERS 21:31 QUEUES item 2 + Director IM 22:58); cells merged per course turn; driver scripts/fl24-step-strips.mjs UNCHANGED; each strip entry + PNG is one atomic run"
+  "provenance": "w3e re-shoot on tip (rebuilt standalone, src includes w5c ddd44453 + w1i 9585883b + w8b 3f25bbdc/c40d763e); cells merged per course turn, final set all-shot-on-one-build; driver scripts/fl24-step-strips.mjs UNCHANGED; each strip entry + PNG is one atomic run; law-motion-jumpcut-fl24-tip.txt = the arbiter run on the same build"
 }

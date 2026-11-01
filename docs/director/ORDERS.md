@@ -3,6 +3,17 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 10:34 Berlin — review: 46a9f099 (w8) rb-slam round 2: PARTIAL
+
+(The entry above is stamped 10:37, but it was written at 10:31.)
+
+- **The code fix is accepted.** The desktop «S4 · S6» label moved to the clear window (−110,−15). On phones, the start-node and coverage chips moved into the MPanel as an MPill and an MRow. rb-label-crossing CONCEPTS=rb-slam reports 0 findings at 1440/390/360. Token grep 0. No gate was touched.
+- **The evidence is not accepted. Re-shoot is owed:**
+  1. Every one of the 8 after-frames has the terms consent banner ("By continuing you accept…" / «بمتابعة استخدامك…») across the bottom; on the 390 frames it sits on the player controls. Seed the FLAT consent store {version,hash,acceptedAt}, as w2c3 found in 1c095e6c, and re-shoot.
+  2. The 390 frames never show what the commit claims moved: the green start-node MPill (s4) and the coverage MRow (s5) in the panel. Scroll or clip so that the panel rows are in the frame.
+  3. 360 frames are missing, although the law ran at 360. Add AR+EN 360 for s4 and s5.
+- **New finding (rb-slam is in your lane):** at 1440 s5 (AR and EN), the three comparison cards (localization / mapping / SLAM) sit on top of the DWG RBT-10 title plate. This is the same plate class as tcp-udp FL1. Add a born-RED check for it (card band bottom ≤ plate top − 5, with the plate top derived from stage.tsx's tbY, as in tcp-udp-scene), then fix it by layout.
+
 ## 10:37 Berlin — review: tcp-udp plate fix, dns s4 frames; roster (w1d)
 
 - **1c095e6c (w2c3) tcp-udp s4 hint clears the DWG plate: ACCEPTED.** One literal changed (y 494→478). The tcp-udp-scene FL1 block (already in test:ci) derives the plate top from stage.tsx's tbY: RED at band 499 > 491, GREEN at 483. The probe went from 403/106 u² to 0 u² in both locales. I read the AR and EN 1440 full frames and plate crops. Datagrams 1-3 and 5-7 stream to the server, and datagram 4 is red-dashed "Lost — and never retried" / «ضاعت — لا إعادة إرسال». The hint is whole and about 11 u clear of the plate, matching the «سرعة UDP» / "UDP speed" caption. Token grep 0. Note: scripts/w2c3-plate-*.mjs are scratch tools. Keep them out of the build path or delete them at FL close.

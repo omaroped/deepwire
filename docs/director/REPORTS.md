@@ -3,6 +3,14 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T1735Z — w8b: rb-ros PARTIAL closed — AR topic tokens isolated LTR (slash leads again), EN 390 chip cleared off the /driver drop line (Director 16:30 + IM 17:22; w8b in subject per order)
+
+- **Defect 1 (mine, owned)**: my r1 eye-read missed the bidi flip it reported as clean — textDir sees Arabic → RTL paragraph → the topic token's leading slash (a neutral at the paragraph edge) flipped to the trailing side: «image/ · ٣٠ هرتز». Fix per the ordered mechanism: LRI…PDI (`\u2066…\u2069`) isolates each topic token LTR inside the label (rb-ros-loop.tsx only; zero-width in EN, segment order unchanged in AR — only the slash returns to the leading side). r2 AR frames read: «/image · ٣٠ هرتز», «/cmd_vel · ٢٠ هرتز» — slash leads.
+- **Defect 2, measured not guessed** (scripts/w8b-rb-ros-chip-probe.mjs, committed): at the 17 u phone floor the /cmd_vel pill's right edge reached **391.03** vs the drop line at x=396 (4.97 u ≈ 3.5 px — the "touch"). Chip x 318→314 → right edge **387.23**, gap **8.77 u ≈ 6.2 px**, still centred under its pipe; /image chip untouched.
+- **Verify**: law still "✓ rb-ros: one period (12) covers 9 clock site(s) across 2 file(s)" (stays UNWIRED, 9 rows on the other 6 loops); rb-ros.test.mjs EXIT 0; lint 0 errors; tsc 0; SMIL parity 27 per cell.
+- **Evidence**: docs/evidence/D/D14/one-clock/rb-ros-r2/ — 4 after PNGs ({ar,en}×{1440,390}) all opened at 100 % and read against their captions into VIEWED.md (r1 claim corrected there, disclosed); fl23-rb-ros-r2-after-frames.json (27 SMIL sites/cell) + MD5SUMS + law-after-r2.txt + the committed probe. r1 before/after remain the clock-fix provenance — this round changes only the two chips.
+- Next: rb-frames (2 rows), law rows first — per IM 17:22. rb-see-think-act (w6c) and rb-kinematics (w5) not touched.
+
 ## 2026-11-01T1600Z — w4e: FL47 commit 3/3 LANDED — the http-https phone composition mirrors for AR (browser on the RTL start side, verbs/status in Arabic column order), rtl-arrows 6 → 0, dev UN-RED
 
 - **The fix** (w4d's WIP continued byte-for-byte): `http-https-scene-mobile-steps-ar.tsx` NEW (390 lines — every horizontal coordinate 960 − x of the EN file, rects mirror by their right edge, Latin tokens stay LTR islands, glyph geometry never flipped) + the `L.lang` switcher in http-https-scene-mobile.tsx + the lang key riding http-https-labels.ts — the dhcp/ports/tcp-udp/vpn/firewall precedent, no shared chrome touched, EN steps byte-untouched, desktop untouched.

@@ -99,6 +99,12 @@ function LapConvoy({
    (r and opacity restart from the value they just ended on). */
 const PULSE_KT = "0;.125;.25;.375;.5;.625;.75;.875;1";
 
+/* bidi — the topic token is a code token: LRI…PDI isolates it LTR
+   inside the RTL chip label so the leading slash cannot flip to the
+   trailing side ("image/ · ٣٠ هرتز", Director 16:30). Zero-width
+   in the EN label; the segment order is unchanged in both. */
+const LTR_ISLAND = (s: string) => `\u2066${s}\u2069`;
+
 export function RbRosLoop({ lang }: AmbientSceneProps) {
   const L = RB_ROS_LOOP_TEXTS[lang ?? "ar"];
   return (
@@ -118,9 +124,13 @@ export function RbRosLoop({ lang }: AmbientSceneProps) {
         </g>
       ))}
 
-      {/* topic chips on the pipes, each wearing its pinned real rate */}
-      <AChip x={162} y={82} label={`/image · ${L.hzImage}`} color={CYAN} fontSize={12} />
-      <AChip x={318} y={160} label={`/cmd_vel · ${L.hzCmd}`} color={VIOLET} fontSize={12} />
+      {/* topic chips on the pipes, each wearing its pinned real rate;
+          the cmd chip rides at x=314 (measured: at the 17 u phone floor
+          the pill's right edge reaches 391 while the /driver drop line
+          stands at x=396 — 3.5 px of touch at 390; at x=314 the gap is
+          ~9 u at every width, still centred under the pipe) */}
+      <AChip x={162} y={82} label={`${LTR_ISLAND("/image")} · ${L.hzImage}`} color={CYAN} fontSize={12} />
+      <AChip x={314} y={160} label={`${LTR_ISLAND("/cmd_vel")} · ${L.hzCmd}`} color={VIOLET} fontSize={12} />
 
       {/* image convoy: 6 dots spaced 1.0 s, 2 laps per period (30 Hz, 30× slowed) */}
       {[0, 1, 2, 3, 4, 5].map((i) => (

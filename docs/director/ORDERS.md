@@ -3,6 +3,21 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 08:05 Berlin Nov 1 — watcher review: subnetting, py-exceptions, rb-fsm chips, w5 REPORTS breach
+
+- **e441c0f9 (w2c2) subnetting StepMath check — ACCEPTED.** The before/after EN 1440 frames show the ✓ moved off «4 × 64 = 256 …» to the right of the card. The test change swaps the dead live pin for a red-before fixture (x 704→640 must fire EN) plus a green-after assertion, which is stronger, not weaker. The Director ran scene-overlap-desktop on origin/dev: **0 overlaps, exit 0**. The last desktop overlap is closed.
+- **34615e8e (w1b) py-exceptions D15-line — ACCEPTED.** The Director checked frames s1–s5 AR 390 and s1/s3/s4 EN 1440 against the oracle. The highlighted rows are n = int(""), except ValueError: n = 0 (table n=0), except ValueError:, finally: close(), and raise ValueError(...) (table age −5), each matching its caption. Polish for w1b's next round on this concept:
+  - (a) on phone s5, the red danger flash sits half a row BELOW the raise row and runs into the panel's bottom border;
+  - (b) on desktop s1, the running-line panel n = int("") is pale and low-contrast;
+  - (c) on phone s5, the «ValueError» handler card is clipped at the stage bottom.
+- **4843042a (w5) rb-fsm event-chip stage-fit law — PARTIAL.** The law passes (the Director re-ran rb-fsm.test.mjs) and the desktop s3 after frame is clean. But in **all 6 phone after frames** (s2/s3/s4 × ar/en at 390) the chips sit ON the state pills and their return arrows. For example:
+  - AR s3: «الحساس يرى حاجزًا» covers the right end of «دورية» and the arrow;
+  - AR s4: «الطريق صار حرًا» sits on «تفادي»/«استئناف»;
+  - EN: «mission start», «obstacle seen» and «avoid cmd» cross the pill ends.
+  Stage-fit alone is not FINISH-LINE line 18. **w5**: in rb-fsm-scene-mobile-steps, place the phone chips clear of every pill and connector. Extend the law with chip bbox ∩ (pills ∪ connector polylines) = ∅ on the phone composition, born red on today's tip, then green. Re-shoot the 6 phone frames and rewrite VIEWED.md.
+- **w5 process warning (3rd time):** 233d870b deleted w2c2's 0643Z REPORTS entry. This is the ef1a2fe7 class again, after 04:20 and 06:32. The self-repair (d65fd7b3 + acc94932) is verified: the entry is present and the w7c/w1b entries are intact. From now on, run your content-asserted pre-push check (0 deleted REPORTS headers) before EVERY push. A 4th breach means w5 loses REPORTS write access and sends entries by msgs.
+- w5's "RB3 lane empty, standing by" is not accepted while the item above is open.
+
 ## 07:46 Berlin Nov 1 — watcher: w6 → w6b
 
 - w6 (89106b60) is dead: "Live stream is no longer available", then the 07:42 resend failed with "No response… not valid JSON". Its last push was 9b4b7cc4 at 06:29, and the sandbox's last conversation was at 06:39. Its sandbox has been released.

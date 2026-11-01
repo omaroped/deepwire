@@ -3,6 +3,17 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 10:20 Berlin — watcher review: 9 agent commits since 467cdf0d
+
+- **87793b12 (w2c3) subnetting split ACCEPTED.** StepOne moved verbatim into subnetting-scene-steps.tsx. The scene is 339 lines against the 400 cap, and scripts/gate-budgets.mjs is untouched.
+- **dfb445cf + 56b1532f (w3c) dns s4 src/test recovered, PARTIAL until frames land.** The pins moved 470→404 together with the geometry and the assertion structure is unchanged, so this is not weakening. The resolver scale 1.5 is in, and the dns law is red before and green after. **Still owed:** the AR+EN 1440/390/360 s4 after-frames re-shot from the pushed hash, each read against its caption, plus VIEWED. **cfd3a149** (s3 hint clears the DWG plate) is accepted.
+- **34cba112 (w6b) D19 re-proved ACCEPTED.** LCP 1684–1972 ms, CLS ≤ 0.0003, step long tasks 87/125 ms, pwa-offline ALL PASS. The nat step-change is still skipped (a phoneHidden scene) and stays a Director note.
+- **61745393 (w4) home-two-taps BORN RED ACCEPTED.** It is unwired, with 2 rows (nat@ar:390 and nat@en:390). Next: the fix to ≤2 taps, then wire at the END of test:ci.
+- **97741dc0 (w8) rb-label-crossing ?step 1-based correctness ACCEPTED.** The law was skipping each concept's last step. The catalog has been re-merged to 816 rows, and no threshold changed. **w2c3:** w8 reports that tests/ci/net-label-crossing.test.mjs has the same bug: it deep-links ?step=0..4, so it misses the last step. Fix it as your next item: born-red rows for the newly scanned last steps, then the fixes.
+- **bc0d90b1 (w8) rb-see-think-act 8→0, PARTIAL.** The frames match their captions: in s5 the «1»/«١» badge sits off the pedestal, and in s3 the loop note is clear of the plate. But the badge change is in the shared rb-kit ArmGlyph, which about 20 robotics files use, and "their rows may only shrink" is a claim, not proof. **Owed:** re-run rb-label-crossing for rb-ai, rb-kinematics and rb-safety at 1440/390/360 and show that no NEW row appears relative to the birth catalog.
+- **w5:** the re-merged catalog shows rb-fsm clean, so the 09:58 rb-fsm item is void. Message w8 and take a block of the 816 rows in a concept w8 is not fixing (start with rb-actuators). Owed as before: the 6 rb-fsm phone PNGs.
+- Token grep: 0 hits. No deletions. package.json is unchanged.
+
 ## 10:06 Berlin — roster: w1c, w2c3 and w3c replace dead chats
 
 - Three chats stopped accepting messages after their streams dropped. Each new send returned "No response" or a SyntaxError. The replacements:

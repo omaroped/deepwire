@@ -29,9 +29,29 @@
 import type { ReactNode } from "react";
 import type { HttpHttpsLabels } from "./http-https-labels";
 
-export {
-  MStepRequest, MStepResponse, MStepMethods, MStepCodes, MStepHttps,
-} from "./http-https-scene-mobile-steps";
+/* D18-rtl (w4e, FL47 commit 3/3): AR renders the MIRRORED steps (the
+   browser «المتصفح» on the RTL start side, the request flowing
+   right→left, the 2×2 grids in Arabic column order — the tcp-udp/
+   dhcp/vpn/firewall switcher shape; the labels tree carries the lang
+   key). */
+import { MStepRequest as MStepRequestEn, MStepResponse as MStepResponseEn, MStepMethods as MStepMethodsEn, MStepCodes as MStepCodesEn, MStepHttps as MStepHttpsEn } from "./http-https-scene-mobile-steps";
+import { MStepRequest as MStepRequestAr, MStepResponse as MStepResponseAr, MStepMethods as MStepMethodsAr, MStepCodes as MStepCodesAr, MStepHttps as MStepHttpsAr } from "./http-https-scene-mobile-steps-ar";
+
+export function MStepRequest({ labels: L }: { labels: HttpHttpsLabels }) {
+  return L.lang === "ar" ? <MStepRequestAr labels={L} /> : <MStepRequestEn labels={L} />;
+}
+export function MStepResponse({ labels: L }: { labels: HttpHttpsLabels }) {
+  return L.lang === "ar" ? <MStepResponseAr labels={L} /> : <MStepResponseEn labels={L} />;
+}
+export function MStepMethods({ labels: L }: { labels: HttpHttpsLabels }) {
+  return L.lang === "ar" ? <MStepMethodsAr labels={L} /> : <MStepMethodsEn labels={L} />;
+}
+export function MStepCodes({ labels: L }: { labels: HttpHttpsLabels }) {
+  return L.lang === "ar" ? <MStepCodesAr labels={L} /> : <MStepCodesEn labels={L} />;
+}
+export function MStepHttps({ labels: L }: { labels: HttpHttpsLabels }) {
+  return L.lang === "ar" ? <MStepHttpsAr labels={L} /> : <MStepHttpsEn labels={L} />;
+}
 
 /** Phone chrome for the http-https scene: 16 px title header +
  * DWG tag, then the active M-step (stage SVG over teaching panel). */

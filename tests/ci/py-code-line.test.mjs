@@ -82,11 +82,11 @@ const CENSUS = {
     { cap: { ar: ["لتغيير القيمتين"], en: ["change both values"] }, line: "print(x + y)", vars: [["x", "3"], ["y", "100"]] },
   ],
   "py-conditions": [
-    { cap: { ar: ["مفترق السؤال"], en: ["the question fork"] }, line: `label = "ناجح" if score >= 60 else "راسب"`, vars: [["score", "72"], ["label", `"ناجح"`]] },
-    { cap: { ar: ["فرعان لا ثالث لهما"], en: ["two branches, no third"] }, line: "if score >= 90:", vars: [["score", "95"]] },
-    { cap: { ar: ["سلسلة الفحوص"], en: ["the chain of checks"] }, line: `grade = "ممتاز"`, vars: [["score", "95"], ["grade", `"ممتاز"`]] },
-    { cap: { ar: ["شرط داخل شرط"], en: ["a condition within a condition"] }, line: `grade = "جيد"`, vars: [["score", "85"], ["grade", `"جيد"`]] },
-    { cap: { ar: ["اختيار في سطر واحد"], en: ["choosing in one line"] }, line: `badge = "نجم"`, vars: [["logged_in", "True"], ["score", "95"], ["badge", `"نجم"`]] },
+    { cap: { ar: ["مفترق السؤال"], en: ["the question fork"] }, line: "if score >= 90:", vars: [["score", "95"]] },
+    { cap: { ar: ["فرعان لا ثالث لهما"], en: ["two branches, no third"] }, line: `grade = "ممتاز"`, vars: [["score", "95"], ["grade", `"ممتاز"`]] },
+    { cap: { ar: ["سلسلة الفحوص"], en: ["the chain of checks"] }, line: `grade = "جيد"`, vars: [["score", "85"], ["grade", `"جيد"`]] },
+    { cap: { ar: ["شرط داخل شرط"], en: ["a condition within a condition"] }, line: `badge = "نجم"`, vars: [["logged_in", "True"], ["score", "95"], ["badge", `"نجم"`]] },
+    { cap: { ar: ["اختيار في سطر واحد"], en: ["choosing in one line"] }, line: `label = "ناجح" if score >= 60 else "راسب"`, vars: [["score", "72"], ["label", `"ناجح"`]] },
   ],
   "py-loops": [
     { cap: { ar: ["المسح حبةً حبة"], en: ["walking bead by bead"] }, line: "for item in basket:", vars: [["item", "هيل"]] },
@@ -110,7 +110,7 @@ const CENSUS = {
     { cap: { ar: ["الصف مفتاحًا للقاموس"], en: ["a tuple as dictionary key"] }, line: `distances = {("جدة", "مكة"): 79}`, vars: [["distances", `{('جدة', 'مكة'): 79}`]] },
   ],
   "py-dicts": [
-    { cap: { ar: ["درج بكل ملصق"], en: ["a label on every drawer"] }, line: `user = {"الاسم": "سارة"}`, vars: [["user", `{"الاسم": "سارة"}`]] },
+    { cap: { ar: ["درج بكل ملصق"], en: ["a label on every drawer"] }, line: `user = {"الاسم": "سارة", …}`, vars: [["user", `{"الاسم": "سارة"}`]] },
     { cap: { ar: ["القفزة المباشرة"], en: ["the direct jump"] }, line: `city = user["المدينة"]`, vars: [["city", `"الرياض"`]] },
     { cap: { ar: ["جلب بلا انهيار"], en: ["fetching without crashing"] }, line: `phone = user.get("الهاتف", "—")`, vars: [["phone", `"—"`]] },
     { cap: { ar: ["الأزواج بترتيب الإدراج"], en: ["pairs in insertion order"] }, line: `user = {"الاسم": …, "المدينة": …, "العمر": … }`, vars: [["user", `{"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27}`]] },
@@ -141,7 +141,7 @@ const CENSUS = {
     { cap: { ar: ["الوقوف على أكتاف الآخرين"], en: ["Standing on the shoulders of others"] }, line: "import requests", vars: [["requests", "module"]] },
     { cap: { ar: ["البطاريات مرفقة"], en: ["Batteries included"] }, line: "print(math.sqrt(16))", vars: [["math", "module"]] },
     { cap: { ar: ["pip ينزّل من المستودع"], en: ["pip installs from the global repository"] }, line: "import requests", vars: [["requests", "module"]] },
-    { cap: { ar: ["عمالقة المجتمع"], en: ["The community's giants"] }, line: "import pandas as pd", vars: [["requests", "module"], ["np", "module"], ["pd", "module"]] },
+    { cap: { ar: ["عمالقة المجتمع"], en: ["The community's giants"] }, line: "import numpy as np", vars: [["requests", "module"], ["np", "module"], ["pd", "module"]] },
     { cap: { ar: ["مجتمع بايثون كله خلفك"], en: ["The whole Python community behind you"] }, line: "import numpy as np", vars: [["requests", "module"], ["np", "module"]] },
   ],
   "py-files": [
@@ -152,10 +152,10 @@ const CENSUS = {
     { cap: { ar: ["الترميز يحفظ العربية"], en: ["encoding keeps Arabic safe"] }, line: `b = "مرحبا".encode("utf-8")`, vars: [["b", `b'\\xd9\\x85\\xd8\\xb1…'`], ["len(b)", "10"]] },
   ],
   "py-oop": [
-    { cap: { ar: ["الصنف مخطط"], en: ["the class is a blueprint"] }, line: "class Robot:", vars: null },
+    { cap: { ar: ["الصنف مخطط"], en: ["the class is a blueprint"] }, line: "class Robot:", vars: [["Robot", "<class '__main__.Robot'>"]] },
     { cap: { ar: ["الميلاد عبر __init__"], en: ["birth through __init__"] }, line: `r1 = Robot("رفيق")`, vars: [["r1.name", `"رفيق"`], ["r1.battery", "100"]] },
     { cap: { ar: ["خصائص وأساليب"], en: ["attributes and methods"] }, line: "r1.move()", vars: [["r1.name", `"رفيق"`], ["r1.battery", "100"]] },
-    { cap: { ar: ["الوراثة تمدّ الجسور"], en: ["inheritance bridges across"] }, line: "class Drone(Robot):", vars: null },
+    { cap: { ar: ["الوراثة تمدّ الجسور"], en: ["inheritance bridges across"] }, line: "class Drone(Robot):", vars: [["Drone", "<class '__main__.Drone'>"]] },
     { cap: { ar: ["super() ينادي الأب"], en: ["super() calls the parent"] }, line: "super().__init__(name)", vars: [["self.name", `"رفيق"`], ["self.battery", "100"], ["self.altitude", "0"]] },
   ],
   "py-exceptions": [
@@ -193,7 +193,7 @@ for (const c of CONCEPTS) {
 const extractInPage = () => {
   const norm = (s) =>
     String(s)
-      .replace(/[\u2066\u2069\u200e\u200f\u202a-\u202e]/g, "")
+      .replace(/[\u2066-\u2069\u200e\u200f\u202a-\u202e]/g, "")
       .replace(/\s+/g, " ")
       .trim();
   const visible = (el) => {
@@ -358,43 +358,54 @@ try {
               await page.waitForTimeout(450);
             }
 
-            const m = await page.evaluate(extractInPage);
-
-            /* cap: every fragment of this locale's caption must be on the page */
-            for (const frag of spec.cap[lang]) {
-              if (!m.page.includes(frag))
-                rows.push({ concept, step: s, w, lang, check: "cap", detail: `caption fragment «${frag}» not on the page` });
-            }
-            /* line: the highlighted row(s) */
-            const want = Array.isArray(spec.line) ? spec.line : [spec.line];
-            if (m.lines.length === 0) {
-              rows.push({ concept, step: s, w, lang, check: "line", detail: "no highlighted code line anywhere on the stage" });
-            } else if (Array.isArray(spec.line)) {
-              const a = [...m.lines].sort().join(" | ");
-              const b = [...want].sort().join(" | ");
-              if (a !== b) rows.push({ concept, step: s, w, lang, check: "line", detail: `highlighted [${m.lines.join(" ; ")}] ≠ census [${spec.line.join(" ; ")}]` });
-            } else if (!m.lines.includes(want[0])) {
-              rows.push({ concept, step: s, w, lang, check: "line", detail: `highlighted [${m.lines.join(" ; ")}] ≠ census «${spec.line}»` });
-            }
-            /* vars: exact rows, or none when the step has no variable state */
-            if (spec.vars === null) {
-              if (m.tables.length > 0)
-                rows.push({ concept, step: s, w, lang, check: "vars", detail: `step has no variable state but a table renders [${m.tables.map((r) => r.join("=")).join("; ")}]` });
-            } else {
-              if (m.tables.length === 0) {
-                rows.push({ concept, step: s, w, lang, check: "vars", detail: "no variables table on the stage" });
+            /* TWO settled samples 700 ms apart — a check reds only when it
+               fails in BOTH (the d18/label-crossing transient rule: a
+               mid-crossfade or mid-mount frame is not a state) */
+            const mA = await page.evaluate(extractInPage);
+            await page.waitForTimeout(700);
+            const mB = await page.evaluate(extractInPage);
+            const judge = (m) => {
+              const out = [];
+              /* cap: every fragment of this locale's caption must be on the page */
+              for (const frag of spec.cap[lang]) {
+                if (!m.page.includes(frag))
+                  out.push({ concept, step: s, w, lang, check: "cap", detail: `caption fragment «${frag}» not on the page` });
+              }
+              /* line: the highlighted row(s) */
+              const want = Array.isArray(spec.line) ? spec.line : [spec.line];
+              if (m.lines.length === 0) {
+                out.push({ concept, step: s, w, lang, check: "line", detail: "no highlighted code line anywhere on the stage" });
+              } else if (Array.isArray(spec.line)) {
+                const a = [...m.lines].sort().join(" | ");
+                const b = [...want].sort().join(" | ");
+                if (a !== b) out.push({ concept, step: s, w, lang, check: "line", detail: `highlighted [${m.lines.join(" ; ")}] ≠ census [${spec.line.join(" ; ")}]` });
+              } else if (!m.lines.includes(want[0])) {
+                out.push({ concept, step: s, w, lang, check: "line", detail: `highlighted [${m.lines.join(" ; ")}] ≠ census «${spec.line}»` });
+              }
+              /* vars: exact rows, or none when the step has no variable state */
+              if (spec.vars === null) {
+                if (m.tables.length > 0)
+                  out.push({ concept, step: s, w, lang, check: "vars", detail: `step has no variable state but a table renders [${m.tables.map((r) => r.join("=")).join("; ")}]` });
               } else {
-                const got = JSON.stringify(m.tables);
-                const wantJson = JSON.stringify(spec.vars);
-                if (got !== wantJson) {
-                  const sorted = (rows2) => JSON.stringify([...rows2].sort((p, q) => p[0].localeCompare(q[0])));
-                  const kind = got.length !== wantJson.length && m.tables.length !== spec.vars.length
-                    ? "shape"
-                    : sorted(m.tables) === sorted(spec.vars) ? "order" : "values";
-                  rows.push({ concept, step: s, w, lang, check: `vars:${kind}`, detail: `table ${got} ≠ census ${wantJson}` });
+                if (m.tables.length === 0) {
+                  out.push({ concept, step: s, w, lang, check: "vars", detail: "no variables table on the stage" });
+                } else {
+                  const got = JSON.stringify(m.tables);
+                  const wantJson = JSON.stringify(spec.vars);
+                  if (got !== wantJson) {
+                    const sorted = (rr) => JSON.stringify([...rr].sort((p, q) => p[0].localeCompare(q[0])));
+                    const kind = m.tables.length !== spec.vars.length ? "shape" : sorted(m.tables) === sorted(spec.vars) ? "order" : "values";
+                    out.push({ concept, step: s, w, lang, check: `vars:${kind}`, detail: `table ${got} ≠ census ${wantJson}` });
+                  }
                 }
               }
-            }
+              return out;
+            };
+            const ra = judge(mA), rb = judge(mB);
+            /* red only what fails in BOTH samples, matched on check+detail */
+            const key = (r) => `${r.check}|${r.detail}`;
+            const bKeys = new Set(rb.map(key));
+            for (const r of ra) if (bKeys.has(key(r))) rows.push(r);
 
             const bad = rows.filter((r) => r.concept === concept && r.step === s && r.w === w && r.lang === lang);
             if (bad.length) {

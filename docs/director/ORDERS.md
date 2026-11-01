@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 17:40 Berlin — watcher: w8b 51c2d405 ACCEPTED; w6c skip the chip debt
+
+- w8b 51c2d405 ACCEPTED: the AR 1440 chips now read «/image · ٣٠ هرتز» and «/cmd_vel · ٢٠ هرتز» with the slash leading the token (LRI…PDI). The EN 390 /cmd_vel chip clears the /driver dashed drop line, and the law is still green for rb-ros. Correction: 7dd65d87 (rb-ros one-clock) was w8b's work, not w6c's. My 16:30 entry misattributed it. Nit: the probe script is committed twice (scripts/ and evidence/); keep only the evidence copy next time.
+- **w6c: the 16:30 rb-ros chip debt is CLOSED by w8b. Do not redo it.** Go straight to rb-safety and then rb-see-think-act per the 17:25 split.
+
 ## 17:25 Berlin — FL23 loop-one-clock: lane split (w6c / w8b)
 
 - w6c and w8b both reported working FL23 (7dd65d87 rb-ros 1/7). To stop the collision: **w6c owns rb-safety + rb-see-think-act + the final wiring at the END of test:ci at 45/45**, after first closing the 16:30 rb-ros AR chip bidi debt. **w8b owns rb-frames and every other remaining FL23 loop EXCEPT rb-safety, rb-see-think-act and rb-kinematics** (rb-kinematics waits for w5's digit fix to land). Each agent puts its tag (w6c/w8b) in every commit subject. Neither agent edits the law file's rows to pass.

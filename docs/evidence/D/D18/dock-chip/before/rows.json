@@ -1,0 +1,152 @@
+[
+ {
+  "case": "networking/router-switch@390:ar",
+  "check": "fc-pill-url",
+  "detail": "pill y 656..704 x 288..370 ∩ URL chip y 702..732 x 26..374"
+ },
+ {
+  "case": "networking/vpn@s4@390:ar",
+  "check": "fc-pill-url",
+  "detail": "pill y 656..704 x 288..370 ∩ URL chip y 702..732 x 96..374"
+ },
+ {
+  "case": "networking/packets@390:ar",
+  "check": "fc-pill-url",
+  "detail": "pill y 656..704 x 288..370 ∩ URL chip y 702..732 x 68..374"
+ },
+ {
+  "case": "python/py-loops@390:ar",
+  "check": "fc-pill-url",
+  "detail": "pill y 656..704 x 288..370 ∩ URL chip y 702..732 x 89..374"
+ },
+ {
+  "case": "robotics/rb-pid@390:ar",
+  "check": "fc-pill-url",
+  "detail": "pill y 656..704 x 288..370 ∩ URL chip y 702..732 x 89..374"
+ },
+ {
+  "case": "networking/router-switch@390:en",
+  "check": "fc-pill-level",
+  "detail": "pill y 656..704 x 20..114 ∩ level chip «Intermediate» y 662..692 x 102..219"
+ },
+ {
+  "case": "networking/router-switch@390:en",
+  "check": "fc-pill-url",
+  "detail": "pill y 656..704 x 20..114 ∩ URL chip y 702..732 x 16..364"
+ },
+ {
+  "case": "networking/vpn@s4@390:en",
+  "check": "fc-pill-level",
+  "detail": "pill y 656..704 x 20..114 ∩ level chip «Intermediate» y 662..692 x 102..219"
+ },
+ {
+  "case": "networking/vpn@s4@390:en",
+  "check": "fc-pill-url",
+  "detail": "pill y 656..704 x 20..114 ∩ URL chip y 702..732 x 16..294"
+ },
+ {
+  "case": "networking/packets@390:en",
+  "check": "fc-pill-level",
+  "detail": "pill y 656..704 x 20..114 ∩ level chip «Beginner» y 662..692 x 102..197"
+ },
+ {
+  "case": "networking/packets@390:en",
+  "check": "fc-pill-url",
+  "detail": "pill y 656..704 x 20..114 ∩ URL chip y 702..732 x 16..322"
+ },
+ {
+  "case": "python/py-loops@390:en",
+  "check": "fc-pill-level",
+  "detail": "pill y 656..704 x 20..114 ∩ level chip «Beginner» y 662..692 x 102..197"
+ },
+ {
+  "case": "python/py-loops@390:en",
+  "check": "fc-pill-url",
+  "detail": "pill y 656..704 x 20..114 ∩ URL chip y 702..732 x 16..301"
+ },
+ {
+  "case": "robotics/rb-pid@390:en",
+  "check": "fc-pill-level",
+  "detail": "pill y 656..704 x 20..114 ∩ level chip «Advanced» y 662..692 x 102..202"
+ },
+ {
+  "case": "robotics/rb-pid@390:en",
+  "check": "fc-pill-url",
+  "detail": "pill y 656..704 x 20..114 ∩ URL chip y 702..732 x 16..301"
+ },
+ {
+  "case": "networking/router-switch@360:ar",
+  "check": "fc-pill-url",
+  "detail": "pill y 552..600 x 258..340 ∩ URL chip y 598..644 x 16..344"
+ },
+ {
+  "case": "networking/vpn@s4@360:ar",
+  "check": "fc-pill-url",
+  "detail": "pill y 552..600 x 258..340 ∩ URL chip y 598..628 x 66..344"
+ },
+ {
+  "case": "networking/packets@360:ar",
+  "check": "fc-pill-url",
+  "detail": "pill y 552..600 x 258..340 ∩ URL chip y 598..628 x 38..344"
+ },
+ {
+  "case": "python/py-loops@360:ar",
+  "check": "fc-pill-url",
+  "detail": "pill y 552..600 x 258..340 ∩ URL chip y 598..628 x 59..344"
+ },
+ {
+  "case": "robotics/rb-pid@360:ar",
+  "check": "fc-pill-url",
+  "detail": "pill y 552..600 x 258..340 ∩ URL chip y 598..628 x 59..344"
+ },
+ {
+  "case": "networking/router-switch@360:en",
+  "check": "fc-pill-level",
+  "detail": "pill y 552..600 x 20..114 ∩ level chip «Intermediate» y 558..588 x 102..219"
+ },
+ {
+  "case": "networking/router-switch@360:en",
+  "check": "fc-pill-url",
+  "detail": "pill y 552..600 x 20..114 ∩ URL chip y 598..644 x 16..344"
+ },
+ {
+  "case": "networking/vpn@s4@360:en",
+  "check": "fc-pill-level",
+  "detail": "pill y 552..600 x 20..114 ∩ level chip «Intermediate» y 558..588 x 102..219"
+ },
+ {
+  "case": "networking/vpn@s4@360:en",
+  "check": "fc-pill-url",
+  "detail": "pill y 552..600 x 20..114 ∩ URL chip y 598..628 x 16..294"
+ },
+ {
+  "case": "networking/packets@360:en",
+  "check": "fc-pill-level",
+  "detail": "pill y 552..600 x 20..114 ∩ level chip «Beginner» y 558..588 x 102..197"
+ },
+ {
+  "case": "networking/packets@360:en",
+  "check": "fc-pill-url",
+  "detail": "pill y 552..600 x 20..114 ∩ URL chip y 598..628 x 16..322"
+ },
+ {
+  "case": "python/py-loops@360:en",
+  "check": "fc-pill-level",
+  "detail": "pill y 552..600 x 20..114 ∩ level chip «Beginner» y 558..588 x 102..197"
+ },
+ {
+  "case": "python/py-loops@360:en",
+  "check": "fc-pill-url",
+  "detail": "pill y 552..600 x 20..114 ∩ URL chip y 598..628 x 16..301"
+ },
+ {
+  "case": "robotics/rb-pid@360:en",
+  "check": "fc-pill-level",
+  "detail": "pill y 552..600 x 20..114 ∩ level chip «Advanced» y 558..588 x 102..202"
+ },
+ {
+  "case": "robotics/rb-pid@360:en",
+  "check": "fc-pill-url",
+  "detail": "pill y 552..600 x 20..114 ∩ URL chip y 598..628 x 16..301"
+ }
+]

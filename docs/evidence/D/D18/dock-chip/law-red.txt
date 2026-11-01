@@ -1,0 +1,96 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ networking/router-switch@390:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/router-switch@390:ar: feedback pill does NOT intersect the level chip
+✗ networking/router-switch@390:ar: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ networking/vpn@s4@390:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/vpn@s4@390:ar: feedback pill does NOT intersect the level chip
+✗ networking/vpn@s4@390:ar: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ networking/packets@390:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/packets@390:ar: feedback pill does NOT intersect the level chip
+✗ networking/packets@390:ar: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ python/py-loops@390:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ python/py-loops@390:ar: feedback pill does NOT intersect the level chip
+✗ python/py-loops@390:ar: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ robotics/rb-pid@390:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ robotics/rb-pid@390:ar: feedback pill does NOT intersect the level chip
+✗ robotics/rb-pid@390:ar: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ networking/router-switch@390:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✗ networking/router-switch@390:en: feedback pill does NOT intersect the level chip — got false, want true
+✗ networking/router-switch@390:en: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ networking/vpn@s4@390:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✗ networking/vpn@s4@390:en: feedback pill does NOT intersect the level chip — got false, want true
+✗ networking/vpn@s4@390:en: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ networking/packets@390:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✗ networking/packets@390:en: feedback pill does NOT intersect the level chip — got false, want true
+✗ networking/packets@390:en: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ python/py-loops@390:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✗ python/py-loops@390:en: feedback pill does NOT intersect the level chip — got false, want true
+✗ python/py-loops@390:en: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ robotics/rb-pid@390:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✗ robotics/rb-pid@390:en: feedback pill does NOT intersect the level chip — got false, want true
+✗ robotics/rb-pid@390:en: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ networking/router-switch@360:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/router-switch@360:ar: feedback pill does NOT intersect the level chip
+✗ networking/router-switch@360:ar: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ networking/vpn@s4@360:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/vpn@s4@360:ar: feedback pill does NOT intersect the level chip
+✗ networking/vpn@s4@360:ar: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ networking/packets@360:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/packets@360:ar: feedback pill does NOT intersect the level chip
+✗ networking/packets@360:ar: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ python/py-loops@360:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ python/py-loops@360:ar: feedback pill does NOT intersect the level chip
+✗ python/py-loops@360:ar: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ robotics/rb-pid@360:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ robotics/rb-pid@360:ar: feedback pill does NOT intersect the level chip
+✗ robotics/rb-pid@360:ar: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ networking/router-switch@360:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✗ networking/router-switch@360:en: feedback pill does NOT intersect the level chip — got false, want true
+✗ networking/router-switch@360:en: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ networking/vpn@s4@360:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✗ networking/vpn@s4@360:en: feedback pill does NOT intersect the level chip — got false, want true
+✗ networking/vpn@s4@360:en: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ networking/packets@360:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✗ networking/packets@360:en: feedback pill does NOT intersect the level chip — got false, want true
+✗ networking/packets@360:en: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ python/py-loops@360:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✗ python/py-loops@360:en: feedback pill does NOT intersect the level chip — got false, want true
+✗ python/py-loops@360:en: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+✓ robotics/rb-pid@360:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✗ robotics/rb-pid@360:en: feedback pill does NOT intersect the level chip — got false, want true
+✗ robotics/rb-pid@360:en: feedback pill does NOT intersect the deepwire:// URL strip — got false, want true
+dock-feedback-chip catalog: 30 failing rows
+   ✗ networking/router-switch@390:ar fc-pill-url: pill y 656..704 x 288..370 ∩ URL chip y 702..732 x 26..374
+   ✗ networking/vpn@s4@390:ar fc-pill-url: pill y 656..704 x 288..370 ∩ URL chip y 702..732 x 96..374
+   ✗ networking/packets@390:ar fc-pill-url: pill y 656..704 x 288..370 ∩ URL chip y 702..732 x 68..374
+   ✗ python/py-loops@390:ar fc-pill-url: pill y 656..704 x 288..370 ∩ URL chip y 702..732 x 89..374
+   ✗ robotics/rb-pid@390:ar fc-pill-url: pill y 656..704 x 288..370 ∩ URL chip y 702..732 x 89..374
+   ✗ networking/router-switch@390:en fc-pill-level: pill y 656..704 x 20..114 ∩ level chip «Intermediate» y 662..692 x 102..219
+   ✗ networking/router-switch@390:en fc-pill-url: pill y 656..704 x 20..114 ∩ URL chip y 702..732 x 16..364
+   ✗ networking/vpn@s4@390:en fc-pill-level: pill y 656..704 x 20..114 ∩ level chip «Intermediate» y 662..692 x 102..219
+   ✗ networking/vpn@s4@390:en fc-pill-url: pill y 656..704 x 20..114 ∩ URL chip y 702..732 x 16..294
+   ✗ networking/packets@390:en fc-pill-level: pill y 656..704 x 20..114 ∩ level chip «Beginner» y 662..692 x 102..197
+   ✗ networking/packets@390:en fc-pill-url: pill y 656..704 x 20..114 ∩ URL chip y 702..732 x 16..322
+   ✗ python/py-loops@390:en fc-pill-level: pill y 656..704 x 20..114 ∩ level chip «Beginner» y 662..692 x 102..197
+   ✗ python/py-loops@390:en fc-pill-url: pill y 656..704 x 20..114 ∩ URL chip y 702..732 x 16..301
+   ✗ robotics/rb-pid@390:en fc-pill-level: pill y 656..704 x 20..114 ∩ level chip «Advanced» y 662..692 x 102..202
+   ✗ robotics/rb-pid@390:en fc-pill-url: pill y 656..704 x 20..114 ∩ URL chip y 702..732 x 16..301
+   ✗ networking/router-switch@360:ar fc-pill-url: pill y 552..600 x 258..340 ∩ URL chip y 598..644 x 16..344
+   ✗ networking/vpn@s4@360:ar fc-pill-url: pill y 552..600 x 258..340 ∩ URL chip y 598..628 x 66..344
+   ✗ networking/packets@360:ar fc-pill-url: pill y 552..600 x 258..340 ∩ URL chip y 598..628 x 38..344
+   ✗ python/py-loops@360:ar fc-pill-url: pill y 552..600 x 258..340 ∩ URL chip y 598..628 x 59..344
+   ✗ robotics/rb-pid@360:ar fc-pill-url: pill y 552..600 x 258..340 ∩ URL chip y 598..628 x 59..344
+   ✗ networking/router-switch@360:en fc-pill-level: pill y 552..600 x 20..114 ∩ level chip «Intermediate» y 558..588 x 102..219
+   ✗ networking/router-switch@360:en fc-pill-url: pill y 552..600 x 20..114 ∩ URL chip y 598..644 x 16..344
+   ✗ networking/vpn@s4@360:en fc-pill-level: pill y 552..600 x 20..114 ∩ level chip «Intermediate» y 558..588 x 102..219
+   ✗ networking/vpn@s4@360:en fc-pill-url: pill y 552..600 x 20..114 ∩ URL chip y 598..628 x 16..294
+   ✗ networking/packets@360:en fc-pill-level: pill y 552..600 x 20..114 ∩ level chip «Beginner» y 558..588 x 102..197
+   ✗ networking/packets@360:en fc-pill-url: pill y 552..600 x 20..114 ∩ URL chip y 598..628 x 16..322
+   ✗ python/py-loops@360:en fc-pill-level: pill y 552..600 x 20..114 ∩ level chip «Beginner» y 558..588 x 102..197
+   ✗ python/py-loops@360:en fc-pill-url: pill y 552..600 x 20..114 ∩ URL chip y 598..628 x 16..301
+   ✗ robotics/rb-pid@360:en fc-pill-level: pill y 552..600 x 20..114 ∩ level chip «Advanced» y 558..588 x 102..202
+   ✗ robotics/rb-pid@360:en fc-pill-url: pill y 552..600 x 20..114 ∩ URL chip y 598..628 x 16..301
+shots: docs/evidence/D/D18/dock-chip/before (20 frames)
+✗ DOCK FEEDBACK-CHIP: the feedback pill intersects NEITHER the level chip NOR the deepwire:// URL strip (all viewports × locales, at rest) — got false, want true
+Dock feedback-chip law: 30 RED rows

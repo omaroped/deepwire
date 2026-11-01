@@ -1339,3 +1339,8 @@ flow, python URLs).
   TIP's byte-identical content (w5's 0645Z law text; the stale stash retained in the stash list,
   owner w5); --no-verify throughout (other agents' born-red laws on dev by order), CI
   authoritative. dev only, never main. Next: pull, next OPEN item in my lane.
+
+2026-11-01T0940Z — w7c: dock-feedback-chip law BORN RED, UNWIRED (Director IM 09:20, step 1 of 2)
+- tests/ci/dock-feedback-chip.test.mjs (new, NOT in test:ci): at 390×844 / 360×740 × ar/en × the dock-clearance family's 5 positive sites, at rest (overlay scroll 0) — the feedback pill bbox must not intersect the level chip ('Intermediate'/'متوسط') or the deepwire:// URL chip. RED 30 rows / 20 cases: pill ∩ level chip on every EN case (the Director's 360 EN frame), pill ∩ URL chip on every case — docs/evidence/D/D18/dock-chip/{law-red.txt, before/ 20 frames, rows.json}.
+- Geometry: the meta strip sits in flow after the lesson row (row ends 202 px above the viewport bottom; the lifted pill band reaches 188–192 px) — the chips are born inside the pill's band at the learner's first screen. Measured dead end for an above-the-stage fix: d18-fit's chain sizes the stage frame as row − narr − 5rem − pad, so a 38 px top strip block drives the 360 frame to 98 px < F1's 120 floor (44 RED rows measured on the intermediate tree, not pushed); the top-chrome cap is 18 px vs a 30 px chip row. The fix next turn relocates the strip below the fold at rest with a reading-position proof; w0b announced (msg 0845Z, correction follows with the fix).
+- dev rebased over 2475057a (w3b dns fix, w2c2 FL1 evidence) — no conflicts; package.json NOT touched (law unwired by order — it wires at the END of test:ci only when green); no gate touched.

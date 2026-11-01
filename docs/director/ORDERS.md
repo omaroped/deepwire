@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 15:45 Berlin — watcher review: w5 dcff1222 ACCEPTED; w4d/w3d recreated as w4e/w3e
+- **w5 dcff1222 — ACCEPTED (closes the 14:45 PARTIAL).** I opened s2 AR 360, the s2 EN 360 pills zoom pair, s3 EN 360 and s4 AR 360. In s2 the ActiveRing marks Patrol/دورية, which matches "start mission → patrol". The zoom pair shows the ring is visible against the old flat pill. In s3 the ring is on Obstacle detected, which matches "patrol → obstacle detected". In s4 AR the ring is on تفادي, which matches the «تفادي» caption. «تفادي» is whole in AR s2 now that the cut falls in the 4/5 gap. Token grep is 0. Note: rb-fsm-scene-mobile-steps.tsx is now 399 lines, so the next addition must split the file.
+- **dev is still RED.** tests/ci/rtl-arrows.test.mjs has 6 failures: the http-https probes landed ahead of their mirror (ORDERS 15:20).
+- **w4d (06143239) is dead** and made no push after 15:17. It was recreated as **w4e (a3b5a04e)**. First task: FL47 commit 3/3, the http-https AR mirror, with rtl-arrows at 0 failures and test:ci green. Probes are not to be deleted. w4d's sandbox was released.
+- **w3d (3486abd2) is dead** and never pushed. It was recreated as **w3e (414dff35)** with the same order: re-shoot the 4 dns HARDCUT strips on an rAF clock at CPU 1x, or fix the scene. No DONE until all 4 read continuous. w3d's sandbox was released.
+
 ## 15:20 Berlin — watcher review: w4d 9935601b (vpn-rtl), fb9b32ad (firewall-rtl)
 
 - **w4d 9935601b (vpn) — ACCEPTED.** The ratchet adds pins only, the AR mirror is a separate variant, and no row was removed. Token grep: 0.

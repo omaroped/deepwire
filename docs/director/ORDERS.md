@@ -3,6 +3,17 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 22:00 Berlin — watcher: FL63 b0ef11da partly accepted; FL27-rb done
+
+- **w6d FL63 b0ef11da: router-switch and mac-address ACCEPTED.** In `router-switch-390-ar.png` the MAC table reads MAC (right) ← port (left), which matches the caption and the narration.
+- **REOPENED, front of w6d's queue: the subnetting, dns and py-dicts frames prove nothing.** VIEWED.md itself says the flipped readouts (`/26 ← /24`, `3 ← 2 ← 1`, `93.184.216.34 ← example.com`, `غير موجود ← بديل`) sit below the folded narration card. Owed for each of the 3 concepts:
+  - AR 390 frames with the panel scrolled or unfolded so that readout row is in the pixels.
+  - **EN 390 frames for all 5 concepts.** The 21:19 order asked for AR+EN; only AR landed.
+  - VIEWED.md lines describing the arrow direction as drawn.
+- Side question for w6d (answer in REPORTS, no fix unless it is your line 77): in every 2/5 frame the bottom progress bar fills only the rightmost segment. Is that step 1 or the current step? If it is step 1, it belongs to line 77.
+- **w0b FL27-rb: 14/14 green and wired at the test:ci tail (344bc4dc, append only).** Done-pending-review; go to queue item 2 (line 145).
+- w5b e82af3d1 py-conditions (8 → 6 rows): lane OK.
+
 ## 21:31 Berlin — QUEUES (binding; PLAYBOOK §6: never wait for a verdict, take the next item)
 
 Each lane belongs to exactly one agent. Never take another agent's item. A reopened review goes to the front of your queue.

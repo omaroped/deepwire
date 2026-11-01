@@ -1,0 +1,109 @@
+W4-PK-SHEET — packets 390 BEFORE vs AFTER spot diffs (post scene-overlap unroll)
+================================================================================
+Scene file src/components/animations/networking/packets-scene-mobile-steps.tsx is
+byte-identical to the accepted landing (git diff empty; working tree clean apart
+from tests/ci/scene-overlap.test.mjs + this evidence dir). Expectation: render
+unchanged; deltas = animation-phase capture artifacts only.
+
+INSTRUMENT NOTE (measured, important)
+-------------------------------------
+The two sets were NOT captured with identical instruments:
+  BEFORE w2-pk-m-{ar,en}-s{1..5}-390.png  = 390 x 2018 (ar) / 390 x 2553 (en)
+        FULL-PAGE shots (page.screenshot({fullPage:true}), scripts/w2-pk-scene-shots.mjs;
+        also pauses the player via the product Pause control).
+  AFTER  packets-s{s}-{lang}-390-unroll-after.png = 390 x 844 VIEWPORT shots
+        (scroll-0, no pause; scripts/d14scene-unroll-shots.mjs).
+Full frames are therefore not directly diffable. Measured alignment: each AFTER
+frame matches its BEFORE full-page at vertical offset y=0 (row-profile mean
+|d| ~ 2.8-3.5 gray levels; score rises monotonically for every other offset;
+top-3 minima all at y=0/4/8 -> unique match). All diffs below are computed on
+the comparable 390x844 frame = AFTER vs BEFORE top-844 crop. The BEFORE full-page
+region below y=844 (teaching-panel tail / footer) has no AFTER counterpart.
+Stage mapping fitted from the s2 card strokes: scale 0.3528, stage origin page
+(24.8, 230.3) -> stage 960x540 renders 339x190 at 390.
+
+PIXEL DIFF TABLE  (any-channel |delta| > 8/255; frame = 390x844 = 329,160 px)
+----------------------------------------------------------------------------
+pair     compared frame            % differing   largest diff clusters (bbox x0,y0-x1,y1, px, max delta)
+s1-ar    AFTER vs BEFORE top-844      2.671%     [20,772,71,832] 2547px d209 | [20,652,71,712] 2540px d209 | [288,776,369,833] 1800px d209
+s2-ar    AFTER vs BEFORE top-844      2.696%     same three chrome clusters (2547/2512/1823 px)
+s3-ar    AFTER vs BEFORE top-844      2.683%     same three chrome clusters (2547/2533/1823 px)
+s4-ar    AFTER vs BEFORE top-844      2.706%     same three chrome clusters (2547/2525/1823 px)
+s5-ar    AFTER vs BEFORE top-844      3.936%     [56,399,185,419] 2600px d213 (s5 sequence band) + same three chrome clusters
+s1-en    AFTER vs BEFORE top-844      3.001%     [318,772,369,832] 2547px | [318,652,369,712] 2537px | [20,776,113,833] 2210px (mirrored chrome)
+s2-en    AFTER vs BEFORE top-844      2.924%     same three mirrored chrome clusters
+s3-en    AFTER vs BEFORE top-844      2.928%     same three mirrored chrome clusters
+s4-en    AFTER vs BEFORE top-844      2.923%     same three mirrored chrome clusters
+s5-en    AFTER vs BEFORE top-844      4.133%     [56,395,185,415] 2551px d212 (s5 sequence band) + same three mirrored chrome clusters
+
+All 10 pairs < 6% flag bar. Row-profile cross-correlation shift = 0px in 10/10
+pairs; static content blocks (nav, hero, scene stage, panel) land at identical
+y in BEFORE-crop and AFTER -> no layout shift, no text moved.
+
+FLAGS (with exact regions; none is a scene/render change)
+---------------------------------------------------------
+FLAG 1 - s5 sequence band [56,399,185,419] ar / [56,395,185,415] en
+  page -> stage coords x88-454, y478-535: BEFORE (paused ~5.5s into the 5s
+  sequence) shows the completed state - white retransmit chip (violet #6d28d9
+  border) + white/amber replacement chip (#a16207 exact) in that band; AFTER
+  (~2.6-4.3s wall clock) shows bare --panel there (100% uniform 239,232,219).
+  Census: slot #3 empty in AFTER (6 px = dashed border only) but retransmit
+  chip present (85-91 violet px) -> AFTER is mid-sequence, completion (delay
+  4.3-4.5s in source) not yet painted. This is "element present/missing" in
+  the strict sense, so it is flagged: but the missing elements are the
+  sequence's own timed entrances (delay 2.3s/4.5s one-shot framer transitions
+  in MStepLoss), i.e. capture phase, not geometry. ar/en band position is
+  identical (RTL does not mirror SVG coords).
+
+FLAG 2 - fixed chrome state, FAB/player bands
+  [20,652,71,712] ar / [318,652,369,712] en = END-corner launcher lifted to
+  bottom-8.75rem above the docked phone player bar (overlay pb-52 note,
+  concept-overlay.tsx; 8.75rem+52px tops out at y~704 @844): filled 52px disc
+  in AFTER, collapsed to faint mid-entrance glyph fragments in BEFORE - the
+  w2 instrument clicked Pause (~950ms in) and <html data-paused> froze
+  entrance transitions mid-flight; AFTER ran unpaused to completion.
+  [20,772,71,832]+[288,776,369,833] ar / [318,772,369,832]+[20,776,113,833] en
+  = the bottom-5 FAB band / docked player bar row (camera-fab-band.ts contract
+  y772-824 @844): identical positions, coral fill coverage 9.8%->26.6% =
+  auto-advance/progress arc at a different phase. Timer/pulse-phase artifact.
+
+NO FLAG - everything else: scene stage (page y230-421) diff-free in s1-s4
+  except sub-pixel antialiasing; s5 stage differs only in the FLAG-1 band.
+
+PER-FRAME VISUAL READING (AFTER frames; programmatic pixel-signature reading -
+the VLM gateway returned 401 missing X-Token, so no model vision was available;
+each line is backed by the color census / targeted structural checks in
+/tmp/w4pk-tmp, stage-map + masks per the source compositions)
+----------------------------------------------------------------------------
+s1-ar AFTER  light stage card, 15 scattered packet chips in cyan/green/violet
+             (25 border+glyph components) - the dissolve's settled state B; no
+             amber/danger on stage. Title + "DWG NET-05 - PACKETS" header present.
+s1-en AFTER  identical composition and counts to s1-ar (geometry language-free).
+s2-ar AFTER  two cards on the stage: cyan-stroked header card (903 cyan px) with
+             three field rows src 192.168.1.10 / dst 93.184.216.34 / seq #7
+             (ink rows 266/286/46 px), amber payload card with 3 bars + caption.
+s2-en AFTER  same two cards, EN labels; stroke/row counts match ar within noise.
+s3-ar AFTER  dashed cloud ellipse, laptop+server endpoint devices, three dashed
+             polylines cyan/green/violet, and a router dot at each waypoint
+             (390,168)/(480,272)/(390,366) stage - accent hits 40/43/37 px;
+             packets parked at the path ends (one-shot travel finished).
+s3-en AFTER  same map, EN caption; waypoint dot hits 40/41/37 px.
+s4-ar AFTER  arrival queue emptied into the five assembly slots: numbered chips
+             #1..#5 shelved left-to-right (chip px 179/184/178/177/190 - exact
+             same numbers in en), dashed empty queue slots + flow arrow remain.
+s4-en AFTER  identical slot fill; EN labels.
+s5-ar AFTER  arrived strip #1,#2,#4,#5,#6 (cyan, 157-179 px each) with the #3
+             slot still dashed-empty (6 px), danger cross + lost-packet label,
+             amber dashed fresh-route wire, timeout card, violet retransmit
+             chip present, replacement chip + green check NOT yet - mid-sequence
+             (see FLAG 1; BEFORE shows the same frame completed).
+s5-en AFTER  same mid-sequence state, EN labels.
+
+METHOD
+------
+Pure image work: Python 3.12 + Pillow 11.3 + numpy 2.1 + scipy.ndimage (pngjs
+present but PIL chosen; no dev server started). Contact sheet assembled with
+PIL only (LANCZOS cells 260x563, DejaVu labels); sheet verified to open at
+1164x3259, 20/20 cells non-flat and byte-checked against their sources (worst
+mean |d| = 1.07 gray level). Alignment, shifts, clusters, census scripts kept
+in /tmp/w4pk-tmp. Threshold: pixel differs if any channel |d| > 8/255.

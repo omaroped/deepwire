@@ -161,7 +161,7 @@ const SSR_FLOOR = 46; /* the Chip component's SSR first-paint minimum (text-prim
  * count may only go DOWN. Pinned at the post-(c) run of this round;
  * lower it as sites get resolved (map unrolls, helper evals), never
  * raise it — a number that can go up is not a ratchet. */
-const SKIPPED_RATCHET = 63; /* 142 → 120: P0b-unroll scene 1 (tcp-udp) resolved all 23 of its skips (ORDERS 2026-10-30 02:50); strict-mode attr-name lookbehind reclassified 1 mac-address site from a wrong suffix-match resolution to an honest skip — net −22. 120 → 108: P0b-unroll scene 2 (ports) resolved 12 — 2 circle + 2 rect + 2 text + 2 chip positions via map-unroll/helper-inline/strict-parseAttrs, 3 lbl-label via the static Dispatch unroll, 1 glyph-pos by removing the dead MSwatch model (the panel HTML swatches have no SVG coords — the panel is the MRow laws' domain). 4 sites stay honest skips: the s2 bit-grid rect + digit text and the climbing counter are runtime-animated (stepT), and the s5 incoming-port text is sel-driven — nothing static can model them without guessing. 120 → 95: P0b-unroll scene 3 (mac-address) resolved all 13 — module-level data tables now ride into every step's map expansion (PAIRS/SSIDS/NET_STOPS live OUTSIDE the step bodies; the per-step scan never saw them), object-literal values bind L.* refs verbatim, step-const decls evaluate through known-const substitution (startX/cx chains), the MRow strip no longer eats a template's closing brace, literal comparisons (i < 3) + numeric-truthy ternary folds join evalArith, and PAIR_BITS[i] expands over the now-authored literal bit rows (indexed-receiver form). Scene fixes (w3's file, disclosed): the 3 network-row bullets removed and the radar's outer ring 130→92 shrunk per law 6 (glyph on card). 95 → 85: P0b-unroll scene 4 (ip-address) resolved 10 of 12 gate-side — ZERO scene edits (the render is untouched): the round-3.5 const-expression evaluator (ternary decls on bound indices, modulo, numeric-array indexing rowY[row], Math.pow weight labels) + bare numeric text children ({192}) resolve the octet/binary/split rows; the 2 honest skips are the s5 sandbox's live React-state texts ({join(octets)} — the displayed IP changes as the learner taps). 85 → 74: P0b-unroll scene 5 (http-https) resolved all 11 gate-side — ZERO scene edits: the round-4 bare-L.*-element binding ([L.hostRow, L.agentRow, L.langRow].map — the header rows) rides the same verbatim rule the object values got in round 3; the strict positions + helper forms resolve the rest (texts 17 → 44, pairs 6 → 62). 74 → 63: P0b-unroll scene 6 (tls) resolved all 9 gate-side — ZERO scene edits, plus 2 nat sites the same resolveChild fixes resolved at the legacy level (19 → 17). The round-5 machinery: literal TAILS after ${…} interpolations append verbatim (with L.* resolution), leading-${ templates (no prefix) walk correctly (the "$" of "${" is the opener, not content — the "$Finished·$server" artifact class), backtick template CHILDREN stay ONE expr for the segs path (depth-0-only ${ detection — the tcp-udp contract), JSX whitespace law (same-line " " is one space, newline buffers vanish), parseAttrs' label strip keeps template braces (the third strip copy), type-annotated array decls collect (BYTES: Array<[number,number,number]>), destructured callback params parse balanced (([bx, by, bw], i) ⇒), and EMPTY parsed arrays refuse expansion (a degenerate 0-element model must not vanish sites — the ports bits rect keeps its honest skip). Never add an ALLOWED entry, never raise this number. */
+const SKIPPED_RATCHET = 57; /* 142 → 120: P0b-unroll scene 1 (tcp-udp) resolved all 23 of its skips (ORDERS 2026-10-30 02:50); strict-mode attr-name lookbehind reclassified 1 mac-address site from a wrong suffix-match resolution to an honest skip — net −22. 120 → 108: P0b-unroll scene 2 (ports) resolved 12 — 2 circle + 2 rect + 2 text + 2 chip positions via map-unroll/helper-inline/strict-parseAttrs, 3 lbl-label via the static Dispatch unroll, 1 glyph-pos by removing the dead MSwatch model (the panel HTML swatches have no SVG coords — the panel is the MRow laws' domain). 4 sites stay honest skips: the s2 bit-grid rect + digit text and the climbing counter are runtime-animated (stepT), and the s5 incoming-port text is sel-driven — nothing static can model them without guessing. 120 → 95: P0b-unroll scene 3 (mac-address) resolved all 13 — module-level data tables now ride into every step's map expansion (PAIRS/SSIDS/NET_STOPS live OUTSIDE the step bodies; the per-step scan never saw them), object-literal values bind L.* refs verbatim, step-const decls evaluate through known-const substitution (startX/cx chains), the MRow strip no longer eats a template's closing brace, literal comparisons (i < 3) + numeric-truthy ternary folds join evalArith, and PAIR_BITS[i] expands over the now-authored literal bit rows (indexed-receiver form). Scene fixes (w3's file, disclosed): the 3 network-row bullets removed and the radar's outer ring 130→92 shrunk per law 6 (glyph on card). 95 → 85: P0b-unroll scene 4 (ip-address) resolved 10 of 12 gate-side — ZERO scene edits (the render is untouched): the round-3.5 const-expression evaluator (ternary decls on bound indices, modulo, numeric-array indexing rowY[row], Math.pow weight labels) + bare numeric text children ({192}) resolve the octet/binary/split rows; the 2 honest skips are the s5 sandbox's live React-state texts ({join(octets)} — the displayed IP changes as the learner taps). 85 → 74: P0b-unroll scene 5 (http-https) resolved all 11 gate-side — ZERO scene edits: the round-4 bare-L.*-element binding ([L.hostRow, L.agentRow, L.langRow].map — the header rows) rides the same verbatim rule the object values got in round 3; the strict positions + helper forms resolve the rest (texts 17 → 44, pairs 6 → 62). 74 → 63: P0b-unroll scene 6 (tls) resolved all 9 gate-side — ZERO scene edits, plus 2 nat sites the same resolveChild fixes resolved at the legacy level (19 → 17). The round-5 machinery: literal TAILS after ${…} interpolations append verbatim (with L.* resolution), leading-${ templates (no prefix) walk correctly (the "$" of "${" is the opener, not content — the "$Finished·$server" artifact class), backtick template CHILDREN stay ONE expr for the segs path (depth-0-only ${ detection — the tcp-udp contract), JSX whitespace law (same-line " " is one space, newline buffers vanish), parseAttrs' label strip keeps template braces (the third strip copy), type-annotated array decls collect (BYTES: Array<[number,number,number]>), destructured callback params parse balanced (([bx, by, bw], i) ⇒), and EMPTY parsed arrays refuse expansion (a degenerate 0-element model must not vanish sites — the ports bits rect keeps its honest skip). 63 → 57: P0b-unroll scene 8 (packets) resolved all 6 gate-side — ZERO scene edits (the render is untouched): packets joined UNROLLED_SLUGS and rounds 1-6 resolved the Anatomy header rows (fields.map over L.*-label objects — the round-3 verbatim rule carries label: L.srcLabel raw), the Reorder arrivals/slots maps and the SCATTER tiles immediately; the round-7 INDEXED-ARRAY-ELEMENT binding resolved the last 2 — routers.map((r, i) => <circle cx={r[0]} cy={r[1]} … />) over Array<[number,number]> binds each LITERAL in-bounds index to its cell (a direct scoped rewrite — replaceParamWord's \b-word regex cannot carry name[k] tokens); a bare r usage, an out-of-bounds index or an opaque cell still refuses. The 6 router dots join the glyph class (filled dots, not rings — no new targets). Never add an ALLOWED entry, never raise this number. */
 
 /* ---------- scene discovery: every *-scene-mobile-steps.tsx ---------- */
 const stepFiles = fs.readdirSync(NET).filter((f) => f.endsWith("-scene-mobile-steps.tsx")).sort();
@@ -700,7 +700,7 @@ function parseAttrs(attrSrc, labels, locale, consts, strict = false) {
  * scene itself authors as literals — any form that is not fully literal
  * keeps the honest skip. Scoped per scene (UNROLLED_SLUGS) so each unroll
  * commit's ratchet drop is exactly that scene's resolved sites. */
-const UNROLLED_SLUGS = new Set(["tcp-udp", "ports", "mac-address", "ip-address", "http-https", "tls"]);
+const UNROLLED_SLUGS = new Set(["tcp-udp", "ports", "mac-address", "ip-address", "http-https", "tls", "packets"]);
 
 function evalArith(s) {
   const t = s.replace(/\s+/g, "");
@@ -935,10 +935,11 @@ function mergeArrayDecls(stepDecls, fileDecls) {
 
 /* bind one element: numbers/strings/objects bind via replaceParamWord (the
  * context-aware replacer — attr names, decl names and string literals stay);
- * arrays feed destructured params; `i` gets the index. A bare object param
- * (whole-object usage) refuses — honest. */
+ * arrays feed destructured params AND indexed access (round-7); `i` gets the
+ * index. A bare object/array param (whole-element usage) refuses — honest. */
 function bindElement(body, params, elem, idx) {
   const reps = [];
+  let pre = null; /* round-7: an indexed-array binding rewrites the body directly (replaceParamWord's \b word regex cannot carry name[k] tokens) */
   for (let p = 0; p < params.length; p++) {
     const name = params[p];
     const destructure = name.match(/^\[([^\]]+)\]$/);
@@ -955,6 +956,34 @@ function bindElement(body, params, elem, idx) {
       continue;
     }
     if (name === "i" || name === "idx") { reps.push([name, String(idx)]); continue; }
+    if (elem?.arr != null) {
+      /* round-7 (packets): INDEXED ACCESS on a bound array element —
+       * routers.map((r, i) => <circle cx={r[0]} cy={r[1]} … />) over
+       * `const routers: Array<[number, number]>`. Each LITERAL in-bounds
+       * index binds to its cell (number or string — replaceParamWord's
+       * \b-word regex cannot carry name[k] tokens, so the rewrite is direct
+       * and scoped to exactly name[k]). A bare `r` usage, an out-of-bounds
+       * index, or an opaque cell still refuses — honest. */
+      if (!new RegExp(`\\b${name}\\[\\d+\\]`).test(body)) return null; /* whole-element usage — refuse */
+      let bound = body.replace(new RegExp(`\\b${name}\\[(\\d+)\\]`, "g"), (mm, k) => {
+        const cell = elem.arr[Number(k)];
+        if (!cell) return mm; /* out of bounds — left as written; the site refuses downstream */
+        if (cell.num != null) return String(cell.num);
+        if (cell.str != null) return JSON.stringify(cell.str);
+        return mm; /* opaque cell — left as written; honest */
+      });
+      const stripped = bound.replace(new RegExp(`\\b${name}\\[\\d+\\]`, "g"), "").replace(new RegExp(`\\b${name}\\.\\w+`, "g"), "");
+      const bareRe = new RegExp(`\\b${name}\\b(?!\\.)`, "g");
+      let bm2, bare2 = false;
+      while ((bm2 = bareRe.exec(stripped)) !== null) {
+        const at2 = bm2.index + bm2[0].length;
+        if (stripped[at2] === "=" && stripped[at2 + 1] !== "=") continue; /* attr-name position — not a value usage */
+        bare2 = true; break;
+      }
+      if (bare2) return null; /* bare element usage — refuse */
+      pre = bound;
+      continue;
+    }
     if (elem?.num != null) { reps.push([name, String(elem.num)]); continue; }
     if (elem?.str != null) { reps.push([name, JSON.stringify(elem.str)]); continue; }
     if (elem?.raw != null) { reps.push([name, elem.raw]); continue; } /* a bare L.* element binds VERBATIM */
@@ -981,7 +1010,7 @@ function bindElement(body, params, elem, idx) {
     }
     return null;
   }
-  let out = body;
+  let out = pre ?? body;
   for (const [name2, lit] of reps) out = replaceParamWord(out, name2, lit);
   return out;
 }
@@ -2211,6 +2240,27 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
   ok(`selftest (fixture): the bare-value patch applied (Team color={d} — a real bare usage of the bound element)`, staleBare !== rsSrc && staleBare.includes("color={d}"));
   const staleBareRep = extractScene("router-switch", staleBare, rsLabelsMod.ROUTER_SWITCH_SCENE_LABELS, strictRs);
   ok(`selftest (red-before): the bare usage still refuses (skipped ${staleBareRep.skipped} = the unexpanded Team map's device site)`, staleBareRep.skipped === 1 && staleBareRep.skips.device === 1);
+}
+
+/* ---------- selftest: P0b-unroll scene 8 (packets) — round-7 indexed-array elements ----------
+ * Zero scene edits: the slug flip + rounds 1-6 resolved the Anatomy header rows
+ * (fields.map over L.*-label objects), the Reorder arrivals/slots and the
+ * SCATTER tiles; the round-7 indexed-array-element binding resolved the last 2
+ * (the routers.map((r, i) => <circle cx={r[0]} cy={r[1]} … />) waypoints over
+ * Array<[number,number]>). The 6 router dots join the glyph class — no new
+ * targets, no new findings (verified live below). */
+{
+  const pk = reports.find((r) => r.slug === "packets");
+  ok(`selftest (unroll): packets skips 6 → ${pk.skipped} — every dynamic site resolved gate-side, ZERO scene edits`, pk.skipped === 0);
+  ok(`selftest (unroll): the extractor sees the header rows + arrivals + slots (texts ${pk.texts} ≥ 23 — was 12 pre-unroll)`, pk.texts >= 23);
+  const pkLabelsMod = await import(path.join(NET, "packets-labels.ts"));
+  const pkSrc = fs.readFileSync(path.join(NET, "packets-scene-mobile-steps.tsx"), "utf8");
+  /* red-before (round-7 mechanism): an opaque CELL refuses the indexed binding */
+  const staleWp = pkSrc.replace("const routers: Array<[number, number]> = [\n    [390, 168],", "const routers: Array<[number, number]> = [\n    [wp0(), 168],");
+  ok(`selftest (fixture): the opaque-waypoint patch applied (routers[0][0] → wp0() — the pre-round-7 shape)`, staleWp !== pkSrc && staleWp.includes("wp0()"));
+  const staleWpRep = extractScene("packets", staleWp, pkLabelsMod.PACKETS_SCENE_LABELS);
+  ok(`selftest (red-before): the opaque cell refuses the indexed binding (skipped ${staleWpRep.skipped} = the 2 unexpanded waypoint circle sites)`, staleWpRep.skipped === 2 && staleWpRep.skips["circle-pos"] === 2);
+  ok(`selftest (green-after): the live packets holds ZERO un-allow-listed firings at AR and EN (the 6 router dots joined the glyph class cleanly)`, live.find((f) => f.scene === "packets") == null && liveContain.find((f) => f.scene === "packets") == null);
 }
 
 console.log(`scene-overlap: ${reports.length} scenes · ${totalTexts} texts × ${totalTargets} boxes checked (AR+EN) · ${live.length} un-allow-listed overlap(s) · ${totalContained} containment + ${totalPills} pill contracts + ${totalMrows} panel rows · ${reports.reduce((a, r) => a + r.rectsChecked, 0)} container pairs + ${reports.reduce((a, r) => a + r.glyphsChecked, 0)} glyph checks (${liveContain.length} un-allow-listed) · ${totalSkipped} dynamic sites skipped (ratchet ${SKIPPED_RATCHET})`);

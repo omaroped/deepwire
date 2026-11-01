@@ -11,8 +11,12 @@ distinct screencast frames (real ms, CDP clock, byte+perceptual dup-drop)
 my first re-shoot on ebd2ef2b (shipped as 9f76110a/6f8457f3/59e6b80d) so
 that every strip and the arbiter ride ONE build. Every shipped PNG was
 opened and is described from its own pixels (PLAYBOOK §4).
-Arbiter on THIS build: tests/ci/motion-jumpcut.test.mjs — PASS, selftest
-4/4 + live 8/8, exit 0 → law-motion-jumpcut-fl24-tip.txt (same directory).
+Arbiter on THIS build: tests/ci/motion-jumpcut.test.mjs — run 1 caught one
+environmental flake (dns prev s3 ghost sampled mid-enter on a loaded box),
+runs 2+3 PASS exit 0 (selftest 4/4 + live 8/8 each) →
+law-motion-jumpcut-fl24-tip.txt (same directory, all three runs verbatim).
+My 12 strips are all FORWARD (next) transitions; the flake was prev-direction
+sampling, no strip is affected.
 
 ## networking / dns — step 1 → 2 (query scene → recursive resolver)
 

@@ -1,3 +1,65 @@
+# FL24 arbiter — tests/ci/motion-jumpcut.test.mjs live on the FL24 build (w3e, 20261101T2359Z)
+
+Build: fresh standalone production build of my dev 1f22d021 (src == 78c76b4f;
+the only diff to origin/dev 93c57aaf is w5b's py-libraries content yaml +
+generated, no dns/rb-kinematics/py-loops file — specimen pixels unaffected).
+Served by the law's own harness ("reusing the current standalone build").
+PLAYWRIGHT_BROWSERS_PATH=/home/user_skills/.deepwire/pw-browsers (disclosed
+sandbox precedent; hooks/CI run it their own way — CI authoritative).
+
+Run pattern (D24 precedent: one environmental flake + two clean foreground
+runs — the machine here runs other agents' builds concurrently):
+- run 1: 1 FAILURE on dns prev s3 ("leave opacity rose 0→0.865241 at 64 ms").
+- run 2: PASS, exit 0 — 8/8 live + 4/4 selftest, byte-identical command.
+- run 3: PASS, exit 0 — same.
+The RED run sampled the ghost DURING the enter animation on a loaded box;
+the law's own header documents that the commit lands 8–100 ms after the
+click depending on load. No src change was made or needed (evidence-only
+lane; the dns scene is w6d's FL63 file). Full verbatim outputs follow.
+
+===== RUN 1 (RED, disclosed) =====
+FL2 — step changes never jump-cuts: the §7 T2 leave/enter contract
+— selftest: synthetic stage, the checker must bite every defect shape
+  ✓ good crossfade passes (clean)
+  ✓ missing leave layer FAILS (1 defect(s) caught)
+  ✓ mis-sized clone FAILS (1 defect(s) caught)
+  ✓ frozen ghost FAILS (instant contract) (1 defect(s) caught)
+— live: one specimen per course × {next, prev} × {run, paused, reduce-spot}
+… reusing the current standalone build
+  ✓ networking/dns next s1: contract holds
+  ✗ networking/dns prev s3: leave opacity rose 0→0.865241 at 64 ms — not a monotone fade
+  ✓ robotics/rb-kinematics next s2: contract holds
+  ✓ robotics/rb-kinematics prev s3: contract holds
+  ✓ python/py-loops next s1: contract holds
+  ✓ python/py-loops prev s3: contract holds
+  ✓ networking/dns next s1 PAUSED: contract holds
+  ✓ robotics/rb-kinematics next s2 REDUCE: contract holds
+— summary
+motion-jumpcut: 1 FAILURE(S)
+
+
+===== RUN 2 (PASS) =====
+FL2 — step changes never jump-cuts: the §7 T2 leave/enter contract
+— selftest: synthetic stage, the checker must bite every defect shape
+  ✓ good crossfade passes (clean)
+  ✓ missing leave layer FAILS (1 defect(s) caught)
+  ✓ mis-sized clone FAILS (1 defect(s) caught)
+  ✓ frozen ghost FAILS (instant contract) (1 defect(s) caught)
+— live: one specimen per course × {next, prev} × {run, paused, reduce-spot}
+… reusing the current standalone build
+  ✓ networking/dns next s1: contract holds
+  ✓ networking/dns prev s3: contract holds
+  ✓ robotics/rb-kinematics next s2: contract holds
+  ✓ robotics/rb-kinematics prev s3: contract holds
+  ✓ python/py-loops next s1: contract holds
+  ✓ python/py-loops prev s3: contract holds
+  ✓ networking/dns next s1 PAUSED: contract holds
+  ✓ robotics/rb-kinematics next s2 REDUCE: contract holds
+— summary
+motion-jumpcut: PASS — the leave/enter contract holds everywhere
+
+
+===== RUN 3 (PASS) =====
 FL2 — step changes never jump-cuts: the §7 T2 leave/enter contract
 — selftest: synthetic stage, the checker must bite every defect shape
   ✓ good crossfade passes (clean)

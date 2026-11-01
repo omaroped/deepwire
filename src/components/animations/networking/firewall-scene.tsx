@@ -169,8 +169,11 @@ function StepRules({ labels }: { labels: FirewallLabels }) {
           {labels.noMatch}
         </Lbl>
       </motion.g>
-      <motion.g initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.4, ...EASE }} style={{ transformOrigin: "640px 268px" }}>
-        <Check x={640} y={268} size={17} color={GREEN} />
+      <motion.g initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.4, ...EASE }} style={{ transformOrigin: "750px 268px" }}>
+        {/* the verdict check rides the verdict column right of the caption
+            (the chip column x=750), aligned with the matched row's line —
+            the mobile law 7b fix's desktop twin (firewall-scene Law 9) */}
+        <Check x={750} y={268} size={17} color={GREEN} />
         <Lbl x={660} y={268} size={12} fill={GREEN}>
           {labels.firstMatch}
         </Lbl>

@@ -56,9 +56,9 @@ const FULL_H = 64;
 const FULL_FONT = 44;
 const FULL_YS = [84, 180, 276, 372, 468] as const;
 const STRIP_W = 600;
-const STRIP_H_PILL = 46;
+const STRIP_H_PILL = 44;
 const STRIP_FONT = 40;
-const STRIP_YS = [36, 88, 140, 192, 244] as const;
+const STRIP_YS = [34, 86, 138, 190, 248] as const; /* the 360 rebalance (w8's rb-label-crossing birth rows): AR glyphs ride 29.7 u high / 23.3 deep (تفادي 29.5) — the 52 u rhythm grazed every pair and «تفادي»∩«استئناف» crossed 2.4 px at 360; gaps 52×3 + 58 put every pair ≤ 0.4 px at 360 with the frame line 2.8 u clear and the chip band (303.4) 8 u off pill 5 */
 const CHIP_FONT = 40;
 const CHIP_H = 48;
 
@@ -256,7 +256,7 @@ export function MStepMission({ labels: L, stepT }: MStepProps<RbFsmLabels>) {
         <MPills labels={L} ys={STRIP_YS} font={STRIP_FONT} w={STRIP_W} h={STRIP_H_PILL} />
         {/* the event chip rides the idle→patrol elbow */}
         <RideChip label={L.evStart} color={ACC} xs={[480, 480, 480, 480]}
-          ys={[301.4, 301.4, 301.4, 301.4]} delay={0.9} dur={1.7} />
+          ys={[303.4, 303.4, 303.4, 303.4]} delay={0.9} dur={1.7} />
         {/* the zoom strip: the patrol route + the rover driving it */}
         <path d={routeD(v, win0)} fill="none" stroke={INK3} strokeWidth={2.4} strokeDasharray="9 9" opacity={0.7} />
         <MobileRobotGlyph pose={pose} view={v} />
@@ -305,7 +305,7 @@ export function MStepEvent({ labels: L }: MStepProps<RbFsmLabels>) {
         </motion.g>
         {/* the event chip rides it */}
         <RideChip label={L.evSee} color={AMBER} xs={[480, 480, 480, 480]}
-          ys={[301.4, 301.4, 301.4, 301.4]} delay={1.0} dur={1.5} />
+          ys={[303.4, 303.4, 303.4, 303.4]} delay={1.0} dur={1.5} />
       </MStage>
       <MPanel>
         <MHint text={L.s3Hint} />
@@ -344,11 +344,11 @@ export function MStepReact({ labels: L, stepT }: MStepProps<RbFsmLabels>) {
         </g>
         {/* event chips: avoid cmd, path clear, route re-acquired */}
         <RideChip label={L.evAvoidCmd} color={VIOLET} xs={[175, 175, 175, 175]}
-          ys={[301.4, 301.4, 301.4, 301.4]} delay={0.5} dur={1.3} />
+          ys={[303.4, 303.4, 303.4, 303.4]} delay={0.5} dur={1.3} />
         <RideChip label={L.evClear} color={CYAN} xs={[440, 440, 440, 440]}
-          ys={[301.4, 301.4, 301.4, 301.4]} delay={2.0} dur={1.3} />
+          ys={[303.4, 303.4, 303.4, 303.4]} delay={2.0} dur={1.3} />
         <RideChip label={L.evResume} color={ACC} xs={[765, 765, 765, 765]}
-          ys={[301.4, 301.4, 301.4, 301.4]} delay={2.6} dur={1.6} />
+          ys={[303.4, 303.4, 303.4, 303.4]} delay={2.6} dur={1.6} />
         {/* the re-acquisition arrow redraws cyan */}
         <motion.path d={railAD(y5, y2, PILL_X - STRIP_W / 2 - 8, 132)} fill="none" stroke={CYAN} strokeWidth={3.2}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.7, duration: 0.4 }} />

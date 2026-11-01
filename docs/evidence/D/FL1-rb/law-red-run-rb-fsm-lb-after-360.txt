@@ -1,0 +1,14 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@360 rb-fsm: done
+  · en@360 rb-fsm: done
+✓ RB ratchet: no new failing sites outside the frozen birth list (940 keys)
+✓ RB ratchet: every key's red count only shrank
+  catalog rows → /tmp/w5-lb-after-360.json
+rb-label-crossing: 1 concepts × 360 px × ar+en — 0 finding row(s) across 0 concepts
+rb-label-crossing: ✓ bbox ∩ polyline = ∅ and label ∩ label = ∅ on every scanned frame

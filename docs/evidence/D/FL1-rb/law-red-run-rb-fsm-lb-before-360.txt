@@ -1,0 +1,22 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-fsm s2 ar@360 [label-crosses-label] «تفادي» (166,308) ∩ «استئناف» (160,325) by 30×2 px
+  RED rb-fsm s3 ar@360 [label-crosses-label] «تفادي» (166,308) ∩ «استئناف» (160,325) by 30×2 px
+  RED rb-fsm s4 ar@360 [label-crosses-label] «تفادي» (166,308) ∩ «استئناف» (160,325) by 30×2 px
+  · ar@360 rb-fsm: done
+  · en@360 rb-fsm: done
+✗ RB ratchet: no new failing sites outside the frozen birth list (940 keys) — got false, want true
+  NEW rb-fsm@360:ar:s2:label-crosses-label:تفادي@166,308|استئناف@160,325
+  NEW rb-fsm@360:ar:s3:label-crosses-label:تفادي@166,308|استئناف@160,325
+  NEW rb-fsm@360:ar:s4:label-crosses-label:تفادي@166,308|استئناف@160,325
+✓ RB ratchet: every key's red count only shrank
+  shots dir (evidence): /tmp/dw-fl1rb-shots-PFa7R6
+  catalog rows → /tmp/w5-lb-before-360.json
+  label-crosses-label: 3
+rb-label-crossing: 1 concepts × 360 px × ar+en — 3 finding row(s) across 1 concepts (worst: rb-fsm = 3) — 3 birth frame(s) in /tmp/dw-fl1rb-shots-PFa7R6
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

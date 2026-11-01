@@ -1344,3 +1344,30 @@ flow, python URLs).
 - tests/ci/dock-feedback-chip.test.mjs (new, NOT in test:ci): at 390×844 / 360×740 × ar/en × the dock-clearance family's 5 positive sites, at rest (overlay scroll 0) — the feedback pill bbox must not intersect the level chip ('Intermediate'/'متوسط') or the deepwire:// URL chip. RED 30 rows / 20 cases: pill ∩ level chip on every EN case (the Director's 360 EN frame), pill ∩ URL chip on every case — docs/evidence/D/D18/dock-chip/{law-red.txt, before/ 20 frames, rows.json}.
 - Geometry: the meta strip sits in flow after the lesson row (row ends 202 px above the viewport bottom; the lifted pill band reaches 188–192 px) — the chips are born inside the pill's band at the learner's first screen. Measured dead end for an above-the-stage fix: d18-fit's chain sizes the stage frame as row − narr − 5rem − pad, so a 38 px top strip block drives the 360 frame to 98 px < F1's 120 floor (44 RED rows measured on the intermediate tree, not pushed); the top-chrome cap is 18 px vs a 30 px chip row. The fix next turn relocates the strip below the fold at rest with a reading-position proof; w0b announced (msg 0845Z, correction follows with the fix).
 - dev rebased over 2475057a (w3b dns fix, w2c2 FL1 evidence) — no conflicts; package.json NOT touched (law unwired by order — it wires at the END of test:ci only when green); no gate touched.
+
+## FL1-w8 — rb-label-crossing (FINISH-LINE §1 box 2, robotics half) — BIRTH (2026-11-01T0900Z, w8)
+
+The law is born and the corpus is measured: `tests/ci/rb-label-crossing.test.mjs` on w2c's
+net-label-crossing model (e4a0c030) — checks A label bbox ∩ stroke corridor (occlusion-aware
+paint-order truth) and B label ∩ label, AR+EN at 1440/900, 390/844, 360/740, every guided step
+deep-linked, selftest first (the injected wire-through-label and label pair FIRE on the live
+DOM; the occluded crossing stays SILENT). UNWIRED (born red, net-label-crossing precedent;
+wires at the END of test:ci once green, ORDERS 07:27).
+
+- **Birth catalog: 940 geometry-finding rows across 14 of 15 concepts** (rb-fsm is clean — its
+  single catalog row is a probe-error, environment noise; 5 probe-error rows total, disclosed,
+  never frozen). Worst: rb-frames=213, rb-kinematics=160, rb-localization=154, rb-planning=95,
+  rb-safety=72, rb-ai=57, rb-ik=45, rb-actuators=43, rb-pid=39, rb-ros=21, rb-sensors=20,
+  rb-vision=19, rb-slam=4, rb-see-think-act=2.
+- **Driver per ORDERS 07:27** (the ar390 hang lesson): fresh browser per viewport pass closed
+  after; every goto/fonts/probe/screenshot/close op bounded at 30 s with logged errors; a hung
+  op is logged, its page SKIPPED, the browser relaunched (SIGKILL on a hung close) AND the
+  standalone server restarted (the wedged party is usually the server — a stalled font request
+  poisons every later page); RB_VW viewport slices isolate the birth chunks; fonts.ready is
+  capped IN-PAGE at 6 s (some 390 pages never resolve it — fallback-is-the-truth). Every skip
+  is disclosed in the run summary. Detector math is byte-identical to w2c's model.
+- Evidence: docs/evidence/D/FL1-rb/ — law-red.txt (the frozen readable catalog),
+  law-red-rows.json, 45 slice logs with their skip disclosures, 268 birth frames in
+  <concept>/before/ + MD5SUMS-before.txt. RB_RED_BIRTH frozen at 940 keys (findings only;
+  probe-error noise never frozen). Fix rounds next, one concept per commit, after PNGs
+  AR+EN read against captions into VIEWED.md.

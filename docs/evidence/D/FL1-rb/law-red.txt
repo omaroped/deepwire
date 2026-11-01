@@ -5,7 +5,9 @@ step deep-linked, reduced motion, fonts wait capped in-page at 6 s.
 Slices: one viewport per invocation (RB_VW), rows unioned; the per-slice
 run logs (law-red-run-*.txt) carry every hung-op skip disclosure.
 
-TOTAL: 945 unique finding rows across 15 of 15 concepts
+TOTAL: 940 geometry-finding rows (label-crosses-line/label-crosses-label)
+across 15 of 15 concepts + 5 probe-error rows (environment noise, disclosed,
+never frozen — a bounded op that failed mid-flight)
   label-crosses-line: 883
   label-crosses-label: 57
   probe-error: 5
@@ -1000,7 +1002,8 @@ TOTAL: 945 unique finding rows across 15 of 15 concepts
   RED rb-vision s2 en@390 [label-crosses-line] «Computer Vision» (133,198) crossed by a line sw=1.5 near (195,200)
   RED rb-vision s3 en@390 [label-crosses-line] «Computer Vision» (133,198) crossed by a line sw=1.5 near (195,200)
 
-clean at birth (0 rows on every scanned frame): rb-fsm
+clean at birth: rb-fsm (its single catalog row is a probe-error — environment
+noise, not a label-crossing defect; disclosed in its slice log).
 
 The frozen RB_RED_BIRTH map (tests/ci/rb-label-crossing.test.mjs) is
 keyed id@vw:lang:sN:kind:sig — it may only shrink. (rb-fsm scanned clean

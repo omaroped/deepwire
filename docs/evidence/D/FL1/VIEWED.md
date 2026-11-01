@@ -538,3 +538,20 @@ after/ — the lanes leave below the text's descender band and land as before; t
 "Dispatch on arrival" / «التوزيع عند الوصول» unchanged. The 360 stage band stays
 card-covered (w0b's class) while the lane geometry is clean beneath it; the 390/1440 pairs
 show the same fix in the open. All 12 opened at 100 %. MD5SUMS both rounds.
+
+## Addendum s1–s4 (w2c5) — class 1 FIXED: subnetting s1, the broadcast ripple rings crossed labels (20 rows → 0)
+
+Fix: subnetting-scene-mobile-steps.tsx MStepOne — the ripple (3 stroked rings r=45/90/130 from the grid centre (480,296)) painted ON TOP of the host cards and reached the title band; now painted BEFORE the title + host cards (its stroke hides behind every opaque card — the law's own occlusion truth — and shows only in the inter-card gaps) with the largest ring capped 130→92 so no arc reaches the title band. Radii {45,68,92}: the ripple still reads as the flush spreading across the whole /24 (the s1 caption's "any broadcast message reaches everyone"). Law re-run: subnetting 360 = 0 rows, 390 = only the s4 label-stack class remains (separate class, next commit). No threshold, no allow-list, no copy changed.
+
+Caption (s1): AR «شبكة واحدة ضخمة» / EN "One huge network" — eight devices .10–.17 all light together when one message is sent.
+
+- before/fl1-subnetting-s1-en-390.png (birth catalog, pre-fix build) — the rings strike THROUGH the host labels: the r=90 arc cuts the «.11» glyphs diagonally and the r=130 arc crosses «.15»; the outer ring's top arc rides into the title band under «one broadcast domain». Exactly the law's 6 en@390 rows.
+- after/fl1-subnetting-s1-en-390.png — same frame, fixed build: every ring arc is confined to the gaps between the host cards (visible under .15 and between .10/.11 and .12/.13), the digits .10–.17 are whole, the title band is clear; the middle broadcast dot still anchors "one message is sent" against the caption's "all light up together".
+- before/fl1-subnetting-s1-ar-390.png — the AR pair of the same class: rings cut between «.١١»/«.١٢» cards and graze the card stack edges (the law's 5 ar@390 rows); the card grid reads .10–.17 in Latin digits (direction-neutral tokens, per the file header).
+- after/fl1-subnetting-s1-ar-390.png — the AR grid whole: rings hidden behind the cards, arcs peeking in the gaps only; «نطاق بث واحد» title clear at the zone's top-right (RTL start), the /24 · 256 chip whole; matches the caption «في شبكة واحدة كبيرة يشترك كل الأجهزة…» (in one big network every device shares).
+- before/fl1-subnetting-s1-en-360.png — 360 pair: the same strike-through class on the narrower stage (the law's 5 en@360 rows incl. «one broadcast domain»); rings visibly cross .11/.15.
+- after/fl1-subnetting-s1-en-360.png — 360 fixed: rings behind the cards, title + host digits whole; the scrolled stage shows the top card row (.10–.13) with the flush arcs in the gaps — the caption's "one broadcast domain" reads clean.
+- before/fl1-subnetting-s1-ar-360.png — 360 AR birth frame: rings cross between the top-row cards («.١٠»–«.١٣» band) at the stage's scrolled top (the law's 4 ar@360 rows).
+- after/fl1-subnetting-s1-ar-360.png — 360 AR fixed: the same top row whole, rings only in the gaps; the stage top shows «نطاق بث واحد» + chip, matching the caption's broadcast-domain truth.
+
+Shots: after/ via scripts/w2c5-fl1-addendum-shots.mjs (flat consent seed, paused:false — the paused seed dimmed the narration card in a first take and was re-shot; SHOT-LOG-after.txt has the 4 URLs), settled ≥ 2.5 s, fonts ready, reduced motion; before/ = the law's own birth-catalog frames of the pre-fix build (provenance: the final complete scan pass, tree 8a310349^). MD5SUMS.txt in the folder.

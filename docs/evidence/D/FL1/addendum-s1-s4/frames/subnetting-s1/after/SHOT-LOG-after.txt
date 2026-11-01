@@ -1,0 +1,4 @@
+docs/evidence/D/FL1/addendum-s1-s4/frames/subnetting-s1/after/fl1-subnetting-s1-ar-390.png  http://127.0.0.1:39061/ar/networking/subnetting?step=1
+docs/evidence/D/FL1/addendum-s1-s4/frames/subnetting-s1/after/fl1-subnetting-s1-ar-360.png  http://127.0.0.1:39061/ar/networking/subnetting?step=1
+docs/evidence/D/FL1/addendum-s1-s4/frames/subnetting-s1/after/fl1-subnetting-s1-en-390.png  http://127.0.0.1:39061/en/networking/subnetting?step=1
+docs/evidence/D/FL1/addendum-s1-s4/frames/subnetting-s1/after/fl1-subnetting-s1-en-360.png  http://127.0.0.1:39061/en/networking/subnetting?step=1

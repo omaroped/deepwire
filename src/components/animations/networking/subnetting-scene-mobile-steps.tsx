@@ -53,6 +53,32 @@ export function MStepOne({ labels: L }: { labels: SubnettingLabels }) {
             poke that read as the pill crossing the zone border; 880 u puts
             the edge at 940 with 25 u of clearance and 20 u of stage) */}
         <rect x={60} y={125} width={880} height={335} rx={18} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} strokeDasharray="8 6" />
+        {/* the broadcast ripple from the middle — painted BEFORE the host
+            cards and the title (FL1 s1-s4 addendum, w2c5): the ripple is
+            the domain-wide flush UNDER the devices; its stroke hides
+            behind every opaque host card (the law's occlusion truth) and
+            shows only in the inter-card gaps, and its largest ring is
+            capped at r=92 so the arc never reaches the title band
+            (y ≈ 166..217 at the old r=130 top 166) — no label is crossed
+            by a visible stroke */}
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.3 }}>
+          <circle cx={480} cy={296} r={10} fill={DANGER} opacity={0.9} />
+          {[45, 68, 92].map((r) => (
+            <motion.circle
+              key={r}
+              cx={480}
+              cy={296}
+              r={r}
+              fill="none"
+              stroke={DANGER}
+              strokeWidth={2}
+              initial={{ opacity: 0 }}
+              /* one-shot entrance pulse → hold (motion law: guided quiescence) */
+              animate={{ opacity: [0, 0.8, 0.3] }}
+              transition={{ duration: 1.6, times: [0, 0.5, 1] }}
+            />
+          ))}
+        </motion.g>
         <Lbl x={90} y={166} size={38} anchor="start" fill={DANGER}>
           {L.broadcastDomain}
         </Lbl>
@@ -80,25 +106,6 @@ export function MStepOne({ labels: L }: { labels: SubnettingLabels }) {
             </motion.g>
           ))
         )}
-        {/* the broadcast ripple from the middle */}
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.3 }}>
-          <circle cx={480} cy={296} r={10} fill={DANGER} opacity={0.9} />
-          {[45, 90, 130].map((r) => (
-            <motion.circle
-              key={r}
-              cx={480}
-              cy={296}
-              r={r}
-              fill="none"
-              stroke={DANGER}
-              strokeWidth={2}
-              initial={{ opacity: 0 }}
-              /* one-shot entrance pulse → hold (motion law: guided quiescence) */
-              animate={{ opacity: [0, 0.8, 0.3] }}
-              transition={{ duration: 1.6, times: [0, 0.5, 1] }}
-            />
-          ))}
-        </motion.g>
       </MStage>
       <MPanel>
         <MHint text={L.oneNetHint} />

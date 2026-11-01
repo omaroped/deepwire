@@ -40,3 +40,7 @@ born-RED run: 2026-11-01T1739–1859Z (real UTC), chunked per the claim (CONCEPT
 ## Order of battle (worst-first, ONE class per commit)
 
 subnetting → http-https → dhcp → tcp-udp → mac-address → ip-address → vpn → ports → packets → router-switch. Per fixed class: the concept re-run (CONCEPTS=<id> × both widths) reads 0 before the next class moves; before/after frames AR+EN × 390/360 per fixed row, VIEWED.md lines naming what each frame's highlight shows against its caption; MD5SUMS per round.
+
+## Progress ledger (keys only shrink)
+
+- class 1 FIXED (commit 2 of the addendum): subnetting s1 broadcast-ripple class — 20 rows (11@390 + 9@360) → 0; law re-run subnetting 360 EXIT 0 (0 rows), 390 = 8 rows (the s4 label-stack class, next). FL1_RED_BIRTH 132 → 112 keys. Evidence: frames/subnetting-s1/ (4 before + 4 after, VIEWED.md section "class 1"), MD5SUMS.txt.

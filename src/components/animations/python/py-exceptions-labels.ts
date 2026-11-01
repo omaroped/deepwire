@@ -28,6 +28,7 @@ export interface PyExceptionsLabels {
   errorLane: string;
   alwaysRuns: string;
   handler: string;
+  varsTitle: string;
 }
 
 export const PY_EXCEPTIONS_SCENE_LABELS: Record<"ar" | "en", PyExceptionsLabels> = {
@@ -57,6 +58,7 @@ export const PY_EXCEPTIONS_SCENE_LABELS: Record<"ar" | "en", PyExceptionsLabels>
     errorLane: "مسار الخطأ",
     alwaysRuns: "تُنفَّذ دائمًا",
     handler: "المعالج",
+    varsTitle: "المتغيرات",
   },
   en: {
     title: "Exceptions in Python",
@@ -84,5 +86,6 @@ export const PY_EXCEPTIONS_SCENE_LABELS: Record<"ar" | "en", PyExceptionsLabels>
     errorLane: "error lane",
     alwaysRuns: "always runs",
     handler: "the handler",
+    varsTitle: "variables",
   },
 };

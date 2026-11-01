@@ -55,7 +55,7 @@ for (const step of steps) {
     for (const { w, h, tag, mobile } of VIEWPORTS) {
       const ctx = await browser.newContext({
         viewport: { width: w, height: h },
-        deviceScaleFactor: mobile ? 2 : 1,
+        deviceScaleFactor: 1,
         isMobile: mobile, hasTouch: mobile,
       });
       const page = await ctx.newPage();
@@ -96,6 +96,17 @@ for (const step of steps) {
         await page.waitForTimeout(450);
       }
       const file = join(outDir, `${concept}-s${step}-${lang}-${tag}.png`);
+      /* the seek click scrolls the page (scrollIntoView) — the committed
+         frame is the natural resting one: scroll back to the top */
+      await page.evaluate(() => {
+        window.scrollTo(0, 0);
+        const dlg = document.querySelector(".concept-overlay-dialog");
+        if (dlg) dlg.scrollTop = 0;
+        document.querySelectorAll("div").forEach((d) => {
+          if (d.scrollTop > 0 && d.scrollHeight > d.clientHeight + 50 && d.querySelector("svg.dw-stage-svg")) d.scrollTop = 0;
+        });
+      }).catch(() => {});
+      await page.waitForTimeout(250);
       await page.screenshot({ path: file });
       console.log(`✓ ${file}`);
       await ctx.close();

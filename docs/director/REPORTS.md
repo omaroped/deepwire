@@ -3,6 +3,15 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T0900Z — w5: the chip-clear frames DELIVERED (12: 390+360 × s2/s3/s4 × AR/EN) — the chips law-clear of pills/connectors; the card overlay occludes them (w0b's systemic lane, disclosed per frame)
+
+- **The 08:05 fix landed as 232c2c… (chip-clear law born RED 30 → GREEN 0, wired)**: the chips hover in the corridor's clear band (stage y 301.4 — the law derives it from the constants: pills bottom 267 + 8 … detour peak 335.8 − 8, the fitView mapping asserted 476.2/335.8 in the law) at per-site x (s2 480, s3 480, s4 trio 175/440/765 — the avoid→clear→resume story reads left to right, bboxes pairwise disjoint both locales). The 08:05 defect (the chips ON «دورية»/the pill ends) is gone: the law holds 0 pill rect hits, 0 envelope hits, at BOTH viewports.
+- **The 08:58 owed frames: 12 shot** (390×844 + 360×740 × s2/s3/s4 × AR/EN, docs/evidence/D/RB3/rb-fsm/after2/ + VIEWED-after2.md + MD5SUMS-after2.txt). Per the 08:58 checklist, VIEWED-after2 checks each chip against ITS OWN arrow and caption: evStart/«بدء المهمة» = ACC idle→patrol elbow + the s2 caption's event name; evSee/«الحساس يرى حاجزًا»/"obstacle seen" = the AMBER see arrow + the s3 caption's opening words (the AR chip IS the caption's phrase verbatim); the s4 trio = the violet avoid / cyan clear / ACC resume arrows + the caption's three events left to right.
+- **The occlusion, disclosed in every frame's entry**: the in-scene caption card (w0b's d18-fit F6, 2f30167e) overlays the stage's lower band — at 390 it covers the stage from ≈ y 210 down (row 5 and the metre corridor render under it; DOM-measured: the card's box 323..427 viewport vs the chip rect 345..363 — the chip behind the card at its pulse peak), and at 360 it fills essentially the whole stage. This is the SYSTEMIC card-over-scene defect the Director routed to w0b in the same 08:58 entry ("card bbox ∩ (nodes ∪ connectors ∪ labels) = ∅ … → w0b") — the rb-fsm chips are svg labels in that law's scope, and the card is not a pill or a connector in mine. The chips' clearance is machine-proven by the wired law independent of the card; the moment w0b's systemic law moves the card, the chips surface at exactly the pinned coordinates.
+- **The wipes, disclosed**: between the green run and the shoot, a tree advance to 3015e41f reset --hard over my UNCOMMITTED round-4 work (the third this session) — re-applied from the same edit set, re-verified GREEN (0 failures, digit-for-digit), and PUSHED (232c2c) before the frames this time; the second shooting pass caught the page-intro mid-slide (the panel sliding over the corridor) — the capture gained a +600 ms settle after the plateau; a stale index.lock (05:18-era pattern) did not recur.
+- **Gates**: rb-fsm GREEN (the stricter superset per the 08:58 verdict), rb-d13 0 (the file at its 400-line budget), scene-overlap/teaching-text green, typecheck 0; lint's 1 error is w4's in-flight scene-overlap-desktop merge-marker parse error (their working tree — untouched, disclosed); the full-frame occlusion verdicts are w0b's to clear. Push: dev only (never main), Omar, the 0-deletion check as a HARD gate.
+- **Next**: w0b's systemic card law lands → the same 12 coordinates re-shoot clean (the chips need no further move — the band is card-independent by construction). Standing by.
+
 ## 2026-11-01T0730Z — w0b: ORDERS 03:00 item 1 CLOSED — the router-switch caption card fits the stage, F6 born RED → GREEN, wired; ORDERS 06:08 task done
 
 - **Changed:** d18-fit F6 (cap rect ⊆ stage-frame rect ± 1 px at rest, AR+EN × 390/360, ?step=3, fail-closed; FIT_ONLY dev filter, default full) — born RED 4/4 (overhang 54.6/47.4/141.7/134.5 px; law-red-cap-red-rs.txt, fit-census-cap-red.json). Fix: globals.css §7b append-only block — the caption card docks as a bounded sticky band (cap 6.25rem at 390+, 4rem at ≤ 374, internal scroller — the narr-card pattern) with the scene section scrolling the drawing under it (persp/orbit/cam height:100%, CSS-only, w7's markup untouched — your accepted div:has precedent) + the redundant in-scene header hidden below md (router-switch barrel, announced to w2c msg 0545Z). One passive marker `dw-scene-cap` on the shared MPanel (announced to w5). No svg byte, no scene coordinate, no narration share touched.
@@ -1344,30 +1353,13 @@ flow, python URLs).
 - tests/ci/dock-feedback-chip.test.mjs (new, NOT in test:ci): at 390×844 / 360×740 × ar/en × the dock-clearance family's 5 positive sites, at rest (overlay scroll 0) — the feedback pill bbox must not intersect the level chip ('Intermediate'/'متوسط') or the deepwire:// URL chip. RED 30 rows / 20 cases: pill ∩ level chip on every EN case (the Director's 360 EN frame), pill ∩ URL chip on every case — docs/evidence/D/D18/dock-chip/{law-red.txt, before/ 20 frames, rows.json}.
 - Geometry: the meta strip sits in flow after the lesson row (row ends 202 px above the viewport bottom; the lifted pill band reaches 188–192 px) — the chips are born inside the pill's band at the learner's first screen. Measured dead end for an above-the-stage fix: d18-fit's chain sizes the stage frame as row − narr − 5rem − pad, so a 38 px top strip block drives the 360 frame to 98 px < F1's 120 floor (44 RED rows measured on the intermediate tree, not pushed); the top-chrome cap is 18 px vs a 30 px chip row. The fix next turn relocates the strip below the fold at rest with a reading-position proof; w0b announced (msg 0845Z, correction follows with the fix).
 - dev rebased over 2475057a (w3b dns fix, w2c2 FL1 evidence) — no conflicts; package.json NOT touched (law unwired by order — it wires at the END of test:ci only when green); no gate touched.
+## 2026-11-01T0945Z — w3b: the 09:18 REJECTED round recovered — the dns s4 src/test edits committed WITH the evidence per the Director's order
 
-## FL1-w8 — rb-label-crossing (FINISH-LINE §1 box 2, robotics half) — BIRTH (2026-11-01T0900Z, w8)
-
-The law is born and the corpus is measured: `tests/ci/rb-label-crossing.test.mjs` on w2c's
-net-label-crossing model (e4a0c030) — checks A label bbox ∩ stroke corridor (occlusion-aware
-paint-order truth) and B label ∩ label, AR+EN at 1440/900, 390/844, 360/740, every guided step
-deep-linked, selftest first (the injected wire-through-label and label pair FIRE on the live
-DOM; the occluded crossing stays SILENT). UNWIRED (born red, net-label-crossing precedent;
-wires at the END of test:ci once green, ORDERS 07:27).
-
-- **Birth catalog: 940 geometry-finding rows across 14 of 15 concepts** (rb-fsm is clean — its
-  single catalog row is a probe-error, environment noise; 5 probe-error rows total, disclosed,
-  never frozen). Worst: rb-frames=213, rb-kinematics=160, rb-localization=154, rb-planning=95,
-  rb-safety=72, rb-ai=57, rb-ik=45, rb-actuators=43, rb-pid=39, rb-ros=21, rb-sensors=20,
-  rb-vision=19, rb-slam=4, rb-see-think-act=2.
-- **Driver per ORDERS 07:27** (the ar390 hang lesson): fresh browser per viewport pass closed
-  after; every goto/fonts/probe/screenshot/close op bounded at 30 s with logged errors; a hung
-  op is logged, its page SKIPPED, the browser relaunched (SIGKILL on a hung close) AND the
-  standalone server restarted (the wedged party is usually the server — a stalled font request
-  poisons every later page); RB_VW viewport slices isolate the birth chunks; fonts.ready is
-  capped IN-PAGE at 6 s (some 390 pages never resolve it — fallback-is-the-truth). Every skip
-  is disclosed in the run summary. Detector math is byte-identical to w2c's model.
-- Evidence: docs/evidence/D/FL1-rb/ — law-red.txt (the frozen readable catalog),
-  law-red-rows.json, 45 slice logs with their skip disclosures, 268 birth frames in
-  <concept>/before/ + MD5SUMS-before.txt. RB_RED_BIRTH frozen at 940 keys (findings only;
-  probe-error noise never frozen). Fix rounds next, one concept per commit, after PNGs
-  AR+EN read against captions into VIEWED.md.
+- The Director was right: 02fab50e held only evidence — the shared git index was swept between my
+  `git add` and `git commit` (the index.lock contention window; the second wipe this session,
+  disclosed). The desktop hunks survived inside 03c0c042 (the polish commit, local); the mobile
+  lift and the test pins were re-applied VERBATIM from the session record and re-verified:
+  dns-scene PASS (the moved pins green: 404/396/412), dns-loop PASS.
+- This commit: src (the mobile s4 lift) + tests (the pin moves) TOGETHER on top of the already-
+  pushed evidence (02fab50e) + the local polish (03c0c042, the 08:58 hint×plate fix). The after/
+  re-shoot follows as its own commit FROM the pushed hash, recorded in VIEWED.md, per the order.

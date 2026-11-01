@@ -1,0 +1,6 @@
+docs/evidence/D/FL1/firewall/before2/fl1-firewall-s5-ar-1440.png  http://127.0.0.1:3000/ar/networking/firewall?step=5
+docs/evidence/D/FL1/firewall/before2/fl1-firewall-s5-ar-390.png  http://127.0.0.1:3000/ar/networking/firewall?step=5
+docs/evidence/D/FL1/firewall/before2/fl1-firewall-s5-ar-360.png  http://127.0.0.1:3000/ar/networking/firewall?step=5
+docs/evidence/D/FL1/firewall/before2/fl1-firewall-s5-en-1440.png  http://127.0.0.1:3000/en/networking/firewall?step=5
+docs/evidence/D/FL1/firewall/before2/fl1-firewall-s5-en-390.png  http://127.0.0.1:3000/en/networking/firewall?step=5
+docs/evidence/D/FL1/firewall/before2/fl1-firewall-s5-en-360.png  http://127.0.0.1:3000/en/networking/firewall?step=5

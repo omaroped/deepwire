@@ -339,9 +339,12 @@ export function MStepDefault({ labels: L }: { labels: FirewallLabels }) {
             )}
           </motion.g>
         ))}
-        {/* the deny bin */}
+        {/* the deny bin — FL1 s5 addendum: the trapezoid lifts 10 u
+            (420..490 → 410..480): its bottom edge ran into the denyBin
+            label's box below (the label's Arabic ascenders reach ≈ 484).
+            The drop paths still land inside the mouth. */}
         <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4, ...EASE }}>
-          <path d="M 330 420 L 344 490 L 422 490 L 436 420 Z" fill="var(--panel)" stroke={DANGER} strokeWidth={2} strokeDasharray="6 5" />
+          <path d="M 330 410 L 344 480 L 422 480 L 436 410 Z" fill="var(--panel)" stroke={DANGER} strokeWidth={2} strokeDasharray="6 5" />
           <Lbl x={381} y={514} size={38} fill={DANGER} anchor="middle">
             {L.denyBin}
           </Lbl>

@@ -215,7 +215,7 @@ export function MStepRequest({ labels: L }: { labels: DhcpLabels }) {
           DHCP
         </Lbl>
         <line x1={130} y1={200} x2={130} y2={470} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="5 7" />
-        <line x1={830} y1={200} x2={830} y2={470} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="5 7" />
+        <line x1={830} y1={252} x2={830} y2={470} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="5 7" />
         {/* REQUEST — broadcast, client → server */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.35 }}>
           <line x1={130} y1={t0} x2={830} y2={t1} stroke={VIOLET} strokeWidth={2.8} />

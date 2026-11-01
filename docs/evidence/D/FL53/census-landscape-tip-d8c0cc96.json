@@ -1,0 +1,6078 @@
+{
+ "844x390": [
+  {
+   "id": "ip-address",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 335,
+      "r": 379,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "dns",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 252.5,
+      "r": 296.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "ports",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 339.5,
+      "r": 383.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "mac-address",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 323.5,
+      "r": 367.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "packets",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 347.5,
+      "r": 391.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "dhcp",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 247.5,
+      "r": 291.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "osi",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 326.5,
+      "r": 370.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "subnetting",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 298,
+      "r": 342,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "router-switch",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 279.5,
+      "r": 323.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "tcp-udp",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 304,
+      "r": 348,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "http-https",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 315.5,
+      "r": 359.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "tls",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 280,
+      "r": 324,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "firewall",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 318,
+      "r": 362,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "vpn",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 234,
+      "r": 278,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "rb-see-think-act",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 230,
+      "r": 274,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "rb-actuators",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 274,
+      "r": 318,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "rb-sensors",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 295.5,
+      "r": 339.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "rb-pid",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 282,
+      "r": 326,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "rb-fsm",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 280,
+      "r": 324,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "rb-frames",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 290,
+      "r": 334,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "rb-kinematics",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 240.5,
+      "r": 284.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "rb-ik",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 300.5,
+      "r": 344.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "rb-localization",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 312,
+      "r": 356,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "rb-slam",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 266,
+      "r": 310,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "rb-planning",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 304,
+      "r": 348,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "rb-vision",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 297,
+      "r": 341,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "rb-ros",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 276.5,
+      "r": 320.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "rb-ai",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 234.5,
+      "r": 278.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "rb-safety",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 241.5,
+      "r": 285.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "py-variables",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 332.5,
+      "r": 376.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "py-types",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 349,
+      "r": 393,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "py-operators",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 337,
+      "r": 381,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "py-conditions",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 341,
+      "r": 385,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "py-loops",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 341.5,
+      "r": 385.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "py-functions",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 350,
+      "r": 394,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "py-lists",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 346,
+      "r": 390,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "py-dicts",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 331.5,
+      "r": 375.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "py-sets",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 327,
+      "r": 371,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "py-tuples",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 338.5,
+      "r": 382.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "py-oop",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 320.5,
+      "r": 364.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "py-modules",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 341.5,
+      "r": 385.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "py-files",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 342,
+      "r": 386,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "py-exceptions",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 323.5,
+      "r": 367.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  },
+  {
+   "id": "py-libraries",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 338,
+      "r": 382,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 815,
+     "b": 382
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 131,
+    "lineHeight": 28.5,
+    "lines": 4.6
+   }
+  }
+ ],
+ "740x360": [
+  {
+   "id": "ip-address",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 283,
+      "r": 327,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "dns",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 200.5,
+      "r": 244.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "ports",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 287.5,
+      "r": 331.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "mac-address",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 271.5,
+      "r": 315.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "packets",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 295.5,
+      "r": 339.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "dhcp",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 195.5,
+      "r": 239.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "osi",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 274.5,
+      "r": 318.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "subnetting",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 246,
+      "r": 290,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "router-switch",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 227.5,
+      "r": 271.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "tcp-udp",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 252,
+      "r": 296,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "http-https",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 263.5,
+      "r": 307.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "tls",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 228,
+      "r": 272,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "firewall",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 266,
+      "r": 310,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "vpn",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 182,
+      "r": 226,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "rb-see-think-act",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 178,
+      "r": 222,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "rb-actuators",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 222,
+      "r": 266,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "rb-sensors",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 243.5,
+      "r": 287.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "rb-pid",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 230,
+      "r": 274,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "rb-fsm",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 228,
+      "r": 272,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "rb-frames",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 238,
+      "r": 282,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "rb-kinematics",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 188.5,
+      "r": 232.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "rb-ik",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 248.5,
+      "r": 292.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "rb-localization",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 260,
+      "r": 304,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "rb-slam",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 214,
+      "r": 258,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "rb-planning",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 252,
+      "r": 296,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "rb-vision",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 245,
+      "r": 289,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "rb-ros",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 224.5,
+      "r": 268.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "rb-ai",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 182.5,
+      "r": 226.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "rb-safety",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 189.5,
+      "r": 233.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "py-variables",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 280.5,
+      "r": 324.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "py-types",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 297,
+      "r": 341,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "py-operators",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 285,
+      "r": 329,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "py-conditions",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 289,
+      "r": 333,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "py-loops",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 289.5,
+      "r": 333.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "py-functions",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 298,
+      "r": 342,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "py-lists",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 294,
+      "r": 338,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "py-dicts",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 279.5,
+      "r": 323.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "py-sets",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 275,
+      "r": 319,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "py-tuples",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 286.5,
+      "r": 330.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "py-oop",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 268.5,
+      "r": 312.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "py-modules",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 289.5,
+      "r": 333.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "py-files",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 290,
+      "r": 334,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "py-exceptions",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 271.5,
+      "r": 315.5,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  },
+  {
+   "id": "py-libraries",
+   "checks": {
+    "L1": true,
+    "L1_detail": {
+     "doc": 0,
+     "dlg": 0
+    },
+    "L2": true,
+    "L3": true,
+    "L5": true,
+    "L4a": true
+   },
+   "controls": {
+    "prev": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 271,
+      "r": 315,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "next": {
+     "found": true,
+     "rect": {
+      "t": 82,
+      "l": 171,
+      "r": 215,
+      "b": 126
+     },
+     "inVp": true,
+     "hit": true
+    },
+    "playpause": {
+     "found": true,
+     "rect": {
+      "t": 12,
+      "l": 286,
+      "r": 330,
+      "b": 56
+     },
+     "inVp": true,
+     "hit": true
+    }
+   },
+   "stage": {
+    "rect": {
+     "t": 132,
+     "l": 341,
+     "r": 711,
+     "b": 352
+    },
+    "inVp": true,
+    "camTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "hitCenter": true,
+    "hitBottom": true,
+    "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+    "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+   },
+   "stageTouchAction": "pan-y",
+   "narration": {
+    "visibleH": 101,
+    "lineHeight": 28.5,
+    "lines": 3.54
+   }
+  }
+ ]
+}

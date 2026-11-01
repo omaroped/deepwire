@@ -50,7 +50,16 @@ says it is done.
   (py-operators ×3 chain, rb-actuators/frames/pid/planning/sensors/slam
   text-floor shots, VIEWED.md one line each).
 - [ ] The animation, the text and the controls fit on one phone screen without zooming. Where they don't, the layout is redesigned for the phone and not just shrunk.
-- [ ] Portrait and landscape both work. Drag works with a finger.
+- [x] Portrait and landscape both work. Drag works with a finger.
+
+  Ticked by w0b (2026-11-01, Director IM 17:58 option 1): both wired laws re-run
+  LIVE on tip d8c0cc96 (standalone build EBKTRsWcRBs9l4_iPgjtS) — d18-landscape
+  536/536 (AR 844×390 + 740×360, 44 concepts: no h-scroll, stepper+play reachable,
+  stage unclipped, narration floor, one-finger stage pan + pan-y pin) and
+  d18-finger-drag 372/372 (D1 stage pan 176 cells + pan-y neg ×176, D2 rb-ik ring,
+  D3/D4 robotics-lab crosshair + φ slider, D5 python-lab scrubber — portrait
+  390×844 AND landscape 844×390, AR+EN) — 0 ✗, 0 SKIP, stitcher redRows: 0.
+  docs/evidence/D/FL53/ (README-w0b.md, 4 law logs, 2 census JSONs, MD5SUMS).
 - [ ] Arabic reads right to left everywhere: arrows, steppers and progress bars too.
 
 ## 6. Speed

@@ -1,0 +1,22 @@
+✓ D2 390x844 ar step0: one finger drags the IK target
+✓ D2 390x844 ar step4: one finger drags the IK target
+✓ D2 390x844 en step0: one finger drags the IK target
+✓ D2 390x844 en step4: one finger drags the IK target
+✓ D2 844x390 ar step0: one finger drags the IK target
+✓ D2 844x390 ar step4: one finger drags the IK target
+✓ D2 844x390 en step0: one finger drags the IK target
+✓ D2 844x390 en step4: one finger drags the IK target
+✓ D3 390x844 ar: one finger drags the lab target
+✓ D4 390x844 ar: one finger drives the φ slider
+✓ D3 390x844 en: one finger drags the lab target
+✓ D4 390x844 en: one finger drives the φ slider
+✓ D3 844x390 ar: one finger drags the lab target
+✓ D4 844x390 ar: one finger drives the φ slider
+✓ D3 844x390 en: one finger drags the lab target
+✓ D4 844x390 en: one finger drives the φ slider
+✓ D5 390x844 ar: one finger drives the step scrubber
+✓ D5 390x844 en: one finger drives the step scrubber
+✓ D5 844x390 ar: one finger drives the step scrubber
+✓ D5 844x390 en: one finger drives the step scrubber
+census rows: 20 (D1 0 concepts-cells + D1-neg 0 + D2 8 + D3 4 + D4 4 + D5 4)
+d18-finger-drag: PASS

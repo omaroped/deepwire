@@ -1,0 +1,220 @@
+✓ D1 390x844 ar ip-address: one finger pans the stage
+✓ D1-neg 390x844 ar ip-address: touch-action stays pan-y
+✓ D1 390x844 en ip-address: one finger pans the stage
+✓ D1-neg 390x844 en ip-address: touch-action stays pan-y
+✓ D1 844x390 ar ip-address: one finger pans the stage
+✓ D1-neg 844x390 ar ip-address: touch-action stays pan-y
+✓ D1 844x390 en ip-address: one finger pans the stage
+✓ D1-neg 844x390 en ip-address: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar dns: one finger pans the stage
+✓ D1-neg 390x844 ar dns: touch-action stays pan-y
+✓ D1 390x844 en dns: one finger pans the stage
+✓ D1-neg 390x844 en dns: touch-action stays pan-y
+✓ D1 844x390 ar dns: one finger pans the stage
+✓ D1-neg 844x390 ar dns: touch-action stays pan-y
+✓ D1 844x390 en dns: one finger pans the stage
+✓ D1-neg 844x390 en dns: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar ports: one finger pans the stage
+✓ D1-neg 390x844 ar ports: touch-action stays pan-y
+✓ D1 390x844 en ports: one finger pans the stage
+✓ D1-neg 390x844 en ports: touch-action stays pan-y
+✓ D1 844x390 ar ports: one finger pans the stage
+✓ D1-neg 844x390 ar ports: touch-action stays pan-y
+✓ D1 844x390 en ports: one finger pans the stage
+✓ D1-neg 844x390 en ports: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar mac-address: one finger pans the stage
+✓ D1-neg 390x844 ar mac-address: touch-action stays pan-y
+✓ D1 390x844 en mac-address: one finger pans the stage
+✓ D1-neg 390x844 en mac-address: touch-action stays pan-y
+✓ D1 844x390 ar mac-address: one finger pans the stage
+✓ D1-neg 844x390 ar mac-address: touch-action stays pan-y
+✓ D1 844x390 en mac-address: one finger pans the stage
+✓ D1-neg 844x390 en mac-address: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar packets: one finger pans the stage
+✓ D1-neg 390x844 ar packets: touch-action stays pan-y
+✓ D1 390x844 en packets: one finger pans the stage
+✓ D1-neg 390x844 en packets: touch-action stays pan-y
+✓ D1 844x390 ar packets: one finger pans the stage
+✓ D1-neg 844x390 ar packets: touch-action stays pan-y
+✓ D1 844x390 en packets: one finger pans the stage
+✓ D1-neg 844x390 en packets: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar dhcp: one finger pans the stage
+✓ D1-neg 390x844 ar dhcp: touch-action stays pan-y
+✓ D1 390x844 en dhcp: one finger pans the stage
+✓ D1-neg 390x844 en dhcp: touch-action stays pan-y
+✓ D1 844x390 ar dhcp: one finger pans the stage
+✓ D1-neg 844x390 ar dhcp: touch-action stays pan-y
+✓ D1 844x390 en dhcp: one finger pans the stage
+✓ D1-neg 844x390 en dhcp: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar osi: one finger pans the stage
+✓ D1-neg 390x844 ar osi: touch-action stays pan-y
+✓ D1 390x844 en osi: one finger pans the stage
+✓ D1-neg 390x844 en osi: touch-action stays pan-y
+✓ D1 844x390 ar osi: one finger pans the stage
+✓ D1-neg 844x390 ar osi: touch-action stays pan-y
+✓ D1 844x390 en osi: one finger pans the stage
+✓ D1-neg 844x390 en osi: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar subnetting: one finger pans the stage
+✓ D1-neg 390x844 ar subnetting: touch-action stays pan-y
+✓ D1 390x844 en subnetting: one finger pans the stage
+✓ D1-neg 390x844 en subnetting: touch-action stays pan-y
+✓ D1 844x390 ar subnetting: one finger pans the stage
+✓ D1-neg 844x390 ar subnetting: touch-action stays pan-y
+✓ D1 844x390 en subnetting: one finger pans the stage
+✓ D1-neg 844x390 en subnetting: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar router-switch: one finger pans the stage
+✓ D1-neg 390x844 ar router-switch: touch-action stays pan-y
+✓ D1 390x844 en router-switch: one finger pans the stage
+✓ D1-neg 390x844 en router-switch: touch-action stays pan-y
+✓ D1 844x390 ar router-switch: one finger pans the stage
+✓ D1-neg 844x390 ar router-switch: touch-action stays pan-y
+✓ D1 844x390 en router-switch: one finger pans the stage
+✓ D1-neg 844x390 en router-switch: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar tcp-udp: one finger pans the stage
+✓ D1-neg 390x844 ar tcp-udp: touch-action stays pan-y
+✓ D1 390x844 en tcp-udp: one finger pans the stage
+✓ D1-neg 390x844 en tcp-udp: touch-action stays pan-y
+✓ D1 844x390 ar tcp-udp: one finger pans the stage
+✓ D1-neg 844x390 ar tcp-udp: touch-action stays pan-y
+✓ D1 844x390 en tcp-udp: one finger pans the stage
+✓ D1-neg 844x390 en tcp-udp: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar http-https: one finger pans the stage
+✓ D1-neg 390x844 ar http-https: touch-action stays pan-y
+✓ D1 390x844 en http-https: one finger pans the stage
+✓ D1-neg 390x844 en http-https: touch-action stays pan-y
+✓ D1 844x390 ar http-https: one finger pans the stage
+✓ D1-neg 844x390 ar http-https: touch-action stays pan-y
+✓ D1 844x390 en http-https: one finger pans the stage
+✓ D1-neg 844x390 en http-https: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar tls: one finger pans the stage
+✓ D1-neg 390x844 ar tls: touch-action stays pan-y
+✓ D1 390x844 en tls: one finger pans the stage
+✓ D1-neg 390x844 en tls: touch-action stays pan-y
+✓ D1 844x390 ar tls: one finger pans the stage
+✓ D1-neg 844x390 ar tls: touch-action stays pan-y
+✓ D1 844x390 en tls: one finger pans the stage
+✓ D1-neg 844x390 en tls: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar firewall: one finger pans the stage
+✓ D1-neg 390x844 ar firewall: touch-action stays pan-y
+✓ D1 390x844 en firewall: one finger pans the stage
+✓ D1-neg 390x844 en firewall: touch-action stays pan-y
+✓ D1 844x390 ar firewall: one finger pans the stage
+✓ D1-neg 844x390 ar firewall: touch-action stays pan-y
+✓ D1 844x390 en firewall: one finger pans the stage
+✓ D1-neg 844x390 en firewall: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar vpn: one finger pans the stage
+✓ D1-neg 390x844 ar vpn: touch-action stays pan-y
+✓ D1 390x844 en vpn: one finger pans the stage
+✓ D1-neg 390x844 en vpn: touch-action stays pan-y
+✓ D1 844x390 ar vpn: one finger pans the stage
+✓ D1-neg 844x390 ar vpn: touch-action stays pan-y
+✓ D1 844x390 en vpn: one finger pans the stage
+✓ D1-neg 844x390 en vpn: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar rb-see-think-act: one finger pans the stage
+✓ D1-neg 390x844 ar rb-see-think-act: touch-action stays pan-y
+✓ D1 390x844 en rb-see-think-act: one finger pans the stage
+✓ D1-neg 390x844 en rb-see-think-act: touch-action stays pan-y
+✓ D1 844x390 ar rb-see-think-act: one finger pans the stage
+✓ D1-neg 844x390 ar rb-see-think-act: touch-action stays pan-y
+✓ D1 844x390 en rb-see-think-act: one finger pans the stage
+✓ D1-neg 844x390 en rb-see-think-act: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar rb-actuators: one finger pans the stage
+✓ D1-neg 390x844 ar rb-actuators: touch-action stays pan-y
+✓ D1 390x844 en rb-actuators: one finger pans the stage
+✓ D1-neg 390x844 en rb-actuators: touch-action stays pan-y
+✓ D1 844x390 ar rb-actuators: one finger pans the stage
+✓ D1-neg 844x390 ar rb-actuators: touch-action stays pan-y
+✓ D1 844x390 en rb-actuators: one finger pans the stage
+✓ D1-neg 844x390 en rb-actuators: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar rb-sensors: one finger pans the stage
+✓ D1-neg 390x844 ar rb-sensors: touch-action stays pan-y
+✓ D1 390x844 en rb-sensors: one finger pans the stage
+✓ D1-neg 390x844 en rb-sensors: touch-action stays pan-y
+✓ D1 844x390 ar rb-sensors: one finger pans the stage
+✓ D1-neg 844x390 ar rb-sensors: touch-action stays pan-y
+✓ D1 844x390 en rb-sensors: one finger pans the stage
+✓ D1-neg 844x390 en rb-sensors: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar rb-pid: one finger pans the stage
+✓ D1-neg 390x844 ar rb-pid: touch-action stays pan-y
+✓ D1 390x844 en rb-pid: one finger pans the stage
+✓ D1-neg 390x844 en rb-pid: touch-action stays pan-y
+✓ D1 844x390 ar rb-pid: one finger pans the stage
+✓ D1-neg 844x390 ar rb-pid: touch-action stays pan-y
+✓ D1 844x390 en rb-pid: one finger pans the stage
+✓ D1-neg 844x390 en rb-pid: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar rb-fsm: one finger pans the stage
+✓ D1-neg 390x844 ar rb-fsm: touch-action stays pan-y
+✓ D1 390x844 en rb-fsm: one finger pans the stage
+✓ D1-neg 390x844 en rb-fsm: touch-action stays pan-y
+✓ D1 844x390 ar rb-fsm: one finger pans the stage
+✓ D1-neg 844x390 ar rb-fsm: touch-action stays pan-y
+✓ D1 844x390 en rb-fsm: one finger pans the stage
+✓ D1-neg 844x390 en rb-fsm: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar rb-frames: one finger pans the stage
+✓ D1-neg 390x844 ar rb-frames: touch-action stays pan-y
+✓ D1 390x844 en rb-frames: one finger pans the stage
+✓ D1-neg 390x844 en rb-frames: touch-action stays pan-y
+✓ D1 844x390 ar rb-frames: one finger pans the stage
+✓ D1-neg 844x390 ar rb-frames: touch-action stays pan-y
+✓ D1 844x390 en rb-frames: one finger pans the stage
+✓ D1-neg 844x390 en rb-frames: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar rb-kinematics: one finger pans the stage
+✓ D1-neg 390x844 ar rb-kinematics: touch-action stays pan-y
+✓ D1 390x844 en rb-kinematics: one finger pans the stage
+✓ D1-neg 390x844 en rb-kinematics: touch-action stays pan-y
+✓ D1 844x390 ar rb-kinematics: one finger pans the stage
+✓ D1-neg 844x390 ar rb-kinematics: touch-action stays pan-y
+✓ D1 844x390 en rb-kinematics: one finger pans the stage
+✓ D1-neg 844x390 en rb-kinematics: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+✓ D1 390x844 ar rb-ik: one finger pans the stage
+✓ D1-neg 390x844 ar rb-ik: touch-action stays pan-y
+✓ D1 390x844 en rb-ik: one finger pans the stage
+✓ D1-neg 390x844 en rb-ik: touch-action stays pan-y
+✓ D1 844x390 ar rb-ik: one finger pans the stage
+✓ D1-neg 844x390 ar rb-ik: touch-action stays pan-y
+✓ D1 844x390 en rb-ik: one finger pans the stage
+✓ D1-neg 844x390 en rb-ik: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS

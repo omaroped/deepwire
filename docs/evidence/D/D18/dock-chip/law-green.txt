@@ -1,0 +1,66 @@
+… building (standalone missing or stale — src/ newer than BUILD_ID)
+✓ the standalone production server is up
+✓ networking/router-switch@390:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/router-switch@390:ar: feedback pill does NOT intersect the level chip
+✓ networking/router-switch@390:ar: feedback pill does NOT intersect the deepwire:// URL strip
+✓ networking/vpn@s4@390:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/vpn@s4@390:ar: feedback pill does NOT intersect the level chip
+✓ networking/vpn@s4@390:ar: feedback pill does NOT intersect the deepwire:// URL strip
+✓ networking/packets@390:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/packets@390:ar: feedback pill does NOT intersect the level chip
+✓ networking/packets@390:ar: feedback pill does NOT intersect the deepwire:// URL strip
+✓ python/py-loops@390:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ python/py-loops@390:ar: feedback pill does NOT intersect the level chip
+✓ python/py-loops@390:ar: feedback pill does NOT intersect the deepwire:// URL strip
+✓ robotics/rb-pid@390:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ robotics/rb-pid@390:ar: feedback pill does NOT intersect the level chip
+✓ robotics/rb-pid@390:ar: feedback pill does NOT intersect the deepwire:// URL strip
+✓ networking/router-switch@390:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/router-switch@390:en: feedback pill does NOT intersect the level chip
+✓ networking/router-switch@390:en: feedback pill does NOT intersect the deepwire:// URL strip
+✓ networking/vpn@s4@390:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/vpn@s4@390:en: feedback pill does NOT intersect the level chip
+✓ networking/vpn@s4@390:en: feedback pill does NOT intersect the deepwire:// URL strip
+✓ networking/packets@390:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/packets@390:en: feedback pill does NOT intersect the level chip
+✓ networking/packets@390:en: feedback pill does NOT intersect the deepwire:// URL strip
+✓ python/py-loops@390:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ python/py-loops@390:en: feedback pill does NOT intersect the level chip
+✓ python/py-loops@390:en: feedback pill does NOT intersect the deepwire:// URL strip
+✓ robotics/rb-pid@390:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ robotics/rb-pid@390:en: feedback pill does NOT intersect the level chip
+✓ robotics/rb-pid@390:en: feedback pill does NOT intersect the deepwire:// URL strip
+✓ networking/router-switch@360:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/router-switch@360:ar: feedback pill does NOT intersect the level chip
+✓ networking/router-switch@360:ar: feedback pill does NOT intersect the deepwire:// URL strip
+✓ networking/vpn@s4@360:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/vpn@s4@360:ar: feedback pill does NOT intersect the level chip
+✓ networking/vpn@s4@360:ar: feedback pill does NOT intersect the deepwire:// URL strip
+✓ networking/packets@360:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/packets@360:ar: feedback pill does NOT intersect the level chip
+✓ networking/packets@360:ar: feedback pill does NOT intersect the deepwire:// URL strip
+✓ python/py-loops@360:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ python/py-loops@360:ar: feedback pill does NOT intersect the level chip
+✓ python/py-loops@360:ar: feedback pill does NOT intersect the deepwire:// URL strip
+✓ robotics/rb-pid@360:ar: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ robotics/rb-pid@360:ar: feedback pill does NOT intersect the level chip
+✓ robotics/rb-pid@360:ar: feedback pill does NOT intersect the deepwire:// URL strip
+✓ networking/router-switch@360:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/router-switch@360:en: feedback pill does NOT intersect the level chip
+✓ networking/router-switch@360:en: feedback pill does NOT intersect the deepwire:// URL strip
+✓ networking/vpn@s4@360:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/vpn@s4@360:en: feedback pill does NOT intersect the level chip
+✓ networking/vpn@s4@360:en: feedback pill does NOT intersect the deepwire:// URL strip
+✓ networking/packets@360:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ networking/packets@360:en: feedback pill does NOT intersect the level chip
+✓ networking/packets@360:en: feedback pill does NOT intersect the deepwire:// URL strip
+✓ python/py-loops@360:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ python/py-loops@360:en: feedback pill does NOT intersect the level chip
+✓ python/py-loops@360:en: feedback pill does NOT intersect the deepwire:// URL strip
+✓ robotics/rb-pid@360:en: overlay at rest, pill + strip + level chip render (anti-vacuous)
+✓ robotics/rb-pid@360:en: feedback pill does NOT intersect the level chip
+✓ robotics/rb-pid@360:en: feedback pill does NOT intersect the deepwire:// URL strip
+dock-feedback-chip catalog: 0 failing rows
+shots: docs/evidence/D/D18/dock-chip/after (20 frames)
+✓ DOCK FEEDBACK-CHIP: the feedback pill intersects NEITHER the level chip NOR the deepwire:// URL strip (all viewports × locales, at rest)
+Dock feedback-chip law: PASS

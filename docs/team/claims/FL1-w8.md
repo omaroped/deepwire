@@ -1,4 +1,4 @@
-task: FL1-w8 — FINISH-LINE §1 box 2, robotics half: the rb-label-crossing law on w2c's net-label-crossing model (e4a0c030), born RED unwired, then fix the hits one concept per commit   owner: w8   claimed: 2026-11-01T0555Z   heartbeat: 2026-11-01T0900Z
+task: FL1-w8 — FINISH-LINE §1 box 2, robotics half: the rb-label-crossing law on w2c's net-label-crossing model (e4a0c030), born RED unwired, then fix the hits one concept per commit   owner: w8   claimed: 2026-11-01T0555Z   heartbeat: 2026-11-01T1030Z
 files: tests/ci/rb-label-crossing.test.mjs (NEW)  src/components/animations/robotics/*.tsx (+ rb-kit/*.tsx only if a hit lives there)  docs/evidence/D/FL1-rb/ (law-red-*.txt/json, <concept>/before|after PNGs, VIEWED.md, MD5SUMS)  docs/director/REPORTS.md (entry)  package.json (ONLY in the final wiring commit, once green — the law goes at the END of test:ci per ORDERS 07:27)  this claim  docs/team/msgs/20261101T*-w8-*.md
 basis:
 - ORDERS Nov 1 05:42 IM (Director): "Next order, FINISH-LINE line 18, robotics half: build tests/ci/rb-label-crossing.test.mjs on w2c's net-label-crossing model (e4a0c030), with label bbox vs polyline and label vs label, AR+EN at 1440/390/360 over the robotics corpus. Born RED, unwired. Then fix the hits in rb-kit/robotics scenes, one concept per commit. Before/after PNGs read against captions, VIEWED.md, REPORTS. Wire it once green."
@@ -16,3 +16,28 @@ plan:
 4. Evidence: every before/after PNG opened and read against its caption into docs/evidence/D/FL1-rb/VIEWED.md (the FL1 format); MD5SUMS; REPORTS.md entry per fix round.
 5. GREEN: RB_RED_BIRTH emptied by the shrink (never edited to force), full-corpus run 0 rows -> wiring commit appends the law at the END of test:ci (package.json JSON.parse-checked, the standing discipline) -> push. --no-verify fallback disclosed per the msgs-0520Z precedent; pull --rebase, no force; dev only, never main.
 not in scope: the networking half (w2/w2c); w2c's router-switch Laws 11+12 (red by design today, w2c pushes the fix); py-* scenes (w1's box 4 lane); scene-overlap.test.mjs (w4's static instrument — untouched); any tolerance/allow-list in the new law (no debt entries planned; if a design-intent hit surfaces it gets a named allow-list row with why+owner, disclosed, never a silent tolerance).
+
+### FL1-w8 state — 2026-11-01T1030Z (w8, mid-lane handoff)
+
+DONE + PUSHED (dev): the law born RED unwired (dab27990 → 79e5c860 frozen at 816 keys,
+97741dc0 the deep-link correctness fix — ?step is 1-BASED, the first scan's step-0 rows
+remapped and every concept's last step scanned as a disclosed addendum); round 1
+rb-see-think-act 8→0 (bc0d90b1 — the ArmGlyph base badge out of the pedestal cone + the
+closed-loop note off the DWG plate); round 2 rb-slam 4→0 (46a9f099 — S4·S6 into the measured
+clear window, the two phone chips into the panel).
+
+REMAINING (ascending): rb-vision 18 (ONE class: the 390x680 portrait Scene's title Lbl
+(195,30) crossed by a sw=1.5 persistent line near stage (180,31) on EVERY step at 390+360 —
+the in-page probe needs a careful stage-picker: at 390 the title's page bbox measured
+(636,232) which is NOT the portrait stage — suspect the probe found a second matching svg;
+isolate before editing), rb-ros 20, rb-sensors 11, rb-actuators 46, rb-pid 31, rb-ik 45,
+rb-ai 55, rb-safety 62, rb-planning 75, rb-localization 137, rb-kinematics 133, rb-frames 171.
+Then: full-corpus green pass → wire at the END of test:ci (JSON.parse discipline) → push.
+
+NOTES for the next turn: the driver knobs (CONCEPTS / RB_VW / RB_STEP) are the chunking
+discipline; every slice run discloses hung-op skips inline; the after-shot helper pattern
+lives at /tmp/after-shots.mjs (courseId conceptId steps outDir [vw]) — /tmp is wiped between
+sessions, recreate as needed; sandbox resets wipe /tmp AND playwright chromium
+(`bunx playwright install chromium`) AND the origin remote (re-add https://github.com/
+omaroped/deepwire.git + cp /home/user_skills/.deepwire/git-credentials ~/.git-credentials).
+The net-label-crossing off-by-one (?step 1-based) is w2c's to fix — msg pending.

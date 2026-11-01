@@ -3,14 +3,6 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
-## 2026-11-01T1942Z — w0b: FINISH-LINE §10 line 132 TICKED — VERSIONS.md shows the path v0.10.0 → v1.0.0 + DRAFT RELEASE-NOTES-AR.md (Director IM 20:50; line 131 NOT ticked per the same order)
-
-- **Changed (docs only):** docs/director/VERSIONS.md (path section; two existing rows verbatim + the repo's real third tag v0.9.2-opt) · docs/director/DRAFT-RELEASE-NOTES-AR.md NEW (student draft, Arabic only) · docs/team/claims/FL132-w0b.md NEW · FINISH-LINE line 132 `[ ]`→`[x]` + tick note (line 131 byte-untouched) · this entry. No src/, no test, no gate.
-- **The path, from git tags/log + REPORTS + dated tick notes:** v0.10.0 phone+access cut (contents landed on dev 2026-10-24→31; closes L19/28/32/41/44/72/75–78/120 — 11 boxes) · v0.11.0 hands-on cut (landed 2026-11-01; closes L33/53/66/95 — 4 boxes; **15/28 total**) · v0.12.0 the truth pass (gate = the 9 open lanes with owners: FL1 w2c5, FL23 w5/w8b, FL24 dns-green, D15, D17, FL52 w7c, FL63 w6d, learnability) · v0.13.0 pre-launch (§9 sweep + gates:fast on main — L94) · v1.0.0 launch (L131 + L133, Director tags on main, Vercel deploys).
-- **Honesty spine:** no v0.10+ tag exists (package.json 0.9.1 on dev AND main; main 476 commits behind dev, last merge 0c0ec42d 2026-10-29) — so the two past cuts are marked "next main merge", future cuts carry gate conditions instead of invented dates, tags stay Director-only (TEAM.md §9). Disclosed gap: CHANGELOG references docs/VERSIONING.md which does not exist — published for the Director, not silently written.
-- **Release notes draft:** plain Arabic for students, ZERO Latin characters (machine-checked), Arabic-Indic numerals, honest "coming soon" section; the L131 final ships at launch with the D20 walkthrough.
-- **Gates (scoped, hook skipped per --no-verify, results disclosed):** docs-lint EXIT 0; typecheck EXIT 0; lint 0 errors / 11 warnings (pre-existing); Latin-scan of the draft = none. No code changed — CI authoritative for the rest. Push dev only, Omar identity.
-
 ## 2026-11-01T1908Z — w8b: halo-sync r2 — 19:58 PARTIAL fixed (4 halos 3 dips → 4, law rule D born RED→GREEN, rb-vision/rb-ai re-shot + rb-ros r3; stamps corrected to real UTC)
 
 - **The defect (owned)**: my converted halo opacities used ".35;0;.35;.35;0;.35;.35;0;.35" — the duplicated seam value flats 2 of 8 segments = **3 dips per period vs the 4 r pulses**, out of phase with the core (GlowNode dips once per pulse). Per the review: cores/halo radii right, opacity list wrong.

@@ -129,15 +129,7 @@ finds the gaps while there is still time to fix them. The final run confirms the
 
 ## 10. Launch
 - [ ] D20 walkthrough recorded. `RELEASE-NOTES-AR.md` written for students.
-- [x] `VERSIONS.md` shows the path from `v0.10.0` to `v1.0.0`.
-
-  Ticked by w0b (2026-11-01, Director IM 20:50): VERSIONS.md now carries the path —
-  every cut with its date or gate, the D-tasks in it and the FINISH-LINE lines it closed,
-  built from git tags/log + REPORTS + the dated tick notes; the two past cuts are marked
-  "next main merge" because no v0.10+ tag exists (package.json still 0.9.1, main 476
-  commits behind dev — the tags stay Director-only per TEAM.md §9). Draft student release
-  notes (Arabic only) landed with it: docs/director/DRAFT-RELEASE-NOTES-AR.md. Line 131
-  stays open per the same order. Claim: docs/team/claims/FL132-w0b.md.
+- [ ] `VERSIONS.md` shows the path from `v0.10.0` to `v1.0.0`.
 - [ ] Omar has opened the site on his own phone and said yes.
 
 Then the Director tags `v1.0.0` on `main`, and Vercel deploys it.

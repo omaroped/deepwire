@@ -132,7 +132,7 @@ export function MStepRequest({ labels: L }: { labels: HttpHttpsLabels }) {
           </text>
           <line x1={186} y1={382} x2={774} y2={382} stroke="var(--hairline)" strokeWidth={1.6} />
           {[L.hostRow, L.agentRow, L.langRow].map((row, i) => (
-            <text key={row} x={774} y={414 + i * 48} className="svg-lbl" fontSize={38} textAnchor="end" dominantBaseline="middle" fill="var(--ink-2)">
+            <text key={row} x={774} y={414 + i * 42} className="svg-lbl" fontSize={38} textAnchor="end" dominantBaseline="middle" fill="var(--ink-2)">
               {row}
             </text>
           ))}
@@ -158,13 +158,13 @@ export function MStepResponse({ labels: L }: { labels: HttpHttpsLabels }) {
         </Lbl>
         <motion.g initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
           <rect x={130} y={84} width={700} height={216} rx={16} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
-          <text x={794} y={118} className="svg-lbl" fontSize={44} fontWeight={700} textAnchor="end" dominantBaseline="middle" fill={GREEN}>
+          <text x={794} y={126} className="svg-lbl" fontSize={44} fontWeight={700} textAnchor="end" dominantBaseline="middle" fill={GREEN}>
             {L.statusOk}
           </text>
-          <text x={794} y={178} className="svg-lbl" fontSize={38} textAnchor="end" dominantBaseline="middle" fill="var(--ink-2)">
+          <text x={794} y={166} className="svg-lbl" fontSize={38} textAnchor="end" dominantBaseline="middle" fill="var(--ink-2)">
             {L.contentTypeRow}
           </text>
-          <line x1={166} y1={206} x2={794} y2={206} stroke="var(--hairline)" strokeWidth={1.6} />
+          <line x1={166} y1={190} x2={794} y2={190} stroke="var(--hairline)" strokeWidth={1.6} />
           {/* the body streams right→left (bars anchored to the RIGHT
               edge, the mirrored transformOrigin) */}
           {[0, 1, 2].map((k) => (
@@ -216,13 +216,10 @@ export function MStepMethods({ labels: L }: { labels: HttpHttpsLabels }) {
       <MStage ariaLabel={L.title}>
         <StageBg />
         {/* the two-line hint — the EN string clips one line at 38 u */}
-        <Lbl x={480} y={34} size={38} fill="var(--ink-2)">
+        <Lbl x={480} y={40} size={38} fill="var(--ink-2)">
           {L.verbsLine1}
         </Lbl>
-        {/* FL1 s1-s4 addendum (w2c5): the two-line hint rides the s5
-            precedent — 40/82 → 34/90 — the size-38 line boxes overlapped
-            ~3 px page (the law fired at 390, ar+en). Text unchanged. */}
-        <Lbl x={480} y={90} size={38} fill="var(--ink-2)">
+        <Lbl x={480} y={82} size={38} fill="var(--ink-2)">
           {L.verbsLine2}
         </Lbl>
         {verbs.map((v, i) => (
@@ -297,15 +294,15 @@ export function MStepCodes({ labels: L }: { labels: HttpHttpsLabels }) {
             {/* stacked: the code on its own row, the label under it —
                 both anchored to the card's RIGHT edge (the EN labels
                 (permanent redirect) clip beside the code) */}
-            <rect x={s.x - 215} y={s.y - 70} width={430} height={200} rx={16} fill="var(--card)" stroke={s.color} strokeWidth={2.4} />
-            <text x={s.x + 180} y={s.y - 26} className="svg-lbl" fontSize={56} fontWeight={700} textAnchor="end" dominantBaseline="middle" fill={s.color}>
+            <rect x={s.x - 215} y={s.y - 70} width={430} height={190} rx={16} fill="var(--card)" stroke={s.color} strokeWidth={2.4} />
+            <text x={s.x + 180} y={s.y - 26} className="svg-lbl" fontSize={64} fontWeight={700} textAnchor="end" dominantBaseline="middle" fill={s.color}>
               {s.code}
             </text>
-            <Lbl x={s.x + 180} y={s.y + 34} size={38} anchor="end" fill="var(--ink-2)">
+            <Lbl x={s.x + 180} y={s.y + 26} size={38} anchor="end" fill="var(--ink-2)">
               {s.label}
             </Lbl>
-            <rect x={s.x - 190} y={s.y + 72} width={380} height={50} rx={12} fill={`color-mix(in srgb, ${s.color} 12%, var(--card))`} />
-            <Lbl x={s.x} y={s.y + 97} size={38} anchor="middle" fill={s.color}>
+            <rect x={s.x - 190} y={s.y + 54} width={380} height={50} rx={12} fill={`color-mix(in srgb, ${s.color} 12%, var(--card))`} />
+            <Lbl x={s.x} y={s.y + 79} size={38} anchor="middle" fill={s.color}>
               {s.family}
             </Lbl>
           </motion.g>

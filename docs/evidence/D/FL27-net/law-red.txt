@@ -1,0 +1,38 @@
+# FL27-net law BORN RED — run by w3e 2026-11-01T2115Z on dev @ 9a83889b (claim adcaed18), bun tests/ci/fl27-net-teaching.test.mjs, exit 1.
+# The census lists the missing §8 fields per net concept×step: 14/15 concepts pass; tcp-udp (the dead w5 lane's owe) fails every field on every step.
+# No fix existed at this tip — the law bites before the fix commits (w1's teaching-text RED-first precedent).
+FL27-net — §8 teaching text on every step of the 15 networking concepts (AR first, no English in AR)
+✓ dhcp: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ dns: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ firewall: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ http-https: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ ip-address: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ mac-address: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ nat: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ osi: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ packets: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ ports: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ router-switch: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ subnetting: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ tls: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ vpn: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+— the missing-fields census (the worklist; RED until empty)
+  ✗ tcp-udp s1 AR missing: الفكرة: · مثال بالأرقام: · في الواقع: · AR worked digit  |  EN missing: The idea: · Worked example: · In real life: · EN worked digit
+  ✗ tcp-udp s2 AR unknown Latin: SYN | SYN-ACK | ESTABLISHED
+  ✗ tcp-udp s2 AR missing: الفكرة: · مثال بالأرقام: · في الواقع: · AR worked digit  |  EN missing: The idea: · Worked example: · In real life: · EN worked digit
+  ✗ tcp-udp s3 AR unknown Latin: seq
+  ✗ tcp-udp s3 AR missing: الفكرة: · مثال بالأرقام: · في الواقع: · AR worked digit  |  EN missing: The idea: · Worked example: · In real life: · EN worked digit
+  ✗ tcp-udp s4 AR missing: الفكرة: · مثال بالأرقام: · في الواقع: · AR worked digit  |  EN missing: The idea: · Worked example: · In real life: · EN worked digit
+  ✗ tcp-udp s5 AR missing: الفكرة: · مثال بالأرقام: · في الواقع: · AR worked digit  |  EN missing: The idea: · Worked example: · In real life: · EN worked digit
+  ✗ tcp-udp خطأ شائع on 0 AR / Common mistake on 0 EN steps (need ≥2)
+  ✗ tcp-udp s5 AR (last) missing سؤال سريع + الجواب
+  ✗ tcp-udp s5 EN (last) missing Quick check + Answer
+✓ ALLOW floor (may only grow)
+✓ selftest: an un-isolated stray English word is a token and fails ALLOW
+✓ selftest: a stray English word inside an isolate still fails ALLOW (no code-span exemption)
+✓ selftest: a bare MAC string is one token
+✓ selftest: an isolated code expression is one token
+✓ selftest: an underscore identifier is one token
+✓ every networking concept audited
+— summary
+fl27-net-teaching: 10 missing-field row(s) across 1 concept(s) — RED

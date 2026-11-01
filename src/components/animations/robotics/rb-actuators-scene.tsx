@@ -42,10 +42,10 @@ import {
   pwmHigh, servoHigh, stepperHigh, wheelAngle, pulseToAngleDeg,
   stepsToAngleDeg, STEP_DEG, SERVO_FRAME_MS, scopeSamples,
 } from "@/lib/actuators/signals";
-import { MobileRobotSide, makeView, q2, fmtLen } from "./rb-kit";
+import { MobileRobotSide, makeView, q2, fmtLen, WheelSpokes } from "./rb-kit";
 import {
   ACC, CYAN, GREEN, AMBER, VIOLET, INK3,
-  pol, fillTpl, fmtCount, fmtNum, clamp01, lerp, smooth, dutyRamp, omegaAt, spinAngle,
+  fillTpl, fmtCount, fmtNum, clamp01, lerp, smooth, dutyRamp, omegaAt, spinAngle,
 } from "./rb-actuators-scene-math";
 import {
   Leader, arrowHead, ScopeTrace, SCOPE_PAD_X, CutawayMotor, SpinWheel,
@@ -293,18 +293,8 @@ function StepChoose({ labels: L, stepT }: { labels: RbActuatorsLabels; stepT: nu
         <line key={x} x1={x} y1={434} x2={x} y2={440} stroke={INK3} strokeWidth={1.6} opacity={0.8} />
       ))}
       <MobileRobotSide view={R5} />
-      {/* spokes inside the kit's 0.035 m wheels, at the kit's axles */}
-      {[0.05, 0.14, 0.26, 0.35].map((m) => {
-        const cx = q2(R5.origin.x + m * R5.pxPerM);
-        return (
-          <g key={m} transform={`rotate(${q2(-wdeg)} ${cx} 430)`}>
-            {[0, 90, 180, 270].map((a) => {
-              const [sx, sy] = pol(cx, 430, 13, a);
-              return <line key={a} x1={cx} y1={430} x2={sx} y2={sy} stroke="var(--card)" strokeWidth={2.2} opacity={0.9} />;
-            })}
-          </g>
-        );
-      })}
+      {/* spokes inside the kit's 0.035 m wheels, at the kit's axles — the kit's WheelSpokes aug (LAW §8 / ORDERS 02:20) */}
+      <WheelSpokes view={R5} cy={430} r={13} wdeg={wdeg} strokeWidth={2.2} />
       <Chip x={215} y={470} label={L.jobDc} color={CYAN} fontSize={14} />
       <Leader x1={230} y1={456} x2={352} y2={444} />
       <Chip x={170} y={300} label={L.jobServo} color={AMBER} fontSize={14} />

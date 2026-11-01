@@ -88,6 +88,10 @@ const SMUGGLED = /<image\b|<use\b|<canvas\b|getContext\s*\(|dangerouslySetInnerH
  *     rb-kit/actuator-glyphs.tsx as ActMotorIcon (ACT as a prop; renamed per
  *     the WheelGlyph→NodeWheelIcon precedent); w5 messaged
  *     (msgs/20261101T0310Z-w8-to-w5.md). 4 → 3.
+ *   - rb-actuators-scene.tsx WheelSpokes: the kit-side aug API landed
+ *     (rb-kit/wheel-glyphs.tsx WheelSpokes — view + cy/r/strokeWidth props,
+ *     the kit's own pol + view math); scene composes it at the same axles.
+ *     Lead messaged with the rovers. 3 → 2.
  *
  * Retired 2026-10-30 per ORDERS 06:15 task 2 (owner gone or free — w8 did the
  * debt, list SHRANK 13 → 8, never grows):
@@ -101,7 +105,6 @@ const SMUGGLED = /<image\b|<use\b|<canvas\b|getContext\s*\(|dangerouslySetInnerH
  *     order (docs/team/msgs/20261030T0528Z-w8-to-w1.md / -w8-to-w5.md); their
  *     entries stay until they say otherwise. */
 const ALLOWED = [
-  { file: "src/components/animations/robotics/rb-actuators-scene.tsx", name: "WheelSpokes", anchor: "pol(cx, 430, 13, a)", reason: "raw spoke lines augmenting the KIT's wheels at the R5 view, pixel-tied to the kit axle positions — needs a kit-side aug API; lead/g2 debt", owner: "lead" },
   { file: "src/components/animations/robotics/rb-actuators-scene-mobile.tsx", name: "WheelSpokes", anchor: "spokes at the kit's axles", reason: "phone twin of the spoke augmentation — lead/g2 debt", owner: "lead" },
   { file: "src/components/animations/robotics/rb-vision-scene.tsx", name: "VisionArmPose", anchor: "Bearing x={BASE.x}", reason: "2R arm pose JSX depends on shared Bearing joint discs; kit cannot import shared — move needs Bearing in kit or a parametrised disc; owner g2 (rb-vision is done, next g2 round)", owner: "g2" },
 ];
@@ -132,7 +135,7 @@ for (const f of scanFiles) {
 
 // the ratchet itself: the ALLOWED list must not have grown past this committed size
 // (13 at birth a7516844 → 8 after the ORDERS 06:15 retire; shrink-only)
-strictEq("allowlist ratchet (shrink only)", ALLOWED.length, 3);
+strictEq("allowlist ratchet (shrink only)", ALLOWED.length, 2);
 
 // no ALLOWED entry may point at a file that no longer exists
 for (const a of ALLOWED) {

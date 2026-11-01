@@ -6,8 +6,9 @@
    fell under the 12 px law. Authored AT the phone width
    (viewBox 390×680): nothing authored under 16 u — the vt
    stage scale lands 16 u at ≈12.7 px @360 / ≈13.9 px @390
-   (the 17:25 fix lane). The room fitted to a 390×400 stage
-   band (kit fitView, 16 px pad, +6 px down for the hint lane), the step's readouts stacked
+   (the 17:25 fix lane). The room rides the ONE pinned MVIEW below
+   (walls y 83..287 — clear of the hint lane and of the HTML
+   narration card that overlays the svg from y ≈ 296), the step's readouts stacked
    BELOW the map (chip lane y ≈ 372 + panel 446..636) — the
    rb-ik D4l stacked-card architecture: same kit, same scenario,
    same beat-for-beat story, phone-shaped. One importer:
@@ -20,7 +21,7 @@ import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { Lbl, Chip, Note } from "../shared";
 import type { RbLocalizationLabels } from "./rb-localization-scene-labels";
-import { MobileRobotGlyph, Room, Landmark, arDigits, fitView, makeView, fmtLen, q2, type View } from "./rb-kit";
+import { MobileRobotGlyph, Room, Landmark, arDigits, makeView, fmtLen, q2, type View } from "./rb-kit";
 import { weightedEstimate } from "@/lib/localization/particle-filter";
 import { buildGuidedRun, buildRepeatRun, WALLS, LANDMARKS } from "@/lib/localization/scenario";
 import {
@@ -32,14 +33,18 @@ import {
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 /* ---------- the ONE mobile world→screen map (R4) ----------
-   Same bounds as the desktop VIEW, fitted to 390×400 with a
-   16 px pad: pxPerM = 40.68, origin (32.28, 322.04) — the walls
-   land at x 32..358, y 78..322 and the hatches stay inside. */
-const MVIEW_BASE: View = fitView({ minX: -0.4, minY: -0.4, maxX: 8.4, maxY: 6.4 }, 390, 400, 16);
-/* +6 px down: the 16-u hint block ends at 74.4 — the shifted walls (84)
-   and their hatches (≈77) clear it (the fit centres the room, so the
-   whole world moves through the ONE map) */
-const MVIEW: View = makeView({ x: MVIEW_BASE.origin.x, y: MVIEW_BASE.origin.y + 6 }, MVIEW_BASE.pxPerM);
+   GAP-2 (FL29 §11 @390): the page's HTML narration card overlays this
+   svg from viewBox y ≈ 296 (measured on the live 390 page: card top
+   442 px on the 0.872-scaled 340×593 stage — the same geometry on
+   rb-kinematics, whose content is authored to fit above it). The old
+   width-bound fitView left the walls at y 84..328, so the card covered
+   the room's bottom edge, beacons ١/٢ and half the «؟» chip, and the
+   s3 down-rays ran off the frame. One map, pinned by hand: pxPerM 34
+   puts the walls at y 83..287 (hatches ≈76/294) — clear of the hint
+   lane (bottom 70.4) and of the card (296) — centred on 390. Every
+   drawn element (ticks, trails, robot, chips, rays) still routes
+   through this ONE view, so nothing else moves. */
+const MVIEW: View = makeView({ x: 195 - 4 * 34, y: 287 }, 34);
 
 /* ---------- the shared run (memoized inside scenario — one build) ----------
    Mirrors of the desktop scene's module constants: one story, two

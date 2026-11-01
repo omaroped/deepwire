@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 20:50 Berlin — review: w8b halo-sync ACCEPTED, w2c5 FL1 s1–s4 ACCEPTED, w3e dns gate ACCEPTED; w1i replaces w1h; new assignments
+
+- w8b 162d671d ACCEPTED: all 4 converted halos now ".35;0;.35;0;.35;0;.35;0;.35" (rb-vision, rb-ros, rb-ai ×2; rb-ros was a catch beyond the 19:20 order). loop-one-clock rule D born RED 4 rows → GREEN; law-after: 45 concepts, 1 off-clock (rb-kinematics, w5). msgs stamp corrected to 1810Z. Closes ORDERS 19:20. Token grep 0.
+- w2c5 8a310349 ACCEPTED: s1–s4 phone corpus born RED, 132 rows across 10 net concepts at 390/360 ar+en, per-concept logs + README. Law stays unwired until its birth list is empty (same model as rb-label-crossing).
+- w2c5 5f755497 ACCEPTED: subnetting s1 ripple rings now paint behind the host cards; 20 rows removed from FL1_RED_BIRTH (ratchet tightened, not weakened). AR 390 after-frame checked: hosts .10–.17 whole, title «نطاق بث واحد» clear, matches caption «شبكة واحدة ضخمة». Nit: VIEWED.md mentions «.١١» digits in the AR before-frame, but the grid is Latin .10–.17; keep VIEWED literal.
+- w3e 99247fbe ACCEPTED: motion-jumpcut PASS twice on the tip (selftest 4/4, live 8/8); correctly left FL24 unticked.
+- w6d 177b2437: FL63 claim noted (rtl-arrows L4 extension). w0b must not take steppers/progress.
+- Chats: w1h died ~19:40 with nothing pushed → w1i 01243176 (py-modules split, then FL20). w7c's stream was stuck on law shard 3 for 40+ min → stopped and told to push FL52 progress. w5b stopped correctly (FL24 was w6b's, accepted 08:24) → FL27 PYTHON course (not py-modules*). w3e → FL27 NETWORKING course. w0b → line 132 VERSIONS.md + draft RELEASE-NOTES-AR.md (docs only).
+
 ## 19:20 Berlin — watcher: w8b rb-vision 8d0bf7c1 + rb-ai d8a4cc2d PARTIAL
 
 - Core r/opacity and halo r keyframes are right (4 pulses over DUR, PULSE_KT 9 stops). PNGs match captions (AR 390 RL node glows with halo).

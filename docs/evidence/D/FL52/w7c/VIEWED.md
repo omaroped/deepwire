@@ -37,3 +37,20 @@ portrait-authored scene compositions scroll at full scale INSIDE the
 bounded frame (law rows carry debtTallComp) — the frame itself, the
 narration and the controls always fit; the unit is never shrunk below
 the 12 px / 44 px floors to force a fit.
+
+## fit-r2 (Director IM 22:00 redraw queue — landscape class) — 8/8 READ
+
+Build pair: before = the 22fdbe8b standalone (3457, 12.5rem narration share); after = the same tip + the 9.5rem 740-class share (3458). Both 360×740, deviceScaleFactor 2.
+
+| frame | read |
+|---|---|
+| before/dns-360-ar.png | stage frame ≈136 px — caption header + resolver row only; the referral arrow and TLD server sit below the internal scroll line; narration ≈7 lines |
+| after/dns-360-ar.png | FULL composition: caption + resolver + referral arrow + TLD server all inside the frame, no scroll; narration 3 full lines + a clipped 4th (floor ≥3 held); dock + FABs clean ✓ |
+| before/dns-360-en.png | stage shows the 5-line EN caption header only; scene fully below the scroll line; narration 7 lines |
+| after/dns-360-en.png | caption + Resolver row + referral arrow visible whole; narration 3 full lines + clipped 4th ✓ |
+| before/rb-slam-360-ar.png | SLAM map cut at the believed-trail line — walls and trajectory below the scroll line; narration 7 lines |
+| after/rb-slam-360-ar.png | FULL occupancy grid: walls, believed loop (orange), true trail (green dashes), robot edge — no scroll; narration 3 full lines + clipped 4th ✓ |
+| before/rb-slam-360-en.png | map top sliver only; narration 6 lines |
+| after/rb-slam-360-en.png | full map as in AR; narration 3 full lines + clipped 4th ✓ |
+
+The narration share moved from 12.5rem to 9.5rem ONLY at 740-class heights (max-height 799.98px inside the phone-fit block) — the landscape law's one-line-lower rule; 844-class keeps the 4-line floor. No scene file touched; no floor shrunk (the law's F3 ≥3-line floor and the 12 px/44 px floors are unchanged and enforced).

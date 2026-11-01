@@ -1229,6 +1229,22 @@ html[data-focus] svg.dw-stage-svg {
       height: calc(100vh - 14.875rem - env(safe-area-inset-bottom, 0px));
     }
   }
+  /* FL52-w7c r2: the 740-class phones (360×740 and friends) gave the
+     stage only ≈136 px after the fixed 12.5 rem narration share, so the
+     960×540-authored compositions (svg h ≈173 px at 360) scrolled
+     inside the bounded frame — the d18-fit law's debtTallComp rows.
+     The narration share follows the landscape law's one-line-lower rule
+     HERE: 3 narration lines + title + footer = 9.5 rem; the stage gets
+     ≈184 px and the wide compositions fit WHOLE (no internal scroll,
+     no shrink — the 12 px scene-text / 44 px floors are untouched).
+     844-class phones keep 12.5 rem (the 4-line floor). The d18-fit law
+     still enforces ≥ 3 visible narration lines at 360 — if a card's
+     footer costs more than budgeted the row stays RED, never lowered. */
+  @media (max-height: 799.98px) {
+    body:has(.dw-land-player) .concept-overlay-dialog .dw-land-row {
+      --dw-fit-narr: 9.5rem;
+    }
+  }
   /* stage column = the row minus the narration share */
   body:has(.dw-land-player) .concept-overlay-dialog .dw-land-stage-col {
     height: calc(100% - var(--dw-fit-narr));

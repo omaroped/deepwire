@@ -31,7 +31,7 @@ lang key). EN steps file byte-untouched; desktop scenes untouched.
 Probes are live DOM measurements (shots-audit-*.jsonl); dsf 2,
 reducedMotion=reduce (END-state stills), terms pre-seeded, fonts awaited.
 
-### before/ (15 frames — pre-fix tree rebuilt from stashed src)
+### before/ (8 frames — pre-fix tree rebuilt from stashed src)
 
 - before-390-ar-s1 — DEFECT VISIBLE: «الشبكة الداخلية» zone + its 3 devices
   LEFT (cx 89.4), «الإنترنت» cloud RIGHT (cx 307.7); «بوابة واحدة» chip +
@@ -55,7 +55,7 @@ reducedMotion=reduce (END-state stills), terms pre-seeded, fonts awaited.
 - before-390-en-s1 / before-360-en-s1 — EN phone: "the internal network"
   LEFT, "the internet" RIGHT — the LTR reference that must not move.
 
-### after/ (15 frames — the fix tree)
+### after/ (8 frames — the fix tree)
 
 - after-390-ar-s1 — FIXED: «الشبكة الداخلية» zone RIGHT (rect x=620 w=320,
   firewall-scene-mobile-steps-ar.tsx:73; label :74), devices 860/860/720
@@ -93,4 +93,4 @@ reducedMotion=reduce (END-state stills), terms pre-seeded, fonts awaited.
   4 rows (net truth s5 addendum) were fixed by w2c4 earlier; my diff changes
   only the AR phone composition, and the pin's own render is the law's.
 
-MD5SUMS: MD5SUMS-firewall.txt (30 frames + 2 audit jsonl).
+MD5SUMS: MD5SUMS-firewall.txt (16 PNG frames + 2 audit jsonl + the 390 label-crossing run log).

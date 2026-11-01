@@ -1,0 +1,123 @@
+# RB3-w5 / w8-ask — rb-sta.test.mjs BORN RED on tip 3461cefa (2026-11-01T0600Z)
+# w8's msg 20261101T0330Z: the OWNED regex \b(NAME)\s*=[^=] false-positives on the JSX prop pass-through
+#   <ActMotorIcon ACT={ACT} spinAt={BEAT.spinAt} /> (scene-steps L86, w8's verbatim 8397a97b move)
+#
+✓ three phases, in run order (see, think, act)
+✓ three edges: sense→think, think→act, feedback act→see
+✓ each edge leaves its phase in run order (the ring walks PHASES)
+✓ nextPhase walks the cycle and CLOSES it (act → see, no terminal phase)
+✓ the phase ids are the loop's own words (see/think/act — no synonyms)
+✓ the nodes pop in cycle order (see → think → act)
+✓ the forward arrows draw in cycle order (s2t → t2a → a2e)
+✓ edge "s2t": its head pops inside its draw window (1 ∈ [0.6, 1.05])
+✓ edge "t2a": its head pops inside its draw window (2 ∈ [1.6, 2.0500000000000003])
+✓ edge "a2e": its head pops inside its draw window (3.85 ∈ [3.4, 3.9])
+✓ the perception dot departs as the sense arrow lands (dot.at == s2t.headAt)
+✓ think decides after the dot departs, the chip departs after the command arrow's head
+✓ the command chip lands as the motor spins (|3.25 − 3.2| ≤ 0.05)
+✓ the feedback verdict pops exactly when the return arrow completes (the cycle closes in time)
+✓ every phase reachable from "see" through the edges
+✓ phase "see" has 1 outgoing edge(s) (none dead)
+✓ phase "think" has 1 outgoing edge(s) (none dead)
+✓ phase "act" has 1 outgoing edge(s) (none dead)
+✓ the 3-step walk returns to see (see → think → act → see) — the cycle closes
+✓ every edge lands on a reachable phase
+✓ the chassis is the rb-kit 0.40 × 0.30 m box
+✓ blind corridor pinned: 6.6 × 2.7 m
+✓ corridor bounds are the floor (0..w, 0..h)
+✓ programmed lane pinned: y 0.5, x 0.55..6.15 + label anchor (1.85, 0.72)
+✓ box on the lane pinned: x 3.7..4.2, y 0.4..0.75
+✓ the box sits on the programmed lane (straddles DRIVE_Y)
+✓ drive pinned: start 2.25, hit 3.05, recoil 0.07
+✓ drive metre waypoints pinned (start → hit → recoil → hit)
+✓ blind keyframe times pinned [0, 0.72, 0.86, 1]
+✓ the glyph pose the drive replays through is the hit pose (3.05, 0.5, east)
+✓ slam gap is the module's worked number: front edge 0.45 m short of the box
+✓ the slam gap recomputes from the module's own numbers (front edge = centre + half length)
+✓ the impact fan carries the hit inside the gap (strokes between front edge 3.25 and box face 3.7, the cross floating above the box)
+✓ blindPose is deterministic (two calls, same u, deep-equal)
+✓ the blind drive is continuous (max consecutive jump 0.0100 m ≤ 0.05 over 400 samples — no teleports; the q2 grid rounds the 2.8 mm/sample motion)
+✓ all 401 blind poses stay inside the corridor bounds
+✓ the confident blind never passes the box (front edge < 3.7 in all 401 samples — the slam lands short, the marks carry the hit)
+✓ the confident blind never steers (th ≡ 0, y ≡ DRIVE_Y — the programmed repeat)
+✓ the drive starts at the lane start and ends recovered at the hit
+✓ the recoil rides the module's waypoints (holds the hit at u 0.72, bottoms at hit − recoil 2.98, post-hit min x 2.98 within the recoil span)
+✓ converge floor pinned: 5.6 × 2.7 m + 0.2 m margin bounds
+✓ desired path pinned (from, c1, c2, to, sag)
+✓ sag shape pinned (controls pull by inset × 1.4/2.6 · 0.8/1.8)
+✓ error decay + danger threshold pinned (rate 1.15, danger 0.4)
+✓ path label anchors pinned (desired 4.3, 2.2 · actual 0.75, 0.15)
+✓ convergeErr(0) == 1 (full error at step start)
+✓ convergeErr(1) == 0 (the correction lands exactly at the step end)
+✓ convergeErr(0.37) == 0.57 (the q2'd decay value)
+✓ the error decays monotonically and hits 0 from t = 1/1.15 on (stays closed)
+✓ at err = 0 the actual path's controls ARE the desired path's (the loop closed)
+✓ at err = 1 the controls sag by the module's worked inset (0.29 × shape)
+✓ convergePose is deterministic (two calls, same t, deep-equal)
+✓ the converging ride is continuous (max consecutive jump 0.0283 m ≤ 0.05 over 400 samples — the q2 grid + the err quantum move the controls sub-centimetre)
+✓ the steering is smooth (max heading step over the 0.02-stride sweep 0.110 rad ≤ 0.15 — no flips or spins; the sagged curve's real opening turn is ~0.1 rad per stride)
+✓ all 401 converge poses stay inside CONVERGE_BOUNDS with finite headings
+✓ the rover lands exactly on the desired path's end (5.1, 1.9) as the error hits 0
+✓ the rover starts at the path's from corner
+✓ trio platform pinned: 5.2 × 2.76 m (the 100 px/m height-bound fit)
+✓ trio poses pinned (vacuum 0.1, rover 2.7 at y 0.92, both east)
+✓ the two bodies sit 2.6 m apart — footprints (0.4 × 0.3 m) never overlap
+✓ both bodies sit inside the platform bounds
+✓ arm envelope + q + links pinned
+✓ the arm's reach (0.9 m) fits its 0.95 m envelope
+✓ arm q1 sits inside the rb-kit floor-mount limit [0, π]
+✓ the Hz ladder pinned (5 Hz / 50 Hz / 8 kHz)
+✓ the tick density rises with the loop rate (10 < 26 < 64)
+✓ sta loop: every ALbl size ≥ 18 u (worst 18; 4 labels → ≥ 12.7 px rendered at 390 — PRODUCT §2)
+✓ sta loop: the see label rides clear of the glow ring's r-24 beat (label y ≤ EYE.y − 34, bbox bottom ≤ glow top)
+✓ ring nodes pinned (see 240,76 · think 372,196 · act 108,196)
+✓ the ring path is the closed see→think→act→see triangle
+✓ ARRIVAL is the q2 of the exact perimeter fractions (think 0.29 vs true 0.2874, act 0.71 vs true 0.7126)
+✓ each ARRIVAL lands the dot ON its node (independent recompute, ≤ 1e-6 px)
+✓ L4 seam continuity: ringAt(0) ≡ ringAt(1) ≡ the see node ({"x":240,"y":76})
+✓ the signal dot is continuous (max jump 0.870 px ≤ 2 over 720 samples — the perimeter pace)
+✓ loopRingAt is deterministic (two calls, same u, deep-equal)
+✓ the rotor lap tiles the loop exactly (9 s % 2.25 s = 0, 4 laps, 360°/rev closes at the wrap)
+✓ all 698 module floats (constants + 41-sample pose/ring outputs) pass q2 — v·100 integral within 1e-6
+✓ the scene imports its geometry from @/lib/sta/sta (the ONE pure module)
+✓ the kit imports its anchors + bounds from @/lib/sta/sta
+✓ the loop imports its ring + arrival fractions + rotor lap from @/lib/sta/sta
+✓ the scene runs the module's beat clock (BEAT.) and its metre functions (convergePose/convergeErr/convergeControls)
+✓ the scene draws the module's worlds (BLIND_X/BLIND_TIMES/LANE/IMPACT/CLOCK_ROWS/TRIO_POSES/ARM_Q/ARM_LINKS)
+✓ the loop draws the module's ring (LOOP_RING_D path, LOOP_NODES anchors, ARRIVAL glow windows, ROTOR_LAP_S spin)
+✓ the loop's node glow windows start at the module's arrivals (see at 0, think/act at arrival − 0.03)
+✗ the scene hand-places NO module constants (1 owned-constant assignments in live code) — got false, want true
+✓ the kit hand-places NO module constants (0 owned-constant assignments in live code)
+✓ no hand-placed metre numbers in the scene's live code (clean)
+✓ no hand-placed metre numbers in the kit's live code (clean)
+✓ the scene derives ZERO views itself (fitView lives in its kit pair, the d13 law)
+✓ the kit derives its views via fitView exactly twice (fitBand + the arm card)
+✓ the scene's robots still come from ./rb-kit through the kit's derived views
+✓ the kit still owns only non-robot glyphs (the D13 kit rule holds — no MobileRobotGlyph/ArmGlyph defined here)
+✓ the scene keeps its five steps (step === 0..4)
+✓ the scene keeps its exported name (RbSeeThinkActScene — the registry contract)
+✓ the scene label contract keeps its 30 keys (lang joined: the tree knows its own language — L6, the ai/sensors pattern)
+✓ AR and EN carry the same label keys (bilingual parity)
+✓ the loop keeps its four text keys, AR and EN (see/think/act/theLoopNever)
+✓ the loop keeps its pre-D13 legacy clock: const DUR == 9
+✓ hygiene: /drone/i → 0 matches across sta module + scene + kit + labels + loop + texts [src/lib/sta/sta.ts (0), src/components/animations/robotics/rb-see-think-act-scene.tsx (0), src/components/animations/robotics/rb-see-think-act-kit.tsx (0), src/components/animations/robotics/rb-see-think-act-labels.ts (0), src/components/animations/ambient/robotics/rb-see-think-act-loop.tsx (0), src/components/animations/ambient/robotics/rb-see-think-act-loop-texts.ts (0)]
+✓ the phone composition file(s) exist
+✓ every numeric in-svg text size ≥ 34 u (worst 38; 10 sized texts → ≥ 13.4 px rendered at 390)
+✓ every HTML panel font ≥ 12 CSS px (worst 12; 2 classes)
+✓ s2 strike-zone rover ≥ 24 px rendered (38.8 px)
+✓ s2 strike-zone box ≥ 24 px rendered (33.9 px tall)
+✓ s3 converge rover ≥ 24 px rendered (25.6 px)
+✓ s5 trio rover ≥ 24 px rendered (27.5 px)
+✓ s1 re-centres each module-coord glyph on its ring (no absolute translate inside the node group)
+✓ s1 re-centred glyphs stay inside the stage (node 480 ± 66 u ⊂ 0..960)
+✓ s1 ar feedback splits on " — " into 2 plate-sized lines (15+8 chars ≤ 16 each)
+✓ s1 en feedback splits on " — " into 2 plate-sized lines (8+16 chars ≤ 16 each)
+✓ s1 feedback plate left of the return bow, 84 u clear of the act ring (right edge 338 < ring left 422)
+✓ s4 clock labels anchor middle at x 180 (the end-anchored x 140 clipped)
+✓ s5 vacuum row +88 clears its body by ≥ 8 px rendered (8.4 px)
+✓ s5 rover row +115 clears the arm's ground hatch by ≥ 8 px rendered (8.3 px) — the AR string spans x 480..714, the ground line starts x 667
+✓ s5 cobot row +124 under the ground line, the three rows pairwise disjoint (cobot centred on the arm's base joint x)
+✓ s5 cobot row stays inside the stage (bottom ≤ 538.5 u)
+✓ s5 arm hides its joint badges on the phone (even the lead's 16 u renders 5.6 px at the 0.352 stage scale — a textsize violation)
+✓ the desktop scene carries the useNarrowViewport(640) phone switch
+# exit=1

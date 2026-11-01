@@ -1,0 +1,4 @@
+# regex controls (run: node, 2026-11-01T0600Z)
+# caught (want true): const ACT = [...]; | let BEAT = {...}; | statement-start ACT = moduleValue;
+# skipped (want false): <ActMotorIcon ACT={ACT} spinAt={BEAT.spinAt} /> | export const STA = { ACT, BEAT }; | ACT === 3 | const REACT = 1; | if (x) ACT = 5;
+# result: 8/8 — the declaration-anchored scan catches every real hand-placed constant and skips prop pass-throughs

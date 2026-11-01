@@ -376,10 +376,19 @@ ok(`the tick density rises with the loop rate (${CLOCK_ROWS.map((r) => r.ticks).
   ok("the loop's node glow windows start at the module's arrivals (see at 0, think/act at arrival − 0.03)",
     /pulseAnim\(ARRIVAL\.see,/.test(loop) && /pulseAnim\(ARRIVAL\.think - 0\.03,/.test(loop) && /pulseAnim\(ARRIVAL\.act - 0\.03,/.test(loop));
   const OWNED = "CORRIDOR|CONVERGE|DRIVE_Y|DRIVE|OBSTACLE|BLIND_POSE|BLIND_X|BLIND_TIMES|LANE|IMPACT|SLAM_GAP|CONVERGE_PATH|CONVERGE_LBL|SAG_SHAPE|ERR_RATE|ERR_DANGER|TRIO_BOUNDS|TRIO_POSES|ARM_ENVELOPE|ARM_Q|ARM_LINKS|CLOCK_ROWS|BEAT|EYE|THINK|ACT|S2T|T2A|A2E|LOOP_NODES|ARRIVAL|ROTOR_LAP_S|HALF_LEN|HALF_W|CHASSIS";
-  const handScene = scene.match(new RegExp(`\\b(?:${OWNED})\\s*=[^=]`, "g")) ?? [];
-  const handKit = kit.match(new RegExp(`\\b(?:${OWNED})\\s*=[^=]`, "g")) ?? [];
-  ok(`the scene hand-places NO module constants (${handScene.length} owned-constant assignments in live code)`, handScene.length === 0);
-  ok(`the kit hand-places NO module constants (${handKit.length} owned-constant assignments in live code)`, handKit.length === 0);
+  /* OWNED scan anchored to DECLARATIONS (RB3-w5, w8's msg 20261101T0330Z
+     option a): the old any-`NAME =` token regex false-positived on the JSX
+     prop pass-through <ActMotorIcon ACT={ACT} spinAt={BEAT.spinAt} />
+     (w8's verbatim 8397a97b move — the prop SPELLS like an OWNED name but
+     hand-places nothing). The law's intent is unchanged: the scene/kit must
+     not DECLARE or statement-assign the shared module's constants —
+     `const NAME =` anywhere, or a statement-start `NAME =` reassignment.
+     rb-sta-kit's verbatim pins (checks d/e) are untouched. */
+  const OWNED_DECL = new RegExp(`(?:\\b(?:const|let|var)\\s+(?:${OWNED})\\s*=[^=])|(?:^[ \\t]*(?:${OWNED})\\s*=[^=])`, "gm");
+  const handScene = scene.match(OWNED_DECL) ?? [];
+  const handKit = kit.match(OWNED_DECL) ?? [];
+  ok(`the scene hand-places NO module constants (${handScene.length} owned-constant declarations in live code)`, handScene.length === 0);
+  ok(`the kit hand-places NO module constants (${handKit.length} owned-constant declarations in live code)`, handKit.length === 0);
   const METRE_LITERALS = ["6.15", "3.52", "3.57", "3.62", "3.95", "0.135", "1.31",
     "2.76", "6.6", "5.6", "0.92", "2.98", "3.05", "0.07", "2.25"];
   const litScene = METRE_LITERALS.filter((l) => new RegExp(`\\b${l.replace(".", "\\.")}\\b`).test(scene));

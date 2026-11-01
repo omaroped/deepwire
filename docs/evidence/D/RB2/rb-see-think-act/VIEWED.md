@@ -6,7 +6,7 @@ Shots: full viewport (the Director's framing law), ?step=0 deep link, 7 s settle
 present and settled in every frame). BEFORE = 9767a5f9 (pre-move: ActMotorGlyph defined in
 rb-see-think-act-kit.tsx), served by the isolated worktree /tmp/w5-red on :3211. AFTER = 62c4f784
 (w8's 8397a97b: ActMotorIcon from rb-kit/actuator-glyphs.tsx, ACT as prop), served by :3210.
-Probe: scripts/rb2-probe.mjs (+ scripts/rb2-one-en390.mjs for the last frame).
+Probe: scripts/rb2-evidence.mjs (folded per ORDERS Nov 1 04:20 from rb2-probe.mjs + rb2-one-en390.mjs — same flow, logic unchanged).
 
 ## The Director's named pair
 - after/rb-sta-s1-AR-390-after.png ←→ before/rb-sta-s1-ar-390-before.png — VIEWED. The mobile vertical

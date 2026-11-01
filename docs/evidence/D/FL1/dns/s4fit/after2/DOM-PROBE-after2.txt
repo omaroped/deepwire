@@ -1,0 +1,274 @@
+# the s4 phone-fit DOM probe — scripts/w3c-dns-s4fit-probe.mjs on the pushed tree 56b1532f
+# proves the lifted geometry renders at the pinned unit coordinates at 390/360, and measures the sticky dw-scene-cap band over it (w0b's systemic lane, disclosed per frame in VIEWED)
+
+=== DW_LANG=ar DW_W=390 ===
+{
+ "svgRect": {
+  "top": 256.1875,
+  "bottom": 446.3125,
+  "height": 190.125,
+  "width": 338,
+  "scale": 0.35208333333333336
+ },
+ "items": [
+  {
+   "name": "a-record-card-rect",
+   "unitY": 22,
+   "top": 264,
+   "bottom": 285,
+   "h": 21
+  },
+  {
+   "name": "return-dash-0",
+   "unitY": 120,
+   "top": 298,
+   "bottom": 298,
+   "h": 0
+  },
+  {
+   "name": "return-dash-1",
+   "unitY": 404,
+   "top": 398,
+   "bottom": 398,
+   "h": 0
+  },
+  {
+   "name": "return-dash-2",
+   "unitY": 404,
+   "top": 398,
+   "bottom": 398,
+   "h": 0
+  },
+  {
+   "name": "ip-chip-0",
+   "unitY": 232,
+   "top": 338,
+   "bottom": 383,
+   "h": 45
+  },
+  {
+   "name": "ip-chip-1",
+   "unitY": 375,
+   "top": 388,
+   "bottom": 408,
+   "h": 20
+  },
+  {
+   "name": "ip-chip-2",
+   "unitY": 375,
+   "top": 388,
+   "bottom": 408,
+   "h": 20
+  }
+ ],
+ "panel": {
+  "top": 333,
+  "bottom": 423,
+  "position": "sticky"
+ },
+ "cap": null
+}
+
+=== DW_LANG=en DW_W=390 ===
+{
+ "svgRect": {
+  "top": 271,
+  "bottom": 461.125,
+  "height": 190.125,
+  "width": 338,
+  "scale": 0.35208333333333336
+ },
+ "items": [
+  {
+   "name": "a-record-card-rect",
+   "unitY": 22,
+   "top": 279,
+   "bottom": 300,
+   "h": 21
+  },
+  {
+   "name": "return-dash-0",
+   "unitY": 120,
+   "top": 313,
+   "bottom": 313,
+   "h": 0
+  },
+  {
+   "name": "return-dash-1",
+   "unitY": 404,
+   "top": 413,
+   "bottom": 413,
+   "h": 0
+  },
+  {
+   "name": "return-dash-2",
+   "unitY": 404,
+   "top": 413,
+   "bottom": 413,
+   "h": 0
+  },
+  {
+   "name": "ip-chip-0",
+   "unitY": 232,
+   "top": 353,
+   "bottom": 398,
+   "h": 45
+  },
+  {
+   "name": "ip-chip-1",
+   "unitY": 375,
+   "top": 403,
+   "bottom": 423,
+   "h": 20
+  },
+  {
+   "name": "ip-chip-2",
+   "unitY": 375,
+   "top": 403,
+   "bottom": 423,
+   "h": 20
+  }
+ ],
+ "panel": {
+  "top": 323,
+  "bottom": 423,
+  "position": "sticky"
+ },
+ "cap": null
+}
+
+=== DW_LANG=ar DW_W=360 ===
+{
+ "svgRect": {
+  "top": 281.78125,
+  "bottom": 455.03125,
+  "height": 173.25,
+  "width": 308,
+  "scale": 0.32083333333333336
+ },
+ "items": [
+  {
+   "name": "a-record-card-rect",
+   "unitY": 22,
+   "top": 289,
+   "bottom": 308,
+   "h": 19
+  },
+  {
+   "name": "return-dash-0",
+   "unitY": 120,
+   "top": 320,
+   "bottom": 320,
+   "h": 0
+  },
+  {
+   "name": "return-dash-1",
+   "unitY": 404,
+   "top": 411,
+   "bottom": 411,
+   "h": 0
+  },
+  {
+   "name": "return-dash-2",
+   "unitY": 404,
+   "top": 411,
+   "bottom": 411,
+   "h": 0
+  },
+  {
+   "name": "ip-chip-0",
+   "unitY": 232,
+   "top": 356,
+   "bottom": 397,
+   "h": 41
+  },
+  {
+   "name": "ip-chip-1",
+   "unitY": 376,
+   "top": 402,
+   "bottom": 420,
+   "h": 18
+  },
+  {
+   "name": "ip-chip-2",
+   "unitY": 376,
+   "top": 402,
+   "bottom": 420,
+   "h": 18
+  }
+ ],
+ "panel": {
+  "top": 282,
+  "bottom": 346,
+  "position": "sticky"
+ },
+ "cap": null
+}
+
+=== DW_LANG=en DW_W=360 ===
+{
+ "svgRect": {
+  "top": 315,
+  "bottom": 488.25,
+  "height": 173.25,
+  "width": 308,
+  "scale": 0.32083333333333336
+ },
+ "items": [
+  {
+   "name": "a-record-card-rect",
+   "unitY": 22,
+   "top": 322,
+   "bottom": 341,
+   "h": 19
+  },
+  {
+   "name": "return-dash-0",
+   "unitY": 120,
+   "top": 354,
+   "bottom": 354,
+   "h": 0
+  },
+  {
+   "name": "return-dash-1",
+   "unitY": 404,
+   "top": 445,
+   "bottom": 445,
+   "h": 0
+  },
+  {
+   "name": "return-dash-2",
+   "unitY": 404,
+   "top": 445,
+   "bottom": 445,
+   "h": 0
+  },
+  {
+   "name": "ip-chip-0",
+   "unitY": 232,
+   "top": 389,
+   "bottom": 431,
+   "h": 41
+  },
+  {
+   "name": "ip-chip-1",
+   "unitY": 376,
+   "top": 436,
+   "bottom": 454,
+   "h": 18
+  },
+  {
+   "name": "ip-chip-2",
+   "unitY": 376,
+   "top": 436,
+   "bottom": 454,
+   "h": 18
+  }
+ ],
+ "panel": {
+  "top": 315,
+  "bottom": 379,
+  "position": "sticky"
+ },
+ "cap": null
+}

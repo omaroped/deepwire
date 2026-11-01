@@ -264,3 +264,49 @@ which is why the gates stayed green while the pixels were wrong.
 - Phone surfaces: not re-shot — the fix is one desktop-file literal; the phone composition
   renders its own MStepSpeed whose hint rides MHint (the panel row, not stage-bottom geometry),
   so the plate class cannot fire there; the 390/360 phone frames accepted at 08:18 stand.
+### dns s4 fit round 2 — the recovered src+test + the missed resolver parity, re-shot FROM THE PUSHED HASH (w3c, ORDERS 09:18)
+
+Pushed hash: **56b1532f** (dev tip at shoot time; the chain cfd3a149 polish + dfb445cf the
+recovered s4 src+test + 56b1532f the resolver parity). Production standalone build of that
+hash on 127.0.0.1:3210; shooter scripts/w3c-dns-s4fit-shots.mjs (w3b's capture contract).
+Everything below opened at 100 %. s4 caption (dns-labels.ts): AR «الخادم المرجعي هو المالك
+الرسمي للسجل — إجابته نهائية» / EN "The authoritative server owns the record — its answer is
+final"; step title AR «الجواب المرجعي» / EN "The authoritative answer".
+
+The law, red → green (s4fit/law/): law-red-before.txt — the recovered pins (404/396/412) vs
+the pre-fix scene: 3 FAILURES exit 1, all at the s4 pinned rows; law-red-stale-pins.txt — the
+stale 470 pins vs the fixed scene: 3 FAILURES exit 1 (the pins must move WITH the fix, either
+direction is red); law-green-after.txt — the fixed tree: PASS exit 0. The 02fab50e rejection's
+byte-identity is independently re-confirmed in MD5SUMS-vs-rejected.txt: before==after for
+ar-360, en-390 AND en-360 (a third identical pair beyond the two the Director named).
+
+- after2/fl1-dns-s4-ar-after2-1440.png — matches the caption: the A-record card («سجل نوع A /
+  example.com → 93.184.216.34») rides the authoritative server, the return pill
+  «93.184.216.34» rides the broken dashed cyan return toward the resolver, the check marks the
+  verdict. THE PARITY VISIBLE: «المحلّل (Resolver)» and «الخادم المرجعي» render the same size
+  (both device labels 21 u — the 08:18 "about twice the size" is gone).
+- after2/fl1-dns-s4-en-after2-1440.png — same truth in EN: "Resolver" = "Authoritative
+  server" in size, card + return pill + check on the stage, caption whole under it.
+- after2/fl1-dns-s4-{ar,en}-zoom-band-after2-1440.png — the band zoom (unit 170..520): equal
+  labels, the card's two rows, the segments stopping 16 u clear of the pill, arrowhead outside.
+- after2/fl1-dns-s4-ar-after2-390.png — the stage shows the query pill «example.com ؟», the
+  flowing wire, both devices and their lifted labels; the sticky dw-scene-cap caption band
+  (w0b's systemic F6 lane — the 09:18 disclosure stands, routed to w0b) covers the stage's
+  lower band and carries the caption text + the record row (the value line continues in the
+  card's internal scroller). THE LIFT IS DOM-PROVEN on this exact tree (after2/DOM-PROBE-
+  after2.txt): the A-record card group at unit 232..360, the return pill at unit 376..432, the
+  dashed return segments at unit 404 — the pins' coordinates, rendering under the card.
+- after2/fl1-dns-s4-en-after2-390.png — same read in EN (caption "The authoritative server
+  owns the record — its answer is final" readable in the sticky band; the record mapping row
+  rides it; the SVG's card + pill under it at the same pinned units).
+- after2/fl1-dns-s4-ar-after2-360.png — the 08:18 360 finding persists AT REST in the sticky
+  era: the stage's visible band shows the DWG header + scene title + the sticky caption band
+  (the authHint readable); the drawing (with the lifted card + pill at their pinned units,
+  DOM-proven) sits in the section's internal scroll band — w0b's card-over-scene law is the
+  owed fix; the geometry side of my lane is done and pinned.
+- after2/fl1-dns-s4-en-after2-360.png — same rest-state truth in EN (the wrapped title
+  consumes the stage band; the teaching panel below carries the full s4 prose).
+- after2/MD5SUMS-after2.txt (12 files), after2/SHOT-LOG-after2.txt (the hash + per-file log),
+  after2/DOM-PROBE-after2.txt (the 4 phone combos × measured rects).
+- after2/MD5SUMS-vs-rejected.txt — after2 vs the rejected round: all 6 full frames distinct
+  from BOTH s4fit/before/ and s4fit/after/ (no byte-identical pair this time).

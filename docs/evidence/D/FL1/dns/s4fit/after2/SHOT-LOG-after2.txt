@@ -1,0 +1,13 @@
+# shot from pushed hash 56b1532f at 2026-11-01T09:16:03.242Z
+ar w1440 s4: /home/z/deepwire/docs/evidence/D/FL1/dns/s4fit/after-after2/fl1-dns-s4-ar-after2-1440.png
+ar w1440 s4 zoom: /home/z/deepwire/docs/evidence/D/FL1/dns/s4fit/after-after2/fl1-dns-s4-ar-zoom-band-after2-1440.png
+ar w390 s4: /home/z/deepwire/docs/evidence/D/FL1/dns/s4fit/after-after2/fl1-dns-s4-ar-after2-390.png
+ar w390 s4 zoom: /home/z/deepwire/docs/evidence/D/FL1/dns/s4fit/after-after2/fl1-dns-s4-ar-zoom-band-after2-390.png
+ar w360 s4: /home/z/deepwire/docs/evidence/D/FL1/dns/s4fit/after-after2/fl1-dns-s4-ar-after2-360.png
+ar w360 s4 zoom: /home/z/deepwire/docs/evidence/D/FL1/dns/s4fit/after-after2/fl1-dns-s4-ar-zoom-band-after2-360.png
+en w1440 s4: /home/z/deepwire/docs/evidence/D/FL1/dns/s4fit/after-after2/fl1-dns-s4-en-after2-1440.png
+en w1440 s4 zoom: /home/z/deepwire/docs/evidence/D/FL1/dns/s4fit/after-after2/fl1-dns-s4-en-zoom-band-after2-1440.png
+en w390 s4: /home/z/deepwire/docs/evidence/D/FL1/dns/s4fit/after-after2/fl1-dns-s4-en-after2-390.png
+en w390 s4 zoom: /home/z/deepwire/docs/evidence/D/FL1/dns/s4fit/after-after2/fl1-dns-s4-en-zoom-band-after2-390.png
+en w360 s4: /home/z/deepwire/docs/evidence/D/FL1/dns/s4fit/after-after2/fl1-dns-s4-en-after2-360.png
+en w360 s4 zoom: /home/z/deepwire/docs/evidence/D/FL1/dns/s4fit/after-after2/fl1-dns-s4-en-zoom-band-after2-360.png

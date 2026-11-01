@@ -1,19 +1,15 @@
 "use client";
 
 /* ============================================================
-   Rb-fsm scene — MOBILE steps (D13 390 redo v2, per the 12:20
-   verdict: fsm PARTIAL — pill labels ~10 px, robot/box tiny,
-   the map floating in an empty card). Measured at 390×844: the
-   960 u stage renders 338 px wide (scale ≈ 0.352, MOBILE_SCALE_390),
-   so text needs ≥ 34 u for 12 px rendered — pills 40–44 u, chips
-   40 u. Full map (steps 1/5): 640 u pills on x 480, elbows on the
-   x 840 rail, loop-backs on x 112/60. Strip steps (2/3/4): the
-   compressed map over a ZOOM corridor strip — a 4.0 m window of
-   the module's BOUNDS at 234 px/m (0.40 m chassis ≈ 33 px, the
-   0.30 m box ≈ 25 px — the ≥ 24 px body law); the window rides
-   the rover in the mission step, pins the box zone in event/react.
-   Every metre number comes from src/lib/fsm/fsm.ts; prose lives
-   in the HTML panel. One importer: rb-fsm-scene.tsx.
+   Rb-fsm scene — MOBILE steps (D13 390 redo v2, per the 12:20 verdict).
+   Measured at 390×844: the 960 u stage renders 338 px (scale ≈ 0.352), so
+   text needs ≥ 34 u for 12 px rendered — pills 40–44 u, chips 40 u. Full
+   map (steps 1/5): 640 u pills, elbows on x 840, loop-backs on x 112/60.
+   Strip steps (2/3/4): the map compressed over a ZOOM corridor strip — a
+   4.0 m window of BOUNDS at 234 px/m (chassis ≈ 33 px, box ≈ 25 px — the
+   ≥ 24 px body law); the window rides the rover in the mission step, pins
+   the box zone in event/react. Metre numbers from src/lib/fsm/fsm.ts;
+   prose in the HTML panel. One importer: rb-fsm-scene.tsx.
    ============================================================ */
 
 import { motion } from "framer-motion";
@@ -43,13 +39,11 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const rad = (a: number) => (a * Math.PI) / 180;
 
 /* ---------- the vertical machine layout (scaled to the card) ----------
-   Five pills stacked down the x=480 centreline: idle → patrol →
-   obstacle → avoid → resume, the module's STATES order. The four
-   forward transitions are rounded elbows out the x=840 rail; the
-   two loop-backs run up the left rails; the entry arrow drops into
-   idle from above (full map only). Two layouts: the full-stage map
-   (640 u pills, steps 1/5) and the map compressed over the zoom
-   strip (600 u pills, steps 2/3/4). */
+   Five pills stacked down x=480 (idle → patrol → obstacle → avoid → resume,
+   the module's STATES order); four forward elbows out the x=840 rail, two
+   loop-backs up the left rails, the entry arrow (full map only). Two
+   layouts: full-stage 640 u pills (steps 1/5) vs the map compressed over
+   the zoom strip, 600 u pills (steps 2/3/4). */
 const PILL_X = 480;
 const FULL_W = 640;
 const FULL_H = 64;
@@ -62,10 +56,8 @@ const STRIP_YS = [34, 86, 138, 190, 248] as const; /* the 360 rebalance (w8's rb
 const CHIP_FONT = 40;
 const CHIP_H = 48;
 
-/* the zoom corridor strip: a 4.0 m window of the module's metre
-   BOUNDS fitted into the band y 276..536 (pad 12) — 234 px/m, so
-   the 0.40 m chassis is 94 u ≈ 33 px and the 0.30 m box 71 u ≈ 25 px
-   rendered at 390 (the ≥ 24 px body law). */
+/* the zoom corridor strip: a 4.0 m window of BOUNDS in the band y 276..536 (pad 12) —
+   234 px/m: the 0.40 m chassis ≈ 33 px, the 0.30 m box ≈ 25 px rendered at 390 (the ≥ 24 px body law). */
 export const MOBILE_SCALE_390 = 0.352; /* measured: 960 u → 338 px at 390 */
 const STRIP_Y = 276;
 const STRIP_H = 260;
@@ -107,9 +99,7 @@ function routeAt(route: Array<[number, number]>, u: number): [number, number] {
   const f = t - i;
   return [route[i][0] + f * (route[i + 1][0] - route[i][0]), route[i][1] + f * (route[i + 1][1] - route[i][1])];
 }
-
-/* the rounded elbow: out the pill's right edge, down the x=840
-   rail, back in (forward transitions, table order) */
+/* the rounded elbow: out the pill's right edge, down the x=840 rail, back in (forward transitions) */
 const elbowD = (y1: number, y2: number, x0: number) =>
   `M ${x0} ${y1} H 828 Q 840 ${y1} 840 ${y1 + 12} V ${y2 - 12} Q 840 ${y2} 828 ${y2} H ${x0}`;
 /* the inner left rail: resume → patrol (the re-acquisition hop) */
@@ -121,8 +111,16 @@ const railBD = (y2: number, y1: number, x0: number, rail: number) =>
 /* the entry arrow into idle (the machine powers on) — full map only */
 const entryD = (y1: number) => `M ${PILL_X} ${y1 - 62} V ${y1 - 36}`;
 
-/* the map's arrows: the entry arrow (full map) + one per module
-   TRANSITIONS entry, in table order (the desktop MapArrows, re-stacked) */
+/* the ACTIVE state's ring: a ~2 px accent border at 360 (5.5 u at the strip scale) in the step's own
+   accent — 4.8:1 on card white (the 3:1 non-text rule), so the lit pill READS at 360 where the halo
+   sliver alone does not (ORDERS 14:45); the halo stays painted as the extra */
+function ActiveRing({ y, color }: { y: number; color: string }) {
+  const pad = 5;
+  return <rect x={PILL_X - STRIP_W / 2 - pad} y={y - STRIP_H_PILL / 2 - pad} width={STRIP_W + pad * 2}
+    height={STRIP_H_PILL + pad * 2} rx={STRIP_H_PILL / 2 + pad} fill="none" stroke={color} strokeWidth={5.5} />;
+}
+
+/* the map's arrows: the entry arrow (full map) + one per module TRANSITIONS entry, in table order */
 function MMapArrows({ ys, full }: { ys: readonly number[]; full: boolean }) {
   const [y1, y2, y3, y4, y5] = ys;
   const pl = PILL_X - (full ? FULL_W : STRIP_W) / 2;
@@ -151,8 +149,7 @@ function MMapArrows({ ys, full }: { ys: readonly number[]; full: boolean }) {
   );
 }
 
-/* one event chip riding its arrow (x/y keyframe pairs, the pop-in
-   opacity envelope shared by every ride) */
+/* one event chip riding its arrow (x/y keyframe pairs, the shared pop-in envelope) */
 function RideChip({ label, color, xs, ys, delay, dur }: {
   label: string; color: string; xs: number[]; ys: number[]; delay: number; dur: number;
 }) {
@@ -188,8 +185,7 @@ function MPills({ labels: L, ys, font, w, h, pop = false }: {
   );
 }
 
-/* the event chip's ride route per module event (s5 runs the table
-   in order; forward events ride the elbows, loop-backs the rails) */
+/* the event chip's ride route per module event (s5 runs the table in order; loop-backs ride the rails) */
 const [F1, F2, F3, F4, F5] = FULL_YS;
 const CHIP_RX = [780, 796]; /* out of the pill, inside the stage edge: the WHOLE ride window (start AND pause) clears 960−8 for every chip label in BOTH locales (the rb-fsm chip-fit law takes max(xs); was [820, 840] — the rail tip — where the long chips poked up to 1066 past 960) */
 const HOP_ROUTES: Record<FsmEvent, Array<[number, number]>> = {
@@ -251,6 +247,7 @@ export function MStepMission({ labels: L, stepT }: MStepProps<RbFsmLabels>) {
         <MMapArrows ys={STRIP_YS} full={false} />
         <Aura x={PILL_X} y={STRIP_YS[0]} r={48} color={ACC} pulse={false} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.1, duration: 0.5 }}>
+          <ActiveRing y={y2} color={ACC} />
           <Aura x={PILL_X} y={y2} r={48} color={ACC} pulse={false} />
         </motion.g>
         <MPills labels={L} ys={STRIP_YS} font={STRIP_FONT} w={STRIP_W} h={STRIP_H_PILL} />
@@ -284,6 +281,7 @@ export function MStepEvent({ labels: L }: MStepProps<RbFsmLabels>) {
         <MMapArrows ys={STRIP_YS} full={false} />
         {/* obstacle-detected flashes amber */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0.3, 1] }} transition={{ delay: 0.6, duration: 1.2 }}>
+          <ActiveRing y={y3} color={AMBER} />
           <Aura x={PILL_X} y={y3} r={50} color={AMBER} pulse={false} />
         </motion.g>
         <MPills labels={L} ys={STRIP_YS} font={STRIP_FONT} w={STRIP_W} h={STRIP_H_PILL} />
@@ -328,6 +326,7 @@ export function MStepReact({ labels: L, stepT }: MStepProps<RbFsmLabels>) {
         <StageBg />
         <MMapArrows ys={STRIP_YS} full={false} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.5 }}>
+          <ActiveRing y={y4} color={VIOLET} />
           <Aura x={PILL_X} y={y4} r={48} color={VIOLET} pulse={false} />
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2, duration: 0.5 }}>

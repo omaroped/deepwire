@@ -1,545 +1,13 @@
 [
  {
   "lang": "ar",
-  "step": 3,
-  "variant": "rest",
-  "fonts": "loaded",
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 246,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 671,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 256.2,
-    "b": 429.4,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 855.6,
-    "b": 993.6,
-    "h": 138
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "3/5",
-   "title": "الحدث الحساس يوقف الحركة فجأة",
-   "caption": "الفكرة: عندما ترصد الحساسات جسمًا يعترض الطريق، يطلق شرط الحراسة (Guard) حدثًا لحظيًا يقلب الحالة فورًا من «دورية» إلى «حاجز مرصود».\n\nمثال بالأرقام: يرصد الحساس عائقًا مستطيلًا بطول 0.50 م (بين x = 4.0 م و4.5 م) وارتفاع 0.30 م، فيتجمد الروبوت عند x = 3.70 م تاركًا مسافة أمان أمامية قدرها 0.10 م بالضبط.\n\nخطأ شائع: الاعتقاد بأن الروبوت يحتاج لتذكر تاريخ مساره السابق؛ فآلة الحالات النقية تتخذ قرارها الحالي بناءً على الحالة النشطة والمدخل اللحظي فقط.\n\nفي الواقع: ترسل حساسات الأمان مثل SICK Safety Laser Scanners إشارة انقطاع فورية (Interrupt) عبر حوافل CAN-bus لتبديل حالة التحكم خلال أقل من 10 مللي ثانية.",
-   "capText": "الحساس يرى حاجزًا — الحالة تنقلب فورًا إلى «حاجز مرصود»يتجمّد: يستجيب لما الآن فقط",
-   "capVisibleInViewport": false
-  }
- },
- {
-  "lang": "ar",
-  "step": 3,
-  "variant": "stagescroll",
-  "stageScrolled": {
-   "scrollTop": 110,
-   "scrollHeight": 246,
-   "clientHeight": 136
-  },
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 110,
-    "scrollHeight": 246,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 671,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 146.2,
-    "b": 319.4,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 855.6,
-    "b": 993.6,
-    "h": 138
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "3/5",
-   "title": "الحدث الحساس يوقف الحركة فجأة",
-   "caption": "الفكرة: عندما ترصد الحساسات جسمًا يعترض الطريق، يطلق شرط الحراسة (Guard) حدثًا لحظيًا يقلب الحالة فورًا من «دورية» إلى «حاجز مرصود».\n\nمثال بالأرقام: يرصد الحساس عائقًا مستطيلًا بطول 0.50 م (بين x = 4.0 م و4.5 م) وارتفاع 0.30 م، فيتجمد الروبوت عند x = 3.70 م تاركًا مسافة أمان أمامية قدرها 0.10 م بالضبط.\n\nخطأ شائع: الاعتقاد بأن الروبوت يحتاج لتذكر تاريخ مساره السابق؛ فآلة الحالات النقية تتخذ قرارها الحالي بناءً على الحالة النشطة والمدخل اللحظي فقط.\n\nفي الواقع: ترسل حساسات الأمان مثل SICK Safety Laser Scanners إشارة انقطاع فورية (Interrupt) عبر حوافل CAN-bus لتبديل حالة التحكم خلال أقل من 10 مللي ثانية.",
-   "capText": "الحساس يرى حاجزًا — الحالة تنقلب فورًا إلى «حاجز مرصود»يتجمّد: يستجيب لما الآن فقط",
-   "capVisibleInViewport": false
-  }
- },
- {
-  "lang": "ar",
-  "step": 3,
-  "variant": "caption",
-  "capScrolled": {
-   "tag": "DIV.dw-narr-card rounded-xl border border-[v",
-   "scrollTop": 473,
-   "scrollHeight": 671,
-   "clientHeight": 198
-  },
-  "capVisibleInViewport": true,
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 110,
-    "scrollHeight": 246,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 473,
-    "scrollHeight": 671,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 146.2,
-    "b": 319.4,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 382.6,
-    "b": 520.6,
-    "h": 138
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "3/5",
-   "title": "الحدث الحساس يوقف الحركة فجأة",
-   "caption": "الفكرة: عندما ترصد الحساسات جسمًا يعترض الطريق، يطلق شرط الحراسة (Guard) حدثًا لحظيًا يقلب الحالة فورًا من «دورية» إلى «حاجز مرصود».\n\nمثال بالأرقام: يرصد الحساس عائقًا مستطيلًا بطول 0.50 م (بين x = 4.0 م و4.5 م) وارتفاع 0.30 م، فيتجمد الروبوت عند x = 3.70 م تاركًا مسافة أمان أمامية قدرها 0.10 م بالضبط.\n\nخطأ شائع: الاعتقاد بأن الروبوت يحتاج لتذكر تاريخ مساره السابق؛ فآلة الحالات النقية تتخذ قرارها الحالي بناءً على الحالة النشطة والمدخل اللحظي فقط.\n\nفي الواقع: ترسل حساسات الأمان مثل SICK Safety Laser Scanners إشارة انقطاع فورية (Interrupt) عبر حوافل CAN-bus لتبديل حالة التحكم خلال أقل من 10 مللي ثانية.",
-   "capText": "الحساس يرى حاجزًا — الحالة تنقلب فورًا إلى «حاجز مرصود»يتجمّد: يستجيب لما الآن فقط",
-   "capVisibleInViewport": true
-  }
- },
- {
-  "lang": "ar",
-  "step": 4,
-  "variant": "rest",
-  "fonts": "loaded",
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 246,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 642,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 256.2,
-    "b": 429.4,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 827.1,
-    "b": 965.1,
-    "h": 138
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "4/5",
-   "title": "مناورة التفادي ثم استئناف المسار",
-   "caption": "الفكرة: تفتح حالة الخطر مخرجًا مدروسًا بنقل الروبوت إلى «تفادي» لتجاوز العائق، ثم إلى «استئناف» فور خلو المسار ليعود إلى خط سيره الأصلي.\n\nمثال بالأرقام: ينعطف الروبوت عبر 4 نقاط مسار ليرتفع إلى y = 0.60 م مجتازًا العائق ذا الارتفاع 0.30 م بهامش خلوص رأسي 0.15 م خلال 3.2 ثانية، قبل العودة إلى خط y = 0.\n\nخطأ شائع: نسيان إضافة حالة وسيطة للاستئناف والعودة للمسار، مما يدفع الروبوت للدوران الدائري أو تجاوز الهدف النهائي بعد تفادي العقبة.\n\nفي الواقع: تستخدم مكتبات السلوك المتقدمة مثل BehaviorTree.CPP أو SMACH في ROS 2 آلات حالات هرمية (HFSM) للتعافي والتفادي التلقائي في البيئات الديناميكية.",
-   "capText": "أمر التفادي ثم «الطريق صار حرًا» — فيلتقط مساره من جديدينحرف حتى يصفو الطريق ثم يلتقط مساره",
-   "capVisibleInViewport": false
-  }
- },
- {
-  "lang": "ar",
-  "step": 4,
-  "variant": "stagescroll",
-  "stageScrolled": {
-   "scrollTop": 110,
-   "scrollHeight": 246,
-   "clientHeight": 136
-  },
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 110,
-    "scrollHeight": 246,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 642,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 146.2,
-    "b": 319.4,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 827.1,
-    "b": 965.1,
-    "h": 138
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "4/5",
-   "title": "مناورة التفادي ثم استئناف المسار",
-   "caption": "الفكرة: تفتح حالة الخطر مخرجًا مدروسًا بنقل الروبوت إلى «تفادي» لتجاوز العائق، ثم إلى «استئناف» فور خلو المسار ليعود إلى خط سيره الأصلي.\n\nمثال بالأرقام: ينعطف الروبوت عبر 4 نقاط مسار ليرتفع إلى y = 0.60 م مجتازًا العائق ذا الارتفاع 0.30 م بهامش خلوص رأسي 0.15 م خلال 3.2 ثانية، قبل العودة إلى خط y = 0.\n\nخطأ شائع: نسيان إضافة حالة وسيطة للاستئناف والعودة للمسار، مما يدفع الروبوت للدوران الدائري أو تجاوز الهدف النهائي بعد تفادي العقبة.\n\nفي الواقع: تستخدم مكتبات السلوك المتقدمة مثل BehaviorTree.CPP أو SMACH في ROS 2 آلات حالات هرمية (HFSM) للتعافي والتفادي التلقائي في البيئات الديناميكية.",
-   "capText": "أمر التفادي ثم «الطريق صار حرًا» — فيلتقط مساره من جديدينحرف حتى يصفو الطريق ثم يلتقط مساره",
-   "capVisibleInViewport": false
-  }
- },
- {
-  "lang": "ar",
-  "step": 4,
-  "variant": "caption",
-  "capScrolled": {
-   "tag": "DIV.dw-narr-card rounded-xl border border-[v",
-   "scrollTop": 444,
-   "scrollHeight": 642,
-   "clientHeight": 198
-  },
-  "capVisibleInViewport": true,
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 110,
-    "scrollHeight": 246,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 444,
-    "scrollHeight": 642,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 146.2,
-    "b": 319.4,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 383.1,
-    "b": 521.1,
-    "h": 138
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "4/5",
-   "title": "مناورة التفادي ثم استئناف المسار",
-   "caption": "الفكرة: تفتح حالة الخطر مخرجًا مدروسًا بنقل الروبوت إلى «تفادي» لتجاوز العائق، ثم إلى «استئناف» فور خلو المسار ليعود إلى خط سيره الأصلي.\n\nمثال بالأرقام: ينعطف الروبوت عبر 4 نقاط مسار ليرتفع إلى y = 0.60 م مجتازًا العائق ذا الارتفاع 0.30 م بهامش خلوص رأسي 0.15 م خلال 3.2 ثانية، قبل العودة إلى خط y = 0.\n\nخطأ شائع: نسيان إضافة حالة وسيطة للاستئناف والعودة للمسار، مما يدفع الروبوت للدوران الدائري أو تجاوز الهدف النهائي بعد تفادي العقبة.\n\nفي الواقع: تستخدم مكتبات السلوك المتقدمة مثل BehaviorTree.CPP أو SMACH في ROS 2 آلات حالات هرمية (HFSM) للتعافي والتفادي التلقائي في البيئات الديناميكية.",
-   "capText": "أمر التفادي ثم «الطريق صار حرًا» — فيلتقط مساره من جديدينحرف حتى يصفو الطريق ثم يلتقط مساره",
-   "capVisibleInViewport": true
-  }
- },
- {
-  "lang": "en",
-  "step": 3,
-  "variant": "rest",
-  "fonts": "loaded",
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 239,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 781,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 249,
-    "b": 422.3,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 968,
-    "b": 1103.5,
-    "h": 135.5
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "3/5",
-   "title": "Sensor event stops motion instantly",
-   "caption": "The idea: When sensors detect an obstruction, a guard condition fires an immediate event, flipping the active state from «patrol» to «obstacle detected» without hesitation.\n\nWorked example: The distance sensor spots a 0.50 m wide obstacle (spanning x = 4.0 m to 4.5 m) with height 0.30 m, freezing the robot at x = 3.70 m with an exact 0.10 m front bumper margin.\n\nCommon mistake: Assuming the robot needs to remember past path history; a pure state machine decides current action based solely on the active state and immediate input.\n\nIn real life: Safety sensors like SICK Safety Laser Scanners fire immediate hardware interrupts over CAN-bus to transition controller states in under 10 milliseconds.",
-   "capText": "the sensor sees an obstacle — the state flips instantly to obstacle-detectedfrozen: it answers only now",
-   "capVisibleInViewport": false
-  }
- },
- {
-  "lang": "en",
-  "step": 3,
-  "variant": "stagescroll",
-  "stageScrolled": {
-   "scrollTop": 103,
-   "scrollHeight": 239,
-   "clientHeight": 136
-  },
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 103,
-    "scrollHeight": 239,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 781,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 146,
-    "b": 319.3,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 968,
-    "b": 1103.5,
-    "h": 135.5
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "3/5",
-   "title": "Sensor event stops motion instantly",
-   "caption": "The idea: When sensors detect an obstruction, a guard condition fires an immediate event, flipping the active state from «patrol» to «obstacle detected» without hesitation.\n\nWorked example: The distance sensor spots a 0.50 m wide obstacle (spanning x = 4.0 m to 4.5 m) with height 0.30 m, freezing the robot at x = 3.70 m with an exact 0.10 m front bumper margin.\n\nCommon mistake: Assuming the robot needs to remember past path history; a pure state machine decides current action based solely on the active state and immediate input.\n\nIn real life: Safety sensors like SICK Safety Laser Scanners fire immediate hardware interrupts over CAN-bus to transition controller states in under 10 milliseconds.",
-   "capText": "the sensor sees an obstacle — the state flips instantly to obstacle-detectedfrozen: it answers only now",
-   "capVisibleInViewport": false
-  }
- },
- {
-  "lang": "en",
-  "step": 3,
-  "variant": "caption",
-  "capScrolled": {
-   "tag": "DIV.dw-narr-card rounded-xl border border-[v",
-   "scrollTop": 583,
-   "scrollHeight": 781,
-   "clientHeight": 198
-  },
-  "capVisibleInViewport": true,
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 103,
-    "scrollHeight": 239,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 583,
-    "scrollHeight": 781,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 146,
-    "b": 319.3,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 385,
-    "b": 520.5,
-    "h": 135.5
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "3/5",
-   "title": "Sensor event stops motion instantly",
-   "caption": "The idea: When sensors detect an obstruction, a guard condition fires an immediate event, flipping the active state from «patrol» to «obstacle detected» without hesitation.\n\nWorked example: The distance sensor spots a 0.50 m wide obstacle (spanning x = 4.0 m to 4.5 m) with height 0.30 m, freezing the robot at x = 3.70 m with an exact 0.10 m front bumper margin.\n\nCommon mistake: Assuming the robot needs to remember past path history; a pure state machine decides current action based solely on the active state and immediate input.\n\nIn real life: Safety sensors like SICK Safety Laser Scanners fire immediate hardware interrupts over CAN-bus to transition controller states in under 10 milliseconds.",
-   "capText": "the sensor sees an obstacle — the state flips instantly to obstacle-detectedfrozen: it answers only now",
-   "capVisibleInViewport": true
-  }
- },
- {
-  "lang": "en",
-  "step": 4,
-  "variant": "rest",
-  "fonts": "loaded",
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 239,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 802,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 249,
-    "b": 422.3,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 968,
-    "b": 1124.8,
-    "h": 156.8
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "4/5",
-   "title": "Avoidance detour then route resumption",
-   "caption": "The idea: Obstacle detection opens a dedicated exit to «avoid» for circumventing the blockage, transitioning to «resume» once clear to rejoin the nominal path.\n\nWorked example: The robot maneuvers through 4 detour waypoints rising to y = 0.60 m, clearing the 0.30 m obstacle by a 0.15 m top margin over 3.2 seconds before returning to y = 0.\n\nCommon mistake: Omitting a dedicated resumption state after obstacle avoidance, causing the robot to orbit aimlessly or overshoot the goal when attempting to rejoin the path.\n\nIn real life: Advanced robotics frameworks like BehaviorTree.CPP or ROS 2 SMACH use hierarchical state machines (HFSM) for structured recovery and obstacle circumvention.",
-   "capText": "the avoid command, then path-clear — it picks its route back upit swerves until the path clears, then rejoins its route",
-   "capVisibleInViewport": false
-  }
- },
- {
-  "lang": "en",
-  "step": 4,
-  "variant": "stagescroll",
-  "stageScrolled": {
-   "scrollTop": 103,
-   "scrollHeight": 239,
-   "clientHeight": 136
-  },
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 103,
-    "scrollHeight": 239,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 802,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 146,
-    "b": 319.3,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 968,
-    "b": 1124.8,
-    "h": 156.8
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "4/5",
-   "title": "Avoidance detour then route resumption",
-   "caption": "The idea: Obstacle detection opens a dedicated exit to «avoid» for circumventing the blockage, transitioning to «resume» once clear to rejoin the nominal path.\n\nWorked example: The robot maneuvers through 4 detour waypoints rising to y = 0.60 m, clearing the 0.30 m obstacle by a 0.15 m top margin over 3.2 seconds before returning to y = 0.\n\nCommon mistake: Omitting a dedicated resumption state after obstacle avoidance, causing the robot to orbit aimlessly or overshoot the goal when attempting to rejoin the path.\n\nIn real life: Advanced robotics frameworks like BehaviorTree.CPP or ROS 2 SMACH use hierarchical state machines (HFSM) for structured recovery and obstacle circumvention.",
-   "capText": "the avoid command, then path-clear — it picks its route back upit swerves until the path clears, then rejoins its route",
-   "capVisibleInViewport": false
-  }
- },
- {
-  "lang": "en",
-  "step": 4,
-  "variant": "caption",
-  "capScrolled": {
-   "tag": "DIV.dw-narr-card rounded-xl border border-[v",
-   "scrollTop": 604,
-   "scrollHeight": 802,
-   "clientHeight": 198
-  },
-  "capVisibleInViewport": true,
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 103,
-    "scrollHeight": 239,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 604,
-    "scrollHeight": 802,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 146,
-    "b": 319.3,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 364,
-    "b": 520.8,
-    "h": 156.8
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "4/5",
-   "title": "Avoidance detour then route resumption",
-   "caption": "The idea: Obstacle detection opens a dedicated exit to «avoid» for circumventing the blockage, transitioning to «resume» once clear to rejoin the nominal path.\n\nWorked example: The robot maneuvers through 4 detour waypoints rising to y = 0.60 m, clearing the 0.30 m obstacle by a 0.15 m top margin over 3.2 seconds before returning to y = 0.\n\nCommon mistake: Omitting a dedicated resumption state after obstacle avoidance, causing the robot to orbit aimlessly or overshoot the goal when attempting to rejoin the path.\n\nIn real life: Advanced robotics frameworks like BehaviorTree.CPP or ROS 2 SMACH use hierarchical state machines (HFSM) for structured recovery and obstacle circumvention.",
-   "capText": "the avoid command, then path-clear — it picks its route back upit swerves until the path clears, then rejoins its route",
-   "capVisibleInViewport": true
-  }
- },
- {
-  "lang": "ar",
   "step": 2,
   "variant": "rest",
   "fonts": "loaded",
   "state": {
    "svgRect": {
-    "t": 256.2,
-    "b": 429.4,
+    "t": 249.2,
+    "b": 422.4,
     "h": 173.3
    },
    "capRect": {
@@ -553,58 +21,23 @@
    "caption": "الفكرة: ينقل حدث «بدء المهمة» الروبوت من وضع السكون إلى حالة الدورية النشطة ليبدأ قطع مساره المحدد وفحص حساساته بانتظام.\n\nمثال بالأرقام: يتحرك الروبوت بأبعاد هيكل 0.40 × 0.30 م على طول ممر الدورية من الإحداثي x = 0.30 م إلى 6.50 م، مع تموّج تعليق طفيف بارتفاع 0.05 م (5 سم).\n\nخطأ شائع: الاعتماد على دوال تأخير زمنية جامدة (delay) داخل حالة العمل، مما يعطل استجابة الروبوت للأحداث الطارئة وقراءات الحساسات اللحظية.\n\nفي الواقع: تُنَفَّذ حالة الدورية في روبوتات المستودعات الذكية (AMR) كعقدة ROS 2 تنشر أوامر السرعة عبر /cmd_vel وتراقب إحداثيات الموضع /odom.",
    "capText": "يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية» على المسارمسار الدورية",
    "settle": {
-    "patrolAuraOpacity": 1,
-    "idleAuraPresent": true,
-    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
-    "elapsedMsAfterGate": 2621
+    "auraOps": [
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
    },
-   "stageCardScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 246,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 0
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "bcd9e81edabe9211c503dc64bde41fe5"
    }
   },
   "png": {
    "w": 720,
    "h": 1480,
-   "md5": "f8fe69cd6eb4a10ee185d505f8b4f1f7"
-  }
- },
- {
-  "lang": "ar",
-  "step": 2,
-  "variant": "pills-zoom",
-  "fonts": "loaded",
-  "state": {
-   "svgRect": null,
-   "capRect": null,
-   "termsBar": false,
-   "badge": "2/5",
-   "title": "انتقال بدء المهمة وانطلاق الدورية",
-   "caption": "الفكرة: ينقل حدث «بدء المهمة» الروبوت من وضع السكون إلى حالة الدورية النشطة ليبدأ قطع مساره المحدد وفحص حساساته بانتظام.\n\nمثال بالأرقام: يتحرك الروبوت بأبعاد هيكل 0.40 × 0.30 م على طول ممر الدورية من الإحداثي x = 0.30 م إلى 6.50 م، مع تموّج تعليق طفيف بارتفاع 0.05 م (5 سم).\n\nخطأ شائع: الاعتماد على دوال تأخير زمنية جامدة (delay) داخل حالة العمل، مما يعطل استجابة الروبوت للأحداث الطارئة وقراءات الحساسات اللحظية.\n\nفي الواقع: تُنَفَّذ حالة الدورية في روبوتات المستودعات الذكية (AMR) كعقدة ROS 2 تنشر أوامر السرعة عبر /cmd_vel وتراقب إحداثيات الموضع /odom.",
-   "capText": "يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية» على المسارمسار الدورية",
-   "settle": {
-    "patrolAuraOpacity": 1,
-    "idleAuraPresent": true,
-    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
-    "elapsedMsAfterGate": null,
-    "clip": {
-     "x": 26,
-     "y": 257,
-     "width": 308,
-     "height": 84
-    }
-   },
-   "note": "2x clip of the pill stack at rest: pills 1-3, the idle halo sliver above خامل/Idle and the patrol halo slivers around دورية/Patrol"
+   "md5": "bcd9e81edabe9211c503dc64bde41fe5"
   },
-  "png": {
-   "w": 616,
-   "h": 168,
-   "md5": "f1f4f0d054c2a4fea8869d6a3365e62d"
-  }
+  "file": "rb-fsm-lb-s2-ar-360.png"
  },
  {
   "lang": "ar",
@@ -628,23 +61,62 @@
    "caption": "الفكرة: ينقل حدث «بدء المهمة» الروبوت من وضع السكون إلى حالة الدورية النشطة ليبدأ قطع مساره المحدد وفحص حساساته بانتظام.\n\nمثال بالأرقام: يتحرك الروبوت بأبعاد هيكل 0.40 × 0.30 م على طول ممر الدورية من الإحداثي x = 0.30 م إلى 6.50 م، مع تموّج تعليق طفيف بارتفاع 0.05 م (5 سم).\n\nخطأ شائع: الاعتماد على دوال تأخير زمنية جامدة (delay) داخل حالة العمل، مما يعطل استجابة الروبوت للأحداث الطارئة وقراءات الحساسات اللحظية.\n\nفي الواقع: تُنَفَّذ حالة الدورية في روبوتات المستودعات الذكية (AMR) كعقدة ROS 2 تنشر أوامر السرعة عبر /cmd_vel وتراقب إحداثيات الموضع /odom.",
    "capText": "يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية» على المسارمسار الدورية",
    "settle": {
-    "patrolAuraOpacity": 1,
-    "idleAuraPresent": true,
-    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
-    "elapsedMsAfterGate": 3233
+    "auraOps": [
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
    },
-   "stageCardScroll": {
-    "scrollTop": 110,
-    "scrollHeight": 246,
-    "clientHeight": 136
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "a4505742c865dc04715f9e82663da3bb"
    },
-   "note": "inner scroll at end: lit pills 1-2 above the window; pills 3-5 + rover in frame (the accepted s3/s4 pattern)"
+   "note": "inner scroll at end: pills above the window; the lower pills + strip in frame"
   },
   "png": {
    "w": 720,
    "h": 1480,
    "md5": "a4505742c865dc04715f9e82663da3bb"
-  }
+  },
+  "file": "rb-fsm-lb-s2-ar-360-stagescroll.png"
+ },
+ {
+  "lang": "ar",
+  "step": 2,
+  "variant": "pills-zoom",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": null,
+   "capRect": null,
+   "termsBar": false,
+   "badge": "2/5",
+   "title": "انتقال بدء المهمة وانطلاق الدورية",
+   "caption": "الفكرة: ينقل حدث «بدء المهمة» الروبوت من وضع السكون إلى حالة الدورية النشطة ليبدأ قطع مساره المحدد وفحص حساساته بانتظام.\n\nمثال بالأرقام: يتحرك الروبوت بأبعاد هيكل 0.40 × 0.30 م على طول ممر الدورية من الإحداثي x = 0.30 م إلى 6.50 م، مع تموّج تعليق طفيف بارتفاع 0.05 م (5 سم).\n\nخطأ شائع: الاعتماد على دوال تأخير زمنية جامدة (delay) داخل حالة العمل، مما يعطل استجابة الروبوت للأحداث الطارئة وقراءات الحساسات اللحظية.\n\nفي الواقع: تُنَفَّذ حالة الدورية في روبوتات المستودعات الذكية (AMR) كعقدة ROS 2 تنشر أوامر السرعة عبر /cmd_vel وتراقب إحداثيات الموضع /odom.",
+   "capText": "يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية» على المسارمسار الدورية",
+   "settle": {
+    "auraOps": [
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
+   },
+   "png": {
+    "w": 616,
+    "h": 136,
+    "md5": "0a78f65a3ef5fa5f0605dc75079f8fcc"
+   },
+   "clip": {
+    "x": 26,
+    "y": 250,
+    "width": 308,
+    "height": 68
+   }
+  },
+  "png": {
+   "w": 616,
+   "h": 136,
+   "md5": "0a78f65a3ef5fa5f0605dc75079f8fcc"
+  },
+  "file": "rb-fsm-lb-s2-ar-360-pills-zoom.png"
  },
  {
   "lang": "ar",
@@ -653,13 +125,13 @@
   "fonts": "loaded",
   "state": {
    "svgRect": {
-    "t": 242.2,
-    "b": 415.4,
+    "t": 239.2,
+    "b": 412.4,
     "h": 173.3
    },
    "capRect": {
-    "t": 324,
-    "b": 524,
+    "t": 328,
+    "b": 528,
     "h": 200
    },
    "termsBar": false,
@@ -668,23 +140,25 @@
    "caption": "الفكرة: ينقل حدث «بدء المهمة» الروبوت من وضع السكون إلى حالة الدورية النشطة ليبدأ قطع مساره المحدد وفحص حساساته بانتظام.\n\nمثال بالأرقام: يتحرك الروبوت بأبعاد هيكل 0.40 × 0.30 م على طول ممر الدورية من الإحداثي x = 0.30 م إلى 6.50 م، مع تموّج تعليق طفيف بارتفاع 0.05 م (5 سم).\n\nخطأ شائع: الاعتماد على دوال تأخير زمنية جامدة (delay) داخل حالة العمل، مما يعطل استجابة الروبوت للأحداث الطارئة وقراءات الحساسات اللحظية.\n\nفي الواقع: تُنَفَّذ حالة الدورية في روبوتات المستودعات الذكية (AMR) كعقدة ROS 2 تنشر أوامر السرعة عبر /cmd_vel وتراقب إحداثيات الموضع /odom.",
    "capText": "يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية» على المسارمسار الدورية",
    "settle": {
-    "patrolAuraOpacity": 1,
-    "idleAuraPresent": true,
-    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
-    "elapsedMsAfterGate": 3715
+    "auraOps": [
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
    },
-   "stageCardScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 246,
-    "clientHeight": 136
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "0fb3d2eea98bfbc0bcb8ce267a24bcf3"
    },
-   "note": "stage inner scroll returned to 0 for s2 so the lit pills 1-2 stay in frame; caption card docked below the stage"
+   "stageCardBottom": 310,
+   "note": "caption card docked at the stage card's bottom edge + 8 px — no pill overlapped (the 14:45 clip fix); s2 keeps the stage inner scroll at 0 so the lit pills stay in frame"
   },
   "png": {
    "w": 720,
    "h": 1480,
-   "md5": "7436c60e4f44b11aa13d068f092d5f59"
-  }
+   "md5": "0fb3d2eea98bfbc0bcb8ce267a24bcf3"
+  },
+  "file": "rb-fsm-lb-s2-ar-360-caption.png"
  },
  {
   "lang": "ar",
@@ -700,30 +174,287 @@
    "caption": "الفكرة: ينقل حدث «بدء المهمة» الروبوت من وضع السكون إلى حالة الدورية النشطة ليبدأ قطع مساره المحدد وفحص حساساته بانتظام.\n\nمثال بالأرقام: يتحرك الروبوت بأبعاد هيكل 0.40 × 0.30 م على طول ممر الدورية من الإحداثي x = 0.30 م إلى 6.50 م، مع تموّج تعليق طفيف بارتفاع 0.05 م (5 سم).\n\nخطأ شائع: الاعتماد على دوال تأخير زمنية جامدة (delay) داخل حالة العمل، مما يعطل استجابة الروبوت للأحداث الطارئة وقراءات الحساسات اللحظية.\n\nفي الواقع: تُنَفَّذ حالة الدورية في روبوتات المستودعات الذكية (AMR) كعقدة ROS 2 تنشر أوامر السرعة عبر /cmd_vel وتراقب إحداثيات الموضع /odom.",
    "capText": "يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية» على المسارمسار الدورية",
    "settle": {
-    "patrolAuraOpacity": 1,
-    "idleAuraPresent": true,
-    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
-    "elapsedMsAfterGate": null,
-    "clip": {
-     "x": 26,
-     "y": 243,
-     "width": 308,
-     "height": 84
-    }
+    "auraOps": [
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
    },
-   "note": "the same pill band twice: patrol halo LIT (left) vs SUPPRESSED by inline opacity 0 (right) — every changed pixel belongs to the patrol aura",
+   "png": {
+    "w": 1238,
+    "h": 136,
+    "md5": "817210c4ae22e24d5c430e62febc09c3"
+   },
+   "note": "patrol halo + ring LIT (left) vs SUPPRESSED (right): every changed pixel belongs to the active patrol treatment",
+   "clip": {
+    "x": 26,
+    "y": 240,
+    "width": 308,
+    "height": 68
+   },
    "toggleDelta": {
-    "pxOver3": 484,
-    "maxDelta": 63,
-    "meanDelta": 28.6
+    "pxOver3": 3441,
+    "maxDelta": 371,
+    "meanDelta": 281.06
    },
-   "opWhileSuppressed": 0
+   "opWhileSuppressed": [
+    0
+   ]
   },
   "png": {
    "w": 1238,
-   "h": 168,
-   "md5": "a4dcb62eda2fcec80f78ef4bac0bdcc2"
-  }
+   "h": 136,
+   "md5": "817210c4ae22e24d5c430e62febc09c3"
+  },
+  "file": "rb-fsm-lb-s2-ar-360-pills-zoom-pair.png"
+ },
+ {
+  "lang": "ar",
+  "step": 3,
+  "variant": "rest",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 256.2,
+    "b": 429.4,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 338,
+    "b": 538,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "3/5",
+   "title": "الحدث الحساس يوقف الحركة فجأة",
+   "caption": "الفكرة: عندما ترصد الحساسات جسمًا يعترض الطريق، يطلق شرط الحراسة (Guard) حدثًا لحظيًا يقلب الحالة فورًا من «دورية» إلى «حاجز مرصود».\n\nمثال بالأرقام: يرصد الحساس عائقًا مستطيلًا بطول 0.50 م (بين x = 4.0 م و4.5 م) وارتفاع 0.30 م، فيتجمد الروبوت عند x = 3.70 م تاركًا مسافة أمان أمامية قدرها 0.10 م بالضبط.\n\nخطأ شائع: الاعتقاد بأن الروبوت يحتاج لتذكر تاريخ مساره السابق؛ فآلة الحالات النقية تتخذ قرارها الحالي بناءً على الحالة النشطة والمدخل اللحظي فقط.\n\nفي الواقع: ترسل حساسات الأمان مثل SICK Safety Laser Scanners إشارة انقطاع فورية (Interrupt) عبر حوافل CAN-bus لتبديل حالة التحكم خلال أقل من 10 مللي ثانية.",
+   "capText": "الحساس يرى حاجزًا — الحالة تنقلب فورًا إلى «حاجز مرصود»يتجمّد: يستجيب لما الآن فقط",
+   "settle": {
+    "auraOps": [
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
+   },
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "90391988f3be671435b04d63062904db"
+   }
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "90391988f3be671435b04d63062904db"
+  },
+  "file": "rb-fsm-lb-s3-ar-360.png"
+ },
+ {
+  "lang": "ar",
+  "step": 3,
+  "variant": "stagescroll",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 146.2,
+    "b": 319.4,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 338,
+    "b": 538,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "3/5",
+   "title": "الحدث الحساس يوقف الحركة فجأة",
+   "caption": "الفكرة: عندما ترصد الحساسات جسمًا يعترض الطريق، يطلق شرط الحراسة (Guard) حدثًا لحظيًا يقلب الحالة فورًا من «دورية» إلى «حاجز مرصود».\n\nمثال بالأرقام: يرصد الحساس عائقًا مستطيلًا بطول 0.50 م (بين x = 4.0 م و4.5 م) وارتفاع 0.30 م، فيتجمد الروبوت عند x = 3.70 م تاركًا مسافة أمان أمامية قدرها 0.10 م بالضبط.\n\nخطأ شائع: الاعتقاد بأن الروبوت يحتاج لتذكر تاريخ مساره السابق؛ فآلة الحالات النقية تتخذ قرارها الحالي بناءً على الحالة النشطة والمدخل اللحظي فقط.\n\nفي الواقع: ترسل حساسات الأمان مثل SICK Safety Laser Scanners إشارة انقطاع فورية (Interrupt) عبر حوافل CAN-bus لتبديل حالة التحكم خلال أقل من 10 مللي ثانية.",
+   "capText": "الحساس يرى حاجزًا — الحالة تنقلب فورًا إلى «حاجز مرصود»يتجمّد: يستجيب لما الآن فقط",
+   "settle": {
+    "auraOps": [
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
+   },
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "c592dfb5000d99a6df62ce5c3c0395b3"
+   },
+   "note": "inner scroll at end: pills above the window; the lower pills + strip in frame"
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "c592dfb5000d99a6df62ce5c3c0395b3"
+  },
+  "file": "rb-fsm-lb-s3-ar-360-stagescroll.png"
+ },
+ {
+  "lang": "ar",
+  "step": 3,
+  "variant": "caption",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 136.2,
+    "b": 309.4,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 328,
+    "b": 528,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "3/5",
+   "title": "الحدث الحساس يوقف الحركة فجأة",
+   "caption": "الفكرة: عندما ترصد الحساسات جسمًا يعترض الطريق، يطلق شرط الحراسة (Guard) حدثًا لحظيًا يقلب الحالة فورًا من «دورية» إلى «حاجز مرصود».\n\nمثال بالأرقام: يرصد الحساس عائقًا مستطيلًا بطول 0.50 م (بين x = 4.0 م و4.5 م) وارتفاع 0.30 م، فيتجمد الروبوت عند x = 3.70 م تاركًا مسافة أمان أمامية قدرها 0.10 م بالضبط.\n\nخطأ شائع: الاعتقاد بأن الروبوت يحتاج لتذكر تاريخ مساره السابق؛ فآلة الحالات النقية تتخذ قرارها الحالي بناءً على الحالة النشطة والمدخل اللحظي فقط.\n\nفي الواقع: ترسل حساسات الأمان مثل SICK Safety Laser Scanners إشارة انقطاع فورية (Interrupt) عبر حوافل CAN-bus لتبديل حالة التحكم خلال أقل من 10 مللي ثانية.",
+   "capText": "الحساس يرى حاجزًا — الحالة تنقلب فورًا إلى «حاجز مرصود»يتجمّد: يستجيب لما الآن فقط",
+   "settle": {
+    "auraOps": [
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
+   },
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "41394dc24e1f301f88084c129690baf0"
+   },
+   "stageCardBottom": 310,
+   "note": "caption card docked at the stage card's bottom edge + 8 px — no pill overlapped (the 14:45 clip fix); s2 keeps the stage inner scroll at 0 so the lit pills stay in frame"
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "41394dc24e1f301f88084c129690baf0"
+  },
+  "file": "rb-fsm-lb-s3-ar-360-caption.png"
+ },
+ {
+  "lang": "ar",
+  "step": 4,
+  "variant": "rest",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 256.2,
+    "b": 429.4,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 338,
+    "b": 538,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "4/5",
+   "title": "مناورة التفادي ثم استئناف المسار",
+   "caption": "الفكرة: تفتح حالة الخطر مخرجًا مدروسًا بنقل الروبوت إلى «تفادي» لتجاوز العائق، ثم إلى «استئناف» فور خلو المسار ليعود إلى خط سيره الأصلي.\n\nمثال بالأرقام: ينعطف الروبوت عبر 4 نقاط مسار ليرتفع إلى y = 0.60 م مجتازًا العائق ذا الارتفاع 0.30 م بهامش خلوص رأسي 0.15 م خلال 3.2 ثانية، قبل العودة إلى خط y = 0.\n\nخطأ شائع: نسيان إضافة حالة وسيطة للاستئناف والعودة للمسار، مما يدفع الروبوت للدوران الدائري أو تجاوز الهدف النهائي بعد تفادي العقبة.\n\nفي الواقع: تستخدم مكتبات السلوك المتقدمة مثل BehaviorTree.CPP أو SMACH في ROS 2 آلات حالات هرمية (HFSM) للتعافي والتفادي التلقائي في البيئات الديناميكية.",
+   "capText": "أمر التفادي ثم «الطريق صار حرًا» — فيلتقط مساره من جديدينحرف حتى يصفو الطريق ثم يلتقط مساره",
+   "settle": {
+    "auraOps": [
+     1,
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
+   },
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "bc828c38f0f45626579a4236f5ab858b"
+   }
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "bc828c38f0f45626579a4236f5ab858b"
+  },
+  "file": "rb-fsm-lb-s4-ar-360.png"
+ },
+ {
+  "lang": "ar",
+  "step": 4,
+  "variant": "stagescroll",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 146.2,
+    "b": 319.4,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 338,
+    "b": 538,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "4/5",
+   "title": "مناورة التفادي ثم استئناف المسار",
+   "caption": "الفكرة: تفتح حالة الخطر مخرجًا مدروسًا بنقل الروبوت إلى «تفادي» لتجاوز العائق، ثم إلى «استئناف» فور خلو المسار ليعود إلى خط سيره الأصلي.\n\nمثال بالأرقام: ينعطف الروبوت عبر 4 نقاط مسار ليرتفع إلى y = 0.60 م مجتازًا العائق ذا الارتفاع 0.30 م بهامش خلوص رأسي 0.15 م خلال 3.2 ثانية، قبل العودة إلى خط y = 0.\n\nخطأ شائع: نسيان إضافة حالة وسيطة للاستئناف والعودة للمسار، مما يدفع الروبوت للدوران الدائري أو تجاوز الهدف النهائي بعد تفادي العقبة.\n\nفي الواقع: تستخدم مكتبات السلوك المتقدمة مثل BehaviorTree.CPP أو SMACH في ROS 2 آلات حالات هرمية (HFSM) للتعافي والتفادي التلقائي في البيئات الديناميكية.",
+   "capText": "أمر التفادي ثم «الطريق صار حرًا» — فيلتقط مساره من جديدينحرف حتى يصفو الطريق ثم يلتقط مساره",
+   "settle": {
+    "auraOps": [
+     1,
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
+   },
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "66e4de2dea110bdf63cf23dde255e44f"
+   },
+   "note": "inner scroll at end: pills above the window; the lower pills + strip in frame"
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "66e4de2dea110bdf63cf23dde255e44f"
+  },
+  "file": "rb-fsm-lb-s4-ar-360-stagescroll.png"
+ },
+ {
+  "lang": "ar",
+  "step": 4,
+  "variant": "caption",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 136.2,
+    "b": 309.4,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 328,
+    "b": 528,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "4/5",
+   "title": "مناورة التفادي ثم استئناف المسار",
+   "caption": "الفكرة: تفتح حالة الخطر مخرجًا مدروسًا بنقل الروبوت إلى «تفادي» لتجاوز العائق، ثم إلى «استئناف» فور خلو المسار ليعود إلى خط سيره الأصلي.\n\nمثال بالأرقام: ينعطف الروبوت عبر 4 نقاط مسار ليرتفع إلى y = 0.60 م مجتازًا العائق ذا الارتفاع 0.30 م بهامش خلوص رأسي 0.15 م خلال 3.2 ثانية، قبل العودة إلى خط y = 0.\n\nخطأ شائع: نسيان إضافة حالة وسيطة للاستئناف والعودة للمسار، مما يدفع الروبوت للدوران الدائري أو تجاوز الهدف النهائي بعد تفادي العقبة.\n\nفي الواقع: تستخدم مكتبات السلوك المتقدمة مثل BehaviorTree.CPP أو SMACH في ROS 2 آلات حالات هرمية (HFSM) للتعافي والتفادي التلقائي في البيئات الديناميكية.",
+   "capText": "أمر التفادي ثم «الطريق صار حرًا» — فيلتقط مساره من جديدينحرف حتى يصفو الطريق ثم يلتقط مساره",
+   "settle": {
+    "auraOps": [
+     1,
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
+   },
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "440e1b3043af89a425bfa671aad17bca"
+   },
+   "stageCardBottom": 310,
+   "note": "caption card docked at the stage card's bottom edge + 8 px — no pill overlapped (the 14:45 clip fix); s2 keeps the stage inner scroll at 0 so the lit pills stay in frame"
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "440e1b3043af89a425bfa671aad17bca"
+  },
+  "file": "rb-fsm-lb-s4-ar-360-caption.png"
  },
  {
   "lang": "en",
@@ -747,58 +478,23 @@
    "caption": "The idea: The «mission start» event transitions the robot from resting idle into active patrol, where it advances along its planned route while continuously sampling sensors.\n\nWorked example: The robot, sized at 0.40 × 0.30 m chassis dimensions, traverses the patrol corridor from x = 0.30 m to 6.50 m with a gentle 0.05 m (5 cm) suspension bob.\n\nCommon mistake: Using blocking delay functions inside the execution state, which blinds the robot to incoming emergency events and instantaneous sensor updates.\n\nIn real life: Autonomous mobile robots (AMRs) in smart warehouses execute patrol as a ROS 2 node publishing velocity commands over /cmd_vel while tracking /odom coordinates.",
    "capText": "a command arrives and the first transition fires: idle to patrol, onto the routepatrol route",
    "settle": {
-    "patrolAuraOpacity": 1,
-    "idleAuraPresent": true,
-    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
-    "elapsedMsAfterGate": 2729
+    "auraOps": [
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
    },
-   "stageCardScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 239,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 0
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "a501ee812fc7045a22f4003013f37c09"
    }
   },
   "png": {
    "w": 720,
    "h": 1480,
-   "md5": "fa55409e2101734d309c2352e638dd72"
-  }
- },
- {
-  "lang": "en",
-  "step": 2,
-  "variant": "pills-zoom",
-  "fonts": "loaded",
-  "state": {
-   "svgRect": null,
-   "capRect": null,
-   "termsBar": false,
-   "badge": "2/5",
-   "title": "Mission start and patrol rollout",
-   "caption": "The idea: The «mission start» event transitions the robot from resting idle into active patrol, where it advances along its planned route while continuously sampling sensors.\n\nWorked example: The robot, sized at 0.40 × 0.30 m chassis dimensions, traverses the patrol corridor from x = 0.30 m to 6.50 m with a gentle 0.05 m (5 cm) suspension bob.\n\nCommon mistake: Using blocking delay functions inside the execution state, which blinds the robot to incoming emergency events and instantaneous sensor updates.\n\nIn real life: Autonomous mobile robots (AMRs) in smart warehouses execute patrol as a ROS 2 node publishing velocity commands over /cmd_vel while tracking /odom coordinates.",
-   "capText": "a command arrives and the first transition fires: idle to patrol, onto the routepatrol route",
-   "settle": {
-    "patrolAuraOpacity": 1,
-    "idleAuraPresent": true,
-    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
-    "elapsedMsAfterGate": null,
-    "clip": {
-     "x": 26,
-     "y": 250,
-     "width": 308,
-     "height": 84
-    }
-   },
-   "note": "2x clip of the pill stack at rest: pills 1-3, the idle halo sliver above خامل/Idle and the patrol halo slivers around دورية/Patrol"
+   "md5": "a501ee812fc7045a22f4003013f37c09"
   },
-  "png": {
-   "w": 616,
-   "h": 168,
-   "md5": "ffe845a459bf826d72b8090194c8d73a"
-  }
+  "file": "rb-fsm-lb-s2-en-360.png"
  },
  {
   "lang": "en",
@@ -822,23 +518,62 @@
    "caption": "The idea: The «mission start» event transitions the robot from resting idle into active patrol, where it advances along its planned route while continuously sampling sensors.\n\nWorked example: The robot, sized at 0.40 × 0.30 m chassis dimensions, traverses the patrol corridor from x = 0.30 m to 6.50 m with a gentle 0.05 m (5 cm) suspension bob.\n\nCommon mistake: Using blocking delay functions inside the execution state, which blinds the robot to incoming emergency events and instantaneous sensor updates.\n\nIn real life: Autonomous mobile robots (AMRs) in smart warehouses execute patrol as a ROS 2 node publishing velocity commands over /cmd_vel while tracking /odom coordinates.",
    "capText": "a command arrives and the first transition fires: idle to patrol, onto the routepatrol route",
    "settle": {
-    "patrolAuraOpacity": 1,
-    "idleAuraPresent": true,
-    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
-    "elapsedMsAfterGate": 3344
+    "auraOps": [
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
    },
-   "stageCardScroll": {
-    "scrollTop": 103,
-    "scrollHeight": 239,
-    "clientHeight": 136
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "0c3f8484144e38de1bb8f9a78b898e69"
    },
-   "note": "inner scroll at end: lit pills 1-2 above the window; pills 3-5 + rover in frame (the accepted s3/s4 pattern)"
+   "note": "inner scroll at end: pills above the window; the lower pills + strip in frame"
   },
   "png": {
    "w": 720,
    "h": 1480,
    "md5": "0c3f8484144e38de1bb8f9a78b898e69"
-  }
+  },
+  "file": "rb-fsm-lb-s2-en-360-stagescroll.png"
+ },
+ {
+  "lang": "en",
+  "step": 2,
+  "variant": "pills-zoom",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": null,
+   "capRect": null,
+   "termsBar": false,
+   "badge": "2/5",
+   "title": "Mission start and patrol rollout",
+   "caption": "The idea: The «mission start» event transitions the robot from resting idle into active patrol, where it advances along its planned route while continuously sampling sensors.\n\nWorked example: The robot, sized at 0.40 × 0.30 m chassis dimensions, traverses the patrol corridor from x = 0.30 m to 6.50 m with a gentle 0.05 m (5 cm) suspension bob.\n\nCommon mistake: Using blocking delay functions inside the execution state, which blinds the robot to incoming emergency events and instantaneous sensor updates.\n\nIn real life: Autonomous mobile robots (AMRs) in smart warehouses execute patrol as a ROS 2 node publishing velocity commands over /cmd_vel while tracking /odom coordinates.",
+   "capText": "a command arrives and the first transition fires: idle to patrol, onto the routepatrol route",
+   "settle": {
+    "auraOps": [
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
+   },
+   "png": {
+    "w": 616,
+    "h": 136,
+    "md5": "ace2ba0ff59698dd0ad2391abd0a7450"
+   },
+   "clip": {
+    "x": 26,
+    "y": 250,
+    "width": 308,
+    "height": 68
+   }
+  },
+  "png": {
+   "w": 616,
+   "h": 136,
+   "md5": "ace2ba0ff59698dd0ad2391abd0a7450"
+  },
+  "file": "rb-fsm-lb-s2-en-360-pills-zoom.png"
  },
  {
   "lang": "en",
@@ -847,13 +582,13 @@
   "fonts": "loaded",
   "state": {
    "svgRect": {
-    "t": 235,
-    "b": 408.3,
+    "t": 239,
+    "b": 412.3,
     "h": 173.3
    },
    "capRect": {
-    "t": 324,
-    "b": 524,
+    "t": 328,
+    "b": 528,
     "h": 200
    },
    "termsBar": false,
@@ -862,23 +597,25 @@
    "caption": "The idea: The «mission start» event transitions the robot from resting idle into active patrol, where it advances along its planned route while continuously sampling sensors.\n\nWorked example: The robot, sized at 0.40 × 0.30 m chassis dimensions, traverses the patrol corridor from x = 0.30 m to 6.50 m with a gentle 0.05 m (5 cm) suspension bob.\n\nCommon mistake: Using blocking delay functions inside the execution state, which blinds the robot to incoming emergency events and instantaneous sensor updates.\n\nIn real life: Autonomous mobile robots (AMRs) in smart warehouses execute patrol as a ROS 2 node publishing velocity commands over /cmd_vel while tracking /odom coordinates.",
    "capText": "a command arrives and the first transition fires: idle to patrol, onto the routepatrol route",
    "settle": {
-    "patrolAuraOpacity": 1,
-    "idleAuraPresent": true,
-    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
-    "elapsedMsAfterGate": 3828
+    "auraOps": [
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
    },
-   "stageCardScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 239,
-    "clientHeight": 136
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "6e02ed08ed0ad480ccbb9f21526f317c"
    },
-   "note": "stage inner scroll returned to 0 for s2 so the lit pills 1-2 stay in frame; caption card docked below the stage"
+   "stageCardBottom": 310,
+   "note": "caption card docked at the stage card's bottom edge + 8 px — no pill overlapped (the 14:45 clip fix); s2 keeps the stage inner scroll at 0 so the lit pills stay in frame"
   },
   "png": {
    "w": 720,
    "h": 1480,
-   "md5": "3f2c65f1c851c57cd93d4d16361846b9"
-  }
+   "md5": "6e02ed08ed0ad480ccbb9f21526f317c"
+  },
+  "file": "rb-fsm-lb-s2-en-360-caption.png"
  },
  {
   "lang": "en",
@@ -894,29 +631,286 @@
    "caption": "The idea: The «mission start» event transitions the robot from resting idle into active patrol, where it advances along its planned route while continuously sampling sensors.\n\nWorked example: The robot, sized at 0.40 × 0.30 m chassis dimensions, traverses the patrol corridor from x = 0.30 m to 6.50 m with a gentle 0.05 m (5 cm) suspension bob.\n\nCommon mistake: Using blocking delay functions inside the execution state, which blinds the robot to incoming emergency events and instantaneous sensor updates.\n\nIn real life: Autonomous mobile robots (AMRs) in smart warehouses execute patrol as a ROS 2 node publishing velocity commands over /cmd_vel while tracking /odom coordinates.",
    "capText": "a command arrives and the first transition fires: idle to patrol, onto the routepatrol route",
    "settle": {
-    "patrolAuraOpacity": 1,
-    "idleAuraPresent": true,
-    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
-    "elapsedMsAfterGate": null,
-    "clip": {
-     "x": 26,
-     "y": 236,
-     "width": 308,
-     "height": 84
-    }
+    "auraOps": [
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
    },
-   "note": "the same pill band twice: patrol halo LIT (left) vs SUPPRESSED by inline opacity 0 (right) — every changed pixel belongs to the patrol aura",
+   "png": {
+    "w": 1238,
+    "h": 136,
+    "md5": "c553ce0f641093dff725497a8e9b08ae"
+   },
+   "note": "patrol halo + ring LIT (left) vs SUPPRESSED (right): every changed pixel belongs to the active patrol treatment",
+   "clip": {
+    "x": 26,
+    "y": 240,
+    "width": 308,
+    "height": 68
+   },
    "toggleDelta": {
-    "pxOver3": 484,
-    "maxDelta": 63,
-    "meanDelta": 28.62
+    "pxOver3": 3441,
+    "maxDelta": 371,
+    "meanDelta": 281.06
    },
-   "opWhileSuppressed": 0
+   "opWhileSuppressed": [
+    0
+   ]
   },
   "png": {
    "w": 1238,
-   "h": 168,
-   "md5": "91957450e37a8441120d28b37cf22e69"
-  }
+   "h": 136,
+   "md5": "c553ce0f641093dff725497a8e9b08ae"
+  },
+  "file": "rb-fsm-lb-s2-en-360-pills-zoom-pair.png"
+ },
+ {
+  "lang": "en",
+  "step": 3,
+  "variant": "rest",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 249,
+    "b": 422.3,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 338,
+    "b": 538,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "3/5",
+   "title": "Sensor event stops motion instantly",
+   "caption": "The idea: When sensors detect an obstruction, a guard condition fires an immediate event, flipping the active state from «patrol» to «obstacle detected» without hesitation.\n\nWorked example: The distance sensor spots a 0.50 m wide obstacle (spanning x = 4.0 m to 4.5 m) with height 0.30 m, freezing the robot at x = 3.70 m with an exact 0.10 m front bumper margin.\n\nCommon mistake: Assuming the robot needs to remember past path history; a pure state machine decides current action based solely on the active state and immediate input.\n\nIn real life: Safety sensors like SICK Safety Laser Scanners fire immediate hardware interrupts over CAN-bus to transition controller states in under 10 milliseconds.",
+   "capText": "the sensor sees an obstacle — the state flips instantly to obstacle-detectedfrozen: it answers only now",
+   "settle": {
+    "auraOps": [
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
+   },
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "50571f6873fa9c9a6ebf8ab317e4f40a"
+   }
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "50571f6873fa9c9a6ebf8ab317e4f40a"
+  },
+  "file": "rb-fsm-lb-s3-en-360.png"
+ },
+ {
+  "lang": "en",
+  "step": 3,
+  "variant": "stagescroll",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 146,
+    "b": 319.3,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 338,
+    "b": 538,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "3/5",
+   "title": "Sensor event stops motion instantly",
+   "caption": "The idea: When sensors detect an obstruction, a guard condition fires an immediate event, flipping the active state from «patrol» to «obstacle detected» without hesitation.\n\nWorked example: The distance sensor spots a 0.50 m wide obstacle (spanning x = 4.0 m to 4.5 m) with height 0.30 m, freezing the robot at x = 3.70 m with an exact 0.10 m front bumper margin.\n\nCommon mistake: Assuming the robot needs to remember past path history; a pure state machine decides current action based solely on the active state and immediate input.\n\nIn real life: Safety sensors like SICK Safety Laser Scanners fire immediate hardware interrupts over CAN-bus to transition controller states in under 10 milliseconds.",
+   "capText": "the sensor sees an obstacle — the state flips instantly to obstacle-detectedfrozen: it answers only now",
+   "settle": {
+    "auraOps": [
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
+   },
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "bcd395c792f06c3aa8b59d34be4d5791"
+   },
+   "note": "inner scroll at end: pills above the window; the lower pills + strip in frame"
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "bcd395c792f06c3aa8b59d34be4d5791"
+  },
+  "file": "rb-fsm-lb-s3-en-360-stagescroll.png"
+ },
+ {
+  "lang": "en",
+  "step": 3,
+  "variant": "caption",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 136,
+    "b": 309.3,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 328,
+    "b": 528,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "3/5",
+   "title": "Sensor event stops motion instantly",
+   "caption": "The idea: When sensors detect an obstruction, a guard condition fires an immediate event, flipping the active state from «patrol» to «obstacle detected» without hesitation.\n\nWorked example: The distance sensor spots a 0.50 m wide obstacle (spanning x = 4.0 m to 4.5 m) with height 0.30 m, freezing the robot at x = 3.70 m with an exact 0.10 m front bumper margin.\n\nCommon mistake: Assuming the robot needs to remember past path history; a pure state machine decides current action based solely on the active state and immediate input.\n\nIn real life: Safety sensors like SICK Safety Laser Scanners fire immediate hardware interrupts over CAN-bus to transition controller states in under 10 milliseconds.",
+   "capText": "the sensor sees an obstacle — the state flips instantly to obstacle-detectedfrozen: it answers only now",
+   "settle": {
+    "auraOps": [
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
+   },
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "66f42c9bc392b370d20c7bf579b787ea"
+   },
+   "stageCardBottom": 310,
+   "note": "caption card docked at the stage card's bottom edge + 8 px — no pill overlapped (the 14:45 clip fix); s2 keeps the stage inner scroll at 0 so the lit pills stay in frame"
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "66f42c9bc392b370d20c7bf579b787ea"
+  },
+  "file": "rb-fsm-lb-s3-en-360-caption.png"
+ },
+ {
+  "lang": "en",
+  "step": 4,
+  "variant": "rest",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 249,
+    "b": 422.3,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 338,
+    "b": 538,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "4/5",
+   "title": "Avoidance detour then route resumption",
+   "caption": "The idea: Obstacle detection opens a dedicated exit to «avoid» for circumventing the blockage, transitioning to «resume» once clear to rejoin the nominal path.\n\nWorked example: The robot maneuvers through 4 detour waypoints rising to y = 0.60 m, clearing the 0.30 m obstacle by a 0.15 m top margin over 3.2 seconds before returning to y = 0.\n\nCommon mistake: Omitting a dedicated resumption state after obstacle avoidance, causing the robot to orbit aimlessly or overshoot the goal when attempting to rejoin the path.\n\nIn real life: Advanced robotics frameworks like BehaviorTree.CPP or ROS 2 SMACH use hierarchical state machines (HFSM) for structured recovery and obstacle circumvention.",
+   "capText": "the avoid command, then path-clear — it picks its route back upit swerves until the path clears, then rejoins its route",
+   "settle": {
+    "auraOps": [
+     1,
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
+   },
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "90161e75093e2445854449a2a42b652b"
+   }
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "90161e75093e2445854449a2a42b652b"
+  },
+  "file": "rb-fsm-lb-s4-en-360.png"
+ },
+ {
+  "lang": "en",
+  "step": 4,
+  "variant": "stagescroll",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 146,
+    "b": 319.3,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 338,
+    "b": 538,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "4/5",
+   "title": "Avoidance detour then route resumption",
+   "caption": "The idea: Obstacle detection opens a dedicated exit to «avoid» for circumventing the blockage, transitioning to «resume» once clear to rejoin the nominal path.\n\nWorked example: The robot maneuvers through 4 detour waypoints rising to y = 0.60 m, clearing the 0.30 m obstacle by a 0.15 m top margin over 3.2 seconds before returning to y = 0.\n\nCommon mistake: Omitting a dedicated resumption state after obstacle avoidance, causing the robot to orbit aimlessly or overshoot the goal when attempting to rejoin the path.\n\nIn real life: Advanced robotics frameworks like BehaviorTree.CPP or ROS 2 SMACH use hierarchical state machines (HFSM) for structured recovery and obstacle circumvention.",
+   "capText": "the avoid command, then path-clear — it picks its route back upit swerves until the path clears, then rejoins its route",
+   "settle": {
+    "auraOps": [
+     1,
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
+   },
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "5f1c6d119ce12c4b33f5339063435e4e"
+   },
+   "note": "inner scroll at end: pills above the window; the lower pills + strip in frame"
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "5f1c6d119ce12c4b33f5339063435e4e"
+  },
+  "file": "rb-fsm-lb-s4-en-360-stagescroll.png"
+ },
+ {
+  "lang": "en",
+  "step": 4,
+  "variant": "caption",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 136,
+    "b": 309.3,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 328,
+    "b": 528,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "4/5",
+   "title": "Avoidance detour then route resumption",
+   "caption": "The idea: Obstacle detection opens a dedicated exit to «avoid» for circumventing the blockage, transitioning to «resume» once clear to rejoin the nominal path.\n\nWorked example: The robot maneuvers through 4 detour waypoints rising to y = 0.60 m, clearing the 0.30 m obstacle by a 0.15 m top margin over 3.2 seconds before returning to y = 0.\n\nCommon mistake: Omitting a dedicated resumption state after obstacle avoidance, causing the robot to orbit aimlessly or overshoot the goal when attempting to rejoin the path.\n\nIn real life: Advanced robotics frameworks like BehaviorTree.CPP or ROS 2 SMACH use hierarchical state machines (HFSM) for structured recovery and obstacle circumvention.",
+   "capText": "the avoid command, then path-clear — it picks its route back upit swerves until the path clears, then rejoins its route",
+   "settle": {
+    "auraOps": [
+     1,
+     1
+    ],
+    "gate": "step auras at computed opacity >= 0.999 (s2 patrol fade delay 2.1+0.5 s -> >= ~3.0 s step time with the 400 ms dwell, per ORDERS 14:00 >= 2.7 s; s3 amber + 1200 ms dwell; s4 violet AND cyan + 400 ms dwell) — real animation clock, no reduce"
+   },
+   "png": {
+    "w": 720,
+    "h": 1480,
+    "md5": "d2cb161b2862cd88bc835878620a3a74"
+   },
+   "stageCardBottom": 310,
+   "note": "caption card docked at the stage card's bottom edge + 8 px — no pill overlapped (the 14:45 clip fix); s2 keeps the stage inner scroll at 0 so the lit pills stay in frame"
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "d2cb161b2862cd88bc835878620a3a74"
+  },
+  "file": "rb-fsm-lb-s4-en-360-caption.png"
  }
 ]

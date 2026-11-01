@@ -179,3 +179,44 @@ player's stepT (deterministic, unchanged between sets — disclosed).
 
 Audit: redock-audit.json (22 rows — 12 s3/s4 kept byte-for-byte, 10 s2 rows
 rebuilt with `state.settle`). MD5SUMS: MD5SUMS.txt, 22 PNGs. Dev only, never main.
+
+## ADDENDUM 2 — Director 14:45 (3261e982): the ACTIVE pill now reads — the ring landed, s2–s4 re-shot
+
+The verdict accepted the settle gate and the toggle pair but ruled the
+frames "don't teach the caption": the glow alone (max dRGB 63) is not a
+student-visible state change. The fix is in the scene, as ordered
+(rb-fsm-scene-mobile-steps.tsx — `ActiveRing`, wire-ins at the three strip
+steps): **the active state's pill now carries a ~2 px accent border at 360**
+(a 5.5 u ring at the strip scale, 5 u outside the pill body) in the step's
+own accent — patrol `ACC` at s2, amber at s3, violet at s4. `--mod-robotics`
+#8c6d46 holds **4.8:1 on card white** (the 3:1 non-text rule) — the order's
+contrast floor is met with margin. **The halo stays painted as the extra**
+(the ring fades in inside the same motion.g wrapper as its halo, so the
+treatment appears exactly when the transition settles). File budget held:
+the file was AT the rb-d13 400-line cap, so the +12 lines were paid for with
+comment compression — **399 lines**, rb-d13 EXIT 0, rb-fsm 154 ✓ EXIT 0,
+scene-overlap live gate 0 un-allow-listed overlaps, scene-overlap-desktop ✓,
+dock-clearance + r4 PASS, typecheck 0, lint 0 errors.
+
+**The «تفادي» mid-glyph clip, fixed by "show it whole":** measured live, the
+stage window's cut sits at 197 u at scrollTop 0 (mid-pill-4) and can only
+move DOWN, so the s2 rest + caption states scroll the inner card by ~7 px to
+land the cut at **219 u — the pill 4/5 body gap**: pills 1–4 whole (تفادي
+whole), pill 5 clipped cleanly above its body, nothing cut mid-glyph. The
+caption card docks at the stage card's bottom edge + 8 px (no overlap).
+
+Re-shot on the tip (b7ac952a + this fix), 360×740 dsf 2, real clock, per-step
+settle gates (s2 patrol fade ≥ ~3.0 s step time; s3 amber + its ride window;
+s4 violet AND cyan fades): 22 frames — 18 suite (s2/s3/s4 × rest/stagescroll/
+caption × AR/EN) + the s2 pills-zoom (2×) + the s2 toggle-pair ×2 locales.
+The pair now moves **3441 px (max ΔRGB 371)** when the patrol treatment is
+suppressed — the ring IS the visible state change. Each frame read against
+its caption + code: s2 the ring on «دورية»/Patrol (caption «من وضع السكون
+إلى حالة الدورية النشطة» / "from resting idle into active patrol", code
+253–255 + the ring wire-in); s3 the ring on «حاجز مرصود» (amber elbow +
+frozen rover); s4 the ring on «تفادي» (violet detour + cyan re-acquisition).
+s3/s4 re-checked after the style change — their accepted highlights are
+unchanged and now carry their own rings.
+
+Audit: redock-audit.json rebuilt (22 rows, `state.settle` per frame, carried
+badge/title/caption). MD5SUMS: 22 PNGs. Dev only, never main.

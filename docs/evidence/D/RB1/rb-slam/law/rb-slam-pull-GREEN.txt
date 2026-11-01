@@ -1,0 +1,17 @@
+✓ the shared §5 pull window module exists (rb-slam-pull.ts)
+✓ §5: the snap animates over about 1.2 s
+✓ the snap starts after the recognition beat (60% of the step) and fits inside the step
+✓ SLAM_CLOSURE_DURATION_S matches the recorded ar closure step duration
+✓ SLAM_CLOSURE_DURATION_S matches the recorded en closure step duration
+✓ pullRamp is 0 before the snap starts
+✓ pullRamp hits 1 exactly at start + 1.2 s and stays there
+✓ pullRamp is monotone across the step
+✓ pullRamp moves strictly inside the 1.2 s window (not a jump-cut)
+✓ the snap completes at 9.60 s == start 8.40 s + 1.2 s
+✓ a last-40%-of-step span (0.4 × DUR) can never pass as the §5 snap
+✓ a whole-step span (DUR) can never pass as the §5 snap
+✓ the desktop closure step pulls through pullRamp (the shared §5 window)
+✓ the phone closure step pulls through pullRamp (the shared §5 window)
+✓ the desktop's old last-40% mapping is gone: (stepT - 0.6) / 0.4 no longer in the file
+✓ the phone's old whole-step mapping is gone: smoothstep on the RAW step clock no longer in the file
+✓ hygiene: /drone/i → 0 matches in rb-slam-pull.ts

@@ -5,6 +5,7 @@
 import { motion } from "framer-motion";
 import { Aura, Chip, Lbl, clamp01m, morphEase } from "../shared";
 import type { RbSlamLabels } from "./rb-slam-scene-labels";
+import { pullRamp } from "./rb-slam-pull";
 import { Room } from "./rb-kit";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import {
@@ -161,14 +162,15 @@ export function StepDrift({ labels: L, stepT }: { labels: RbSlamLabels; stepT: n
 }
 
 /* ---------- Step 3 (idx 3): the graph pulls the map true ----------
-   pullT = eased progress over the LAST 40% of the step clock —
-   the Director's 1.2 s pull-tight. Nodes ride graphPoseAt (the
-   module's own drifted→relaxed tween); the ghost room (drifted
-   frame) snaps onto the true Room; the matching scan pair
-   S4/S6 glows when the pull starts. */
+   pullT = the shared §5 pull-tight window (rb-slam-pull): the snap
+   starts after the recognition beat and completes 1.2 s of step
+   time later — DIRECTOR.md §5 "animated over about 1.2 s". Nodes
+   ride graphPoseAt (the module's own drifted→relaxed tween); the
+   ghost room (drifted frame) snaps onto the true Room; the
+   matching scan pair S4/S6 glows when the pull starts. */
 
 export function StepClosure({ labels: L, stepT }: { labels: RbSlamLabels; stepT: number }) {
-  const pullT = morphEase(clamp01m((stepT - 0.6) / 0.4));
+  const pullT = morphEase(pullRamp(stepT));
   /* the scan-match highlight: rises fast at pull start, then rests */
   const glow = clamp01m(pullT / 0.18) * (1 - 0.7 * clamp01m((pullT - 0.35) / 0.65));
   const gx = q2(GHOST_SHIFT.x * (1 - pullT));

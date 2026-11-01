@@ -5,6 +5,7 @@
 import { motion } from "framer-motion";
 import { Aura, Check, Chip, Lbl } from "../shared";
 import type { RbSlamLabels } from "./rb-slam-scene-labels";
+import { pullRamp } from "./rb-slam-pull";
 import {
   MobileRobotGlyph,
   OccupancyGrid,
@@ -188,8 +189,11 @@ export function MStepDrift({ labels: L, stepT }: MStepProps) {
 
 export function MStepClosure({ labels: L, stepT }: MStepProps) {
   const t = stepT ?? 0;
-  /* pullT = eased stepT — the 1.2 s pull-tight rides the step clock */
-  const pullT = t * t * (3 - 2 * t);
+  /* pullT = smoothstep over the SHARED §5 window (rb-slam-pull):
+     the snap starts at the recognition beat and completes 1.2 s of
+     step time later — the same window the desktop composition rides */
+  const r = pullRamp(t);
+  const pullT = r * r * (3 - 2 * r);
   const node = (k: number) => VIEW.toScreen(graphPoseAt(k, pullT));
   /* the believed outline sits at the drift envelope and snaps onto the
      true Room across pullT (offset = driftAt(PATH_LEN_M) — the SAME

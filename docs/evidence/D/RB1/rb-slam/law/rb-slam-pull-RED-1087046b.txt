@@ -1,0 +1,5 @@
+✗ the shared §5 pull window module exists (rb-slam-pull.ts) — got false, want true
+✗ the desktop closure step pulls through pullRamp (the shared §5 window) — got false, want true
+✗ the phone closure step pulls through pullRamp (the shared §5 window) — got false, want true
+✗ the desktop's old last-40% mapping is gone: (stepT - 0.6) / 0.4 no longer in the file — got false, want true
+✗ the phone's old whole-step mapping is gone: smoothstep on the RAW step clock no longer in the file — got false, want true

@@ -1,0 +1,435 @@
+/*
+ * PY-CODE-LINE — the D15 census law (FINISH-LINE §1: "Every Python
+ * concept shows the code line that is running and the variables table").
+ *
+ *   Run: bun tests/ci/py-code-line.test.mjs   (browser law; env-skip without chromium)
+ *
+ * A census over ALL 15 Python concepts × EVERY guided step (5) ×
+ * 1440×900 AND 390×844 × AR AND EN — 300 rendered states on the
+ * standalone production build (the d18-phone / scene-label-crossing
+ * harness). Deep links (?step=N, 1-based) land the player on the step;
+ * the transport's segmented seek (the step's own segment button clicked
+ * at its far end) walks the step clock to its SETTLED state — the frame
+ * that must alone explain the step (R6.3).
+ *
+ * Per step the census holds an authored ORACLE (Python truth, tied to
+ * the step's own caption):
+ *   cap   fragments from the step's AR/EN caption (s1..s5Hint) — every
+ *         fragment must appear in the rendered page text (the page text
+ *         is joined and whitespace-collapsed before matching, so the
+ *         mobile 40-char hint wrap cannot break a fragment);
+ *   line  the code line that must be HIGHLIGHTED — the highlight-bar
+ *         row's exact normalized text. A string: the set of highlighted
+ *         rows contains it. An array: set equality (steps with an
+ *         intentional second running panel — py-tuples s2's read +
+ *         rejected-write pair);
+ *   vars  the exact [name, value] rows of the variables table at the
+ *         settled state (order-sensitive, values Python-real), OR null
+ *         = the step has NO variable state (the assignment never
+ *         completes / a flow-only step) and NO table may render — a
+ *         table on such a step would be decoration (the GAPS-D15-D16
+ *         census n/a rule, now machine-checked).
+ *
+ * DOM contract (both viewports):
+ *   · the highlight bar = the rect inside g[data-dw-code] whose
+ *     computed fill resolves var(--mod-python) and whose height is a
+ *     ROW BAR (≤ 30 px — excludes the py-lists s5 sweep glow, 38 px);
+ *   · the running row = the text in that group whose box the bar covers;
+ *   · the variables table = g[data-dw-vars] rows paired by y (name =
+ *     left text, value = right text; LRI/PDI isolates stripped).
+ *
+ * BORN RED (this commit, UNWIRED — the d18-landscape precedent: wire
+ * only when green): every phone composition shows no highlight bar and
+ * no variables table anywhere (GAPS-D15-D16 §0 finding 3, still true at
+ * this tip), plus the desktop per-step gaps. The red birth catalog is
+ * frozen to docs/evidence/D/D15-line/law-red-birth.txt. A PY_CODE_LINE_ONLY
+ * env var (comma-separated concept ids) narrows a LOCAL run to those
+ * concepts for fix-round iteration — it is a dev convenience, never set
+ * in CI; the wired gate always runs the full census.
+ */
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { ok, failures } from "./assert.mjs";
+import { ensureStandaloneServer, launchChromium } from "./standalone-server.mjs";
+import { getContentRecord } from "../../src/content/index.ts";
+
+/* ============================================================
+   THE CENSUS — one row per concept/step. Values are the settled
+   state's truth; cap fragments come verbatim from the scenes'
+   own AR/EN captions (py-*-labels.ts / py-variables-scene-texts.ts).
+   ============================================================ */
+const CENSUS = {
+  "py-operators": [
+    { cap: { ar: ["الجمع والطرح والضرب", "عشريًا دائمًا"], en: ["the arithmetic family", "always yields a decimal"] }, line: "r = a / b", vars: [["a", "7"], ["b", "2"], ["r", "3.5"]] },
+    { cap: { ar: ["القسمة الصحيحة والباقي"], en: ["floor and remainder"] }, line: "m = 7 % 2", vars: [["q", "3"], ["m", "1"]] },
+    { cap: { ar: ["2 ** 10", "1024"], en: ["2 ** 10 gives 1024"] }, line: "ok = 7 >= 7", vars: [["x", "1024"], ["ok", "True"]] },
+    { cap: { ar: ["المنطق والصدقية"], en: ["logic and truthiness"] }, line: "n = not p", vars: [["p", "True"], ["q", "False"], ["a", "False"], ["o", "True"], ["n", "False"]] },
+    { cap: { ar: ["الأقواس تحسم", "14", "20"], en: ["parentheses settle it", "14", "20"] }, line: "b = (2 + 3) * 4", vars: [["a", "14"], ["b", "20"]] },
+  ],
+  "py-types": [
+    { cap: { ar: ["الشارة جزء من القيمة"], en: ["the badge belongs to the value"] }, line: `s = "مرحبا"`, vars: [["n", "5"], ["s", `"مرحبا"`]] },
+    { cap: { ar: ["بلا سقف"], en: ["no ceiling"] }, line: "d = len(str(x))", vars: [["x", "16"], ["d", "2"]] },
+    { cap: { ar: ["0.1 + 0.2"], en: ["0.1 + 0.2 shows an unexpected tail"] }, line: "r = 0.1 + 0.2", vars: [["r", "0.30000000000000004"]] },
+    { cap: { ar: ["غير قابل للتغيير"], en: ["str is immutable"] }, line: `s[0] = "z"`, vars: [["s", `"مرحبا"`]] },
+    { cap: { ar: ["الاسم يتحول والقيمة تصفّ"], en: ["the name flips; the value declares"] }, line: `x = 5 … x = "خمسة"`, vars: [["x", `"خمسة"`]] },
+  ],
+  "py-variables": [
+    { cap: { ar: ["صندوق يحمل اسمًا"], en: ["a box with a name"] }, line: "x = 5", vars: [["x", "5"]] },
+    { cap: { ar: ["تسند القيمة إلى الاسم"], en: ["assigns value to name"] }, line: `x = 5 · name = "DeepWire"`, vars: [["x", "5"], ["name", `"DeepWire"`]] },
+    { cap: { ar: ["إعادة الإسناد"], en: ["Reassignment"] }, line: "x = 7", vars: [["x", "7"]] },
+    { cap: { ar: ["ملصقات تُلصق على الكائنات"], en: ["names are tags stuck on objects"] }, line: "a = 100 · b = a", vars: [["a", "100"], ["b", "100"]] },
+    { cap: { ar: ["لتغيير القيمتين"], en: ["change both values"] }, line: "print(x + y)", vars: [["x", "3"], ["y", "100"]] },
+  ],
+  "py-conditions": [
+    { cap: { ar: ["مفترق السؤال"], en: ["the question fork"] }, line: `label = "ناجح" if score >= 60 else "راسب"`, vars: [["score", "72"], ["label", `"ناجح"`]] },
+    { cap: { ar: ["فرعان لا ثالث لهما"], en: ["two branches, no third"] }, line: "if score >= 90:", vars: [["score", "95"]] },
+    { cap: { ar: ["سلسلة الفحوص"], en: ["the chain of checks"] }, line: `grade = "ممتاز"`, vars: [["score", "95"], ["grade", `"ممتاز"`]] },
+    { cap: { ar: ["شرط داخل شرط"], en: ["a condition within a condition"] }, line: `grade = "جيد"`, vars: [["score", "85"], ["grade", `"جيد"`]] },
+    { cap: { ar: ["اختيار في سطر واحد"], en: ["choosing in one line"] }, line: `badge = "نجم"`, vars: [["logged_in", "True"], ["score", "95"], ["badge", `"نجم"`]] },
+  ],
+  "py-loops": [
+    { cap: { ar: ["المسح حبةً حبة"], en: ["walking bead by bead"] }, line: "for item in basket:", vars: [["item", "هيل"]] },
+    { cap: { ar: ["مصنع الأرقام", "range(5)"], en: ["the number factory", "range(5)"] }, line: "for i in range(5):", vars: [["i", "4"]] },
+    { cap: { ar: ["ما دام الشرط صادقًا"], en: ["as long as the condition holds"] }, line: "while count > 0:", vars: [["count", "0"]] },
+    { cap: { ar: ["مسرّيا التحكم"], en: ["the two control levers"] }, line: `if ch == "d": break`, vars: [["ch", `"d"`]] },
+    { cap: { ar: ["فرع الفشل الآمن", "بلا break"], en: ["the safe-failure branch", "without break"] }, line: `else: print("لا مفتاح")`, vars: [["item", `"سكر"`]] },
+  ],
+  "py-lists": [
+    { cap: { ar: ["رف يرقم من الصفر"], en: ["a shelf numbered from zero"] }, line: `fruits = ["تمر", "قهوة", "هيل"]`, vars: [["fruits", `["تمر", "قهوة", "هيل"]`]] },
+    { cap: { ar: ["[0]", "[-1]"], en: ["[0] from the front", "[-1] from the back"] }, line: "b = fruits[-1]", vars: [["a", `"تمر"`], ["b", `"هيل"`]] },
+    { cap: { ar: ["تنمو وتنكمش في مكانها"], en: ["growing and shrinking in place"] }, line: "last = fruits.pop()", vars: [["fruits", `["تمر", "قهوة", "هيل"]`], ["last", `"سكر"`]] },
+    { cap: { ar: ["[1:3]", "الفهرسين 1 و 2"], en: ["[1:3] takes indexes 1 and 2"] }, line: "part = fruits[1:3]", vars: [["part", `['قهوة', 'هيل']`]] },
+    { cap: { ar: ["الفهم بالقوائم"], en: ["a comprehension"] }, line: "squares = [n**2 for n in (1, 2, 3)]", vars: [["squares", "[1, 4, 9]"]] },
+  ],
+  "py-tuples": [
+    { cap: { ar: ["الصف يتجمّد"], en: ["the tuple freezes"] }, line: "t = (10, 20, 30)", vars: [["t", "(10, 20, 30)"]] },
+    { cap: { ar: ["القراءة بالفهرس", "الكتابة ممنوعة"], en: ["reading by index", "writing is forbidden"] }, line: ["t[0] →", "t[0] = 99"], vars: [["t", "(10, 20, 30)"]] },
+    { cap: { ar: ["التعبئة والتفريغ"], en: ["packing and unpacking"] }, line: "x, y, z = point", vars: [["point", "(10, 20, 30)"], ["x", "10"], ["y", "20"], ["z", "30"]] },
+    { cap: { ar: ["التبادل بسطر واحد"], en: ["swapping in one line"] }, line: "a, b = b, a", vars: [["a", "9"], ["b", "5"]] },
+    { cap: { ar: ["الصف مفتاحًا للقاموس"], en: ["a tuple as dictionary key"] }, line: `distances = {("جدة", "مكة"): 79}`, vars: [["distances", `{('جدة', 'مكة'): 79}`]] },
+  ],
+  "py-dicts": [
+    { cap: { ar: ["درج بكل ملصق"], en: ["a label on every drawer"] }, line: `user = {"الاسم": "سارة"}`, vars: [["user", `{"الاسم": "سارة"}`]] },
+    { cap: { ar: ["القفزة المباشرة"], en: ["the direct jump"] }, line: `city = user["المدينة"]`, vars: [["city", `"الرياض"`]] },
+    { cap: { ar: ["جلب بلا انهيار"], en: ["fetching without crashing"] }, line: `phone = user.get("الهاتف", "—")`, vars: [["phone", `"—"`]] },
+    { cap: { ar: ["الأزواج بترتيب الإدراج"], en: ["pairs in insertion order"] }, line: `user = {"الاسم": …, "المدينة": …, "العمر": … }`, vars: [["user", `{"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27}`]] },
+    { cap: { ar: ["الفهم بالقواميس"], en: ["a comprehension"] }, line: "squares = {n: n**2 for n in (1, 2, 3)}", vars: [["squares", "{1: 1, 2: 4, 3: 9}"]] },
+  ],
+  "py-sets": [
+    { cap: { ar: ["التكرار يذوب"], en: ["duplicates dissolve"] }, line: "my_set = {3, 7, 9}", vars: [["my_set", "{3, 7, 9}"]] },
+    { cap: { ar: ["add() يُدخل", "discard() يُخرج"], en: ["add() inserts and discard() removes"] }, line: "my_set.discard(7)", vars: [["my_set", "{9, 3, 5}"], ["len(my_set)", "3"]] },
+    { cap: { ar: ["الاتحاد بالعامل"], en: ["union with"] }, line: "result = s1 | s2", vars: [["s1", "{1, 2, 3}"], ["s2", "{3, 4, 5}"], ["result", "{1, 2, 3, 4, 5}"]] },
+    { cap: { ar: ["التقاطع بالعامل"], en: ["intersection with"] }, line: "result = s1 & s2", vars: [["s1", "{1, 2, 3}"], ["s2", "{3, 4, 5}"], ["result", "{3}"]] },
+    { cap: { ar: ["سرّ السرعة"], en: ["the speed secret"] }, line: "in_list = 5 in my_list", vars: [["in_set", "True"], ["in_list", "True"]] },
+  ],
+  "py-functions": [
+    { cap: { ar: ["آلة تحمل اسمًا"], en: ["a machine with a name"] }, line: "def greet(name):", vars: null },
+    { cap: { ar: ["النداء وتمرير الوسيطة"], en: ["the call and the argument"] }, line: `greet("سارة")`, vars: [["name", `"سارة"`]] },
+    { cap: { ar: ["الإرجاع ينهي التنفيذ"], en: ["return ends execution"] }, line: "return greeting", vars: [["result", "'أهلًا سارة'"]] },
+    { cap: { ar: ["قيمة افتراضية ونطاق محلي"], en: ["a default and a local scope"] }, line: "tea(2) # cups = 3", vars: [["count", "2"], ["cups", "3"], ["total", "5"]] },
+    { cap: { ar: ["سطر يوثق الآلة"], en: ["the line that documents"] }, line: `"""تحيّة قصيرة للضيف"""`, vars: null },
+  ],
+  "py-modules": [
+    { cap: { ar: ["الملف يصير وحدة"], en: ["the file becomes a module"] }, line: "import mytools", vars: null },
+    { cap: { ar: ["import تجلب الوحدة كاملة"], en: ["import fetches the whole module"] }, line: "import math", vars: [["math", "module"]] },
+    { cap: { ar: ["الاسم وحده يُسحب ويُلقَّب"], en: ["the name alone is pulled and nicknamed"] }, line: "from math import sqrt as root", vars: [["root", "built-in sqrt"]] },
+    { cap: { ar: ["حارس __main__"], en: ["the __main__ guard"] }, line: `if __name__ == "__main__":`, vars: [["__name__", `"__main__"`]] },
+    { cap: { ar: ["الحِزم تجمع الوحدات"], en: ["packages gather modules"] }, line: "import shop.cart", vars: [["shop", "package"]] },
+  ],
+  "py-libraries": [
+    { cap: { ar: ["الوقوف على أكتاف الآخرين"], en: ["Standing on the shoulders of others"] }, line: "import requests", vars: [["requests", "module"]] },
+    { cap: { ar: ["البطاريات مرفقة"], en: ["Batteries included"] }, line: "print(math.sqrt(16))", vars: [["math", "module"]] },
+    { cap: { ar: ["pip ينزّل من المستودع"], en: ["pip installs from the global repository"] }, line: "import requests", vars: [["requests", "module"]] },
+    { cap: { ar: ["عمالقة المجتمع"], en: ["The community's giants"] }, line: "import pandas as pd", vars: [["requests", "module"], ["np", "module"], ["pd", "module"]] },
+    { cap: { ar: ["مجتمع بايثون كله خلفك"], en: ["The whole Python community behind you"] }, line: "import numpy as np", vars: [["requests", "module"], ["np", "module"]] },
+  ],
+  "py-files": [
+    { cap: { ar: ["ثلاثة أبواب للملف"], en: ["three doors to a file"] }, line: `f = open("data.txt", "r")`, vars: [["f", "TextIOWrapper 'r'"]] },
+    { cap: { ar: ["الكتابة بـ write()"], en: ["writing with write()"] }, line: `f.write("السطر الأول" + "\\n")`, vars: [["data.txt", `"السطر الأول"`]] },
+    { cap: { ar: ["ثلاث درجات للقراءة"], en: ["three grades of reading"] }, line: "data = f.read()", vars: [["data", `"السطر الأول\\n…"`]] },
+    { cap: { ar: ["with يغلق عنكم"], en: ["with closes for you"] }, line: `with open("data.txt") as f:`, vars: [["f.closed", "True"]] },
+    { cap: { ar: ["الترميز يحفظ العربية"], en: ["encoding keeps Arabic safe"] }, line: `b = "مرحبا".encode("utf-8")`, vars: [["b", `b'\\xd9\\x85\\xd8\\xb1…'`], ["len(b)", "10"]] },
+  ],
+  "py-oop": [
+    { cap: { ar: ["الصنف مخطط"], en: ["the class is a blueprint"] }, line: "class Robot:", vars: null },
+    { cap: { ar: ["الميلاد عبر __init__"], en: ["birth through __init__"] }, line: `r1 = Robot("رفيق")`, vars: [["r1.name", `"رفيق"`], ["r1.battery", "100"]] },
+    { cap: { ar: ["خصائص وأساليب"], en: ["attributes and methods"] }, line: "r1.move()", vars: [["r1.name", `"رفيق"`], ["r1.battery", "100"]] },
+    { cap: { ar: ["الوراثة تمدّ الجسور"], en: ["inheritance bridges across"] }, line: "class Drone(Robot):", vars: null },
+    { cap: { ar: ["super() ينادي الأب"], en: ["super() calls the parent"] }, line: "super().__init__(name)", vars: [["self.name", `"رفيق"`], ["self.battery", "100"], ["self.altitude", "0"]] },
+  ],
+  "py-exceptions": [
+    { cap: { ar: ["الخطأ يوقف كل شيء"], en: ["the error halts everything"] }, line: `n = int("")`, vars: null },
+    { cap: { ar: ["شبكة try / except"], en: ["the try / except net"] }, line: "except ValueError: n = 0", vars: [["n", "0"]] },
+    { cap: { ar: ["التقطوا النوع المحدد"], en: ["catch the specific type"] }, line: "except ValueError:", vars: null },
+    { cap: { ar: ["else و finally"], en: ["else and finally"] }, line: "finally: close()", vars: null },
+    { cap: { ar: ["raise تبثّ خطأكم"], en: ["raise broadcasts your error"] }, line: `raise ValueError("عمر مستحيل")`, vars: [["age", "-5"]] },
+  ],
+};
+
+const VIEWPORTS = [
+  { w: 1440, h: 900, mobile: false },
+  { w: 390, h: 844, mobile: true },
+];
+const LOCALES = ["ar", "en"];
+const STEPS = 5; /* the content law: exactly 5 steps per concept */
+
+const ONLY = (process.env.PY_CODE_LINE_ONLY || "").split(",").map((s) => s.trim()).filter(Boolean);
+const CONCEPTS = ONLY.length ? ONLY : Object.keys(CENSUS);
+
+/* the authored step durations — the transport's seekFraction works in
+   DURATION space while the segmented bar draws EQUAL segments, so a
+   segment click must be mapped through the real durations to land on
+   the wanted step's end (the equal-segment assumption desyncs the
+   census onto a neighbour step — caught red on the first run). */
+const DUR = {};
+for (const c of CONCEPTS) {
+  const rec = getContentRecord(c);
+  if (!rec) { console.error(`✗ no content record for ${c}`); process.exit(1); }
+  DUR[c] = { ar: rec.steps.ar.map((s) => s.duration), en: rec.steps.en.map((s) => s.duration) };
+}
+
+/* ---------- in-page extraction ---------- */
+const extractInPage = () => {
+  const norm = (s) =>
+    String(s)
+      .replace(/[\u2066\u2069\u200e\u200f\u202a-\u202e]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return false;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === "hidden" || cs.display === "none") return false;
+    let eff = 1, node = el;
+    for (let i = 0; i < 10 && node && eff >= 0.05; i++) {
+      eff *= parseFloat(getComputedStyle(node).opacity || "1");
+      node = node.parentElement;
+    }
+    return eff >= 0.05;
+  };
+  /* the module accent colour, resolved (the bar paints var(--mod-python)) */
+  const probe = document.createElement("span");
+  probe.style.color = "var(--mod-python)";
+  probe.style.display = "none";
+  document.body.appendChild(probe);
+  const barColor = getComputedStyle(probe).color;
+  probe.remove();
+
+  const lines = [];
+  for (const g of document.querySelectorAll('g[data-dw-code="true"]')) {
+    if (!visible(g)) continue;
+    const bars = [...g.querySelectorAll("rect")].filter((r) => {
+      if (getComputedStyle(r).fill !== barColor) return false;
+      const h = r.getBoundingClientRect().height;
+      return h > 6 && h <= 30; /* a ROW bar — the sweep glow is 38 px tall */
+    });
+    const texts = [...g.querySelectorAll("text")]
+      .map((t) => ({ t, box: t.getBoundingClientRect() }))
+      .filter((e) => visible(e.t));
+    for (const bar of bars) {
+      const bb = bar.getBoundingClientRect();
+      let best = null, bestOv = 0;
+      for (const e of texts) {
+        const ov = Math.min(bb.bottom, e.box.bottom) - Math.max(bb.top, e.box.top);
+        if (ov > bestOv && e.box.height > 0 && ov > e.box.height * 0.5) {
+          bestOv = ov; best = e;
+        }
+      }
+      if (best) lines.push(norm(best.t.textContent));
+    }
+  }
+  const tables = [];
+  for (const g of document.querySelectorAll('g[data-dw-vars="true"]')) {
+    if (!visible(g)) continue;
+    const texts = [...g.querySelectorAll("text")]
+      .map((t) => ({ t, box: t.getBoundingClientRect() }))
+      .filter((e) => visible(e.t) && norm(e.t.textContent).length > 0);
+    /* group by y — a row's name and value share the baseline */
+    const groups = [];
+    for (const e of texts) {
+      const cy = e.box.top + e.box.height / 2;
+      const g0 = groups.find((gr) => Math.abs(gr.cy - cy) < 4);
+      if (g0) { g0.items.push(e); g0.cy = (g0.cy + cy) / 2; }
+      else groups.push({ cy, items: [e] });
+    }
+    for (const gr of groups) {
+      if (gr.items.length < 2) continue; /* the title line */
+      gr.items.sort((a, b) => (a.box.left + a.box.width / 2) - (b.box.left + b.box.width / 2));
+      const name = norm(gr.items[0].t.textContent);
+      const value = norm(gr.items[gr.items.length - 1].t.textContent);
+      tables.push([name, value]);
+    }
+  }
+  /* the caption haystack: all rendered text, the hidden crawler brief
+     excluded (it carries every step's title and would false-satisfy caps) */
+  const parts = [];
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const el = walk.currentNode.parentElement;
+    if (!el) continue;
+    if (el.closest(".concept-seo")) continue;
+    if (el.closest("script, style, noscript")) continue;
+    const txt = walk.currentNode.textContent;
+    if (txt && txt.trim()) parts.push(txt);
+  }
+  return { lines, tables, page: norm(parts.join(" ")) };
+};
+
+/* ---------- main ---------- */
+const shotsDir = mkdtempSync(join(tmpdir(), "dw-d15line-shots-"));
+
+const server = await ensureStandaloneServer();
+let browser = null;
+let skipped = false;
+const rows = []; // { concept, step, w, lang, check, detail }
+const shotPaths = [];
+
+try {
+  browser = await launchChromium();
+  if (!browser) { skipped = true; console.log("⊘ chromium unavailable — browser law env-skipped (environment, not code)"); }
+  ok("the standalone production server is up", server.up || skipped);
+  if (!server.up) skipped = true;
+
+  if (!skipped) {
+    for (const { w, h, mobile } of VIEWPORTS) {
+      for (const lang of LOCALES) {
+        for (const concept of CONCEPTS) {
+          const steps = CENSUS[concept];
+          for (let s = 0; s < steps.length; s++) {
+            const spec = steps[s];
+            const ctx = await browser.newContext({
+              viewport: { width: w, height: h },
+              deviceScaleFactor: mobile ? 2 : 1,
+              isMobile: mobile,
+              hasTouch: mobile,
+            });
+            const page = await ctx.newPage();
+            const url = `${server.base}/${lang}/python/${concept}?step=${s + 1}`;
+            try {
+              await page.goto(url, { waitUntil: "load", timeout: 45_000 });
+            } catch {
+              rows.push({ concept, step: s, w, lang, check: "load", detail: "navigation timeout" });
+              await ctx.close();
+              continue;
+            }
+            /* the stage lazy-loads; then entrances settle (D18 budget) */
+            await page.waitForSelector("svg.dw-stage-svg, .max-md\\:block, [role=dialog]", { timeout: 20_000 }).catch(() => {});
+            await page.waitForTimeout(3800);
+
+            /* the segmented seek, duration-mapped: click the fraction of
+               the bar that is THIS step's t≈0.99 in DURATION space (the
+               segment buttons are the seek controls; the equal-width
+               segments do not match the real durations, so the click
+               position comes from the authored step lengths) */
+            const segLabel = lang === "ar" ? `الخطوة ${s + 1} من 5` : `Step ${s + 1} of 5`;
+            const seg = page.locator(`button[aria-label="${segLabel}"]`).first();
+            const segBox = await seg.boundingBox().catch(() => null);
+            const seekClick = async (fTarget) => {
+              const fi = fTarget * STEPS;
+              const i = Math.min(Math.floor(fi), STEPS - 1);
+              const local = Math.min(0.995, Math.max(0.005, fi - i));
+              const btn = page.locator(`button[aria-label="${lang === "ar" ? `الخطوة ${i + 1} من 5` : `Step ${i + 1} of 5`}"]`).first();
+              const box = (await btn.boundingBox().catch(() => null)) || segBox;
+              if (!box) return;
+              const dir = await page.evaluate(() => document.documentElement.dir);
+              const raw = dir === "rtl" ? 1 - local : local;
+              await btn.click({ position: { x: Math.max(2, Math.round(box.width * raw)), y: Math.round(box.height / 2) }, timeout: 5000 }).catch(() => {});
+              await page.waitForTimeout(150);
+            };
+            if (segBox) {
+              const durs = DUR[concept][lang];
+              const total = durs.reduce((a, b) => a + b, 0);
+              const prefix = durs.slice(0, s).reduce((a, b) => a + b, 0);
+              await seekClick((prefix + 0.99 * durs[s]) / total);
+              const counter = await page.evaluate(() => {
+                const el = [...document.querySelectorAll("span")].find((sp) => /^\d+\/\d+$/.test((sp.textContent || "").trim()));
+                return el ? Number(el.textContent.trim().split("/")[0]) : -1;
+              });
+              if (counter !== s + 1) {
+                /* safety net: one nudge, then an honest seek row */
+                await seekClick((prefix + 0.965 * durs[s]) / total);
+                const c2 = await page.evaluate(() => {
+                  const el = [...document.querySelectorAll("span")].find((sp) => /^\d+\/\d+$/.test((sp.textContent || "").trim()));
+                  return el ? Number(el.textContent.trim().split("/")[0]) : -1;
+                });
+                if (c2 !== s + 1) rows.push({ concept, step: s, w, lang, check: "seek", detail: `transport landed on ${c2} instead of ${s + 1}` });
+              }
+              await page.waitForTimeout(450);
+            }
+
+            const m = await page.evaluate(extractInPage);
+
+            /* cap: every fragment of this locale's caption must be on the page */
+            for (const frag of spec.cap[lang]) {
+              if (!m.page.includes(frag))
+                rows.push({ concept, step: s, w, lang, check: "cap", detail: `caption fragment «${frag}» not on the page` });
+            }
+            /* line: the highlighted row(s) */
+            const want = Array.isArray(spec.line) ? spec.line : [spec.line];
+            if (m.lines.length === 0) {
+              rows.push({ concept, step: s, w, lang, check: "line", detail: "no highlighted code line anywhere on the stage" });
+            } else if (Array.isArray(spec.line)) {
+              const a = [...m.lines].sort().join(" | ");
+              const b = [...want].sort().join(" | ");
+              if (a !== b) rows.push({ concept, step: s, w, lang, check: "line", detail: `highlighted [${m.lines.join(" ; ")}] ≠ census [${spec.line.join(" ; ")}]` });
+            } else if (!m.lines.includes(want[0])) {
+              rows.push({ concept, step: s, w, lang, check: "line", detail: `highlighted [${m.lines.join(" ; ")}] ≠ census «${spec.line}»` });
+            }
+            /* vars: exact rows, or none when the step has no variable state */
+            if (spec.vars === null) {
+              if (m.tables.length > 0)
+                rows.push({ concept, step: s, w, lang, check: "vars", detail: `step has no variable state but a table renders [${m.tables.map((r) => r.join("=")).join("; ")}]` });
+            } else {
+              if (m.tables.length === 0) {
+                rows.push({ concept, step: s, w, lang, check: "vars", detail: "no variables table on the stage" });
+              } else {
+                const got = JSON.stringify(m.tables);
+                const wantJson = JSON.stringify(spec.vars);
+                if (got !== wantJson) {
+                  const sorted = (rows2) => JSON.stringify([...rows2].sort((p, q) => p[0].localeCompare(q[0])));
+                  const kind = got.length !== wantJson.length && m.tables.length !== spec.vars.length
+                    ? "shape"
+                    : sorted(m.tables) === sorted(spec.vars) ? "order" : "values";
+                  rows.push({ concept, step: s, w, lang, check: `vars:${kind}`, detail: `table ${got} ≠ census ${wantJson}` });
+                }
+              }
+            }
+
+            const bad = rows.filter((r) => r.concept === concept && r.step === s && r.w === w && r.lang === lang);
+            if (bad.length) {
+              const p = join(shotsDir, `d15line-${concept}-s${s + 1}-${lang}-${w}.png`);
+              await page.screenshot({ path: p }).catch(() => {});
+              shotPaths.push(p);
+            }
+            await ctx.close();
+          }
+        }
+      }
+    }
+
+    /* ranked worst-first work order */
+    const perConcept = new Map();
+    for (const r of rows) {
+      const k = `${r.concept}`;
+      perConcept.set(k, (perConcept.get(k) || 0) + 1);
+    }
+    const ranked = [...perConcept.entries()].sort((a, b) => b[1] - a[1]);
+    console.log(`D15 code-line census: ${rows.length} red rows across ${perConcept.size} concepts (of ${CONCEPTS.length} × ${VIEWPORTS.length} × ${LOCALES.length} × ${STEPS} states)`);
+    for (const [k, n] of ranked) console.log(`   ${String(n).padStart(3)}  ${k}`);
+    for (const r of rows.slice(0, 80)) console.log(`   ✗ ${r.concept} s${r.step + 1} ${r.lang}@${r.w} ${r.check}: ${r.detail}`);
+    if (rows.length > 80) console.log(`   … +${rows.length - 80} more`);
+    console.log(`shots: ${shotsDir}`);
+    /* the red catalog lands in the tmp shots dir — the birth evidence is
+       copied into docs/evidence by hand ONCE (a wired run must never
+       dirty the tree: gates:ci carries git diff --exit-code) */
+    writeFileSync(join(shotsDir, "rows.json"), JSON.stringify(rows, null, 1));
+  }
+} finally {
+  if (browser) await browser.close().catch(() => {});
+  await server.stop();
+}
+
+const label = `D15 code-line census: ${rows.length === 0 ? "PASS — every py concept, step, viewport and locale shows its running line, its real variables, its caption" : `${rows.length} RED rows (birth catalog / ratchet mode)`}${skipped ? " (env-skip)" : ""}`;
+console.log(label);
+process.exit(skipped ? 0 : rows.length === 0 ? 0 : 1);

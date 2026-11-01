@@ -82,7 +82,7 @@ export function TerminalFrame({ dict, url, mode, onModeChange, children, deck }:
       className={
         focused
           ? "fixed inset-0 z-[70] flex flex-col gap-0 bg-[var(--bg)] p-2"
-          : "overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)] shadow-sm"
+          : "dw-stage-card overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)] shadow-sm"
       }
     >
       {/* title bar */}
@@ -336,7 +336,7 @@ export function NarrationPanel({
     if (!m.active) setShown(step);
   }, [m.active, step]);
   return (
-    <div className="rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-4">
+    <div className="dw-narr-card rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-4">
       {/* P10-B1 (Q6.4, axe heading-order): h2, not h3 — the overlay's visible
           heading run starts at h1 (concept title in the header) and this panel
           is its first child section; h3 skipped a level. */}

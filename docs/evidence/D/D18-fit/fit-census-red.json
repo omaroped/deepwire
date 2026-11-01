@@ -1,0 +1,5462 @@
+{
+ "390x844": [
+  {
+   "id": "ip-address",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 565,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 705.8,
+     "b": 1019.3,
+     "visibleH": 13.2,
+     "lineHeight": 28.5,
+     "lines": 0.46,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "dns",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 559.6,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 700.4,
+     "b": 1013.9,
+     "visibleH": 18.6,
+     "lineHeight": 28.5,
+     "lines": 0.65,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "ports",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 539.4,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 680.2,
+     "b": 1050.7,
+     "visibleH": 38.8,
+     "lineHeight": 28.5,
+     "lines": 1.36,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "mac-address",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 601.2,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 742,
+     "b": 1084,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "packets",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 534,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 674.8,
+     "b": 959.8,
+     "visibleH": 44.2,
+     "lineHeight": 28.5,
+     "lines": 1.55,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "dhcp",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 500.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 641.6,
+     "b": 1040.6,
+     "visibleH": 77.4,
+     "lineHeight": 28.5,
+     "lines": 2.71,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "osi",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 633.3,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 774.1,
+     "b": 1116.1,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "subnetting",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 539.4,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 680.2,
+     "b": 1022.2,
+     "visibleH": 38.8,
+     "lineHeight": 28.5,
+     "lines": 1.36,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "router-switch",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 547.6,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 688.4,
+     "b": 1030.4,
+     "visibleH": 30.6,
+     "lineHeight": 28.5,
+     "lines": 1.08,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tcp-udp",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 534,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 674.8,
+     "b": 817.3,
+     "visibleH": 44.2,
+     "lineHeight": 28.5,
+     "lines": 1.55,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "http-https",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 539.4,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 680.2,
+     "b": 1136.2,
+     "visibleH": 38.8,
+     "lineHeight": 28.5,
+     "lines": 1.36,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 539.4,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 680.2,
+     "b": 1164.7,
+     "visibleH": 38.8,
+     "lineHeight": 28.5,
+     "lines": 1.36,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "firewall",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 555.1,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 695.9,
+     "b": 1094.9,
+     "visibleH": 23.1,
+     "lineHeight": 28.5,
+     "lines": 0.81,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 539.4,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 680.2,
+     "b": 1022.2,
+     "visibleH": 38.8,
+     "lineHeight": 28.5,
+     "lines": 1.36,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-see-think-act",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 639.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 780.5,
+     "b": 1065.5,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-actuators",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1335.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-sensors",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 674.7,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 815.5,
+     "b": 1157.5,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-pid",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 993.6,
+     "b": 1335.6,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-fsm",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 559.7,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 700.5,
+     "b": 1042.5,
+     "visibleH": 18.5,
+     "lineHeight": 28.5,
+     "lines": 0.65,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-frames",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1335.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-kinematics",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1249.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-ik",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1249.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-localization",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1221.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-slam",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 588.3,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 729.1,
+     "b": 985.6,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-planning",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1278.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-vision",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1278.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-ros",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1278.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-ai",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1306.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-safety",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1249.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-variables",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1306.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-types",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1221.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-operators",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1249.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-conditions",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1335.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-loops",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1335.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-functions",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1249.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-lists",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1306.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-dicts",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1249.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-sets",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1249.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-tuples",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1306.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-oop",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1363.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-modules",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1278.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-files",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1306.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-exceptions",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1363.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-libraries",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 776.8,
+     "l": 25,
+     "r": 365,
+     "inVp": true
+    },
+    "narration": {
+     "t": 964.8,
+     "b": 1306.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  }
+ ],
+ "360x740": [
+  {
+   "id": "ip-address",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 548.2,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 689,
+     "b": 1031,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "dns",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 589.4,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 730.2,
+     "b": 1100.7,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "ports",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 522.6,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 663.4,
+     "b": 1090.9,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "mac-address",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 584.3,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 725.1,
+     "b": 1095.6,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "packets",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 517.1,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 657.9,
+     "b": 971.4,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "dhcp",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 530.7,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 671.5,
+     "b": 1127.5,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "osi",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 616.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1231.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "subnetting",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 522.6,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 663.4,
+     "b": 1033.9,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "router-switch",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 530.7,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 671.5,
+     "b": 1042,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tcp-udp",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 538.2,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 679,
+     "b": 821.5,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "http-https",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 543.7,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 684.5,
+     "b": 1197.5,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 543.7,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 684.5,
+     "b": 1226,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "firewall",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 538.2,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 679,
+     "b": 1106.5,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 548.2,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 689,
+     "b": 1088,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-see-think-act",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 648.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1174.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-actuators",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 889.6,
+     "b": 1288.6,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-sensors",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 707.1,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1231.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-pid",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 889.6,
+     "b": 1260.1,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-fsm",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 568.4,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 738,
+     "b": 1137,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-frames",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1288.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-kinematics",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1202.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-ik",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1174.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-localization",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1145.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-slam",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 597,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 737.8,
+     "b": 1022.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-planning",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1202.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-vision",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1174.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-ros",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1202.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-ai",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 889.6,
+     "b": 1260.1,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-safety",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1174.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-variables",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1231.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-types",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1145.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-operators",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1174.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-conditions",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1259.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-loops",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1259.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-functions",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1174.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-lists",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1231.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-dicts",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1174.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-sets",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1174.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-tuples",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1259.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-oop",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1288.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-modules",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1202.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-files",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1231.3,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-exceptions",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1316.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "py-libraries",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": false,
+    "F3_textOnScreen": false,
+    "F4_noOverlap": false,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": false,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 724.5,
+     "l": 25,
+     "r": 335,
+     "inVp": true
+    },
+    "narration": {
+     "t": 860.8,
+     "b": 1259.8,
+     "visibleH": 0,
+     "lineHeight": 28.5,
+     "lines": 0,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  }
+ ]
+}

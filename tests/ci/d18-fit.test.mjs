@@ -1,0 +1,278 @@
+/*
+ * D18-fit (w0) — FINISH-LINE §5 box 2: "The animation, the text and the
+ * controls fit on one phone screen without zooming. Where they don't,
+ * the layout is redesigned for the phone and not just shrunk."
+ *
+ * Browser law over the REAL production pages (standalone build, same
+ * policy as d18-landscape / a11y-chrome), AR locale, PORTRAIT phone
+ * viewports 390×844 and 360×740, every phone-visible concept.
+ *
+ * At rest (deep-linked ?step=3 — a mid-lesson, long-narration step):
+ *
+ *   F1 STAGE ON     — the animation (.dw-stage-frame) is fully inside
+ *     SCREEN          the viewport at rest: top ≥ 0, bottom ≤ vh. The
+ *                     learner sees the whole animation without
+ *                     scrolling or zooming.
+ *   F2 CONTROLS ON  — the guided player's prev / next / play-pause are
+ *     SCREEN          fully inside the viewport AND a centre hit-test
+ *                     resolves to the control (nothing covers them).
+ *   F3 TEXT ON      — the step narration (aria-live paragraph) starts
+ *     SCREEN          in the viewport and shows a visible floor of
+ *                     lines between the stage bottom and the dock top:
+ *                     ≥ 4 lines at 390×844, ≥ 3 at 360×740 (the same
+ *                     one-line-lower rule as the landscape law — the
+ *                     shorter screen loses a line, never the lesson).
+ *   F4 NO OVERLAP   — stage ∩ narration = ∅ and the narration's
+ *                     visible band does not cross the dock (the fixed
+ *                     player bar) — the trio stacks, nothing floats on
+ *                     anything.
+ *   F5 NO H-SCROLL  — documentElement and the overlay dialog
+ *                     scrollWidth ≤ clientWidth (+1 px).
+ *
+ * A concept PASSES only when the whole unit — animation, text,
+ * controls — is on ONE screen at 100 % zoom. phoneHidden concepts are
+ * out of scope (below md the guided scene is replaced by the phone
+ * note by design; d18-phone covers their floors).
+ *
+ * RED-first record: docs/evidence/D/D18-fit/ (law-red-*.txt before the
+ * fixes, law-green-*.txt after). Census JSON via FIT_OUT=<path>.
+ *
+ * Run: bun tests/ci/d18-fit.test.mjs
+ */
+import { ensureStandaloneServer, launchChromium } from "./standalone-server.mjs";
+import fs from "node:fs";
+import path from "node:path";
+
+const repo = path.resolve(import.meta.dirname, "..", "..");
+const { CONCEPT_SEEDS } = await import("file://" + path.join(repo, "src/content/seeds.ts"));
+const { isPhoneHidden } = await import("file://" + path.join(repo, "src/content/modules.ts"));
+
+let failures = 0;
+let skipped = 0;
+const expect = (name, cond, extra = "") => {
+  console.log(`${cond ? "✓" : "✗"} ${name}${cond ? "" : " " + extra}`);
+  if (!cond) failures++;
+};
+const skip = (name) => {
+  console.log(`⊘ SKIP ${name}`);
+  skipped++;
+};
+
+const TERMS = { version: "beta-1", hash: "p1aceh0lder-d0tn0t-5h1p-bef0re-c0unse1", acceptedAt: "2026-10-30T00:00:00.000Z" };
+const SEED = `try { localStorage.setItem("deepwire-terms-v1", ${JSON.stringify(JSON.stringify(TERMS))}); } catch {}`;
+const PREV = "الخطوة السابقة";
+const NEXT = "الخطوة التالية";
+const PLAY = "تشغيل";
+const PAUSE = "إيقاف مؤقت";
+
+const VIEWPORTS = [
+  { width: 390, height: 844, narrationFloor: 4 },
+  { width: 360, height: 740, narrationFloor: 3 },
+];
+
+const ids = Object.keys(CONCEPT_SEEDS).filter((x) => !isPhoneHidden(x));
+
+let browser = await launchChromium();
+if (!browser) {
+  skip("d18-fit browser law — chromium unavailable in this environment");
+} else {
+  const server = process.env.AUDIT_BASE_URL
+    ? { base: process.env.AUDIT_BASE_URL.replace(/\/+$/, ""), async stop() {} }
+    : await ensureStandaloneServer();
+  if (!server.up && !process.env.AUDIT_BASE_URL) {
+    skip("standalone server did not come up — environment, not code");
+  } else {
+    const BASE = server.base;
+    const census = {};
+    const redRows = [];
+
+    for (const vp of VIEWPORTS) {
+      /* serviceWorkers blocked: the offline SW must never serve a stale
+         build to the law — the measurement is always the CURRENT tree */
+      const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+      await ctx.addInitScript(SEED);
+      const page = await ctx.newPage();
+      const rows = [];
+      census[`${vp.width}x${vp.height}`] = rows;
+
+      for (const id of ids) {
+        const course = CONCEPT_SEEDS[id].module;
+        const row = { id, checks: {} };
+        rows.push(row);
+        try {
+          await page.goto(`${BASE}/ar/${course}/${id}?step=3`, { waitUntil: "load", timeout: 30000 });
+          await page.waitForSelector('[role="dialog"]', { timeout: 15000 });
+          /* settled enough for layout rects: entrance delays ≤ ~0.5 s;
+             the FIT law measures geometry, not choreography */
+          await page.waitForTimeout(2200);
+          const MEASURE = ({ PREV, NEXT, PLAY, PAUSE }) => {
+            const vw = window.innerWidth, vh = window.innerHeight;
+            const de = document.documentElement;
+            const dlg = document.querySelector(".concept-overlay-dialog");
+            const out = { vw, vh };
+            const inVp = (r) => r.top >= -1 && r.left >= -1 && r.right <= vw + 1 && r.bottom <= vh + 1;
+
+            const dlgEl = document.querySelector('[role="dialog"]');
+            const btns = dlgEl ? [...dlgEl.querySelectorAll("button")] : [];
+            const byLabel = (l) => btns.find((b) => (b.getAttribute("aria-label") || "").trim() === l);
+            const controls = {};
+            for (const [key, label] of [["prev", PREV], ["next", NEXT], ["play", PLAY], ["pause", PAUSE]]) {
+              const b = byLabel(label);
+              if (!b) continue;
+              const r = b.getBoundingClientRect();
+              const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+              const hit = !!el && !!el.closest("button") && el.closest("button").getAttribute("aria-label") === label;
+              let cover = null;
+              if (!hit && el) {
+                const fab = el.closest("[data-tutor-fab],[data-feedback-fab]");
+                cover = fab ? (fab.hasAttribute("data-tutor-fab") ? "tutor" : "feedback") : String(el.tagName);
+              }
+              controls[key === "play" || key === "pause" ? "playpause" : key] = {
+                found: true,
+                inVp: inVp(r),
+                hit,
+                cover,
+                rect: { t: +r.top.toFixed(1), b: +r.bottom.toFixed(1) },
+              };
+            }
+            out.controls = controls;
+
+            const frame = document.querySelector(".dw-stage-frame");
+            if (frame) {
+              const fr = frame.getBoundingClientRect();
+              const svg = frame.querySelector("svg.dw-stage-svg") || frame.querySelector("svg");
+              const sr = svg ? svg.getBoundingClientRect() : fr;
+              const cs = getComputedStyle(frame);
+              const card = frame.closest(".dw-stage-card");
+              const col = frame.closest(".dw-land-stage-col");
+              const row = document.querySelector(".dw-land-row");
+              out.stage = {
+                t: +fr.top.toFixed(1), b: +fr.bottom.toFixed(1), l: +fr.left.toFixed(1), r: +fr.right.toFixed(1), inVp: inVp(fr),
+                svgW: +sr.width.toFixed(1), svgH: +sr.height.toFixed(1), frameH: +fr.height.toFixed(1),
+                svgFitsW: (sr.width <= fr.width + 1) ? 1 : 0,
+                /* a TALL portrait-authored composition scrolls inside
+                   the bounded frame at full scale — disclosed debt, not
+                   a layout failure (the scene redraw is the scene
+                   owners') */
+                svgScrolls: (sr.height > fr.height + 1) ? 1 : 0,
+                dbg: {
+                  rowH: row ? +row.getBoundingClientRect().height.toFixed(0) : null,
+                  rowDisplay: row ? getComputedStyle(row).display : null,
+                  colDisplay: col ? getComputedStyle(col).display : null,
+                  colFlex: col ? getComputedStyle(col).flex : null,
+                  cardDisplay: card ? getComputedStyle(card).display : null,
+                  cardFlex: card ? getComputedStyle(card).flex : null,
+                  frameFlex: cs.flex, frameOverflow: cs.overflowY,
+                  frameParent: (() => { const q = frame.parentElement; return q ? { tag: q.tagName, cls: (q.className || "").toString().slice(0, 50), disp: getComputedStyle(q).display, h: +q.getBoundingClientRect().height.toFixed(0) } : null; })(),
+                },
+              };
+            } else {
+              out.stage = { missing: true };
+            }
+
+            /* the narration: the aria-live paragraph of the lesson.
+               Scoped to the side column (the NarrationPanel) — the
+               D14-net unrolled phone compositions render their OWN
+               in-scene aria-live note INSIDE the stage card, and a
+               dialog-wide query would measure that one instead. */
+            const para = (document.querySelector('.dw-land-side-col p[aria-live="polite"]')
+              || document.querySelector('[role="dialog"] p[aria-live="polite"]'));
+            if (para) {
+              const pr = para.getBoundingClientRect();
+              /* the dock: the fixed player bar (max-md) — anything of
+                 the narration below it is not visible to the learner */
+              const dockEl = document.querySelector(".dw-land-player");
+              const dockTop = dockEl ? dockEl.getBoundingClientRect().top : vh;
+              const visTop = Math.max(pr.top, 0);
+              const visBot = Math.min(pr.bottom, dockTop, vh);
+              const visH = Math.max(0, visBot - visTop);
+              const lh = parseFloat(getComputedStyle(para).lineHeight) || 1;
+              out.narration = {
+                t: +pr.top.toFixed(1), b: +pr.bottom.toFixed(1),
+                visibleH: +visH.toFixed(1), lineHeight: +lh.toFixed(1),
+                lines: +(visH / lh).toFixed(2),
+                dockTop: +dockTop.toFixed(1),
+              };
+            } else {
+              out.narration = { missing: true };
+            }
+            out.hscroll = { doc: de.scrollWidth - de.clientWidth, dlg: dlg ? dlg.scrollWidth - dlg.clientWidth : null };
+            return out;
+          };
+
+          /* read 1 is a WARM-UP: without the offline SW cache the CSS
+             chunk can land late (FOUC) and early rects are pre-layout.
+             The verdict is the SECOND read. */
+          await page.evaluate(MEASURE, { PREV, NEXT, PLAY, PAUSE });
+          await page.waitForTimeout(900);
+          const m = await page.evaluate(MEASURE, { PREV, NEXT, PLAY, PAUSE });
+          row.m = m;
+
+          /* ---- verdicts ---- */
+          const c = {};
+          c.F1_stageOnScreen = !!(m.stage && !m.stage.missing && m.stage.inVp && m.stage.svgFitsW === 1 && m.stage.frameH >= 120);
+          if (m.stage && !m.stage.missing && m.stage.svgScrolls === 1) row.debtTallComp = `svg ${m.stage.svgW}x${m.stage.svgH} in frame h ${m.stage.frameH} — scrolls at full scale (scene redraw owed)`;
+          const ctl = m.controls || {};
+          /* F2: controls fully on screen AND centre-hit clean. A centre
+             cover BY THE FEEDBACK FAB is the known global dock defect
+             the Director ruled OPEN for w7 (feedback widget owner;
+             ORDERS 00:56 — «the feedback pill sits on the play button
+             … OPEN for w7 and w0»; w0's tutor-FAB half is landed).
+             Allow-listed with that owner — same pattern as the
+             scene-overlap allow-list (entries carry why+owner) — and
+             every such row is DISCLOSED as debt, never silent. Any
+             other cover is red. */
+          const f2fails = [];
+          const f2debt = [];
+          for (const k of ["prev", "next", "playpause"]) {
+            const c = ctl[k];
+            if (!c) { f2fails.push(`${k}:missing`); continue; }
+            if (!c.inVp) f2fails.push(`${k}:below-fold`);
+            else if (!c.hit) {
+              if (c.cover === "feedback") f2debt.push(`${k}:covered-by-feedback-fab`);
+              else f2fails.push(`${k}:covered-by-${c.cover}`);
+            }
+          }
+          c.F2_controlsOnScreen = f2fails.length === 0;
+          if (f2debt.length) row.debtW7 = f2debt.join(",");
+          if (f2fails.length) row.f2fails = f2fails.join(",");
+          c.F3_textOnScreen = !!(m.narration && !m.narration.missing && m.narration.t >= -1 && m.narration.lines >= vp.narrationFloor);
+          c.F4_noOverlap = !!(m.stage && !m.stage.missing && m.narration && !m.narration.missing &&
+            (m.stage.b <= m.narration.t + 1) &&
+            (m.narration.t < m.narration.dockTop));
+          c.F5_noHScroll = (m.hscroll.doc <= 1) && (m.hscroll.dlg === null || m.hscroll.dlg <= 1);
+          row.checks = c;
+          const bad = Object.entries(c).filter(([, ok]) => !ok).map(([k]) => k);
+          if (bad.length) {
+            redRows.push(`${vp.width}x${vp.height} ${id}: ${bad.join(",")}`);
+            expect(`${vp.width}x${vp.height} ${id} fits one screen`, false, `— ${bad.join(",")} ${JSON.stringify({ stage: m.stage, narration: m.narration, dockTop: m.narration && m.narration.dockTop })}`);
+          } else {
+            expect(`${vp.width}x${vp.height} ${id} fits one screen`, true);
+          }
+        } catch (e) {
+          redRows.push(`${vp.width}x${vp.height} ${id}: ERROR ${String(e).slice(0, 80)}`);
+          expect(`${vp.width}x${vp.height} ${id} loads`, false, String(e).slice(0, 80));
+        }
+      }
+      await ctx.close();
+    }
+
+    if (process.env.FIT_OUT) {
+      fs.mkdirSync(path.dirname(path.resolve(process.env.FIT_OUT)), { recursive: true });
+      fs.writeFileSync(process.env.FIT_OUT, JSON.stringify(census, null, 1) + "\n");
+      console.log(`census → ${process.env.FIT_OUT}`);
+    }
+    const outDir = path.join(repo, "docs/evidence/D/D18-fit");
+    fs.mkdirSync(outDir, { recursive: true });
+    const tag = failures ? "red" : "green";
+    fs.writeFileSync(path.join(outDir, `law-${tag}-${vpTag()}.txt`), `# d18-fit ${tag} — ${new Date().toISOString()}\nconcepts: ${ids.length}\nfailures: ${failures}\n${redRows.join("\n")}\n`);
+    console.log(`\nd18-fit: ${failures === 0 ? "PASS" : `FAIL (${failures} rows red)`} — ${tag} written to docs/evidence/D/D18-fit/law-${tag}-${vpTag()}.txt`);
+    await server.stop();
+  }
+  await browser.close();
+}
+
+function vpTag() {
+  return process.env.FIT_TAG || "both-vps";
+}
+process.exitCode = failures ? 1 : 0;

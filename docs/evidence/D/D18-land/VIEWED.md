@@ -157,3 +157,10 @@ healthy — the ORDERS 02:16 conditional («if still empty when settled,
 a py-functions s3 defect for w1») does NOT trigger. The one-shot
 entrances were never frozen: the settle wait replaces the blanket
 getAnimations().pause() that caused the wash.
+
+## D18-fit after-shots (FINISH-LINE §5 box 2 — one-screen portrait), 2026-10-31T2350Z
+
+- fit-after-390-ar-router-switch.png 628bd481 — 390×844 AR, s3: stage (broadcast frame scene) fully on screen, the narration «البث يصل إلى الجميع» title + 5 lines visible above the dock, dock + segments + 1x + 3/5 in the thumb zone. The trio fits ONE screen at 100 % — no scroll, no zoom.
+- fit-after-390-ar-py-functions.png 97deb24d — 390×844 AR, s3: the PORTRAIT-authored composition (390×680) renders at full authored scale inside the bounded stage (the rest pans INSIDE the stage — never shrunk, w7's ≥ 12 px scene text intact, d18-phone PASS), narration 5 lines, dock on screen. Disclosed debt: the tall py compositions want a shorter redraw (scene owners).
+- fit-after-390-ar-ip-address.png 74d81843 — 390×844 AR, s3: wide 16:9 unrolled composition fits whole, narration ≥ 5 lines, dock clean.
+Law: tests/ci/d18-fit.test.mjs born RED 176 rows (390: narration 0.5–2.7 lines under the dock, stage under the dock at 360; docs/evidence/D/D18-fit/law-red-*.txt + fit-census-red.json) → GREEN after the portrait block (globals.css, explicit height math) — F1 stage on screen, F2 controls on screen + centre-hit (feedback-FAB covers attributed to w7 per ORDERS 00:56, never silent), F3 narration ≥ 4/3 lines, F4 no overlap, F5 no h-scroll. Wired append-only at the END of test:ci. Neighbour gates on the pushed tree: d18-phone PASS, d18-landscape PASS, scene-overlap PASS, a11y-chrome PASS.

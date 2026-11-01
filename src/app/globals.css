@@ -1192,3 +1192,100 @@ html[data-focus] svg.dw-stage-svg {
     bottom: calc(12.5rem + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* ============================================================
+   D18-fit (w0) — FINISH-LINE §5 box 2: "The animation, the text
+   and the controls fit on one phone screen without zooming."
+   Portrait phones (390×844 / 360×740) at rest: the lesson UNIT
+   must be on ONE screen. Measured RED across the catalog
+   (docs/evidence/D/D18-fit/law-red-*.txt): the terminal card ran
+   500–724 px tall and the narration card started at y≈635–860 —
+   the narration showed 0–2.7 lines under the fixed dock (floor
+   4/3), the stage crossed the dock at 360. Layout REDESIGNED for
+   the phone, not shrunk: the lesson row gets the screen between
+   the sticky header (104 px) and the fixed dock (126 px + safe),
+   the stage column shrinks (svg fits its frame, aspect kept,
+   centred — content complete, never clipped) and the narration
+   card becomes the bounded internal scroller that ends at the
+   dock. Scoped exactly like the FAB fix above: max-width phone +
+   min-height 501px (landscape 740×360 keeps its own block) +
+   body:has(.dw-land-player) (guided + phone-visible only —
+   phoneHidden concepts and loop mode disengage, desktop and
+   w7's portrait floors untouched).
+   ============================================================ */
+@media (max-width: 767.98px) and (min-height: 501px) {
+  /* EXPLICIT HEIGHT MATH — no flex-grow: the deep wrapper chain under
+     the card (w7-claimed camera-stage markup) resolved flex-grow
+     against indefinite intermediate heights and collapsed or grew past
+     the row between runs. Every level gets a definite height. */
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-land-row {
+    --dw-fit-narr: 12.5rem; /* narration share: title 28 + 4x28.5 lines + footer + padding */
+    display: block;
+    height: calc(100dvh - 14.875rem - env(safe-area-inset-bottom, 0px));
+    overflow: hidden;
+  }
+  @supports not (height: 100dvh) {
+    body:has(.dw-land-player) .concept-overlay-dialog .dw-land-row {
+      height: calc(100vh - 14.875rem - env(safe-area-inset-bottom, 0px));
+    }
+  }
+  /* stage column = the row minus the narration share */
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-land-stage-col {
+    height: calc(100% - var(--dw-fit-narr));
+    overflow: hidden;
+  }
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-land-stage-col .dw-stage-card {
+    height: 100%;
+    overflow: hidden;
+  }
+  /* first-level non-titlebar children of the card carry the remainder
+     (titlebar ≈ 71 px + the stagepad's own 0.5rem padding) */
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-land-stage-col .dw-stage-card > .dw-land-stagepad {
+    height: calc(100% - 5rem);
+    overflow: hidden;
+  }
+  /* any wrapper between the card/stepad and the frame (the camera
+     root div — camera-stage.tsx is w7-claimed: styled from CSS only,
+     structurally) */
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-card div:has(> .dw-stage-frame) {
+    height: 100%;
+    overflow: hidden;
+  }
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-land-stage-col .dw-stagepad {
+    height: 100%;
+    overflow: hidden;
+  }
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-frame {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+  }
+  /* the svg keeps its authored scale (w7's ≥ 12 px scene-text floor is
+     measured on it — never shrink the drawing). Wide compositions fit
+     whole; the PORTRAIT-authored python compositions (390×680) scroll
+     INSIDE the bounded frame at full scale — a scene redraw at a
+     shorter aspect is the scene owners' debt (the d18-fit law
+     discloses it per concept, never hides it). */
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-frame svg.dw-stage-svg {
+    max-width: 100%;
+  }
+  /* narration = its fixed share; the card is the internal scroller
+     whose visible band ends at the dock */
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-land-side-col {
+    height: var(--dw-fit-narr);
+    overflow: hidden;
+  }
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-land-side-col > div {
+    height: 100%;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-narr-card {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

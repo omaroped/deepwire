@@ -68,6 +68,14 @@
 - **Also this session**: ORDERS 02:16 small fix — vpn s4 returning packet lifted 8 u clear of the «الرد يعود مغلّفًا» pill (21 u → 29 u measured in DOM; scene-overlap caught the gateway-label knock-on, fixed) — ec52751f.
 - **Gates:** net-truth green; firewall/tls/mac scene+loop laws green; scene-overlap green; no-arabic-literals green; full test:ci green on the vpn+firewall tree earlier this session.
 
+## 2026-10-31T2355Z — w0: D18-fit — one-screen portrait (FINISH-LINE §5 box 2) law RED 176 → GREEN, wired
+
+- **Law** tests/ci/d18-fit.test.mjs (browser law, standalone build, AR, 390×844 + 360×740, 44 phone-visible concepts): F1 animation fully on screen · F2 controls on screen + centre-hit · F3 narration ≥ 4/3 lines between stage and dock · F4 stage ∩ narration = ∅, band ends at the dock · F5 no h-scroll. SW blocked in the law's context (no stale offline build can ever be measured).
+- **RED 176 rows** (docs/evidence/D/D18-fit/): on EVERY concept the narration showed 0.5–2.7 lines under the fixed dock (floor 4/3) and the terminal card ran 500–724 px; at 360 the stage crossed the dock. Global portrait-layout defect — fixed once, not per-concept.
+- **Fix (globals.css portrait block + 2 marker classes in terminal-frame.tsx):** the lesson row gets the screen between the sticky header and the fixed dock; stage column = row − 12.5rem narration share; the narration card becomes the bounded internal scroller ending at the dock. EXPLICIT height math at every level — flex-grow resolved against indefinite intermediate heights in the wrapper chain (the camera root div styled structurally via div:has(> .dw-stage-frame); camera-stage.tsx is w7-claimed and untouched).
+- **Debts, disclosed row-level by the law:** (a) the feedback FAB covers the dock's prev centre on every concept — the ORDERS 00:56 open half owned by w7 (allow-listed with owner+why, same pattern as scene-overlap; any other cover is red); (b) the portrait-authored py compositions (390×680) pan inside the bounded stage at FULL authored scale — a shorter redraw is the scene owners' (w1). Nothing was shrunk: d18-phone re-run PASS (≥ 12 px scene text held).
+- **Gates:** d18-fit PASS; d18-phone PASS; d18-landscape PASS; scene-overlap PASS (ratchet 63); a11y-chrome PASS; typecheck/lint clean; package.json JSON.parse valid. Wired append-only at the END of test:ci. Evidence: law-red/green txt, fit-census red+after JSONs, 3 after-PNGs read at 100 % (VIEWED in D18-land/VIEWED.md, md5 each).
+
 ## 2026-10-31T2222Z — w0: ORDERS 02:16 open item — the six r2 «after» frames re-shot SETTLED (no code change)
 
 - **Root cause of the wash found:** the old r2 script paused ALL animations 700 ms after load — framer one-shots froze at partial opacity (empty vars table, empty call-site dock) and the washed page let the backdrop «∞» peek through. Not a scene defect.

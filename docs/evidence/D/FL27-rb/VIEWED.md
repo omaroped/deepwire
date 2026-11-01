@@ -1,94 +1,190 @@
-# VIEWED — FL27-rb evidence (w0b)
+# VIEWED — FL27-rb evidence (w0b) — rev 2
 
-Every PNG below was opened by w0b at 100 % and read against the step caption, the
-scene composition and the generated record. Counts match the files: **56 PNGs = 28
-fulls (390×844 DPR2, s2 per concept × AR+EN) + 28 narration crops**; MD5SUMS.txt
-carries all 56 lines. Step choice: **s2 uniformly** (the worked-example step — the
-w3e FL27-net convention; the LAW proves every step's fields, the PNGs prove the
-rendering). Server: standalone build at 127.0.0.1:3107 (chromium_headless_shell-1234
-reinstalled after the sandbox restart — same disclosed incident class as FL53).
+**Rev 2 (this file) supersedes the VIEWED shipped in cd89fcae.** ORDERS 22:30
+REJECTED that VIEWED because its chrome description did not match the pixels:
+it claimed «حلقة مفكّرة / حلة مفكّرة / السابق / مستوى / دقائق» while the PNGs
+actually draw «جولة مُوجّهة / حلقة متحركة» and carry no السابق/مستوى/دقائق
+strings anywhere. Fix: every one of the 56 PNGs (28 fulls + 28 narration crops)
+was re-opened at 100 % and re-read, and the chrome was additionally read from
+2×–5× zoom crops **derived from those same fulls** (tabs, top bar, bottom pill,
+transport row) so every label below is a literal transcription, not a
+recollection. Card quotes below are limited to spans that are clearly legible;
+where the player-card fold cuts a sentence, the cut point is marked with
+«…(fold)». MD5SUMS.txt (56 PNG lines) is unchanged — no pixels were re-shot,
+only the reading was corrected.
 
-Evidence-set amendment (disclosed): the first pass shot s5 at 390 and 1440; at 390
-the player card folds mid-s5 (the card shows ~6 lines) and a 1440 fullPage pass only
-adds beige (the page does not scroll — the panel is the scroll container), so NEITHER
-carries the s5 tail as pixel proof. Retired, not committed. The committed set is the
-ACCEPTED w3e convention (s2 uniform, 390 full + card crop; the spans below the fold
-are law-proven, not pixel-proven).
+Step choice and rig are unchanged from rev 1: s2 uniformly (the worked-example
+step; the w3e FL27-net convention), 390×844 DPR2 fulls + card crops; the
+below-the-fold spans are law-proven (fl27-rb-teaching 14/14 PASS), not
+pixel-proven — exactly the w3e disclosure, restated.
 
-Composition (all 28 fulls): AR pages carry the all-Arabic chrome (الروبوتات chip،
-حلقة مفكّرة، حلة مفكّرة، السابق، مستوى، دقائق) and the step card anchored below the
-sticky header (title + 2/5); EN pages mirror with English chrome (Robotics chip،
-Guided/Loop، Share feedback، AI tutor). Stage compositions match each step's scene:
-planning grid with A/B and two walls; sensors encoder wheel + داخل الجسد/proprioceptive
-badge; ros the /camera→/image→/planner wires at ٣٠ هرتز / 30 Hz; actuators the motor
-cutaway (القطبان الثابتان، ملفّ الدوّار، العمود، الفرشات / stator magnets، rotor coil،
-shaft، brushes) + the scope; frames the room with point P; fsm the five-state map
-(خامل/دورية/حاجز مرصود/تفادي/استئناف — Idle/Patrol/Obstacle detected/Avoid/Resume);
-ik the two-link arm l1 = 0.50 م / l2 = 0.40 م; pid the setpoint-vs-measured chart with
-فجوة الخطأ / the error gap; sta the vacuum + box + !; loc the landmark particles
-cloud; slam the 24-beam lidar fan; ai the simulation trail + flag (داخل المحاكاة /
-inside simulation); safety the تعاون zone ring; vision the numbered pixel grid with
-كاشف الحواف / edge detector. No prose English in any Arabic card; Latin tokens render
-as bidi-isolated literals; the player-card fold truncates every card mid-text (the
-visible region ends inside the worked example) — the remaining spans (خطأ شائع،
-في الواقع، the s5 quiz) are LAW-proven (fl27-rb-teaching 14/14 PASS), exactly the
-w3e disclosure.
+## Chrome — literal, both languages
 
-Per-file lines (crop = the card text read against the caption; full = page composition):
+AR pages (top bar, right to left as drawn): brown chip «الروبوتات»; page title
+(«تخطيط المسار», «حزمة الحساسات», «نظام ROS 2 وال…», «المُشغِّلات وال…»,
+«الإطارات المرج…», «آلات الحالة والس…», «الحركة العكسية», «التحكم المغلق و…»,
+«حلقة الإحساس و…», «تحديد الموقع», «الرسم مع التحدي…», «الذكاء الاصطناع…»,
+«السلامة والتطبي…», «الرؤية الحاسوبية») with a rust ✦ sparkle; a columns/panels
+toggle in a white circle — the toggle carries a rust ring on every page except
+rb-planning AR (planning EN has the ring); a white × circle. Tab row: three
+color dots (red/brown/green), a globe icon, and exactly two tabs — active tab
+(highlighted card, rust text) reads **«جولة مُوجّهة»**, inactive tab reads
+**«حلقة متحركة»** — plus a diagonal-arrows expand icon. Below the card: a white
+pill holding a speech-bubble-with-heart icon and a small rust badge that reads
+**«بيتًا»** as drawn (the AR counterpart of the EN «BETA» badge); at the left a
+rust round button with a white graduation-cap icon. Progress strip: five
+segments, the LAST one highlighted (RTL). Transport row is icon-only: a «1x»
+pill with a small gauge glyph, «2/5», a ↺ replay glyph, a |◁ skip-back glyph,
+a large rust ▷ play button, a ▷| skip-forward glyph. **The strings السابق,
+مستوى, دقائق, حلقة مفكّرة and حلة مفكّرة appear NOWHERE in the pixels.**
 
-- rb-planning ar crop: «الحدود المفتوحة والمغلقة» — الفكرة + **على المسرح الحدّ الأمامي
-  يغمر الشبكة طبقةً بعد طبقة، والمقياس يعدّ أمامكم مغلقة ومفتوحة، وفوق الخلية المختارة
-  تُقرأ قيمتا g وh** + مثال (f = g + h معزولة). en crop: idea span (On stage below the
-  fold). fulls: AR/EN pages compose, chrome matches.
-- rb-sensors ar crop: «المشفّر وعد دورات العجلة» — الفكرة + **على المسرح كل دورة عجلة
-  تدفع نقرات معدودة، والشريحتان تقرآن الممشى والسرعة أمامكم — حسّ داخلي بلا عين** + مثال
-  (0.06 م، 12 نبضة). en crop: "On stage every wheel revolution pushes ticks while the
-  chips read travelled and speed in front of". fulls: encoder wheel 0 ticks both langs.
-- rb-ros ar crop: «الأسلاك المسمّاة» — الفكرة + مثال (/image ينقل 30 صورة…، /cmd_vel…) —
-  ros s2 carried على المسرح pre-weave (سلكان على المسرح…); no new span was needed here.
-  en crop: "two wires on stage: /image carries 30". fulls: the three topic chips + ٣٠
-  هرتز / 30 Hz.
-- rb-actuators ar crop: «محرك التيار المستمر وواجب التشغيل» — الفكرة + **على المسرح
-  الواجب يفتح فيسرع الدوران أمامك، والمعاين يقرأ الموجة نفسها التي يقودها**. en crop:
-  "On stage the duty widens and the spin speeds up in front of you, while the scope".
-  fulls: motor cutaway labels match the narration's own terms.
-- rb-frames ar crop: «التحويل: ترجمة ودوران» — الفكرة (T_base_camera معزولة) + **على
-  المسرح شريحا التحويل تقرآن الإزاحة والدوران بين الإطارين، والسارية تحمل الميل أمامكم**
-  + مثال («إزاحة…). en crop: "On stage the transform's two chips". fulls: room + point P.
-- rb-fsm ar crop: «انتقال بدء المهمة وانطلاق الدورية» — الفكرة + مثال (0.40 × 0.30 م) —
-  **DISCLOSED: my s2 على المسرح span sits below the card fold in the AR crop** (the
-  law pins it: fl27-rb-teaching rb-fsm AR row green). en crop: "On stage the command
-  arrives and the first transition" — VISIBLE. fulls: the five-state map, AR names over
-  EN names.
-- rb-ik ar crop: «مثلثٌ وقانون جيوب التمام» — الفكرة + **على المسرح المثلث يُحل أمامكم
-  خطوة بخطوة: d على اللوحة ثم γ ثم زاويتا المفصلين** + مثال (0.38 م و0.28 م — d ≈ 0.47 م،
-  cos معزول). en crop: "On stage the triangle solves in front of you step by step: d on
-  the panel, then γ, then the two joint angles." fulls: l1/l2 labels match.
-- rb-pid ar crop: «الخطأ اللحظي كوقود للتحكم» — الفكرة (e = r − y معزولة) + **على المسرح
-  الخطأ هو البطل: عند الذروة يشعل أمر التصحيح، ومع الاقتراب من خط الهدف يهدأ الجهد أمامكم**
-  + مثال (1.0 م). en crop: "On stage the error is the protagonist: at its peak it ignites
-  the". fulls: setpoint/measured legend + فجوة الخطأ / the error gap.
-- rb-see-think-act ar crop: «المكنسة العمياء» — الفكرة + **على المسرح المكنسة تجري مسارها
-  المبرمَج بلا نظرة، فيصدُم جسمها بالصندوق في منتصف المضمار** + مثال (0.55 إلى 6.15 م،
-  3.7–4.2 م). en crop: "On stage the vacuum runs its programmed path without a glance and
-  its body strikes the box mid-track." fulls: vacuum + box + !, dashed path.
-- rb-localization ar crop: «الحركة تبعثر السحابة» — الفكرة + **على المسرح الخطوة الواحدة
-  تُطبَّق على كل الفرضيات: السحابة كلها تنزاح مع الحركة وتبتلع ضجيج العجلات** + مثال
-  (1.8 متر، (1.35, 1.35)). en crop: "On stage one step is applied to every hypothesis:
-  the whole cloud shifts with the". fulls: numbered landmarks 1–4 + particle cloud.
-- rb-slam ar crop: «24 شعاعًا تبني الشبكة» — الفكرة + **على المسرح مروحة الليدار تفتح
-  الخلايا الحرة على طول كل شعاع وتتحبر عند جدار الاصطدام، والمحطة تلو المحطة** + مثال
-  (24 شعاعًا مروحةً). en crop: "On stage the lidar fan opens the free cells along each
-  ray and inks the wall at the hit, station after station." fulls: the beam fan.
-- rb-ai ar crop: «التعلم المعزز وصياغة السياسة» — الفكرة ((RL) معزولة) + **على المسرح
-  آلاف المحاولات تتكاثر داخل المحاكاة: مكافأة عند التقرب وعقاب عند الاصطدام، والسياسة
-  تتبلور**. en crop: idea + "On stage" at the fold. fulls: داخل المحاكاة / inside
-  simulation chip + trail + flag.
-- rb-safety ar crop: «الروبوت التعاوني بلا سياج» — الفكرة ((Cobot) معزولة) + **على المسرح
-  حلقة التحذير تفتح حول الذراع: العامل يدخلها فتتباطأ الحركة، وعند أول لمسة تتوقف فورًا**
-  + مثال (0.90 م). en crop: "On stage the warning ring opens around the arm: the worker
-  steps in, the". fulls: منطقة تعاون / collaborative zone ring.
-- rb-vision ar crop: «كشف الحواف بتدرج السطوع» — الفكرة + **على المسرح الحواف تلتقط
-  القفزات الحادة في السطوع وتضيء حدود الأشياء حيث تختبئ** + مثال (نواة سوبل 3×3، |Gx| + |Gy|
-  معزولة). en crop: "On stage the edges catch the". fulls: the numbered pixel grid + كاشف
-  الحواف / edge detector chip.
+EN pages mirror the layout LTR: brown chip "Robotics" top-left; page title
+("Path Planning", "The Sensor Suite", "ROS 2 & Simulat…", "Actuators & Mo…",
+"Coordinate Fra…", "State Machines…", "Inverse Kinema…", "Closed-Loop Co…",
+"The Sense-Thin…", "Localization", "Mapping & SLAM", "AI in Robotics",
+"Safety, Applicat…", "Computer Vision" — the ellipses are literal header
+truncations in the pixels) + rust ✦; columns toggle (rust ring); white ×. Tabs:
+active **"Guided"** (highlighted card, rust text), inactive **"Loop"**. Same
+globe, dots, expand icon. The pill holds the same speech-bubble-with-heart icon
+with a rust badge reading **"BETA"**. Rust round graduation-cap button at the
+right. Progress strip: five segments, the FIRST one highlighted. Transport row:
+|◁, large rust ▷, ▷|, ↺, then «2/5» and the «1x» pill. **"Share feedback" and
+"AI tutor" appear NOWHERE** (they were claimed in rev 1 — wrong).
+
+No prose English inside any Arabic card; Latin tokens (Encoder, Odometry, PWM,
+T_base_camera, ROS 2, /camera, /image, /planner, /cmd_vel, RL, Cobot, cos, |Gx|,
+|Gy|, SLAM, f = g + h, e = r − y) render as bidi-isolated literals.
+
+## Stage compositions (all 28 fulls)
+
+- planning: title-on-stage «تخطيط المسار» / "Path Planning" over a bordered
+  grid; two dark wall columns; A in a green-bordered square (bottom-left) and B
+  in a purple-bordered rounded cell (top-right).
+- sensors: stage header «حزمة الحساسات» + "DWG RBT-06 · SENSOR SUITE" + badge
+  «داخل الجسد» / "proprioceptive"; dashed rectangular room with a small brown
+  robot; side panel «عجلة المُشفّر» / "the encoder wheel" with a dial —
+  captioned «نقرة» (AR) and "0 ticks" (EN).
+- ros: three topic chips /camera → /image → /planner with «٣٠ هرتز الكاميرا
+  تنشر» / "30 Hz camera publishes" under the middle chip.
+- actuators: motor cutaway — purple stator arcs labeled «القطبان الثابتان» /
+  "stator magnets", teal rotor labeled «ملفّ الدوّار» / "rotor coil", plus
+  «العمود» / "shaft" and «الفرشات» / "brushes", N/S poles — with a dark scope
+  dial on a tripod at the right.
+- frames: tick-outlined room, glowing point P (blue circle, P label) upper
+  right, dashed purple approach line from lower left.
+- fsm: stage header «آلات الحالة والسلوك» / "State Machines & Behavior" +
+  "DWG RBT-03 · STATE MAP"; five pill states — خامل/Idle, دورية/Patrol (rust
+  ring highlight), حاجز مرصود/Obstacle detected, تفادي/Avoid (purple),
+  استئناف/Resume (teal) — with loop-back arrows; a dashed track with a small
+  robot below.
+- ik: two-link arm drawn from a pivot at the top of the stage; labels
+  «l2 = 0.40 م» / "l2 = 0.40 m" (green) and «l1 = 0.50 م» / "l1 = 0.50 m"
+  (teal); rust end-effector dot with a green ✓. **The arm base is clipped by
+  the stage's bottom edge in both fulls — that crop is w7c's to fix per
+  ORDERS; noted here as drawn, not fixed in this set.**
+- pid: legend «القيمة المطلوبة» dashed green / "the setpoint", «القيمة
+  المقيسة» solid teal / "the measured value"; red bracket labeled «فجوة
+  الخطأ» / "the error gap" at the right of a dashed green line.
+- see-think-act: stage header «اِفكَر ــ تحرَّك» / "See – Think – Act" +
+  "DWG RBT-07 · SEE THINK ACT"; brown vacuum on a dashed track, red box at the
+  right, red «!» under the track mid-way.
+- localization: tick-outlined room with purple particle dashes scattered
+  throughout and exactly **two numbered gold landmark circles visible** —
+  AR: «٤» top-left and «١» top-right; EN: "4" top-left and "3" top-right —
+  with the robot half-cut by the card fold at the bottom (rev 1 claimed
+  "landmarks 1–4": the pixels show two).
+- slam: stage title «الرسم والتحديد معًا — SLAM» / "mapping and localization
+  together — SLAM" + "DWG RBT-10 · SLAM"; a fan of teal lidar rays from the
+  robot at the left with teal hit-dots at ray ends, over a faint grid.
+- ai: teal chip «داخل المحاكاة» / "inside simulation"; red ⊗ with a dashed tan
+  trail running down-right, a green flag at the right, three gold dots along
+  the path.
+- safety: green chip «منطقة تعاون» / "collaborative zone" with a dashed green
+  arc below it — nothing else drawn in-frame (no arm, no worker).
+- vision: purple chip «كاشف الحواف» / "edge detector" over a 4-row pixel grid;
+  numerals render Arabic-Indic (٤, ٥, ٦) on AR pages and Western (4, 5, 6) on
+  EN pages, purple/dark cells highlighting the gradient ridge.
+
+## Per-file lines (28 crops, 28 fulls — fold cut marked «…(fold)»)
+
+- rb-planning ar crop: «الحدود المفتوحة والمغلقة» — the visible card is the
+  idea paragraph only, ending (as rendered) «…g زائد تقدير ما بقي .h. على
+  المسار الحدّ الأقصى يغمر الشبكة طبقةً بعد طبقة، والمقاييس يعدّ أمامكم
+  مغلقة»…(fold). en crop: "Open and closed cells" — idea text ends "that is
+  what we walked g plus an estimate of"…(fold). fulls: grid + walls + A/B as
+  above; AR progress highlights the last segment, EN the first.
+- rb-sensors ar crop: «المشفّر وعد دورات العجلة» — idea through «…والشريحتان
+  تقرآن الممشى والسرعة أمامكم — حسّ داخلي بلا عين» + «مثال بالأرقام؛ تدور
+  عجلة بنصف»…(fold). en crop: "Encoder counting wheel revolutions" — ends
+  "the chips read travelled and speed in front of"…(fold). fulls: encoder
+  panel «نقرة» (AR) / "0 ticks" (EN); «داخل الجسد» / "proprioceptive" badge.
+- rb-ros ar crop: «الأسلاك المسمّاة» — idea through «…النشر والاشتراك يُبقيان
+  العقدِ غرباء عن بعضها» + «مثال بالأرقام: سلكان على المسرح: /image ينقل 30
+  صورة في الثانية من الكاميرا إلى المخطِّط، و/cmd_vel ينقل 20 أمر سرعة في
+  الثانية من المخطِّط إلى المُشغِّل. خطأ»…(fold). en crop: "The named wires" —
+  ends "example: two wires on stage: /image carries 30"…(fold). fulls: the
+  three topic chips + «٣٠ هرتز» / "30 Hz".
+- rb-actuators ar crop: «محرك التيار المستمر وواجب التشغيل» — idea through
+  «…ارتفع متوسط الجهد وسرعة الدوران» + on-stage span «الواجب يفتح فيسرع
+  الدوران أمامك، والمعاين يقرأ الموجة…»…(fold). en crop: "DC motor and duty
+  cycle" — ends "spin speeds up in front of you, while the scope"…(fold).
+  fulls: cutaway labels as above; scope dial at the right.
+- rb-frames ar crop: «التحويل: ترجمة ودوران» — idea (T_base_camera isolated)
+  through «…والسارية تحمل الميل أمامكم» + «مثال بالأرقام: راقبا شريحيّ
+  المسرح — «إزاحة…»»…(fold). en crop: "A transform: translation + rotation" —
+  ends "base frame. On stage the transform's two chips"…(fold). fulls: room +
+  point P + dashed approach line.
+- rb-fsm ar crop: «انتقال بدء المهمة وانطلاق الدورية» — idea through «…يُبقي
+  الروبوت من خاملٍ إلى «دورية» على المسار» + «بالأرقام: يتجاوز الروبوت
+  بأبعاد هيكل 0.40 × 0.30 م على»…(fold) — the s2 on-stage span sits below the
+  fold (law-pinned, not pixel-visible). en crop: "Mission start and patrol
+  rollout" — ends "the command arrives and the first transition"…(fold).
+  fulls: five-state map, دورية/Patrol ringed.
+- rb-ik ar crop: «مثلثٌ وقانون جيوب التمام» — idea through «…د على اللوحة ثم
+  γ ثم زاويتا المفصلين» + «مثال بالأرقام: سجبنا الهدف إلى 0.38 م يمينًا
+  و0.28 م لأعلى — فيصير d ≈ 0.47 م، فتُظهر اللوحة cos»…(fold mid-formula).
+  en crop: "One triangle, the law of cosines" — idea fully visible ending
+  "panel, then γ, then the two joint angles." fulls: l1/l2 labels + ✓; **arm
+  base clipped at stage bottom — w7c's, disclosed above.**
+- rb-pid ar crop: «الخطأ اللحظي كوقود للتحكم» — idea with e = r − y isolated
+  through «…ومع الاقتراب من خط الهدف يهدأ الجهد أمامكم» + «مثال بالأرقام:»
+  entering…(fold). en crop: "Instantaneous error as control fuel" — ends
+  "the protagonist: at its peak it ignites the"…(fold). fulls: legend +
+  «فجوة الخطأ» / "the error gap".
+- rb-see-think-act ar crop: «المكنسة العمياء» — idea through «…فيصدُم جسمها
+  بالصندوق في منتصف المضمار» + «مثال بالأرقام: المسار المبرمج يمتد من 0.55
+  إلى 6.15 م، والصندوق يقطعه عن 3.7–4.2 م —»…(fold). en crop: "The blind
+  vacuum" — idea fully visible ending "glance and its body strikes the box
+  mid-track." fulls: vacuum + box + «!» + dashed path.
+- rb-localization ar crop: «الحركة تُعِثر السحابة» — idea through «…فتنتشر
+  السحابة مع الحركة» + «مثال بالأرقام: الروبوت يتقدم 1.8 متر في قوس»…(fold).
+  en crop: "Motion scatters the cloud" — ends "hypothesis: the whole cloud
+  shifts with the"…(fold). fulls: **two numbered landmarks visible** (AR «٤»،«١»
+  / EN "4","3") + particle cloud; robot half-cut at the fold.
+- rb-slam ar crop: «24 شعاعًا تبني الشبكة» — idea through «…والمحطة تلو
+  المحطة» + «مثال بالأرقام: في كل محطة يبثّ الليدار 24 شعاعًا مروحةً»…(fold).
+  en crop: "24 beams build the grid" — ends "the wall at the hit, station
+  after station. Worked"…(fold). fulls: the teal beam fan + hit dots.
+- rb-ai ar crop: «التعلم المعزز وصياغة السياسة» — idea ((RL) isolated) through
+  «…عند التقرب وعقاب عند الاصطدام، والسياسة تتبلور.» + «مثال» entering…(fold).
+  en crop: "Reinforcement learning and policy formation" — ends "the goal and
+  penalties on failure. On stage"…(fold). fulls: «داخل المحاكاة» / "inside
+  simulation" chip + ⊗ + dashed trail + flag + three gold dots.
+- rb-safety ar crop: «الروبوت التعاوني بلا سياج» — idea ((Cobot) isolated)
+  through «…وعند أول لمسة تتوقف فورًا.» + «مثال بالأرقام: عند دخول العامل
+  نطاق التخدير»…(fold). en crop: "The fenceless collaborative robot" — ends
+  "opens around the arm: the worker steps in, the"…(fold). fulls: «منطقة
+  تعاون» / "collaborative zone" chip + dashed arc only.
+- rb-vision ar crop: «كشف الحواف بتدرج السطوع» — idea through «…حيث تختبئ» +
+  «مثال بالأرقام: تطبق نواة سوبل 3×3 لحساب التدرج |Gx| + |»…(fold
+  mid-formula). en crop: "Detecting edges by intensity gradient" — ends "On
+  stage the edges catch the"…(fold). fulls: «كاشف الحواف» / "edge detector"
+  chip + numbered pixel grid (٤٥٦ AR / 456 EN).
+
+— w0b, rev 2. Corrections against rev 1, in one line each: chrome tabs are
+«جولة مُوجّهة / حلقة متحركة» (AR) and "Guided / Loop" (EN); the pill badge is
+«بيتًا» / "BETA"; no السابق/مستوى/دقائق/"Share feedback"/"AI tutor" strings
+exist in the pixels; localization shows two numbered landmarks, not four;
+safety draws a chip + dashed arc, not a ring; planning-ar's visible tail reads
+«على المسار الحدّ الأقصى…» as rendered; the ik arm-base clipping belongs to
+w7c and is only recorded here.

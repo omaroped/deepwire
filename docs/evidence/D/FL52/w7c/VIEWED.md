@@ -54,3 +54,20 @@ Build pair: before = the 22fdbe8b standalone (3457, 12.5rem narration share); af
 | after/rb-slam-360-en.png | full map as in AR; narration 3 full lines + clipped 4th ✓ |
 
 The narration share moved from 12.5rem to 9.5rem ONLY at 740-class heights (max-height 799.98px inside the phone-fit block) — the landscape law's one-line-lower rule; 844-class keeps the 4-line floor. No scene file touched; no floor shrunk (the law's F3 ≥3-line floor and the 12 px/44 px floors are unchanged and enforced).
+
+## pyvars-redraw (the first portrait composition) — 8/8 READ
+
+Before = the 390×680 canvas on the r2 build (3458); after = the redrawn 390×230 canvas (r3). All frames at ?step=3 (StepReassign), deviceScaleFactor 2.
+
+| frame | read |
+|---|---|
+| before/py-variables-390-ar.png | 680-canvas: title + hint + code row visible, the x-box tag at the frame's cut line — the slot and everything below the internal scroll; narration ~8 lines |
+| after/py-variables-390-ar.png | WHOLE composition: hint 2 lines + code row `x = 5 → x = 7` + the x-box (tag+slot) + DWG PY-01 · VARIABLES plate clear below; the amber 7 mid-flight above the tag (animation transient — it stamps dark in the slot at rest); narration ~8 lines ✓ |
+| before/py-variables-390-en.png | same cut as AR before |
+| after/py-variables-390-en.png | whole composition, EN labels clean; narration 7 lines ✓ |
+| before/py-variables-360-ar.png | 680-canvas cut at 360: code row + box tag only |
+| after/py-variables-360-ar.png | whole composition at 360 (svg 182.8 ≤ frame 184): hint, code row, box, plate — no scroll; narration 3 full lines + clipped 4th (floor ≥3 held) ✓ |
+| before/py-variables-360-en.png | same cut as AR before |
+| after/py-variables-360-en.png | whole composition, EN clean, plate clear of the slot; narration 3 full lines + clipped 4th ✓ |
+
+No shrink: every authored size stays ≥ 16 u (≈ 13.5 px @360) and the steppers stay r=24 (≈ 44 px). The in-svg title row and the 190 u note card were re-homed (overlay chrome titles the lesson; the narration card carries the teaching text); the DWG plate stays via BlueprintFrame.

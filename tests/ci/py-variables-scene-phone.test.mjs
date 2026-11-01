@@ -10,7 +10,11 @@
  *    accepted D4l pattern; never a hydration mismatch, never the home
  *    page).
  * B. AUTHORED AT THE PHONE: the mobile composition renders the
- *    390×680 Scene; every authored Lbl size and Chip fontSize is
+ *    390×230 Scene (FL52-w7c redraw, Director IM 22:00 — the old
+ *    390×680 canvas scrolled inside the bounded stage frame; the
+ *    redrawn canvas fits WHOLE at 360+390; y coords now pinned to
+ *    0..230, a TIGHTER bound than the old 0..680); every authored
+ *    Lbl size and Chip fontSize is
  *    ≥ 16 u (the vt stage scale lands 16 u at ≈13.5 px @360 and
  *    ≈14.7 px @390 — ≥ 12 px at BOTH widths, the lead's 14:25Z law);
  *    every literal coordinate inside 0..390 × 0..680.
@@ -52,11 +56,11 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
   sceneSrc.includes("useNarrowViewport(640)") && sceneSrc.includes("PyVariablesMobileScene"));
 
 /* ============================================================
-   B. authored at the phone (390×680, ≥16 u, coords in bounds)
+   B. authored at the phone (390×230 redraw, ≥16 u, coords in bounds)
    ============================================================ */
 
-ok("the mobile composition renders the 390×680 Scene",
-  mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
+ok("the mobile composition renders the redrawn 390×230 Scene",
+  mobSrc.includes("w={390}") && mobSrc.includes("h={230}"));
 {
   const sizes = [...phoneSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   const fonts = [...phoneSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
@@ -65,7 +69,7 @@ ok("the mobile composition renders the 390×680 Scene",
   const xs = [...phoneSrc.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
   const ys = [...phoneSrc.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
   ok(`all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
-  ok(`all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
+  ok(`all ${ys.length} literal y coordinates inside 0..230`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 230));
 }
 
 /* ============================================================

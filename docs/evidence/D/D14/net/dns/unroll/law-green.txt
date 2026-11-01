@@ -1,0 +1,71 @@
+✓ the scene switches to the phone composition below 640 px
+✓ the scene renders MDnsStage when narrow
+✓ the desktop scene keeps its own DWG stage
+✓ the barrel carries the DWG tag
+✓ the barrel header title renders at 16 px
+✓ five mobile steps exist
+✓ the steps author 26 sized text sites
+✓ text 0 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 1 is 44 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 2 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 3 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 4 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 5 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 6 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 7 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 8 is 40 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 9 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 10 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 11 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 12 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 13 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 14 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 15 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 16 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 17 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 18 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 19 is 40 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 20 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 21 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 22 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 23 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 24 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 25 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ the mixed-string rows use MixedLbl (isolate, per-string dir)
+✓ q1 (contains .com) is a MixedLbl
+✓ the referral is a MixedLbl
+✓ the TLD label (خادم .com) is a MixedLbl
+✓ the record type (سجل نوع A) is a MixedLbl
+✓ the three questions render from the q1/q2/q3 keys
+✓ the A record keeps the real mapping
+✓ the cache card keeps the real mapping
+✓ the TTL chip keeps the real lease
+✓ the root's answer chip keeps .com ?
+✓ the answer rides back to the resolver (dashed return)
+✓ the query wires still flow (the live-traffic teaching)
+✓ the resolver keeps its questions-panel hint
+✓ the cache step keeps the TTL hint
+✓ the root step keeps both root notes
+✓ the name step keeps the why prose
+✓ dns meta.yaml sets phoneHidden: false
+✓ dns is not phoneHidden in the generated manifest
+✓ the scene file stays within its 218-line ratchet baseline (split-count 219)
+✓ no mobile-steps line exceeds 160 chars
+✓ s4: the answer pill keeps its authored box
+✓ s4: the return stroke is broken into two horizontal segments
+✓ s4: return segment 1 stops 8 u clear of the pill (seg [666,692] vs pill x [290,650])
+✓ s4: return segment 1 is a real stroke (≥ 20 u, len 26)
+✓ s4: return segment 2 stops 8 u clear of the pill (seg [248,274] vs pill x [290,650])
+✓ s4: return segment 2 is a real stroke (≥ 20 u, len 26)
+✓ s4: the broken stroke still spans past the pill on both sides (span [248,692] vs [290,650])
+✓ s4: the stroke sits on the pill's center row, so the x-clearance is the disjointness
+✓ s4: the arrowhead tip stays outside the pill (tip 248 vs pill left 290)
+✓ s4: the stroke paints behind the pill (stroke 1826 < chip 2111)
+✓ s2: the chain rows carry no badge glyph circles (the mac s1 row-bullet class — found 0)
+✓ s2: the chain row bands are authored (w, h)
+✓ s2: the bare cyan numbers still ride each row (x, size)
+✓ s2: the row bands keep their 840 u span (the questions' seat)
+✓ s2: the number column sits inside the row band (x 115 in 60..900)
+✓ s2: the sequence row keeps 1 → 2 → 3 (the panel readout)
+✓ no w3 scratch scripts on dev
+dns-scene: PASS

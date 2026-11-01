@@ -103,7 +103,11 @@ export function MStepChain({ labels: L }: { labels: DNSLabels }) {
               transition={{ delay: 0.2 + i * 0.14, ...EASE }}
             >
               <rect x={60} y={y} width={840} height={70} rx={14} fill={`color-mix(in srgb, ${CYAN} 8%, var(--card))`} stroke={CYAN} strokeWidth={2.2} />
-              <circle cx={115} cy={y + 35} r={26} fill={`color-mix(in srgb, ${CYAN} 18%, var(--card))`} stroke={CYAN} strokeWidth={2} />
+              {/* the numbered badge circles are GONE (the w4 0310Z finding
+                  3: Dot@115,{335,415,495} sat 55×55 u ON these row rects —
+                  the mac-address s1 row-bullet class, removed there in the
+                  18c769e8 era): the row's cyan stroke + the bare cyan number
+                  + the question carry the chain-node identity */}
               <text x={115} y={y + 35} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
                 {i + 1}
               </text>

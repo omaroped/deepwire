@@ -138,6 +138,41 @@ ok("the name step keeps the why prose", STEPS.includes("L.whyText") && STEPS.inc
   }
 }
 
+/* ---------- Law 4c (R7, w4 finding 3 — msgs/20261101T0310Z): the s2
+ * chain rows carry NO badge glyphs — the mac-address s1 row-bullet class
+ * ----------
+ * w4's unroll (slug trial on this tree) resolves the qs.map sites in
+ * MStepChain and fires THREE glyph-on-container findings: the numbered
+ * badge circles «Dot@115,{335,415,495}» (r=26 → 55×55 u boxes with the
+ * gate's r+1.5 stroke pad) sit ON the chain row rects
+ * `rect@60,{300,380,460} 840×70`. The exact mac-address s1 row-bullet
+ * class — those bullets were REMOVED there (18c769e8 era): "the row's
+ * stroke + label carry the identity". Fix (this file pins it): the badge
+ * circles come off; the cyan numbers stay as bare 40 u text inside their
+ * rows (the row band + number + question carry the chain-node identity,
+ * and the s2 panel's 1 → 2 → 3 row still reads the order).
+ * RED on the badge geometry (3 circles in the slice), GREEN after. */
+{
+  const S2 = STEPS.slice(STEPS.indexOf("MStepChain"), STEPS.indexOf("MStepRoot"));
+  const circles = [...S2.matchAll(/<circle\b/g)];
+  ok(
+    `s2: the chain rows carry no badge glyph circles (the mac s1 row-bullet class — found ${circles.length})`,
+    circles.length === 0,
+  );
+  /* the order teaching survives: the bare numbers ride inside their rows */
+  const rows = S2.match(/<rect x=\{60\} y=\{y\} width=\{(\d+)\} height=\{(\d+)\} rx=\{14\}/);
+  const nums = S2.match(/<text x=\{(\d+)\} y=\{y \+ 35\} className="svg-lbl" fontSize=\{(\d+)\}/);
+  ok("s2: the chain row bands are authored (w, h)", !!rows);
+  ok("s2: the bare cyan numbers still ride each row (x, size)", !!nums);
+  if (rows && nums) {
+    const rw = Number(rows[1]), rh = Number(rows[2]);
+    const nx = Number(nums[1]);
+    ok(`s2: the row bands keep their 840 u span (the questions' seat)`, rw === 840 && rh === 70);
+    ok(`s2: the number column sits inside the row band (x ${nx} in 60..${60 + rw})`, nx > 60 && nx < 60 + rw);
+  }
+  ok("s2: the sequence row keeps 1 → 2 → 3 (the panel readout)", S2.includes('"1 → 2 → 3"'));
+}
+
 /* ---------- L14 hygiene: no scratch scripts on dev ---------- */
 const scripts = readdirSync(new URL("../../scripts/", import.meta.url)).join(",");
 ok("no w3 scratch scripts on dev", !scripts.includes("tmp-w3"));

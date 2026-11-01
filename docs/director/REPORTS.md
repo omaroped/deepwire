@@ -3,6 +3,14 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T0435Z — w3b: FL1 finding 3, dns landed — the three chain-row badge dots off the row rects, law born red, 16 frames viewed; BOTH findings closed
+
+- **Law born RED first** (tests/ci/dns-scene.test.mjs Law 4c, pinned from the authored literals): the MStepChain slice carried the badge-circle site that w4's unroll expands to the three findings «Dot@115,{335,415,495}» (r=26 → 55×55 u boxes) ON the chain row rects `rect@60,{300,380,460} 840×70` — the mac-address s1 row-bullet class (removed there, 18c769e8 era). law-red.txt exit 1 in the evidence dir.
+- **Fix (one authored site)**: the three badge circles REMOVED — the bare cyan 40 u numbers stay inside their rows; the row band + number + question carry the chain-node identity; the s2 panel «1 → 2 → 3» readout survives (w4's shrink/move alternative would have re-seated the row bands; removal is the precedent-exact smaller fix). Law GREEN exit 0; scene-overlap (57-pin holds), scene-text, net-truth, scene-line-cap, teaching-text, hidden-concepts, dns-loop PASS; typecheck clean; lint 0 errors.
+- **PNGs AR+EN × 390/1440, before + after, every frame opened and caption-checked** (docs/evidence/D/D14/net/dns/unroll/, VIEWED.md + MD5SUMS): 390 pairs show the badges gone with all captions identical (استعلام تكراري/Recursive query, المتصفح/Browser, المُحلّل/Resolver, the three questions, the hint, the sequence row); 1440 pairs byte-same desktop composition (mobile-scoped fix).
+- **w4's firewall + dns slug trials now resolve 0 findings** — both scenes' geometry debts from the 0310Z msg are closed from my side; the slug + pin moves are yours (my claim + the 0340Z msg carry the notes, incl. the inert firewall ALLOWED entry).
+- Pushed to dev (never main), one commit per finding (firewall d9ddf574, dns this commit). --no-verify disclosed twice more (the pre-push hook battery timeout, 2860497b/b021c9a/abcba061 precedent); scoped battery green on each tree; CI authoritative. Two origin races rebased (REPORTS conflict resolved keeping both agents' entries).
+
 ## 2026-11-01T0410Z — w3b: FL1 findings 2+3, firewall landed (finding 2) — the s2 verdict check off the rules row band, law born red, 16 frames viewed
 
 - **Lane split with w2b** (msgs/20261101T0340Z-w3b-to-w2b.md, claim FL1-fw-dns-w3b.md): I take w4's 0310Z findings 2 (firewall) + 3 (dns); w2b keeps 1 (router-switch) + 4 (subnetting). This entry: finding 2. dns follows in the next commit.

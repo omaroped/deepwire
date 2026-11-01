@@ -42,6 +42,35 @@
  * BORN RED (law first): the pre-fix run fails (2) on the pill∩play button
  * and (3) panel missing/covering — evidence docs/evidence/D/D18/dock-clearance/.
  * NOT wired into test:ci until green.
+ *
+ * ----------
+ * ROUND 4 (w7c, 2026-11-01 — ORDERS 00:40 item 1 + 02:40 item 5 + 03:00 item 1):
+ * after the 3bc93a81 lift the launchers cleared the dock but landed INSIDE
+ * the narration card's visible band (d3f222e6 made the card a bounded
+ * internal scroller ending at the dock): at rest the pill + FAB cover the
+ * body's lines 4–5 (w0's fit-after-390-ar-router-switch.png; the Director's
+ * 00:40 frame: title cut, first body line hidden), and any internal scroll
+ * of the card moves text under them (the footer hint «الشرح» ends in the
+ * band). APPENDED checks (nothing above is weakened; same matrix):
+ *   6. NARRATION TEXT RECTS — the launcher band may not intersect the
+ *      narration card's rendered text rects: title h2, body p[aria-live],
+ *      footer hint p — measured CLIP-BOUNDED (layout rect ∩ card scrollport,
+ *      so text that can be scrolled into the band counts) at REST and at
+ *      card scroll-end. Padding is not text; an empty region of card box
+ *      under a floater is fine as long as no text rect reaches it.
+ *   7. CARD BOX GUARANTEE (structural, anti-vacuous for 6) — the narration
+ *      card's visible box ends ≥ 8 px above the topmost launcher, so NO
+ *      scroll position can ever put text under the launchers.
+ *   8. PLAY CENTRE-HIT (the real assertion ORDERS 03:00 asked for — the
+ *      d18-fit F2 debtW7 attribution becomes enforceable here) — the
+ *      elementFromPoint at the dock's play/pause button centre resolves
+ *      inside that button; a floater occluder is red by name.
+ * SCOPING DISCLOSURE: the open feedback PANEL keeps its ROUND 3 contract
+ * (never over the dock/pill — check 3); it is a deliberately-opened sheet,
+ * its relation to the narration text is NOT asserted in this round.
+ * BORN RED round 4: checks 6/7 fail on all 20 positive cases (card box
+ * 710 > launcher top 652−8 at 390; body lines 4–5 + scroll-end footer under
+ * the launchers) — evidence docs/evidence/D/D18/dock-clearance/{before-r4,law-red-r4.txt}.
  */
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -209,6 +238,114 @@ const panelCheck = async (page) => {
   });
 };
 
+/* ---------- ROUND 4 (w7c): narration text rects + card box + play centre-hit ----------
+   In-page measure. Text rects are CLIP-BOUNDED (layout rect ∩ the card's own
+   visible box) so text the learner can scroll into the launcher band counts;
+   pure padding under a floater does not. */
+const narrationChromeCheck = () => {
+  const PILL_SEL = "[data-feedback-fab]";
+  const FAB_SEL = "[data-tutor-fab]";
+  const DOCK_SEL = ".dw-land-player";
+  const PLAY_LABELS = ["تشغيل", "إيقاف مؤقت", "Play", "Pause"];
+  const vis = (el) => {
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return null;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === "hidden" || cs.display === "none") return null;
+    return r;
+  };
+  const inter = (a, b) =>
+    !(a.right <= b.left + 0.5 || b.right <= a.left + 0.5 || a.bottom <= b.top + 0.5 || b.bottom <= a.top + 0.5);
+  const overlapRect = (a, b) =>
+    inter(a, b)
+      ? {
+          left: Math.max(a.left, b.left),
+          right: Math.min(a.right, b.right),
+          top: Math.max(a.top, b.top),
+          bottom: Math.min(a.bottom, b.bottom),
+        }
+      : null;
+
+  const out = { cardThere: false, titleThere: false, bodyThere: false, footerThere: false, cardBoxClear: false, cardBoxDetail: "", restHits: [], endHits: [], playOk: false, playDetail: "" };
+
+  const card = document.querySelector(".concept-overlay-dialog .dw-narr-card") || document.querySelector(".dw-narr-card");
+  const cardR = vis(card);
+  out.cardThere = !!cardR;
+  if (!cardR) { out.cardBoxDetail = "narration card missing"; return out; }
+
+  const pill = document.querySelector(PILL_SEL);
+  const fab = document.querySelector(FAB_SEL);
+  const pillR = vis(pill);
+  const fabR = vis(fab);
+  const floaters = [
+    ["feedback-pill", pillR],
+    ["tutor-fab", fabR],
+  ].filter((f) => f[1]);
+  if (floaters.length === 0) { out.cardBoxDetail = "no launchers on screen (anti-vacuous)"; return out; }
+
+  const title = card.querySelector("h2");
+  const body = card.querySelector('p[aria-live="polite"]');
+  const footer = [...card.querySelectorAll("p")].pop();
+  const texts = [
+    ["title", title],
+    ["body", body],
+    ["footer", footer],
+  ].map(([name, el]) => ({ name, el, r: vis(el) }));
+  out.titleThere = !!texts.find((t) => t.name === "title" && t.r);
+  out.bodyThere = !!texts.find((t) => t.name === "body" && t.r);
+  out.footerThere = !!texts.find((t) => t.name === "footer" && t.r);
+
+  /* the card's own visible box = the clip region for its inner scroller */
+  const clipRect = cardR;
+  const textHit = (hits, phase) => {
+    for (const t of texts) {
+      if (!t.r) continue;
+      const vr = overlapRect(t.r, clipRect);
+      if (!vr || vr.bottom - vr.top < 2 || vr.right - vr.left < 2) continue; /* not (yet) visible */
+      for (const [fname, fr] of floaters) {
+        const hit = overlapRect(vr, fr);
+        if (hit)
+          hits.push(
+            `${t.name} «${(t.el.textContent || "").trim().slice(0, 16)}» visible ${Math.round(vr.top)}..${Math.round(vr.bottom)} under ${fname} (y ${Math.round(hit.top)}..${Math.round(hit.bottom)}) ${phase}`
+          );
+      }
+    }
+  };
+
+  textHit(out.restHits, "at-rest");
+  out.cardBoxClear = true;
+  const topLauncher = Math.min(...floaters.map((f) => f[1].top));
+  if (cardR.bottom > topLauncher - 8) {
+    out.cardBoxClear = false;
+    out.cardBoxDetail = `card box ends y=${Math.round(cardR.bottom)} below launcher top y=${Math.round(topLauncher)}−8 — text can scroll under the launchers`;
+  }
+
+  /* scroll the card's internal scroller to its end: the footer hint region */
+  const prevTop = card.scrollTop;
+  card.scrollTop = card.scrollHeight;
+  textHit(out.endHits, "at-card-scroll-end");
+  card.scrollTop = prevTop;
+
+  /* 8. play centre-hit inside the dock */
+  const dock = document.querySelector(DOCK_SEL);
+  if (!dock) { out.playDetail = "dock missing"; return out; }
+  const playBtn = [...dock.querySelectorAll("button")]
+    .map((b) => ({ el: b, label: b.getAttribute("aria-label") || "" , r: vis(b) }))
+    .find((b) => PLAY_LABELS.includes(b.label) && b.r);
+  if (!playBtn) { out.playDetail = `play/pause button not found in dock (labels seen: ${[...dock.querySelectorAll("button")].map((b) => b.getAttribute("aria-label") || b.textContent.trim().slice(0, 8)).join("|").slice(0, 80)})`; return out; }
+  const cx = playBtn.r.left + playBtn.r.width / 2;
+  const cy = playBtn.r.top + playBtn.r.height / 2;
+  const top = document.elementFromPoint(cx, cy);
+  if (top && (top === playBtn.el || playBtn.el.contains(top))) {
+    out.playOk = true;
+  } else {
+    const fl = top && top.closest ? top.closest(`${PILL_SEL},${FAB_SEL},[data-feedback-panel]`) : null;
+    out.playDetail = `play centre (${Math.round(cx)},${Math.round(cy)}) resolves to ${top ? top.tagName : "null"}${fl ? ` — covered by ${fl.hasAttribute("data-feedback-fab") ? "feedback-pill" : fl.hasAttribute("data-tutor-fab") ? "tutor-fab" : "feedback-panel"}` : ""}`;
+  }
+  return out;
+};
+
 /* ---------- run ---------- */
 try {
   browser = await launchChromium();
@@ -247,6 +384,30 @@ try {
           for (const d of m.covered.slice(0, 6)) rows.push({ case: label, check: "covered", detail: d });
           ok(`${label}: elementFromPoint at every control centre lands in the control`, m.occluders.length === 0);
           for (const d of m.occluders.slice(0, 6)) rows.push({ case: label, check: "occluder", detail: d });
+
+          /* ROUND 4 (w7c): 6. narration text rects · 7. card box guarantee · 8. play centre-hit.
+             Runs BEFORE panelCheck — that check's Escape closes the whole concept
+             overlay, and the narration contract must be measured on the LIVE
+             lesson at rest (measure() above already restored scroll 0). */
+          const nc = await page.evaluate(narrationChromeCheck);
+          ok(`${label}: narration card + title/body/footer render (anti-vacuous r4)`, nc.cardThere && nc.titleThere);
+          if (!(nc.cardThere && nc.titleThere))
+            rows.push({ case: label, check: "r4-anti-vacuous", detail: `card=${nc.cardThere} title=${nc.titleThere} body=${nc.bodyThere} footer=${nc.footerThere}` });
+          ok(`${label}: narration card box ends above the launcher band (structural r4)`, nc.cardBoxClear);
+          if (!nc.cardBoxClear) rows.push({ case: label, check: "r4-card-box", detail: nc.cardBoxDetail });
+          ok(`${label}: no launcher on visible narration text at rest (r4)`, nc.restHits.length === 0);
+          for (const d of nc.restHits.slice(0, 4)) rows.push({ case: label, check: "r4-narr-rest", detail: d });
+          ok(`${label}: no launcher on narration text at card scroll-end (r4)`, nc.endHits.length === 0);
+          for (const d of nc.endHits.slice(0, 4)) rows.push({ case: label, check: "r4-narr-end", detail: d });
+          ok(`${label}: dock play centre-hit lands inside the play button (r4)`, nc.playOk);
+          if (!nc.playOk) rows.push({ case: label, check: "r4-play-hit", detail: nc.playDetail });
+
+          const r4bad = !nc.cardThere || !nc.titleThere || !nc.cardBoxClear || nc.restHits.length + nc.endHits.length > 0 || !nc.playOk;
+          if (r4bad) {
+            const shot4 = join(shotsDir, `dock-round4-${c.course}-${c.id}-${locale}-${w}.png`);
+            await page.screenshot({ path: shot4 }).catch(() => {});
+            shotPaths.push(shot4);
+          }
 
           /* 3. the slide-out panel opens above the dock, never over it */
           const p = await panelCheck(page).catch(() => ({ panelThere: false, problems: ["panel-check threw"] }));
@@ -303,6 +464,10 @@ try {
     for (const r of rows.slice(0, 40)) console.log(`   ✗ ${r.case} ${r.check}: ${r.detail}`);
     console.log(`shots: ${shotsDir}`);
     ok("DOCK CLEARANCE: no floater ever covers a dock control (all viewports × locales)", bad === 0);
+    /* ROUND 4 rows ride the same gate (rows[] above): narration title/body/footer
+       text rects + card box clear of the launchers at rest and scroll-end, play centre-hit. */
+    const r4rows = rows.filter((r) => String(r.check).startsWith("r4-")).length;
+    console.log(`round-4 rows within the gate: ${r4rows}`);
   }
 } finally {
   if (browser) await browser.close().catch(() => {});

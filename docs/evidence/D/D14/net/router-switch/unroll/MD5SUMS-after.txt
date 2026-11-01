@@ -1,8 +1,0 @@
-2155d4d810607e696f383771ad897e58  fl1-router-switch-ar-s2-after-390.png
-df872f8e33801ec31e4a0592c3b983cd  fl1-router-switch-ar-s2-zoom-mac-table-after-390.png
-51019b34e5179459b8671ad42f699dce  fl1-router-switch-ar-s2-after-360.png
-84d174ca5f5ec31cb30c527e2585c5e2  fl1-router-switch-ar-s2-zoom-mac-table-after-360.png
-a3b0c63ffade729b67b1f6da43de6ea7  fl1-router-switch-en-s2-after-390.png
-4acba43e1003e260e503bca6442099ef  fl1-router-switch-en-s2-zoom-mac-table-after-390.png
-2cc382f6f36164497ed5246515e42632  fl1-router-switch-en-s2-after-360.png
-6d4f8f4d4800fc3bca49c27fd74ca4a1  fl1-router-switch-en-s2-zoom-mac-table-after-360.png

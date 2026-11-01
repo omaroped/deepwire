@@ -94,6 +94,12 @@ const SMUGGLED = /<image\b|<use\b|<canvas\b|getContext\s*\(|dangerouslySetInnerH
  *     Lead messaged with the rovers. 3 → 2.
  *   - rb-actuators-scene-mobile.tsx WheelSpokes: the phone twin rides the
  *     same kit aug (cy 190, r 9, strokeWidth 2). Same msg. 2 → 1.
+ *   - rb-vision-scene.tsx VisionArmPose: the pose JSX verbatim into
+ *     rb-kit/vision-arm.tsx (file now .tsx) with the kit's own JointDisc —
+ *     geometry byte-identical to the shared Bearing's passive variant, so
+ *     the kit still imports nothing shared. Owner g2 RETIRED; Director
+ *     messaged first (msgs/20261101T0250Z-w8-to-director.md). 1 → 0.
+ *     THE ALLOWED LIST IS EMPTY — every robot drawing lives in rb-kit.
  *
  * Retired 2026-10-30 per ORDERS 06:15 task 2 (owner gone or free — w8 did the
  * debt, list SHRANK 13 → 8, never grows):
@@ -107,7 +113,6 @@ const SMUGGLED = /<image\b|<use\b|<canvas\b|getContext\s*\(|dangerouslySetInnerH
  *     order (docs/team/msgs/20261030T0528Z-w8-to-w1.md / -w8-to-w5.md); their
  *     entries stay until they say otherwise. */
 const ALLOWED = [
-  { file: "src/components/animations/robotics/rb-vision-scene.tsx", name: "VisionArmPose", anchor: "Bearing x={BASE.x}", reason: "2R arm pose JSX depends on shared Bearing joint discs; kit cannot import shared — move needs Bearing in kit or a parametrised disc; owner g2 (rb-vision is done, next g2 round)", owner: "g2" },
 ];
 
 const scanFiles = [...listFiles(ROBOTICS), ...listFiles(AMBIENT_ROBOTICS)]
@@ -136,7 +141,7 @@ for (const f of scanFiles) {
 
 // the ratchet itself: the ALLOWED list must not have grown past this committed size
 // (13 at birth a7516844 → 8 after the ORDERS 06:15 retire; shrink-only)
-strictEq("allowlist ratchet (shrink only)", ALLOWED.length, 1);
+strictEq("allowlist ratchet (shrink only)", ALLOWED.length, 0);
 
 // no ALLOWED entry may point at a file that no longer exists
 for (const a of ALLOWED) {

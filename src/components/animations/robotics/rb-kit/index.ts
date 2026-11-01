@@ -27,4 +27,4 @@ export { ScriptArm } from "./script-arm";
 export { WheelGlyph, ZoomWheel, WheelSpokes } from "./wheel-glyphs";
 export { SpinWheel, ServoArm, CutawayServo, CutawayStepper, StepperDial, MagStep, ActMotorIcon } from "./actuator-glyphs";
 export { LoopRobotGlyph, LoopRover, type LoopRoverDims } from "./loop-rovers";
-export { visionFk2 } from "./vision-arm";
+export { visionFk2, VisionArmPose } from "./vision-arm";

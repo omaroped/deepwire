@@ -26,8 +26,8 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Aura, Check, Bearing } from "../shared";
-import { visionFk2 } from "./rb-kit";
+import { Scene, Lbl, Chip, Aura, Check } from "../shared";
+import { visionFk2, VisionArmPose } from "./rb-kit";
 import type { GuidedSceneProps } from "../registry";
 import type { RbVisionLabels } from "./rb-vision-scene-labels";
 
@@ -355,17 +355,9 @@ function StepDecide({ labels: L, stepT }: { labels: RbVisionLabels; stepT: numbe
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.5 }}>
         <line x1={120} y1={404} x2={880} y2={404} stroke="var(--ink-3)" strokeWidth={1.8} />
         <MugGlyph x={330} y={327} s={0.85} lw={2.4} fill="var(--panel)" />
-        <rect x={BASE.x - 35} y={BASE.y} width={70} height={14} rx={3} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1.6} />
-        <line x1={BASE.x} y1={BASE.y} x2={j.x} y2={j.y} stroke={ACC} strokeWidth={11} strokeLinecap="round" />
-        <line x1={BASE.x} y1={BASE.y} x2={j.x} y2={j.y} stroke="var(--card)" strokeWidth={6} strokeLinecap="round" />
-        <line x1={j.x} y1={j.y} x2={w.x} y2={w.y} stroke={ACC} strokeWidth={9} strokeLinecap="round" />
-        <line x1={j.x} y1={j.y} x2={w.x} y2={w.y} stroke="var(--card)" strokeWidth={4.5} strokeLinecap="round" />
-        <Bearing x={BASE.x} y={BASE.y} r={9} />
-        <Bearing x={j.x} y={j.y} r={8} />
-        {/* gripper: plate across the approach, fingers closing on the wall */}
-        <line x1={w.x - px * 20} y1={w.y - py * 20} x2={w.x + px * 20} y2={w.y + py * 20} stroke={ACC} strokeWidth={5} strokeLinecap="round" />
-        <line x1={gx + px * (gap / 2)} y1={gy + py * (gap / 2)} x2={gx + dx * 34 + px * (gap / 2)} y2={gy + dy * 34 + py * (gap / 2)} stroke="var(--ink-2)" strokeWidth={3.5} strokeLinecap="round" />
-        <line x1={gx - px * (gap / 2)} y1={gy - py * (gap / 2)} x2={gx + dx * 34 - px * (gap / 2)} y2={gy + dy * 34 - py * (gap / 2)} stroke="var(--ink-2)" strokeWidth={3.5} strokeLinecap="round" />
+        {/* the arm pose drawing lives in the kit (VisionArmPose) per LAW §8 /
+            ORDERS 02:20 — same consts, same visionFk2 pose, same grip derivatives */}
+        <VisionArmPose BASE={BASE} j={j} w={w} px={px} py={py} gx={gx} gy={gy} gap={gap} dx={dx} dy={dy} ACC={ACC} />
       </motion.g>
 
       {/* the detection flows to the decision node, then to act */}

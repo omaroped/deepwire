@@ -1,0 +1,2386 @@
+[
+ {
+  "concept": "py-operators",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-operators",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-types",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-variables",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-loops",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-lists",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-tuples",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-sets",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 0,
+  "w": 1440,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 0,
+  "w": 1440,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-functions",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-functions",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-functions",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-functions",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-functions",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-functions",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-functions",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-functions",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-functions",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-functions",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-functions",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-functions",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-functions",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-functions",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-functions",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-functions",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-modules",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-libraries",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 0,
+  "w": 1440,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 1,
+  "w": 1440,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 2,
+  "w": 1440,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 3,
+  "w": 1440,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 4,
+  "w": 1440,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 0,
+  "w": 1440,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 1,
+  "w": 1440,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 2,
+  "w": 1440,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 3,
+  "w": 1440,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 4,
+  "w": 1440,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-files",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-oop",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-exceptions",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ }
+]

@@ -358,11 +358,11 @@ try {
               await page.waitForTimeout(450);
             }
 
-            /* TWO settled samples 700 ms apart — a check reds only when it
+            /* TWO settled samples 1200 ms apart — a check reds only when it
                fails in BOTH (the d18/label-crossing transient rule: a
                mid-crossfade or mid-mount frame is not a state) */
             const mA = await page.evaluate(extractInPage);
-            await page.waitForTimeout(700);
+            await page.waitForTimeout(1200);
             const mB = await page.evaluate(extractInPage);
             const judge = (m) => {
               const out = [];

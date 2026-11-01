@@ -1,0 +1,330 @@
+D15-line census — BIRTH CATALOG (law 839154b2 + sample-gap 1200 ms)
+Run 2026-11-01 ~06:40-07:20Z on dev tip 839154b2, standalone production build.
+Chunked into 5 foreground runs (the sandbox kills detached processes —
+the w2 handover disclosure): operators/types/variables, conditions/loops/lists,
+tuples/dicts/sets, functions/modules/libraries, files/oop/exceptions.
+Every state = concept x step x {1440,390} x {ar,en}, deep-linked ?step=N,
+transport-seeked to the step's settled end (duration-mapped f*), two
+settled samples 1200 ms apart, red only if failing in BOTH.
+TOTAL: 298 red rows (12 desktop / 286 phone) over 17 concept@viewport cells.
+Counts may only shrink. A row that returns after its concept's fix round
+means the fix regressed it.
+
+== per-cell row counts (worst first) ==
+  20  py-operators@390
+  20  py-types@390
+  20  py-variables@390
+  20  py-conditions@390
+  20  py-loops@390
+  20  py-lists@390
+  20  py-tuples@390
+  20  py-dicts@390
+  20  py-sets@390
+  20  py-libraries@390
+  20  py-files@390
+  20  py-oop@390
+  16  py-functions@390
+  16  py-modules@390
+  14  py-exceptions@390
+  10  py-exceptions@1440
+   2  py-modules@1440
+
+== every red row ==
+py-operators s1 ar@390 line: no highlighted code line anywhere on the stage
+py-operators s1 ar@390 vars: no variables table on the stage
+py-operators s2 ar@390 line: no highlighted code line anywhere on the stage
+py-operators s2 ar@390 vars: no variables table on the stage
+py-operators s3 ar@390 line: no highlighted code line anywhere on the stage
+py-operators s3 ar@390 vars: no variables table on the stage
+py-operators s4 ar@390 line: no highlighted code line anywhere on the stage
+py-operators s4 ar@390 vars: no variables table on the stage
+py-operators s5 ar@390 line: no highlighted code line anywhere on the stage
+py-operators s5 ar@390 vars: no variables table on the stage
+py-types s1 ar@390 line: no highlighted code line anywhere on the stage
+py-types s1 ar@390 vars: no variables table on the stage
+py-types s2 ar@390 line: no highlighted code line anywhere on the stage
+py-types s2 ar@390 vars: no variables table on the stage
+py-types s3 ar@390 line: no highlighted code line anywhere on the stage
+py-types s3 ar@390 vars: no variables table on the stage
+py-types s4 ar@390 line: no highlighted code line anywhere on the stage
+py-types s4 ar@390 vars: no variables table on the stage
+py-types s5 ar@390 line: no highlighted code line anywhere on the stage
+py-types s5 ar@390 vars: no variables table on the stage
+py-variables s1 ar@390 line: no highlighted code line anywhere on the stage
+py-variables s1 ar@390 vars: no variables table on the stage
+py-variables s2 ar@390 line: no highlighted code line anywhere on the stage
+py-variables s2 ar@390 vars: no variables table on the stage
+py-variables s3 ar@390 line: no highlighted code line anywhere on the stage
+py-variables s3 ar@390 vars: no variables table on the stage
+py-variables s4 ar@390 line: no highlighted code line anywhere on the stage
+py-variables s4 ar@390 vars: no variables table on the stage
+py-variables s5 ar@390 line: no highlighted code line anywhere on the stage
+py-variables s5 ar@390 vars: no variables table on the stage
+py-operators s1 en@390 line: no highlighted code line anywhere on the stage
+py-operators s1 en@390 vars: no variables table on the stage
+py-operators s2 en@390 line: no highlighted code line anywhere on the stage
+py-operators s2 en@390 vars: no variables table on the stage
+py-operators s3 en@390 line: no highlighted code line anywhere on the stage
+py-operators s3 en@390 vars: no variables table on the stage
+py-operators s4 en@390 line: no highlighted code line anywhere on the stage
+py-operators s4 en@390 vars: no variables table on the stage
+py-operators s5 en@390 line: no highlighted code line anywhere on the stage
+py-operators s5 en@390 vars: no variables table on the stage
+py-types s1 en@390 line: no highlighted code line anywhere on the stage
+py-types s1 en@390 vars: no variables table on the stage
+py-types s2 en@390 line: no highlighted code line anywhere on the stage
+py-types s2 en@390 vars: no variables table on the stage
+py-types s3 en@390 line: no highlighted code line anywhere on the stage
+py-types s3 en@390 vars: no variables table on the stage
+py-types s4 en@390 line: no highlighted code line anywhere on the stage
+py-types s4 en@390 vars: no variables table on the stage
+py-types s5 en@390 line: no highlighted code line anywhere on the stage
+py-types s5 en@390 vars: no variables table on the stage
+py-variables s1 en@390 line: no highlighted code line anywhere on the stage
+py-variables s1 en@390 vars: no variables table on the stage
+py-variables s2 en@390 line: no highlighted code line anywhere on the stage
+py-variables s2 en@390 vars: no variables table on the stage
+py-variables s3 en@390 line: no highlighted code line anywhere on the stage
+py-variables s3 en@390 vars: no variables table on the stage
+py-variables s4 en@390 line: no highlighted code line anywhere on the stage
+py-variables s4 en@390 vars: no variables table on the stage
+py-variables s5 en@390 line: no highlighted code line anywhere on the stage
+py-variables s5 en@390 vars: no variables table on the stage
+py-conditions s1 ar@390 line: no highlighted code line anywhere on the stage
+py-conditions s1 ar@390 vars: no variables table on the stage
+py-conditions s2 ar@390 line: no highlighted code line anywhere on the stage
+py-conditions s2 ar@390 vars: no variables table on the stage
+py-conditions s3 ar@390 line: no highlighted code line anywhere on the stage
+py-conditions s3 ar@390 vars: no variables table on the stage
+py-conditions s4 ar@390 line: no highlighted code line anywhere on the stage
+py-conditions s4 ar@390 vars: no variables table on the stage
+py-conditions s5 ar@390 line: no highlighted code line anywhere on the stage
+py-conditions s5 ar@390 vars: no variables table on the stage
+py-loops s1 ar@390 line: no highlighted code line anywhere on the stage
+py-loops s1 ar@390 vars: no variables table on the stage
+py-loops s2 ar@390 line: no highlighted code line anywhere on the stage
+py-loops s2 ar@390 vars: no variables table on the stage
+py-loops s3 ar@390 line: no highlighted code line anywhere on the stage
+py-loops s3 ar@390 vars: no variables table on the stage
+py-loops s4 ar@390 line: no highlighted code line anywhere on the stage
+py-loops s4 ar@390 vars: no variables table on the stage
+py-loops s5 ar@390 line: no highlighted code line anywhere on the stage
+py-loops s5 ar@390 vars: no variables table on the stage
+py-lists s1 ar@390 line: no highlighted code line anywhere on the stage
+py-lists s1 ar@390 vars: no variables table on the stage
+py-lists s2 ar@390 line: no highlighted code line anywhere on the stage
+py-lists s2 ar@390 vars: no variables table on the stage
+py-lists s3 ar@390 line: no highlighted code line anywhere on the stage
+py-lists s3 ar@390 vars: no variables table on the stage
+py-lists s4 ar@390 line: no highlighted code line anywhere on the stage
+py-lists s4 ar@390 vars: no variables table on the stage
+py-lists s5 ar@390 line: no highlighted code line anywhere on the stage
+py-lists s5 ar@390 vars: no variables table on the stage
+py-conditions s1 en@390 line: no highlighted code line anywhere on the stage
+py-conditions s1 en@390 vars: no variables table on the stage
+py-conditions s2 en@390 line: no highlighted code line anywhere on the stage
+py-conditions s2 en@390 vars: no variables table on the stage
+py-conditions s3 en@390 line: no highlighted code line anywhere on the stage
+py-conditions s3 en@390 vars: no variables table on the stage
+py-conditions s4 en@390 line: no highlighted code line anywhere on the stage
+py-conditions s4 en@390 vars: no variables table on the stage
+py-conditions s5 en@390 line: no highlighted code line anywhere on the stage
+py-conditions s5 en@390 vars: no variables table on the stage
+py-loops s1 en@390 line: no highlighted code line anywhere on the stage
+py-loops s1 en@390 vars: no variables table on the stage
+py-loops s2 en@390 line: no highlighted code line anywhere on the stage
+py-loops s2 en@390 vars: no variables table on the stage
+py-loops s3 en@390 line: no highlighted code line anywhere on the stage
+py-loops s3 en@390 vars: no variables table on the stage
+py-loops s4 en@390 line: no highlighted code line anywhere on the stage
+py-loops s4 en@390 vars: no variables table on the stage
+py-loops s5 en@390 line: no highlighted code line anywhere on the stage
+py-loops s5 en@390 vars: no variables table on the stage
+py-lists s1 en@390 line: no highlighted code line anywhere on the stage
+py-lists s1 en@390 vars: no variables table on the stage
+py-lists s2 en@390 line: no highlighted code line anywhere on the stage
+py-lists s2 en@390 vars: no variables table on the stage
+py-lists s3 en@390 line: no highlighted code line anywhere on the stage
+py-lists s3 en@390 vars: no variables table on the stage
+py-lists s4 en@390 line: no highlighted code line anywhere on the stage
+py-lists s4 en@390 vars: no variables table on the stage
+py-lists s5 en@390 line: no highlighted code line anywhere on the stage
+py-lists s5 en@390 vars: no variables table on the stage
+py-tuples s1 ar@390 line: no highlighted code line anywhere on the stage
+py-tuples s1 ar@390 vars: no variables table on the stage
+py-tuples s2 ar@390 line: no highlighted code line anywhere on the stage
+py-tuples s2 ar@390 vars: no variables table on the stage
+py-tuples s3 ar@390 line: no highlighted code line anywhere on the stage
+py-tuples s3 ar@390 vars: no variables table on the stage
+py-tuples s4 ar@390 line: no highlighted code line anywhere on the stage
+py-tuples s4 ar@390 vars: no variables table on the stage
+py-tuples s5 ar@390 line: no highlighted code line anywhere on the stage
+py-tuples s5 ar@390 vars: no variables table on the stage
+py-dicts s1 ar@390 line: no highlighted code line anywhere on the stage
+py-dicts s1 ar@390 vars: no variables table on the stage
+py-dicts s2 ar@390 line: no highlighted code line anywhere on the stage
+py-dicts s2 ar@390 vars: no variables table on the stage
+py-dicts s3 ar@390 line: no highlighted code line anywhere on the stage
+py-dicts s3 ar@390 vars: no variables table on the stage
+py-dicts s4 ar@390 line: no highlighted code line anywhere on the stage
+py-dicts s4 ar@390 vars: no variables table on the stage
+py-dicts s5 ar@390 line: no highlighted code line anywhere on the stage
+py-dicts s5 ar@390 vars: no variables table on the stage
+py-sets s1 ar@390 line: no highlighted code line anywhere on the stage
+py-sets s1 ar@390 vars: no variables table on the stage
+py-sets s2 ar@390 line: no highlighted code line anywhere on the stage
+py-sets s2 ar@390 vars: no variables table on the stage
+py-sets s3 ar@390 line: no highlighted code line anywhere on the stage
+py-sets s3 ar@390 vars: no variables table on the stage
+py-sets s4 ar@390 line: no highlighted code line anywhere on the stage
+py-sets s4 ar@390 vars: no variables table on the stage
+py-sets s5 ar@390 line: no highlighted code line anywhere on the stage
+py-sets s5 ar@390 vars: no variables table on the stage
+py-tuples s1 en@390 line: no highlighted code line anywhere on the stage
+py-tuples s1 en@390 vars: no variables table on the stage
+py-tuples s2 en@390 line: no highlighted code line anywhere on the stage
+py-tuples s2 en@390 vars: no variables table on the stage
+py-tuples s3 en@390 line: no highlighted code line anywhere on the stage
+py-tuples s3 en@390 vars: no variables table on the stage
+py-tuples s4 en@390 line: no highlighted code line anywhere on the stage
+py-tuples s4 en@390 vars: no variables table on the stage
+py-tuples s5 en@390 line: no highlighted code line anywhere on the stage
+py-tuples s5 en@390 vars: no variables table on the stage
+py-dicts s1 en@390 line: no highlighted code line anywhere on the stage
+py-dicts s1 en@390 vars: no variables table on the stage
+py-dicts s2 en@390 line: no highlighted code line anywhere on the stage
+py-dicts s2 en@390 vars: no variables table on the stage
+py-dicts s3 en@390 line: no highlighted code line anywhere on the stage
+py-dicts s3 en@390 vars: no variables table on the stage
+py-dicts s4 en@390 line: no highlighted code line anywhere on the stage
+py-dicts s4 en@390 vars: no variables table on the stage
+py-dicts s5 en@390 line: no highlighted code line anywhere on the stage
+py-dicts s5 en@390 vars: no variables table on the stage
+py-sets s1 en@390 line: no highlighted code line anywhere on the stage
+py-sets s1 en@390 vars: no variables table on the stage
+py-sets s2 en@390 line: no highlighted code line anywhere on the stage
+py-sets s2 en@390 vars: no variables table on the stage
+py-sets s3 en@390 line: no highlighted code line anywhere on the stage
+py-sets s3 en@390 vars: no variables table on the stage
+py-sets s4 en@390 line: no highlighted code line anywhere on the stage
+py-sets s4 en@390 vars: no variables table on the stage
+py-sets s5 en@390 line: no highlighted code line anywhere on the stage
+py-sets s5 en@390 vars: no variables table on the stage
+py-modules s1 ar@1440 line: no highlighted code line anywhere on the stage
+py-modules s1 en@1440 line: no highlighted code line anywhere on the stage
+py-functions s1 ar@390 line: no highlighted code line anywhere on the stage
+py-functions s2 ar@390 line: no highlighted code line anywhere on the stage
+py-functions s2 ar@390 vars: no variables table on the stage
+py-functions s3 ar@390 line: no highlighted code line anywhere on the stage
+py-functions s3 ar@390 vars: no variables table on the stage
+py-functions s4 ar@390 line: no highlighted code line anywhere on the stage
+py-functions s4 ar@390 vars: no variables table on the stage
+py-functions s5 ar@390 line: no highlighted code line anywhere on the stage
+py-modules s1 ar@390 line: no highlighted code line anywhere on the stage
+py-modules s2 ar@390 line: no highlighted code line anywhere on the stage
+py-modules s3 ar@390 line: no highlighted code line anywhere on the stage
+py-modules s3 ar@390 vars: no variables table on the stage
+py-modules s4 ar@390 line: no highlighted code line anywhere on the stage
+py-modules s4 ar@390 vars: no variables table on the stage
+py-modules s5 ar@390 line: no highlighted code line anywhere on the stage
+py-modules s5 ar@390 vars: no variables table on the stage
+py-libraries s1 ar@390 line: no highlighted code line anywhere on the stage
+py-libraries s1 ar@390 vars: no variables table on the stage
+py-libraries s2 ar@390 line: no highlighted code line anywhere on the stage
+py-libraries s2 ar@390 vars: no variables table on the stage
+py-libraries s3 ar@390 line: no highlighted code line anywhere on the stage
+py-libraries s3 ar@390 vars: no variables table on the stage
+py-libraries s4 ar@390 line: no highlighted code line anywhere on the stage
+py-libraries s4 ar@390 vars: no variables table on the stage
+py-libraries s5 ar@390 line: no highlighted code line anywhere on the stage
+py-libraries s5 ar@390 vars: no variables table on the stage
+py-functions s1 en@390 line: no highlighted code line anywhere on the stage
+py-functions s2 en@390 line: no highlighted code line anywhere on the stage
+py-functions s2 en@390 vars: no variables table on the stage
+py-functions s3 en@390 line: no highlighted code line anywhere on the stage
+py-functions s3 en@390 vars: no variables table on the stage
+py-functions s4 en@390 line: no highlighted code line anywhere on the stage
+py-functions s4 en@390 vars: no variables table on the stage
+py-functions s5 en@390 line: no highlighted code line anywhere on the stage
+py-modules s1 en@390 line: no highlighted code line anywhere on the stage
+py-modules s2 en@390 line: no highlighted code line anywhere on the stage
+py-modules s3 en@390 line: no highlighted code line anywhere on the stage
+py-modules s3 en@390 vars: no variables table on the stage
+py-modules s4 en@390 line: no highlighted code line anywhere on the stage
+py-modules s4 en@390 vars: no variables table on the stage
+py-modules s5 en@390 line: no highlighted code line anywhere on the stage
+py-modules s5 en@390 vars: no variables table on the stage
+py-libraries s1 en@390 line: no highlighted code line anywhere on the stage
+py-libraries s1 en@390 vars: no variables table on the stage
+py-libraries s2 en@390 line: no highlighted code line anywhere on the stage
+py-libraries s2 en@390 vars: no variables table on the stage
+py-libraries s3 en@390 line: no highlighted code line anywhere on the stage
+py-libraries s3 en@390 vars: no variables table on the stage
+py-libraries s4 en@390 line: no highlighted code line anywhere on the stage
+py-libraries s4 en@390 vars: no variables table on the stage
+py-libraries s5 en@390 line: no highlighted code line anywhere on the stage
+py-libraries s5 en@390 vars: no variables table on the stage
+py-exceptions s1 ar@1440 line: no highlighted code line anywhere on the stage
+py-exceptions s2 ar@1440 vars: no variables table on the stage
+py-exceptions s3 ar@1440 line: no highlighted code line anywhere on the stage
+py-exceptions s4 ar@1440 line: no highlighted code line anywhere on the stage
+py-exceptions s5 ar@1440 vars: no variables table on the stage
+py-exceptions s1 en@1440 line: no highlighted code line anywhere on the stage
+py-exceptions s2 en@1440 vars: no variables table on the stage
+py-exceptions s3 en@1440 line: no highlighted code line anywhere on the stage
+py-exceptions s4 en@1440 line: no highlighted code line anywhere on the stage
+py-exceptions s5 en@1440 vars: no variables table on the stage
+py-files s1 ar@390 line: no highlighted code line anywhere on the stage
+py-files s1 ar@390 vars: no variables table on the stage
+py-files s2 ar@390 line: no highlighted code line anywhere on the stage
+py-files s2 ar@390 vars: no variables table on the stage
+py-files s3 ar@390 line: no highlighted code line anywhere on the stage
+py-files s3 ar@390 vars: no variables table on the stage
+py-files s4 ar@390 line: no highlighted code line anywhere on the stage
+py-files s4 ar@390 vars: no variables table on the stage
+py-files s5 ar@390 line: no highlighted code line anywhere on the stage
+py-files s5 ar@390 vars: no variables table on the stage
+py-oop s1 ar@390 line: no highlighted code line anywhere on the stage
+py-oop s1 ar@390 vars: no variables table on the stage
+py-oop s2 ar@390 line: no highlighted code line anywhere on the stage
+py-oop s2 ar@390 vars: no variables table on the stage
+py-oop s3 ar@390 line: no highlighted code line anywhere on the stage
+py-oop s3 ar@390 vars: no variables table on the stage
+py-oop s4 ar@390 line: no highlighted code line anywhere on the stage
+py-oop s4 ar@390 vars: no variables table on the stage
+py-oop s5 ar@390 line: no highlighted code line anywhere on the stage
+py-oop s5 ar@390 vars: no variables table on the stage
+py-exceptions s1 ar@390 line: no highlighted code line anywhere on the stage
+py-exceptions s2 ar@390 line: no highlighted code line anywhere on the stage
+py-exceptions s2 ar@390 vars: no variables table on the stage
+py-exceptions s3 ar@390 line: no highlighted code line anywhere on the stage
+py-exceptions s4 ar@390 line: no highlighted code line anywhere on the stage
+py-exceptions s5 ar@390 line: no highlighted code line anywhere on the stage
+py-exceptions s5 ar@390 vars: no variables table on the stage
+py-files s1 en@390 line: no highlighted code line anywhere on the stage
+py-files s1 en@390 vars: no variables table on the stage
+py-files s2 en@390 line: no highlighted code line anywhere on the stage
+py-files s2 en@390 vars: no variables table on the stage
+py-files s3 en@390 line: no highlighted code line anywhere on the stage
+py-files s3 en@390 vars: no variables table on the stage
+py-files s4 en@390 line: no highlighted code line anywhere on the stage
+py-files s4 en@390 vars: no variables table on the stage
+py-files s5 en@390 line: no highlighted code line anywhere on the stage
+py-files s5 en@390 vars: no variables table on the stage
+py-oop s1 en@390 line: no highlighted code line anywhere on the stage
+py-oop s1 en@390 vars: no variables table on the stage
+py-oop s2 en@390 line: no highlighted code line anywhere on the stage
+py-oop s2 en@390 vars: no variables table on the stage
+py-oop s3 en@390 line: no highlighted code line anywhere on the stage
+py-oop s3 en@390 vars: no variables table on the stage
+py-oop s4 en@390 line: no highlighted code line anywhere on the stage
+py-oop s4 en@390 vars: no variables table on the stage
+py-oop s5 en@390 line: no highlighted code line anywhere on the stage
+py-oop s5 en@390 vars: no variables table on the stage
+py-exceptions s1 en@390 line: no highlighted code line anywhere on the stage
+py-exceptions s2 en@390 line: no highlighted code line anywhere on the stage
+py-exceptions s2 en@390 vars: no variables table on the stage
+py-exceptions s3 en@390 line: no highlighted code line anywhere on the stage
+py-exceptions s4 en@390 line: no highlighted code line anywhere on the stage
+py-exceptions s5 en@390 line: no highlighted code line anywhere on the stage
+py-exceptions s5 en@390 vars: no variables table on the stage

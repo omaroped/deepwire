@@ -1,0 +1,4 @@
+e0d60c2325dc44c32fb9b909a6f3337b  rb-ros-loop-ar-1440.png
+ede1a802af8dd7f3d794b62c6741bc49  rb-ros-loop-ar-390.png
+b2331301967c653e6ddf08f7ef41ed14  rb-ros-loop-en-1440.png
+3ab9b8d14646a5e382e1655c9263f02f  rb-ros-loop-en-390.png

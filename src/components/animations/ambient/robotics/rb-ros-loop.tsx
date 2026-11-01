@@ -1,20 +1,26 @@
 "use client";
 
 /* ============================================================
-   Rb-ros ambient loop (480×270, pure SMIL, 12s)
+   Rb-ros ambient loop (480×270, pure SMIL, ONE clock: 12s)
    The graph that never sleeps: two named pipes between three node
    chips — image dots convoy /camera → /planner on the cyan pipe
    and command dots race /planner → /driver on the violet pipe.
-   D13 (§5 real rates): both convoys run the SAME dot speed (6 s
-   laps) and the REAL rate ratio — an image dot passes every 1.0 s
-   (30 Hz, displayed 30× slower), a command dot every 1.5 s (20 Hz)
-   — with the pinned Hz riding each pipe's chip. Every period tiles
-   the 12s clock: endless.
+   D13 (§5 real rates): both convoys run the SAME dot speed (a 6 s
+   lap = two laps per period) and the REAL rate ratio — an image
+   dot passes every 1.0 s (30 Hz, displayed 30× slower), a command
+   dot every 1.5 s (20 Hz) — with the pinned Hz riding each pipe's
+   chip. ONE period covers the whole idea, so every sub-rhythm is
+   a FRACTION of the one 12 s DUR (law B — no second clock):
+     convoys  2 laps per period  (6 s lap, spacing 1.0 s / 1.5 s)
+     wheel    1440° per period   (4 revolutions, 120°/s)
+     hub glow 4 pulses per period (one per 3 s)
+     dashes   1 crawl per period (transport middleware, decorative)
+   Endless by tiling: the period repeats, nothing is left unscheduled.
    ============================================================ */
 
 import React from "react";
 export { RB_ROS_LOOP_LABELS } from "./rb-ros-loop-texts";
-import { Amb, ALbl, AChip, Wire2, FlowDot, GlowNode } from "../shared";
+import { Amb, ALbl, AChip, Wire2 } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_ROS_LOOP_TEXTS, RB_ROS_LOOP_LABELS } from "./rb-ros-loop-texts";
 
@@ -37,14 +43,70 @@ const WIRE_IMG = "M 132 114 Q 162 98 192 114";
 const WIRE_CMD = "M 288 126 Q 318 142 348 126";
 const HUB = { x: 396, y: 196 };
 
+/* --- the one clock's period fractions ---------------------------------
+   LapConvoy: each dot does `laps` full laps per DUR period — motion
+   0→1 over the first half, a 1.2 ms seam back to 0 (keyTimes stay
+   strictly monotonic, no duplicate), 0→1 over the second half. The
+   re-entry is masked by the same per-lap fades the FlowDot convoy
+   used (0.48 s in, 0.6 s out). begin lags stagger the convoy; the
+   spacing stays the pinned 1.0 s / 1.5 s (DUR / (laps·count)). */
+const LAP_MOTION_KT = "0;0.5;0.5001;1";
+const LAP_OPACITY_V = "0;1;1;0;1;1;0";
+const LAP_OPACITY_KT = "0;0.04;0.45;0.5;0.54;0.95;1";
+
+function LapConvoy({
+  path,
+  laps,
+  index,
+  count,
+  color,
+  r,
+}: {
+  path: string;
+  laps: number;
+  index: number;
+  count: number;
+  color: string;
+  r: number;
+}) {
+  const begin = -(index * (DUR / (laps * count)));
+  return (
+    <circle r={r} fill={color} cx={0} cy={0}>
+      <animateMotion
+        dur={`${DUR}s`}
+        repeatCount="indefinite"
+        path={path}
+        keyPoints="0;1;0;1"
+        keyTimes={LAP_MOTION_KT}
+        calcMode="linear"
+        begin={`${begin}s`}
+      />
+      <animate
+        attributeName="opacity"
+        values={LAP_OPACITY_V}
+        keyTimes={LAP_OPACITY_KT}
+        dur={`${DUR}s`}
+        repeatCount="indefinite"
+        begin={`${begin}s`}
+      />
+    </circle>
+  );
+}
+
+/* four pulses per period (one per 3 s) — the hub glow's exact old
+   rhythm, restated as keyTimes fractions of DUR (a GlowNode dur={3}
+   call would be a second clock). Pulse seams are value-continuous
+   (r and opacity restart from the value they just ended on). */
+const PULSE_KT = "0;.125;.25;.375;.5;.625;.75;.875;1";
+
 export function RbRosLoop({ lang }: AmbientSceneProps) {
   const L = RB_ROS_LOOP_TEXTS[lang ?? "ar"];
   return (
     <Amb title={L.ariaTitle}>
       {/* the named pipes (same dash speed on both — the convoys carry
           the rate difference, the transport is one middleware) */}
-      <Wire2 d={WIRE_IMG} color={CYAN} dur={6} opacity={0.85} />
-      <Wire2 d={WIRE_CMD} color={VIOLET} dur={6} opacity={0.85} />
+      <Wire2 d={WIRE_IMG} color={CYAN} dur={DUR} opacity={0.85} />
+      <Wire2 d={WIRE_CMD} color={VIOLET} dur={DUR} opacity={0.85} />
 
       {/* the three node chips */}
       {NODES.map((n, i) => (
@@ -60,13 +122,13 @@ export function RbRosLoop({ lang }: AmbientSceneProps) {
       <AChip x={162} y={82} label={`/image · ${L.hzImage}`} color={CYAN} fontSize={12} />
       <AChip x={318} y={160} label={`/cmd_vel · ${L.hzCmd}`} color={VIOLET} fontSize={12} />
 
-      {/* image convoy: 6 dots spaced 1.0s on a 6s lap (30 Hz, 30× slowed) */}
+      {/* image convoy: 6 dots spaced 1.0 s, 2 laps per period (30 Hz, 30× slowed) */}
       {[0, 1, 2, 3, 4, 5].map((i) => (
-        <FlowDot key={i} path={WIRE_IMG} dur={6} index={i} count={6} color={CYAN} r={2.8} trail={false} />
+        <LapConvoy key={i} path={WIRE_IMG} laps={2} index={i} count={6} color={CYAN} r={2.8} />
       ))}
-      {/* command convoy: 4 dots spaced 1.5s on the same 6s lap (20 Hz — 2:3 the image rate) */}
+      {/* command convoy: 4 dots spaced 1.5 s, 2 laps per period (20 Hz — 2:3 the image rate) */}
       {[0, 1, 2, 3].map((i) => (
-        <FlowDot key={i} path={WIRE_CMD} dur={6} index={i} count={4} color={VIOLET} r={2.6} trail={false} />
+        <LapConvoy key={i} path={WIRE_CMD} laps={2} index={i} count={4} color={VIOLET} r={2.6} />
       ))}
 
       {/* the driver's wheel — spinning shaft + glowing hub */}
@@ -74,12 +136,19 @@ export function RbRosLoop({ lang }: AmbientSceneProps) {
       <g transform={`translate(${HUB.x} ${HUB.y})`}>
         <circle r={16} fill="var(--card)" stroke={AMBER} strokeWidth={1.8} />
         <g>
-          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="1440 0 0" dur="12s" repeatCount="indefinite" />
+          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="1440 0 0" dur={`${DUR}s`} repeatCount="indefinite" />
           {[0, 90, 180, 270].map((a) => (
             <line key={a} x1={0} y1={-4.5} x2={0} y2={-13} stroke={AMBER} strokeWidth={2.2} strokeLinecap="round" transform={`rotate(${a})`} />
           ))}
         </g>
-        <GlowNode x={0} y={0} r={4.5} color={AMBER} dur={3} />
+        <circle cx={0} cy={0} r={4.5} fill={AMBER}>
+          <animate attributeName="r" values="4.5;6.525;4.5;6.525;4.5;6.525;4.5;6.525;4.5" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+          <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1;.45;1" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+        </circle>
+        <circle cx={0} cy={0} r={10.8} fill="none" stroke={AMBER} strokeWidth={1} opacity={0.25}>
+          <animate attributeName="r" values="9;14.4;9;14.4;9;14.4;9;14.4;9" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+          <animate attributeName="opacity" values=".35;0;.35;.35;0;.35;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+        </circle>
       </g>
 
       <ALbl x={240} y={252} size={12} fill="var(--ink-2)">

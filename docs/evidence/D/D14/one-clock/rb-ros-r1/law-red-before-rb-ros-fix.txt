@@ -1,0 +1,65 @@
+✓ registry: AMBIENT_REGISTRY block found
+✓ registry: 45 concepts in loop mode (got 45)
+✓ ip-address: one period (24) covers 4 clock site(s) across 3 file(s) — one clock
+✓ dns: one period (24) covers 6 clock site(s) across 3 file(s) — one clock
+✓ ports: one period (24) covers 2 clock site(s) across 3 file(s) — one clock
+✓ mac-address: one period (24) covers 3 clock site(s) across 3 file(s) — one clock
+✓ packets: one period (24) covers 4 clock site(s) across 3 file(s) — one clock
+✓ nat: one period (24) covers 9 clock site(s) across 3 file(s) — one clock
+✓ dhcp: one period (24) covers 4 clock site(s) across 3 file(s) — one clock
+✓ osi: one period (12) covers 5 clock site(s) across 2 file(s) — one clock
+✓ subnetting: one period (24) covers 4 clock site(s) across 3 file(s) — one clock
+✓ router-switch: one period (12) covers 11 clock site(s) across 2 file(s) — one clock
+✓ tcp-udp: one period (24) covers 4 clock site(s) across 3 file(s) — one clock
+✓ http-https: one period (24) covers 9 clock site(s) across 3 file(s) — one clock
+✓ tls: one period (24) covers 6 clock site(s) across 3 file(s) — one clock
+✓ firewall: one period (24) covers 6 clock site(s) across 3 file(s) — one clock
+✓ vpn: one period (12) covers 7 clock site(s) across 2 file(s) — one clock
+✗ rb-see-think-act: src/components/animations/ambient/robotics/rb-see-think-act-loop.tsx:104 rides its own clock — dur=`${ROTOR_LAP_S}s` (want dur={DUR} or dur={`${DUR}s`}) — got false, want true
+✗ rb-see-think-act: 1 off-clock row(s) across 2 file(s), 6 clock site(s)
+✓ rb-actuators: one period (24) covers 9 clock site(s) across 3 file(s) — one clock
+✓ rb-sensors: one period (28) covers 17 clock site(s) across 9 file(s) — one clock
+✓ rb-pid: one period (24) covers 7 clock site(s) across 3 file(s) — one clock
+✓ rb-fsm: one period (12) covers 3 clock site(s) across 2 file(s) — one clock
+✗ rb-frames: src/components/animations/ambient/robotics/rb-frames-loop.tsx:143 rides its own clock — dur=8 (want dur={DUR} or dur={`${DUR}s`}) — got false, want true
+✗ rb-frames: src/components/animations/ambient/robotics/rb-frames-loop.tsx:195 rides its own clock — dur=6 (want dur={DUR} or dur={`${DUR}s`}) — got false, want true
+✗ rb-frames: 2 off-clock row(s) across 3 file(s), 10 clock site(s)
+✗ rb-kinematics: src/components/animations/ambient/robotics/rb-kinematics-loop.tsx:273 rides its own clock — dur=8 (want dur={DUR} or dur={`${DUR}s`}) — got false, want true
+✗ rb-kinematics: 1 off-clock row(s) across 3 file(s), 7 clock site(s)
+✓ rb-ik: one period (24) covers 7 clock site(s) across 3 file(s) — one clock
+✓ rb-localization: one period (32) covers 12 clock site(s) across 3 file(s) — one clock
+✓ rb-slam: one period (24) covers 8 clock site(s) across 6 file(s) — one clock
+✓ rb-planning: one period (24) covers 13 clock site(s) across 3 file(s) — one clock
+✗ rb-vision: src/components/animations/ambient/robotics/rb-vision-loop.tsx:158 rides its own clock — dur=3 (want dur={DUR} or dur={`${DUR}s`}) — got false, want true
+✗ rb-vision: 1 off-clock row(s) across 2 file(s), 21 clock site(s)
+✗ rb-ros: src/components/animations/ambient/robotics/rb-ros-loop.tsx:46 rides its own clock — dur=6 (want dur={DUR} or dur={`${DUR}s`}) — got false, want true
+✗ rb-ros: src/components/animations/ambient/robotics/rb-ros-loop.tsx:47 rides its own clock — dur=6 (want dur={DUR} or dur={`${DUR}s`}) — got false, want true
+✗ rb-ros: src/components/animations/ambient/robotics/rb-ros-loop.tsx:65 rides its own clock — dur=6 (want dur={DUR} or dur={`${DUR}s`}) — got false, want true
+✗ rb-ros: src/components/animations/ambient/robotics/rb-ros-loop.tsx:69 rides its own clock — dur=6 (want dur={DUR} or dur={`${DUR}s`}) — got false, want true
+✗ rb-ros: src/components/animations/ambient/robotics/rb-ros-loop.tsx:77 rides its own clock — dur="12s" (want dur={DUR} or dur={`${DUR}s`}) — got false, want true
+✗ rb-ros: src/components/animations/ambient/robotics/rb-ros-loop.tsx:82 rides its own clock — dur=3 (want dur={DUR} or dur={`${DUR}s`}) — got false, want true
+✗ rb-ros: 6 off-clock row(s) across 2 file(s), 6 clock site(s)
+✗ rb-ai: src/components/animations/ambient/robotics/rb-ai-loop.tsx:130 rides its own clock — dur=3 (want dur={DUR} or dur={`${DUR}s`}) — got false, want true
+✗ rb-ai: src/components/animations/ambient/robotics/rb-ai-loop.tsx:172 rides its own clock — dur=3 (want dur={DUR} or dur={`${DUR}s`}) — got false, want true
+✗ rb-ai: 2 off-clock row(s) across 2 file(s), 24 clock site(s)
+✗ rb-safety: src/components/animations/ambient/robotics/rb-safety-loop.tsx:69 rides its own clock — dur="2s" (want dur={DUR} or dur={`${DUR}s`}) — got false, want true
+✗ rb-safety: src/components/animations/ambient/robotics/rb-safety-loop.tsx:73 rides its own clock — dur="2s" (want dur={DUR} or dur={`${DUR}s`}) — got false, want true
+✗ rb-safety: 2 off-clock row(s) across 2 file(s), 9 clock site(s)
+✓ py-variables: one period (VAR_DUR) covers 14 clock site(s) across 2 file(s) — one clock
+✓ py-types: one period (PY_LOOP_DUR) covers 4 clock site(s) across 2 file(s) — one clock
+✓ py-operators: one period (PY_LOOP_DUR) covers 8 clock site(s) across 2 file(s) — one clock
+✓ py-conditions: one period (PY_LOOP_DUR) covers 10 clock site(s) across 2 file(s) — one clock
+✓ py-loops: one period (PY_LOOP_DUR) covers 4 clock site(s) across 2 file(s) — one clock
+✓ py-functions: one period (PY_LOOP_DUR) covers 10 clock site(s) across 2 file(s) — one clock
+✓ py-lists: one period (PY_LOOP_DUR) covers 5 clock site(s) across 2 file(s) — one clock
+✓ py-dicts: one period (PY_LOOP_DUR) covers 4 clock site(s) across 2 file(s) — one clock
+✓ py-sets: one period (PY_LOOP_DUR) covers 7 clock site(s) across 2 file(s) — one clock
+✓ py-tuples: one period (TUPLES_DUR) covers 8 clock site(s) across 2 file(s) — one clock
+✓ py-oop: one period (OOP_DUR) covers 8 clock site(s) across 2 file(s) — one clock
+✓ py-modules: one period (PY_LOOP_DUR) covers 4 clock site(s) across 2 file(s) — one clock
+✓ py-files: one period (PY_LOOP_DUR) covers 4 clock site(s) across 2 file(s) — one clock
+✓ py-exceptions: one period (PY_LOOP_DUR) covers 7 clock site(s) across 2 file(s) — one clock
+✓ py-libraries: one period (LIB_DUR) covers 11 clock site(s) across 2 file(s) — one clock
+
+loop-one-clock: 45 concepts in loop mode, 7 off-clock concept(s), 15 red row(s)
+off-clock: rb-see-think-act, rb-frames, rb-kinematics, rb-vision, rb-ros, rb-ai, rb-safety

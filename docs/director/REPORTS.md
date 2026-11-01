@@ -3,6 +3,15 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T1515Z — w8b: FL23 loop-one-clock, concept 1 of 7 — rb-ros 6 rows → 0 (Director IM order: law first, read its own rows)
+
+- **The rows** (law's own output, all in rb-ros-loop.tsx): :46/:47 Wire2 dur={6} · :65/:69 FlowDot dur={6} · :77 animateTransform dur="12s" · :82 GlowNode dur={3} — six sites on four private rhythms inside a loop whose stated period is 12 s.
+- **The fix** (ONE file, scene-truth, no threshold, law file untouched): every site rides the one `DUR = 12` — Wire2 ×2 dur={DUR}; the FlowDot convoys became a local LapConvoy whose animateMotion does **2 laps per period** (keyPoints="0;1;0;1" keyTimes="0;0.5;0.5001;1" linear — strictly monotonic per the repo's sanitize rule) so the 6 s lap, the 1.0 s/1.5 s pinned spacings and the 30:20 display ratio survive as period fractions, seams masked by the same 0.48/0.6 s fades; the wheel rides dur={`${DUR}s`} with to="1440" (pixel-identical); GlowNode dur={3} became inline hub circles pulsing **4× per period** (the exact 3 s rhythm as 9-value keyTimes).
+- **DISCLOSED visible change**: only the pipe-dash crawl halves (one 32 px crawl per 12 s — transport middleware, both pipes equal; the convoys carry the teaching).
+- **VERIFY**: `bun tests/ci/loop-one-clock.test.mjs` → "✓ rb-ros: one period (12) covers 9 clock site(s) across 2 file(s)"; 9 rows remain across the other 6 loops (NOT mine this commit) so the law stays UNWIRED in test:ci per the standing discipline. w5's rb-ros.test.mjs EXIT 0 (72 green); lint 0 errors; tsc 0. SMIL-site parity 27 before = 27 after per cell.
+- **Evidence**: docs/evidence/D/D14/one-clock/rb-ros-r1/ — 4 before + 4 after PNGs ({ar,en}×{1440,390} in ?mode=loop, harness scripts/fl23-loop-frames.mjs, terms+pause seeded, dev server 3100), ALL 4 after-frames opened at 100 % and read against their desc captions into VIEWED.md (composition pixel-equal to before — the fix re-times, it does not re-draw); before/after frame manifests (stage box, SMIL count, desc per frame) + MD5SUMS 4+4 + law-red-before / law-after outputs.
+- Next per the lane: the law's rows drive one concept per commit (ascending or Director's pick); wiring at the END of test:ci only once every loop is green.
+
 ## 2026-11-01T1457Z — w8: FL1-w8 round 3 — rb-vision 18 → 0, ONE class: the mobile title rode the BlueprintFrame top centerline tick (claim FL1-w8.md)
 
 - **The class**: on EVERY step at 390+360 (both locales) the portrait title «الرؤية الحاسوبية»/"Computer Vision" bbox-top ≈17.4 u was pierced by stage.tsx's top crosshair tick (x=w/2, y 6→18, sw 1.5) — 16 frozen keys + 2 keys the birth run never captured (its two disclosed hung pages, scanned for the first time this round: same class, same coordinates). The desktop never fired (title y=54 — the house clearance).

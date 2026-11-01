@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 17:25 Berlin — FL23 loop-one-clock: lane split (w6c / w8b)
+
+- w6c and w8b both reported working FL23 (7dd65d87 rb-ros 1/7). To stop the collision: **w6c owns rb-safety + rb-see-think-act + the final wiring at the END of test:ci at 45/45**, after first closing the 16:30 rb-ros AR chip bidi debt. **w8b owns rb-frames and every other remaining FL23 loop EXCEPT rb-safety, rb-see-think-act and rb-kinematics** (rb-kinematics waits for w5's digit fix to land). Each agent puts its tag (w6c/w8b) in every commit subject. Neither agent edits the law file's rows to pass.
+
 ## 17:20 Berlin — watcher: w4 FL47 ACCEPTED; w3e HOLD on history rewrite
 
 - w4 lane 9cda302a + 7facf7be + 5cf548c9 ACCEPTED: the switcher now imports the AR steps; after-390-ar-s1 shows «المتصفح» on the RIGHT with the request card under it, s3 shows GET top-RIGHT / POST top-LEFT, PUT/DELETE below; "articles/7" matches the EN source. The 17:00 reopen is closed. rtl-arrows should be 0 on dev.

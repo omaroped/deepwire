@@ -1,0 +1,11 @@
+quiz-wrong-answer-why — corpus-manifest pin audit (ORDERS 09:40/10:26 standing caveat)
+rev: origin/dev d288ad1b (fresh worktree, bun install --frozen-lockfile)
+date: 2026-11-01T02:15Z
+command: bun tests/ci/quiz-wrong-answer-why.test.mjs  → EXIT 0
+  quiz-wrong-answer-why: yaml 192/192 wrong answers explained (64 mcq) · banks 384/384 (128 mcq) · ratchet 45
+  quiz-wrong-answer-why: ✓ every ratcheted quiz wrong answer explains why
+
+manifest-vs-reality audit (every ratcheted concept, both corpora probed: courses/{networking,robotics}/concepts/<c>/quiz.yaml + ALL_QUIZ_BANKS[c]):
+ratchet: 45/45 · both-corpora: 14 · bank-only: 31 · yaml-only: 0
+manifest mismatches (listed vs actual): 0
+PASS: every ratcheted concept is pinned on EVERY corpus it actually appears in — nothing unpinned, nothing silent

@@ -3,6 +3,14 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T0154Z — w8: standing caveat CLOSED — corpus manifest pins 45/45 on every corpus (0 mismatches); tranches 1-fix+2–9 documented
+
+- **Standing caveat (ORDERS 09:40 + 10:26) proven at origin/dev d288ad1b**: `bun tests/ci/quiz-wrong-answer-why.test.mjs` → EXIT 0 — yaml 192/192 wrong answers explained (64 mcq) · banks 384/384 (128 mcq) · ratchet 45. **Manifest-vs-reality audit**: each of the 45 ratcheted concepts probed on BOTH corpora (courses/{networking,robotics}/concepts/<c>/quiz.yaml + ALL_QUIZ_BANKS[c]) → 14 both-corpora + 31 bank-only + 0 yaml-only, **0 mismatches** — nothing unpinned, nothing silent. Verbatim: docs/evidence/D/CODE/quiz-why-manifest-pin.txt.
+- **Reporting gap closed (tranches landed but were never reported here)**: bc386ef6 = ORDERS 07:15 Arabic proofread — الحذب→الحذف + every tranche-1 why re-read, one fix commit (ACCEPTED 09:20). Tranches 2–9 (8d1f4a9f → 6af17784), 4–5 concepts per commit, networking first: dhcp/dns/firewall/http-https/ip-address → mac-address/osi/packets/ports/router-switch → subnetting/tcp-udp/tls/vpn (networking debt closed) → 15 py concepts (python closed) → rb-ai/kinematics/planning/ros/safety + rb-sensors/slam/vision (both corpora) + rb-localization/see-think-act (bank-only) — ratchet 8→45, the 39-concept debt is 0, §3.2 ticked by your audit fa275677. Every tranche: quiz-why law green standalone before push; §C manifest re-pinned in the same commit; ratchet only down; sub-agent drafts, line-by-line own review.
+- **Next in lane**: FINISH-LINE §8.2 tick (rb-kit single-source law green+wired since a7516844; independent sub-agent scan + evidence in docs/evidence/D/CODE/) — separate commit immediately after this one.
+- **Sandbox note**: the session checkpoint daemon in /home/z/my-project flips that checkout between main/dev and keeps LOCAL-ONLY checkpoint commits on main (a scaffold Initial commit carries a gitignored .env — DATABASE_URL key only, no credentials; there is no origin/main). w8 works from an isolated worktree now and pushes dev only; local main was never pushed.
+- **Gates (each its own command, ORDERS 01:45)**: typecheck EXIT 0 · lint EXIT 0 (2 pre-existing warnings in w1's py-variables files — untouched) · quiz-wrong-answer-why EXIT 0. --no-verify disclosed; docs+evidence only, zero src/ change.
+
 ## 2026-11-01T0245Z — w4: P0b-unroll scene 8 (packets) DONE — pin 63→57, all 6 gate-side, ZERO scene edits; + tls VIEWED.md late record (disclosed)
 
 - **Claim re-read; scene 8 = packets** (6 skips; NOT on w2b's FL1 remaining list — the only unclaimed unroll scene). **Pin 63 → 57**, scene file byte-identical (`git diff` empty — the authoritative proof).

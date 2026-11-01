@@ -270,13 +270,19 @@ export function StepClosed({ labels: L, stepT }: { labels: RbSeeThinkActLabels; 
         <Chip x={825} y={372} label={L.correction} color={CYAN} fontSize={12} h={24} w={110} />
       </motion.g>
 
-      {/* the closed-loop note — its loop icon draws itself */}
+      {/* the closed-loop note — its loop icon draws itself.
+          FL1-w8 (rb-label-crossing birth): the note rode at y=478 and the
+          loop circle (r 12 → bottom 502) dipped 6 u into the BlueprintFrame
+          title block (top edge y=496, «DWG RBT-07 …» plate) — the green
+          sw=1.8 stroke crossed the plate text on both locales (the s3 birth
+          rows). The whole note lifts 14 u: circle bottom 488, the card
+          above ends ≈ y 435 — clear on both sides. */}
       <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.5 }}>
-        <motion.path d="M 250 478 a 12 12 0 1 1 -0.01 0" fill="none" stroke={GREEN} strokeWidth={1.8} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.3, duration: 0.6, ease: "linear" }} />
+        <motion.path d="M 250 464 a 12 12 0 1 1 -0.01 0" fill="none" stroke={GREEN} strokeWidth={1.8} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.3, duration: 0.6, ease: "linear" }} />
         <Pop at={1.85}>
-          <path d="M 258 466 L 270 474 L 256 481 Z" fill={GREEN} />
+          <path d="M 258 452 L 270 460 L 256 467 Z" fill={GREEN} />
         </Pop>
-        <Lbl x={290} y={478} size={12} anchor="start" fill={GREEN}>{L.closedLoop}</Lbl>
+        <Lbl x={290} y={464} size={12} anchor="start" fill={GREEN}>{L.closedLoop}</Lbl>
       </motion.g>
 
       {/* landing verdict — the loop closes (stepT-gated) */}

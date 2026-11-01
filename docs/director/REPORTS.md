@@ -1383,3 +1383,14 @@ flow, python URLs).
 - This commit: src (the mobile s4 lift) + tests (the pin moves) TOGETHER on top of the already-
   pushed evidence (02fab50e) + the local polish (03c0c042, the 08:58 hint×plate fix). The after/
   re-shoot follows as its own commit FROM the pushed hash, recorded in VIEWED.md, per the order.
+
+## FL1-w8 round 1 — rb-see-think-act 8 → 0 (2026-11-01T0930Z, w8)
+
+Two scene-truth fixes, one concept per commit: (a) rb-kit ArmGlyph — the base joint's number
+badge rode world −π/2 into the pedestal cone (the y-flip sends world-down to screen-down), so
+the pedestal edge sw 1.4 / ground line sw 2.0 / hatching sw 1.6 crossed the digit's bbox; the
+badge now rides the up-half perpendicular to link 1 (pose-robust, ±90° off the link's world
+angle). (b) rb-see-think-act-scene-steps — the closed-loop note lifted 14 u (the loop circle's
+bottom dipped 6 u into the BlueprintFrame title block). Verified: CONCEPTS=rb-see-think-act ×
+1440/390/360 — 0 findings each, exit 0; ratchet silent. Frames: 4 before + 4 after (AR+EN,
+1440), all opened and read against their law rows — docs/evidence/D/FL1-rb/VIEWED.md.

@@ -143,7 +143,18 @@ export function ArmGlyph({
         const j = view.toScreen(joints[i]);
         const r = Math.max(6.5, widths[Math.min(i, widths.length - 1)] * 0.62);
         const tickA0 = (i === 0 ? 0 : abs[i - 1]) + 0.5;
-        const badgeDir = i === 0 ? -Math.PI / 2 : abs[Math.max(0, i - 1)] + Math.PI / 2;
+        /* FL1-w8 (rb-label-crossing): the base joint's badge at world −π/2
+           lands INSIDE the pedestal cone (the y-flip sends world-down to
+           screen-down) — the pedestal edge (sw 1.4), the ground line
+           (sw 2.0) and the hatching (sw 1.6) all crossed the digit's bbox
+           (the rb-see-think-act trio birth rows). The badge now rides the
+           UP-half perpendicular to link 1: world up stays screen up (the
+           pedestal lives strictly in the world-down half), and ±90° off
+           the link's world angle keeps the badge circle (r 14, dist r+18)
+           clear of the link ray and of the joint's rotation arc. */
+        const badgeDir = i === 0
+          ? (abs[0] < Math.PI / 2 ? abs[0] + Math.PI / 2 : abs[0] - Math.PI / 2)
+          : abs[Math.max(0, i - 1)] + Math.PI / 2;
         const badgeDist = r + 18;
         const bp = pol(j.x, j.y, badgeDist, badgeDir);
         return (

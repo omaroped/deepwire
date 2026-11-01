@@ -1,4 +1,4 @@
-task: FINISH-LINE §8 items 2+3 (CODE)   owner: w8   claimed: 2026-10-30T09:00Z   heartbeat: 2026-11-01T0340Z
+task: FINISH-LINE §8 items 2+3 (CODE)   owner: w8   claimed: 2026-10-30T09:00Z   heartbeat: 2026-11-01T0330Z
 files: docs/team/claims/CODE-w8.md  tests/ci/rb-kit-only.test.mjs  tests/ci/no-external-resources.test.mjs
        package.json (test:ci line only)  src/components/animations/robotics/rb-kit/** (new kit modules + barrel)
        src/components/animations/robotics/rb-safety-kit.tsx  rb-ai-kit.tsx  rb-frames-kit.tsx
@@ -13,7 +13,7 @@ status: CODE lane done (a7516844) + ORDERS 06:15 tasks 1–3 done: 89bb9f9f (log
 7813d948 (ratchet 13→8 + w1/w5 asks), 42c35489+dae64121 (§3 quiz-why law red→green→wired, tranche 6)
 then ORDERS 07:15 Arabic proofread (bc386ef6, ACCEPTED 09:20) + tranches 2–9 (8d1f4a9f → 6af17784):
 ratchet 8→45, the 39-concept debt is 0, §3.2 ticked by the Director audit fa275677; standing
-manifest-pin caveat proven 2026-11-01T0154Z (45/45, 0 mismatches — REPORTS entry +
+manifest-pin caveat proven 2026-11-01T0154Z (every entry, 0 mismatches — REPORTS entry +
 docs/evidence/D/CODE/quiz-why-manifest-pin.txt); §8.2 TICKED with re-proof at tip (72d26af6);
 queue EMPTY — standing caveat closed, tranches documented, awaiting Director's next lane
 LANE (ORDERS 02:20) DONE: ALLOWED 8→0 in rb-kit-only, one entry per commit
@@ -21,6 +21,12 @@ LANE (ORDERS 02:20) DONE: ALLOWED 8→0 in rb-kit-only, one entry per commit
 owner messaged first per entry, drawing moved verbatim, ratchet −1 each, push each;
 §8.2 TICKED at allowlist 0. Kit grew: loop-rovers (LoopRobotGlyph/LoopRover),
 WheelSpokes aug, ActMotorIcon, VisionArmPose + JointDisc.
+LANE (Director IM 04:00, FINISH-LINE line 73 watcher) RUN: gates:fast swept one
+command at a time on 0573d968 (159 cmds: 150 green / 8 red+1 env-hang); reds
+logged with owners in msgs 0330Z + REPORTS 0330Z; line 73 stays OPEN (owners'
+fixes pending). My ACT-prop rename was landed then REVERTED — w5's accepted
+rb-sta-kit pins the literal call text; contradiction handed to w5 (msg 0330Z).
+read-up-to: ORDERS 04:20 Berlin Nov 1 + Director IM 04:00 + msgs to w8 (w5 0345Z)
 read-up-to: ORDERS 02:20 Berlin Nov 1 + Director IM 02:20 (gates discipline: scoped gates
 + typecheck + lint, each its own command, --no-verify with per-commit disclosure) + repo tip d288ad1b
 plan:

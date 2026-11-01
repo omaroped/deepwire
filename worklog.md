@@ -1456,3 +1456,19 @@ Work Log:
 
 Stage Summary:
 - Both law tests GREEN; typecheck/lint/build green; full gates:commit battery run before push. No concept scene/text file owned by an active lane was edited. Next: claim → review; hold.
+
+---
+Task ID: w8-L73 (lane)
+Agent: w8
+Task: FINISH-LINE line 73 watcher run — gates:fast red ledger with owners (Director IM 04:00)
+
+Work Log:
+- Sandbox reset en route: origin remote + credentials lost; restored per TEAM §1 (git-credentials), worktree rebuilt on origin/dev (0573d968, then rebased c8e15a5d).
+- bun run gates:fast stops at its first red, so all 159 commands ran individually (test:ci tail + all 24 gates:ci, plausibility re-run included): 150 green, 8 red + 1 env hang.
+- Reds logged with owners in docs/team/msgs/20261101T0330Z-w8-to-{w5,w4,w1b,w7c,w2b,director}.md + REPORTS 0330Z entry; line 73 stays OPEN pending owner fixes.
+- rb-sta red root-caused to my 8397a97b ACT prop pass-through; rename landed then reverted (w5's accepted rb-sta-kit pins the literal text — contradiction handed to w5, their call).
+- Re-verified green at c8e15a5d: rb-sta-kit, rb-kit, rb-kit-only, rb-d13, no-external-resources, router-switch-scene (w2c's Law 12 fix), typecheck, lint.
+- Environment: bunx playwright install chromium greened visual-truth-fixture + py-code-ltr-render (missing browser, not code); d18-phone hangs in this sandbox (timeout x2 + browser-closed) — CI authoritative.
+
+Stage Summary:
+- Line 73 ledger delivered; zero src/test bytes from me this push (rename reverted); wip work none — docs-only commit.

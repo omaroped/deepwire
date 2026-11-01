@@ -118,7 +118,9 @@ function StepRoot({ labels }: { labels: DNSLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Device x={R_RESOLVER.x - 100} y={300} kind="server" label={labels.resolver} color="var(--net-cyan)" />
-      <Device x={R_ROOT.x} y={R_ROOT.y} kind="server" label={labels.root} color="var(--net-amber)" />
+      {/* FL1 r2: the label box grazed the icon ink and the path started inside it → label 196, path 222..270. */}
+      <Device x={R_ROOT.x} y={R_ROOT.y} kind="server" color="var(--net-amber)" />
+      <MixedLbl x={R_ROOT.x} y={196} size={14} weight={500} anchor="middle" text={labels.root} />
       <Device x={R_TLD.x} y={R_TLD.y} kind="server" label={labels.tld} color="var(--net-violet)" />
       {/* query to root */}
       <Wire d={`M ${R_RESOLVER.x - 60} 280 C 650 220 700 180 ${R_ROOT.x - 44} ${R_ROOT.y}`} color="var(--net-amber)" flow flowSpeed={5} glowClass="dw-glow-amber" />
@@ -128,7 +130,7 @@ function StepRoot({ labels }: { labels: DNSLabels }) {
       </motion.g>
       {/* root → TLD referral */}
       <motion.path
-        d={`M ${R_ROOT.x} ${R_ROOT.y + 40} L ${R_TLD.x} ${R_TLD.y - 44}`}
+        d={`M ${R_ROOT.x} ${R_ROOT.y + 82} L ${R_TLD.x} ${R_TLD.y - 30}`}
         stroke="var(--net-violet)"
         strokeWidth={2}
         fill="none"
@@ -138,8 +140,8 @@ function StepRoot({ labels }: { labels: DNSLabels }) {
         transition={{ delay: 1.1, duration: 0.4 }}
       />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.3 }}>
-        {/* Q3.5 mono island. FL1: phys="end" grows the caption LEFTWARD from 776 (the middle anchor reached x≈795, under the referral dashes). */}
-        <MixedLbl x={776} y={218} size={14} fill="var(--net-violet)" phys="end" text={labels.referral} />
+        {/* FL1 r2: clear pocket left of the path, below the curve (EN [593,767]×[226,246], AR [625,735]). */}
+        <MixedLbl x={680} y={236} size={14} fill="var(--net-violet)" anchor="middle" text={labels.referral} />
       </motion.g>
       <Note x={140} y={140} w={280} title={labels.rootNote} lines={[labels.rootNoteText]} color="var(--net-amber)" />
       {/* FL1: the hint lifts clear of the frame's bottom centre tick (480, 522..534). */}

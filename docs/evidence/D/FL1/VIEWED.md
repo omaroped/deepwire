@@ -125,3 +125,27 @@ caption («البطاقة على المسرح مكتوبة حرفيًا: example
   rows' glyph boxes clear each other at 360 (the e4a0c030 phone fix), the
   return stroke breaks behind the pill, every label whole.
 - Detector verdict: 0 finding rows on all 6 frames.
+
+## dns s3 desktop — fix round 2 (w2c2, the remaining-hits order)
+
+The scoped law runs (post-typo-fix) surfaced two live dns s3 desktop rows per
+locale that e4a0c030's round did not clear: «الخادم الجذري»/«Root server» and
+«إحالة إلى خادم .com»/«Referral to the .com server». Four frames at 1440 (the
+defect is desktop-only), every one opened at 100 % against the s3 caption
+(«بطاقة عند الجذر تسأل عن .com، وسهم متقطع مكتوب عليه: إحالة إلى خادم .com» /
+the EN mirror):
+
+- before/fl1-dns-s3-{ar,en}-r2-before-1440.png — the 8c2b88c9 state: the root
+  label's rendered box grazed its own icon's bottom ink AND the vertical
+  referral path started inside it (y=180); the referral caption crossed the
+  path in AR (the end-anchored RTL box reached x=790) and sat ON the query
+  curve in EN (box [602,776]×[207,226], the curve's sweep through it).
+- after/fl1-dns-s3-{ar,en}-r2-after-1440.png — the fix: the root label drops
+  to 196 (10 u clear of the icon), the referral path runs 222..270 (5 u
+  clear of the label, 4.5 u above the TLD icon), the caption rides the clear
+  pocket at (680,236) middle — EN box [593,767]×[226,246] ≥ 6 u below the
+  curve's sweep, ≥ 23 u left of the path; AR [625,735] further clear. Both
+  frames: the caption whole, the dash clear of every label, matching the
+  caption (the root's card asks about .com; the dashed arrow is labelled).
+- dns-scene law PASS at the 218-line ratchet (kept — comments compressed, no
+  ratchet raised); typecheck + eslint 0; the per-frame probe: 0 rows.

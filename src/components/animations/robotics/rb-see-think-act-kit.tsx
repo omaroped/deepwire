@@ -47,34 +47,11 @@ export function ThinkGlyph() {
   );
 }
 
-/* the act motor — spokes quantized; spinAt fires the command spin
-   (a 180° sweep that lands on the motor's own 6-fold symmetry) */
-export function ActMotorGlyph({ spinAt = -1 }: { spinAt?: number }) {
-  const spokes = [-20, 40, 100, 160, 220, 280].map((a) => ({
-    x1: q2(ACT.x + Math.cos(rad(a)) * 16),
-    y1: q2(ACT.y + Math.sin(rad(a)) * 16),
-    x2: q2(ACT.x + Math.cos(rad(a)) * 34),
-    y2: q2(ACT.y + Math.sin(rad(a)) * 34),
-  }));
-  return (
-    <g>
-      <circle cx={ACT.x} cy={ACT.y} r={50} fill="var(--card)" stroke="var(--mod-robotics)" strokeWidth={2.4} />
-      <motion.g
-        style={{ transformOrigin: `${ACT.x}px ${ACT.y}px` }}
-        initial={{ rotate: 0 }}
-        animate={spinAt >= 0 ? { rotate: [0, 0, 180] } : { rotate: 0 }}
-        transition={spinAt >= 0 ? { delay: spinAt, duration: 0.65, times: [0, 0.3, 1], ease: "linear" } : undefined}
-      >
-        <g stroke="var(--mod-robotics)" strokeWidth={3.4} strokeLinecap="round">
-          {spokes.map((p, i) => (
-            <line key={i} x1={p.x1} y1={p.y1} x2={p.x2} y2={p.y2} />
-          ))}
-        </g>
-      </motion.g>
-      <circle cx={ACT.x} cy={ACT.y} r={11} fill="var(--panel)" stroke="var(--mod-robotics)" strokeWidth={1.8} />
-    </g>
-  );
-}
+/* the act motor moved to rb-kit/actuator-glyphs.tsx as ActMotorIcon per
+   LAW §8 / ORDERS 02:20 (drawing verbatim, ACT as a prop — the kit imports
+   nothing shared; renamed per the WheelGlyph→NodeWheelIcon precedent).
+   Re-exported here so the scene files keep one import surface. */
+export { ActMotorIcon } from "./rb-kit";
 
 /* ---------- the derived metre views (D13: fitView, never hand-placed) ----------
    The bounds are the MODULE's metre worlds; the fit is this kit's one job.

@@ -25,6 +25,6 @@ export {
 export { MiniTaskGlyph } from "./mini-task-glyph";
 export { ScriptArm } from "./script-arm";
 export { WheelGlyph, ZoomWheel } from "./wheel-glyphs";
-export { SpinWheel, ServoArm, CutawayServo, CutawayStepper, StepperDial, MagStep } from "./actuator-glyphs";
+export { SpinWheel, ServoArm, CutawayServo, CutawayStepper, StepperDial, MagStep, ActMotorIcon } from "./actuator-glyphs";
 export { LoopRobotGlyph, LoopRover, type LoopRoverDims } from "./loop-rovers";
 export { visionFk2 } from "./vision-arm";

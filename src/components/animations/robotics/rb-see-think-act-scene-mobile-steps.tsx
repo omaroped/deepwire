@@ -47,7 +47,7 @@ import {
   ARM_ENVELOPE, ARM_Q, ARM_LINKS, bezPts, blindPose, clamp01,
   convergeControls, convergeErr, convergePose,
 } from "@/lib/sta/sta";
-import { ActMotorGlyph, EyeGlyph, ThinkGlyph } from "./rb-see-think-act-kit";
+import { ActMotorIcon, EyeGlyph, ThinkGlyph } from "./rb-see-think-act-kit";
 import { ArmGlyph, MobileRobotGlyph, fitView, makeView, type Bounds, type View } from "./rb-kit";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import { MStage, MPanel, MHint, MRow, MSwatch, StageBg } from "./rb-mobile-stage";
@@ -112,7 +112,7 @@ function CycleNodes({ labels: L, pulse }: { labels: RbSeeThinkActLabels; pulse: 
       {([
         { y: NODE_YS.see, G: EYE, Glyph: EyeGlyph, label: L.see, color: CYAN },
         { y: NODE_YS.think, G: THINK, Glyph: ThinkGlyph, label: L.think, color: VIOLET },
-        { y: NODE_YS.act, G: ACT, Glyph: ActMotorGlyph, label: L.act, color: GREEN },
+        { y: NODE_YS.act, G: ACT, Glyph: () => <ActMotorIcon ACT={ACT} />, label: L.act, color: GREEN },
       ] as const).map(({ y, G, Glyph, label, color }) => (
         <g key={label}>
           <circle cx={NODE_X} cy={y} r={NODE_R} fill="var(--card)" stroke={color} strokeWidth={3} />

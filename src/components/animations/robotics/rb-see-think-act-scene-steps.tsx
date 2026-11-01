@@ -14,7 +14,7 @@ import {
   IMPACT, LANE, OBSTACLE, S2T, T2A, THINK, bezPts, clamp01,
   convergeControls, convergeErr, convergePose,
 } from "@/lib/sta/sta";
-import { ARM_VIEW, CORRIDOR_VIEW, CONVERGE_VIEW, ActMotorGlyph, EyeGlyph, ThinkGlyph } from "./rb-see-think-act-kit";
+import { ARM_VIEW, CORRIDOR_VIEW, CONVERGE_VIEW, ActMotorIcon, EyeGlyph, ThinkGlyph } from "./rb-see-think-act-kit";
 import { ArmGlyph, MobileRobotGlyph, q2 } from "./rb-kit";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER } from "./rb-see-think-act-scene-parts";
@@ -83,7 +83,7 @@ export function StepPure({ labels: L }: { labels: RbSeeThinkActLabels }) {
 
       {/* BEAT — the motor spins the wheels when the command lands */}
       <motion.g initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: BEAT.pops.act, ...EASE }} style={{ transformOrigin: `${ACT.x}px ${ACT.y}px` }}>
-        <ActMotorGlyph spinAt={BEAT.spinAt} />
+        <ActMotorIcon ACT={ACT} spinAt={BEAT.spinAt} />
         <Lbl x={ACT.x} y={ACT.y + 76} size={15} weight={700} anchor="middle" fill={ACC}>{L.act}</Lbl>
       </motion.g>
 

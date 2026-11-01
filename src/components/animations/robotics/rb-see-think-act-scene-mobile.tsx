@@ -9,7 +9,7 @@
    stacked UNDER the stage (the accepted rb-slam phone pattern).
 
    The hero is the sense→think→act cycle, authored VERTICAL: the
-   module's three node glyphs (EyeGlyph / ThinkGlyph / ActMotorGlyph)
+   module's three node glyphs (EyeGlyph / ThinkGlyph / ActMotorIcon)
    translated from their desktop triangle onto one centreline, the
    forward arrows stacked between them, the feedback return as a
    big left bow — all riding the module's BEAT clock (the desktop's

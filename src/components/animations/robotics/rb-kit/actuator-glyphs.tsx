@@ -16,6 +16,7 @@
  * no reaching past the barrel). Values are identical; q2 hydration law holds. */
 
 import type { ReactNode } from "react";
+import { motion } from "framer-motion";
 import { q2 } from "./units";
 
 const ACC = "var(--mod-robotics)";
@@ -284,6 +285,45 @@ export function ServoArm({ cx, cy, r, deg, color = VIOLET }: {
       <circle cx={tip[0]} cy={tip[1]} r={4} fill={color} />
       <circle cx={cx} cy={cy} r={11} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
       <circle cx={cx} cy={cy} r={3.4} fill={ACC} />
+    </g>
+  );
+}
+
+
+/* ActMotorIcon: the see-think-act actuation-node motor icon (circle + 6
+ * quantized spokes + the 180° command spin that lands on the motor's own
+ * 6-fold symmetry + the hub cap), VERBATIM from rb-see-think-act-kit.tsx
+ * (renamed from ActMotorGlyph per the WheelGlyph→NodeWheelIcon naming
+ * precedent — an actuator-node icon, not robot drawing). ACT rides in as a
+ * prop: the scene keeps importing it from @/lib/sta/sta and the kit imports
+ * nothing shared (no cycles, no reaching past the barrel). rad is the same
+ * one-line degree helper the scene defined locally. Added per ORDERS 02:20
+ * (ALLOWED 8→0 with the owners; w5 messaged msgs/20261101T0310Z-w8-to-w5.md). */
+const rad = (a: number) => (a * Math.PI) / 180;
+
+export function ActMotorIcon({ ACT, spinAt = -1 }: { ACT: { x: number; y: number }; spinAt?: number }) {
+  const spokes = [-20, 40, 100, 160, 220, 280].map((a) => ({
+    x1: q2(ACT.x + Math.cos(rad(a)) * 16),
+    y1: q2(ACT.y + Math.sin(rad(a)) * 16),
+    x2: q2(ACT.x + Math.cos(rad(a)) * 34),
+    y2: q2(ACT.y + Math.sin(rad(a)) * 34),
+  }));
+  return (
+    <g>
+      <circle cx={ACT.x} cy={ACT.y} r={50} fill="var(--card)" stroke="var(--mod-robotics)" strokeWidth={2.4} />
+      <motion.g
+        style={{ transformOrigin: `${ACT.x}px ${ACT.y}px` }}
+        initial={{ rotate: 0 }}
+        animate={spinAt >= 0 ? { rotate: [0, 0, 180] } : { rotate: 0 }}
+        transition={spinAt >= 0 ? { delay: spinAt, duration: 0.65, times: [0, 0.3, 1], ease: "linear" } : undefined}
+      >
+        <g stroke="var(--mod-robotics)" strokeWidth={3.4} strokeLinecap="round">
+          {spokes.map((p, i) => (
+            <line key={i} x1={p.x1} y1={p.y1} x2={p.x2} y2={p.y2} />
+          ))}
+        </g>
+      </motion.g>
+      <circle cx={ACT.x} cy={ACT.y} r={11} fill="var(--panel)" stroke="var(--mod-robotics)" strokeWidth={1.8} />
     </g>
   );
 }

@@ -84,6 +84,10 @@ const SMUGGLED = /<image\b|<use\b|<canvas\b|getContext\s*\(|dangerouslySetInnerH
  *   - rb-sensors-loop-rover.tsx Rover: same kit LoopRover (owner g2 RETIRED —
  *     Director messaged first, msgs/20261101T0250Z-w8-to-director.md); the
  *     puck-tick expression stays scene-side as the tickX2 prop. 5 → 4.
+ *   - rb-see-think-act-kit.tsx ActMotorGlyph: drawing VERBATIM into
+ *     rb-kit/actuator-glyphs.tsx as ActMotorIcon (ACT as a prop; renamed per
+ *     the WheelGlyph→NodeWheelIcon precedent); w5 messaged
+ *     (msgs/20261101T0310Z-w8-to-w5.md). 4 → 3.
  *
  * Retired 2026-10-30 per ORDERS 06:15 task 2 (owner gone or free — w8 did the
  * debt, list SHRANK 13 → 8, never grows):
@@ -97,7 +101,6 @@ const SMUGGLED = /<image\b|<use\b|<canvas\b|getContext\s*\(|dangerouslySetInnerH
  *     order (docs/team/msgs/20261030T0528Z-w8-to-w1.md / -w8-to-w5.md); their
  *     entries stay until they say otherwise. */
 const ALLOWED = [
-  { file: "src/components/animations/robotics/rb-see-think-act-kit.tsx", name: "ActMotorGlyph", anchor: "ActMotorGlyph", reason: "actuation-node icon, self-documented as not a robot; w5's rb-see-think-act lane is OPEN", owner: "w5" },
   { file: "src/components/animations/robotics/rb-actuators-scene.tsx", name: "WheelSpokes", anchor: "pol(cx, 430, 13, a)", reason: "raw spoke lines augmenting the KIT's wheels at the R5 view, pixel-tied to the kit axle positions — needs a kit-side aug API; lead/g2 debt", owner: "lead" },
   { file: "src/components/animations/robotics/rb-actuators-scene-mobile.tsx", name: "WheelSpokes", anchor: "spokes at the kit's axles", reason: "phone twin of the spoke augmentation — lead/g2 debt", owner: "lead" },
   { file: "src/components/animations/robotics/rb-vision-scene.tsx", name: "VisionArmPose", anchor: "Bearing x={BASE.x}", reason: "2R arm pose JSX depends on shared Bearing joint discs; kit cannot import shared — move needs Bearing in kit or a parametrised disc; owner g2 (rb-vision is done, next g2 round)", owner: "g2" },
@@ -129,7 +132,7 @@ for (const f of scanFiles) {
 
 // the ratchet itself: the ALLOWED list must not have grown past this committed size
 // (13 at birth a7516844 → 8 after the ORDERS 06:15 retire; shrink-only)
-strictEq("allowlist ratchet (shrink only)", ALLOWED.length, 4);
+strictEq("allowlist ratchet (shrink only)", ALLOWED.length, 3);
 
 // no ALLOWED entry may point at a file that no longer exists
 for (const a of ALLOWED) {

@@ -1,0 +1,11 @@
+  ✓ service worker registered + active
+  · caches: {"deepwire-v5-shell":12,"deepwire-v5-static":6}
+  ✓ shell cache present (18 cached entries)
+  ✓ cache caps respected {"deepwire-v5-shell":13,"deepwire-v5-static":56,"deepwire-v5-runtime":1}
+  ✓ network cut
+  ✓ landing serves from cache offline (15 cards)
+  ✓ concept overlay opens offline (chunk from cache)
+  ✓ concept page was cached and serves offline
+  ✓ no fatal page errors offline
+
+PWA OFFLINE: ALL PASS

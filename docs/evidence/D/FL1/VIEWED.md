@@ -481,3 +481,60 @@ glyphs (1440), the hint lines touching (phones); after/fl1-http-https-s5-{ar,en}
 {1440,390,360}.png — lock left of a whole URL, hint lines separated, caption "The sealed
 envelope" unchanged, the tunnel/GET/scrambled-bytes/server composition identical. All 12
 opened at 100 %. before2/MD5SUMS.txt + after/MD5SUMS.txt (6+6).
+
+## Round 8 — mac-address s5 fixed by layout: 2 → 0 (2026-11-01T~1530Z, w2c4)
+
+The fix (StepPrivacy, mac-address-scene.tsx): the probe-ring set shrinks 54/92/130 →
+42/71/100 (even Δ29) — the old outer ring's top arc (216−130 = 86) ran through the
+privacyHint's text box (≈ 87..104) at 1440; a first 108 outer ring still grazed the AR
+subtitle's deeper descender box (the A/B: 44/76/108 cleared EN, AR kept 1 row — the ring
+set landed on 42/71/100). The radar reads the same; the ring bottom (316) stays clear of
+the SSID cards (388). Desktop-only rows (the mobile privacy block has none).
+Verification: NET_STEP=5 CONCEPTS=mac-address — 0 rows at 1440/390/360 × ar+en.
+Frames: before2/fl1-mac-address-s5-{ar,en}-1440.png — the ring's top arc in the subtitle;
+after/fl1-mac-address-s5-{ar,en}-1440.png — clear air under «كل نبضة بحث تكشف العنوان
+الأصلي…» / "every probe reveals the original address — randomization mints one per
+network"; the 390/360 pairs show the same composition (no rows there before or after).
+All 12 opened at 100 %. before2/MD5SUMS.txt + after/MD5SUMS.txt.
+
+## Round 9 — firewall s5 fixed by layout: 4 → 0 (2026-11-01T~1535Z, w2c4)
+
+The fix (MStepDefault, firewall-scene-mobile-steps.tsx): the deny-bin trapezoid lifts 10 u
+(420..490 → 410..480) — its bottom edge ran into the denyBin label's box below (the
+size-38 Arabic ascenders reach ≈ 484). The drop paths still land inside the mouth; the
+denyDefault chip untouched.
+Verification: NET_STEP=5 CONCEPTS=firewall — 0 rows at all three viewports × ar+en.
+Frames: before2/fl1-firewall-s5-{ar,en}-{390,360}.png — the bin's bottom edge on the
+label; after/ — clear air, caption "Deny by default" / «المنع الافتراضي» unchanged (the
+whitelist, the gate, the three verdict pills and the drop path all read whole). The 1440
+pairs carry no rows (desktop unaffected). All 12 opened at 100 %. MD5SUMS both rounds.
+(At 360 the caption card still covers the lower stage — w0b's class — while the bin×label
+geometry is now clean in the stage itself.)
+
+## Round 10 — dhcp s5 fixed by layout: 6 → 0 (2026-11-01T~1540Z, w2c4)
+
+Three literals: (a) desktop StepLease (dhcp-scene.tsx) — the T1 tick BREAKS behind the bar
+(the dns-s4 stroke-over-pill class: the bar is rx≈h/2, the probe's pill class) — two
+segments 290→299 / 327→336, the marker still reads across the midpoint; (b)+(c) mobile —
+the T1 label lifts 290 → 278 in BOTH phone files (dhcp-scene-mobile-steps.tsx AND the AR
+mirror dhcp-scene-mobile-steps-ar.tsx — the first round lifted EN only and the AR rows
+stood at 390/360; disclosed A/B) — the Arabic descender box touched the tick's top sample.
+Verification: NET_STEP=5 CONCEPTS=dhcp — 0 rows at all three viewports × ar+en.
+Frames: before2/fl1-dhcp-s5-{ar,en}-{1440,390,360}.png (the tick through the bar at 1440;
+the label on the tick at phones) + after/ — the tick breaks cleanly at the bar's edges,
+the T1 label clear above, caption «الإيجار والتجديد» / "The lease and its renewal"
+unchanged (the bar drains to the T1 midpoint where the quiet renewal asks). All 12 opened
+at 100 %. MD5SUMS both rounds.
+
+## Round 11 — ports s5 fixed by layout: 6 → 0 (2026-11-01T~1545Z, w2c4)
+
+The fix (MStepDispatch, ports-scene-mobile-steps.tsx): the three delivery lanes' departures
+drop 250 → 268 (first control point follows; landings at 170/480/790 × 330 unchanged) —
+the lanes' first samples ran through the big port text's descender band (size-64 box ≈
+169..259) at 360, three sigs ×3 paths («:51234» crossed by the green/cyan/amber departures).
+Verification: NET_STEP=5 CONCEPTS=ports — 0 rows at all three viewports × ar+en.
+Frames: before2/fl1-ports-s5-{ar,en}-360.png (the departure band under the port text) +
+after/ — the lanes leave below the text's descender band and land as before; the caption
+"Dispatch on arrival" / «التوزيع عند الوصول» unchanged. The 360 stage band stays
+card-covered (w0b's class) while the lane geometry is clean beneath it; the 390/1440 pairs
+show the same fix in the open. All 12 opened at 100 %. MD5SUMS both rounds.

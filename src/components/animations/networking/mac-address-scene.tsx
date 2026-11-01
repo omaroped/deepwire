@@ -340,7 +340,12 @@ function StepPrivacy({ labels }: { labels: MacLabels }) {
       </Lbl>
 
             <Device x={480} y={216} kind="phone" color="var(--mod-networking)" scale={1.5} />
-      {[54, 92, 130].map((r, i) => (
+      {/* FL1 s5 addendum: the ring set shrinks 54/92/130 → 42/71/100 (even
+          Δ29) — the old outer ring's top arc (216−130 = 86) ran through the
+          privacyHint's text box (≈ 87..104) at 1440, and even 108 grazed the
+          AR subtitle's deeper descender box. The radar reads the same; the
+          ring bottom (316) stays clear of the SSID cards (388). */}
+      {[42, 71, 100].map((r, i) => (
         <motion.circle
           key={r}
           cx={480}

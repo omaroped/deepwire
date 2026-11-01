@@ -1,8 +1,8 @@
-f7ba4781009cb1426361665e176bf0c8  fl1-router-switch-ar-s3-after-390.png
-65116531c790e5305705ac7c8f022e92  fl1-router-switch-ar-s3-zoom-fence-pill-after-390.png
-16ddd27d092c0aa8467e55759caa17a2  fl1-router-switch-ar-s3-after-360.png
-f713ff54bb08d57c581d2bf1db4ea275  fl1-router-switch-ar-s3-zoom-fence-pill-after-360.png
-ebf7f1669f0f2c8fcaa0ec8db99f4e06  fl1-router-switch-en-s3-after-390.png
-060e75aa6178e326de002628fb327747  fl1-router-switch-en-s3-zoom-fence-pill-after-390.png
-038c640a9983db08fcd9d25e379d5924  fl1-router-switch-en-s3-after-360.png
-4e17a415f8c6211fb2beef97eb383130  fl1-router-switch-en-s3-zoom-fence-pill-after-360.png
+2155d4d810607e696f383771ad897e58  fl1-router-switch-ar-s2-after-390.png
+df872f8e33801ec31e4a0592c3b983cd  fl1-router-switch-ar-s2-zoom-mac-table-after-390.png
+51019b34e5179459b8671ad42f699dce  fl1-router-switch-ar-s2-after-360.png
+84d174ca5f5ec31cb30c527e2585c5e2  fl1-router-switch-ar-s2-zoom-mac-table-after-360.png
+a3b0c63ffade729b67b1f6da43de6ea7  fl1-router-switch-en-s2-after-390.png
+4acba43e1003e260e503bca6442099ef  fl1-router-switch-en-s2-zoom-mac-table-after-390.png
+2cc382f6f36164497ed5246515e42632  fl1-router-switch-en-s2-after-360.png
+6d4f8f4d4800fc3bca49c27fd74ca4a1  fl1-router-switch-en-s2-zoom-mac-table-after-360.png

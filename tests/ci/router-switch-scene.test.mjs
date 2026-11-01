@@ -137,9 +137,13 @@ ok("the internet rides its amber wire (the toInternet label is the documented ph
     `the s2 last row stays inside the card (row bottom ${rowTop + 4 * rowPitch + rowH} ≤ 496)`,
     rowTop + 4 * rowPitch + rowH <= 496
   );
+  /* pin moved WITH the Law 12 fix (disclosed): the labels now sit at the
+     row center — baseline 273 = top 252 + 21 (the old +8 rode 13 u high
+     and poked 15.6 u out of the row under the gate's model). Strict
+     equality kept; the containment itself is Law 12's stricter check. */
   ok(
-    `the s2 row labels keep the +8 offset inside their rects (baseline ${rowLbl} = top ${rowTop} + 8)`,
-    rowLbl === rowTop + 8
+    `the s2 row labels keep the centered offset inside their rects (baseline ${rowLbl} = top ${rowTop} + 21)`,
+    rowLbl === rowTop + 21
   );
 }
 

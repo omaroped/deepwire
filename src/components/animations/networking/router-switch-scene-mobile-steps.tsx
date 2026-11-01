@@ -133,10 +133,14 @@ export function MStepLearn({ labels: L }: { labels: RouterSwitchLabels }) {
           {MAC_ROWS.map((r, i) => (
             <motion.g key={r.mac} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.55 + i * 0.3, ...EASE }}>
               <rect x={450} y={252 + i * 50} width={460} height={42} rx={9} fill="var(--panel)" />
-              <Lbl x={470} y={260 + i * 50} size={38} weight={700} anchor="start" fill={r.color}>
+              {/* Law 12 (w4's 0130Z numbers): the row CENTER is 273 + 50i —
+                  the authored 260 + 50i rode 13 u high, so the gate's
+                  0.62-halfH text model poked 15.6 u above the 42 u row
+                  (TOL 4). Centered: 2.6 u top and bottom < 4. */}
+              <Lbl x={470} y={273 + i * 50} size={38} weight={700} anchor="start" fill={r.color}>
                 {r.mac}
               </Lbl>
-              <Lbl x={830} y={260 + i * 50} size={38} anchor="start" fill="var(--ink-2)">
+              <Lbl x={830} y={273 + i * 50} size={38} anchor="start" fill="var(--ink-2)">
                 {`→ ${r.port}`}
               </Lbl>
             </motion.g>

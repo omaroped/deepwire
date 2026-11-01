@@ -1,0 +1,91 @@
+✓ the scene switches to the phone composition below 640 px
+✓ the scene renders MRouterSwitchStage when narrow
+✓ the barrel carries the DWG tag
+✓ five mobile steps exist
+✓ the steps author 21 sized text sites
+✓ text 0 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 1 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 2 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 3 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 4 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 5 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 6 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 7 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 8 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 9 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 10 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 11 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 12 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 13 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 14 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 15 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 16 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 17 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 18 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 19 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 20 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ the s1 star keeps its five devices (the other steps reuse the kinds)
+✓ the frame rides laptop → switch → phone (cyan then green)
+✓ the switch label rides its glyph
+✓ the port light lands at delivery
+✓ five real MAC rows
+✓ the randomized MAC 3C:5A:B4 is real
+✓ the randomized MAC A4:E9:1C is real
+✓ the randomized MAC 9F:22:0D is real
+✓ the randomized MAC 68:11:7B is real
+✓ the randomized MAC E2:8F:44 is real
+✓ the address → port header rides the table
+✓ every row keeps the → port form
+✓ the broadcast chip rides the switch
+✓ the flood leaves all five ports
+✓ the fence starts at the router (vertical at x 560, two segments 130..364 + 426..470 around the fence pill)
+✓ the fence-stops cross rides the fence
+✓ the direct path stays crossed out
+✓ the routing table keeps both rows
+✓ the next-hop match is the green row
+✓ the home box carries both roles
+✓ the internal bridge wires the two roles
+✓ the internet rides its amber wire (the toInternet label is the documented phone omission — the EN string clips the stage edge right of the box)
+✓ the role labels clear the box bottom (label bottom < box bottom 410)
+✓ the home-router caption rides above the box (caption bottom < box top 150)
+✓ the routing table clears the device row (table top 320 > device bottoms ~285)
+✓ the port-lit caption stays inside the stage (caption bottom ≤ 540)
+✓ the s2 table literals parse (title/header/rows located)
+✓ the s2 header clears row 0's glyphs (header bottom 223 ≤ row top 243 − 4)
+✓ the s2 header clears the table title's glyphs (title bottom 175 ≤ header top 180 − 2)
+✓ the s2 last row stays inside the card (row bottom 494 ≤ 496)
+✓ the s2 row labels keep the centered offset inside their rects (baseline 273 = top 252 + 21)
+✓ no Math.random anywhere in the mobile steps
+✓ the barrel re-exports every step the scene wires
+✓ the desktop scene stays within its 400-line budget
+✓ no mobile-steps line exceeds 160 chars (readable headers law)
+✓ the desktop s1 devs map renders Device AND Wire (five satellites — the caption's truth)
+✓ the desktop StepLan keeps ≥ 2 Device sites (got 2)
+✓ the desktop StepLearn keeps ≥ 2 Device sites (got 2)
+✓ the desktop StepFlood keeps ≥ 4 Device sites (got 4)
+✓ the desktop StepGateway keeps ≥ 3 Device sites (got 3)
+✓ the desktop StepTeam keeps ≥ 4 Device sites (got 4)
+✓ Law 11: MStepLan resolves (wires true, chips 1, labels 2)
+✓ Law 11: the MStepLan chip «frameTo» carries its worst label (451.6 u + 22 ≤ w 560)
+✓ Law 11: the MStepLan chip «frameTo» pill stays inside the stage (200,423..760,477 ⊆ 0..960×0..540)
+✓ Law 11: the MStepLan chip «frameTo» carries its worst label (451.6 u + 22 ≤ w 560)
+✓ Law 11: the MStepLan chip «frameTo» pill stays inside the stage (200,423..760,477 ⊆ 0..960×0..540)
+✓ Law 11: MStepLearn resolves (wires true, chips 0, labels 4)
+✓ Law 11: MStepFlood resolves (wires true, chips 2, labels 1)
+✓ Law 11: the MStepFlood chip «broadcastMsg» carries its worst label (352.2 u + 22 ≤ w 386)
+✓ Law 11: the MStepFlood chip «broadcastMsg» pill stays inside the stage (287,21..673,75 ⊆ 0..960×0..540)
+✓ Law 11: the MStepFlood chip «fenceLabel» carries its worst label (406.2 u + 22 ≤ w 444)
+✓ Law 11: the MStepFlood chip «fenceLabel» pill stays inside the stage (458,368..902,422 ⊆ 0..960×0..540)
+✓ Law 11: the MStepFlood chip «broadcastMsg» carries its worst label (352.2 u + 22 ≤ w 386)
+✓ Law 11: the MStepFlood chip «broadcastMsg» pill stays inside the stage (287,21..673,75 ⊆ 0..960×0..540)
+✓ Law 11: the MStepFlood chip «fenceLabel» carries its worst label (406.2 u + 22 ≤ w 444)
+✓ Law 11: the MStepFlood chip «fenceLabel» pill stays inside the stage (458,368..902,422 ⊆ 0..960×0..540)
+✓ Law 11: MStepGateway resolves (wires true, chips 1, labels 4)
+✓ Law 11: the MStepGateway chip «nextHop» carries its worst label (196 u + 22 ≤ w 278)
+✓ Law 11: the MStepGateway chip «nextHop» pill stays inside the stage (341,475..619,529 ⊆ 0..960×0..540)
+✓ Law 11: the MStepGateway chip «nextHop» carries its worst label (196 u + 22 ≤ w 278)
+✓ Law 11: the MStepGateway chip «nextHop» pill stays inside the stage (341,475..619,529 ⊆ 0..960×0..540)
+✓ Law 11: MStepTeam resolves (wires true, chips 0, labels 3)
+✓ Law 11: no label/chip crosses a wire in the phone composition at 390+360 AR+EN (0 rows)
+✓ Law 12: the s2 row/label literals parse
+✓ Law 12: all 10 s2 MAC-row label sites sit inside their rows (worst poke 2.6 u ≤ TOL 4)

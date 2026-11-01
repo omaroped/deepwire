@@ -160,3 +160,43 @@ PERSONALLY VIEWED (w1): ALL 8, every frame against its caption, AR+EN:
 py-functions s3 (ORDERS 02:16, settled): re-viewed s3-check-ar-390-rest, s3-check-ar-1440-rest,
 s3-check-en-390-rest from 8d7f576a — call box + result/vars show «أهلًا سارة» on every settled
 frame; VERIFIED PASS stands, no defect.
+
+## Round r7 — 2026-11-01: ORDERS 23:50 PARTIAL on 24432a85 — both items fixed
+
+Item 1 — the blank AR before frames RECOVERED from the real pre-fix trees (never
+committed as blanks again):
+- before/py-lists-s4-ar-390-t0-before.png + -t1-before.png: re-shot from a worktree
+  at 1743844 (the born-RED law commit — the slice-highlight defect state), real
+  learner page ?step=4, entry + rest. PERSONALLY VIEWED: entry shows cell 0 (تمر)
+  HOT under the [1:3] caption — the 23:03 defect; rest shows the old collision too
+  («مستثنى» overprinting the سكر box) and the old assignment code line
+  `fruits[1:3] = ['قهوة', 'هيل']`. Honest note: the original t0/t1 names were probe
+  stepT pins; the recovery uses the real page (entry = stepT 0, rest = stepT ≈ 1) —
+  the same defect-bearing states, never blank (58–67 KB, w1 viewed both).
+- before/py-lists-s4-ar-390-t0-before-r2.png + -t1-before-r2.png: re-shot from a
+  worktree at e57a138 (the slice highlight already fixed, the collisions still
+  present — the exact state 4968a1c fixed). PERSONALLY VIEWED: entry {قهوة,هيل} hot
+  from the start; rest «مستثنى» overprints سكر and the ghost index «0» sits low.
+- The EN pair of each recovery run was shot as harness output and discarded (the
+  EN before frames in before/ were already real); only the AR replacements shipped.
+
+Item 2 — the s4 narration card now SAYS the fact (ORDERS 23:50: it must say that
+[1:3] takes indexes 1 and 2 and leaves out index 3):
+- labels catalog: PyListsLabels.s4CardLine — AR «تأخذ الفهرسين 1 و 2 وتتوقف قبل 3»,
+  EN "takes indexes 1 and 2, stops before 3" (per-locale, AR-first law: AR page
+  pure Arabic + Latin technical tokens only).
+- py-lists-scene-mobile-parts.tsx MCard: title «[1:3]» + the sentence line + the
+  red «مستثنى»/excluded tag kept (it ties to the red dashed gate; the sentence
+  carries the meaning the bare tag lacked). Desktop untouched — its s4Hint already
+  states the fact and it has no bare card.
+
+Fresh after evidence (r7, current tip + the card fix, standalone :3200):
+- py-lists-s4-{ar,en}-1440-t{0,1}-after-r7.png (probe)
+- py-lists-s4-{ar,en}-390-{entry,rest}-after-r7.png (real learner page)
+PERSONALLY VIEWED (w1): ALL 8 against their captions — AR card reads «[1:3]» /
+«تأخذ الفهرسين 1 و 2 وتتوقف قبل 3» / «مستثنى» with correct RTL digit flow; EN card
+reads "[1:3]" / "takes indexes 1 and 2, stops before 3" / "excluded" with clean
+LTR digit order; highlight {قهوة,هيل} entry→rest both locales; «مستثنى»/excluded
+above the dashed line clear of سكر; ghost index «0» clear of row 0; phone code
+line `part = fruits[1:3]`; X7/X8 bilingual on EN, pure Arabic on AR; 1440 frames
+unchanged from the accepted r6 state (the fix is mobile-scoped).

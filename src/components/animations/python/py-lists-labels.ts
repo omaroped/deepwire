@@ -18,6 +18,7 @@ export interface PyListsLabels {
   popChip: string;
   sliceSyntax: string;
   excluded: string;
+  s4CardLine: string;
   gateIn: string;
   gateOut: string;
   inPlace: string;
@@ -44,6 +45,10 @@ export const PY_LISTS_SCENE_LABELS: Record<"ar" | "en", PyListsLabels> = {
     popChip: "pop",
     sliceSyntax: "[1:3]",
     excluded: "مستثنى",
+    /* ORDERS 23:50: the s4 card must SAY the fact in full — the bare
+       «مستثنى» alone read as «the slice is excluded». The subject
+       [1:3] stays in the card title; the line carries the predicate. */
+    s4CardLine: "تأخذ الفهرسين 1 و 2 وتتوقف قبل 3",
     /* ORDERS 01:16 follow-up: the gate labels are per-locale now — the AR
        page keeps the pure-Arabic form (the AR-first law: no English inside
        AR pages), the EN page gets the bilingual gloss (the shared
@@ -76,6 +81,7 @@ export const PY_LISTS_SCENE_LABELS: Record<"ar" | "en", PyListsLabels> = {
     popChip: "pop",
     sliceSyntax: "[1:3]",
     excluded: "excluded",
+    s4CardLine: "takes indexes 1 and 2, stops before 3",
     gateIn: "\u202A1 · ضمن · in\u202C",
     gateOut: "\u202A3 · خارج · out\u202C",
     inPlace: "changes in place: no copy, no replacement",

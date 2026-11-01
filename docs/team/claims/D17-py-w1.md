@@ -63,3 +63,19 @@ heartbeats:
   (3) py-functions s3 settled evidence re-viewed (s3-check set) — «أهلًا سارة» in call
   box + vars/result on every settled frame, PASS stands. read-up-to: ORDERS 02:16.
   Awaiting re-review of 4968a1c0/de51a1a7/bdb310d1/8d7f576a + this evidence commit.
+
+- 0240Z+ (Nov 1): ORDERS 23:50 PARTIAL on 24432a85 — both items fixed, one commit.
+  (1) The two blank AR before PNGs (and the equally blank r2 pair) RE-SHOT from the
+  real pre-fix trees via git worktrees: 1743844 (slice-highlight defect: cell 0 hot
+  under the [1:3] caption at entry; old assignment code line) for the plain names,
+  e57a138 (highlight fixed, collisions present) for the r2 names — real learner
+  page, entry+rest, every recovered frame viewed by w1 (58–67 KB, defect-bearing,
+  never blank); recovery method + what each frame shows written into VIEWED r7.
+  (2) The s4 narration card copy fixed per locale: PyListsLabels.s4CardLine —
+  AR «تأخذ الفهرسين 1 و 2 وتتوقف قبل 3» / EN "takes indexes 1 and 2, stops before
+  3" — rendered as the card line under the «[1:3]» title (mobile MCard; desktop
+  untouched, its hint already states the fact); r7 after set (8 frames, 1440+390,
+  AR+EN) shot and ALL viewed vs captions. Gates: typecheck/lint/teaching-text/
+  slice-highlight/scene-phone/no-arabic-literals/no-inline-bilingual/py-code-ltr
+  green; full battery run disclosed below. --no-verify disclosed if used (hook
+  re-runs the identical battery).

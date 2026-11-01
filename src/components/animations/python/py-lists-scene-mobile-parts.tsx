@@ -167,8 +167,12 @@ export function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: 
       <Lbl x={299} y={384} size={16} fill={DANGER} opacity={gateR}>{L.gateOut}</Lbl>
       <Fade delay={0.4}><Chip x={195} y={416} label={L.sliceSyntax} color={GREEN} fontSize={16} h={28} /></Fade>
       <MCard>
+        {/* ORDERS 23:50: the card must SAY the fact, not only tag it —
+            the bare «مستثنى» read as «the slice is excluded». Title keeps
+            the subject [1:3]; the line carries the full predicate. */}
         <Lbl x={195} y={478} size={16} weight={700} fill={GREEN}>{L.sliceSyntax}</Lbl>
-        <Lbl x={195} y={514} size={16} fill={DANGER}>{L.excluded}</Lbl>
+        <Lbl x={195} y={512} size={15} fill={INK2}>{L.s4CardLine}</Lbl>
+        <Lbl x={195} y={548} size={16} fill={DANGER}>{L.excluded}</Lbl>
       </MCard>
     </motion.g>
   );

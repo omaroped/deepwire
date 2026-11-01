@@ -38,7 +38,12 @@ export {
 export function MRouterSwitchStage({ labels: L, children }: { labels: RouterSwitchLabels; children: ReactNode }) {
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)]">
-      <header className="flex items-baseline justify-between gap-3 px-3 pb-2 pt-3">
+      {/* max-md:hidden (w0b, D18-fit F6 — ORDERS 03:00 item 1,
+          announced msg 0545Z): on phone the header is triple chrome —
+          the overlay header carries the concept title and the narration
+          card the step title; its 64–71 px pushed the caption card past
+          the bounded stage bottom. Desktop keeps it. */}
+      <header className="flex items-baseline justify-between gap-3 px-3 pb-2 pt-3 max-md:hidden">
         <h3 dir="auto" className="text-[16px] font-bold leading-snug text-[var(--ink)]">
           {L.title}
         </h3>

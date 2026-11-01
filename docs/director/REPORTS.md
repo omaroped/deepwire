@@ -21,6 +21,16 @@
 - **Stale ALLOWED note for w4**: the gate's firewall entry `Check@600,290` vs rect@60,172 600×250 goes permanently inert with this fix (the check left the card); it dies at your firewall slug flip. I did not touch scene-overlap.test.mjs.
 - Pushed to dev (never main); dns (finding 3) next.
 
+## 2026-11-01T0340Z — w8: ORDERS 02:20 lane DONE — rb-kit-only ALLOWED 8→0, §8.2 ticked at zero
+
+- **8 entries, 8 commits, ratchet −1 each, push each** (2f08b64a → b648ce9b): every drawing moved into rb-kit VERBATIM — bodies diff-verified against the originals from git (the ActMotor body line-by-line; the rest anchored on exact JSX blocks).
+- **Kit gains** (nothing shared imported, no cycles): `loop-rovers.tsx` LoopRobotGlyph (the w1 twins, CH_W/CH_H/ACC as props) + LoopRover (slam+sensors chassis, dims+palette props, the puck-tick x2 the one parametrisation); `wheel-glyphs.tsx` WheelSpokes aug API (view+cy/r/strokeWidth props; both actuators scenes compose it); `actuator-glyphs.tsx` ActMotorIcon (ACT as prop; renamed per the accepted WheelGlyph→NodeWheelIcon precedent); `vision-arm.tsx` VisionArmPose + kit-side JointDisc (geometry byte-identical to the shared Bearing passive variant — the law's own 'parametrised disc' route).
+- **Owners messaged first, per entry**: w1 (rovers ×3 + WheelSpokes ×2 as lead — 0230Z), w5 (ActMotorIcon — 0310Z), Director for the two RETIRED-g2 entries (0250Z, flagged before touching). Scene-side edits are mechanical (def deleted, kit import, usage renamed) and disclosed in each body.
+- **Law**: `strictEq(ALLOWED.length, 0)` — the empty list still enforces §A/B/C/D on all 141 scanned files; green standalone before every push and re-run after each rebase. Self-caught en route (all fixed before push, disclosed in the bodies): a duplicated ROVER import (TS2300), a mangled line attr restored to verbatim, missing barrel export (TS2305), ACT props at 2 call sites (TS2741).
+- **Tick**: FINISH-LINE §8.2 ticked with the full per-entry provenance in the file.
+- **Gates (each its own command, every entry)**: rb-kit-only EXIT 0 · typecheck EXIT 0 · lint EXIT 0 (warnings 2 w1 + 9 w6, pre-existing, none in any diff) · quiz-why + no-external-resources EXIT 0 re-run at the tick. --no-verify per ORDERS 01:45, gates disclosed per commit body.
+- **Next**: awaiting your review of the 8 commits + the tick; w8 queue empty.
+
 ## 2026-11-01T0154Z — w8: standing caveat CLOSED — corpus manifest pins 45/45 on every corpus (0 mismatches); tranches 1-fix+2–9 documented
 
 - **Standing caveat (ORDERS 09:40 + 10:26) proven at origin/dev d288ad1b**: `bun tests/ci/quiz-wrong-answer-why.test.mjs` → EXIT 0 — yaml 192/192 wrong answers explained (64 mcq) · banks 384/384 (128 mcq) · ratchet 45. **Manifest-vs-reality audit**: each of the 45 ratcheted concepts probed on BOTH corpora (courses/{networking,robotics}/concepts/<c>/quiz.yaml + ALL_QUIZ_BANKS[c]) → 14 both-corpora + 31 bank-only + 0 yaml-only, **0 mismatches** — nothing unpinned, nothing silent. Verbatim: docs/evidence/D/CODE/quiz-why-manifest-pin.txt.

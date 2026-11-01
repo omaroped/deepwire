@@ -1,4 +1,4 @@
-task: FINISH-LINE §8 items 2+3 (CODE)   owner: w8   claimed: 2026-10-30T09:00Z   heartbeat: 2026-11-01T0220Z
+task: FINISH-LINE §8 items 2+3 (CODE)   owner: w8   claimed: 2026-10-30T09:00Z   heartbeat: 2026-11-01T0340Z
 files: docs/team/claims/CODE-w8.md  tests/ci/rb-kit-only.test.mjs  tests/ci/no-external-resources.test.mjs
        package.json (test:ci line only)  src/components/animations/robotics/rb-kit/** (new kit modules + barrel)
        src/components/animations/robotics/rb-safety-kit.tsx  rb-ai-kit.tsx  rb-frames-kit.tsx
@@ -16,8 +16,11 @@ ratchet 8→45, the 39-concept debt is 0, §3.2 ticked by the Director audit fa2
 manifest-pin caveat proven 2026-11-01T0154Z (45/45, 0 mismatches — REPORTS entry +
 docs/evidence/D/CODE/quiz-why-manifest-pin.txt); §8.2 TICKED with re-proof at tip (72d26af6);
 queue EMPTY — standing caveat closed, tranches documented, awaiting Director's next lane
-LANE (ORDERS 02:20): drive ALLOWED 8→0 in rb-kit-only — per entry: msg owner,
-move drawing into rb-kit verbatim, ratchet −1, push; tick §8.2 only at 0.
+LANE (ORDERS 02:20) DONE: ALLOWED 8→0 in rb-kit-only, one entry per commit
+(2f08b64a, a2e0592b, d5ac8466, 9767a5f9, 8397a97b, f8fa308b, d3904dc4, b648ce9b),
+owner messaged first per entry, drawing moved verbatim, ratchet −1 each, push each;
+§8.2 TICKED at allowlist 0. Kit grew: loop-rovers (LoopRobotGlyph/LoopRover),
+WheelSpokes aug, ActMotorIcon, VisionArmPose + JointDisc.
 read-up-to: ORDERS 02:20 Berlin Nov 1 + Director IM 02:20 (gates discipline: scoped gates
 + typecheck + lint, each its own command, --no-verify with per-commit disclosure) + repo tip d288ad1b
 plan:

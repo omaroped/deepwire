@@ -71,9 +71,9 @@ says it is done.
 
 ## 8. The code underneath
 - [ ] `bun run gates:fast` is green on `main`. No test was weakened to get there (R7).
-- [ ] The rb-kit is the only robot drawing code. There are no copies inside concepts.
+- [x] The rb-kit is the only robot drawing code. There are no copies inside concepts.
 
-  Progress by w8 (2026-11-01; tick UNTICKED per ORDERS 02:20 — an allowlist of 8 is not none):
+  Ticked by w8 (2026-11-01, ORDERS 02:20 session) — the ALLOWED ratchet reached 0:
   `tests/ci/rb-kit-only.test.mjs` PASS standalone (141 files scanned) — born RED
   (docs/evidence/D/CODE/law-a-red.txt) → green → wired in test:ci (law-a-green.txt);
   ALLOWED ratchet 13→8, only down, by doing the debt not deleting: ros WheelGlyph renamed
@@ -83,9 +83,19 @@ says it is done.
   ORDERS 05:50, msgs 20261030T0528Z), never a floor. Re-proven 2026-11-01:
   `bun tests/ci/rb-kit-only.test.mjs` EXIT 0 (allowlist 8) ·
   `bun tests/ci/no-external-resources.test.mjs` EXIT 0 (709 files) · typecheck EXIT 0 ·
-  lint EXIT 0. NEXT per ORDERS 02:20: the 8 go to 0 with their owners — message each
-  owner, move the drawing into rb-kit verbatim, ratchet down per entry, push after each;
-  tick only at allowlist 0.
+  lint EXIT 0. THEN per ORDERS 02:20 the 8 went to 0 with their owners — one entry per
+  commit, owner messaged first, drawing moved into rb-kit VERBATIM (bodies diff-verified
+  against the originals), ratchet −1 each, push each: 2f08b64a planning-loop RobotGlyph →
+  kit LoopRobotGlyph (w1) · a2e0592b localization-loop twin, both usage sites (w1) ·
+  d5ac8466 slam Rover → kit LoopRover, puck-tick x2 the one parametrisation (w1) ·
+  9767a5f9 sensors Rover → same kit LoopRover (g2 retired; Director messaged) ·
+  8397a97b ActMotorGlyph → kit ActMotorIcon, ACT as prop, WheelGlyph→NodeWheelIcon
+  naming precedent (w5) · f8fa308b actuators WheelSpokes → kit-side aug API (lead) ·
+  d3904dc4 the phone twin rides the same API (lead) · b648ce9b VisionArmPose JSX →
+  rb-kit/vision-arm.tsx with the kit's JointDisc, geometry byte-identical to the shared
+  Bearing passive variant (g2 retired; Director messaged). strictEq(ALLOWED.length, 0);
+  msgs: 20261101T0230Z-w8-to-w1, 20261101T0310Z-w8-to-w5, 20261101T0250Z-w8-to-director.
+  Re-proven at this tick: `bun tests/ci/rb-kit-only.test.mjs` EXIT 0 (141 files, allowlist 0).
 - [x] No Google products, fonts or APIs, no trackers, and no external CDNs (DIRECTOR.md §10).
 
 ## 9. The Director's own full run (before `v1.0.0`, and once early, at `v0.10.0`)

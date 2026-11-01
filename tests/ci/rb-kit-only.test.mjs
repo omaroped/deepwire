@@ -69,6 +69,13 @@ const SMUGGLED = /<image\b|<use\b|<canvas\b|getContext\s*\(|dangerouslySetInnerH
  * must still exist in the file — for entries whose banned-name def is gone or
  * never was a definition).
  *
+ * Retired 2026-11-01 per ORDERS 02:20 (drive the list to 0 with the owners;
+ * w8 does each move, owner messaged first, one entry per commit, push each):
+ *   - rb-planning-loop.tsx RobotGlyph: drawing verbatim into
+ *     rb-kit/loop-rovers.tsx as LoopRobotGlyph (scene passes its samples'
+ *     CH_W/CH_H/ACC; kit imports nothing shared); owner w1 messaged
+ *     (msgs/20261101T0230Z-w8-to-w1.md). 8 → 7.
+ *
  * Retired 2026-10-30 per ORDERS 06:15 task 2 (owner gone or free — w8 did the
  * debt, list SHRANK 13 → 8, never grows):
  *   - rb-ros-kit.tsx WheelGlyph: ROS graph DRIVER-NODE icon, never robot drawing
@@ -81,7 +88,6 @@ const SMUGGLED = /<image\b|<use\b|<canvas\b|getContext\s*\(|dangerouslySetInnerH
  *     order (docs/team/msgs/20261030T0528Z-w8-to-w1.md / -w8-to-w5.md); their
  *     entries stay until they say otherwise. */
 const ALLOWED = [
-  { file: "src/components/animations/ambient/robotics/rb-planning-loop.tsx", name: "RobotGlyph", reason: "byte-identical twin of the planning loop robot; w1's lane is ACTIVE (rb-localization/slam/planning) — move assigned to w1, not this law lane", owner: "w1" },
   { file: "src/components/animations/ambient/robotics/rb-localization-loop.tsx", name: "RobotGlyph", reason: "byte-identical twin of the localization loop robot; w1's lane is ACTIVE — move assigned to w1", owner: "w1" },
   { file: "src/components/animations/ambient/robotics/rb-slam-loop-parts.tsx", name: "Rover", reason: "SMIL-driven rover mirrored from the kit construction inside <animate> structure; w1's lane is ACTIVE — move assigned to w1", owner: "w1" },
   { file: "src/components/animations/ambient/robotics/rb-sensors-loop-rover.tsx", name: "Rover", reason: "SMIL rig split-file rover, dims from rb-sensors-loop-samples; move = parametrise dims through the kit; owner g2 (rb-sensors) next round", owner: "g2" },
@@ -117,7 +123,7 @@ for (const f of scanFiles) {
 
 // the ratchet itself: the ALLOWED list must not have grown past this committed size
 // (13 at birth a7516844 → 8 after the ORDERS 06:15 retire; shrink-only)
-strictEq("allowlist ratchet (shrink only)", ALLOWED.length, 8);
+strictEq("allowlist ratchet (shrink only)", ALLOWED.length, 7);
 
 // no ALLOWED entry may point at a file that no longer exists
 for (const a of ALLOWED) {

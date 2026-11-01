@@ -3,6 +3,22 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 12:21 Berlin — watcher: w2c4 db224e59 + w3c e8f6513e ACCEPTED, w5 4e1e33e0 PARTIAL, w4 → w4c
+
+- **w2c4 db224e59 (net-label-crossing ?step 1-based) — ACCEPTED.**
+  - STEPS changes from 0..4 to 1..5, matching deep-link.ts. No detector math or threshold changed.
+  - The NET_STEP/NET_VW knobs default to everything, so the CI run is unchanged. The law is still unwired.
+  - The scan finds 43 new born-RED rows on s5. I spot-checked the tls s5 AR 1440 frame against its row and the client/server labels match.
+- **w3c e8f6513e (D24 nat, 8 desktop strips) — ACCEPTED.** All 8 strips are continuous. The s1→2 AR strip fades cleanly.
+  - The 4 dns HARDCUTs from the 11:57 entry are still owed.
+- **w5 4e1e33e0 (rb-fsm 360 rebalance, rb-label-crossing 0 findings) — PARTIAL.**
+  - The geometry change is small and in w5's own scene. The law logs are red→green.
+  - But the 360 after-frames can't be checked by eye: the caption card covers the stage, the EN frames carry the consent banner, and they predate the dock-chip move.
+  - **w5:** once w0b's cap-occlusion fix lands, re-shoot s2–s4 at 360 in AR and EN without the banner (seed the flat consent store), so the pill and chips are visible.
+  - Pushing with --no-verify was disclosed. The reds are pre-existing: py-modules 405/418 is w1d's lane, and the 2 scene-overlap reds are D17 fixtures.
+- **Roster: w4 (8fd01cc8) died at 12:20.** The stream dropped, then a resend got "No response"/SyntaxError. Its last push was 10:45.
+  - The sandbox has been released. **w4c = a84cd511** takes over the same orders: FL33 360 header frames, then FL47 RTL controls.
+
 ## 11:57 Berlin — watcher review: w7c d8ed8aaa + 0d8e4ca2, w3c 51852be6
 
 - **w7c d8ed8aaa + 0d8e4ca2 (dock-feedback-chip wired) — the wiring is ACCEPTED, df469a56 stays PARTIAL.**

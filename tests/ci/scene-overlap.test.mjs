@@ -1361,14 +1361,25 @@ function extractScene(slug, stepsSrc, labels, opts = {}) {
    * proven through the strict pipeline (the round-6 selftests) without
    * changing the live gate's scope. Default stays the slug set. */
   const strict = opts.strict ?? UNROLLED_SLUGS.has(slug);
-  const stepRe = /^export function (\w+)\(/gm;
+  /* opts.stepRe: composition-shape override — the DESKTOP compositions keep
+   * their steps file-local ("function StepWall(", not "export function"), and
+   * the shell component ("export function FirewallScene(") carries the
+   * persistent title. Default stays the mobile-steps export shape. */
+  const stepRe = opts.stepRe ?? /^export function (\w+)\(/gm;
   const marks = [];
   let m;
   while ((m = stepRe.exec(src)) !== null) marks.push({ name: m[1], at: m.index });
-  const steps = marks.map((mk, i) => ({
+  const stepsAll = marks.map((mk, i) => ({
     name: mk.name,
     body: src.slice(mk.at, i + 1 < marks.length ? marks[i + 1].at : src.length),
   }));
+  /* opts.stepFilter: the DESKTOP pass matches EVERY column-0 function so
+   * scene-local components (Wall, Pair, Tower…) still BOUND the slices —
+   * a step's body must never absorb the next component's definition (the
+   * nat mis-attribution class: House's label scanned into StepWalls).
+   * Non-step defs are then dropped from scanning; the mobile default
+   * (no filter) scans every mark, unchanged. */
+  const steps = opts.stepFilter ? stepsAll.filter((s) => opts.stepFilter(s.name)) : stepsAll;
 
   const report = { slug, steps: [], texts: 0, targets: 0, skipped: 0, skips: {}, findings: [], contain: [], contained: 0, pillsChecked: 0, mrowsChecked: 0, rectsChecked: 0, glyphsChecked: 0 };
   /* per-site skip visibility (SCENE_OVERLAP_SITES=<slug>): where a skip lives
@@ -1381,7 +1392,10 @@ function extractScene(slug, stepsSrc, labels, opts = {}) {
       console.log(`  [site] ${curStepName} ${why} :: ${(hint ?? "").replace(/\s+/g, " ").slice(0, 140)}`);
     }
   };
-  const locals = LOCAL_GLYPHS[slug] ?? {};
+  /* opts.locals: composition-shape override — the desktop scenes declare
+   * their own scene-local glyph models (the phone compositions have their
+   * own table above). Default stays the phone table. */
+  const locals = opts.locals ?? LOCAL_GLYPHS[slug] ?? {};
 
   for (const step of steps) {
     curStepName = step.name;
@@ -1395,6 +1409,14 @@ function extractScene(slug, stepsSrc, labels, opts = {}) {
       const prep = prepareStepSrc(step.body, sceneConsts, fileArrays);
       body = prep.src;
       consts = prep.consts;
+    }
+    /* opts.unmodeledComps (desktop): scene-local components the extractor
+     * does not model (computed interiors, parametric shapes, compound
+     * glyphs) — EVERY call site is an honest skip so the unmodeled geometry
+     * stays VISIBLE and ratcheted, never silently absent. The phone
+     * compositions pass none (behavior unchanged). */
+    for (const comp of opts.unmodeledComps ?? []) {
+      for (const mm of body.matchAll(new RegExp(`<${comp}\\b`, "g"))) skipIt("local-comp", mm[0]);
     }
 
     /* Lbl text sites (with children) */
@@ -1502,12 +1524,60 @@ function extractScene(slug, stepsSrc, labels, opts = {}) {
         if (el.x == null || el.y == null) { skipIt("glyph-pos"); continue; }
         let box;
         if (model.corner) {
-          const w = el.w ?? 300, h = el.h ?? 170;
+          /* defW/defH: the desktop scene-local cards author their own size
+           * defaults in the component signature (BrowserGlyph w=190 h=130,
+           * Wall w=84 h=170) — a call site without w/h uses THOSE, not the
+           * phone corner defaults. No phone model sets them (behavior
+           * unchanged for the phone compositions). */
+          const w = el.w ?? model.defW ?? 300, h = el.h ?? model.defH ?? 170;
           box = { x1: el.x, x2: el.x + w, y1: el.y, y2: el.y + h };
         } else {
-          box = { x1: el.x - model.hw, x2: el.x + model.hw, y1: el.y - model.hh, y2: el.y + model.hh };
+          /* dx/dy: a desktop glyph whose ink is not centered on the anchor
+           * (the padlock body hangs below the shackle). No phone model sets
+           * them (behavior unchanged). */
+          const dx = model.dx ?? 0, dy = model.dy ?? 0;
+          box = { x1: el.x - model.hw + dx, x2: el.x + model.hw + dx, y1: el.y - model.hh + dy, y2: el.y + model.hh + dy };
         }
-        targets.push({ kind: name, box, desc: `${name}@${el.x},${el.y}` });
+        /* model.container: the CARD class of scene-local glyphs — content
+         * lives INSIDE it by design (the desktop BrowserGlyph, the same
+         * classification the phone MBrowser got: "a CARD — URL bar + body
+         * live inside it by design"). It joins the containment PARENTS,
+         * never the overlap targets — a label inside the card is not a
+         * pair finding. No phone model sets it (behavior unchanged). */
+        if (model.container) {
+          rectBoxes.push({ box, desc: `${name}@${el.x},${el.y}` });
+        } else {
+          targets.push({ kind: name, box, desc: `${name}@${el.x},${el.y}` });
+        }
+        /* labelAt: a desktop scene-local glyph that renders its OWN caption
+         * (SnoopEye draws its label 32 u below the eye; the BrowserGlyph
+         * caption rides below the card) — the caption joins the text
+         * surface so pairs/containment see it, per LOCALE (the same
+         * two-parse pattern the Chip body loop uses). corner+belowPad
+         * positions it relative to the card's BOTTOM edge; a plain dy is
+         * relative to the anchor. No phone model sets it (behavior
+         * unchanged). */
+        const lAt = model.labelAt;
+        if (lAt && attrRaw(mm[1], "label") != null) {
+          const eEn = parseAttrs(mm[1], labels, "en", consts, strict);
+          const eAr = parseAttrs(mm[1], labels, "ar", consts, strict);
+          if (eEn.label == null || eAr.label == null) { skipIt("glyph-label", mm[0]); }
+          else {
+            const ly = model.corner && lAt.belowPad != null
+              ? el.y + (el.h ?? model.defH ?? 0) + lAt.belowPad
+              : el.y + (lAt.dy ?? 0);
+            const lx = model.corner && lAt.belowPad != null
+              ? el.x + (el.w ?? model.defW ?? 0) / 2
+              : el.x + (lAt.dx ?? 0);
+            texts.push({
+              x: lx, y: ly,
+              size: lAt.size, weight: 400, anchor: "middle",
+              textEn: eEn.label, textAr: eAr.label,
+              key: eEn.labelKey ?? null,
+              where: `${name}.label@${el.x},${el.y}`,
+            });
+          }
+        }
       }
     }
     /* ---------- P0b extraction: card/pill rects, raw <text> sites, MRows ---------- */
@@ -1731,7 +1801,22 @@ function extractScene(slug, stepsSrc, labels, opts = {}) {
   return report;
 }
 
-/* ---------- run all scenes ---------- */
+/* ---------- exported machinery (the desktop gate reuses the SAME
+ * extractor — one parsing core, no divergence) ---------- */
+export {
+  extractScene, parseAttrs, resolveChild, attrRaw, makeAttrNum,
+  textBox, physAnchor, textWidthUnits, htmlTextWidthPx, monoWidthPx,
+  stripBlockComments, collectConsts, inlineHelpers, expandMaps, foldTernaries,
+  collectStepConsts, collectArrayDecls, parseArrayLit, evalArith,
+  replaceParamWord, bindElement,
+  TOL, CONTAIN_TOL, MROW_BUDGET, CHIP_PAD, SSR_FLOOR,
+  DEVICE_EXTENTS, LOCAL_GLYPHS, unmodeled, NET,
+};
+
+/* ---------- run all scenes (the MAIN RUN — executes only when this file is
+ * invoked directly, `bun tests/ci/scene-overlap.test.mjs`; the desktop gate
+ * imports the machinery above and does NOT re-run the phone pass) ---------- */
+if (import.meta.main) {
 const reports = [];
 for (const f of stepFiles) {
   const slug = f.replace("-scene-mobile-steps.tsx", "");
@@ -2271,3 +2356,4 @@ if (failed > 0) {
 }
 console.log("scene-overlap: ✓ all pairs clear or explicitly allow-listed (entries carry why+owner); containment: text fits its card/pill");
 process.exit(0);
+} /* end import.meta.main — the machinery above is importable */

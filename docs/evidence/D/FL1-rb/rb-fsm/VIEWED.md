@@ -109,3 +109,17 @@ stage edge) re-verified green digit-for-digit. AR text untouched — one glyph.
 - The 232cbe2c phone-PNG debt the Director allowed to ride this commit was
   already discharged in 2170b582 (12 frames, 390+360 × s2/s3/s4 × ar/en +
   VIEWED-after2 + MD5SUMS-after2) — nothing owed, nothing re-shot.
+evAvoidCmd/evClear/evResume) are INVISIBLE in every still frame — their
+opacity envelope is keyframed [0,1,1,0] and ends at 0 (code 156–166); they
+are ride-transients by design, and under reduce they resolve to that end
+state. The step highlights the still frames carry are the settled auras,
+arrows, detour and rover poses — each checked above. w0b's F6b rows
+measured the docked card's geometry, not chip visibility. (b) The auras
+are radial-gradient halos (marks.tsx Aura), subtle at 360's 0.375 scale —
+read from the 2× PNGs. (c) The caption-variant frames inherit the
+stage-scrolled state (documented sequencing, not a defect). (d) The audit
+json (redock-audit.json) carries per-frame badge/title/caption/card texts,
+rects and scroll bounds — every caption string matches
+src/content/robotics/rb-fsm.ts and the labels file digit-for-digit.
+
+MD5SUMS: after-360-redock/MD5SUMS.txt (18 PNGs). Dev only, never main.

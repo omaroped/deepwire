@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-11-01T16:36:36.518Z",
+  "base": "http://127.0.0.1:3100",
+  "frames": [
+    {
+      "name": "rb-frames-loop-ar-1440.png",
+      "concept": "rb-frames",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-frames?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "مركبة تلف حول حلقة مغلقة حاملة إطارَي القاعدة والكاميرا، والنقطة P ثابتة — أرقام إطار العالم لا تتغير بينما تتغير أرقام إطار المركبة مع كل خطوة",
+      "animateElements": 21,
+      "ok": true
+    },
+    {
+      "name": "rb-frames-loop-ar-390.png",
+      "concept": "rb-frames",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-frames?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "مركبة تلف حول حلقة مغلقة حاملة إطارَي القاعدة والكاميرا، والنقطة P ثابتة — أرقام إطار العالم لا تتغير بينما تتغير أرقام إطار المركبة مع كل خطوة",
+      "animateElements": 21,
+      "ok": true
+    },
+    {
+      "name": "rb-frames-loop-en-1440.png",
+      "concept": "rb-frames",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-frames?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "A rover laps a closed path carrying the base and camera frames; the point P stays fixed — the world frame's numbers never change while the rover frame's change at every step",
+      "animateElements": 21,
+      "ok": true
+    },
+    {
+      "name": "rb-frames-loop-en-390.png",
+      "concept": "rb-frames",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-frames?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "A rover laps a closed path carrying the base and camera frames; the point P stays fixed — the world frame's numbers never change while the rover frame's change at every step",
+      "animateElements": 21,
+      "ok": true
+    }
+  ]
+}

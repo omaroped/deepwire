@@ -34,7 +34,7 @@
 
 import React from "react";
 export { RB_FRAMES_LOOP_LABELS } from "./rb-frames-loop-texts";
-import { Amb, ALbl, AChip, Timed, GlowNode } from "../shared";
+import { Amb, ALbl, AChip, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_FRAMES_LOOP_TEXTS } from "./rb-frames-loop-texts";
 import {
@@ -110,6 +110,17 @@ const roomTicks = [
 ];
 const FLOOR_D = `M ${ROOM_PX.x + TICK} ${ROOM_PX.y + ROOM_PX.h} L ${ROOM_PX.x + ROOM_PX.w - TICK} ${ROOM_PX.y + ROOM_PX.h}`;
 
+/* the two glow pulses, restated on the ONE clock (FL23 loop-one-clock:
+   a GlowNode dur={8}/{6} call would be a second clock — law rows :143/:195).
+   Same circles, same values, same rhythms as GlowNode renders — only the
+   clock changes: each pulse is a keyTimes FRACTION of DUR = 24.
+     P-star   3 pulses per period (one per 8 s beat — the beat accent)
+     base     4 pulses per period (one per 6 s — the riding accent)
+   Pulse seams are value-continuous (each restarts from the value it
+   just ended on); keyTimes strictly monotonic, first 0, last 1. */
+const PULSE_3_KT = "0;.16667;.33333;.5;.66667;.83333;1";
+const PULSE_4_KT = "0;.125;.25;.375;.5;.625;.75;.875;1";
+
 export function RbFramesLoop({ lang }: AmbientSceneProps) {
   const l = lang ?? "ar";
   const L = RB_FRAMES_LOOP_TEXTS[l];
@@ -139,8 +150,19 @@ export function RbFramesLoop({ lang }: AmbientSceneProps) {
         <circle cx={START_PX.x} cy={START_PX.y} r={16} fill="none" stroke={FRAME_COLORS.base} strokeWidth={1.6} strokeDasharray="3 4" opacity={0.9} />
       </Timed>
 
-      {/* the fixed point P — a star that never moves (world amber) */}
-      <GlowNode x={P_PX.x} y={P_PX.y} r={4.5} color={FRAME_COLORS.world} dur={8} />
+      {/* the fixed point P — a star that never moves (world amber);
+          its glow pulses once per beat: 3 pulses per period on the
+          ONE clock (GlowNode's own dur={8} would be a second clock) */}
+      <g>
+        <circle cx={P_PX.x} cy={P_PX.y} r={4.5} fill={FRAME_COLORS.world}>
+          <animate attributeName="r" values="4.5;6.525;4.5;6.525;4.5;6.525;4.5" keyTimes={PULSE_3_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+          <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1" keyTimes={PULSE_3_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+        </circle>
+        <circle cx={P_PX.x} cy={P_PX.y} r={10.8} fill="none" stroke={FRAME_COLORS.world} strokeWidth={1} opacity={0.25}>
+          <animate attributeName="r" values="9;14.4;9;14.4;9;14.4;9" keyTimes={PULSE_3_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+          <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35" keyTimes={PULSE_3_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+        </circle>
+      </g>
       <polygon points={STAR_PTS} fill="var(--card)" stroke={FRAME_COLORS.world} strokeWidth={1.6} strokeLinejoin="round" />
       <ALbl x={P_PX.x + 12} y={P_PX.y - 10} size={11} weight={700} fill={FRAME_COLORS.world} anchor="start">
         P
@@ -192,7 +214,20 @@ export function RbFramesLoop({ lang }: AmbientSceneProps) {
             dur={`${DUR}s`}
             repeatCount="indefinite"
           />
-          <GlowNode x={0} y={0} r={4} color={FRAME_COLORS.base} dur={6} motionMap="base-pulse:rover-lap" />
+          {/* the base glow — 4 pulses per period on the ONE clock
+              (GlowNode's own dur={6} would be a second clock); the
+              motion-map claim rides this carrier g exactly as the
+              helper emitted it */}
+          <g data-motion-map="base-pulse:rover-lap">
+            <circle cx={0} cy={0} r={4} fill={FRAME_COLORS.base}>
+              <animate attributeName="r" values="4;5.8;4;5.8;4;5.8;4;5.8;4" keyTimes={PULSE_4_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+              <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1;.45;1" keyTimes={PULSE_4_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+            </circle>
+            <circle cx={0} cy={0} r={9.6} fill="none" stroke={FRAME_COLORS.base} strokeWidth={1} opacity={0.25}>
+              <animate attributeName="r" values="8;12.8;8;12.8;8;12.8;8;12.8;8" keyTimes={PULSE_4_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+              <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35;0;.35" keyTimes={PULSE_4_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+            </circle>
+          </g>
           <MobileRobotGlyph pose={{ x: 0, y: 0, th: 0 }} view={ROVER_VIEW} />
           {/* the BASE frame rides at the rover's origin */}
           <AxisTriad x={0} y={0} len={13} identity="base" />

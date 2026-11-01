@@ -3,6 +3,14 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T1810Z — w8b: FL23 loop-one-clock concept 2/7 — rb-frames 2 rows → 0 (IM 17:22 pick; law rows first; rb-see-think-act / rb-kinematics untouched per order)
+
+- **The rows** (law's own output): :143 GlowNode dur={8} (P-star pulse) · :195 GlowNode dur={6} (base pulse riding the rover) — two pulse sites on private clocks inside the law-locked DUR = 24.
+- **The fix** (ONE file, rhythms preserved exactly): both pulses restated as keyTimes FRACTIONS of the one period — P star **3 pulses/period** (one per 8 s beat, 7-point keyTimes), base **4 pulses/period** (one per 6 s, 9-point keyTimes), same circles/values GlowNode renders, seams value-continuous, keyTimes strictly monotonic; the S300 motion-map claim `base-pulse:rover-lap` rides the replacement's carrier `<g>` (census keeps its claim). No threshold touched; the law file untouched.
+- **VERIFY**: "✓ rb-frames: one period (24) covers 16 clock site(s) across 3 file(s)" (was 10 + 2 rows); tests/ci/rb-frames.test.mjs EXIT 0 (279 assertions — DUR/manifest lockstep, seam, mapping all intact); lint 0 errors; tsc 0; SMIL parity 21 = 21 per cell.
+- **Evidence**: docs/evidence/D/D14/one-clock/rb-frames-r1/ — 4 before + 4 after PNGs ({ar,en}×{1440,390}, ?mode=loop), all 4 after-frames opened at 100 % and read against their captions into VIEWED.md (composition pixel-equal to before — re-timed, not re-drawn; the riding chip's AR bidi is byte-identical to before, untouched this round); manifests + MD5SUMS 4+4 + law before/after outputs. Dev-server provenance disclosed (single-session shots; the sandbox OOM-reaps long-lived dev servers).
+- Law stays UNWIRED: 9 rows remain across the other 5 loops (rb-see-think-act, rb-kinematics, rb-vision, rb-ai, rb-safety). Next pick awaits the Director; per IM 17:22 those two excluded lanes stand.
+
 ## 2026-11-01T1735Z — w8b: rb-ros PARTIAL closed — AR topic tokens isolated LTR (slash leads again), EN 390 chip cleared off the /driver drop line (Director 16:30 + IM 17:22; w8b in subject per order)
 
 - **Defect 1 (mine, owned)**: my r1 eye-read missed the bidi flip it reported as clean — textDir sees Arabic → RTL paragraph → the topic token's leading slash (a neutral at the paragraph edge) flipped to the trailing side: «image/ · ٣٠ هرتز». Fix per the ordered mechanism: LRI…PDI (`\u2066…\u2069`) isolates each topic token LTR inside the label (rb-ros-loop.tsx only; zero-width in EN, segment order unchanged in AR — only the slash returns to the leading side). r2 AR frames read: «/image · ٣٠ هرتز», «/cmd_vel · ٢٠ هرتز» — slash leads.

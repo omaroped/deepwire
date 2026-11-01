@@ -1,0 +1,4 @@
+45eded539b7c05a76dc648956dab2198  rb-frames-loop-ar-1440.png
+1c262ee074e7d05087e3e21bab171b70  rb-frames-loop-ar-390.png
+b4c9a4b2cc693a2e1bc360485ae08275  rb-frames-loop-en-1440.png
+749700f4fd328208134324a2b20fcb69  rb-frames-loop-en-390.png

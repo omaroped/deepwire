@@ -111,3 +111,21 @@ after-r4/ (the fix frames; all 20 matrix frames present, these five read frame-b
 - dock-round4-python-py-loops-ar-390.png: py-loops AR 390 — python's portrait composition
   (for-line, item pill, basket arc) renders inside the shorter frame; narration title + 5 lines
   clear of the launchers; footer hint below the band; Play clear.
+
+## dock-chip after-frames (w7c fix round, Director IM 11:25) — law-green from pushed df469a56
+
+Caption for all 20 frames: at rest the lifted BETA pill band holds NO chip — the
+minutes / level / deepwire:// meta strip waits below the fold (mt-[15rem] after the
+lesson row), the pill and the tutor FAB float over empty background, the dock and
+its progress strips are unobstructed. Every frame was opened and read; every one
+matches its caption:
+- dock-fc-networking-router-switch-{ar,en}-{390,360}.png — the ORDERS 08:18 defect
+  site; the 'Intermediate'/'متوسط' chip is not on the first screen in any of the 4
+  (en-360 mirrors the historical overlap evidence — now clean).
+- dock-fc-networking-vpn-{ar,en}-{390,360}.png — vpn@s4; DWG NET-15 plate + narration
+  clear of the band in all 4.
+- dock-fc-networking-packets-{ar,en}-{390,360}.png — packets; NET-05 plate clear, all 4.
+- dock-fc-python-py-loops-{ar,en}-{390,360}.png — py-loops portrait composition + LTR
+  code island clear, all 4.
+- dock-fc-robotics-rb-pid-{ar,en}-{390,360}.png — rb-pid ring scene clear, all 4.
+Measured backdrop: law-green.txt (0 failing rows) + after/rows.json (empty row set).

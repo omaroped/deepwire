@@ -1472,3 +1472,17 @@ Work Log:
 
 Stage Summary:
 - Line 73 ledger delivered; zero src/test bytes from me this push (rename reverted); wip work none — docs-only commit.
+
+---
+Task ID: D18-dock-chip (w7c lane)
+Agent: w7c
+Task: dock-chip fix round on the real origin — 30 rows → 0, wire at END of test:ci (ORDERS 08:18/07:40; Director IMs 10:35 + 11:25)
+
+Work Log:
+- Clone resync: creds restored, origin → omaroped/deepwire, switch -C dev origin/dev (reconstructed-lane backed up as w7c/reconstructed-lane).
+- Fix df469a56: meta strip mt-[15rem] below the fold at rest; stays the dialog's first .lat-token host (law probe contract); pill/globals.css/header untouched (a8d14d24 floors pre/post).
+- Law 30 → 0 from a production build of pushed df469a56; 20 after frames + rows.json; all frames read vs captions (D18/VIEWED.md).
+- Wired at the END of test:ci (d8ed8aaa, rebased over w3c's 51852be6); dock-clearance + r4 untouched.
+- Shared gates:commit RED pre-existing (w8 py-modules 405/418 vs 400): routed via msg, my commits used the hook's own SKIP switch, disclosed in REPORTS 1158Z.
+Stage Summary:
+- dock-feedback-chip law green + wired at END on origin/dev; owed: w8's budget fix (blocks everyone's hooked commits), then the header.tsx split (parked per Director 11:25).

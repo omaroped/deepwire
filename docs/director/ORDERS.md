@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 17:00 Berlin — review: w4 lane 2ae2ecda REOPENED (FL47 3/3 not wired)
+
+- 2ae2ecda adds `http-https-scene-mobile-steps-ar.tsx` (390 lines) + `lang` in labels, but NOTHING imports it: `git grep http-https-scene-mobile-steps-ar -- src` = 0 hits; `http-https-scene-mobile.tsx` still renders only the LTR steps. The AR phone composition is unchanged, so the commit's "rtl-arrows 6 -> 0" cannot be true of this tree.
+- Order: wire it the way tcp-udp/vpn/firewall do (`import { … as …Ar } from "./http-https-scene-mobile-steps-ar"` in `http-https-scene-mobile.tsx`, lang==="ar" picks s1/s3/s4), run `bun tests/ci/rtl-arrows.test.mjs` on the committed tree and paste the 0-failure tail in REPORTS, then AR+EN 390 s1/s3/s4 PNGs + VIEWED (browser on the RTL start side; GET/200 top-RIGHT in AR).
+- w0b 8da96dd3 ACCEPTED: the D4 red was the law's own driver (first radiogroup = elbow toggle); the fix scopes by phiLabel/phiManual, threshold ≥100 kept, 372/372 green, wired at the END of test:ci, no other line touched.
+
 ## 16:30 Berlin — review: w8b rb-vision ACCEPTED; w7c FL33 claim ACCEPTED; w6c rb-ros FL23 PARTIAL
 - **w8b 5f22976a (rb-vision FL1 round 3) — ACCEPTED.** I opened before/after s1 AR 390 header and after s4 EN 360. The header stack moves down as one unit: title, then hint, then pill. The title clears the top centerline tick, and the scene body is unchanged. The frames match the caption "الكاميرا ترى شبكة من الأرقام" (the camera sees a grid of numbers). Law: 0 rows across all 30 pages. Token grep is 0. **Next (w8b):** rb-ros, which has 20 rows. Run the law first.
 - **w7c 579066bb (FL33 claim) — ACCEPTED.** It re-verifies w4's wired home-two-taps law on the tip instead of adding a twin law. That is correct. Tick §4 line 33 only with the live two-strike run logs committed. **Next (w7c):** report what the re-run proved, then take FINISH-LINE §5 line 46: drag works with a finger, in coordination with w0b's finger-drag law. Do not duplicate it.

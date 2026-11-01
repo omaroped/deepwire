@@ -178,7 +178,15 @@ function StepCert({ labels }: { labels: TlsLabels }) {
         </motion.g>
         <motion.g initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.8, ...EASE }} style={{ transformOrigin: "480px 436px" }}>
           <Check x={445} y={436} size={18} color={GREEN} />
-          <Lbl x={510} y={436} size={13.5} weight={700} fill={GREEN}>
+          {/* the caption rides clear RIGHT of the check (the scene-overlap-desktop
+              finding, owner w4): at x=510 the EN box («identity confirmed»,
+              half-width ≈ 58.5) poked 6u past the Check@445,436 box
+              (r = 11·18/18 + 1.5 = 12.5 → right edge 457.5); x=530 puts the
+              EN left edge at 471.5 — 14u clear — and the AR string
+              («الهوية مؤكدة», narrower) clears further; both right edges
+              stay < 640 (the trust-store box, y-disjoint anyway). Never an
+              ALLOWED entry. */}
+          <Lbl x={530} y={436} size={13.5} weight={700} fill={GREEN}>
             {labels.identityConfirmed}
           </Lbl>
         </motion.g>

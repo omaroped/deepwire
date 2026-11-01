@@ -256,8 +256,25 @@ if (process.env.SCENE_OVERLAP_DESKTOP_VERBOSE) {
   ok(`selftest (green-after): the live http-https StepMethods holds ZERO findings in both locales (this fix holds)`, ["en", "ar"].every((loc) => !hh.findings.some((fd) => fd.step === "StepMethods" && fd.locale === loc)));
   const sb = reports.find((r) => r.slug === "subnetting");
   ok(`selftest (live pin): subnetting StepMath EN «mathNote» × Check@640,304 (owner w2b)`, sb.findings.some((fd) => fd.step === "StepMath" && fd.locale === "en" && fd.text === "L:mathNote" && fd.target === "Check@640,304"));
+  /* 1c. tls — the w4 finding is FIXED in this commit (the caption rides
+   * x=530, clear of the check). The live pin died with the fix; the
+   * red-before proof is the fixture patching the rejected geometry
+   * (x=510) back onto the live source: the detector MUST fire EN (the
+   * AR string is narrower — the precision line below keeps guarding
+   * that), while the LIVE scene holds zero in both locales. */
   const tl = reports.find((r) => r.slug === "tls");
-  ok(`selftest (live pin): tls StepCert EN «identityConfirmed» × Check@445,436 (owner w4)`, tl.findings.some((fd) => fd.step === "StepCert" && fd.locale === "en" && fd.text === "L:identityConfirmed" && fd.target === "Check@445,436"));
+  const tlSrc = fs.readFileSync(path.join(NET, "tls-scene.tsx"), "utf8");
+  const tlStaleSrc = tlSrc.replace(
+    '<Lbl x={530} y={436} size={13.5} weight={700} fill={GREEN}>',
+    '<Lbl x={510} y={436} size={13.5} weight={700} fill={GREEN}>',
+  );
+  ok(`selftest (fixture): the rejected-geometry patch applied (caption x 530 → 510 — the retired live-pin geometry)`, tlStaleSrc !== tlSrc && tlStaleSrc.includes('<Lbl x={510} y={436} size={13.5} weight={700} fill={GREEN}>'));
+  const tlLabels = (await import(path.join(NET, "tls-labels.ts"))).TLS_SCENE_LABELS;
+  const tlStale = extractScene("tls", tlStaleSrc.replace(/\blabels\./g, "L."), tlLabels, {
+    strict: true, stepRe: STEP_RE, stepFilter: isStepName, locals: DESKTOP_LOCALS.tls ?? {},
+  });
+  ok(`selftest (red-before): the w4 StepCert finding fires EN on the rejected geometry — «identityConfirmed» × Check@445,436 (exact rects)`, tlStale.findings.some((fd) => fd.step === "StepCert" && fd.locale === "en" && fd.text === "L:identityConfirmed" && fd.target === "Check@445,436"));
+  ok(`selftest (green-after): the live tls StepCert holds ZERO findings in both locales (this fix holds)`, ["en", "ar"].every((loc) => !tl.findings.some((fd) => fd.step === "StepCert" && fd.locale === loc)));
 
   /* 2. RED-BEFORE FIXTURES — the three w3b findings are FIXED on dev
    * (15d5d952 the StepRules verdict check 640 → 750, ORDERS 04:20 item 3;

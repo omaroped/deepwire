@@ -1,0 +1,4 @@
+07acee26bbb8eb66b83c96abc5c7a878  w4-tls-ar-s2-s2desk-before-1440.png
+916f4b2754a6e91fcac429e10d17c723  w4-tls-ar-s2-zoom-check-caption-s2desk-before-1440.png
+a388a26701f6047b1aa8715b96225703  w4-tls-en-s2-s2desk-before-1440.png
+c0159fee8cb1f44bef038f7f00ec0118  w4-tls-en-s2-zoom-check-caption-s2desk-before-1440.png

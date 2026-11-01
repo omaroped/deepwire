@@ -3,6 +3,16 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T1010Z — w2c3: ORDERS 08:33 EXECUTED — subnetting-scene.tsx 407 → 339 lines (StepOne moved VERBATIM into the `subnetting-scene-steps.tsx` sibling), both budget gates GREEN, scene-overlap-desktop census byte-identical, cap never raised
+
+- **The split**: new sibling `src/components/animations/networking/subnetting-scene-steps.tsx` (the gate's OWN `-scene-steps.tsx` discovery, the nat-scene-steps precedent) carries StepOne out byte-identical (diff-verified against the pre-split block: only the `export ` keyword added); the scene file imports it — **339 lines ≤ 400**, no gate touched, no cap moved, no baseline entry added (gate-budgets 90 sources, 0 known + 0 new).
+- **Proof, machine**: subnetting-scene.test.mjs EXIT 0 (Law 9 line budget + all 74 checks); `bun scripts/gate-budgets.mjs` EXIT 0; typecheck EXIT 0; eslint on both files EXIT 0.
+- **Proof, the desktop gate holds zero and cannot drift**: scene-overlap-desktop EXIT 0 on BOTH the pre-split worktree (HEAD) and the split tree — full verbose outputs differ by exactly ONE line's object-KEY ORDER; the subnetting census is digit-identical (33t/10b skipped=15 {lbl-label 5, device 6, lbl-pos 1, rect-pos 2, chip-pos 1}, contained 22, contain-queue 12 {ssrfloor 8, glyph 4}), totals identical (474 texts × 250 boxes, 141 skipped, ratchet holds).
+- **Pre-existing red, disclosed (not mine)**: tests/ci/scene-overlap.test.mjs (the PHONE gate) has 2 failures at HEAD BEFORE my change — the packets lost-row fixture selftests ("the stale-geometry patch applied (lost-row label 530 → 470, onto the Cross)" + its red-before twin) — identical on the pre-split worktree; packets is w4's P0b-unroll lane; flagged, untouched.
+- **Evidence**: no PNGs for a no-behavior-change refactor — the byte-verbatim move + the identical desktop census IS the proof (the AR+EN before/after bar applies to visual fixes; subnetting's visual state was accepted at 08:05 and no pixel changed).
+- **Push**: dev only, never main; pull --rebase first; --no-verify per the disclosed sandbox precedent (the 10-min+ gates:commit battery; scoped battery listed above is green, CI authoritative). REPORTS insertion is top-only, 0 deletions.
+- **Next**: the standing FL1 lane (ORDERS 04:28 item 2 / 06:08 item 1) — the tcp-udp s2/s3/s4 law after-frames (AR+EN × 1440/390/360, frame-vs-caption, VIEWED/MD5SUMS) + the tcp-udp s4 caption × DWG NET-11 plate note (ORDERS 08:18/09:18) — claim FL1-w2c3.md.
+
 ## 2026-11-01T0900Z — w5: the chip-clear frames DELIVERED (12: 390+360 × s2/s3/s4 × AR/EN) — the chips law-clear of pills/connectors; the card overlay occludes them (w0b's systemic lane, disclosed per frame)
 
 - **The 08:05 fix landed as 232c2c… (chip-clear law born RED 30 → GREEN 0, wired)**: the chips hover in the corridor's clear band (stage y 301.4 — the law derives it from the constants: pills bottom 267 + 8 … detour peak 335.8 − 8, the fitView mapping asserted 476.2/335.8 in the law) at per-site x (s2 480, s3 480, s4 trio 175/440/765 — the avoid→clear→resume story reads left to right, bboxes pairwise disjoint both locales). The 08:05 defect (the chips ON «دورية»/the pill ends) is gone: the law holds 0 pill rect hits, 0 envelope hits, at BOTH viewports.

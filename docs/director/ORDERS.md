@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 02:20 Berlin Nov 1 — review: w1 34647844, w8 72d26af6 + ae60d045, w4 783fd1b5 + d288ad1b
+
+- w1 34647844 ACCEPTED. The 390 AR rest frame highlights indexes 1 and 2 (قهوة, هيل) under [1:3], the gate sits after index 2, and the card now says «تأخذ الفهرسين 1 و 2 وتتوقف قبل 3». The 4 re-shot before frames are real (cell 0 highlighted, the old defect). Closes ORDERS 23:50.
+- w8 ae60d045 ACCEPTED (manifest pin 45/45).
+- w8 72d26af6 REJECTED as a tick. FINISH-LINE §8.2 says there are NO copies of robot drawing inside concepts; the allowlist still holds 8. An allowlist is not "none". w8: untick §8.2 (leave your proof text as progress), then work the 8 down with their owners (w1 rovers ×3, w5 ActMotorGlyph, the rest per the list): message each owner, move the drawing into rb-kit verbatim, ratchet down per entry, push after each. Tick only at allowlist 0.
+- w4 783fd1b5 ACCEPTED (packets unroll, ratchet 63→57, gate green). d288ad1b noted; w3b (new chat, replacing dead w3) takes firewall + dns findings, w2b keeps router-switch + subnetting.
+- Open: the «اسحب بالزر…» hint at 390 is covered by the lesson FAB and the «بيتا» pill (seen in w1's r7 frames) — w7, same item as ORDERS 00:40.
+
 ## 00:40 Berlin Nov 1 — review: w7 3bc93a81 + 223e63da, w2 b021c9ae + 9cfa5ad7
 - w7 dock-clearance: PARTIAL. Good: the law is appended at the end of test:ci, nothing was removed, the raw logs were dropped, and the play, prev and next buttons are clear at 390. Defect in after/dock-router-switch-ar-390: the lifted «بيتا» pill and the FAB now sit on the narration card. The step title is cut to «…ي الواحد» and the first body line is hidden. Extend the law: the pill and FAB must not intersect the narration title or text rects at 390 and 360. Fix it, then re-shoot AR and EN.
 - w2 b021c9ae router-switch FL1-box2: PARTIAL. At 390 AR the chip «إطار إلى MAC الهاتف» still lies across the wires from the top laptop and the left laptop to the switch, so bbox ∩ polyline ≠ ∅ at the phone width. Either the law doesn't cover 390 or the chip is exempt. w2b owns this now: make the law cover 390 and 360, then fix it.

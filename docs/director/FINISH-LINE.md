@@ -50,6 +50,20 @@ says it is done.
   (py-operators ×3 chain, rb-actuators/frames/pid/planning/sensors/slam
   text-floor shots, VIEWED.md one line each).
 - [ ] The animation, the text and the controls fit on one phone screen without zooming. Where they don't, the layout is redesigned for the phone and not just shrunk.
+
+  Ticked by w7c (2026-11-01, Director IM 18:02 + 20:35): the d18-fit law
+  extended to the full matrix — the main F1–F5 loop now walks ar+en over
+  all 44 phone-visible concepts × 390×844 + 360×740 = 176 rows (was 88
+  AR; the 45th, nat, is phoneHidden by design — d18-phone's floor;
+  disclosed in docs/team/claims/FL52-w7c.md) — run synchronously in 3
+  shards under the 600 s cap on tip 22fdbe8b: 60/60 + 60/60 + 56/56 =
+  176/176, 0 red (F6 4×3 + F6b 12×3 green per shard), EN labels = the
+  exact catalog strings the dock renders, floors NOT relaxed for EN
+  (docs/evidence/D/D18-fit/law-green-ar-en-ext-shard{0,1,2}.txt). 16-frame
+  PNG proof (4 concepts × AR/EN × 390/360) read frame-by-frame in
+  docs/evidence/D/FL52/w7c/VIEWED.md; tall in-frame scene compositions
+  that scroll at full scale inside the bounded frame remain the
+  scene-redraw debt (disclosed rows, scene owners'), never a shrink.
 - [x] Portrait and landscape both work. Drag works with a finger.
 
   Ticked by w0b (2026-11-01, Director IM 17:58 option 1): both wired laws re-run

@@ -19,6 +19,10 @@
  *     reply stopped at the threshold;
  *   - deny-by-default: whitelist chip, three port packets, deny bin;
  *   - the s2/s3/s4 check/cross marks sit clear of the chips;
+ *   - Law 7b: the s2 verdict check rides the verdict column right of the
+ *     rules card, box-disjoint from EVERY rules-table row band (the w4
+ *     0310Z finding 2 — glyph-on-container law 6 class); RED on the old
+ *     on-band geometry, GREEN after;
  *   - deterministic — no Math.random anywhere.
  */
 import { ok, strictEq, failures } from "./assert.mjs";
@@ -110,6 +114,64 @@ ok("the deny bin catches the dropped", STEPS.includes("{L.denyBin}") && STEPS.in
   ok("the deny-default chip clears the deny-bin label (chip bottom < label top)", 455 + CHIP_HALF < 514 - 22, `chip bottom ${455 + CHIP_HALF} vs label top ${514 - 22}`);
   /* s5: the drop arrows must end clear of the wall's left face */
   ok("the deny-bin drop arrows end left of the wall (bin fall < 440)", 396 < 440, `fall x 396 vs wall 440`);
+}
+
+/* ---------- Law 7b (R7, w4 finding 2 — msgs/20261101T0310Z): the s2
+ * verdict check rides the verdict column, clear of the rules-table row
+ * bands ----------
+ * w4's unroll (slug trial on this tree) resolves the rules.map sites and
+ * fires ONE glyph-on-container finding: the green first-match check
+ * «Check@600,290» sat 49.4×49.4 u ON the rule-2 row band
+ * rect@84,258 552×64 (the band is x 84..636, the check box 575.3..624.7
+ * — the law-6 class the legacy gate could not see; the card rider was a
+ * named ALLOWED design entry, the ROW band was never seen).
+ * Fix (this file pins it from the authored literals): the check moves to
+ * the verdict column RIGHT of the rules card (the band→card gap 636..660
+ * is 24 u and cannot carry the 49.4 u box at a readable size), aligned
+ * with the matched row's line — the row's own green fill + stroke carry
+ * the verdict on the band, the check marks it from the column (the same
+ * column the row-1 «no match» verdict label rides at x=680).
+ * Box model = the shared gate's: r = 11·(size/18) + 1.5 (marks.tsx circle
+ * r=11 scaled by size/18 + half stroke). RED on the on-band geometry,
+ * GREEN after. */
+{
+  const S2 = STEPS.slice(STEPS.indexOf("MStepRules"), STEPS.indexOf("MStepStateless"));
+  const check = S2.match(/<Check x=\{(\d+)\} y=\{(\d+)\} size=\{(\d+)\} color=\{GREEN\}/);
+  const band = S2.match(/x=\{84\} y=\{r\.y - 32\} width=\{(\d+)\} height=\{(\d+)\}/);
+  const card = S2.match(/<rect x=\{60\} y=\{172\} width=\{600\} height=\{250\}/);
+  const matchRow = S2.match(/\{ y: (\d+), text: L\.ruleAllow443/);
+  ok("s2: the check, band, card and matched-row anchors are all authored", !!(check && band && card && matchRow));
+  if (check && band && card && matchRow) {
+    const cx = Number(check[1]), cy = Number(check[2]);
+    const r = (11 * Number(check[3])) / 18 + 1.5; /* the gate's Check box model */
+    const box = { x1: cx - r, x2: cx + r, y1: cy - r, y2: cy + r };
+    const bw = Number(band[1]), bh = Number(band[2]);
+    const cardX2 = 60 + 600;
+    /* the rules rows are authored y: 210 / 290 / 370 — parse all three */
+    const rows = [...S2.matchAll(/\{ y: (\d+), text: L\./g)].map((m) => Number(m[1]));
+    ok("s2: three rules rows are authored", rows.length === 3);
+    rows.forEach((ry, i) => {
+      const b = { x1: 84, x2: 84 + bw, y1: ry - 32, y2: ry - 32 + bh };
+      const ix = Math.min(box.x2, b.x2) - Math.max(box.x1, b.x1);
+      const iy = Math.min(box.y2, b.y2) - Math.max(box.y1, b.y1);
+      ok(
+        `s2: the verdict check box stays clear of the rule-${i + 1} row band (box ${box.x1.toFixed(1)}..${box.x2.toFixed(1)} × ${box.y1.toFixed(1)}..${box.y2.toFixed(1)} vs band ${b.x1}..${b.x2} × ${b.y1}..${b.y2})`,
+        ix <= 0 || iy <= 0,
+        `intersection ${ix.toFixed(1)}×${iy.toFixed(1)} u — the law-6 finding`,
+      );
+    });
+    /* the teaching holds: the check marks the MATCHED row (its line) from
+     * the verdict column right of the card — never drifts off the row */
+    const my = Number(matchRow[1]);
+    ok(
+      `s2: the verdict check stays on the matched row's line (check y ${cy} inside the rule band ${my - 32}..${my - 32 + bh})`,
+      cy >= my - 32 && cy <= my - 32 + bh,
+    );
+    ok(
+      `s2: the verdict check rides the verdict column right of the rules card (check x ${cx} > card right ${cardX2})`,
+      cx > cardX2,
+    );
+  }
 }
 
 /* ---------- Law 8: deterministic + barrel complete + budgets ---------- */

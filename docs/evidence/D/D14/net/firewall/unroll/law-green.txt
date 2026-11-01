@@ -1,0 +1,69 @@
+✓ the scene switches to the phone composition below 640 px
+✓ the scene renders MFirewallStage when narrow
+✓ the barrel carries the DWG tag
+✓ five mobile steps exist
+✓ the steps author 26 sized text sites
+✓ text 0 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 1 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 2 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 3 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 4 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 5 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 6 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 7 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 8 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 9 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 10 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 11 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 12 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 13 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 14 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 15 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 16 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 17 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 18 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 19 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 20 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 21 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 22 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 23 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 24 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 25 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ the wall keeps its gate arch (the only opening)
+✓ the funnel wires end at the arch (y 418..432)
+✓ the firewall label rides the wall
+✓ the internal network and the internet ride their sides
+✓ the two real rules ride the card in order
+✓ rule 2 is the highlighted match
+✓ the evaluation arrow walks down and stops at rule 2
+✓ no-match, first-match and passes all ride the step
+✓ the stateless reply stops at the wall (cross on the wall face)
+✓ the connection table rides the gate
+✓ the matching reply passes (green check at the wall)
+✓ the fake reply is stopped at the threshold
+✓ the whitelist chip rides the gate
+✓ three real port packets ride the step
+✓ the deny bin catches the dropped
+✓ the first-match caption clears the passes chip (caption right < chip left)
+✓ the reply-blocked chip clears the stop cross (chip left > cross right)
+✓ the s4 table card is authored (y, h)
+✓ the s4 rule band carries the ~593 u connRow line with ≥ 8 u per side
+✓ the s4 connRow label sits inside the rule band
+✓ the s4 rule band sits inside the table card
+✓ the conn-matched verdict clears the ledger above and the wall below (y-disjoint)
+✓ the conn-matched verdict clears the green check (y-disjoint)
+✓ the s5 whitelist chip carries the ~450 u AR label + 22 u contract
+✓ the whitelist chip clears the :443 check (chip bottom < check top)
+✓ the deny-default chip clears the deny-bin label (chip bottom < label top)
+✓ the deny-bin drop arrows end left of the wall (bin fall < 440)
+✓ s2: the check, band, card and matched-row anchors are all authored
+✓ s2: three rules rows are authored
+✓ s2: the verdict check box stays clear of the rule-1 row band (box 665.3..714.7 × 265.3..314.7 vs band 84..636 × 178..242)
+✓ s2: the verdict check box stays clear of the rule-2 row band (box 665.3..714.7 × 265.3..314.7 vs band 84..636 × 258..322)
+✓ s2: the verdict check box stays clear of the rule-3 row band (box 665.3..714.7 × 265.3..314.7 vs band 84..636 × 338..402)
+✓ s2: the verdict check stays on the matched row's line (check y 290 inside the rule band 258..322)
+✓ s2: the verdict check rides the verdict column right of the rules card (check x 690 > card right 660)
+✓ no Math.random anywhere in the mobile steps
+✓ the barrel re-exports every step the scene wires
+✓ the desktop scene stays within its 400-line budget
+✓ no mobile-steps line exceeds 160 chars (readable headers law)

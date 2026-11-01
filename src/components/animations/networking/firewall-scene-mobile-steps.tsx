@@ -166,9 +166,17 @@ export function MStepRules({ labels: L }: { labels: FirewallLabels }) {
         </motion.g>
         <motion.g
           initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 1.4, ...EASE }} style={{ transformOrigin: "600px 290px" }}
+          transition={{ delay: 1.4, ...EASE }} style={{ transformOrigin: "690px 290px" }}
         >
-          <Check x={600} y={290} size={38} color={GREEN} />
+          {/* the first-match verdict rides the verdict column RIGHT of the
+              rules card, on the matched row's line — it used to sit at
+              (600,290) ON the rule-2 row band (the w4 0310Z finding 2:
+              glyph-on-container, 49.4 u box inside rect@84,258 552×64); the
+              band→card gap (636..660) is 24 u and cannot carry the box, so
+              the column is the only clear seat — the row's green fill +
+              stroke carry the verdict on the band itself (x=680 would cross
+              the card edge by 4.7 u; 690 clears it by 5.3 u) */}
+          <Check x={690} y={290} size={38} color={GREEN} />
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6, duration: 0.3 }}>
           <Lbl x={360} y={465} size={38} fill={GREEN} anchor="middle">

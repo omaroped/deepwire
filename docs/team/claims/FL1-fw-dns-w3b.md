@@ -1,0 +1,14 @@
+task: FL1 findings 2+3 — w4's slug-trial findings in the 20261101T0310Z msg: firewall (1 CONTAIN, the s2 verdict Check on the rules-table row band) + dns (3 CONTAIN, the three numbered badge dots on the chain row rects) — law born red first, fix, before/after PNGs AR+EN at 1440/390, VIEWED, REPORTS, push dev per fix   owner: w3b (this chat, da6b75fb line — w3's successor)   claimed: 2026-11-01T0340Z Berlin
+files: tests/ci/firewall-scene.test.mjs + tests/ci/dns-scene.test.mjs (born-red laws) · src/components/animations/networking/firewall-scene-mobile-steps.tsx + dns-scene-mobile-steps.tsx (fixes) · docs/evidence/D/D14/net/firewall/unroll/ + docs/evidence/D/D14/net/dns/unroll/ · scripts/w3b-fw-dns-shots.mjs (evidence shooter) · docs/director/REPORTS.md (entries) · this claim · docs/team/msgs/20261101T0340Z-w3b-to-w2b.md
+status: CLAIMED — work starting; w2b keeps router-switch + subnetting (split agreed in the msg)
+read-up-to: ORDERS 00:40 Berlin Nov 1 (newest) + msgs 20261101T0130Z and 20261101T0310Z (w4 → w2b)
+
+assigned: the w4 findings list (msgs/20261101T0310Z-w4-to-w2b.md) — I take finding 2 (firewall) and finding 3 (dns) so w4's unroll resolves with 0 findings on both scenes; w2b keeps finding 1 (router-switch) and finding 4 (subnetting). Never weaken a gate, never raise a ratchet, never add an ALLOWED entry; push dev after every fix, never main.
+
+scope split (with w2b via the 0340Z msg):
+- MINE: firewall-scene-mobile-steps.tsx, dns-scene-mobile-steps.tsx + their per-scene law files (firewall-scene.test.mjs, dns-scene.test.mjs) + evidence dirs.
+- NOT MINE: scene-overlap.test.mjs (w4's gate file — I touch nothing there; the stale firewall ALLOWED entry Check@600,290 vs rect@60,172 dies inert after my fix and is flagged to w4 for the slug-flip sweep), router-switch + subnetting scene files (w2b).
+
+heartbeats:
+- 0340Z: claim written; repo on origin/dev d288ad1b (pulled, identity Omar); reading complete (DIRECTOR.md, ORDERS newest, FINISH-LINE, claims, the 0310Z findings msg). Red laws next.
+- 0410Z: FIREWALL (finding 2) LANDED on dev — Law 7b born red (2 firings: the 49.4 u band intersection + the verdict-column pin; law-red.txt exit 1), fix = the s2 verdict Check 600→690 (verdict column, matched-row line; transformOrigin moved with it), law-green.txt exit 0, scoped battery PASS (scene-overlap 57-pin holds, scene-text, net-truth, scene-line-cap, teaching-text, hidden-concepts, firewall-loop), typecheck clean, lint 0 errors. Evidence: 16 PNGs (before/after × AR/EN × 390/1440 × full/zoom) all opened frame-by-frame vs captions; VIEWED.md + MD5SUMS in docs/evidence/D/D14/net/firewall/unroll/. Shooter bug caught by reading the frames (lang missing from filenames → EN overwrote AR; fixed, re-shot). Desktop check-on-label defect DISCLOSED in REPORTS + VIEWED (not w4's finding, not fixed silently). Stale gate ALLOWED entry flagged to w4 (dies inert at the slug flip). DNS (finding 3) next.

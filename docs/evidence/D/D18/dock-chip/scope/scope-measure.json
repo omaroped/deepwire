@@ -1,0 +1,129 @@
+{
+ "bad": 0,
+ "rows": [
+  {
+   "case": "1440-ar",
+   "ok": true,
+   "checks": [
+    [
+     "at-rest",
+     true
+    ],
+    [
+     "strip-renders",
+     true
+    ],
+    [
+     "no-15rem-band",
+     true
+    ]
+   ],
+   "m": {
+    "atRest": true,
+    "vw": 1440,
+    "vh": 900,
+    "stripTop": 1118,
+    "stripBottom": 1148,
+    "rowBottom": 1118,
+    "gapRowToStrip": 0,
+    "pillTop": 832,
+    "pillBottom": 880,
+    "stripBelowFold": true
+   },
+   "shot": "docs/evidence/D/D18/dock-chip/scope/scope-1440-ar-router-switch.png"
+  },
+  {
+   "case": "1440-en",
+   "ok": true,
+   "checks": [
+    [
+     "at-rest",
+     true
+    ],
+    [
+     "strip-renders",
+     true
+    ],
+    [
+     "no-15rem-band",
+     true
+    ]
+   ],
+   "m": {
+    "atRest": true,
+    "vw": 1440,
+    "vh": 900,
+    "stripTop": 1202,
+    "stripBottom": 1232,
+    "rowBottom": 1202,
+    "gapRowToStrip": 0,
+    "pillTop": 832,
+    "pillBottom": 880,
+    "stripBelowFold": true
+   },
+   "shot": "docs/evidence/D/D18/dock-chip/scope/scope-1440-en-router-switch.png"
+  },
+  {
+   "case": "390-ar",
+   "ok": true,
+   "checks": [
+    [
+     "at-rest",
+     true
+    ],
+    [
+     "strip-renders",
+     true
+    ],
+    [
+     "strip-below-fold",
+     true
+    ]
+   ],
+   "m": {
+    "atRest": true,
+    "vw": 390,
+    "vh": 844,
+    "stripTop": 882,
+    "stripBottom": 952,
+    "rowBottom": 642,
+    "gapRowToStrip": 240,
+    "pillTop": 656,
+    "pillBottom": 704,
+    "stripBelowFold": true
+   },
+   "shot": "docs/evidence/D/D18/dock-chip/scope/scope-390-ar-router-switch.png"
+  },
+  {
+   "case": "390-en",
+   "ok": true,
+   "checks": [
+    [
+     "at-rest",
+     true
+    ],
+    [
+     "strip-renders",
+     true
+    ],
+    [
+     "strip-below-fold",
+     true
+    ]
+   ],
+   "m": {
+    "atRest": true,
+    "vw": 390,
+    "vh": 844,
+    "stripTop": 882,
+    "stripBottom": 952,
+    "rowBottom": 642,
+    "gapRowToStrip": 240,
+    "pillTop": 656,
+    "pillBottom": 704,
+    "stripBelowFold": true
+   },
+   "shot": "docs/evidence/D/D18/dock-chip/scope/scope-390-en-router-switch.png"
+  }
+ ]
+}

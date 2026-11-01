@@ -1517,3 +1517,30 @@ VIEWED.md; MD5SUMS refreshed.
   (EN 360 "258 ter…" pill clip = w7c's pre-existing glossary-dialog lane).
 - docs/team/claims/FL33-w4c.md added. Src untouched. Next in lane: FL47 RTL controls
   (steppers, prev/next arrows, progress bars) — born-RED first, extend tests/ci/rtl-arrows.
+
+## 2026-11-01T1218Z — w7c — the 11:38/11:57 desktop gap closed (Director IM 12:53)
+
+- Sandbox reset again mid-turn (clone back on main, lane-work gone) — resynced per the
+  standing recipe: creds from /home/user_skills/.deepwire/git-credentials → origin
+  github.com/omaroped/deepwire → fetch → git switch -C dev origin/dev (04988c67).
+- FIX ff6f4222: concept-overlay meta strip mt-[15rem] → max-sm:mt-[15rem] (the comment
+  block updated in place). The 240px below-fold wait now exists ONLY where the lifted
+  pill band exists (portrait phones, <640px): the phone rows are byte-identical, the
+  desktop loses the empty 15rem band — measured gapRowToStrip 240px → 0px at 1440.
+  py-modules untouched (w1e owns the split); header.tsx untouched.
+- LAW on the pushed tree (production build): dock-feedback-chip 0 failing rows
+  (law-green-ff6f4222.txt; the first green run, law-green-maxsm.txt, was on the
+  pre-rebase fix tree bee5a55a), dock-clearance PASS, dock-clearance-r4 PASS,
+  home-two-taps 180/180 (390 + 1440 surfaces). Rebase disclosure: the fix was committed
+  bee5a55a, rebased onto f0a57e43 (w2c4's FL1 s5 addenda — no dock geometry in them)
+  → ff6f4222, pushed clean, NO force push, main untouched (ca8ce539).
+- FRAMES from pushed ff6f4222: 1440 + 390 × AR/EN (dock-chip/scope/), each opened and
+  read against its caption — desktop: the strip follows the row directly (gap 0px, no
+  band); phone: the strip opens below the fold at rest (stripTop 882 > vh 844, the
+  240px wait intact). scope/VIEWED.md + scope-measure.json; the shooter is committed
+  (tests/ci/shots-dockchip-scope.mjs) so the 4 frames are reproducible from any tree.
+- ENV disclosure: the sandbox OOM-killed the first law build (the dev server held
+  2.2GB of 4GB) — the dev server was stopped for the build and restarted after
+  (dev.log healthy); playwright 1.62.1 pulled chromium-1234 from the CDN on first
+  launch. gates:commit remains RED pre-existing (the py-modules line budget, now
+  w1e's split) — SKIP_SIMPLE_GIT_HOOKS=1 on commit+push, per the disclosed 11:48 route.

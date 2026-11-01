@@ -129,3 +129,12 @@ matches its caption:
   code island clear, all 4.
 - dock-fc-robotics-rb-pid-{ar,en}-{390,360}.png — rb-pid ring scene clear, all 4.
 Measured backdrop: law-green.txt (0 failing rows) + after/rows.json (empty row set).
+
+## dock-chip max-sm scoping frames (w7c, Director IM 12:53) — from pushed ff6f4222
+
+Caption: on desktop the meta strip follows the lesson row DIRECTLY (the 15rem empty
+band is gone — gapRowToStrip 0px at 1440, AR+EN); on the phone it still opens below
+the fold at rest (stripTop 882 > vh 844, the 240px wait intact — the law's phone rows
+are byte-identical). All four frames opened and read — dock-chip/scope/VIEWED.md
+holds the per-frame reads, scope-measure.json the numbers, law-green-ff6f4222.txt
+the 0-row law on the same tree.

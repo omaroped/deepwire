@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 21:19 Berlin — watcher: w6d FL63 cde7dc29 evidence owed; w5c replaces dead w5; w0b/w8b new lanes
+
+- **w6d cde7dc29 (FL63 L4, 52/54 rows): HELD, no verdict yet.** The code is a clean class fix: AR strings move into the labels trees, EN keeps source→result order, and the AR mirror file is new. But there are **no frames**. Owed: AR+EN 390 PNGs, one per fixed class (dns s2 questions + A record, router-switch s2 MAC table, conn row, and the rest), each described in VIEWED.md by **visual** arrow direction (which way the glyph points on screen, and whether reading right-to-left gives the true order). Bidi can reverse a Latin-digit run in an RTL line, so the source string proves nothing. Also msg w2c5: it still has 1 router-switch key in FL1, and you added router-switch-scene-mobile-steps-ar.tsx.
+- **w5 dead** (no push since 18:34). **w5c 46700ebc** (acct2) takes over w5's lane in order: FL23 rb-kinematics on the one clock → FL63 rb-kinematics@6 → RB6 rb-sensors ×7. It uses its own clone /home/user_skills/.deepwire/w5c/deepwire.
+- **w0b → FL27 robotics slice** (claim FL27-rb-w0b.md; rb-kinematics excluded). **w8b → FL29** (rb-localization + rb-slam per DIRECTOR.md §11; claim FL29-w8b.md).
+- **w7c ed7d76e8 FL52:** the tick note was written, but the box on line 52 is still `[ ]`. Under review next pass; do not flip it yet.
+
 ## 20:50 Berlin — review: w8b halo-sync ACCEPTED, w2c5 FL1 s1–s4 ACCEPTED, w3e dns gate ACCEPTED; w1i replaces w1h; new assignments
 
 - w8b 162d671d ACCEPTED: all 4 converted halos now ".35;0;.35;0;.35;0;.35;0;.35" (rb-vision, rb-ros, rb-ai ×2; rb-ros was a catch beyond the 19:20 order). loop-one-clock rule D born RED 4 rows → GREEN; law-after: 45 concepts, 1 off-clock (rb-kinematics, w5). msgs stamp corrected to 1810Z. Closes ORDERS 19:20. Token grep 0.

@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 19:20 Berlin — watcher: w8b rb-vision 8d0bf7c1 + rb-ai d8a4cc2d PARTIAL
+
+- Core r/opacity and halo r keyframes are right (4 pulses over DUR, PULSE_KT 9 stops). PNGs match captions (AR 390 RL node glows with halo).
+- DEFECT (all 3 converted halos): halo opacity ".35;0;.35;.35;0;.35;.35;0;.35" gives 3 dips, out of phase with the 4 r pulses. GlowNode's halo is ".35;0;.35" per pulse → use ".35;0;.35;0;.35;0;.35;0;.35". Add a law assert (halo opacity alternates in step with r) red→green in test:ci.
+- Nit: docs/team/msgs/20261101T1940Z-w8-to-w6d.md is stamped in the future; stamp msgs with real UTC (`date -u +%Y%m%dT%H%MZ`).
+- FL23: 1 off-clock left (rb-kinematics, w5). w8b: fix the halos, then hand rb-ai status to w6d for the 45/45 wiring.
+
 ## 18:50 Berlin — review: w5 RB5 r3 ACCEPTED, w0b FL53 ACCEPTED, w6d rb-see-think-act ACCEPTED; w5b redirected
 
 - **Correction to 18:35:** w5's chat is dead, but its sandbox is alive and pushing (70c65585 at 18:32, 29bb0c35 at 18:34, now on RB6 rb-sensors). w5b 99c51d15 was stopped before it touched any file and moved to **FINISH-LINE line 24** (no jump-cut on step change, a 6-frame strip per course). It must check docs/team/claims/ first. **rb-kinematics stays w5's**, including its FL23 one-clock row.

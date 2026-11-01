@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-01T10:30:39.165Z",
-  "base": "http://127.0.0.1:40085",
+  "generatedAt": "2026-11-01T11:02:15.635Z",
+  "base": "http://127.0.0.1:46337",
   "window": {
     "midTargetsMs": [
       60,
@@ -750,11 +750,469 @@
       "changedCells": 34,
       "maxJumpFraction": 0.441,
       "verdict": "continuous"
+    },
+    {
+      "name": "nat/s1to2-strip-ar-1440.png",
+      "course": "networking",
+      "concept": "nat",
+      "from": 1,
+      "to": 2,
+      "locale": "ar",
+      "viewport": "1440",
+      "hash": "51852be6b778f592253086f6ada7d888a7c29700",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -253,
+        247,
+        273,
+        308,
+        360,
+        1846
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+247 ms",
+        "+273 ms",
+        "+308 ms",
+        "+360 ms",
+        "+1846 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        187,
+        123,
+        68,
+        30
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 31,
+      "metricCells": "51x23",
+      "changedCells": 74,
+      "maxJumpFraction": 0.149,
+      "verdict": "continuous"
+    },
+    {
+      "name": "nat/s2to3-strip-ar-1440.png",
+      "course": "networking",
+      "concept": "nat",
+      "from": 2,
+      "to": 3,
+      "locale": "ar",
+      "viewport": "1440",
+      "hash": "51852be6b778f592253086f6ada7d888a7c29700",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -218,
+        195,
+        227,
+        314,
+        375,
+        1868
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+195 ms",
+        "+227 ms",
+        "+314 ms",
+        "+375 ms",
+        "+1868 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        135,
+        77,
+        74,
+        45
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 30,
+      "metricCells": "51x23",
+      "changedCells": 453,
+      "maxJumpFraction": 0.015,
+      "verdict": "continuous"
+    },
+    {
+      "name": "nat/s3to4-strip-ar-1440.png",
+      "course": "networking",
+      "concept": "nat",
+      "from": 3,
+      "to": 4,
+      "locale": "ar",
+      "viewport": "1440",
+      "hash": "51852be6b778f592253086f6ada7d888a7c29700",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -113,
+        149,
+        178,
+        217,
+        314,
+        1854
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+149 ms",
+        "+178 ms",
+        "+217 ms",
+        "+314 ms",
+        "+1854 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        89,
+        28,
+        -23,
+        -16
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 25,
+      "metricCells": "51x23",
+      "changedCells": 454,
+      "maxJumpFraction": 0.002,
+      "verdict": "continuous"
+    },
+    {
+      "name": "nat/s4to5-strip-ar-1440.png",
+      "course": "networking",
+      "concept": "nat",
+      "from": 4,
+      "to": 5,
+      "locale": "ar",
+      "viewport": "1440",
+      "hash": "51852be6b778f592253086f6ada7d888a7c29700",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -223,
+        380,
+        427,
+        501,
+        525,
+        1825
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+380 ms",
+        "+427 ms",
+        "+501 ms",
+        "+525 ms",
+        "+1825 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        320,
+        277,
+        261,
+        195
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 14,
+      "metricCells": "51x23",
+      "changedCells": 250,
+      "maxJumpFraction": 0.08,
+      "verdict": "continuous"
+    },
+    {
+      "name": "nat/s1to2-strip-en-1440.png",
+      "course": "networking",
+      "concept": "nat",
+      "from": 1,
+      "to": 2,
+      "locale": "en",
+      "viewport": "1440",
+      "hash": "51852be6b778f592253086f6ada7d888a7c29700",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -257,
+        175,
+        210,
+        301,
+        340,
+        1825
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+175 ms",
+        "+210 ms",
+        "+301 ms",
+        "+340 ms",
+        "+1825 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        115,
+        60,
+        61,
+        10
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 28,
+      "metricCells": "51x23",
+      "changedCells": 75,
+      "maxJumpFraction": 0.16,
+      "verdict": "continuous"
+    },
+    {
+      "name": "nat/s2to3-strip-en-1440.png",
+      "course": "networking",
+      "concept": "nat",
+      "from": 2,
+      "to": 3,
+      "locale": "en",
+      "viewport": "1440",
+      "hash": "51852be6b778f592253086f6ada7d888a7c29700",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -257,
+        217,
+        274,
+        311,
+        343,
+        1839
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+217 ms",
+        "+274 ms",
+        "+311 ms",
+        "+343 ms",
+        "+1839 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        157,
+        124,
+        71,
+        13
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 30,
+      "metricCells": "51x23",
+      "changedCells": 465,
+      "maxJumpFraction": 0.013,
+      "verdict": "continuous"
+    },
+    {
+      "name": "nat/s3to4-strip-en-1440.png",
+      "course": "networking",
+      "concept": "nat",
+      "from": 3,
+      "to": 4,
+      "locale": "en",
+      "viewport": "1440",
+      "hash": "51852be6b778f592253086f6ada7d888a7c29700",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -111,
+        148,
+        187,
+        216,
+        340,
+        1822
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+148 ms",
+        "+187 ms",
+        "+216 ms",
+        "+340 ms",
+        "+1822 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        88,
+        37,
+        -24,
+        10
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 24,
+      "metricCells": "51x23",
+      "changedCells": 463,
+      "maxJumpFraction": 0.011,
+      "verdict": "continuous"
+    },
+    {
+      "name": "nat/s4to5-strip-en-1440.png",
+      "course": "networking",
+      "concept": "nat",
+      "from": 4,
+      "to": 5,
+      "locale": "en",
+      "viewport": "1440",
+      "hash": "51852be6b778f592253086f6ada7d888a7c29700",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -111,
+        168,
+        201,
+        280,
+        335,
+        1878
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+168 ms",
+        "+201 ms",
+        "+280 ms",
+        "+335 ms",
+        "+1878 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        108,
+        51,
+        40,
+        5
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 25,
+      "metricCells": "51x23",
+      "changedCells": 297,
+      "maxJumpFraction": 0.067,
+      "verdict": "continuous"
+    },
+    {
+      "name": "nat/s1to2-strip-ar-390.png",
+      "course": "networking",
+      "concept": "nat",
+      "from": 1,
+      "to": 2,
+      "locale": "ar",
+      "viewport": "390",
+      "hash": "51852be6b778f592253086f6ada7d888a7c29700",
+      "error": "next button \"الخطوة التالية\" not visible"
+    },
+    {
+      "name": "nat/s2to3-strip-ar-390.png",
+      "course": "networking",
+      "concept": "nat",
+      "from": 2,
+      "to": 3,
+      "locale": "ar",
+      "viewport": "390",
+      "hash": "51852be6b778f592253086f6ada7d888a7c29700",
+      "error": "next button \"الخطوة التالية\" not visible"
+    },
+    {
+      "name": "nat/s3to4-strip-ar-390.png",
+      "course": "networking",
+      "concept": "nat",
+      "from": 3,
+      "to": 4,
+      "locale": "ar",
+      "viewport": "390",
+      "hash": "51852be6b778f592253086f6ada7d888a7c29700",
+      "error": "next button \"الخطوة التالية\" not visible"
+    },
+    {
+      "name": "nat/s4to5-strip-ar-390.png",
+      "course": "networking",
+      "concept": "nat",
+      "from": 4,
+      "to": 5,
+      "locale": "ar",
+      "viewport": "390",
+      "hash": "51852be6b778f592253086f6ada7d888a7c29700",
+      "error": "next button \"الخطوة التالية\" not visible"
+    },
+    {
+      "name": "nat/s1to2-strip-en-390.png",
+      "course": "networking",
+      "concept": "nat",
+      "from": 1,
+      "to": 2,
+      "locale": "en",
+      "viewport": "390",
+      "hash": "51852be6b778f592253086f6ada7d888a7c29700",
+      "error": "next button \"Next step\" not visible"
+    },
+    {
+      "name": "nat/s2to3-strip-en-390.png",
+      "course": "networking",
+      "concept": "nat",
+      "from": 2,
+      "to": 3,
+      "locale": "en",
+      "viewport": "390",
+      "hash": "51852be6b778f592253086f6ada7d888a7c29700",
+      "error": "next button \"Next step\" not visible"
+    },
+    {
+      "name": "nat/s3to4-strip-en-390.png",
+      "course": "networking",
+      "concept": "nat",
+      "from": 3,
+      "to": 4,
+      "locale": "en",
+      "viewport": "390",
+      "hash": "51852be6b778f592253086f6ada7d888a7c29700",
+      "error": "next button \"Next step\" not visible"
+    },
+    {
+      "name": "nat/s4to5-strip-en-390.png",
+      "course": "networking",
+      "concept": "nat",
+      "from": 4,
+      "to": 5,
+      "locale": "en",
+      "viewport": "390",
+      "hash": "51852be6b778f592253086f6ada7d888a7c29700",
+      "error": "next button \"Next step\" not visible"
     }
   ],
-  "shotFromHash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
-  "shotTreeClean": false,
+  "shotFromHash": "51852be6b778f592253086f6ada7d888a7c29700",
+  "shotTreeClean": true,
   "shotScenes": [
-    "dns"
-  ]
+    "nat"
+  ],
+  "shotTreeSrcClean": true,
+  "shotTreeDirtyPaths": []
 }

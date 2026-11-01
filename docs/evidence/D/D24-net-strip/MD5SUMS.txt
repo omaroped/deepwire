@@ -14,4 +14,14 @@ f2dd2d44ef80df6a030bf5ea2aa90231  dns/s2to3-strip-en-1440.png
 c92f787edfd1232df4faf7eee2838c26  dns/s4to5-strip-ar-390.png
 c96ea22b062630294bed8ee5e81f3f82  dns/s4to5-strip-en-1440.png
 3624920586b9b825517a72ddcd77e9ea  dns/s4to5-strip-en-390.png
-fee01fae3756fc1e95a177bfd4905c9c  d24-net-strips.json
+f93d6c6d85c7b7bbfba08a99f3cdc03d  nat/phonehidden-gate-390-ar.png
+a878b72da53dab0b8a20134385695cdf  nat/phonehidden-gate-390-en.png
+1f5dd6a57168f48f7ddb2d6e1d7170d6  nat/s1to2-strip-ar-1440.png
+83115e18718bfa7564a835069d03eb2d  nat/s1to2-strip-en-1440.png
+cd91ab6cabb0908c9e7bd5c31f3b3081  nat/s2to3-strip-ar-1440.png
+b829a2f4a097d137748916b96e3a7f7d  nat/s2to3-strip-en-1440.png
+490db05b84e0fe077c73476b7caeb698  nat/s3to4-strip-ar-1440.png
+9632fffd2775e4ec7d3087b512d710ac  nat/s3to4-strip-en-1440.png
+345b94021d140624f2461ab34bb17266  nat/s4to5-strip-ar-1440.png
+02b34c577ff3722fcf95665816286f55  nat/s4to5-strip-en-1440.png
+b11e312c3d8dc1c2e1d7ca0df34e39a1  d24-net-strips.json

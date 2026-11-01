@@ -1,0 +1,52 @@
+{
+  "url": "http://127.0.0.1:38027/en/networking/nat?step=1",
+  "nextBtnPresent": true,
+  "nextBtnVisible": false,
+  "stagePresent": true,
+  "stageBox": {
+    "x": 25,
+    "y": 184,
+    "w": 340,
+    "h": 240
+  },
+  "ariaLabels": [
+    "Pause",
+    "Close",
+    "Fullscreen",
+    "100%",
+    "Step 1 of 5",
+    "Step 2 of 5",
+    "Step 3 of 5",
+    "Step 4 of 5",
+    "Step 5 of 5",
+    "Previous step",
+    "Play",
+    "Next step"
+  ],
+  "textSample": [
+    "Networking",
+    "Network Address Translation (NAT)",
+    "Guided",
+    "Loop",
+    "This lesson's animation is not ready for phones yet — open it on a computer to see the full scene.",
+    "Next available on phones",
+    "100%",
+    "8 min",
+    "Intermediate",
+    "deepwire://networking/nat/visualizer",
+    "Overview",
+    "A single IPv4 address offers only about 4.3 billion possibilities, and the world's global pool ran dry in early 2011 — yet connected devices now number over ten billion. How does the internet still work? The solution that carried the network on its shoulders for decades is Network Address Translation (NAT): a mechanism living in your home router that asks every internal device to share one public address. The internal devices take Private IPs from reserved ranges that are never routed across the internet, and the router translates their identity at every crossing to the outside.",
+    "The RFC 1918 standard defines three private blocks: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 — which is why nearly every home device's address begins with 192.168. When a packet leaves your device, the router swaps the private source address for a pair of its own public address plus a new port number, and records the pairing in its Translation Table. When the reply comes back, the router opens its table and reverses the operation: it sees the external port number and returns the packet to the correct internal device and its private address. This technique, called Port Address Translation (PAT), is what lets thousands of simultaneous conversations pass through a single public address.",
+    "NAT bought the world precious time to work past the address shortage, but it reshaped the internet in ways everyone touches: unsolicited inbound connections are blocked automatically because the router wouldn't know whom to deliver them to — an accidental yet comfortable form of protection. It also means hosting a service at home — a game server, a camera you want to reach from outside — requires a Port Forwarding rule written into the router. Even ISPs themselves now run network-level NAT (CGNAT), placing hundreds of subscribers behind a single public address — which is why the address a \"what is my IP\" site shows you can change from hour to hour.",
+    "Everyday analogy",
+    "The office-building switchboard",
+    "Picture an office building with hundreds of employees but only one telephone number. Whenever an employee places an outside call, the switchboard operator writes in her ledger: \"extension 14 called that number at ten o'clock\" — so the outside world sees a single call from the building's number. When the other side calls back, the operator opens her ledger and knows instantly that this reply belongs to extension 14. But if a stranger phones the building asking for an employee who never placed a call, the ledger holds no entry for him — and the request is refused unless written reception instructions exist.",
+    "Key terms",
+    "Network address translation",
+    "NAT",
+    "The mechanism by which a router swaps internal private addresses for its own public address on every crossing to the internet.",
+    "Private IP",
+    "Private IP",
+    "An address from an RFC 1918 block like 192.168.x.x that works inside the local network and is never routed across the internet."
+  ]
+}

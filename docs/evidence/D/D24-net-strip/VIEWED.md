@@ -24,7 +24,7 @@ were exactly the pushed hash below.
 | scene | pushed hash shot from | strips |
 |---|---|---|
 | dns | `f5e4034e` | 16 |
-| nat | (this section grows per scene commit) | — |
+| nat | `51852be6` | 8 desktop + 8 phone=the D18 phoneHidden gate (disclosed below) |
 | firewall | (this section grows per scene commit) | — |
 
 ---
@@ -154,3 +154,84 @@ artifact the motion-jumpcut header documents ("two pixel detectors …
 both provably cannot separate the defect from a benign artifact") and
 the accepted FL24 verdict carried (dns-ar-1440 0.914). The law is the
 arbiter; see below. **No teleport found — no src/ change for dns.**
+
+---
+
+## nat — 8 desktop strips / 48 frames, shot from pushed hash `51852be6`; the 8 phone cells disclosed: the D18 phoneHidden gate
+
+Captions read against `src/components/animations/networking/nat-labels.ts`.
+**The phone cells (390 × AR/EN × 4 changes) could not be shot — and the
+reason is the concept's own gate, not the harness**: at 390 the nat page
+renders the D18 phoneHidden gate card («الرسوم التعليمية لهذا الدرس لم
+تجهز للهواتف بعد — افتحه على الحاسوب لمشاهدة المشهد كاملة.» / "This
+lesson's visualizer isn't phone-ready yet — open it on a computer") —
+the next button is DOM-present but NOT visible (`nextBtnVisible: false`,
+DOM probe committed: `nat/phonehidden-probe-390-{ar,en}.json`, both
+locales), so no step change can be triggered at 390 BY DESIGN. This is
+exactly the Director's own note (ORDERS 10:20: "The nat step-change is
+still skipped (a phoneHidden scene) and stays a Director note") — w4's
+home-two-taps / w0b's D18 lane, not this task's to fix. Disclosure
+frames: `nat/phonehidden-gate-390-{ar,en}.png` (full-page 390). The 8
+error rows stay in `d24-net-strips.json` (append-only honesty).
+
+### desktop 1440 (all four changes × AR/EN — continuous 0.002–0.16, no flags)
+
+- `nat/s1to2-strip-ar-1440.png` (−253/247/273/308/360/1846): pre-click
+  = s1 per «أجهزة كثيرة… وعنوان عام واحد فقط عند البوابة» (the home,
+  الحاسوب المحمول/الهاتف/جهاز الألعاب, البوابة, مزود الخدمة, the
+  «العنوان العام الوحيد 203.0.113.7» chip); 247 the public chip left
+  first (T2); 273 old ~70 %; 308 old ~50 % + the 192.168 pills
+  entering; 360 old ~35 %; settled = s2 per «الداخل كله عناوين 192.168
+  خاصة — والعالم الخارجي لا يرى منها شيئًا» (every device carries its
+  private pill, «عند البوابة فقط تتكلم الحزم بالعنوان العام الوحيد»).
+  Fade ✓
+- `nat/s2to3-strip-ar-1440.png` (−218/195/227/314/375/1868): pre-click
+  = s2; 195 hold; 227 old ~75 % + the s3 cards ghosting; **314
+  ghost-over-entering — the house/devices ~50 % OVER the entering
+  outbound card + جدول الترجمة**; 375 old ~20 %; settled = s3 per
+  «ثلاث حزم تعبر البوابة واحدة واحدة — والجدول يُقيَّد صفًا صفًا»
+  (قبل البوابة card, البوابة, بعد الترجمة, the table). The table rows
+  are empty at settle — the row-by-row fill is the scene's own stepT
+  timeline, not the step change; the strip proves the transition. Fade ✓
+- `nat/s3to4-strip-ar-1440.png` (−113/149/178/217/314/1854): pre-click
+  = s3; 149/178 hold; **217 ghost-over-entering — the s3 cards/table
+  ~60 % OVER the entering home + devices + the return-rows card**; 314
+  old ~25 %; settled = s4 per «الرد يبحث عن صاحبه: المنفذ العام يقود
+  إلى العنوان الخاص الصحيح» (the home + 3 rows 8085/8086/8087). Fade ✓
+- `nat/s4to5-strip-ar-1440.png` (−223/380/427/501/525/1825): pre-click
+  = s4; 380/427 hold; 501 old dissolving ~40 %; 525 old ~5 % — the
+  crossfade's low point; settled = s5 per «كل شيء ممنوع افتراضيًا —
+  والاستثناءات وحدها تمر» («طبيعة مزدوجة» card, the bounced «حزمة
+  غريبة غير مطلوبة» + «ارتدّت عند البوابة», the red no-entry row).
+  Honest note: the mids ran late (drift recorded; the widen path) and
+  the enter side completed between the last mid (+525) and the settled
+  capture — the LEAVE side is on the frames, nothing pops anywhere,
+  and the leave/enter mechanism itself is what the wired law proves.
+  Fade ✓
+- `nat/s1to2-strip-en-1440.png` (−257/175/210/301/340/1825): pre-click
+  = s1 ("many devices… but a single public address at the gateway");
+  175 the public chip left first; 210 old ~70 %; **301 ghost-over-
+  entering — the home ~45 % UNDER the entering 192.168 pills**; 340
+  old ~30 %; settled = s2 ("inside, everything is private 192.168…"
+  + "at the gateway alone, packets speak with the one public
+  address"). Fade ✓
+- `nat/s2to3-strip-en-1440.png` (−257/217/274/311/343/1839): pre-click
+  = s2; 217 hold; 274 old ~65 % + s3 ghosts; **311 ghost-over-entering
+  — the house/devices ~40 % OVER "outbound packet / before the
+  gateway" + "the translation table"**; 343 old ~20 %; settled = s3
+  ("three packets cross the gateway one by one — the table fills row
+  by row"). Fade ✓
+- `nat/s3to4-strip-en-1440.png` (−111/148/187/216/340/1822): pre-click
+  = s3; 148 hold; 187 old ~70 %; **216 ghost-over-entering — old ~30 %
+  OVER the entering home + "public port → private client" rows**; 340
+  old gone; settled = s4 ("the reply finds its owner: the public port
+  leads back to the right private address"). Fade ✓
+- `nat/s4to5-strip-en-1440.png` (−111/168/201/280/335/1878): pre-click
+  = s4; 168 hold; **201 ghost-over-entering — old ~70 % with "A double
+  nature" card ghost entering**; 280 old ~40 %; 335 old ~5 %; settled
+  = s5 ("everything denied by default — exceptions alone pass" + the
+  bounced red :56489 row). Fade ✓
+
+**No teleport found on any desktop nat strip — no src/ change for nat.**
+The nat phone cells are DISCLOSED, not skipped: blocked by the concept's
+own D18 phoneHidden gate (evidence above), the Director's note.

@@ -1,0 +1,4 @@
+0634a0ecf86488daee92f1d577577143  rb-vision-loop-ar-1440.png
+6cdd3fc647eb6e78ca11f0b0f5a3a557  rb-vision-loop-ar-390.png
+4dd48f872a77d665f8daf1414df48ef7  rb-vision-loop-en-1440.png
+80ba7a04ce306b78b485447d25103789  rb-vision-loop-en-390.png

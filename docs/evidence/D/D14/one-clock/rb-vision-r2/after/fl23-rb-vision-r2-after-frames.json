@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-11-01T19:04:35.939Z",
+  "base": "http://127.0.0.1:3100",
+  "frames": [
+    {
+      "name": "rb-vision-loop-ar-1440.png",
+      "concept": "rb-vision",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-vision?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "صورة تدخل: بكسلات، فحواف مضيئة، فملامح تُطابق، فصندوق تعرّف يحتضن الكوب، ثم يُطلَق سهم القرار — وتتكرر الدورة مع كل إطار جديد",
+      "animateElements": 30,
+      "ok": true
+    },
+    {
+      "name": "rb-vision-loop-ar-390.png",
+      "concept": "rb-vision",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-vision?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "صورة تدخل: بكسلات، فحواف مضيئة، فملامح تُطابق، فصندوق تعرّف يحتضن الكوب، ثم يُطلَق سهم القرار — وتتكرر الدورة مع كل إطار جديد",
+      "animateElements": 30,
+      "ok": true
+    },
+    {
+      "name": "rb-vision-loop-en-1440.png",
+      "concept": "rb-vision",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-vision?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "A frame enters: pixels, then glowing edges, then matching features, then a detection box embracing the cup, then the decision arrow fires — and the cycle repeats with every new frame",
+      "animateElements": 30,
+      "ok": true
+    },
+    {
+      "name": "rb-vision-loop-en-390.png",
+      "concept": "rb-vision",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-vision?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "A frame enters: pixels, then glowing edges, then matching features, then a detection box embracing the cup, then the decision arrow fires — and the cycle repeats with every new frame",
+      "animateElements": 30,
+      "ok": true
+    }
+  ]
+}

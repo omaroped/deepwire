@@ -140,7 +140,7 @@ export function RbAiLoop({ lang }: AmbientSceneProps) {
             </circle>
             <circle cx={292} cy={112} r={8.4} fill="none" stroke={GREEN} strokeWidth={1} opacity={0.25}>
               <animate attributeName="r" values="7;11.2;7;11.2;7;11.2;7;11.2;7" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
-              <animate attributeName="opacity" values=".35;0;.35;.35;0;.35;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+              <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>
           </g>
         </g>
@@ -191,7 +191,7 @@ export function RbAiLoop({ lang }: AmbientSceneProps) {
             </circle>
             <circle cx={392} cy={152} r={12} fill="none" stroke={VIOLET} strokeWidth={1} opacity={0.25}>
               <animate attributeName="r" values="10;16;10;16;10;16;10;16;10" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
-              <animate attributeName="opacity" values=".35;0;.35;.35;0;.35;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+              <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>
           </g>
           <ALbl x={392} y={126} size={12} fill={VIOLET}>

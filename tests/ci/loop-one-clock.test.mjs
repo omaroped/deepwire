@@ -33,6 +33,16 @@
  *      performance.now / Date.now in any loop file (SMIL-only per the
  *      ambient engine contract).
  *
+ *   D  PULSE PAIRS MOVE IN STEP — a circle whose r pulses must carry an
+ *      opacity that alternates with the SAME beat (the GlowNode contract:
+ *      the halo dips once per r peak). A values list with duplicated seam
+ *      values ("…;.35;.35;…") flats a segment and halves the dip rate,
+ *      leaving the halo out of phase with its own core (Director 19:58:
+ *      the converted halos' ".35;0;.35;.35;…" = 3 dips vs 4 pulses).
+ *      Assert: for every circle block holding BOTH an r animate and an
+ *      opacity animate (plain values lists), rises/falls/dips must match
+ *      1:1 across the pair and no adjacent values may be equal.
+ *
  * Fail-closed: a concept whose Loop import cannot be resolved, a missing
  * file, or an enumeration that is not exactly the 45 registry concepts
  * are rows — the law never passes on missing data.
@@ -153,6 +163,33 @@ for (const { id, comp } of concepts) {
         fail(`${rel(f)}:${i + 1} JS clock in a SMIL-only loop: ${ln.trim().slice(0, 70)}`);
       }
     });
+
+    /* D — pulse pairs move in step (see the header): a circle whose r
+       pulses must carry an opacity alternating with the same beat; a
+       duplicated seam value flats a segment and halves the dip rate. */
+    for (const m of src.matchAll(/<circle\b[^>]*[^/]>([\s\S]*?)<\/circle>/g)) {
+      const block = m[1];
+      const rV = block.match(/attributeName="r"\s+values="([^"]+)"/);
+      const oV = block.match(/attributeName="opacity"\s+values="([^"]+)"/);
+      if (!rV || !oV) continue;
+      const rVals = rV[1].split(";").map(Number);
+      const oVals = oV[1].split(";").map(Number);
+      if (rVals.some(Number.isNaN) || oVals.some(Number.isNaN)) continue;
+      const move = (vals) => {
+        let up = 0, down = 0, dup = 0;
+        for (let i = 1; i < vals.length; i++) {
+          if (vals[i] > vals[i - 1]) up++;
+          else if (vals[i] < vals[i - 1]) down++;
+          else dup++;
+        }
+        return { up, down, dup };
+      };
+      const rm = move(rVals), om = move(oVals);
+      if (om.dup > 0 || om.down !== rm.up || om.up !== rm.down) {
+        const firstLine = src.slice(0, m.index).split("\n").length;
+        fail(`${rel(f)}:${firstLine} halo opacity out of step with its r pulse — ${om.down} dips vs ${rm.up} pulse(s)${om.dup ? `, ${om.dup} duplicated seam value(s)` : ""} (opacity must alternate once per pulse)`);
+      }
+    }
 
     /* A — the period definitions across the set must state ONE value */
     for (const m of src.matchAll(/(?:export\s+)?const\s+DUR\s*=\s*([^;\n]+)/g)) {

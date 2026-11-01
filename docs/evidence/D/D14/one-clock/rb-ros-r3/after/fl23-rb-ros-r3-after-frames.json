@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-11-01T19:05:24.227Z",
+  "base": "http://127.0.0.1:3100",
+  "frames": [
+    {
+      "name": "rb-ros-loop-ar-1440.png",
+      "concept": "rb-ros",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-ros?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "سلكان بين ثلاث عقد: الصورة تجري من الكاميرا إلى المخطِّط، وأوامر السرعة تجري منه إلى المشغّل فيتحرك الروبوت — ونقاط الرسائل لا تتوقف",
+      "animateElements": 27,
+      "ok": true
+    },
+    {
+      "name": "rb-ros-loop-ar-390.png",
+      "concept": "rb-ros",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-ros?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "سلكان بين ثلاث عقد: الصورة تجري من الكاميرا إلى المخطِّط، وأوامر السرعة تجري منه إلى المشغّل فيتحرك الروبوت — ونقاط الرسائل لا تتوقف",
+      "animateElements": 27,
+      "ok": true
+    },
+    {
+      "name": "rb-ros-loop-en-1440.png",
+      "concept": "rb-ros",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-ros?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "Two wires between three nodes: the image runs from the camera to the planner, speed commands run from it to the driver and the robot moves — the message dots never stop",
+      "animateElements": 27,
+      "ok": true
+    },
+    {
+      "name": "rb-ros-loop-en-390.png",
+      "concept": "rb-ros",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-ros?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "Two wires between three nodes: the image runs from the camera to the planner, speed commands run from it to the driver and the robot moves — the message dots never stop",
+      "animateElements": 27,
+      "ok": true
+    }
+  ]
+}

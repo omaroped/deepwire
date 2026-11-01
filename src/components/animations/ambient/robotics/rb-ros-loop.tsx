@@ -157,7 +157,7 @@ export function RbRosLoop({ lang }: AmbientSceneProps) {
         </circle>
         <circle cx={0} cy={0} r={10.8} fill="none" stroke={AMBER} strokeWidth={1} opacity={0.25}>
           <animate attributeName="r" values="9;14.4;9;14.4;9;14.4;9;14.4;9" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
-          <animate attributeName="opacity" values=".35;0;.35;.35;0;.35;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+          <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
         </circle>
       </g>
 

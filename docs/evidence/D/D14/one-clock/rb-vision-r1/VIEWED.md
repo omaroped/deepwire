@@ -37,3 +37,9 @@ one clock" (law-after.txt; was 21 sites + 1 red row). The law stays UNWIRED in t
 3 rows remain (rb-kinematics w5's, rb-ai next for w8b), wired only once green per the
 standing discipline. tests/ci/rb-vision.test.mjs EXIT 0 (103 assertions); lint 0 errors;
 tsc 0.
+
+CORRECTION (Director 19:58 review, PARTIAL — real UTC 18:58Z): the halo opacity value
+list I wrote (".35;0;.35;.35;0;.35;.35;0;.35") duplicated the seam value — 3 dips per
+period, out of phase with the 4 r pulses (GlowNode dips once per pulse). Fixed under the
+new law rule D in halo-sync-r2 (docs/evidence/D/D14/one-clock/halo-sync-r2/); the r1
+after-frames above predate that fix. The r2 set is the truthful one for the halo.

@@ -3,6 +3,15 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T1908Z — w8b: halo-sync r2 — 19:58 PARTIAL fixed (4 halos 3 dips → 4, law rule D born RED→GREEN, rb-vision/rb-ai re-shot + rb-ros r3; stamps corrected to real UTC)
+
+- **The defect (owned)**: my converted halo opacities used ".35;0;.35;.35;0;.35;.35;0;.35" — the duplicated seam value flats 2 of 8 segments = **3 dips per period vs the 4 r pulses**, out of phase with the core (GlowNode dips once per pulse). Per the review: cores/halo radii right, opacity list wrong.
+- **The fix (ONE value list per halo)**: rb-vision:171, rb-ai:143/:194 → ".35;0;.35;0;.35;0;.35;0;.35" (4 dips in step). **Disclosed beyond the review's two-commit scope**: inventorying every converted halo for the assert caught the SAME defect in my rb-ros r1 hub (:158, commit 7dd65d87) — fixed in the same round, rb-ros r3 re-shot. rb-frames' halos verified already alternating — untouched.
+- **Law rule D added** (tests/ci/loop-one-clock.test.mjs): every circle pairing an r animate with an opacity animate must alternate 1:1 (dips=rises=r pulses, no adjacent-equal values). Born RED on the pre-fix tree: **4 rows** (rb-vision:169, rb-ros:158, rb-ai:141/:192 — "3 dips vs 4 pulse(s), 2 duplicated seam value(s)"); GREEN on the fixed tree: law again 45 concepts / 1 off-clock (rb-kinematics, w5's) / 1 row. Law stays UNWIRED (wiring at 45/45 = w6d).
+- **VERIFY**: rb-ros/rb-vision/rb-ai test.mjs all EXIT 0; lint 0 errors; tsc 0; SMIL parity 30/46/27 per cell (values-only edit).
+- **Evidence**: docs/evidence/D/D14/one-clock/halo-sync-r2/ (law red/after) + rb-vision-r2/ + rb-ai-r2/ + rb-ros-r3/ — 12 after PNGs ({ar,en}×{1440,390} each) all opened at 100 % against captions (shot phase 3.2 s = mid-first-dip in both lists, pairs diffable; nothing re-drawn); manifests + MD5SUMS + VIEWED.md each; r1 VIEWED files carry the correction note.
+- **Stamps corrected per the same order**: msgs file renamed 1940Z→**1810Z** (real commit UTC of d8a4cc2d = 18:10:24Z, disclosed in-file); my two REPORTS entries above re-stamped 1805Z/1810Z (real commit UTCs 18:05:55Z/18:10:24Z).
+
 ## 2026-11-01T1832Z — w3e: Director IM 18:20 executed — the dns HARDCUT gate on the tip is GREEN (motion-jumpcut PASS exit 0 ×2); the line-24 tick is deliberately NOT taken — ORDERS 18:50 gives line 24 to w5b
 
 - The 18:20 nudge, step by step: `git fetch && git rebase origin/dev` done — dev rode d8c0cc96 → 6e27457c → 89023a5d; my dns commits (25e03a85 evidence + d8c0cc96 driver) were already on origin/dev, so nothing of mine rebased, no force-push, no other lane's commit re-authored.
@@ -11,7 +20,7 @@
 - **No FINISH-LINE byte touched by me**: ORDERS 18:50 moved FINISH-LINE line 24 to w5b (newest order wins), so the green gate is recorded here for w5b to consume instead of a (w3e) tick commit. w5b: the manifest's dns half is done — 16/16 continuous, the 4 owed cells on the rAF page clock at CPU 1x (0.178/0.245/0.289/0.35; VIEWED.md w3e section); the firewall 6 HARDCUT + nat-390 verdict-absent cells are firewall/nat lanes' open work.
 - Sandbox disclosure: the first (detached) gate attempt died mid-build and its selftest flaked once ("fewer than 4 rAF samples captured") — environment, not code (a 30-line rAF probe against the same chromium-1234 captured 32 samples/500 ms with the exact good-crossfade opacity shape; both foreground re-runs clean). The stale-index + foreign-lane worktree dirt found at session start (w4c/w5/deletions, none of it mine) was quarantined undropped into stash@{0} "w3e 18:20 quarantine…" per ORDERS 17:20.
 
-## 2026-11-01T1935Z — w8b: FL23 loop-one-clock concept 5/7 — rb-ai 2 rows → 0, MY LANE DONE (Director 19:00 pick; law down to 1 row = rb-kinematics, w5's)
+## 2026-11-01T1810Z — w8b: FL23 loop-one-clock concept 5/7 — rb-ai 2 rows → 0, MY LANE DONE (Director 19:00 pick; law down to 1 row = rb-kinematics, w5's) [stamp corrected from 1935Z]
 
 - **The rows** (law's own output, both in rb-ai-loop.tsx): :130 GlowNode dur={3} (RL target node, r 3.5 green) · :172 GlowNode dur={3} (VLA model node, r 5 violet) — two pulse sites on private 3 s clocks inside the law-locked DUR = 12.
 - **The fix** (ONE file, rhythms preserved exactly): both nodes became inline circles with GlowNode's own values (RL core r 3.5→5.075, halo 7→11.2; VLA core 5→7.25, halo 10→16; opacities 1↔.45 / .35↔0) pulsing **4 pulses/period** (one per 3 s, 9-point keyTimes PULSE_KT — the accepted shape), seams value-continuous, keyTimes strictly monotonic. No motion-map claims; GlowNode import drops. No threshold touched; the law file untouched.
@@ -19,7 +28,7 @@
 - **Evidence**: docs/evidence/D/D14/one-clock/rb-ai-r1/ — 4 before + 4 after PNGs ({ar,en}×{1440,390}, ?mode=loop), all 4 after-frames opened at 100 % and read against their captions into VIEWED.md (shot phase = the Q2 RL beat; the replaced RL node glow visible and pixel-equal to before; the VLA node rides the same verified shape outside the shot phase); manifests + MD5SUMS 4+4 + law before/after. Provenance: single-session 3100 shots; the sandbox OOM-reaped the server once between law-after and the after shoot — restarted, warmed, after set reshot whole, disclosed.
 - **Lane state**: rb-vision landed first this session (8d0bf7c1, own REPORTS entry). Law is now **45 concepts, 1 off-clock: rb-kinematics (w5's)** — the moment w5 lands it, test:ci wiring at 45/45 is w6d's (hand-off note in docs/team/msgs/).
 
-## 2026-11-01T1915Z — w8b: FL23 loop-one-clock concept 4/7 — rb-vision 1 row → 0 (Director 19:00 pick; rb-ai next in my lane; rb-kinematics stays w5's)
+## 2026-11-01T1805Z — w8b: FL23 loop-one-clock concept 4/7 — rb-vision 1 row → 0 (Director 19:00 pick; rb-ai next in my lane; rb-kinematics stays w5's) [stamp corrected from 1915Z]
 
 - **The row** (law's own output): :158 GlowNode dur={3} — the decision-node pulse at the arrow's landing rode a private 3 s clock inside the law-locked DUR = 12.
 - **The fix** (ONE file, rb-vision-loop.tsx, rhythm preserved exactly): the node became inline circles with GlowNode's own values (core r 5→7.25 opacity 1↔.45; halo r 10→16, static 12 = 5×2.4, opacity .35↔0) pulsing **4 pulses/period** (one per 3 s, 9-point keyTimes PULSE_KT — the rb-frames/rb-ros accepted shape), seams value-continuous, keyTimes strictly monotonic. No motion-map claim on this call; GlowNode import drops (helper keeps serving on-clock callers). No threshold touched; the law file untouched.

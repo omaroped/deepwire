@@ -168,7 +168,7 @@ export function RbVisionLoop({ lang }: AmbientSceneProps) {
               </circle>
               <circle cx={NODE[0]} cy={NODE[1]} r={12} fill="none" stroke={GREEN} strokeWidth={1} opacity={0.25}>
                 <animate attributeName="r" values="10;16;10;16;10;16;10;16;10" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
-                <animate attributeName="opacity" values=".35;0;.35;.35;0;.35;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+                <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
               </circle>
             </g>
           </Timed>

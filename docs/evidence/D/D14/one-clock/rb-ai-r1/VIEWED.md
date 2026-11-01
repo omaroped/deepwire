@@ -43,3 +43,9 @@ one clock" (law-after.txt; was 24 sites + 2 rows). **The law now has exactly 1 r
 rb-kinematics (w5's lane)** — my FL23 loops are done. The law stays UNWIRED in test:ci,
 wired only once 45/45 green per the standing discipline. tests/ci/rb-ai.test.mjs EXIT 0;
 lint 0 errors; tsc 0.
+
+CORRECTION (Director 19:58 review, PARTIAL — real UTC 18:58Z): both halo opacity value
+lists I wrote (".35;0;.35;.35;0;.35;.35;0;.35") duplicated the seam value — 3 dips per
+period, out of phase with the 4 r pulses (GlowNode dips once per pulse). Fixed under the
+new law rule D in halo-sync r2 (docs/evidence/D/D14/one-clock/rb-ai-r2/ + halo-sync-r2
+for the law); the r1 after-frames above predate that fix.

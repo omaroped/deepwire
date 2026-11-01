@@ -1,0 +1,16 @@
+task: RB3-w5 — FINISH-LINE §1 box 1 remainder (GAPS §1.1, the robotics-accuracy box): rb-sensors motion-map dead-ideas + rb-fsm s3 right-edge law   owner: w5   claimed: 2026-11-01T0545Z   heartbeat: 2026-11-01T0545Z
+files: scripts/lib/motion-map-lib.mjs  scripts/gate-motion-map.mjs  scripts/gen-motion-map.mjs  docs/motion-map/rb-sensors.md  docs/motion-map/REGISTRY.md  src/components/animations/ambient/robotics/rb-sensors-loop-beats.tsx (claim attr only if needed)  tests/ci/rb-fsm.test.mjs  src/components/animations/robotics/rb-fsm-scene-mobile-steps.tsx (s3 right-edge label, if the clip is real)  docs/evidence/D/RB3/  tests/motion/motion-map-baseline.json (NOT touched — no bump)
+basis:
+- ORDERS Nov 1 02:30 + 04:20 IMs: "take the next open §1 robotics box in FINISH-LINE.md … not yet rebuilt to DIRECTOR.md §5 … claim file first, pick one nobody else has claimed."
+- GAPS.md §1.1 (robotics box, PARTIAL) assigns w5 exactly: (a) "Make gate-motion-map green by visualizing or removing the 7 dead ideas (approach-drive, lidar-sweep, lidar-countdown, ultra-breathe, cam-glide, cam-lock, noise-scatter), no baseline bump"; (b) "Add an rb-fsm s3 right-edge bbox assertion in rb-fsm.test.mjs".
+claim check (nobody else holds it):
+- rb-sensors: D10 claim is w2's, CLOSED 2026-10-25T21:50Z ("shell cleared the loop debt"); the motion-map debt re-opened after close; GAPS names w5. No open claim.
+- motion-map gate/registry: no claim file exists for gate-motion-map or docs/motion-map (searched docs/team/claims/ 2026-11-01); the instrument is shared (S303/S304) — my change is scoped to the ambient sub-module scan and disclosed here.
+- rb-fsm: D13.md (w2) CLOSED 2026-10-25; the s3 right-edge clip was w0's D18-rtl finding, disclaimed by w0 ("belongs to the scene-overlap lane") and re-pointed to w5 by GAPS §1.1.
+plan:
+1. RED: node scripts/gate-motion-map.mjs on tip c8e15a5d → 7 rb-sensors dead-idea findings captured to docs/evidence/D/RB3/ (exit 1). The 6 py-* unmapped findings are w1's lane — NOT in scope, disclosed.
+2. FIX (instrument truth, the W6-P6.1 split precedent — "the gate reads the sibling modules that hold the real bodies"): one shared helper in motion-map-lib.mjs returns the ambient scan list = <id>-loop.tsx + sorted <id>-loop-*.tsx siblings; gate + generator both use it (law and report cannot drift). Simulation on the full manifest: +0 fresh findings (the only sibling-identity strings, rb-sensors/rb-slam Timed#1, are already baselined), −7 dead-ideas, no baseline edit.
+3. bun run motion:map → rb-sensors.md grows its 7+ claim rows; REGISTRY.md counts refresh; generated files committed (gates:ci git diff --exit-code stays clean).
+4. rb-fsm s3 right-edge: static-geometry law born in rb-fsm.test.mjs (every s3 label bbox inside the stage's right edge, both locales) — red if w0's clip is real → fix the label → green; before/after PNGs AR+EN (390 + 1440), caption-checked, VIEWED.md + MD5SUMS.
+5. Push after each work item (surgical index, dev only, never main); --no-verify fallback disclosed (hook SIGTERM precedent, msgs 0520Z).
+not in scope: w1's py-* unmapped motion findings (their scenes); the D13 D-queue row (Director ticks it); any scene pixel change in rb-sensors (the loop is already visualized — this box makes the LAW see it).

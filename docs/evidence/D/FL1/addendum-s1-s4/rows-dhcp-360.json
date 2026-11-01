@@ -1,0 +1,92 @@
+[
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«العنوان: ⁦192.168.1.50⁩» (162,354) ∩ «القناع: ⁦255.255.255.0⁩» (161,367) by 115×2 px",
+  "sig": "العنوان: ⁦192.168.1.50⁩@162,354|القناع: ⁦255.255.255.0⁩@161,367"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«القناع: ⁦255.255.255.0⁩» (161,367) ∩ «البوابة: ⁦192.168.1.1⁩» (174,380) by 103×2 px",
+  "sig": "القناع: ⁦255.255.255.0⁩@161,367|البوابة: ⁦192.168.1.1⁩@174,380"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«البوابة: ⁦192.168.1.1⁩» (174,380) ∩ «⁦DNS: 8.8.8.8 · 1.1.1.1⁩» (156,393) by 103×2 px",
+  "sig": "البوابة: ⁦192.168.1.1⁩@174,380|⁦DNS: 8.8.8.8 · 1.1.1.1⁩@156,393"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«⁦DNS: 8.8.8.8 · 1.1.1.1⁩» (156,393) ∩ «مدة الإيجار: 24 ساعة» (180,406) by 97×2 px",
+  "sig": "⁦DNS: 8.8.8.8 · 1.1.1.1⁩@156,393|مدة الإيجار: 24 ساعة@180,406"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«DHCP» (51,317) crossed by a line sw=1.6 near (68,320)",
+  "sig": "DHCP@51,317|line@68,320,0x87"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«Address: 192.168.1.50» (83,347) ∩ «Mask: 255.255.255.0» (83,360) by 119×2 px",
+  "sig": "Address: 192.168.1.50@83,347|Mask: 255.255.255.0@83,360"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«Mask: 255.255.255.0» (83,360) ∩ «Gateway: 192.168.1.1» (83,373) by 119×2 px",
+  "sig": "Mask: 255.255.255.0@83,360|Gateway: 192.168.1.1@83,373"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«Gateway: 192.168.1.1» (83,373) ∩ «DNS: 8.8.8.8 · 1.1.1.1» (83,386) by 121×2 px",
+  "sig": "Gateway: 192.168.1.1@83,373|DNS: 8.8.8.8 · 1.1.1.1@83,386"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«DNS: 8.8.8.8 · 1.1.1.1» (83,386) ∩ «Lease: 24 hours» (83,398) by 89×2 px",
+  "sig": "DNS: 8.8.8.8 · 1.1.1.1@83,386|Lease: 24 hours@83,398"
+ },
+ {
+  "id": "dhcp",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«DHCP» (276,310) crossed by a line sw=1.6 near (292,313)",
+  "sig": "DHCP@276,310|line@292,313,0x87"
+ }
+]

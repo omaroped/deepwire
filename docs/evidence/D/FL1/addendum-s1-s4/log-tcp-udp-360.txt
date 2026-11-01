@@ -1,0 +1,25 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  RED tcp-udp s2 ar@360 [label-crosses-line] «العميل» (278,278) crossed by a line sw=2.4 near (296,293)
+  RED tcp-udp s2 ar@360 [label-crosses-line] «الخادم» (47,278) crossed by a line sw=2.4 near (65,293)
+  RED tcp-udp s3 ar@360 [label-crosses-line] «العميل» (280,272) crossed by a line sw=2.4 near (296,287)
+  RED tcp-udp s3 ar@360 [label-crosses-line] «الخادم» (50,272) crossed by a line sw=2.4 near (65,287)
+  RED tcp-udp s4 ar@360 [label-crosses-line] «العميل» (280,277) crossed by a line sw=2.4 near (296,292)
+  RED tcp-udp s4 ar@360 [label-crosses-line] «الخادم» (50,277) crossed by a line sw=2.4 near (65,292)
+  RED tcp-udp s4 ar@360 [label-crosses-line] «ضاعت — ولا إعادة إرسال» (42,334) crossed by a line sw=2.4 near (65,335)
+  RED tcp-udp s4 ar@360 [label-crosses-line] «datagram 1» (96,293) crossed by a line sw=3.2 near (165,303)
+  RED tcp-udp s4 ar@360 [label-crosses-line] «datagram 2» (96,314) crossed by a line sw=3.2 near (165,324)
+  RED tcp-udp s4 ar@360 [label-crosses-line] «datagram 4» (96,355) crossed by a line sw=3.2 near (165,365)
+  RED tcp-udp s4 ar@360 [label-crosses-line] «datagram 5» (96,376) crossed by a line sw=3.2 near (165,385)
+  · ar@360 tcp-udp: done
+  · en@360 tcp-udp: done
+  catalog rows → docs/evidence/D/FL1/addendum-s1-s4/rows-tcp-udp-360.json
+  label-crosses-line: 11
+net-label-crossing: 1 concepts × 5 steps × 360 px × ar+en — 11 finding row(s) across 1 concepts (worst: tcp-udp = 11) — 3 birth frame(s) in /tmp/dw-fl1-shots-Ab4MTX
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim

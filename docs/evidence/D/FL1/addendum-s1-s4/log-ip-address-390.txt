@@ -1,0 +1,18 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  RED ip-address s3 ar@390 [label-crosses-pill] «64» (165,285) rides a pill at (170,266) by 11×2 px
+  RED ip-address s3 ar@390 [label-crosses-pill] «32» (209,285) rides a pill at (170,266) by 11×2 px
+  · ar@390 ip-address: done
+  RED ip-address s3 en@390 [label-crosses-pill] «64» (165,277) rides a pill at (170,259) by 11×2 px
+  RED ip-address s3 en@390 [label-crosses-pill] «32» (209,277) rides a pill at (170,259) by 11×2 px
+  · en@390 ip-address: done
+  catalog rows → docs/evidence/D/FL1/addendum-s1-s4/rows-ip-address-390.json
+  label-crosses-pill: 4
+net-label-crossing: 1 concepts × 5 steps × 390 px × ar+en — 4 finding row(s) across 1 concepts (worst: ip-address = 4) — 2 birth frame(s) in /tmp/dw-fl1-shots-X3kkUp
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim

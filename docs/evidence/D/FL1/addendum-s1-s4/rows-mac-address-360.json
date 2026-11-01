@@ -1,0 +1,29 @@
+[
+ {
+  "id": "mac-address",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الهاتف» (184,321) crossed by a path sw=3.4 near (214,321)",
+  "sig": "الهاتف@184,321|path@89,302,184x19"
+ },
+ {
+  "id": "mac-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«switch» (46,298) crossed by a path sw=3.4 near (84,297)",
+  "sig": "switch@46,298|path@81,293,96x27"
+ },
+ {
+  "id": "mac-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«phone» (184,318) crossed by a path sw=3.4 near (219,317)",
+  "sig": "phone@184,318|path@89,299,184x19"
+ }
+]

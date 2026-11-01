@@ -1,0 +1,38 @@
+[
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-pill",
+  "detail": "«64» (152,282) rides a pill at (158,265) by 11×2 px",
+  "sig": "64@152,282|pill@158,265"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-pill",
+  "detail": "«32» (192,282) rides a pill at (158,265) by 11×2 px",
+  "sig": "32@192,282|pill@158,265"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-pill",
+  "detail": "«64» (152,275) rides a pill at (158,258) by 11×2 px",
+  "sig": "64@152,275|pill@158,258"
+ },
+ {
+  "id": "ip-address",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-pill",
+  "detail": "«32» (192,275) rides a pill at (158,258) by 11×2 px",
+  "sig": "32@192,275|pill@158,258"
+ }
+]

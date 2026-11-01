@@ -1,0 +1,15 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  · ar@390 router-switch: done
+  RED router-switch s3 en@390 [label-crosses-line] «broadcast-domain fence» (194,314) crossed by a line sw=3.0 near (223,313)
+  · en@390 router-switch: done
+  catalog rows → docs/evidence/D/FL1/addendum-s1-s4/rows-router-switch-390.json
+  label-crosses-line: 1
+net-label-crossing: 1 concepts × 5 steps × 390 px × ar+en — 1 finding row(s) across 1 concepts (worst: router-switch = 1) — 1 birth frame(s) in /tmp/dw-fl1-shots-VOxlq7
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim

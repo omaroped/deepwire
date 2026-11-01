@@ -1,0 +1,27 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  RED dhcp s3 ar@390 [label-crosses-label] «باقة العرض (Offer)» (144,322) ∩ «العنوان: ⁦192.168.1.50⁩» (175,337) by 71×2 px
+  RED dhcp s3 ar@390 [label-crosses-label] «العنوان: ⁦192.168.1.50⁩» (175,337) ∩ «القناع: ⁦255.255.255.0⁩» (173,351) by 126×4 px
+  RED dhcp s3 ar@390 [label-crosses-label] «القناع: ⁦255.255.255.0⁩» (173,351) ∩ «البوابة: ⁦192.168.1.1⁩» (187,365) by 114×4 px
+  RED dhcp s3 ar@390 [label-crosses-label] «البوابة: ⁦192.168.1.1⁩» (187,365) ∩ «⁦DNS: 8.8.8.8 · 1.1.1.1⁩» (169,380) by 114×4 px
+  RED dhcp s3 ar@390 [label-crosses-label] «⁦DNS: 8.8.8.8 · 1.1.1.1⁩» (169,380) ∩ «مدة الإيجار: 24 ساعة» (192,394) by 109×4 px
+  RED dhcp s4 ar@390 [label-crosses-line] «DHCP» (54,296) crossed by a line sw=1.6 near (72,301)
+  · ar@390 dhcp: done
+  RED dhcp s3 en@390 [label-crosses-label] «the Offer bundle» (145,340) ∩ «Address: 192.168.1.50» (89,356) by 84×2 px
+  RED dhcp s3 en@390 [label-crosses-label] «Address: 192.168.1.50» (89,356) ∩ «Mask: 255.255.255.0» (89,370) by 130×4 px
+  RED dhcp s3 en@390 [label-crosses-label] «Mask: 255.255.255.0» (89,370) ∩ «Gateway: 192.168.1.1» (89,384) by 130×4 px
+  RED dhcp s3 en@390 [label-crosses-label] «Gateway: 192.168.1.1» (89,384) ∩ «DNS: 8.8.8.8 · 1.1.1.1» (89,398) by 132×4 px
+  RED dhcp s3 en@390 [label-crosses-label] «DNS: 8.8.8.8 · 1.1.1.1» (89,398) ∩ «Lease: 24 hours» (89,412) by 94×4 px
+  RED dhcp s4 en@390 [label-crosses-line] «DHCP» (301,315) crossed by a line sw=1.6 near (318,319)
+  · en@390 dhcp: done
+  catalog rows → docs/evidence/D/FL1/addendum-s1-s4/rows-dhcp-390.json
+  label-crosses-label: 10
+  label-crosses-line: 2
+net-label-crossing: 1 concepts × 5 steps × 390 px × ar+en — 12 finding row(s) across 1 concepts (worst: dhcp = 12) — 4 birth frame(s) in /tmp/dw-fl1-shots-IWM2Vs
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim

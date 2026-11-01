@@ -1,0 +1,11 @@
+[
+ {
+  "id": "router-switch",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«broadcast-domain fence» (194,314) crossed by a line sw=3.0 near (223,313)",
+  "sig": "broadcast-domain fence@194,314|line@223,231,0x82"
+ }
+]

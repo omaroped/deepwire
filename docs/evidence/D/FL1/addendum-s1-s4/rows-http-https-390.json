@@ -1,0 +1,155 @@
+[
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«Host: example.com» (185,366) ∩ «User-Agent: Firefox» (186,381) by 113×3 px",
+  "sig": "Host: example.com@185,366|User-Agent: Firefox@186,381"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«User-Agent: Firefox» (186,381) ∩ «Accept-Language: ar» (177,395) by 113×3 px",
+  "sig": "User-Agent: Firefox@186,381|Accept-Language: ar@177,395"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«HTTP/1.1 200 OK» (182,263) ∩ «Content-Type: text/html» (166,278) by 124×5 px",
+  "sig": "HTTP/1.1 200 OK@182,263|Content-Type: text/html@166,278"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«أفعال الطلب —» (157,234) ∩ «كل فعل تصرف مختلف على المور…» (100,249) by 76×3 px",
+  "sig": "أفعال الطلب —@157,234|كل فعل تصرف مختلف على المور…@100,249"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«200» (297,254) ∩ «نجاح» (315,278) by 24×4 px",
+  "sig": "200@297,254|نجاح@315,278"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«301» (135,254) ∩ «تحويل دائم» (124,278) by 42×4 px",
+  "sig": "301@135,254|تحويل دائم@124,278"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«404» (297,328) ∩ «لا وجود للعنوان» (264,352) by 42×4 px",
+  "sig": "404@297,328|لا وجود للعنوان@264,352"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«500» (135,328) ∩ «تعثر في الخادم» (113,352) by 42×4 px",
+  "sig": "500@135,328|تعثر في الخادم@113,352"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«Host: example.com» (91,363) ∩ «User-Agent: Firefox» (91,377) by 113×3 px",
+  "sig": "Host: example.com@91,363|User-Agent: Firefox@91,377"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«User-Agent: Firefox» (91,377) ∩ «Accept-Language: ar» (91,392) by 113×3 px",
+  "sig": "User-Agent: Firefox@91,377|Accept-Language: ar@91,392"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«HTTP/1.1 200 OK» (84,260) ∩ «Content-Type: text/html» (84,275) by 125×5 px",
+  "sig": "HTTP/1.1 200 OK@84,260|Content-Type: text/html@84,275"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«the request verbs —» (138,231) ∩ «each a different action on …» (67,246) by 115×3 px",
+  "sig": "the request verbs —@138,231|each a different action on …@67,246"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«200» (51,250) ∩ «success» (51,275) by 42×4 px",
+  "sig": "200@51,250|success@51,275"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«301» (213,250) ∩ «permanent redirect» (213,275) by 42×4 px",
+  "sig": "301@213,250|permanent redirect@213,275"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«404» (51,324) ∩ «not found» (51,349) by 42×4 px",
+  "sig": "404@51,324|not found@51,349"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«500» (213,324) ∩ «server stumbled» (213,349) by 42×4 px",
+  "sig": "500@213,324|server stumbled@213,349"
+ },
+ {
+  "id": "http-https",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "probe-error",
+  "detail": "Error: waitForTimeout: Target page, context or browser has been closed",
+  "sig": "err"
+ }
+]

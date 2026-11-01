@@ -1,0 +1,47 @@
+[
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الهاتف» (199,329) crossed by a path sw=2.4 near (232,329)",
+  "sig": "الهاتف@199,329|path@95,309,202x21"
+ },
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«MAC الهاتف → منفذ 2» (125,289) ∩ «MAC الحاسوب → منفذ 5» (125,304) by 116×3 px",
+  "sig": "MAC الهاتف → منفذ 2@125,289|MAC الحاسوب → منفذ 5@125,304"
+ },
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«switch» (47,304) crossed by a path sw=2.4 near (89,304)",
+  "sig": "switch@47,304|path@87,300,105x30"
+ },
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«phone» (199,326) crossed by a path sw=2.4 near (235,326)",
+  "sig": "phone@199,326|path@95,306,202x21"
+ },
+ {
+  "id": "mac-address",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«phone MAC → port 2» (125,286) ∩ «laptop MAC → port 5» (125,301) by 121×3 px",
+  "sig": "phone MAC → port 2@125,286|laptop MAC → port 5@125,301"
+ }
+]

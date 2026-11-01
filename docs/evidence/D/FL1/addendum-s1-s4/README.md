@@ -1,0 +1,42 @@
+# FL1 s1–s4 phone-corpus addendum — born-RED catalog (w2c5)
+
+law: tests/ci/net-label-crossing.test.mjs (FINISH-LINE §1 box 2) · claim: docs/team/claims/FL1-w2c5.md
+born-RED run: 2026-11-01T1739–1859Z (real UTC), chunked per the claim (CONCEPTS=<id> × NET_VW ∈ {390, 360}), steps s1..s5 (s1–s4 = the addendum corpus; s5 = regression watch), ar+en, reduced-motion, settled ≥ 2400 ms, fonts ready. The standalone production build + chromium 151 (headless shell, playwright v1234). The detector, thresholds (TEXT_TOL 2, BAND_GRACE 0.75) and selftest are UNCHANGED from the accepted birth law — this addendum only ARMS the ratchet by freezing the birth keys (FL1_RED_BIRTH, 132 keys, may only shrink).
+
+## The number
+
+**132 defect rows over s1–s4 × 390/360 × ar+en** (224 measured phone pages: 240 − nat's 16 disclosed), all 132 sigs unique → 132 frozen ratchet keys.
+
+- kinds: label-crosses-line 66 · label-crosses-label 58 · label-crosses-pill 8
+- steps: s1 34 · s2 12 · s3 33 · s4 53
+- s5 (w2c4's accepted fix rounds): **0 defect rows — no regression** (the single s5 entry in the raw rows is a probe-error env flake, see disclosures)
+
+## Per concept (s1–s4, 390+360 summed)
+
+| concept | 390 | 360 | sum | worst class |
+|---|---|---|---|---|
+| subnetting | 19 | 9 | 28 | label∩label (math-note stack) |
+| http-https | 17 | 10 | 27 | label∩label (tight line-boxes) |
+| dhcp | 12 | 10 | 22 | label∩label (lease-field stack) |
+| tcp-udp | 11 | 11 | 22 | label∩line (datagram captions) |
+| mac-address | 5 | 3 | 8 | mixed |
+| ip-address | 4 | 4 | 8 | label∩pill («64»/«32» octets ride a chip) |
+| vpn | 4 | 3 | 7 | label∩line |
+| ports | 6 | 0 | 6 | label∩line |
+| packets | 4 | 0 | 4 | label∩line |
+| router-switch | 1 | 0 | 1 | label∩line |
+| dns | 0 | 0 | 0 | clean (w3b's fix rounds cover the phone surface) |
+| firewall | 0 | 0 | 0 | clean |
+| osi | 0 | 0 | 0 | clean |
+| nat | — | — | — | phoneHidden; see disclosure |
+
+## Disclosures (honest scope, same class as the birth run's crash rows)
+
+1. **nat phone pass hung the browser** at 390 AND 360 (both locales' en pass never returned; the ar pass completed with **0 RED rows observed** in log-nat-390.txt / log-nat-360.txt before the hang). The 7-minute per-chunk guard (runner-side `timeout 420`, scripts/w2c5-fl1-s1s4-scan.sh) killed both chunks, so rows-nat-*.json was never written. This is the page/environment (nat is phoneHidden — its CSS-swapped phone note page is w3's un-hide lane), NOT the detector: the selftest fired green at the start of both chunks. Not frozen as defects; re-attempt belongs to the un-hide lane's re-scan.
+2. **1 probe-error row** (http-https s5 en@390, "browser has been closed" mid-wait): env flake, not a defect — not frozen. s5 therefore reads 0 defect rows.
+3. **birth/ frames (51 PNG)** are the law's own failing-page shots from the chunk runs (one per failing page, viewport screenshots). They document the defect classes; the authoritative per-row before/after pairs come with each fix round, shot clean per the claim (consent-store seeded, settled frames), every pair VIEWED against its step caption.
+4. The runner scripts/w2c5-fl1-s1s4-scan.sh kills the law's orphaned standalone server between chunks (the law never stops its spawned server — ~10 orphans exhausted the 4 GB sandbox once; OOM lesson). Runner hygiene only; the law file's only change this round is the FL1_RED_BIRTH freeze (MD5SUMS-law-freeze.txt).
+
+## Order of battle (worst-first, ONE class per commit)
+
+subnetting → http-https → dhcp → tcp-udp → mac-address → ip-address → vpn → ports → packets → router-switch. Per fixed class: the concept re-run (CONCEPTS=<id> × both widths) reads 0 before the next class moves; before/after frames AR+EN × 390/360 per fixed row, VIEWED.md lines naming what each frame's highlight shows against its caption; MD5SUMS per round.

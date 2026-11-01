@@ -1,0 +1,83 @@
+[
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (156,310) crossed by a circle sw=2.0 near (166,325)",
+  "sig": ".11@156,310|circle@166,311,29x29"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (156,352) crossed by a circle sw=2.0 near (173,353)",
+  "sig": ".15@156,352|circle@151,297,58x58"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (156,352) crossed by a circle sw=2.0 near (173,367)",
+  "sig": ".15@156,352|circle@138,284,83x83"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (222,310) crossed by a circle sw=2.0 near (222,324)",
+  "sig": ".12@222,310|circle@138,284,83x83"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (156,307) crossed by a circle sw=2.0 near (166,322)",
+  "sig": ".11@156,307|circle@166,308,29x29"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (156,348) crossed by a circle sw=2.0 near (173,350)",
+  "sig": ".15@156,348|circle@151,293,58x58"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (156,348) crossed by a circle sw=2.0 near (173,363)",
+  "sig": ".15@156,348|circle@138,281,83x83"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«one broadcast domain» (55,272) crossed by a circle sw=2.0 near (158,287)",
+  "sig": "one broadcast domain@55,272|circle@138,281,83x83"
+ },
+ {
+  "id": "subnetting",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (222,307) crossed by a circle sw=2.0 near (222,320)",
+  "sig": ".12@222,307|circle@138,281,83x83"
+ }
+]

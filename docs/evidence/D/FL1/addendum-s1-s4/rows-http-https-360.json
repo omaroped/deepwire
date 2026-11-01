@@ -1,0 +1,92 @@
+[
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«HTTP/1.1 200 OK» (171,261) ∩ «Content-Type: text/html» (150,275) by 110×4 px",
+  "sig": "HTTP/1.1 200 OK@171,261|Content-Type: text/html@150,275"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«200» (273,252) ∩ «نجاح» (291,275) by 21×4 px",
+  "sig": "200@273,252|نجاح@291,275"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«301» (125,252) ∩ «تحويل دائم» (114,275) by 39×4 px",
+  "sig": "301@125,252|تحويل دائم@114,275"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«404» (273,319) ∩ «لا وجود للعنوان» (243,342) by 39×4 px",
+  "sig": "404@273,319|لا وجود للعنوان@243,342"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«500» (125,319) ∩ «تعثر في الخادم» (103,342) by 39×4 px",
+  "sig": "500@125,319|تعثر في الخادم@103,342"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«HTTP/1.1 200 OK» (79,258) ∩ «Content-Type: text/html» (79,272) by 110×4 px",
+  "sig": "HTTP/1.1 200 OK@79,258|Content-Type: text/html@79,272"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«200» (48,248) ∩ «success» (48,272) by 39×4 px",
+  "sig": "200@48,248|success@48,272"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«301» (196,248) ∩ «permanent redirect» (196,272) by 39×4 px",
+  "sig": "301@196,248|permanent redirect@196,272"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«404» (48,316) ∩ «not found» (48,339) by 39×4 px",
+  "sig": "404@48,316|not found@48,339"
+ },
+ {
+  "id": "http-https",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«500» (196,316) ∩ «server stumbled» (196,339) by 39×4 px",
+  "sig": "500@196,316|server stumbled@196,339"
+ }
+]

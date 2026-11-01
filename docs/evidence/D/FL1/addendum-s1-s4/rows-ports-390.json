@@ -1,0 +1,56 @@
+[
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (268,309) crossed by a line sw=2.0 near (280,309)",
+  "sig": "جهازكم@268,309|line@280,304,0x5"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (268,309) crossed by a line sw=2.0 near (293,309)",
+  "sig": "جهازكم@268,309|line@293,304,0x5"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«جهازكم» (268,309) crossed by a line sw=2.0 near (274,309)",
+  "sig": "جهازكم@268,309|line@274,309,25x0"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (202,306) crossed by a line sw=2.0 near (231,306)",
+  "sig": "your device@202,306|line@231,300,0x5"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (202,306) crossed by a line sw=2.0 near (243,306)",
+  "sig": "your device@202,306|line@243,300,0x5"
+ },
+ {
+  "id": "ports",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«your device» (202,306) crossed by a line sw=2.0 near (225,306)",
+  "sig": "your device@202,306|line@225,306,25x0"
+ }
+]

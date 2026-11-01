@@ -1,0 +1,101 @@
+[
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (303,283) crossed by a line sw=2.4 near (322,300)",
+  "sig": "العميل@303,283|line@322,300,0x111"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (50,283) crossed by a line sw=2.4 near (68,300)",
+  "sig": "الخادم@50,283|line@68,300,0x111"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (304,276) crossed by a line sw=2.4 near (322,293)",
+  "sig": "العميل@304,276|line@322,293,0x120"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (51,276) crossed by a line sw=2.4 near (68,293)",
+  "sig": "الخادم@51,276|line@68,293,0x120"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«العميل» (304,281) crossed by a line sw=2.4 near (322,297)",
+  "sig": "العميل@304,281|line@322,297,0x115"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الخادم» (51,281) crossed by a line sw=2.4 near (68,297)",
+  "sig": "الخادم@51,281|line@68,297,0x115"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«ضاعت — ولا إعادة إرسال» (48,345) crossed by a line sw=2.4 near (68,345)",
+  "sig": "ضاعت — ولا إعادة إرسال@48,345|line@68,297,0x115"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 1» (108,300) crossed by a line sw=3.2 near (178,310)",
+  "sig": "datagram 1@108,300|line@68,310,254x0"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 2» (108,322) crossed by a line sw=3.2 near (178,333)",
+  "sig": "datagram 2@108,322|line@68,333,254x0"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 4» (108,367) crossed by a line sw=3.2 near (178,378)",
+  "sig": "datagram 4@108,367|line@68,378,254x0"
+ },
+ {
+  "id": "tcp-udp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«datagram 5» (108,390) crossed by a line sw=3.2 near (178,400)",
+  "sig": "datagram 5@108,390|line@68,400,254x0"
+ }
+]

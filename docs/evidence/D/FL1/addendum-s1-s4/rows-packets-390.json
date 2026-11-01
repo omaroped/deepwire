@@ -1,0 +1,38 @@
+[
+ {
+  "id": "packets",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«192.168.1.10» (49,326) ∩ «الوجهة» (49,341) by 33×3 px",
+  "sig": "192.168.1.10@49,326|الوجهة@49,341"
+ },
+ {
+  "id": "packets",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«93.184.216.34» (49,357) ∩ «الترتيب» (49,373) by 33×3 px",
+  "sig": "93.184.216.34@49,357|الترتيب@49,373"
+ },
+ {
+  "id": "packets",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«192.168.1.10» (49,323) ∩ «Destination» (49,338) by 66×3 px",
+  "sig": "192.168.1.10@49,323|Destination@49,338"
+ },
+ {
+  "id": "packets",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«93.184.216.34» (49,354) ∩ «Sequence» (49,370) by 58×3 px",
+  "sig": "93.184.216.34@49,354|Sequence@49,370"
+ }
+]

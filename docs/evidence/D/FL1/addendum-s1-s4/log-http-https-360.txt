@@ -1,0 +1,24 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  RED http-https s2 ar@360 [label-crosses-label] «HTTP/1.1 200 OK» (171,261) ∩ «Content-Type: text/html» (150,275) by 110×4 px
+  RED http-https s4 ar@360 [label-crosses-label] «200» (273,252) ∩ «نجاح» (291,275) by 21×4 px
+  RED http-https s4 ar@360 [label-crosses-label] «301» (125,252) ∩ «تحويل دائم» (114,275) by 39×4 px
+  RED http-https s4 ar@360 [label-crosses-label] «404» (273,319) ∩ «لا وجود للعنوان» (243,342) by 39×4 px
+  RED http-https s4 ar@360 [label-crosses-label] «500» (125,319) ∩ «تعثر في الخادم» (103,342) by 39×4 px
+  · ar@360 http-https: done
+  RED http-https s2 en@360 [label-crosses-label] «HTTP/1.1 200 OK» (79,258) ∩ «Content-Type: text/html» (79,272) by 110×4 px
+  RED http-https s4 en@360 [label-crosses-label] «200» (48,248) ∩ «success» (48,272) by 39×4 px
+  RED http-https s4 en@360 [label-crosses-label] «301» (196,248) ∩ «permanent redirect» (196,272) by 39×4 px
+  RED http-https s4 en@360 [label-crosses-label] «404» (48,316) ∩ «not found» (48,339) by 39×4 px
+  RED http-https s4 en@360 [label-crosses-label] «500» (196,316) ∩ «server stumbled» (196,339) by 39×4 px
+  · en@360 http-https: done
+  catalog rows → docs/evidence/D/FL1/addendum-s1-s4/rows-http-https-360.json
+  label-crosses-label: 10
+net-label-crossing: 1 concepts × 5 steps × 360 px × ar+en — 10 finding row(s) across 1 concepts (worst: http-https = 10) — 4 birth frame(s) in /tmp/dw-fl1-shots-kMjCYB
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim

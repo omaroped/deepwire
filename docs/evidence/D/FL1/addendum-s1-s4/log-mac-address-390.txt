@@ -1,0 +1,20 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  RED mac-address s4 ar@390 [label-crosses-line] «الهاتف» (199,329) crossed by a path sw=2.4 near (232,329)
+  RED mac-address s4 ar@390 [label-crosses-label] «MAC الهاتف → منفذ 2» (125,289) ∩ «MAC الحاسوب → منفذ 5» (125,304) by 116×3 px
+  · ar@390 mac-address: done
+  RED mac-address s4 en@390 [label-crosses-line] «switch» (47,304) crossed by a path sw=2.4 near (89,304)
+  RED mac-address s4 en@390 [label-crosses-line] «phone» (199,326) crossed by a path sw=2.4 near (235,326)
+  RED mac-address s4 en@390 [label-crosses-label] «phone MAC → port 2» (125,286) ∩ «laptop MAC → port 5» (125,301) by 121×3 px
+  · en@390 mac-address: done
+  catalog rows → docs/evidence/D/FL1/addendum-s1-s4/rows-mac-address-390.json
+  label-crosses-line: 3
+  label-crosses-label: 2
+net-label-crossing: 1 concepts × 5 steps × 390 px × ar+en — 5 finding row(s) across 1 concepts (worst: mac-address = 5) — 2 birth frame(s) in /tmp/dw-fl1-shots-KCTOXX
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim

@@ -1,0 +1,17 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  RED vpn s1 ar@360 [label-crosses-line] «المتلصص» (273,303) crossed by a path sw=2.0 near (289,303)
+  · ar@360 vpn: done
+  RED vpn s1 en@360 [label-crosses-line] «the snoop» (37,295) crossed by a path sw=2.0 near (58,296)
+  RED vpn s4 en@360 [label-crosses-line] «VPN gateway» (186,356) crossed by a line sw=1.8 near (199,356)
+  · en@360 vpn: done
+  catalog rows → docs/evidence/D/FL1/addendum-s1-s4/rows-vpn-360.json
+  label-crosses-line: 3
+net-label-crossing: 1 concepts × 5 steps × 360 px × ar+en — 3 finding row(s) across 1 concepts (worst: vpn = 3) — 3 birth frame(s) in /tmp/dw-fl1-shots-UnHLWW
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim

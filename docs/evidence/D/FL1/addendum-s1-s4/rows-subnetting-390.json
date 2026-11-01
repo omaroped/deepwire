@@ -1,0 +1,173 @@
+[
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (168,317) crossed by a circle sw=2.0 near (179,334)",
+  "sig": ".11@168,317|circle@179,319,32x32"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (168,363) crossed by a circle sw=2.0 near (188,366)",
+  "sig": ".15@168,363|circle@163,303,63x63"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (168,317) crossed by a circle sw=2.0 near (168,318)",
+  "sig": ".11@168,317|circle@163,303,63x63"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (240,317) crossed by a circle sw=2.0 near (241,335)",
+  "sig": ".12@240,317|circle@149,289,92x92"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (168,363) crossed by a circle sw=2.0 near (188,380)",
+  "sig": ".15@168,363|circle@149,289,92x92"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«محجوز» (101,350) ∩ «192.168.1.0» (81,365) by 36×3 px",
+  "sig": "محجوز@101,350|192.168.1.0@81,365"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«192.168.1.0» (81,365) ∩ «عنوان الشبكة» (87,381) by 65×3 px",
+  "sig": "192.168.1.0@81,365|عنوان الشبكة@87,381"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«محجوز» (252,350) ∩ «192.168.1.63» (229,365) by 36×3 px",
+  "sig": "محجوز@252,350|192.168.1.63@229,365"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«192.168.1.63» (229,365) ∩ «عنوان البث» (244,381) by 54×3 px",
+  "sig": "192.168.1.63@229,365|عنوان البث@244,381"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (168,314) crossed by a circle sw=2.0 near (179,331)",
+  "sig": ".11@168,314|circle@179,316,32x32"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (168,359) crossed by a circle sw=2.0 near (188,363)",
+  "sig": ".15@168,359|circle@163,300,63x63"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.11» (168,314) crossed by a circle sw=2.0 near (168,315)",
+  "sig": ".11@168,314|circle@163,300,63x63"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.12» (240,314) crossed by a circle sw=2.0 near (241,332)",
+  "sig": ".12@240,314|circle@149,286,92x92"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«.15» (168,359) crossed by a circle sw=2.0 near (188,377)",
+  "sig": ".15@168,359|circle@149,286,92x92"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«one broadcast domain» (58,275) crossed by a circle sw=2.0 near (170,293)",
+  "sig": "one broadcast domain@58,275|circle@149,286,92x92"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«reserved» (93,346) ∩ «192.168.1.0» (81,362) by 53×3 px",
+  "sig": "reserved@93,346|192.168.1.0@81,362"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«192.168.1.0» (81,362) ∩ «network address» (70,377) by 76×3 px",
+  "sig": "192.168.1.0@81,362|network address@70,377"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«reserved» (244,346) ∩ «192.168.1.63» (229,362) by 53×3 px",
+  "sig": "reserved@244,346|192.168.1.63@229,362"
+ },
+ {
+  "id": "subnetting",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«192.168.1.63» (229,362) ∩ «broadcast address» (216,377) by 84×3 px",
+  "sig": "192.168.1.63@229,362|broadcast address@216,377"
+ }
+]

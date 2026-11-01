@@ -1,0 +1,38 @@
+[
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«المتلصص» (297,281) crossed by a path sw=2.0 near (313,281)",
+  "sig": "المتلصص@297,281|path@307,264,29x19"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the snoop» (40,299) crossed by a path sw=2.0 near (59,299)",
+  "sig": "the snoop@40,299|path@54,283,29x19"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«VPN gateway» (204,365) crossed by a line sw=1.8 near (216,366)",
+  "sig": "VPN gateway@204,365|line@216,274,0x155"
+ },
+ {
+  "id": "vpn",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«the reply returns wrapped» (96,417) crossed by a line sw=1.8 near (216,418)",
+  "sig": "the reply returns wrapped@96,417|line@216,274,0x155"
+ }
+]

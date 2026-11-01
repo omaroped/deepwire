@@ -1,0 +1,110 @@
+[
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«باقة العرض (Offer)» (144,322) ∩ «العنوان: ⁦192.168.1.50⁩» (175,337) by 71×2 px",
+  "sig": "باقة العرض (Offer)@144,322|العنوان: ⁦192.168.1.50⁩@175,337"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«العنوان: ⁦192.168.1.50⁩» (175,337) ∩ «القناع: ⁦255.255.255.0⁩» (173,351) by 126×4 px",
+  "sig": "العنوان: ⁦192.168.1.50⁩@175,337|القناع: ⁦255.255.255.0⁩@173,351"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«القناع: ⁦255.255.255.0⁩» (173,351) ∩ «البوابة: ⁦192.168.1.1⁩» (187,365) by 114×4 px",
+  "sig": "القناع: ⁦255.255.255.0⁩@173,351|البوابة: ⁦192.168.1.1⁩@187,365"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«البوابة: ⁦192.168.1.1⁩» (187,365) ∩ «⁦DNS: 8.8.8.8 · 1.1.1.1⁩» (169,380) by 114×4 px",
+  "sig": "البوابة: ⁦192.168.1.1⁩@187,365|⁦DNS: 8.8.8.8 · 1.1.1.1⁩@169,380"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«⁦DNS: 8.8.8.8 · 1.1.1.1⁩» (169,380) ∩ «مدة الإيجار: 24 ساعة» (192,394) by 109×4 px",
+  "sig": "⁦DNS: 8.8.8.8 · 1.1.1.1⁩@169,380|مدة الإيجار: 24 ساعة@192,394"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«DHCP» (54,296) crossed by a line sw=1.6 near (72,301)",
+  "sig": "DHCP@54,296|line@72,301,0x95"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«the Offer bundle» (145,340) ∩ «Address: 192.168.1.50» (89,356) by 84×2 px",
+  "sig": "the Offer bundle@145,340|Address: 192.168.1.50@89,356"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«Address: 192.168.1.50» (89,356) ∩ «Mask: 255.255.255.0» (89,370) by 130×4 px",
+  "sig": "Address: 192.168.1.50@89,356|Mask: 255.255.255.0@89,370"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«Mask: 255.255.255.0» (89,370) ∩ «Gateway: 192.168.1.1» (89,384) by 130×4 px",
+  "sig": "Mask: 255.255.255.0@89,370|Gateway: 192.168.1.1@89,384"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«Gateway: 192.168.1.1» (89,384) ∩ «DNS: 8.8.8.8 · 1.1.1.1» (89,398) by 132×4 px",
+  "sig": "Gateway: 192.168.1.1@89,384|DNS: 8.8.8.8 · 1.1.1.1@89,398"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«DNS: 8.8.8.8 · 1.1.1.1» (89,398) ∩ «Lease: 24 hours» (89,412) by 94×4 px",
+  "sig": "DNS: 8.8.8.8 · 1.1.1.1@89,398|Lease: 24 hours@89,412"
+ },
+ {
+  "id": "dhcp",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«DHCP» (301,315) crossed by a line sw=1.6 near (318,319)",
+  "sig": "DHCP@301,315|line@318,319,0x95"
+ }
+]

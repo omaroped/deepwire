@@ -1,0 +1,31 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  RED http-https s1 ar@390 [label-crosses-label] «Host: example.com» (185,366) ∩ «User-Agent: Firefox» (186,381) by 113×3 px
+  RED http-https s1 ar@390 [label-crosses-label] «User-Agent: Firefox» (186,381) ∩ «Accept-Language: ar» (177,395) by 113×3 px
+  RED http-https s2 ar@390 [label-crosses-label] «HTTP/1.1 200 OK» (182,263) ∩ «Content-Type: text/html» (166,278) by 124×5 px
+  RED http-https s3 ar@390 [label-crosses-label] «أفعال الطلب —» (157,234) ∩ «كل فعل تصرف مختلف على المور…» (100,249) by 76×3 px
+  RED http-https s4 ar@390 [label-crosses-label] «200» (297,254) ∩ «نجاح» (315,278) by 24×4 px
+  RED http-https s4 ar@390 [label-crosses-label] «301» (135,254) ∩ «تحويل دائم» (124,278) by 42×4 px
+  RED http-https s4 ar@390 [label-crosses-label] «404» (297,328) ∩ «لا وجود للعنوان» (264,352) by 42×4 px
+  RED http-https s4 ar@390 [label-crosses-label] «500» (135,328) ∩ «تعثر في الخادم» (113,352) by 42×4 px
+  · ar@390 http-https: done
+  RED http-https s1 en@390 [label-crosses-label] «Host: example.com» (91,363) ∩ «User-Agent: Firefox» (91,377) by 113×3 px
+  RED http-https s1 en@390 [label-crosses-label] «User-Agent: Firefox» (91,377) ∩ «Accept-Language: ar» (91,392) by 113×3 px
+  RED http-https s2 en@390 [label-crosses-label] «HTTP/1.1 200 OK» (84,260) ∩ «Content-Type: text/html» (84,275) by 125×5 px
+  RED http-https s3 en@390 [label-crosses-label] «the request verbs —» (138,231) ∩ «each a different action on …» (67,246) by 115×3 px
+  RED http-https s4 en@390 [label-crosses-label] «200» (51,250) ∩ «success» (51,275) by 42×4 px
+  RED http-https s4 en@390 [label-crosses-label] «301» (213,250) ∩ «permanent redirect» (213,275) by 42×4 px
+  RED http-https s4 en@390 [label-crosses-label] «404» (51,324) ∩ «not found» (51,349) by 42×4 px
+  RED http-https s4 en@390 [label-crosses-label] «500» (213,324) ∩ «server stumbled» (213,349) by 42×4 px
+  · en@390 http-https: done
+  catalog rows → docs/evidence/D/FL1/addendum-s1-s4/rows-http-https-390.json
+  label-crosses-label: 16
+  probe-error: 1
+net-label-crossing: 1 concepts × 5 steps × 390 px × ar+en — 17 finding row(s) across 1 concepts (worst: http-https = 17) — 8 birth frame(s) in /tmp/dw-fl1-shots-EpWz3v
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim

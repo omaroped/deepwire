@@ -1,0 +1,25 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  RED tcp-udp s2 ar@390 [label-crosses-line] «العميل» (303,283) crossed by a line sw=2.4 near (322,300)
+  RED tcp-udp s2 ar@390 [label-crosses-line] «الخادم» (50,283) crossed by a line sw=2.4 near (68,300)
+  RED tcp-udp s3 ar@390 [label-crosses-line] «العميل» (304,276) crossed by a line sw=2.4 near (322,293)
+  RED tcp-udp s3 ar@390 [label-crosses-line] «الخادم» (51,276) crossed by a line sw=2.4 near (68,293)
+  RED tcp-udp s4 ar@390 [label-crosses-line] «العميل» (304,281) crossed by a line sw=2.4 near (322,297)
+  RED tcp-udp s4 ar@390 [label-crosses-line] «الخادم» (51,281) crossed by a line sw=2.4 near (68,297)
+  RED tcp-udp s4 ar@390 [label-crosses-line] «ضاعت — ولا إعادة إرسال» (48,345) crossed by a line sw=2.4 near (68,345)
+  RED tcp-udp s4 ar@390 [label-crosses-line] «datagram 1» (108,300) crossed by a line sw=3.2 near (178,310)
+  RED tcp-udp s4 ar@390 [label-crosses-line] «datagram 2» (108,322) crossed by a line sw=3.2 near (178,333)
+  RED tcp-udp s4 ar@390 [label-crosses-line] «datagram 4» (108,367) crossed by a line sw=3.2 near (178,378)
+  RED tcp-udp s4 ar@390 [label-crosses-line] «datagram 5» (108,390) crossed by a line sw=3.2 near (178,400)
+  · ar@390 tcp-udp: done
+  · en@390 tcp-udp: done
+  catalog rows → docs/evidence/D/FL1/addendum-s1-s4/rows-tcp-udp-390.json
+  label-crosses-line: 11
+net-label-crossing: 1 concepts × 5 steps × 390 px × ar+en — 11 finding row(s) across 1 concepts (worst: tcp-udp = 11) — 3 birth frame(s) in /tmp/dw-fl1-shots-JBQIqL
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim

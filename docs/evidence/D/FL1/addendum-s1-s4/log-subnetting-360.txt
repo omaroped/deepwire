@@ -1,0 +1,23 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  RED subnetting s1 ar@360 [label-crosses-line] «.11» (156,310) crossed by a circle sw=2.0 near (166,325)
+  RED subnetting s1 ar@360 [label-crosses-line] «.15» (156,352) crossed by a circle sw=2.0 near (173,353)
+  RED subnetting s1 ar@360 [label-crosses-line] «.15» (156,352) crossed by a circle sw=2.0 near (173,367)
+  RED subnetting s1 ar@360 [label-crosses-line] «.12» (222,310) crossed by a circle sw=2.0 near (222,324)
+  · ar@360 subnetting: done
+  RED subnetting s1 en@360 [label-crosses-line] «.11» (156,307) crossed by a circle sw=2.0 near (166,322)
+  RED subnetting s1 en@360 [label-crosses-line] «.15» (156,348) crossed by a circle sw=2.0 near (173,350)
+  RED subnetting s1 en@360 [label-crosses-line] «.15» (156,348) crossed by a circle sw=2.0 near (173,363)
+  RED subnetting s1 en@360 [label-crosses-line] «one broadcast domain» (55,272) crossed by a circle sw=2.0 near (158,287)
+  RED subnetting s1 en@360 [label-crosses-line] «.12» (222,307) crossed by a circle sw=2.0 near (222,320)
+  · en@360 subnetting: done
+  catalog rows → docs/evidence/D/FL1/addendum-s1-s4/rows-subnetting-360.json
+  label-crosses-line: 9
+net-label-crossing: 1 concepts × 5 steps × 360 px × ar+en — 9 finding row(s) across 1 concepts (worst: subnetting = 9) — 2 birth frame(s) in /tmp/dw-fl1-shots-32kr9K
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim

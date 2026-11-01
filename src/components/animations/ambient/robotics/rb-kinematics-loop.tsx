@@ -39,7 +39,7 @@
 
 import React from "react";
 export { RB_KINEMATICS_LOOP_LABELS } from "./rb-kinematics-loop-texts";
-import { Amb, useLoopNarrow, ALbl, Timed, GlowNode } from "../shared";
+import { Amb, useLoopNarrow, ALbl, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_KINEMATICS_LOOP_TEXTS } from "./rb-kinematics-loop-texts";
 import {
@@ -84,6 +84,16 @@ const DIM = 0.55;
    every segment of the ONE clock (holds interpolate nothing);
    keySplines entries are semicolon-separated (SMIL syntax) */
 const SPLINES = Array.from({ length: 12 }, () => "0.37 0 0.63 1").join(";");
+
+/* the tip glow, restated on the ONE clock (FL23 loop-one-clock: a
+   GlowNode dur={8} call would be a second clock — law row :273).
+   Same circles, same values, same rhythm as GlowNode renders — only
+   the clock changes: the glow pulses once per 8 s beat, 3 pulses per
+   period, each a keyTimes FRACTION of DUR = 24 (one pulse per beat,
+   the moving joint's accent). Pulse seams are value-continuous
+   (each restarts from the value it just ended on); keyTimes strictly
+   monotonic, first 0, last 1. */
+const PULSE_3_KT = "0;.16667;.33333;.5;.66667;.83333;1";
 
 /* the shared rotate: identical dur/keyTimes/keySplines for every
    joint and badge counter-rotation — the ONE clock (00:04 #2) */
@@ -270,7 +280,18 @@ export function RbKinematicsLoop({ lang }: AmbientSceneProps) {
                   {/* gripper fingertips meet AT the TCP — the drawn tip
                       stays fk's joints[3] */}
                   <path d={`M ${L_PX[2] - 8} -5 L ${L_PX[2]} 0 M ${L_PX[2] - 8} 5 L ${L_PX[2]} 0`} fill="none" stroke="var(--ink-2)" strokeWidth={2.2} strokeLinecap="round" />
-                  <GlowNode x={L_PX[2]} y={0} r={4} color="var(--net-cyan)" dur={8} />
+                  {/* the TCP glow — 3 pulses per period on the ONE clock
+                      (GlowNode's own dur={8} would be a second clock) */}
+                  <g>
+                    <circle cx={L_PX[2]} cy={0} r={4} fill="var(--net-cyan)">
+                      <animate attributeName="r" values="4;5.8;4;5.8;4;5.8;4" keyTimes={PULSE_3_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+                      <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1" keyTimes={PULSE_3_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+                    </circle>
+                    <circle cx={L_PX[2]} cy={0} r={9.6} fill="none" stroke="var(--net-cyan)" strokeWidth={1} opacity={0.25}>
+                      <animate attributeName="r" values="8;12.8;8;12.8;8;12.8;8" keyTimes={PULSE_3_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+                      <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35" keyTimes={PULSE_3_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+                    </circle>
+                  </g>
                 </g>
                 {/* wrist pivot + badge 3 (counter-rotated upright) */}
                 <circle cx={0} cy={0} r={4} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />

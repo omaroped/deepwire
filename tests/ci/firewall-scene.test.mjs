@@ -282,4 +282,63 @@ ok("no mobile-steps line exceeds 160 chars (readable headers law)", STEPS.split(
   }
 }
 
+/* ---------- Law 10 (R7, desktop composition — the Director's ORDERS
+ * 04:20 item 4, w4's scene-overlap-desktop finding, owner w3b): the s4
+ * threshold label stays clear of the Cross@546,428 ----------
+ * The gate fired «L:stoppedAtThreshold» intruding 11.7×14.9 u into
+ * `Cross@546,428` (EN): the fake-reply group authors the cross at
+ * (546,428) size 16 and the label centred at (480,428) — the EN string
+ * "stopped at the threshold" measures 132.8 u (the gate's own model,
+ * re-derived), so its box 413.6..546.4 reached into the cross box
+ * 534.7..557.3. AR «أُوقفت عند العتبة» (90.8 u) cleared it — EN-only.
+ * Fix: the label moves LEFT to x=452 (anchor stays middle — the only
+ * direction-safe anchor; the rtl flip would mirror an end anchor).
+ * This law pins the pair for BOTH locales with the shared gate's box
+ * models (verbatim — the scene laws are standalone): Cross r =
+ * 11·size/18 + 1.5; Lbl width from the measured per-script advance
+ * tables, half-height 0.62·size (0.68 Arabic); strings resolve against
+ * firewall-labels.ts in both locales. RED on label@480 (the gate's
+ * finding), GREEN on label@452 (16.3 u clear of the cross). */
+{
+  const FWL = (await import(new URL("../../src/components/animations/networking/firewall-labels.ts", import.meta.url).href)).FIREWALL_SCENE_LABELS;
+  const S4 = SCENE.slice(SCENE.indexOf("function StepStateful"), SCENE.indexOf("function StepDefault"));
+  const cross = S4.match(/<Cross x=\{(\d+)\} y=\{(\d+)\} size=\{(\d+(?:\.\d+)?)\} color=\{DANGER\}/);
+  const lbl = S4.match(/<Lbl x=\{(\d+)\} y=\{(\d+)\} size=\{([\d.]+)\} fill=\{DANGER\}>\s*\{labels\.stoppedAtThreshold\}/);
+  ok("s4 desktop: the threshold cross and label sites are authored", !!(cross && lbl));
+  const ARre10 = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  const DIAC10 = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+  const A400 = { a:0.53,b:0.58,c:0.5,d:0.58,e:0.55,f:0.32,g:0.53,h:0.57,i:0.25,j:0.25,k:0.53,l:0.27,m:0.87,n:0.57,o:0.56,p:0.58,q:0.58,r:0.37,s:0.49,t:0.35,u:0.57,v:0.49,w:0.77,x:0.51,y:0.5,z:0.46," ":0.24 };
+  const A700 = { a:0.57,b:0.61,c:0.52,d:0.61,e:0.56,f:0.36,g:0.55,h:0.6,i:0.29,j:0.29,k:0.58,l:0.3,m:0.89,n:0.6,o:0.56,p:0.61,q:0.61,r:0.4,s:0.5,t:0.38,u:0.6,v:0.54,w:0.84,x:0.56,y:0.53,z:0.52," ":0.24 };
+  const ARA = { "ا":0.22,"ب":0.84,"ت":0.84,"ث":0.84,"ج":0.59,"ح":0.59,"خ":0.59,"د":0.47,"ذ":0.47,"ر":0.27,"ز":0.27,"س":1.13,"ش":1.13,"ص":1.25,"ض":1.25,"ط":0.78,"ظ":0.78,"ع":0.6,"غ":0.6,"ف":0.9,"ق":0.72,"ك":0.75,"ل":0.66,"م":0.56,"ن":0.66,"ه":0.45,"و":0.46,"ي":0.73,"ء":0.39,"ئ":0.73,"ؤ":0.46,"آ":0.22,"أ":0.22,"إ":0.22,"ة":0.45,"ى":0.73 };
+  const SHAPING = 0.85;
+  const unmodeled10 = new Set();
+  const w10 = (s, size) => {
+    let units = 0;
+    for (const ch of s.replace(DIAC10, "")) {
+      if (ARre10.test(ch)) units += (ARA[ch] ?? 0.54) * SHAPING;
+      else { const a = A400[ch]; if (a == null) unmodeled10.add(ch); units += a ?? 0.54; }
+    }
+    return units * size;
+  };
+  ok("s4 desktop: the label model covered every character (no fallback guesses)", unmodeled10.size === 0, `unmodeled: ${[...unmodeled10].join(" ") || "none"}`);
+  if (cross && lbl) {
+    const cr = (11 * Number(cross[3])) / 18 + 1.5;
+    const cbox = { x1: Number(cross[1]) - cr, x2: Number(cross[1]) + cr, y1: Number(cross[2]) - cr, y2: Number(cross[2]) + cr };
+    const lx = Number(lbl[1]), ly = Number(lbl[2]), lsize = Number(lbl[3]);
+    for (const loc of ["ar", "en"]) {
+      const t = FWL[loc].stoppedAtThreshold;
+      const w = w10(t, lsize);
+      const halfH = (ARre10.test(t) ? 0.68 : 0.62) * lsize;
+      const box = { x1: lx - w / 2, x2: lx + w / 2, y1: ly - halfH, y2: ly + halfH };
+      const ix = Math.min(cbox.x2, box.x2) - Math.max(cbox.x1, box.x1);
+      const iy = Math.min(cbox.y2, box.y2) - Math.max(cbox.y1, box.y1);
+      ok(
+        `s4 desktop (${loc}): the threshold label box stays clear of the cross (label ${box.x1.toFixed(1)}..${box.x2.toFixed(1)} × ${box.y1.toFixed(1)}..${box.y2.toFixed(1)} vs cross ${cbox.x1.toFixed(1)}..${cbox.x2.toFixed(1)} × ${cbox.y1.toFixed(1)}..${cbox.y2.toFixed(1)})`,
+        ix <= 0 || iy <= 0,
+        `intersection ${ix.toFixed(1)}×${iy.toFixed(1)} u — the scene-overlap-desktop finding`,
+      );
+    }
+  }
+}
+
 process.exit(failures() === 0 ? 0 : 1);

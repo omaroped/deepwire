@@ -275,7 +275,11 @@ function StepStateful({ labels }: { labels: FirewallLabels }) {
         <path d="M 800 430 C 700 448 620 448 560 434" fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="5 6" />
         <Chip x={740} y={460} label={labels.fakeReply} color={AMBER} fontSize={11} h={24} />
         <Cross x={546} y={428} size={16} color={DANGER} />
-        <Lbl x={480} y={428} size={12} fill={DANGER}>
+        {/* the label rides clear LEFT of the threshold cross (the
+            scene-overlap-desktop finding, owner w3b): EN box right edge
+            must clear the Cross@546,428 box — anchor stays middle
+            (direction-safe for the AR string) */}
+        <Lbl x={452} y={428} size={12} fill={DANGER}>
           {labels.stoppedAtThreshold}
         </Lbl>
       </motion.g>

@@ -177,7 +177,11 @@ function StepInside({ labels: L }: { labels: NatLabels }) {
 function StepWalls({ labels: L }: { labels: NatLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Device x={820} y={240} kind="cloud" color="var(--ink-2)" scale={1.2} />
+      {/* the cloud drops below the packet card (the scene-overlap-desktop
+          finding, owner w3b): at y=240 the glyph's hhTop·1.2 box poked
+          14.8 u into the «unsolicited» label riding the card; y=296
+          y-disjoints it from both locales' label boxes */}
+      <Device x={820} y={296} kind="cloud" color="var(--ink-2)" scale={1.2} />
       <Device x={560} y={240} kind="router" color={ACC} scale={1.3} />
 
       {/* the unsolicited packet */}

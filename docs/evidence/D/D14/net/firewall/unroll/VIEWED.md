@@ -129,3 +129,41 @@ MD5s in MD5SUMS-desktop-before.txt / MD5SUMS-desktop-after.txt.
 No caption changed before/after in either locale; the only moved glyph is
 the verdict check (its scale transformOrigin follows it); the caption, rows,
 card, chip, wires and hints are untouched.
+
+---
+
+# S4 DESKTOP FIX — the Director's ORDERS 04:20 item 4 — the threshold label clear of the Cross@546,428 (w3b, 2026-11-01)
+
+w4's scene-overlap-desktop gate (red by order, ORDERS 04:20) fired on MY
+lane: «OVERLAP firewall StepStateful [en]: L:stoppedAtThreshold intrudes
+11.7×14.9u into Cross@546,428 — owner w3b». The fake-reply group authors
+the cross at (546,428) size 16 and the label centred at (480,428) — the EN
+string "stopped at the threshold" is 132.8 u wide (the gate's model,
+re-derived by Law 10), so its box reached 546.4 into the cross box
+(534.7..557.3). AR (92.2 u) cleared it — EN-only finding.
+
+**Fix (one attr)**: the label moves LEFT, x 480→452 (anchor stays middle —
+the only direction-safe anchor for the AR string). **Law 10 appended** to
+tests/ci/firewall-scene.test.mjs (append-only, self-contained): the s4
+threshold label box vs the cross box, BOTH locales, the shared gate's
+models. RED (law-s4-desktop-red.txt, exit 1: exactly the EN firing, the
+gate's 11.7×14.9 re-derived) → GREEN (law-s4-desktop-green.txt, exit 0:
+EN 16.3 u clear, AR 8.6 u… wait, AR box 433.9..526.1 vs cross 534.7 — 8.6
+u clear). The desktop gate's OVERLAP count drops 10 → 9 (all three w3b
+findings cleared; the remaining 9 are w4's http-https ×2 + tls ×1, w2b's
+subnetting ×1, and w4's five selftest calibration pins authored against
+the PRE-fix tree — his file, see REPORTS).
+
+**Frames (before / after, AR + EN, 1440×900 dsf-1, ?step=4)** — every
+frame opened; MD5s in MD5SUMS-s4desk.txt:
+- w3b-firewall-en-s4-s4desk-before-1440.png + -zoom-threshold-…: THE
+  DEFECT — «stopped at the thresho⊗» — the label's tail runs into the
+  cross; captions verified (statelessHint above, request out, reply
+  stopped, a fake reply, narration «The forgetful guard 3/5»).
+- w3b-firewall-ar-s4-s4desk-before-1440.png + zoom: AR shows the label
+  clear of the cross (the finding is EN-only) — the before AR frame is
+  the honest pair-mate.
+- w3b-firewall-{ar,en}-s4-s4desk-after-1440.png + zooms: the label rides
+  clear LEFT of the ⊗ in both locales (EN gap 16.3 u, AR 8.6 u); every
+  caption identical pre/post; the cross, the amber fake-reply path, the
+  chip and the green ledger row untouched.

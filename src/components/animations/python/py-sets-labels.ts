@@ -50,7 +50,7 @@ export const PY_SETS_SCENE_LABELS: Record<"ar" | "en", PySetsLabels> = {
     sharedOnly: "المشترك فقط",
     hashTable: "جدول التجزئة",
     raceResult: "نتيجة السباق",
-    inO1: "in → O(1)",
+    inO1: "O(1) ← in",
     walkIn: "العناصر تتجه إلى بوابة المجموعة",
     uniqueVerdict: "ثلاثة عناصر فريدة فقط",
     varsTitle: "المتغيرات",

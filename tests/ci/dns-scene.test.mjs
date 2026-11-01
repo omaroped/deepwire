@@ -60,7 +60,10 @@ ok("the record type (سجل نوع A) is a MixedLbl", /text=\{L\.recordType\}/.t
 
 /* ---------- Law 4: the causal truth survives the re-layout ---------- */
 ok("the three questions render from the q1/q2/q3 keys", STEPS.includes("[L.q1, L.q2, L.q3]"));
-ok("the A record keeps the real mapping", STEPS.includes("example.com → 93.184.216.34"));
+/* FL63 (w6d): the mapping strings moved into the labels tree (the
+   no-inline-bilingual law) with the AR side reading RTL-forward; the
+   labels block below pins both locales' values. */
+ok("the A record row renders the labels-tree mapping", STEPS.includes("value={L.recordValue}") && STEPS.includes("text={L.recordValue}"));
 ok("the cache card keeps the real mapping", STEPS.includes("example.com · 93.184.216.34"));
 ok("the TTL chip keeps the real lease", STEPS.includes("TTL 3600s"));
 ok("the root's answer chip keeps .com ?", STEPS.includes('label=".com ?"'));
@@ -173,7 +176,7 @@ ok("the name step keeps the why prose", STEPS.includes("L.whyText") && STEPS.inc
     ok(`s2: the row bands keep their 840 u span (the questions' seat)`, rw === 840 && rh === 70);
     ok(`s2: the number column sits inside the row band (x ${nx} in 60..${60 + rw})`, nx > 60 && nx < 60 + rw);
   }
-  ok("s2: the sequence row keeps 1 → 2 → 3 (the panel readout)", S2.includes('"1 → 2 → 3"'));
+  ok("s2: the sequence row renders the labels-tree readout", S2.includes("value={L.questionsValue}"));
 }
 
 /* ---------- L14 hygiene: no scratch scripts on dev ---------- */
@@ -226,6 +229,12 @@ ok("no w3 scratch scripts on dev", !scripts.includes("tmp-w3"));
  * unseen. Scale-invariant in authored units — holds at 1440. */
 {
   const DNSL = (await import(new URL("../../src/components/animations/networking/dns-labels.ts", import.meta.url).href)).DNS_SCENE_LABELS;
+  /* FL63 (w6d): the mapping strings' truth moved here with the labels
+     tree — EN keeps the source→result order, AR reads RTL-forward. */
+  ok("labels: the s2 questions readout keeps 1 → 2 → 3 (EN) and 3 ← 2 ← 1 (AR)",
+    DNSL.en.questionsValue === "1 → 2 → 3" && DNSL.ar.questionsValue === "3 ← 2 ← 1");
+  ok("labels: the A record keeps the real mapping both ways (EN source→address, AR address←source)",
+    DNSL.en.recordValue === "example.com → 93.184.216.34" && DNSL.ar.recordValue === "93.184.216.34 ← example.com");
   const s4 = SCENE.slice(SCENE.indexOf("function StepAuth"), SCENE.indexOf("function StepCache"));
   const s5 = SCENE.slice(SCENE.indexOf("function StepCache"));
   const checks = [

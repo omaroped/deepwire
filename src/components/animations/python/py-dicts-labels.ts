@@ -3,6 +3,10 @@
    ============================================================ */
 
 export interface PyDictsLabels {
+  /* FL63 (w6d): the RTL-forward arrow between two label cells */
+  flowArrow: string;
+  /* FL63 (w6d): the lang key rides the labels tree — the scenes branch the arrow direction per lang (the vpn/tcp-udp precedent). */
+  lang: "ar" | "en";
   title: string;
   s1Hint: string;
   s2Hint: string;
@@ -24,6 +28,7 @@ export interface PyDictsLabels {
 
 export const PY_DICTS_SCENE_LABELS: Record<"ar" | "en", PyDictsLabels> = {
   ar: {
+    lang: "ar",
     title: "القواميس في بايثون",
     s1Hint: "درج بكل ملصق: المفتاح عنوان القيمة — لا موقع رقمي",
     s2Hint: "القفزة المباشرة: المفتاح يقفز إلى قيمته بلا مسح",
@@ -36,13 +41,15 @@ export const PY_DICTS_SCENE_LABELS: Record<"ar" | "en", PyDictsLabels> = {
     directJump: "قفزة مباشرة",
     hashJump: "قفزة التجزئة",
     getSafe: "get الآمن",
-    notFound: "غير موجود → بديل",
+    notFound: "غير موجود ← بديل",
     noCrash: "بلا انهيار",
     insertionOrder: "ترتيب الإدراج محفوظ",
     comprehension: "فهم بالقواميس",
     varsTitle: "المتغيرات",
+    flowArrow: " ← ",
   },
   en: {
+    lang: "en",
     title: "Dictionaries in Python",
     s1Hint: "a label on every drawer: the key is the value's address — not a number",
     s2Hint: "the direct jump: the key leaps to its value with no scanning",
@@ -60,5 +67,6 @@ export const PY_DICTS_SCENE_LABELS: Record<"ar" | "en", PyDictsLabels> = {
     insertionOrder: "insertion order preserved",
     comprehension: "dict comprehension",
     varsTitle: "variables",
+    flowArrow: " → ",
   },
 };

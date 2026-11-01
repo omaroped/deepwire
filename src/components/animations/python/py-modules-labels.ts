@@ -3,6 +3,9 @@
    ============================================================ */
 
 export interface PyModulesLabels {
+  flowArrow: string;
+  /* FL63 (w6d): the lang key rides the labels tree — the scenes branch the arrow direction per lang (the vpn/tcp-udp precedent). */
+  lang: "ar" | "en";
   varsTitle: string;
   title: string;
   s1Hint: string;
@@ -32,6 +35,7 @@ export interface PyModulesLabels {
 
 export const PY_MODULES_SCENE_LABELS: Record<"ar" | "en", PyModulesLabels> = {
   ar: {
+    lang: "ar",
     title: "الوحدات في بايثون",
     s1Hint: "الملف يصير وحدة: mytools.py مجرد ملف — واستيراده يجعله وحدة",
     s2Hint: "import تجلب الوحدة كاملة: كل الأسماء تحت سقف اسمها",
@@ -57,8 +61,10 @@ export const PY_MODULES_SCENE_LABELS: Record<"ar" | "en", PyModulesLabels> = {
     initFile: "__init__.py",
     importPath: "مسار الاستيراد",
     varsTitle: "المتغيرات",
+    flowArrow: " ← ",
   },
   en: {
+    lang: "en",
     title: "Modules in Python",
     s1Hint: "the file becomes a module: mytools.py is just a file — importing makes it a module",
     s2Hint: "import fetches the whole module: every name under its namespace roof",
@@ -84,5 +90,6 @@ export const PY_MODULES_SCENE_LABELS: Record<"ar" | "en", PyModulesLabels> = {
     initFile: "__init__.py",
     importPath: "the import path",
     varsTitle: "variables",
+    flowArrow: " → ",
   },
 };

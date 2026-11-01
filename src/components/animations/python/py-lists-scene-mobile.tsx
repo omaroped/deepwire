@@ -33,7 +33,7 @@ import { Pop, Fade, QueryFlight, DrawPath, Rotor, ACC, CYAN, GREEN, AMBER, VIOLE
 import type { PyListsLabels } from "./py-lists-labels";
 import { MCode, Hint, MCard, MNote, ShelfCell, GhostBox, Bead, StepSlice, StepComprehension } from "./py-lists-scene-mobile-parts";
 import { FRUITS, PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3, PY_LISTS_SCENE_T4, PY_LISTS_SCENE_T5, PY_LISTS_SCENE_T6, PY_LISTS_SCENE_T9,
-  PY_LISTS_SCENE_T10, PY_LISTS_SCENE_T11, PY_LISTS_SCENE_T12, PY_LISTS_SCENE_T13 } from "./py-lists-scene-texts";
+  PY_LISTS_SCENE_T10, PY_LISTS_SCENE_T11, PY_LISTS_SCENE_T12, PY_LISTS_SCENE_T13, PY_LISTS_SCENE_T13_AR } from "./py-lists-scene-texts";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
 const INK2 = "var(--ink-2)";
@@ -189,7 +189,7 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
         <ShelfCell x={291} y={246} w={68} h={40} label={PY_LISTS_SCENE_T12} />
       </motion.g>
       <Fade delay={1.6}>
-        <Chip x={195} y={334} label={`${L.popChip}${PY_LISTS_SCENE_T13}`} color={AMBER} fontSize={16} h={28} />
+        <Chip x={195} y={334} label={`${L.popChip}${L.lang === "ar" ? PY_LISTS_SCENE_T13_AR : PY_LISTS_SCENE_T13}`} color={AMBER} fontSize={16} h={28} />
       </Fade>
       <MCard><MNote title={L.inPlace} text={L.originalStays} /></MCard>
     </motion.g>

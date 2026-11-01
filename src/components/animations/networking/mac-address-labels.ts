@@ -3,6 +3,9 @@
    ============================================================ */
 
 export interface MacLabels {
+  ipPath: string;
+  /* FL63 (w6d): the lang key rides the labels tree — the scenes branch the arrow direction per lang (the vpn/tcp-udp precedent). */
+  lang: "ar" | "en";
   title: string;
   ipCard: string;
   macCard: string;
@@ -43,6 +46,7 @@ export interface MacLabels {
 
 export const MAC_ADDRESS_SCENE_LABELS: Record<"ar" | "en", MacLabels> = {
   ar: {
+    lang: "ar",
     title: "عنوان MAC",
     ipCard: "بطاقة IP",
     macCard: "بطاقة MAC",
@@ -56,8 +60,8 @@ export const MAC_ADDRESS_SCENE_LABELS: Record<"ar" | "en", MacLabels> = {
     trillionNote: "أكثر من 281 تريليون احتمال مختلف",
     ouiLabel: "OUI · معرِّف المنظمة",
     serialLabel: "رقم البطاقة الفريد",
-    ouiChip: "3C:5A:B4 → Google",
-    serialChip: "9F:1E:02 → رقم تسلسلي",
+    ouiChip: "Google ← 3C:5A:B4",
+    serialChip: "9F:1E:02 ← رقم تسلسلي",
     makerNoteTitle: "نصف ونصف",
     makerNoteLines: [
       "النصف الأول يمنحه IEEE للشركة المصنعة،",
@@ -70,11 +74,11 @@ export const MAC_ADDRESS_SCENE_LABELS: Record<"ar" | "en", MacLabels> = {
     laptop: "الحاسوب",
     router: "الموجِّه",
     internet: "الإنترنت",
-    tableRowPhone: "MAC الهاتف → منفذ 2",
-    tableRowLaptop: "MAC الحاسوب → منفذ 5",
-    frameLan: "الإطار: MAC الهاتف → MAC الحاسوب",
-    frameHop1: "MAC الهاتف → MAC الموجِّه",
-    frameHop2: "MAC الموجِّه → MAC البوابة",
+    tableRowPhone: "MAC الهاتف ← منفذ 2",
+    tableRowLaptop: "MAC الحاسوب ← منفذ 5",
+    frameLan: "الإطار: MAC الهاتف ← MAC الحاسوب",
+    frameHop1: "MAC الهاتف ← MAC الموجِّه",
+    frameHop2: "MAC الموجِّه ← MAC البوابة",
     macReplaced: "استُبدل العنوان",
     ipConstant: "عنوان IP: ثابت عبر كل القفزات",
     localHint: "داخل الحي يقرأ المبدِّل عنوان MAC — وعند كل قفزة نحو الخارج يُستبدل",
@@ -82,8 +86,10 @@ export const MAC_ADDRESS_SCENE_LABELS: Record<"ar" | "en", MacLabels> = {
     originalMac: "العنوان الأصلي",
     randomTag: "عشوائي مؤقت",
     noTracking: "لا أحد يتتبع خطواتكم بين الأحياء بعد الآن",
+    ipPath: "203.0.113.7 ← 10.0.0.5 ← 192.168.1.20",
   },
   en: {
+    lang: "en",
     title: "MAC Address",
     ipCard: "IP card",
     macCard: "MAC card",
@@ -123,5 +129,6 @@ export const MAC_ADDRESS_SCENE_LABELS: Record<"ar" | "en", MacLabels> = {
     originalMac: "original address",
     randomTag: "random temporary",
     noTracking: "no one can follow your footsteps between neighborhoods anymore",
+    ipPath: "192.168.1.20 → 10.0.0.5 → 203.0.113.7",
   },
 };

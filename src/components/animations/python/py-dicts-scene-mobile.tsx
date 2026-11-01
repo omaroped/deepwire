@@ -77,7 +77,7 @@ function StepCabinet({ labels: L }: { labels: PyDictsLabels }) {
       <Pop x={330} y={186} delay={2.6}><Check x={330} y={186} size={17} color={GREEN} /></Pop>
       <MCard>
         <Lbl x={195} y={478} size={16} weight={700} fill={VIOLET}>{L.pairs}</Lbl>
-        <Lbl x={195} y={512} size={16} fill={INK2}>{L.key} → {L.value}</Lbl>
+        <Lbl x={195} y={512} size={16} fill={INK2}>{L.key}{L.flowArrow}{L.value}</Lbl>
       </MCard>
     </motion.g>
   );

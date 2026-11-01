@@ -83,7 +83,7 @@ function StepFileToModule({ labels: L }: { labels: PyModulesLabels }) {
       <Stamp x={362} y={214} delay={3.35}><Check x={362} y={214} size={16} color={GREEN} /></Stamp>
       <Fade delay={3.55}><Lbl x={288} y={352} size={16} fill={INK2}>{L.wholeModule}</Lbl></Fade>
       <MCard>
-        <Lbl x={195} y={478} size={16} weight={700} fill={CYAN}>{L.fileChip} → {L.moduleChip}</Lbl>
+        <Lbl x={195} y={478} size={16} weight={700} fill={CYAN}>{L.fileChip}{L.flowArrow}{L.moduleChip}</Lbl>
         <g data-dw-code="true"><Lbl x={195} y={516} size={16} fill={STAGE}><tspan fill={CYAN}>{L.fileChip}</tspan><tspan fill={INK2}> → </tspan><tspan fill={ACC} fontWeight={800}>{L.moduleChip}</tspan></Lbl></g>
         <Lbl x={195} y={554} size={16} weight={700} fill={GREEN}>{L.wholeModule} ✓</Lbl>
         <g data-dw-code="true"><Lbl x={195} y={592} size={16} fill={INK2}><tspan fill={GREEN}>greet()</tspan><tspan fill={INK2}> · </tspan><tspan fill={GREEN}>helper()</tspan></Lbl></g>

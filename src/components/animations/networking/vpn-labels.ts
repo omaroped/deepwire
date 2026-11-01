@@ -3,6 +3,8 @@
    ============================================================ */
 
 export interface VpnLabels {
+  innerPacketValue: string;
+  outerPacketValue: string;
   /* D18-rtl (w4d): the lang key rides the labels tree — the phone
      compositions mirror the sequence direction per lang (the tcp-udp/
      dhcp precedent: labels lang key + -ar steps file). */
@@ -50,7 +52,7 @@ export const VPN_SCENE_LABELS: Record<"ar" | "en", VpnLabels> = {
     yourDevice: "جهازكم",
     internalServer: "خادم داخلي",
     snoop: "المتلصص",
-    exposedPacket: "10.0.5.7 → 10.0.1.20 · GET /report",
+    exposedPacket: "GET /report · 10.0.1.20 ← 10.0.5.7",
     seesEverything: "يرى كل شيء الآن",
     sealHint: "الحزمة الأصلية تُغلَّف داخل حزمة خارجية — وجهة الغلاف البوابة لا الخادم",
     outerPacket: "الحزمة الخارجية",
@@ -74,6 +76,8 @@ export const VPN_SCENE_LABELS: Record<"ar" | "en", VpnLabels> = {
     branchOffice: "فرع كامل",
     travelingEmployee: "موظف متنقل",
     sameNetwork: "على الشبكة نفسها",
+    outerPacketValue: "203.0.113.7 ←",
+    innerPacketValue: "10.0.1.20 ←",
   },
   en: {
     lang: "en",
@@ -108,5 +112,7 @@ export const VPN_SCENE_LABELS: Record<"ar" | "en", VpnLabels> = {
     branchOffice: "a whole branch",
     travelingEmployee: "a traveling employee",
     sameNetwork: "on the same network",
+    outerPacketValue: "→ 203.0.113.7",
+    innerPacketValue: "→ 10.0.1.20",
   },
 };

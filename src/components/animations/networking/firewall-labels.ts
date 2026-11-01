@@ -67,7 +67,7 @@ export const FIREWALL_SCENE_LABELS: Record<"ar" | "en", FirewallLabels> = {
     judgedAlone: "كل حزمة تُحكم عليها وحدها",
     statefulHint: "جدول الاتصالات يتذكّر — فالرد المطابق يعبر فورًا",
     connTable: "جدول الاتصالات",
-    connRow: "conn 1 · :443 → 93.184.216.34",
+    connRow: "93.184.216.34 ← :443 · conn 1",
     connMatched: "الرقم طابق الدفتر",
     fakeReply: "رد مزعوم",
     stoppedAtThreshold: "أُوقفت عند العتبة",

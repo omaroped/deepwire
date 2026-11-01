@@ -3,6 +3,9 @@
    ============================================================ */
 
 export interface SubnettingLabels {
+  borrowedRange: string;
+  /* FL63 (w6d): the lang key rides the labels tree — the scenes branch the arrow direction per lang (the vpn/tcp-udp precedent). */
+  lang: "ar" | "en";
   title: string;
   oneNetHint: string;
   broadcastDomain: string;
@@ -34,6 +37,7 @@ export interface SubnettingLabels {
 
 export const SUBNETTING_SCENE_LABELS: Record<"ar" | "en", SubnettingLabels> = {
   ar: {
+    lang: "ar",
     title: "تقسيم الشبكات",
     oneNetHint: "شبكة /24 واحدة: 256 عنوانًا في نطاق بث واحد — الجميع يسمع كل شيء",
     broadcastDomain: "نطاق بث واحد",
@@ -45,7 +49,7 @@ export const SUBNETTING_SCENE_LABELS: Record<"ar" | "en", SubnettingLabels> = {
     subnetsCount: "4 شبكات فرعية",
     subnetSize: "64 عنوانًا لكل شبكة",
     mathHint: "لا عناوين جديدة — حدود أعيد رسمها",
-    borrowedTwo: "بتان مستعاران → 4 شبكات",
+    borrowedTwo: "بتان مستعاران ← 4 شبكات",
     mathLine2: "256 ÷ 4 = 64 عنوانًا لكل شبكة",
     mathNote: "4 × 64 = 256 — الأصل يعود دائمًا",
     reservedHint: "في كل شبكة فرعية عنوانان محجوزان — يبقى 62 صالحًا",
@@ -61,8 +65,10 @@ export const SUBNETTING_SCENE_LABELS: Record<"ar" | "en", SubnettingLabels> = {
     rangeOf: (i: number) => [".0 – .63", ".64 – .127", ".128 – .191", ".192 – .255"][i],
     containedChip: "البث محصور داخل الحي",
     routerLabel: "الموجِّه",
+    borrowedRange: "/26 ← /24",
   },
   en: {
+    lang: "en",
     title: "Subnetting",
     oneNetHint: "one /24 network: 256 addresses in a single broadcast domain — everyone hears everything",
     broadcastDomain: "one broadcast domain",
@@ -90,5 +96,6 @@ export const SUBNETTING_SCENE_LABELS: Record<"ar" | "en", SubnettingLabels> = {
     rangeOf: (i: number) => [".0 – .63", ".64 – .127", ".128 – .191", ".192 – .255"][i],
     containedChip: "broadcast contained inside the neighborhood",
     routerLabel: "Router",
+    borrowedRange: "/24 → /26",
   },
 };

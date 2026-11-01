@@ -227,7 +227,7 @@ function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
         <CodeText x={195} y={532} size={16} anchor="middle">
           <tspan fill={VIOLET}>name</tspan><tspan fill={INK2}> = </tspan><tspan fill={GREEN}><CodeTspan text={PY_FUNCTIONS_SCENE_X1} /></tspan>
         </CodeText>
-        <Lbl x={195} y={556} size={16} fill={INK2}>{L.argument} → {L.param}</Lbl>
+        <Lbl x={195} y={556} size={16} fill={INK2}>{L.argument}{L.flowArrow}{L.param}</Lbl>
       </MCard>
     </motion.g>
   );

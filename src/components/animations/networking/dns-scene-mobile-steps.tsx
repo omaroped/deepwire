@@ -118,7 +118,7 @@ export function MStepChain({ labels: L }: { labels: DNSLabels }) {
       </MStage>
       <MPanel>
         <MHint text={L.chainHint} />
-        <MRow label={L.questions} value="1 → 2 → 3" color={CYAN} />
+        <MRow label={L.questions} value={L.questionsValue} color={CYAN} />
       </MPanel>
     </motion.div>
   );
@@ -185,7 +185,7 @@ export function MStepAuth({ labels: L }: { labels: DNSLabels }) {
         <motion.g initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, ...EASE }}>
           <rect x={60} y={232} width={840} height={128} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
           <MixedLbl x={480} y={268} size={38} fill="var(--ink-2)" text={L.recordType} />
-          <MixedLbl x={480} y={326} size={40} weight={600} fill={GREEN} text="example.com → 93.184.216.34" />
+          <MixedLbl x={480} y={326} size={40} weight={600} fill={GREEN} text={L.recordValue} />
         </motion.g>
         {/* the answer rides back — ORDERS 04:45 fix: the return stroke
             BREAKS behind the pill instead of striking through the label
@@ -201,7 +201,7 @@ export function MStepAuth({ labels: L }: { labels: DNSLabels }) {
       </MStage>
       <MPanel>
         <MHint text={L.authHint} />
-        <MRow label={L.recordType} value="example.com → 93.184.216.34" color={GREEN} />
+        <MRow label={L.recordType} value={L.recordValue} color={GREEN} />
       </MPanel>
     </motion.div>
   );

@@ -4,6 +4,11 @@
 /* ---------- labels ---------- */
 
 export interface DNSLabels {
+  recordValue: string;
+  /* FL63 (w6d): the resolver's three questions, RTL-forward in AR */
+  questionsValue: string;
+  /* FL63 (w6d): the lang key rides the labels tree — the scenes branch the arrow direction per lang (the vpn/tcp-udp precedent). */
+  lang: "ar" | "en";
   title: string;
   browser: string;
   host: string;
@@ -32,6 +37,7 @@ export interface DNSLabels {
 
 export const DNS_SCENE_LABELS: Record<"ar" | "en", DNSLabels> = {
   ar: {
+    lang: "ar",
     title: "نظام أسماء النطاقات DNS",
     browser: "المتصفح",
     host: "الخادم",
@@ -56,8 +62,11 @@ export const DNS_SCENE_LABELS: Record<"ar" | "en", DNSLabels> = {
     authHint: "الخادم المرجعي هو المالك الرسمي للسجل — إجابته نهائية",
     cache: "الذاكرة المؤقتة (Cache)",
     cacheHint: "الاستعلام الثاني عن الاسم نفسه يُجاب فورًا من الذاكرة قبل انتهاء مدة TTL",
+    questionsValue: "3 ← 2 ← 1",
+    recordValue: "93.184.216.34 ← example.com",
   },
   en: {
+    lang: "en",
     title: "The Domain Name System (DNS)",
     browser: "Browser",
     host: "Server",
@@ -82,6 +91,8 @@ export const DNS_SCENE_LABELS: Record<"ar" | "en", DNSLabels> = {
     authHint: "The authoritative server owns the record — its answer is final",
     cache: "Cache",
     cacheHint: "A second lookup for the same name is answered instantly from cache until TTL expires",
+    questionsValue: "1 → 2 → 3",
+    recordValue: "example.com → 93.184.216.34",
   },
 };
 

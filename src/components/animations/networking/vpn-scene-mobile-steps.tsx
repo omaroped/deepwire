@@ -146,8 +146,8 @@ export function MStepSeal({ labels: L }: { labels: VpnLabels }) {
       </MStage>
       <MPanel>
         <MHint text={L.sealHint} />
-        <MRow label={L.outerPacket} value="→ 203.0.113.7" color={VIOLET} />
-        <MRow label={L.innerPacket} value="→ 10.0.1.20" color={CYAN} />
+        <MRow label={L.outerPacket} value={L.outerPacketValue} color={VIOLET} />
+        <MRow label={L.innerPacket} value={L.innerPacketValue} color={CYAN} />
       </MPanel>
     </motion.div>
   );

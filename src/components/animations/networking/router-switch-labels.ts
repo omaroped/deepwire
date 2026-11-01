@@ -3,6 +3,8 @@
    ============================================================ */
 
 export interface RouterSwitchLabels {
+  /* FL63 (w6d): the lang key rides the labels tree — the scenes branch the arrow direction per lang (the vpn/tcp-udp precedent). */
+  lang: "ar" | "en";
   title: string;
   lanHint: string;
   switchLabel: string;
@@ -32,6 +34,7 @@ export interface RouterSwitchLabels {
 
 export const ROUTER_SWITCH_SCENE_LABELS: Record<"ar" | "en", RouterSwitchLabels> = {
   ar: {
+    lang: "ar",
     title: "الموجِّه مقابل المبدِّل",
     lanHint: "خمسة أجهزة ومبدِّل واحد — الإطار يحمل عنوان MAC للوجهة",
     switchLabel: "المبدِّل",
@@ -39,7 +42,7 @@ export const ROUTER_SWITCH_SCENE_LABELS: Record<"ar" | "en", RouterSwitchLabels>
     portLit: "أضاء المنفذ الصحيح لحظة التسليم",
     learnHint: "كل إطار يصل يُسجَّل مصدره ومنفذه — هكذا يتعلّم المبدِّل",
     macTable: "جدول MAC",
-    tableHeader: "العنوان → المنفذ",
+    tableHeader: "العنوان ← المنفذ",
     startedEmpty: "بدأ الجدول فارغًا ففاضت الإطارات من كل المنافذ",
     floodHint: "البث يخرج من كل المنافذ في آن واحد — ولا يتوقف إلا عند الموجِّه",
     broadcastMsg: "رسالة بث",
@@ -49,8 +52,8 @@ export const ROUTER_SWITCH_SCENE_LABELS: Record<"ar" | "en", RouterSwitchLabels>
     directBlocked: "لا طريق مباشر",
     gatewayChip: "البوابة الافتراضية",
     routingTable: "جدول التوجيه",
-    routeRow1: "192.168.1.0/24 → LAN",
-    routeRow2: "0.0.0.0/0 → WAN",
+    routeRow1: "LAN ← 192.168.1.0/24",
+    routeRow2: "WAN ← 0.0.0.0/0",
     nextHop: "الخطوة التالية",
     teamHint: "المبدِّل يُبلِّغ داخل الحي — والموجِّه يفتح الباب نحو العالم",
     homeRouter: "موجِّهكم المنزلي: علبة واحدة، دوران",
@@ -59,6 +62,7 @@ export const ROUTER_SWITCH_SCENE_LABELS: Record<"ar" | "en", RouterSwitchLabels>
     toInternet: "إلى الإنترنت",
   },
   en: {
+    lang: "en",
     title: "Router vs Switch",
     lanHint: "five devices, one switch — the frame carries the destination MAC",
     switchLabel: "Switch",

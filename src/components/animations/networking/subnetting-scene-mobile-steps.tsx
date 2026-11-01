@@ -221,7 +221,7 @@ export function MStepBorrow({ labels: L }: { labels: SubnettingLabels }) {
       </MStage>
       <MPanel>
         <MHint text={L.borrowHint} />
-        <MRow label={L.borrowedTwo} value="/24 → /26" color={VIOLET} />
+        <MRow label={L.borrowedTwo} value={L.borrowedRange} color={VIOLET} />
       </MPanel>
     </motion.div>
   );

@@ -27,3 +27,4 @@ export const PY_LISTS_SCENE_T11 = '("سكر")';
 export const PY_LISTS_SCENE_T12 = '"سكر"';
 
 export const PY_LISTS_SCENE_T13 = '() → "سكر"';
+export const PY_LISTS_SCENE_T13_AR = '() ← "سكر"'; /* FL63: the AR chip reads call → result with the arrow pointing RTL-forward (left) */

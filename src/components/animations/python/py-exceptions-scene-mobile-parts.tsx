@@ -147,11 +147,11 @@ export function StepElseFinally({ labels: L }: { labels: PyExceptionsLabels }) {
       <FlashRect x={32} y={402} w={326} h={32} color={ACC} delay={3.5} dur={0.4} peak={0.2} />
       <FlashRect x={32} y={402} w={326} h={32} color={ACC} delay={3.85} dur={0.4} peak={0.2} />
       <MCard>
-        <Lbl x={195} y={478} size={16} weight={700} fill={GREEN}>{L.successLane} → {L.elseChip}</Lbl>
+        <Lbl x={195} y={478} size={16} weight={700} fill={GREEN}>{L.successLane}{L.flowArrow}{L.elseChip}</Lbl>
         <Lbl x={195} y={512} size={16} fill={INK2}>{L.elseRuns}</Lbl>
         <Lbl x={195} y={550} size={16} weight={700} fill={ACC}>{L.finallyChip}: {L.alwaysRuns}</Lbl>
         <Check x={330} y={550} size={16} color={ACC} />
-        <Lbl x={195} y={588} size={16} weight={700} fill={DANGER}>{L.errorLane} → {L.exceptHandles}</Lbl>
+        <Lbl x={195} y={588} size={16} weight={700} fill={DANGER}>{L.errorLane}{L.flowArrow}{L.exceptHandles}</Lbl>
       </MCard>
     </motion.g>
   );

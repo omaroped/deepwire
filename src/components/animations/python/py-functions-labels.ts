@@ -3,6 +3,9 @@
    ============================================================ */
 
 export interface PyFunctionsLabels {
+  flowArrow: string;
+  /* FL63 (w6d): the lang key rides the labels tree — the scenes branch the arrow direction per lang (the vpn/tcp-udp precedent). */
+  lang: "ar" | "en";
   title: string;
   s1Hint: string;
   s2Hint: string;
@@ -33,6 +36,7 @@ export interface PyFunctionsLabels {
 
 export const PY_FUNCTIONS_SCENE_LABELS: Record<"ar" | "en", PyFunctionsLabels> = {
   ar: {
+    lang: "ar",
     title: "الدوال في بايثون",
     s1Hint: "آلة تحمل اسمًا: def يبنيها ولا ينفّذها بعد",
     s2Hint: "النداء وتمرير الوسيطة: القيمة تدخل المعامل في إطار جديد",
@@ -59,8 +63,10 @@ export const PY_FUNCTIONS_SCENE_LABELS: Record<"ar" | "en", PyFunctionsLabels> =
     diesWithFrame: "ما يولد في الدالة يموت بانتهائها",
     helpReads: "help() يقرأه",
     docFace: "واجهة الدالة أمام العالم",
+    flowArrow: " ← ",
   },
   en: {
+    lang: "en",
     title: "Functions in Python",
     s1Hint: "a machine with a name: def builds it and runs nothing yet",
     s2Hint: "the call and the argument: the value enters the parameter inside a fresh frame",
@@ -87,5 +93,6 @@ export const PY_FUNCTIONS_SCENE_LABELS: Record<"ar" | "en", PyFunctionsLabels> =
     diesWithFrame: "what is born in the function dies with it",
     helpReads: "help() reads it",
     docFace: "the function's interface to the world",
+    flowArrow: " → ",
   },
 };

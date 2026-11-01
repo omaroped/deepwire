@@ -29,9 +29,18 @@
 import type { ReactNode } from "react";
 import type { RouterSwitchLabels } from "./router-switch-labels";
 
-export {
-  MStepLan, MStepLearn, MStepFlood, MStepGateway, MStepTeam,
-} from "./router-switch-scene-mobile-steps";
+/* FL63 (w6d): AR renders the MIRRORED s2 MAC table (the row reads
+   MAC — the RTL start side — then ← then the port; the L4 census
+   rows router-switch@2). The other four steps are shared: s4's
+   routing rows read the ←-flipped AR strings from the labels tree
+   and centre symmetrically, so no variant is needed. */
+export { MStepLan, MStepFlood, MStepGateway, MStepTeam } from "./router-switch-scene-mobile-steps";
+import { MStepLearn as MStepLearnEn } from "./router-switch-scene-mobile-steps";
+import { MStepLearn as MStepLearnAr } from "./router-switch-scene-mobile-steps-ar";
+
+export function MStepLearn({ labels: L }: { labels: RouterSwitchLabels }) {
+  return L.lang === "ar" ? <MStepLearnAr labels={L} /> : <MStepLearnEn labels={L} />;
+}
 
 /** Phone chrome for the router/switch scene: 16 px title header
  * + DWG tag, then the active M-step (stage SVG over panel). */

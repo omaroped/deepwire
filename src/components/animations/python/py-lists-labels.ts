@@ -3,6 +3,8 @@
    ============================================================ */
 
 export interface PyListsLabels {
+  /* FL63 (w6d): the lang key rides the labels tree — the scenes branch the arrow direction per lang (the vpn/tcp-udp precedent). */
+  lang: "ar" | "en";
   title: string;
   s1Hint: string;
   s2Hint: string;
@@ -30,6 +32,7 @@ export interface PyListsLabels {
 
 export const PY_LISTS_SCENE_LABELS: Record<"ar" | "en", PyListsLabels> = {
   ar: {
+    lang: "ar",
     title: "القوائم في بايثون",
     s1Hint: "رف يرقم من الصفر: الترتيب محفوظ وكل عنصر له فهرسه",
     s2Hint: "العنوان المباشر والسالب: [0] من البداية و[-1] من النهاية",
@@ -66,6 +69,7 @@ export const PY_LISTS_SCENE_LABELS: Record<"ar" | "en", PyListsLabels> = {
     varsTitle: "المتغيرات",
   },
   en: {
+    lang: "en",
     title: "Lists in Python",
     s1Hint: "a shelf numbered from zero: order preserved, every item indexed",
     s2Hint: "direct and negative addressing: [0] from the front, [-1] from the back",

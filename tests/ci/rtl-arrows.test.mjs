@@ -138,6 +138,12 @@ const RTL_SCENE_PINS = [
     id: "http-https",
     probes: ["startRightOfEnd:المتصفح|الخادم@1", "startRightOfEnd:GET|POST@3", "startRightOfEnd:200|301@4"],
   },
+  /* w6d (FL63): the s2 MAC table mirrored (router-switch-scene-mobile-
+     steps-ar.tsx) — the source MAC sits RIGHT of the destination port
+     in AR (the row reads MAC → ← → port right-to-left), the L4
+     census rows router-switch@2. The probe reads the data-dw-rtl
+     start/end markers the AR variant renders on the row labels. */
+  { id: "router-switch", probes: ["markerRightOfMarker@2"] },
 ];
 
 const ids = Object.keys(CONCEPT_SEEDS).filter((x) => !isPhoneHidden(x));
@@ -271,6 +277,17 @@ if (!browser) {
                 if (!num || !svc) return { err: "no-row-labels", n: texts.map((x) => x.t).slice(0, 12) };
                 return { numCx: +(num.b.x + num.b.width / 2).toFixed(1), svcCx: +(svc.b.x + svc.b.width / 2).toFixed(1) };
               }
+              if (probeName === "markerRightOfMarker") {
+                /* FL63 — the AR variant wraps its start/end labels in
+                   <g data-dw-rtl="start|end">; works for any stage
+                   viewBox (the nat 390×680 class too, should a pin
+                   ever need it) */
+                const sm = dlg.querySelector('[data-dw-rtl="start"]');
+                const em = dlg.querySelector('[data-dw-rtl="end"]');
+                if (!sm || !em) return { err: "no-rtl-markers" };
+                const sb = sm.getBoundingClientRect(), eb = em.getBoundingClientRect();
+                return { startCx: +(sb.x + sb.width / 2).toFixed(1), endCx: +(eb.x + eb.width / 2).toFixed(1) };
+              }
               if (probeArgs) {
                 /* startRightOfEnd:<start>|<end> — the AR role labels are
                    rendered inside the stage svg (the MStage Lbl texts) */
@@ -288,7 +305,7 @@ if (!browser) {
               expect(`L3 ${vp.width} ${pin.id}@${step}: client RIGHT of server (rtl start side)`, m.phoneCx > m.serverCx, `client=${m.phoneCx} server=${m.serverCx}`);
             } else if (probe === "numbersRightOfService") {
               expect(`L3 ${vp.width} ${pin.id}: port number RIGHT of service (rtl)`, m.numCx > m.svcCx, `num=${m.numCx} svc=${m.svcCx}`);
-            } else if (probeName === "startRightOfEnd") {
+            } else if (probeName === "startRightOfEnd" || probeName === "markerRightOfMarker") {
               expect(`L3 ${vp.width} ${pin.id}@${step}: start label RIGHT of end label (rtl sequence)`, m.startCx > m.endCx, `start=${m.startCx} end=${m.endCx}`);
             }
           } catch (e) {

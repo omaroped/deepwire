@@ -3,6 +3,9 @@
    ============================================================ */
 
 export interface PyExceptionsLabels {
+  flowArrow: string;
+  /* FL63 (w6d): the lang key rides the labels tree — the scenes branch the arrow direction per lang (the vpn/tcp-udp precedent). */
+  lang: "ar" | "en";
   title: string;
   s1Hint: string;
   s2Hint: string;
@@ -33,6 +36,7 @@ export interface PyExceptionsLabels {
 
 export const PY_EXCEPTIONS_SCENE_LABELS: Record<"ar" | "en", PyExceptionsLabels> = {
   ar: {
+    lang: "ar",
     title: "الاستثناءات في بايثون",
     s1Hint: "الخطأ يوقف كل شيء: int(\"\") يطلق ValueError فيتوقف البرنامج كاملًا",
     s2Hint: "شبكة try / except: الخطير محتمٍ والخطأ يقع في الشبكة فيكمل البرنامج",
@@ -59,8 +63,10 @@ export const PY_EXCEPTIONS_SCENE_LABELS: Record<"ar" | "en", PyExceptionsLabels>
     alwaysRuns: "تُنفَّذ دائمًا",
     handler: "المعالج",
     varsTitle: "المتغيرات",
+    flowArrow: " ← ",
   },
   en: {
+    lang: "en",
     title: "Exceptions in Python",
     s1Hint: "the error halts everything: int(\"\") raises ValueError and the whole program stops",
     s2Hint: "the try / except net: the dangerous line is sheltered, the error lands in the net, the program continues",
@@ -87,5 +93,6 @@ export const PY_EXCEPTIONS_SCENE_LABELS: Record<"ar" | "en", PyExceptionsLabels>
     alwaysRuns: "always runs",
     handler: "the handler",
     varsTitle: "variables",
+    flowArrow: " → ",
   },
 };

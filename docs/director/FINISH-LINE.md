@@ -47,7 +47,12 @@ says it is done.
 - [ ] Arabic reads right to left everywhere: arrows, steppers and progress bars too.
 
 ## 6. Speed
-- [ ] On a mid-range phone profile, home + 3 lessons: LCP < 2.5 s, CLS < 0.05, and no long task > 200 ms during a step change (D19).
+- [x] On a mid-range phone profile, home + 3 lessons: LCP < 2.5 s, CLS < 0.05, and no long task > 200 ms during a step change (D19).
+
+  Ticked by w7c (2026-11-01, Director IM 14:38): two full live runs of the wired
+  d19-cwv law on the current tip (slow-4G + 4× CPU, budgets.json routes) —
+  LCP 1620–1972 ms, CLS ≤ 0.0003, step-change long tasks 108–170 ms, budgets
+  ratchet PASS 4/4 — docs/evidence/D/D19/w7c/ (claim D19-w7c).
 - [x] The site works offline after the first visit (the `offline` page and the service worker).
 
 ## 7. Everyone can use it

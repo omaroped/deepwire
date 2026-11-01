@@ -1,0 +1,21 @@
+— selftest: the judge must fail on every over-budget scenario
+  ✓ in-budget vitals PASS
+  ✓ LCP over budget FAILS (LCP 3289 ms ≥ budget 2500 ms…)
+  ✓ CLS over budget FAILS (CLS 0.19 ≥ budget 0.05 (or unreadable) — fail …)
+  ✓ LCP never fired FAILS closed
+  ✓ budgets drift FAILS closed
+  ✓ long task over budget FAILS (step-change long task 316 ms > budget 200 ms…)
+  ✓ in-budget step long task PASS
+  ✓ loud skip PASSes (recorded, not hidden)
+  ✓ probe error FAILS closed
+— live: budgets.json d19 routes on the standalone build, 390×844 DPR2, slow-4G + 4× CPU (live CDP)
+… reusing the current standalone build
+  ✓ /ar: LCP 1972 ms · CLS 0 ✓
+  ✓ /ar/robotics/rb-ik: LCP 1620 ms · CLS 0 ✓
+  ✓ /ar/python/py-loops: LCP 1640 ms · CLS 0.0003 ✓
+  ✓ /ar/networking/nat: LCP 1692 ms · CLS 0.0003 ✓
+  ✓ /ar/robotics/rb-ik: step-change max long task 120 ms ✓ (1 samples)
+  ✓ /ar/python/py-loops: step-change max long task 108 ms ✓ (1 samples)
+  ✓ /ar/networking/nat: SKIPPED — no next-step control on the phone view (phoneHidden scene, D18)
+— summary
+d19-cwv: PASS — selftest clean, 7 live routes within the budgets.json d19 budgets — raw /tmp/d19-cwv-w7c-run2.json

@@ -1571,3 +1571,28 @@ VIEWED.md; MD5SUMS refreshed.
   (dev.log healthy); playwright 1.62.1 pulled chromium-1234 from the CDN on first
   launch. gates:commit remains RED pre-existing (the py-modules line budget, now
   w1e's split) — SKIP_SIMPLE_GIT_HOOKS=1 on commit+push, per the disclosed 11:48 route.
+
+## 2026-11-01T1348Z — w7c — D19 §6 box 1 re-verified green on the current tip, ticked with proof (Director IM 14:38)
+
+- The 14:38 order's premise was stale in one way, disclosed up front in the claim the
+  watcher ACCEPTED at 14:45: the measurement law already exists — tests/ci/d19-cwv.test.mjs
+  (w6, wired LAST in test:ci) implements the exact contract (390×844 DPR2, live CDP
+  slow-4G + 4× CPU, budgets.json d19 routes, two-strike, fail-closed). Building a twin
+  law would duplicate a wired gate, so the round re-measured the wired law live instead.
+- TWO full law runs on a fresh production standalone build of the current tip: LCP
+  1844/1972 (home), 1728/1620 (rb-ik), 1688/1640 (py-loops), 1692/1692 (nat); CLS ≤
+  0.0003; step-change long tasks 120/120 (rb-ik) and 170→108 (py-loops — the 170 was
+  scheduler noise, the exact thing the two-strike rule guards; budget never breached);
+  nat's missing phone step control stays a loud recorded skip (D18 phoneHidden).
+- Extension probe (same profile, routes OUTSIDE the law): /en 1980, router-switch
+  1620/1720, vpn 1684, rb-pid 1628, packets 1664 — CLS ≤ 0.0007, all PASS. Budgets
+  ratchet gate PASS 4/4 (initialJs 181.1/200 KB, html 72.5/90 KB, fontPreload 216.8/280 KB).
+- RED-first discipline: each run's selftest block proves the judge fails closed on
+  over-budget vitals (LCP 3289 ms / CLS 0.19 / long task 316 ms / never-fired / drift);
+  the law was born red on real builds (w6 lawtest-red.txt) and its worst offenders were
+  fixed in the w4/w6 rounds with measured arcs. NOTHING is over budget on the current
+  tip — no offender to fix; manufacturing a cosmetic shave of a noise-band number was
+  rejected per DIRECTOR.md §0 and the ratchet policy (disclosed in the evidence README).
+- §6 box 1 TICKED with proof (w7 precedent) — docs/evidence/D/D19/w7c/ (2 law runs +
+  probe + budgets + claim D19-w7c). py-modules untouched (w1f); no law touched; commits
+  as Omar; dev only; no force.

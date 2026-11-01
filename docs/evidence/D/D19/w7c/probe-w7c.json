@@ -1,0 +1,38 @@
+[
+ {
+  "route": "/en",
+  "lcp": 1980,
+  "cls": 0.0006560880373940502,
+  "verdict": "PASS"
+ },
+ {
+  "route": "/en/networking/router-switch",
+  "lcp": 1620,
+  "cls": 0.0003369196558927248,
+  "verdict": "PASS"
+ },
+ {
+  "route": "/ar/networking/router-switch",
+  "lcp": 1720,
+  "cls": 0.0003369196558927248,
+  "verdict": "PASS"
+ },
+ {
+  "route": "/ar/networking/vpn",
+  "lcp": 1684,
+  "cls": 0,
+  "verdict": "PASS"
+ },
+ {
+  "route": "/en/robotics/rb-pid",
+  "lcp": 1628,
+  "cls": 0.0003369196558927248,
+  "verdict": "PASS"
+ },
+ {
+  "route": "/ar/networking/packets",
+  "lcp": 1664,
+  "cls": 0.0003369196558927248,
+  "verdict": "PASS"
+ }
+]

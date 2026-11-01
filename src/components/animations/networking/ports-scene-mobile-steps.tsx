@@ -288,8 +288,13 @@ export function MStepDispatch({
             the static extractor could not model (3 lbl-label skips);
             unrolled to the SAME geometry at literal coords (170/480/790),
             direct L.* labels, sel ternaries kept (runtime state). */}
+        {/* the three delivery lanes — FL1 s5 addendum: the departures drop
+            250 → 268 (first control follows) — the lanes' first samples
+            ran through the big port text's descender band (box ≈
+            169..259 at size 64) at 360; the card's bottom edge (250) is
+            the old departure. Landings unchanged. */}
         <g opacity={sel === 0 ? 1 : 0.3}>
-          <path d="M 480 250 C 480 300 170 290 170 330" fill="none" stroke={GREEN} strokeWidth={3} strokeLinecap="round" />
+          <path d="M 480 268 C 480 310 170 292 170 330" fill="none" stroke={GREEN} strokeWidth={3} strokeLinecap="round" />
           <circle cx={170} cy={360} r={16} fill={GREEN} />
           <Lbl x={170} y={412} size={40} weight={600} fill="var(--ink)">
             {L.browser}
@@ -301,7 +306,7 @@ export function MStepDispatch({
           ) : null}
         </g>
         <g opacity={sel === 1 ? 1 : 0.3}>
-          <path d="M 480 250 C 480 300 480 290 480 330" fill="none" stroke={CYAN} strokeWidth={3} strokeLinecap="round" />
+          <path d="M 480 268 C 480 310 480 296 480 330" fill="none" stroke={CYAN} strokeWidth={3} strokeLinecap="round" />
           <circle cx={480} cy={360} r={16} fill={CYAN} />
           <Lbl x={480} y={412} size={40} weight={600} fill="var(--ink)">
             {L.videoCall}
@@ -313,7 +318,7 @@ export function MStepDispatch({
           ) : null}
         </g>
         <g opacity={sel === 2 ? 1 : 0.3}>
-          <path d="M 480 250 C 480 300 790 290 790 330" fill="none" stroke={AMBER} strokeWidth={3} strokeLinecap="round" />
+          <path d="M 480 268 C 480 310 790 292 790 330" fill="none" stroke={AMBER} strokeWidth={3} strokeLinecap="round" />
           <circle cx={790} cy={360} r={16} fill={AMBER} />
           <Lbl x={790} y={412} size={40} weight={600} fill="var(--ink)">
             {L.game}

@@ -1,0 +1,14 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  RED dns s3 ar@1440 [label-crosses-line] «الخادم الجذري» (1024,383) crossed by a path sw=2.0 near (1068,390)
+  RED dns s3 ar@1440 [label-crosses-line] «إحالة إلى خادم .com» (1052,421) crossed by a path sw=2.0 near (1068,423)
+  · ar@1440 dns: done
+  RED dns s3 en@1440 [label-crosses-line] «Referral to the .com server» (857,421) crossed by a path sw=2.0 near (858,433)
+  RED dns s3 en@1440 [label-crosses-line] «Root server» (1026,383) crossed by a path sw=2.0 near (1068,390)
+  · en@1440 dns: done

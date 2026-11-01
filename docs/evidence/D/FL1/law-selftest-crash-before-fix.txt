@@ -1,0 +1,14 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+359 | 
+360 | if (!skipped) {
+361 |   /* selftest FIRST — a detector that cannot see an injected defect must
+362 |      fail the run in seconds, not after a 26-minute corpus pass. */
+363 |   const sctx0 = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+364 |   const spage = await sctx.newPage();
+                            ^
+ReferenceError: sctx is not defined
+      at /home/z/deepwire/tests/ci/net-label-crossing.test.mjs:364:23
+
+Bun v1.3.14 (Linux x64 baseline)

@@ -361,7 +361,7 @@ if (!skipped) {
   /* selftest FIRST — a detector that cannot see an injected defect must
      fail the run in seconds, not after a 26-minute corpus pass. */
   const sctx0 = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
-  const spage = await sctx.newPage();
+  const spage = await sctx0.newPage();
   await spage.goto(`${server.base}/ar/networking/dns?step=0`, { waitUntil: "domcontentloaded", timeout: 30000 });
   await spage.waitForSelector("svg", { timeout: 20000 }).catch(() => {});
   await spage.waitForTimeout(SETTLE_MS);
@@ -373,7 +373,7 @@ if (!skipped) {
   ok("selftest: the injected overlapping-label pair FIRES", kinds.has("label-crosses-label"));
   ok("selftest: the injected pill pass-through (stroke over pill) FIRES", kinds.has("line-through-pill"));
   ok("selftest: the occluded pass-through (pill over stroke) stays SILENT", Boolean(st.occludedSilent));
-  await sctx.close();
+  await sctx0.close();
   if (failures() > 0) {
     console.log("net-label-crossing: ✗ the detector failed its own selftest — no corpus numbers are trustworthy this run");
     await browser.close();

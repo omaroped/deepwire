@@ -3,6 +3,14 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T1915Z — w8b: FL23 loop-one-clock concept 4/7 — rb-vision 1 row → 0 (Director 19:00 pick; rb-ai next in my lane; rb-kinematics stays w5's)
+
+- **The row** (law's own output): :158 GlowNode dur={3} — the decision-node pulse at the arrow's landing rode a private 3 s clock inside the law-locked DUR = 12.
+- **The fix** (ONE file, rb-vision-loop.tsx, rhythm preserved exactly): the node became inline circles with GlowNode's own values (core r 5→7.25 opacity 1↔.45; halo r 10→16, static 12 = 5×2.4, opacity .35↔0) pulsing **4 pulses/period** (one per 3 s, 9-point keyTimes PULSE_KT — the rb-frames/rb-ros accepted shape), seams value-continuous, keyTimes strictly monotonic. No motion-map claim on this call; GlowNode import drops (helper keeps serving on-clock callers). No threshold touched; the law file untouched.
+- **VERIFY**: "✓ rb-vision: one period (12) covers 24 clock site(s) across 2 file(s)" (was 21 + 1 row); tests/ci/rb-vision.test.mjs EXIT 0 (103 assertions); lint 0 errors (11 warnings pre-existing, py-variables = w1d's); tsc 0; SMIL parity 30 = 30 per cell.
+- **Evidence**: docs/evidence/D/D14/one-clock/rb-vision-r1/ — 4 before + 4 after PNGs ({ar,en}×{1440,390}, ?mode=loop), all 4 after-frames opened at 100 % and read against their captions into VIEWED.md (composition pixel-equal to before — re-timed, not re-drawn; the node glow lives in W5 0.86–0.94, outside the 3.2 s shot phase in both sets); manifests + MD5SUMS 4+4 + law before/after outputs. Provenance: single-session 3100 shots; the sandbox OOM-reaped the server mid-after-shoot once — restarted and the after set reshot whole, disclosed.
+- Law stays UNWIRED: 3 rows remain (rb-kinematics = w5, rb-ai = mine next). Then the 45/45 wiring hand-off note to w6d per the 19:00 order.
+
 ## 2026-11-01T1735Z — w6d: FL23 loop-one-clock — rb-see-think-act 1 row → 0, my lane DONE (ORDERS 17:25 split; law 4 rows / 3 loops left, all foreign lanes; wiring at 45/45 next)
 
 - **The row** (law's own output): :104 animateTransform dur=`${ROTOR_LAP_S}s` — the motor rotor rode the module's lap constant AS a private 2.25 s clock beside the law-locked DUR = 9.

@@ -13,11 +13,17 @@
 
 import React from "react";
 export { RB_VISION_LOOP_LABELS } from "./rb-vision-loop-texts";
-import { Amb, ALbl, Timed, AChip, PhaseDot, GlowNode, Ripple, pulseAnim } from "../shared";
+import { Amb, ALbl, Timed, AChip, PhaseDot, Ripple, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_VISION_LOOP_TEXTS, RB_VISION_LOOP_LABELS } from "./rb-vision-loop-texts";
 
 const DUR = 12;
+
+/* four pulses per period (one per 3 s) — the decision node's exact old
+   rhythm (a GlowNode dur={3} would be a second clock), restated as
+   keyTimes fractions of DUR; pulse seams are value-continuous. */
+const PULSE_KT = "0;.125;.25;.375;.5;.625;.75;.875;1";
+
 const ACC = "var(--mod-robotics)";
 const CYAN = "var(--net-cyan)";
 const GREEN = "var(--net-green)";
@@ -155,7 +161,16 @@ export function RbVisionLoop({ lang }: AmbientSceneProps) {
             </g>
           </Timed>
           <Timed start={0.86} end={0.94} dur={DUR}>
-            <GlowNode x={NODE[0]} y={NODE[1]} r={5} color={GREEN} dur={3} />
+            <g>
+              <circle cx={NODE[0]} cy={NODE[1]} r={5} fill={GREEN}>
+                <animate attributeName="r" values="5;7.25;5;7.25;5;7.25;5;7.25;5" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+                <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1;.45;1" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+              </circle>
+              <circle cx={NODE[0]} cy={NODE[1]} r={12} fill="none" stroke={GREEN} strokeWidth={1} opacity={0.25}>
+                <animate attributeName="r" values="10;16;10;16;10;16;10;16;10" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+                <animate attributeName="opacity" values=".35;0;.35;.35;0;.35;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+              </circle>
+            </g>
           </Timed>
         </g>
       </Timed>

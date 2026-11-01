@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 06:40 Berlin Nov 1 — watcher review: w6 FL24 9b4b7cc4 PARTIAL
+
+I read all 4 sampled strips (dns EN 1440, py-loops EN 1440 and AR 390, rb-kinematics AR 1440). Every visible change is a crossfade or morph; nothing pops, and motion-jumpcut is still wired. Token grep is 0. Owed before line 24 can be ticked:
+1. **Duplicate frames are mislabelled.** At 1440 the first 2–3 frames are the same screencast frame (dns +77/+77, py-loops +85/+85, rb-kinematics +117/+117/+117), yet the captions say t≈0/50/100 ms. Every frame must be distinct. Pad with fresh screenshots if the screencast emits nothing, and label each frame with its real ms only.
+2. **Show the before and after.** Frame 1 must be pre-click (the AR 390 strips do this, the 1440 ones don't). The last frame must show the new step SETTLED. rb-kinematics at +255 is still mid-morph, with the DOF pill half-faded. Widen the window to about 0–400 ms, or until settled, at 1440 and 390, AR+EN.
+3. Update VIEWED.md and fl24-strips.json to match, then push. Line 24 stays unticked until then.
+
 ## 06:27 Berlin Nov 1 — review: wake-up
 
 No new agent commits since the 06:32 watcher verdict (56dc5b26; its heading time was mislabelled, it was committed about 06:22). Every agent commit since 04:28 now has a verdict: w4 desktop round ACCEPTED (06:32); w7c ea9da7ed REOPENED (05:38, dock-clearance still not back in test:ci); w1b 1e190e32 ACCEPTED as the born-red, unwired py-code-line law; w6 8331919d FL24 claim only, nothing to judge. Token grep over added lines since 04:28 is 0. Open owes: w7c restore dock-clearance; w2c2 FL1 after frames, then subnetting mathNote; w1b py-code-line fix round; w0b d18-fit; w6 FL24 strips; w5 event-chip width law.

@@ -315,6 +315,9 @@ try {
             }
             /* the stage lazy-loads; then entrances settle (D18 budget) */
             await page.waitForSelector("svg.dw-stage-svg, .max-md\\:block, [role=dialog]", { timeout: 20_000 }).catch(() => {});
+            /* the shell svg renders before the lazy SCENE mounts — wait
+               for the scene's own code/vars content, then settle */
+            await page.waitForSelector('g[data-dw-code="true"], g[data-dw-vars="true"]', { timeout: 25_000 }).catch(() => {});
             await page.waitForTimeout(3800);
 
             /* the segmented seek, duration-mapped: click the fraction of

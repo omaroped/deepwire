@@ -106,6 +106,18 @@ function StepFileToModule({ labels: L }: { labels: PyModulesLabels }) {
       <Fade delay={3.55}>
         <Lbl x={750} y={412} size={12.5} fill="var(--ink-2)">{L.wholeModule}</Lbl>
       </Fade>
+
+      {/* D15-line: the line that makes the file a module runs here —
+          no variable state on this step (the import binds the module
+          name only on the NEXT step's import) */}
+      <Fade delay={0.5} y={-6}>
+        <PyCodePanel x={350} y={430} w={260} lineNumbers={false} active={0} lines={[
+          <text key="import-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={AMBER}>import</tspan>
+            <tspan fill={CYAN}> mytools</tspan>
+          </text>,
+        ]} />
+      </Fade>
     </motion.g>
   );
 }

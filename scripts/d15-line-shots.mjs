@@ -61,6 +61,9 @@ for (const step of steps) {
       const page = await ctx.newPage();
       await page.goto(`${server.base}/${lang}/python/${concept}?step=${step}`, { waitUntil: "load", timeout: 45_000 });
       await page.waitForSelector("svg.dw-stage-svg, .max-md\\:block, [role=dialog]", { timeout: 20_000 }).catch(() => {});
+      /* the shell svg renders before the lazy SCENE mounts (cold chunk) —
+         wait for the scene's own content, then settle (D18 budget) */
+      await page.waitForSelector('g[data-dw-code="true"], g[data-dw-vars="true"]', { timeout: 25_000 }).catch(() => {});
       await page.waitForTimeout(3800);
       const segLabel = lang === "ar" ? `الخطوة ${step} من 5` : `Step ${step} of 5`;
       const seg = page.locator(`button[aria-label="${segLabel}"]`).first();
@@ -95,20 +98,20 @@ for (const step of steps) {
         }
         await page.waitForTimeout(450);
       }
-      const file = join(outDir, `${concept}-s${step}-${lang}-${tag}.png`);
-      /* the seek click scrolls the page (scrollIntoView) — the committed
-         frame is the natural resting one: scroll back to the top */
+      /* the seek's re-render re-runs the inline animate one-shots from
+         their authored delays (measured: the slowest py scene settles
+         ≤ 4.5 s post-seek) — wait them out, then scroll the click's
+         scrollIntoView back up: the committed frame is the natural
+         resting view of the settled state */
+      await page.waitForTimeout(5000);
       await page.evaluate(() => {
         window.scrollTo(0, 0);
         const dlg = document.querySelector(".concept-overlay-dialog");
         if (dlg) dlg.scrollTop = 0;
-        document.querySelectorAll("div").forEach((d) => {
-          if (d.scrollTop > 0 && d.scrollHeight > d.clientHeight + 50 && d.querySelector("svg.dw-stage-svg")) d.scrollTop = 0;
-        });
       }).catch(() => {});
-      await page.waitForTimeout(250);
-      await page.screenshot({ path: file });
-      console.log(`✓ ${file}`);
+      await page.waitForTimeout(300);
+      await page.screenshot({ path: join(outDir, `${concept}-s${step}-${lang}-${tag}.png`) });
+      console.log(`✓ ${join(outDir, `${concept}-s${step}-${lang}-${tag}.png`)}`);
       await ctx.close();
     }
   }

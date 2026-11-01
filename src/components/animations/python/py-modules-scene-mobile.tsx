@@ -8,10 +8,9 @@
    readout card y 446..636, nothing under 16 u. Same truth,
    zero copied data (TEAM §12): the five desktop steps
    re-stacked in order, labels by reference (PyModulesLabels +
-   the texts literals X1/X4); the D15 PyCodePanel/PyVarsTable
-   are desktop-only — hand-drawn MCode bands under data-dw-code
-   LTR islands (Q3.5), a phone-local 16 u math=module vars
-   table. One importer: py-modules-scene.tsx
+   the texts literals X1/X4); D15-line: every step runs the SHARED
+   PyCodePanel (bar on the running line) and the bindings ride the
+   phone-local MVars table. One importer: py-modules-scene.tsx
    (useNarrowViewport(640), SSR-safe D4l).
    ============================================================ */
 import React from "react";
@@ -19,6 +18,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Check, Cross, Aura, CodeTspan } from "../shared";
 import type { PyModulesLabels } from "./py-modules-labels";
 import { PY_MODULES_SCENE_X1, PY_MODULES_SCENE_X4 } from "./py-modules-scene-texts";
+import { PyCodePanel } from "./py-code-panel"; /* D15-line: the running line + bar, same machinery as desktop */
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
 const ACC = "var(--mod-python)";
@@ -66,13 +66,7 @@ function MCard({ children }: { children: React.ReactNode }) {
   );
 }
 
-/* a code row band: full width, LTR island under data-dw-code (Q3.5) */
-function MCode({ children }: { children: React.ReactNode }) {
-  return <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.3 }}>
-    <rect x={16} y={118} width={358} height={48} rx={10} fill="var(--panel)" />
-    <g data-dw-code="true">{children}</g>
-  </motion.g>;
-}
+
 
 function Fade({ delay, dx = 0, dy = 0, children }: { delay: number; dx?: number; dy?: number; children: React.ReactNode }) {
   return <motion.g initial={{ opacity: 0, x: dx, y: dy }} animate={{ opacity: 1, x: 0, y: 0 }} transition={{ delay, duration: 0.4, ease: CURVE.standard }}>{children}</motion.g>;
@@ -119,14 +113,17 @@ function MRow({ x, y, w, h = 24, label, color, opacity = 1, card = false }: { x:
   </g>;
 }
 
-/* the D15 §8 vars table, phone-local: title + one fresh row math=module */
-function MVars({ x, y, w, title }: { x: number; y: number; w: number; title: string }) {
+/* the D15 §8 vars table, phone-local: title + one row per binding (the
+   fresh green edge rides the row that the step just wrote) */
+function MVars({ x, y, w, title, rows }: { x: number; y: number; w: number; title: string; rows: Array<{ name: string; value: string }> }) {
   return <g data-dw-vars="true">
-    <rect x={x} y={y} width={w} height={72} rx={10} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1} />
+    <rect x={x} y={y} width={w} height={72 + (rows.length - 1) * 26} rx={10} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1} />
     <Lbl x={x + w / 2} y={y + 16} size={16} weight={700} fill={INK2}>{title}</Lbl>
-    <rect x={x + 4} y={y + 32} width={3} height={30} rx={1.5} fill={GREEN} />
-    <Lbl x={x + 12} y={y + 47} size={16} weight={600} anchor="start" fill={STAGE}>math</Lbl>
-    <Lbl x={x + w - 10} y={y + 47} size={16} weight={600} anchor="end" fill={GREEN}>module</Lbl>
+    {rows.map((r, i) => (<g key={r.name}>
+      {i === 0 ? <rect x={x + 4} y={y + 32} width={3} height={30} rx={1.5} fill={GREEN} /> : null}
+      <Lbl x={x + 12} y={y + 47 + i * 26} size={16} weight={600} anchor="start" fill={STAGE}>{r.name}</Lbl>
+      <Lbl x={x + w - 10} y={y + 47 + i * 26} size={16} weight={600} anchor="end" fill={i === 0 ? GREEN : INK2}>{r.value}</Lbl>
+    </g>))}
   </g>;
 }
 
@@ -168,9 +165,14 @@ function StepFileToModule({ labels: L }: { labels: PyModulesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s1Hint} />
-      <MCode>
-        <Lbl x={195} y={146} size={16} fill={STAGE}><tspan fill={CYAN} fontWeight={700}>{L.fileChip}</tspan></Lbl>
-      </MCode>
+      {/* D15-line: the line that makes the file a module runs here */}
+      <Fade delay={0.15}>
+        <PyCodePanel x={16} y={118} w={358} lineNumbers={false} size={16} active={0} lines={[
+          <text key="import-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={AMBER} fontWeight={700}>import</tspan><tspan fill={CYAN} fontWeight={600}> mytools</tspan>
+          </text>,
+        ]} />
+      </Fade>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [0, 0, 90, 150], scaleX: [1, 1, 0.5, 0.16] }} transition={{ delay: 0.3, duration: 1.9, times: [0, 0.2, 0.5, 1], ease: "linear" }} style={{ transformOrigin: "74px 260px" }}>
         <FileGlyph x={34} y={200} w={80} h={120} />
       </motion.g>
@@ -207,10 +209,16 @@ function StepImport({ labels: L }: { labels: PyModulesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s2Hint} />
-      <MCode>
-        <Lbl x={195} y={146} size={16} fill={STAGE}><tspan fill={AMBER} fontWeight={700}>import</tspan><tspan fill={CYAN} fontWeight={600}> math</tspan></Lbl>
-      </MCode>
-      <Fade delay={0.5}><MVars x={252} y={180} w={114} title={L.varsTitle} /></Fade>
+      {/* D15-line: the whole-module import runs; the binding it writes
+          sits in the variables table beside the crate */}
+      <Fade delay={0.15}>
+        <PyCodePanel x={16} y={118} w={358} lineNumbers={false} size={16} active={0} lines={[
+          <text key="import-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={AMBER} fontWeight={700}>import</tspan><tspan fill={CYAN} fontWeight={600}> math</tspan>
+          </text>,
+        ]} />
+      </Fade>
+      <Fade delay={0.5}><MVars x={252} y={180} w={114} title={L.varsTitle} rows={[{ name: "math", value: "module" }]} /></Fade>
       {/* the math crate drops onto the namespace shelf + settles */}
       <motion.g initial={{ opacity: 0, y: -150 }} animate={{ opacity: [0, 1, 1, 1], y: [-150, 6, -12, 0] }} transition={{ delay: 0.6, duration: 1.15, times: [0, 0.62, 0.8, 1], ease: "linear" }}>
         <MCrate x={36} y={232} w={196} h={124} label="math" slot="left" />
@@ -251,11 +259,16 @@ function StepFromImport({ labels: L, stepT }: { labels: PyModulesLabels; stepT: 
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s3Hint} />
-      <MCode>
-        <Lbl x={195} y={146} size={16} fill={STAGE}>
-          <tspan fill={AMBER} fontWeight={700}>from</tspan><tspan fill={CYAN} fontWeight={600}> math</tspan><tspan fill={AMBER} fontWeight={700}> import</tspan><tspan fill={GREEN} fontWeight={600}> sqrt</tspan><tspan fill={AMBER} fontWeight={700}> as</tspan><tspan fill={VIOLET} fontWeight={700}> root</tspan>
-        </Lbl>
-      </MCode>
+      {/* D15-line: the from-import-as line runs; the alias lands in the
+          variables table (root = built-in sqrt, the nickname binding) */}
+      <Fade delay={0.15}>
+        <PyCodePanel x={16} y={118} w={358} lineNumbers={false} size={16} active={0} lines={[
+          <text key="from-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={AMBER} fontWeight={700}>from</tspan><tspan fill={CYAN} fontWeight={600}> math</tspan><tspan fill={AMBER} fontWeight={700}> import</tspan><tspan fill={GREEN} fontWeight={600}> sqrt</tspan><tspan fill={AMBER} fontWeight={700}> as</tspan><tspan fill={VIOLET} fontWeight={700}> root</tspan>
+          </text>,
+        ]} />
+      </Fade>
+      <Fade delay={0.5}><MVars x={252} y={180} w={114} title={L.varsTitle} rows={[{ name: "root", value: "built-in sqrt" }]} /></Fade>
       <MCrate x={24} y={200} w={170} h={150} label="math" />
       <g opacity={dim}>
         <MRow x={38} y={238} w={142} label="pi" color={GREEN} />
@@ -308,11 +321,15 @@ function StepMainGuard({ labels: L }: { labels: PyModulesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s4Hint} />
-      <MCode>
-        <Lbl x={195} y={146} size={16} fill={STAGE}>
-          <tspan fill={AMBER} fontWeight={700}>if</tspan><tspan fill={CYAN} fontWeight={600}> __name__</tspan><tspan fill={INK2}> == </tspan><tspan fill={GREEN} fontWeight={600}>{'"__main__"'}</tspan><tspan fill={INK2}>:</tspan>
-        </Lbl>
-      </MCode>
+      {/* D15-line: the guard line runs; the __name__ binding it reads
+          rides the variables table inside the direct-run door */}
+      <Fade delay={0.15}>
+        <PyCodePanel x={16} y={118} w={358} lineNumbers={false} size={16} active={0} lines={[
+          <text key="guard-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={AMBER} fontWeight={700}>if</tspan><tspan fill={CYAN} fontWeight={600}> __name__</tspan><tspan fill={INK2}> == </tspan><tspan fill={GREEN} fontWeight={600}>{'"__main__"'}</tspan><tspan fill={INK2}>:</tspan>
+          </text>,
+        ]} />
+      </Fade>
       <Fade delay={0.5}><Chip x={195} y={192} label={L.mainGuard} color={ACC} fontSize={16} h={28} /></Fade>
       <motion.path d="M 195 208 C 195 226 106 220 106 238" fill="none" stroke="var(--ink-3)" strokeWidth={1.8} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.85, duration: 0.5, ease: "linear" }} />
       <motion.path d="M 195 208 C 195 226 294 220 294 238" fill="none" stroke="var(--ink-3)" strokeWidth={1.8} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.05, duration: 0.5, ease: "linear" }} />
@@ -320,11 +337,10 @@ function StepMainGuard({ labels: L }: { labels: PyModulesLabels }) {
       <Stamp x={106} y={254} delay={1.3}><Chip x={106} y={254} label={L.directRun} color={GREEN} fontSize={16} h={28} /></Stamp>
       <MDoor x={16} y={270} w={180} h={126} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1] }} transition={{ delay: 1.5, duration: 0.55, times: [0, 0.25, 1] }}>
-        <g data-dw-code="true"><Lbl x={106} y={300} size={16} fill={STAGE}><tspan fill={CYAN}>__name__</tspan><tspan fill={INK2}> = </tspan><tspan fill={GREEN}>{'"__main__"'}</tspan></Lbl></g>
-        <motion.rect x={24} y={317} width={164} height={26} rx={6} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.16, 0.1, 0.16] }} transition={{ delay: 1.9, duration: 1.0, times: [0, 0.3, 0.6, 1] }} />
-        <g data-dw-code="true"><Lbl x={106} y={330} size={16} weight={600} fill={GREEN}>run_tests()</Lbl></g>
-        <g data-dw-code="true"><Lbl x={106} y={358} size={16} fill={INK2}><CodeTspan text={PY_MODULES_SCENE_X4} fill="var(--ink-3)" /></Lbl></g>
-        <Stamp x={170} y={330} delay={2.5}><Check x={170} y={330} size={16} color={GREEN} /></Stamp>
+        <MVars x={30} y={282} w={152} title={L.varsTitle} rows={[{ name: "__name__", value: '"__main__"' }]} />
+        <motion.rect x={28} y={312} width={156} height={22} rx={6} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.16, 0.1, 0.16] }} transition={{ delay: 1.9, duration: 1.0, times: [0, 0.3, 0.6, 1] }} />
+        <g data-dw-code="true"><Lbl x={106} y={366} size={16} weight={600} fill={GREEN}>run_tests()</Lbl></g>
+        <Stamp x={168} y={366} delay={2.5}><Check x={168} y={366} size={16} color={GREEN} /></Stamp>
       </motion.g>
       <motion.g initial={{ scaleX: 1, opacity: 1 }} animate={{ scaleX: [1, 0.72, 0.08], opacity: [1, 1, 0] }} transition={{ delay: 1.15, duration: 0.9, times: [0, 0.45, 1], ease: "linear" }} style={{ transformOrigin: "22px 333px" }}>
         <MFlap x={22} y={276} w={168} h={114} />
@@ -357,11 +373,16 @@ function StepPackages({ labels: L }: { labels: PyModulesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s5Hint} />
-      <MCode>
-        <Lbl x={195} y={146} size={16} fill={STAGE}>
-          <tspan fill={AMBER} fontWeight={700}>import</tspan><tspan fill={CYAN} fontWeight={600}> shop</tspan><tspan fill={INK2}>.</tspan><tspan fill={GREEN} fontWeight={600}>cart</tspan>
-        </Lbl>
-      </MCode>
+      {/* D15-line: the package import runs; the package name it binds
+          rides the variables table */}
+      <Fade delay={0.15}>
+        <PyCodePanel x={16} y={118} w={358} lineNumbers={false} size={16} active={0} lines={[
+          <text key="pkg-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={AMBER} fontWeight={700}>import</tspan><tspan fill={CYAN} fontWeight={600}> shop</tspan><tspan fill={INK2}>.</tspan><tspan fill={GREEN} fontWeight={600}>cart</tspan>
+          </text>,
+        ]} />
+      </Fade>
+      <Fade delay={0.5}><MVars x={252} y={180} w={114} title={L.varsTitle} rows={[{ name: "shop", value: "package" }]} /></Fade>
       <Fade delay={0.2}>
         <MFolder x={24} y={196} w={190} h={174} />
         <Stamp x={64} y={212} delay={0.5}><Chip x={64} y={212} label={L.packageChip} color={ACC} fontSize={16} h={26} /></Stamp>

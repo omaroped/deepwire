@@ -20,8 +20,11 @@ const outDir = path.resolve(import.meta.dirname, process.argv[2] || "before");
 const TERMS = { version: "beta-1", hash: "p1aceh0lder-d0tn0t-5h1p-bef0re-c0unse1", acceptedAt: "2026-10-30T00:00:00.000Z" };
 const SEED = `try { localStorage.setItem("deepwire-terms-v1", ${JSON.stringify(JSON.stringify(TERMS))}); } catch {}`;
 const SHOTS = [
-  { id: "nat", course: "networking", step: 3 },
   { id: "router-switch", course: "networking", step: 2 },
+  { id: "subnetting", course: "networking", step: 2 },
+  { id: "mac-address", course: "networking", step: 4 },
+  { id: "dns", course: "networking", step: 2 },
+  { id: "py-dicts", course: "python", step: 3 },
 ];
 
 const browser = await launchChromium();

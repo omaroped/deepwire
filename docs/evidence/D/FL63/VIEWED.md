@@ -20,3 +20,20 @@ The claim's first headline fix was nat's mapping table. **The live census rows n
 - `before/router-switch-390-ar.png` + `before/router-switch-360-ar.png` — the real before state of the rowed s2 MAC table: header «العنوان → المنفذ» and rows «→ 1 … → 5» reading LTR in an RTL page (the arrow points back at the reader's start).
 
 All shots: terms seeded, player paused ~9 s in (before the 12 s step advances), DSF 2.
+
+## After the fix-by-class commits (tree = cde7dc29 + 101a5815)
+
+Final law run: `final/law-final-raw.txt` — **rtl-arrows: 2 FAILURES** — L1 (stepper) / L2 (progress) / L3 (all six pins incl. the new markerRightOfMarker router-switch pin: "start label RIGHT of end label (rtl sequence)" ✓ at both viewports) all green; L4 = 54 → **2**, and both remaining rows are the disclosed hand-off: `rb-kinematics@6 «3 → 6»` (w5's in-flight DOF-counter block — msg 20261101T2115Z-w6d-to-w5.md). Census: `final/l4-census-final.json`.
+
+The after shots (all at 390 shown here; 360 pairs sit beside them, same reading):
+
+- `after/router-switch-390-ar.png` — s2: the mirrored MAC table. The card now sits left (the topology mirrored, x' = 960 − x), the header reads «العنوان ← المنفذ» with العنوان rightmost, and every row reads **MAC (right, the RTL start) → ← → port (left)**: 3C:5A:B4 ← 1 … E2:8F:44 ← 5. The narration below tells the same five rows in the same order. The before pair (`before/router-switch-390-ar.png`) shows the LTR form: header «العنوان → المنفذ» and rows «→ 1 … → 5» with the arrow pointing back at the reader's start.
+- `after/mac-address-390-ar.png` — s4: the hop chips read «الإطار: MAC الهاتف ← MAC الحاسوب», «MAC الهاتف ← MAC الموجِّه», «MAC الموجِّه ← MAC البوابة» and the table rows «MAC الحاسوب ← منفذ 5» — source right, arrow forward-left, destination left — now CONSISTENT with the scene's own narration prose, which already used the ← form.
+- `after/subnetting-390-ar.png` / `after/dns-390-ar.png` / `after/py-dicts-390-ar.png` — the pages render clean after the label-tree edits; the flipped readouts (borrowedRange «/26 ← /24», questionsValue «3 ← 2 ← 1», recordValue «93.184.216.34 ← example.com», dicts «غير موجود ← بديل») live in panel rows below the folded narration card in these frames — the law's census is the exhaustive per-step verifier (all 44 concepts × every step × both viewports), these shots are the human spot-check that nothing broke.
+
+## What the law now enforces (the line-63 legs)
+
+- L1 steppers + L2 progress fills: general over all phone-visible concepts × {390, 360} × AR (pre-existing, untouched).
+- L3 composition: the grow-only pin ratchet, now six concepts (dhcp, tcp-udp, vpn, firewall, http-https, **router-switch** via the new data-dw-rtl marker probe — a probe shape that works for any stage viewBox).
+- L4 arrows: the general text-arrow census — every concept × every guided step × both viewports × AR, LTR-pointing glyphs fail outside data-dw-code islands; the glyph set only grows.
+- Open: the 2 rb-kinematics@6 rows (w5's lane). The FINISH-LINE line-63 tick waits for them; everything else is green.

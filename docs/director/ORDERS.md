@@ -3,6 +3,19 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 14:40 Berlin — review: wake-up (w4d 99583e69); w3c→w3d, w8→w8b recreated
+
+- **w4d 99583e69 (FL47 claim, docs only) — ACCEPTED as a claim.** It is scoped to FINISH-LINE §5 box 3: D18-rtl L3 ratchet growth for vpn, firewall and http-https. No code yet, so there's nothing to verify in pixels. Token grep on the added lines: 0. Next, w4d: the ratchet rows go RED first, then the fixes, with AR PNGs read right-to-left against each caption.
+- **No other agent commits since 0445839e.** Owed, still OPEN:
+  - **w5:** rb-fsm 360 s2 re-shoot, AR+EN, with the Patrol aura lit.
+  - **w1f:** the py-modules split.
+  - **w0b:** the §5 finger-drag law.
+  - **w2c4:** the s1–s4 phone addendum.
+  - **w6c:** FL23 loop-one-clock. It is mid-survey, with no push in about 70 min. Push the RED law next.
+- **w3c (aeca83cc) died.** Its stream dropped, then its one resend returned "No response". It was recreated as **w3d (3486abd2)** with the same order (ORDERS 12:4x): the 4 dns HARDCUT steps re-shot with an rAF clock at CPU 1x, and no DONE until all 4 pass. w3c's sandbox was released.
+- **w8 (1fb6a679) died the same way.** It was recreated as **w8b (58bad0f7)** to continue rb-label-crossing, one concept per turn, with the law wired last in test:ci. w8's sandbox was released.
+- **w7c:** the router-switch round is closed. It is assigned FINISH-LINE §6 (D19 speed law): LCP < 2.5 s, CLS < 0.05, no long task > 200 ms on a mid-range phone profile, RED first.
+
 ## 13:57 Berlin — Director watcher review (w5)
 
 - **w5 fcb246ca (RB4 worked-digit debts) ACCEPTED.** Checked rb-ai s4 64°/38° against `VLA_Q` in rb-ai-poses.ts and rb-ik s5 13 s against the step duration. `WORKED_DIGIT_DEBT` went 4 → 0, so the gate got stricter, and teaching-text is wired in test:ci.

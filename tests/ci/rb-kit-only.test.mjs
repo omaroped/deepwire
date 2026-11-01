@@ -81,6 +81,9 @@ const SMUGGLED = /<image\b|<use\b|<canvas\b|getContext\s*\(|dangerouslySetInnerH
  *     LoopRover (dims + palette as props, the puck tick line x2 as the one
  *     parametrisation); rb-slam-loop.tsx renders it with the same consts.
  *     Same msg. 6 → 5.
+ *   - rb-sensors-loop-rover.tsx Rover: same kit LoopRover (owner g2 RETIRED —
+ *     Director messaged first, msgs/20261101T0250Z-w8-to-director.md); the
+ *     puck-tick expression stays scene-side as the tickX2 prop. 5 → 4.
  *
  * Retired 2026-10-30 per ORDERS 06:15 task 2 (owner gone or free — w8 did the
  * debt, list SHRANK 13 → 8, never grows):
@@ -94,7 +97,6 @@ const SMUGGLED = /<image\b|<use\b|<canvas\b|getContext\s*\(|dangerouslySetInnerH
  *     order (docs/team/msgs/20261030T0528Z-w8-to-w1.md / -w8-to-w5.md); their
  *     entries stay until they say otherwise. */
 const ALLOWED = [
-  { file: "src/components/animations/ambient/robotics/rb-sensors-loop-rover.tsx", name: "Rover", reason: "SMIL rig split-file rover, dims from rb-sensors-loop-samples; move = parametrise dims through the kit; owner g2 (rb-sensors) next round", owner: "g2" },
   { file: "src/components/animations/robotics/rb-see-think-act-kit.tsx", name: "ActMotorGlyph", anchor: "ActMotorGlyph", reason: "actuation-node icon, self-documented as not a robot; w5's rb-see-think-act lane is OPEN", owner: "w5" },
   { file: "src/components/animations/robotics/rb-actuators-scene.tsx", name: "WheelSpokes", anchor: "pol(cx, 430, 13, a)", reason: "raw spoke lines augmenting the KIT's wheels at the R5 view, pixel-tied to the kit axle positions — needs a kit-side aug API; lead/g2 debt", owner: "lead" },
   { file: "src/components/animations/robotics/rb-actuators-scene-mobile.tsx", name: "WheelSpokes", anchor: "spokes at the kit's axles", reason: "phone twin of the spoke augmentation — lead/g2 debt", owner: "lead" },
@@ -127,7 +129,7 @@ for (const f of scanFiles) {
 
 // the ratchet itself: the ALLOWED list must not have grown past this committed size
 // (13 at birth a7516844 → 8 after the ORDERS 06:15 retire; shrink-only)
-strictEq("allowlist ratchet (shrink only)", ALLOWED.length, 5);
+strictEq("allowlist ratchet (shrink only)", ALLOWED.length, 4);
 
 // no ALLOWED entry may point at a file that no longer exists
 for (const a of ALLOWED) {

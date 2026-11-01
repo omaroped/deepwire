@@ -27,7 +27,7 @@ import { LINKS, REACH } from "./rb-kinematics-poses";
 /* the rb-kit math re-exported through HERE: the scene + steps modules
    import the arm math from the kit (one surface — nothing reaches
    past this file into rb-kit internals) */
-export { arDigits, fk, q2 } from "./rb-kit";
+export { fk, q2 } from "./rb-kit";
 export type { WorldPt } from "./rb-kit";
 
 export const ACC = "var(--mod-robotics)";
@@ -71,6 +71,15 @@ export const deg = (v: number, lang: "ar" | "en"): string => {
 /** a metres quantity, 2 decimals */
 export const fmtNum = (v: number, lang: "ar" | "en"): string => {
   const s = minus(v.toFixed(2));
+  return lang === "ar" ? arDigits(s) : s;
+};
+
+/** an integer count (the DOF counters) — the lang-aware integer boundary.
+ *  The counters used to call arDigits() raw with no lang, and the units
+ *  default stamped Arabic-Indic digits into EN renders (RB5-w5 ORDERS
+ *  16:00: guided-1 read ٣, guided-5 showed ٦). Every counter routes HERE. */
+export const intNum = (v: number, lang: "ar" | "en"): string => {
+  const s = `${Math.round(v)}`;
   return lang === "ar" ? arDigits(s) : s;
 };
 

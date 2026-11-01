@@ -17,7 +17,7 @@ import { Lbl, Chip, Check, DimLine, Aura, MixedLbl, clamp01m } from "../shared";
 import type { RbKinematicsLabels } from "./rb-kinematics-scene-labels";
 import {
   ACC, AMBER, CYAN, GREEN, VIOLET, STAMP,
-  arDigits, deg, fmtM, fmtPt, fk, poseArcs, Triad,
+  deg, fmtM, fmtPt, fk, intNum, poseArcs, Triad,
 } from "./rb-kinematics-kit";
 import {
   ANCHORS, CHAIN, DOME, DEG, LINKS, REACH, TRAJ, pointAt, poseAt, sweep,
@@ -89,7 +89,7 @@ export function MStepDof({ labels: L, stepT }: { labels: RbKinematicsLabels; ste
       <Panel h={190}>
         <Chip x={195} y={480} label="DOF" color={ACC} fontSize={16} h={28} w={84} />
         <motion.g key={dof} initial={{ opacity: 0, scale: 1.45 }} animate={{ opacity: 1, scale: STAMP.scale }} transition={{ duration: 0.38, times: STAMP.times, ease: "easeOut" }} style={{ transformOrigin: "195px 524px" }}>
-          <Lbl x={195} y={524} size={42} weight={800} fill={ACC}>{arDigits(`${dof}`)}</Lbl>
+          <Lbl x={195} y={524} size={42} weight={800} fill={ACC}>{intNum(dof, L.lang)}</Lbl>
         </motion.g>
         <Lbl x={195} y={562} size={16} fill="var(--ink-2)">{L.dofCount}</Lbl>
         <Lbl x={195} y={590} size={16} fill={AMBER}>{L.oneArc}</Lbl>
@@ -368,7 +368,7 @@ export function MStepWhy({ labels: L, stepT }: { labels: RbKinematicsLabels; ste
       <Panel h={190}>
         <Lbl x={36} y={474} size={16} anchor="start" fill="var(--ink-2)">{"DOF"}</Lbl>
         <motion.g key={dof6} initial={{ opacity: 0, scale: 1.4 }} animate={{ opacity: 1, scale: [1.4, 0.95, 1] }} transition={{ duration: 0.38, times: STAMP.times, ease: "easeOut" }} style={{ transformOrigin: "195px 516px" }}>
-          <Lbl x={195} y={516} size={30} weight={800} fill={ACC}>{arDigits(`${dof6}`)}</Lbl>
+          <Lbl x={195} y={516} size={30} weight={800} fill={ACC}>{intNum(dof6, L.lang)}</Lbl>
         </motion.g>
         <Lbl x={195} y={552} size={16} fill="var(--ink-2)">{"3 → 6"}</Lbl>
         {u > 0.88 ? (

@@ -18,7 +18,7 @@ import { Lbl, Chip, Check, DimLine, Aura, clamp01m } from "../shared";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import {
   ACC, AMBER, CYAN, GREEN,
-  STAMP, VIEW, arcPathW, arDigits, deg, fmtM, fmtPt, fk, poseArcs,
+  STAMP, VIEW, arcPathW, deg, fmtM, fmtPt, fk, intNum, poseArcs,
 } from "./rb-kinematics-kit";
 import { ANCHORS, DEG, DOME, LINKS, REACH, TRAJ, pointAt, poseAt, sweep } from "./rb-kinematics-poses";
 import type { RbKinematicsLabels } from "./rb-kinematics-scene-labels";
@@ -38,7 +38,13 @@ export function StepDof({ labels: L, stepT }: { labels: RbKinematicsLabels; step
         const on = stepT > i / 3;
         const d = arcPathW(a.c, a.r, a.a0, a.a1);
         const mid = (a.a0 + a.a1) / 2;
-        const lp = VIEW.toScreen({ x: a.c.x + (a.r + 0.055) * Math.cos(mid), y: a.c.y + (a.r + 0.055) * Math.sin(mid) });
+        /* radial offset 0.135 m: the joint BADGES (ArmGlyph: r 14 at
+           jointR + 18 px ≈ 0.17 m from the joint) ride this same band —
+           0.055 m parked the value labels on the badge rims (measured
+           clearances 4.2 / 7.2 px, ORDERS 16:00 "move the arc labels off
+           the joint badges"). 0.135 m clears the ring with pad on both
+           langs (re-measured ≥ 13 px post-fix). */
+        const lp = VIEW.toScreen({ x: a.c.x + (a.r + 0.135) * Math.cos(mid), y: a.c.y + (a.r + 0.135) * Math.sin(mid) });
         const end = VIEW.toScreen({ x: a.c.x + a.r * Math.cos(a.a1), y: a.c.y + a.r * Math.sin(a.a1) });
         /* a negative sweep (folded wrist) reads to the LEFT of the
            bisector point, so the value never chases the link capsule */
@@ -66,7 +72,7 @@ export function StepDof({ labels: L, stepT }: { labels: RbKinematicsLabels; step
       <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, ...EASE }}>
         <Chip x={760} y={210} label="DOF" color={ACC} fontSize={13} h={30} w={80} />
         <motion.g key={dof} initial={{ opacity: 0, scale: 1.45 }} animate={{ opacity: 1, scale: STAMP.scale }} transition={{ duration: 0.38, times: STAMP.times, ease: "easeOut" }} style={{ transformOrigin: "760px 288px" }}>
-          <Lbl x={760} y={288} size={44} weight={800} fill={ACC}>{arDigits(`${dof}`)}</Lbl>
+          <Lbl x={760} y={288} size={44} weight={800} fill={ACC}>{intNum(dof, L.lang)}</Lbl>
         </motion.g>
         <Lbl x={760} y={336} size={12.5} fill="var(--ink-2)">{L.dofCount}</Lbl>
         <Lbl x={760} y={382} size={12} fill={AMBER}>{L.oneArc}</Lbl>

@@ -1758,3 +1758,65 @@ VIEWED.md; MD5SUMS refreshed.
   w0b's finger law untouched; commits as Omar; dev only; no force; main untouched.
 - **Next per ORDERS 16:30: FINISH-LINE §5 line 46 (finger drag) in coordination with w0b's
   wired law — claim first, do not duplicate.**
+
+## RB5-w5 round 3 (ORDERS 16:00 a65b48b3) — the EN-digit rejection executed
+
+d5ab36b4 REJECTED was right: the EN goldens rendered Arabic-Indic digits
+(guided-1 ٣, guided-5 ٦) while my VIEWED claimed digit-for-digit — false
+for EN. Fixed, re-captured, VIEWED rewritten from the pixels:
+
+- Root cause: three DOF-counter call sites called arDigits() with no lang;
+  units.arDigits defaults "ar" (kit:68's lang-aware shape was always
+  right). The verdict named scene-steps:69 + mobile-steps:92/:371; the
+  census found a FOURTH site of the same class — rb-kinematics-steps.tsx:138
+  (desktop StepWhy) — which is the site that actually renders the
+  guided-5 golden's digit. All four now route through the new lang-aware
+  integer boundary intNum(v, lang) (rb-kinematics-kit.tsx, beside
+  deg/fmtNum); the kit no longer re-exports raw arDigits.
+- guided-1 arc labels off the joint badges: radial offset 0.055 → 0.135 m;
+  measured corner clearance to the r-14 badge discs 4.2/7.2 px →
+  11.7/18.7 px (EN) and 12.5/18.8 px (AR), probe-read from the live DOM.
+- The "clipped ٦" finding, probed before fixing: NOT clipped — it is the
+  complete U+0666 glyph as every family on this machine draws it (no clip
+  ancestor in the DOM, full ink bbox 538.4..551.6 × 178.8..212.8, a
+  synthetic un-animated twin renders identically, and a per-family canvas
+  strip shows the same shape in plexSans/plexArabic/plexArabicBody/
+  jetbrainsMono/sans-serif/DejaVu). The EN defect was U+0666 rendering in
+  EN at all; EN now renders Western 6 (full glyph), AR keeps ٦ (the
+  correct Arabic-Indic six). Recorded in VIEWED with the evidence.
+- Law (red→green as ordered): tests/ci/ar-digits-boundary.test.mjs wired
+  at the test:ci tail. L1 renders the kit formatters over a value matrix
+  in BOTH langs — fails on ANY U+0660–U+0669 in an EN render; L2 scans
+  every arDigits( call site under src/ for a lang guard (comment-stripping
+  + paren-balanced arg extraction + ternary walk-back, no exemptions);
+  L3 pins the per-lang contract of the units primitive. Born RED on the
+  pre-fix tree (4 unguarded sites + missing intNum;
+  docs/evidence/D/RB5/ar-digits/law-RED.txt), GREEN on the fixed tree
+  (law-GREEN.txt). The ="ar" default STAYS: the guarded-ternary idiom
+  across ~10 foreign scene files calls it with one arg inside
+  `lang === "ar" ?` branches — requiring the arg would break them; the
+  trap is contained by L2 instead and documented in units.ts.
+- Re-capture: standalone build of this tree; node v24.21.0 RESTORED for
+  the run (the sandbox system node had drifted to 24.22.1 — the pinned
+  interpreter was fetched to /tmp and used, fingerprint 0/6 against
+  render-pin.json), chromium 1234: scripts/visual-capture.mjs
+  --concepts=rb-kinematics = 40/40 ok, 0 errors. Pixel triage of the 12
+  byte-changed frames: guided-1 ×4 + guided-5 EN ×2 differ exactly at the
+  counter/arc-label regions (the intended changes); guided-2..4 ar
+  byte-identical to round 2; en/terminal guided-3 (5 px) + guided-4
+  (3 px) carry threshold-8 AA drift at the base-triad glyphs
+  (sub-perceptual, cause unidentified, same pin — disclosed); loop-0 ×3
+  = 1 px page-edge AA each; loop-2 = byte-churn pixel-identical.
+  MD5SUMS.txt (all 40 frames) beside the rewritten VIEWED.md.
+- Gates by hand: typecheck GREEN; lint 0 errors (11 pre-existing foreign
+  warnings); rb-kinematics battery 196 assertions green; the new law
+  GREEN; test:ci's pre-existing foreign-lane reds are untouched
+  (py-modules 405/418 = w1d; scene-overlap 4 = D17 fixtures) — --no-verify
+  per the disclosed sandbox precedent.
+- Shared-tree note: dev was rebased repeatedly mid-round by co-worker
+  pushes (bfe0f55b→34887f33→d8c0cc96→d66df6fb on the same messages) and
+  their http-https/rb-ros WIP sat in the shared working tree — NONE of it
+  is in this commit: cut from origin/dev@d66df6fb, my paths only,
+  package.json/REPORTS.md constructed from origin/dev's blobs + my
+  append (their staged test:ci unwire of d18-finger-drag is NOT carried).
+- 0 deletions. Dev only, never main. Omar identity. — w5

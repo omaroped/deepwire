@@ -69,6 +69,13 @@ const AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
 
 /** Latin digits → Arabic-Indic (R6: never mix digit systems in one label). */
 export function arDigits(s: string, lang: "ar" | "en" = "ar"): string {
+  /* the `= "ar"` default is a TRAP for lang-blind call sites (RB5-w5
+     ORDERS 16:00: the rb-kinematics counters read ٣/٦ in EN through it).
+     It stays only because the guarded-ternary idiom calls this with one
+     arg inside `lang === "ar" ?` branches across the scenes — the
+     ar-digits-boundary law (tests/ci/ar-digits-boundary.test.mjs) pins
+     every call site to a lang guard instead. Raw calls belong in the
+     boundary formatters (deg/fmtNum/fmtM/fmtPt/intNum in *-kit.tsx). */
   if (lang === "en") return s; /* L6 (TEAM §11a): EN renders Latin digits */
   return s.replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)]);
 }

@@ -1,0 +1,12 @@
+# law-GREEN — ar-digits-boundary (RB5-w5, ORDERS 16:00 a65b48b3)
+# the same law on the FIXED tree — exit code 0, red→green as ordered
+
+✓ L1 the kit exposes every lang-aware formatter (deg/fmtNum/fmtM/fmtPt/intNum)
+✓ L1 EN render surface: 50 formatter calls, 0 Arabic-Indic (U+0660–U+0669) hits
+✓ L1 AR render surface: 50 formatter calls, all digit-bearing
+✓ L2 every arDigits( call site under src/ is lang-guarded
+✓ L3 arDigits(s, en) returns s unchanged (L6: EN renders Latin digits)
+✓ L3 arDigits(s, ar) maps every Western digit to Arabic-Indic
+✓ L3 arDigits default call is AR (documented trap: guarded callsites only)
+
+AR-DIGITS BOUNDARY LAW: GREEN

@@ -1,0 +1,19 @@
+# law-RED — ar-digits-boundary (RB5-w5, ORDERS 16:00 a65b48b3)
+# the FINAL law run on the PRE-FIX tree, reconstructed in /tmp/w5-prefix:
+#   src/ copied from the fixed tree, then the five rb-kinematics/rb-kit files
+#   reverted to pushed dev (git show <tip>:<path>) — a faithful pre-fix tree;
+#   exit code 1 — born RED as ordered
+
+✗ L1 the kit exposes every lang-aware formatter (deg/fmtNum/fmtM/fmtPt/intNum) — got false, want true
+✓ L1 EN render surface: 40 formatter calls, 0 Arabic-Indic (U+0660–U+0669) hits
+✓ L1 AR render surface: 40 formatter calls, all digit-bearing
+  ✗ unguarded arDigits site: src/components/animations/robotics/rb-kinematics-steps.tsx:138: <Lbl x={545} y={198} size={26} weight={800} fill={ACC}>{arDigits(`${dof6}`)}</Lbl>
+  ✗ unguarded arDigits site: src/components/animations/robotics/rb-kinematics-scene-steps.tsx:69: <Lbl x={760} y={288} size={44} weight={800} fill={ACC}>{arDigits(`${dof}`)}</Lbl>
+  ✗ unguarded arDigits site: src/components/animations/robotics/rb-kinematics-mobile-steps.tsx:92: <Lbl x={195} y={524} size={42} weight={800} fill={ACC}>{arDigits(`${dof}`)}</Lbl>
+  ✗ unguarded arDigits site: src/components/animations/robotics/rb-kinematics-mobile-steps.tsx:371: <Lbl x={195} y={516} size={30} weight={800} fill={ACC}>{arDigits(`${dof6}`)}</Lbl>
+✗ L2 every arDigits( call site under src/ is lang-guarded — got false, want true
+✓ L3 arDigits(s, en) returns s unchanged (L6: EN renders Latin digits)
+✓ L3 arDigits(s, ar) maps every Western digit to Arabic-Indic
+✓ L3 arDigits default call is AR (documented trap: guarded callsites only)
+
+AR-DIGITS BOUNDARY LAW: RED — 2 failure(s)

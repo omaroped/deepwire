@@ -3,6 +3,10 @@
    ============================================================ */
 
 export interface HttpHttpsLabels {
+  /* D18-rtl (w4e): the lang key rides the labels tree — the phone
+     compositions mirror the sequence direction per lang (the tcp-udp/
+     dhcp/vpn/firewall precedent). */
+  lang: "ar" | "en";
   title: string;
   requestHint: string;
   browser: string;
@@ -44,6 +48,7 @@ export interface HttpHttpsLabels {
 
 export const HTTP_HTTPS_SCENE_LABELS: Record<"ar" | "en", HttpHttpsLabels> = {
   ar: {
+    lang: "ar",
     title: "\u2066HTTP\u2069 و \u2066HTTPS\u2069",
     requestHint: "السطر الأول: الطريقة ثم المسار — وتحته الترويسات",
     browser: "المتصفح",
@@ -83,6 +88,7 @@ export const HTTP_HTTPS_SCENE_LABELS: Record<"ar" | "en", HttpHttpsLabels> = {
     sameDialogue: "\u2066HTTPS:\u2069 الحوار نفسه، مغلقًا",
   },
   en: {
+    lang: "en",
     title: "HTTP & HTTPS",
     requestHint: "the first line: method then path — headers below",
     browser: "browser",

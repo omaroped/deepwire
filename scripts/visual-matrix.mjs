@@ -137,6 +137,17 @@ export function buildFrames(MANIFEST, CONCEPTS, opts = {}) {
   const THEMES = (opts.themes ?? val("themes", DEFAULT_MATRIX.themes.join(","))).split(",");
   const GUIDED_TS = (opts.guidedTs ?? val("guided-ts", DEFAULT_MATRIX.guidedTs.join(","))).split(",").map(Number);
   const LOOP_FRACTIONS = (opts.loopFractions ?? val("loop-fractions", DEFAULT_MATRIX.loopFractions.join(","))).split(",").map(Number);
+
+  /* RB5-w5 (ORDERS 15:00, the reviewed re-baseline): a guided golden bakes the
+     state the frame's CAPTION teaches — and rb-kinematics's captions teach the
+     SETTLED states ("three DOF", "six suffice"), while the 0.5 fraction froze
+     mid-reveal truths (StepWhy at 4 of 6 chips + a blank DOF digit, the DOF
+     counter mid-count). The Director read guided-5 against its caption and
+     ordered "re-capture after the settle"; the flag route is refused below BY
+     DESIGN, so the re-pin lives here in code, scoped to the reviewed concept
+     only. The global default stays 0.5 until the visual lane re-baselines the
+     whole tree. */
+  const GUIDED_TS_OVERRIDES = { "rb-kinematics": [1] };
   const STEP_COUNTS = Object.fromEntries(MANIFEST.concepts.map((c) => [c.id, c.steps]));
   const LOOP_PERIODS = Object.fromEntries(MANIFEST.concepts.map((c) => [c.id, c.loopPeriodSec ?? 12]));
 
@@ -156,7 +167,7 @@ export function buildFrames(MANIFEST, CONCEPTS, opts = {}) {
     for (const lang of LANGS) {
       for (const theme of THEMES) {
         for (let step = 0; step < steps; step++) {
-          for (const stepT of GUIDED_TS) {
+          for (const stepT of GUIDED_TS_OVERRIDES[concept] ?? GUIDED_TS) {
             const extra = { step, stepT };
             frames.push({ concept, kind: "guided", lang, theme, ...extra, name: frameName(concept, "guided", lang, theme, extra), url: frameUrl("", concept, "guided", lang, theme, extra) });
           }

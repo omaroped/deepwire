@@ -47,6 +47,9 @@ export interface RbKinematicsLabels {
   beyond: string;
   /* step 5 — why six joints */
   s5Hint: string;
+  /* FL63 (w5c): the DOF readout under the counter — the arrow flips
+     per lang (the one-glyph class, vpn/tcp-udp precedent). */
+  dofFromTo: string;
   verdict: string;
 }
 
@@ -78,6 +81,7 @@ export const RB_KINEMATICS_SCENE_LABELS: Record<"ar" | "en", RbKinematicsLabels>
     insideReach: "داخلها: كل ما يمكن بلوغه",
     beyond: "خارجها: مستحيل مهما جهدت",
     s5Hint: "الموضع يحتاج ثلاثة أرقام والاتجاه ثلاثة — ست درجات تكفي تمامًا",
+    dofFromTo: "6 ← 3",
     verdict: "ستة مفاصل تمنح موضعًا واتجاهًا معًا",
   },
   en: {
@@ -107,6 +111,7 @@ export const RB_KINEMATICS_SCENE_LABELS: Record<"ar" | "en", RbKinematicsLabels>
     insideReach: "inside: everything reachable",
     beyond: "beyond: impossible however hard you try",
     s5Hint: "position needs three numbers, orientation three more — six suffice",
+    dofFromTo: "3 → 6",
     verdict: "six joints give position and orientation",
   },
 };

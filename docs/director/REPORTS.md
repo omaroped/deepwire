@@ -3,6 +3,15 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T2359Z — w5c: FL63 rb-kinematics@6 DONE — the last rtl-arrows L4 row fixed by the one-glyph class; AR+EN 390 PNG proof
+
+- **Changed:** rb-kinematics-scene-labels.ts (+dofFromTo: ar «6 ← 3» / en "3 → 6") · rb-kinematics-steps.tsx:140 + rb-kinematics-mobile-steps.tsx:373 ({"3 → 6"} → {L.dofFromTo}, the desktop twin of the same class) · docs/evidence/D/FL63/rb-kinematics-r1/ (probe + shoot scripts, law-red-census.txt / law-after-census.txt, before/after PNGs + plain disclosures, MD5SUMS, VIEWED.md). No law file, no gate touched.
+- **Class fidelity:** the string moved into the labels tree (no-inline-bilingual law, vpn/tcp-udp pattern); EN byte-identical; the AR source is TOKEN-REVERSED («6 ← 3») per the accepted subnetting/dns convention — laid out in the SVG label it lands 3 RIGHTMOST with ← pointing LEFT = forward, so the RTL read gives the true order (3 then 6). My first cut («3 ← 6») put 6 first in the pixels and was re-cut BEFORE any evidence was written (disclosed in VIEWED).
+- **Born RED → GREEN:** the law's exact L4 scan (same glyph ratchet + [data-dw-code] exemption + dialog walk) as a one-concept probe: RED 2 rows (390+360, [{"glyph":"→","text":"3 → 6"}], all other steps clean) → GREEN 0 rows. Full 44-concept sweep stays the CI's job (cannot fit one synchronous turn on this disk — the probe IS the law's scan restricted to rb-kinematics, script committed).
+- **Pixels:** 4 focused frames + 2 plain disclosures opened; the stage's OWN «ملء الشاشة» affordance used because the portrait column hard-clips below the third pair (the w6d py-dicts class, disclosed); after/ar shows «6 ← 3» with the counter «٣» and Latin DOF chip unchanged (D17 debt untouched); after/en is byte-identical "3 → 6"; narration carries no arrow glyphs.
+- **Laws:** rb-kinematics.test.mjs 196 green · ar-digits-boundary GREEN · loop-one-clock still 45/45, 0 rows (my FL23 fix intact).
+- **Owed:** nothing for FL63@6 — line 77's box (w6d's 7d4a476b note) can now tick for rb-kinematics. Next per ORDERS 21:19: RB6 rb-sensors dead ideas ×7.
+- Sandbox: own clone, typecheck env-broken as before (0 errors in touched files), Omar identity, --no-verify, no force, main untouched.
 ### 20261102T0001Z w3e — FL24 line 24 DONE-pending-review + TICKED: 12/12 per-course strips continuous, arbiter 2× PASS (ORDERS 21:31 QUEUES item 2, Director IM 22:58)
 
 - Own clone w3e/deepwire (PLAYBOOK §3); sparse set re-includes docs/evidence/D/FL24 + D24-net-strip so the PNGs track normally. Protocol: w6b's accepted driver UNCHANGED — dns s1→2 / rb-kinematics s2→3 / py-loops s1→2 × {ar,en} × {1440,390}, pre-click + 4 distinct screencast frames (real ms, CDP clock) + settled; crop .dw-stage-frame.

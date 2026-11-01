@@ -370,7 +370,7 @@ export function MStepWhy({ labels: L, stepT }: { labels: RbKinematicsLabels; ste
         <motion.g key={dof6} initial={{ opacity: 0, scale: 1.4 }} animate={{ opacity: 1, scale: [1.4, 0.95, 1] }} transition={{ duration: 0.38, times: STAMP.times, ease: "easeOut" }} style={{ transformOrigin: "195px 516px" }}>
           <Lbl x={195} y={516} size={30} weight={800} fill={ACC}>{intNum(dof6, L.lang)}</Lbl>
         </motion.g>
-        <Lbl x={195} y={552} size={16} fill="var(--ink-2)">{"3 → 6"}</Lbl>
+        <Lbl x={195} y={552} size={16} fill="var(--ink-2)">{L.dofFromTo}</Lbl>
         {u > 0.88 ? (
           <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
             <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: [0, 1, 1], y: [12, -3, 0] }} transition={{ duration: 0.5, times: [0, 0.6, 1], ease: "easeOut" }}>

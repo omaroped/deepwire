@@ -137,7 +137,7 @@ export function StepWhy({ labels: L, stepT }: { labels: RbKinematicsLabels; step
         <motion.g key={dof6} initial={{ opacity: 0, scale: 1.4 }} animate={{ opacity: 1, scale: [1.4, 0.95, 1] }} transition={{ duration: 0.38, times: STAMP.times, ease: "easeOut" }} style={{ transformOrigin: "545px 198px" }}>
           <Lbl x={545} y={198} size={26} weight={800} fill={ACC}>{intNum(dof6, L.lang)}</Lbl>
         </motion.g>
-        <Lbl x={545} y={240} size={12} fill="var(--ink-2)">{"3 → 6"}</Lbl>
+        <Lbl x={545} y={240} size={12} fill="var(--ink-2)">{L.dofFromTo}</Lbl>
       </motion.g>
       {u > 0.88 ? (
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>

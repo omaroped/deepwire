@@ -1,0 +1,14 @@
+✓ L4 390 rb-kinematics@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-kinematics@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-kinematics@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-kinematics@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-kinematics@5: no LTR arrow glyph in AR text outside a code island
+✗ L4 390 rb-kinematics@6: no LTR arrow glyph in AR text outside a code island [{"glyph":"→","text":"3 → 6"}]
+✓ L4 360 rb-kinematics@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-kinematics@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-kinematics@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-kinematics@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-kinematics@5: no LTR arrow glyph in AR text outside a code island
+✗ L4 360 rb-kinematics@6: no LTR arrow glyph in AR text outside a code island [{"glyph":"→","text":"3 → 6"}]
+
+l4-census-probe(rb-kinematics): 2 red row(s)

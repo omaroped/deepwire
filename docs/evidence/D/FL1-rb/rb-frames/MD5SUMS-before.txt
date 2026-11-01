@@ -25,3 +25,7 @@ a7c84e214f6979273ae3d14e539ac692  docs/evidence/D/FL1-rb/rb-frames/before/fl1rb-
 1d729c64c306c3f42aa59d8b58577483  docs/evidence/D/FL1-rb/rb-frames/before/fl1rb-rb-frames-s4-ar-390.png
 25fd12250fb994c4a372733fc95b9501  docs/evidence/D/FL1-rb/rb-frames/before/fl1rb-rb-frames-s4-en-1440.png
 8b32f37770295ce7b30a4525ac4e7f61  docs/evidence/D/FL1-rb/rb-frames/before/fl1rb-rb-frames-s4-en-360.png
+1a85d319a57fefae734983a1baa073af  docs/evidence/D/FL1-rb/rb-frames/before/fl1rb-rb-frames-s5-ar-360.png
+ee5edcb6231f046ddb34e3c3c6d43547  docs/evidence/D/FL1-rb/rb-frames/before/fl1rb-rb-frames-s5-ar-390.png
+c860e8160a94cff7a8822592f0d861a3  docs/evidence/D/FL1-rb/rb-frames/before/fl1rb-rb-frames-s5-en-360.png
+753cd69ed8870d1c26dd53e5be2a3639  docs/evidence/D/FL1-rb/rb-frames/before/fl1rb-rb-frames-s5-en-390.png

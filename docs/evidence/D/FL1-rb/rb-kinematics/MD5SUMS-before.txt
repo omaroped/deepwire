@@ -31,3 +31,7 @@ c341e2c0801b72f73e735287896c6345  docs/evidence/D/FL1-rb/rb-kinematics/before/fl
 bafcaf92bd52769f2c11a1610d37cc46  docs/evidence/D/FL1-rb/rb-kinematics/before/fl1rb-rb-kinematics-s5-en-1440.png
 36b7a8655c25b8f1d90067d13b7749fc  docs/evidence/D/FL1-rb/rb-kinematics/before/fl1rb-rb-kinematics-s5-en-360.png
 b64a48b8284d9b126837ed6b569aebf4  docs/evidence/D/FL1-rb/rb-kinematics/before/fl1rb-rb-kinematics-s5-en-390.png
+e7b4fbd5fc5e80b8db03abaee93958ba  docs/evidence/D/FL1-rb/rb-kinematics/before/fl1rb-rb-kinematics-s6-ar-360.png
+1b6223b94cc534a676267e806c8de03f  docs/evidence/D/FL1-rb/rb-kinematics/before/fl1rb-rb-kinematics-s6-ar-390.png
+5c3c5b9decd369d7dc9138216ae03e21  docs/evidence/D/FL1-rb/rb-kinematics/before/fl1rb-rb-kinematics-s6-en-360.png
+f946624cb7bf45a85dcdfe2a7f734bd5  docs/evidence/D/FL1-rb/rb-kinematics/before/fl1rb-rb-kinematics-s6-en-390.png

@@ -1,0 +1,317 @@
+[
+ {
+  "id": "rb-actuators",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«المشغّلات والمحركات» (121,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "المشغّلات والمحركات@121,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«التحكم المغلق و PID» (121,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "التحكم المغلق و PID@121,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«الإطارات المرجعية» (133,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "الإطارات المرجعية@133,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)",
+  "sig": "درجات الحرية والحركة الأمام…@101,192|line@180,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (178,405) crossed by a path sw=1.4 near (181,413)",
+  "sig": "١@178,405|path@156,394,48x19"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (178,405) crossed by a line sw=2.0 near (180,413)",
+  "sig": "١@178,405|line@131,413,99x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (178,405) crossed by a line sw=1.6 near (180,413)",
+  "sig": "١@178,405|line@174,413,6x7"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«R = ٠.٩٩ م» (206,419) crossed by a line sw=1.6 near (208,420)",
+  "sig": "R = ٠.٩٩ م@206,419|line@208,413,6x7"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«R = ٠.٩٩ م» (206,419) crossed by a line sw=1.6 near (219,420)",
+  "sig": "R = ٠.٩٩ م@206,419|line@219,413,6x7"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "الحركة العكسية@140,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«الهدف» (85,319) crossed by a path sw=12.0 near (111,341)",
+  "sig": "الهدف@85,319|path@101,319,155x72"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "تحديد الموقع@142,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-label",
+  "detail": "«في الواقع» (160,656) ∩ «عقدة AMCL في حزمة nav2 بنظا…» (85,673) by 42×2 px",
+  "sig": "في الواقع@160,656|عقدة AMCL في حزمة nav2 بنظا…@85,673"
+ },
+ {
+  "id": "rb-vision",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«الرؤية الحاسوبية» (136,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "الرؤية الحاسوبية@136,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "نظام ROS 2 والمحاكاة@118,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«الذكاء الاصطناعي في الروبوت…» (99,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "الذكاء الاصطناعي في الروبوت…@99,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«السلامة والتطبيقات والأخلاق» (102,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "السلامة والتطبيقات والأخلاق@102,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 360,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-label",
+  "detail": "«والسؤال باقٍ» (150,233) ∩ «من المسؤول حين تخطئ الآلة؟» (105,250) by 61×3 px",
+  "sig": "والسؤال باقٍ@150,233|من المسؤول حين تخطئ الآلة؟@105,250"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«Actuators & Motors» (117,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "Actuators & Motors@117,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«Closed-Loop Control & PID» (92,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "Closed-Loop Control & PID@92,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«Coordinate Frames» (117,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "Coordinate Frames@117,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)",
+  "sig": "DOF & Forward Kinematics@91,192|line@180,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (176,405) crossed by a path sw=1.4 near (184,413)",
+  "sig": "1@176,405|path@156,394,48x19"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (176,405) crossed by a line sw=2.0 near (178,413)",
+  "sig": "1@176,405|line@131,413,99x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (176,405) crossed by a line sw=1.6 near (180,413)",
+  "sig": "1@176,405|line@174,413,6x7"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«R = 0.99 m» (201,419) crossed by a line sw=1.6 near (208,420)",
+  "sig": "R = 0.99 m@201,419|line@208,413,6x7"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«R = 0.99 m» (201,419) crossed by a line sw=1.6 near (219,420)",
+  "sig": "R = 0.99 m@201,419|line@219,413,6x7"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "Inverse Kinematics@116,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "probe-error",
+  "detail": "Error: waitForTimeout: Target page, context or browser has been closed",
+  "sig": "err"
+ },
+ {
+  "id": "rb-slam",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "probe-error",
+  "detail": "goto failed",
+  "sig": "err"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "probe-error",
+  "detail": "goto failed",
+  "sig": "err"
+ },
+ {
+  "id": "rb-vision",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "probe-error",
+  "detail": "goto failed",
+  "sig": "err"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "probe-error",
+  "detail": "goto failed",
+  "sig": "err"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "probe-error",
+  "detail": "goto failed",
+  "sig": "err"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 360,
+  "lang": "en",
+  "step": 5,
+  "kind": "probe-error",
+  "detail": "goto failed",
+  "sig": "err"
+ }
+]

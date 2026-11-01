@@ -1,0 +1,254 @@
+[
+ {
+  "id": "rb-see-think-act",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (970,657) crossed by a path sw=1.4 near (974,665)",
+  "sig": "١@970,657|path@938,638,67x27"
+ },
+ {
+  "id": "rb-see-think-act",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (970,657) crossed by a line sw=2.0 near (972,665)",
+  "sig": "١@970,657|line@903,665,139x0"
+ },
+ {
+  "id": "rb-see-think-act",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (970,657) crossed by a line sw=1.6 near (972,665)",
+  "sig": "١@970,657|line@964,665,8x10"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«المشغّلات والمحركات» (629,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "المشغّلات والمحركات@629,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«مفصل الكاميرا — سيرفو (SG90)» (273,513) crossed by a line sw=1.0 near (459,532)",
+  "sig": "مفصل الكاميرا — سيرفو (SG90)@273,513|line@459,532,162x58"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a path sw=1.4 near (722,597)",
+  "sig": "١@718,586|path@686,570,67x27"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a line sw=2.0 near (720,597)",
+  "sig": "١@718,586|line@650,597,139x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a line sw=1.6 near (720,597)",
+  "sig": "١@718,586|line@712,597,8x10"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=5.0 near (779,247)",
+  "sig": "تحديد الموقع@661,243|line@395,247,650x0"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (767,247)",
+  "sig": "تحديد الموقع@661,243|line@767,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (754,247)",
+  "sig": "تحديد الموقع@661,243|line@754,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (740,247)",
+  "sig": "تحديد الموقع@661,243|line@740,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (727,247)",
+  "sig": "تحديد الموقع@661,243|line@727,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (713,247)",
+  "sig": "تحديد الموقع@661,243|line@713,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (700,247)",
+  "sig": "تحديد الموقع@661,243|line@700,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (686,247)",
+  "sig": "تحديد الموقع@661,243|line@686,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (673,247)",
+  "sig": "تحديد الموقع@661,243|line@673,247,0x8"
+ },
+ {
+  "id": "rb-see-think-act",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (967,657) crossed by a path sw=1.4 near (977,665)",
+  "sig": "1@967,657|path@938,638,67x27"
+ },
+ {
+  "id": "rb-see-think-act",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (967,657) crossed by a line sw=2.0 near (969,665)",
+  "sig": "1@967,657|line@903,665,139x0"
+ },
+ {
+  "id": "rb-see-think-act",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (967,657) crossed by a line sw=1.6 near (972,665)",
+  "sig": "1@967,657|line@964,665,8x10"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "Actuators & Motors@622,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«camera joint — servo (SG90)» (269,513) crossed by a line sw=1.0 near (459,532)",
+  "sig": "camera joint — servo (SG90)@269,513|line@459,532,162x58"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a path sw=1.4 near (725,597)",
+  "sig": "1@715,586|path@686,570,67x27"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a line sw=2.0 near (717,597)",
+  "sig": "1@715,586|line@650,597,139x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a line sw=1.6 near (720,597)",
+  "sig": "1@715,586|line@712,597,8x10"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "Path Planning@648,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«A» (398,681) crossed by a polyline sw=2.4 near (403,693)",
+  "sig": "A@398,681|polyline@403,290,633x403"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)",
+  "sig": "B@1031,278|polyline@403,290,633x403"
+ }
+]

@@ -24,3 +24,7 @@ a36f53e4776837693e9e63e59e799e42  docs/evidence/D/FL1-rb/rb-localization/before/
 f1e739e4dcc7b8c855957f65cc36b5db  docs/evidence/D/FL1-rb/rb-localization/before/fl1rb-rb-localization-s4-ar-1440.png
 d203c298b753c593ad52be5078d3fb95  docs/evidence/D/FL1-rb/rb-localization/before/fl1rb-rb-localization-s4-ar-360.png
 9e502d46e0408e7392bb157ceaa8b550  docs/evidence/D/FL1-rb/rb-localization/before/fl1rb-rb-localization-s4-ar-390.png
+7b68a5b381db3af33cc3b16e715d2fda  docs/evidence/D/FL1-rb/rb-localization/before/fl1rb-rb-localization-s5-ar-1440.png
+26ee13c05e9361db988580e280012baf  docs/evidence/D/FL1-rb/rb-localization/before/fl1rb-rb-localization-s5-ar-360.png
+339d3ec06e585b31f605cfff050ed1d1  docs/evidence/D/FL1-rb/rb-localization/before/fl1rb-rb-localization-s5-ar-390.png
+b85fe043f21ac6e696ea9268d06dfdd7  docs/evidence/D/FL1-rb/rb-localization/before/fl1rb-rb-localization-s5-en-390.png

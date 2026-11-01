@@ -1,0 +1,308 @@
+[
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«المشغّلات والمحركات» (126,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "المشغّلات والمحركات@126,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "التحكم المغلق و PID@127,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«الإطارات المرجعية» (140,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "الإطارات المرجعية@140,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)",
+  "sig": "درجات الحرية والحركة الأمام…@101,193|line@195,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a path sw=1.4 near (196,435)",
+  "sig": "١@193,427|path@169,414,52x21"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a line sw=2.0 near (195,435)",
+  "sig": "١@193,427|line@141,435,108x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a line sw=1.6 near (195,435)",
+  "sig": "١@193,427|line@189,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«R = ٠.٩٩ م» (225,442) crossed by a line sw=1.6 near (226,443)",
+  "sig": "R = ٠.٩٩ م@225,442|line@226,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«R = ٠.٩٩ م» (225,442) crossed by a line sw=1.6 near (238,443)",
+  "sig": "R = ٠.٩٩ م@225,442|line@238,435,6x8"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)",
+  "sig": "الحركة العكسية@147,191|line@195,189,0x10"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (150,191) crossed by a line sw=1.5 near (195,192)",
+  "sig": "تحديد الموقع@150,191|line@195,189,0x10"
+ },
+ {
+  "id": "rb-vision",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«الرؤية الحاسوبية» (143,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "الرؤية الحاسوبية@143,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«الذكاء الاصطناعي في الروبوت…» (100,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "الذكاء الاصطناعي في الروبوت…@100,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-label",
+  "detail": "«والسؤال باقٍ» (163,238) ∩ «من المسؤول حين تخطئ الآلة؟» (115,256) by 64×4 px",
+  "sig": "والسؤال باقٍ@163,238|من المسؤول حين تخطئ الآلة؟@115,256"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«Actuators & Motors» (123,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Actuators & Motors@123,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«Closed-Loop Control & PID» (95,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Closed-Loop Control & PID@95,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«Coordinate Frames» (124,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Coordinate Frames@124,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)",
+  "sig": "DOF & Forward Kinematics@95,193|line@195,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a path sw=1.4 near (196,435)",
+  "sig": "1@191,427|path@169,414,52x21"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a line sw=2.0 near (192,435)",
+  "sig": "1@191,427|line@141,435,108x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a line sw=1.6 near (195,435)",
+  "sig": "1@191,427|line@189,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«R = 0.99 m» (220,442) crossed by a line sw=1.6 near (226,443)",
+  "sig": "R = 0.99 m@220,442|line@226,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«R = 0.99 m» (220,442) crossed by a line sw=1.6 near (238,443)",
+  "sig": "R = 0.99 m@220,442|line@238,435,6x8"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)",
+  "sig": "Inverse Kinematics@122,191|line@195,189,0x10"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (150,191) crossed by a line sw=1.5 near (195,192)",
+  "sig": "Localization@150,191|line@195,189,0x10"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«Path Planning» (141,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Path Planning@141,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«A» (61,387) crossed by a polyline sw=2.2 near (66,397)",
+  "sig": "A@61,387|polyline@66,233,258x164"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«B» (320,223) crossed by a polyline sw=2.2 near (324,240)",
+  "sig": "B@320,223|polyline@66,233,258x164"
+ },
+ {
+  "id": "rb-vision",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«Computer Vision» (133,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Computer Vision@133,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "ROS 2 & Simulation@121,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«AI in Robotics» (142,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "AI in Robotics@142,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Safety, Applications & Ethi…@85,198|line@195,189,0x10"
+ }
+]

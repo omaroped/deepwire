@@ -1,0 +1,98 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 15 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@390 rb-see-think-act: done
+  RED rb-actuators s5 ar@390 [label-crosses-line] «المشغّلات والمحركات» (126,198) crossed by a line sw=1.5 near (195,200)
+  · ar@390 rb-actuators: done
+  · ar@390 rb-sensors: done
+  RED rb-pid s5 ar@390 [label-crosses-line] «التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)
+  · ar@390 rb-pid: done
+  · ar@390 rb-fsm: done
+  RED rb-frames s5 ar@390 [label-crosses-line] «الإطارات المرجعية» (140,198) crossed by a line sw=1.5 near (195,200)
+  · ar@390 rb-frames: done
+  RED rb-kinematics s5 ar@390 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)
+  RED rb-kinematics s5 ar@390 [label-crosses-line] «١» (193,427) crossed by a path sw=1.4 near (196,435)
+  RED rb-kinematics s5 ar@390 [label-crosses-line] «١» (193,427) crossed by a line sw=2.0 near (195,435)
+  RED rb-kinematics s5 ar@390 [label-crosses-line] «١» (193,427) crossed by a line sw=1.6 near (195,435)
+  RED rb-kinematics s5 ar@390 [label-crosses-line] «R = ٠.٩٩ م» (225,442) crossed by a line sw=1.6 near (226,443)
+  RED rb-kinematics s5 ar@390 [label-crosses-line] «R = ٠.٩٩ م» (225,442) crossed by a line sw=1.6 near (238,443)
+  · ar@390 rb-kinematics: done
+  RED rb-ik s5 ar@390 [label-crosses-line] «الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)
+  · ar@390 rb-ik: done
+  RED rb-localization s5 ar@390 [label-crosses-line] «تحديد الموقع» (150,191) crossed by a line sw=1.5 near (195,192)
+  · ar@390 rb-localization: done
+  · ar@390 rb-slam: done
+  [skip] fonts rb-planning s5 hung >30s — ar@390 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  · ar@390 rb-planning: done
+  RED rb-vision s5 ar@390 [label-crosses-line] «الرؤية الحاسوبية» (143,198) crossed by a line sw=1.5 near (195,200)
+  · ar@390 rb-vision: done
+  RED rb-ros s5 ar@390 [label-crosses-line] «نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)
+  · ar@390 rb-ros: done
+  RED rb-ai s5 ar@390 [label-crosses-line] «الذكاء الاصطناعي في الروبوت…» (100,198) crossed by a line sw=1.5 near (195,200)
+  · ar@390 rb-ai: done
+  RED rb-safety s5 ar@390 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s5 ar@390 [label-crosses-label] «والسؤال باقٍ» (163,238) ∩ «من المسؤول حين تخطئ الآلة؟» (115,256) by 64×4 px
+  · ar@390 rb-safety: done
+  · en@390 rb-see-think-act: done
+  RED rb-actuators s5 en@390 [label-crosses-line] «Actuators & Motors» (123,198) crossed by a line sw=1.5 near (195,200)
+  · en@390 rb-actuators: done
+  · en@390 rb-sensors: done
+  RED rb-pid s5 en@390 [label-crosses-line] «Closed-Loop Control & PID» (95,198) crossed by a line sw=1.5 near (195,200)
+  · en@390 rb-pid: done
+  · en@390 rb-fsm: done
+  RED rb-frames s5 en@390 [label-crosses-line] «Coordinate Frames» (124,198) crossed by a line sw=1.5 near (195,200)
+  · en@390 rb-frames: done
+  RED rb-kinematics s5 en@390 [label-crosses-line] «DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)
+  RED rb-kinematics s5 en@390 [label-crosses-line] «1» (191,427) crossed by a path sw=1.4 near (196,435)
+  RED rb-kinematics s5 en@390 [label-crosses-line] «1» (191,427) crossed by a line sw=2.0 near (192,435)
+  RED rb-kinematics s5 en@390 [label-crosses-line] «1» (191,427) crossed by a line sw=1.6 near (195,435)
+  RED rb-kinematics s5 en@390 [label-crosses-line] «R = 0.99 m» (220,442) crossed by a line sw=1.6 near (226,443)
+  RED rb-kinematics s5 en@390 [label-crosses-line] «R = 0.99 m» (220,442) crossed by a line sw=1.6 near (238,443)
+  · en@390 rb-kinematics: done
+  RED rb-ik s5 en@390 [label-crosses-line] «Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)
+  · en@390 rb-ik: done
+  RED rb-localization s5 en@390 [label-crosses-line] «Localization» (150,191) crossed by a line sw=1.5 near (195,192)
+  · en@390 rb-localization: done
+  [skip] goto rb-slam s5 hung >30s — en@390 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] goto rb-slam s5 en@390 failed: TimeoutError: goto: Timeout 30000ms exceeded.
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  · en@390 rb-slam: done
+  RED rb-planning s5 en@390 [label-crosses-line] «Path Planning» (141,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-planning s5 en@390 [label-crosses-line] «A» (61,387) crossed by a polyline sw=2.2 near (66,397)
+  RED rb-planning s5 en@390 [label-crosses-line] «B» (320,223) crossed by a polyline sw=2.2 near (324,240)
+  · en@390 rb-planning: done
+  RED rb-vision s5 en@390 [label-crosses-line] «Computer Vision» (133,198) crossed by a line sw=1.5 near (195,200)
+  · en@390 rb-vision: done
+  RED rb-ros s5 en@390 [label-crosses-line] «ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)
+  · en@390 rb-ros: done
+  RED rb-ai s5 en@390 [label-crosses-line] «AI in Robotics» (142,198) crossed by a line sw=1.5 near (195,200)
+  · en@390 rb-ai: done
+  RED rb-safety s5 en@390 [label-crosses-line] «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+  · en@390 rb-safety: done
+✗ RB ratchet: no new failing sites outside the frozen birth list (940 keys) — got false, want true
+  NEW rb-actuators@390:ar:s5:label-crosses-line:المشغّلات والمحركات@126,198|line@195,189,0x10
+  NEW rb-pid@390:ar:s5:label-crosses-line:التحكم المغلق و PID@127,198|line@195,189,0x10
+  NEW rb-frames@390:ar:s5:label-crosses-line:الإطارات المرجعية@140,198|line@195,189,0x10
+  NEW rb-ik@390:ar:s5:label-crosses-line:الحركة العكسية@147,191|line@195,189,0x10
+  NEW rb-localization@390:ar:s5:label-crosses-line:تحديد الموقع@150,191|line@195,189,0x10
+  NEW rb-vision@390:ar:s5:label-crosses-line:الرؤية الحاسوبية@143,198|line@195,189,0x10
+  NEW rb-ros@390:ar:s5:label-crosses-line:نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10
+  NEW rb-ai@390:ar:s5:label-crosses-line:الذكاء الاصطناعي في الروبوت…@100,198|line@195,189,0x10
+  NEW rb-safety@390:ar:s5:label-crosses-line:السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10
+  NEW rb-safety@390:ar:s5:label-crosses-label:والسؤال باقٍ@163,238|من المسؤول حين تخطئ الآلة؟@115,256
+  NEW rb-actuators@390:en:s5:label-crosses-line:Actuators & Motors@123,198|line@195,189,0x10
+  NEW rb-pid@390:en:s5:label-crosses-line:Closed-Loop Control & PID@95,198|line@195,189,0x10
+✓ RB ratchet: every key's red count only shrank
+  shots dir (evidence): /tmp/dw-fl1rb-shots-qxKG4Q
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-addendum-s5-390.json
+  label-crosses-line: 33
+  label-crosses-label: 1
+rb-label-crossing: 15 concepts × 390 px × ar+en — 34 finding row(s) across 11 concepts (worst: rb-kinematics = 12) — 2 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27) — 21 birth frame(s) in /tmp/dw-fl1rb-shots-qxKG4Q
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

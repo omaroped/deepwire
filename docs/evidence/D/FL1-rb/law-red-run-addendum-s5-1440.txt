@@ -1,0 +1,90 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 15 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-see-think-act s5 ar@1440 [label-crosses-line] «١» (970,657) crossed by a path sw=1.4 near (974,665)
+  RED rb-see-think-act s5 ar@1440 [label-crosses-line] «١» (970,657) crossed by a line sw=2.0 near (972,665)
+  RED rb-see-think-act s5 ar@1440 [label-crosses-line] «١» (970,657) crossed by a line sw=1.6 near (972,665)
+  · ar@1440 rb-see-think-act: done
+  RED rb-actuators s5 ar@1440 [label-crosses-line] «المشغّلات والمحركات» (629,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-actuators s5 ar@1440 [label-crosses-line] «مفصل الكاميرا — سيرفو (SG90)» (273,513) crossed by a line sw=1.0 near (459,532)
+  · ar@1440 rb-actuators: done
+  · ar@1440 rb-sensors: done
+  · ar@1440 rb-pid: done
+  · ar@1440 rb-fsm: done
+  · ar@1440 rb-frames: done
+  RED rb-kinematics s5 ar@1440 [label-crosses-line] «١» (718,586) crossed by a path sw=1.4 near (722,597)
+  RED rb-kinematics s5 ar@1440 [label-crosses-line] «١» (718,586) crossed by a line sw=2.0 near (720,597)
+  RED rb-kinematics s5 ar@1440 [label-crosses-line] «١» (718,586) crossed by a line sw=1.6 near (720,597)
+  · ar@1440 rb-kinematics: done
+  · ar@1440 rb-ik: done
+  RED rb-localization s5 ar@1440 [label-crosses-line] «تحديد الموقع» (661,243) crossed by a line sw=5.0 near (779,247)
+  RED rb-localization s5 ar@1440 [label-crosses-line] «تحديد الموقع» (661,243) crossed by a line sw=1.5 near (767,247)
+  RED rb-localization s5 ar@1440 [label-crosses-line] «تحديد الموقع» (661,243) crossed by a line sw=1.5 near (754,247)
+  RED rb-localization s5 ar@1440 [label-crosses-line] «تحديد الموقع» (661,243) crossed by a line sw=1.5 near (740,247)
+  RED rb-localization s5 ar@1440 [label-crosses-line] «تحديد الموقع» (661,243) crossed by a line sw=1.5 near (727,247)
+  RED rb-localization s5 ar@1440 [label-crosses-line] «تحديد الموقع» (661,243) crossed by a line sw=1.5 near (713,247)
+  RED rb-localization s5 ar@1440 [label-crosses-line] «تحديد الموقع» (661,243) crossed by a line sw=1.5 near (700,247)
+  RED rb-localization s5 ar@1440 [label-crosses-line] «تحديد الموقع» (661,243) crossed by a line sw=1.5 near (686,247)
+  RED rb-localization s5 ar@1440 [label-crosses-line] «تحديد الموقع» (661,243) crossed by a line sw=1.5 near (673,247)
+  · ar@1440 rb-localization: done
+  · ar@1440 rb-slam: done
+  [skip] fonts rb-planning s5 hung >30s — ar@1440 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  · ar@1440 rb-planning: done
+  · ar@1440 rb-vision: done
+  · ar@1440 rb-ros: done
+  · ar@1440 rb-ai: done
+  · ar@1440 rb-safety: done
+  RED rb-see-think-act s5 en@1440 [label-crosses-line] «1» (967,657) crossed by a path sw=1.4 near (977,665)
+  RED rb-see-think-act s5 en@1440 [label-crosses-line] «1» (967,657) crossed by a line sw=2.0 near (969,665)
+  RED rb-see-think-act s5 en@1440 [label-crosses-line] «1» (967,657) crossed by a line sw=1.6 near (972,665)
+  · en@1440 rb-see-think-act: done
+  RED rb-actuators s5 en@1440 [label-crosses-line] «Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-actuators s5 en@1440 [label-crosses-line] «camera joint — servo (SG90)» (269,513) crossed by a line sw=1.0 near (459,532)
+  · en@1440 rb-actuators: done
+  · en@1440 rb-sensors: done
+  · en@1440 rb-pid: done
+  · en@1440 rb-fsm: done
+  · en@1440 rb-frames: done
+  RED rb-kinematics s5 en@1440 [label-crosses-line] «1» (715,586) crossed by a path sw=1.4 near (725,597)
+  RED rb-kinematics s5 en@1440 [label-crosses-line] «1» (715,586) crossed by a line sw=2.0 near (717,597)
+  RED rb-kinematics s5 en@1440 [label-crosses-line] «1» (715,586) crossed by a line sw=1.6 near (720,597)
+  · en@1440 rb-kinematics: done
+  · en@1440 rb-ik: done
+  [skip] probe rb-localization s5 hung >30s — en@1440 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  · en@1440 rb-localization: done
+  · en@1440 rb-slam: done
+  RED rb-planning s5 en@1440 [label-crosses-line] «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-planning s5 en@1440 [label-crosses-line] «A» (398,681) crossed by a polyline sw=2.4 near (403,693)
+  RED rb-planning s5 en@1440 [label-crosses-line] «B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)
+  · en@1440 rb-planning: done
+  · en@1440 rb-vision: done
+  · en@1440 rb-ros: done
+  · en@1440 rb-ai: done
+  · en@1440 rb-safety: done
+✗ RB ratchet: no new failing sites outside the frozen birth list (940 keys) — got false, want true
+  NEW rb-see-think-act@1440:ar:s5:label-crosses-line:١@970,657|path@938,638,67x27
+  NEW rb-see-think-act@1440:ar:s5:label-crosses-line:١@970,657|line@903,665,139x0
+  NEW rb-see-think-act@1440:ar:s5:label-crosses-line:١@970,657|line@964,665,8x10
+  NEW rb-actuators@1440:ar:s5:label-crosses-line:المشغّلات والمحركات@629,205|line@720,195,0x13
+  NEW rb-actuators@1440:ar:s5:label-crosses-line:مفصل الكاميرا — سيرفو (SG90)@273,513|line@459,532,162x58
+  NEW rb-localization@1440:ar:s5:label-crosses-line:تحديد الموقع@661,243|line@395,247,650x0
+  NEW rb-localization@1440:ar:s5:label-crosses-line:تحديد الموقع@661,243|line@767,247,0x8
+  NEW rb-localization@1440:ar:s5:label-crosses-line:تحديد الموقع@661,243|line@754,247,0x8
+  NEW rb-localization@1440:ar:s5:label-crosses-line:تحديد الموقع@661,243|line@740,247,0x8
+  NEW rb-localization@1440:ar:s5:label-crosses-line:تحديد الموقع@661,243|line@727,247,0x8
+  NEW rb-localization@1440:ar:s5:label-crosses-line:تحديد الموقع@661,243|line@713,247,0x8
+  NEW rb-localization@1440:ar:s5:label-crosses-line:تحديد الموقع@661,243|line@700,247,0x8
+✓ RB ratchet: every key's red count only shrank
+  shots dir (evidence): /tmp/dw-fl1rb-shots-DZJ6BE
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-addendum-s5-1440.json
+  label-crosses-line: 28
+rb-label-crossing: 15 concepts × 1440 px × ar+en — 28 finding row(s) across 5 concepts (worst: rb-localization = 9) — 2 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27) — 8 birth frame(s) in /tmp/dw-fl1rb-shots-DZJ6BE
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

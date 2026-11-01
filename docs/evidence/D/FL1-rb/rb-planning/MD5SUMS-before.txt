@@ -27,3 +27,5 @@ e61092525d1d0fc11a218bc59719186d  docs/evidence/D/FL1-rb/rb-planning/before/fl1r
 0fc5d8abd6def16881ce3450c4c5d85b  docs/evidence/D/FL1-rb/rb-planning/before/fl1rb-rb-planning-s4-ar-390.png
 f7f3b76d749f6464e504d504034ea689  docs/evidence/D/FL1-rb/rb-planning/before/fl1rb-rb-planning-s4-en-360.png
 5f7da8db101225139e4843f6761bb24c  docs/evidence/D/FL1-rb/rb-planning/before/fl1rb-rb-planning-s4-en-390.png
+32f3e6570e1e1448163bb58c9e0ff503  docs/evidence/D/FL1-rb/rb-planning/before/fl1rb-rb-planning-s5-en-1440.png
+012d0e03ca7b026681f8d9bb7edb847f  docs/evidence/D/FL1-rb/rb-planning/before/fl1rb-rb-planning-s5-en-390.png

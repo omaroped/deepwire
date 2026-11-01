@@ -1,0 +1,20 @@
+[
+ {
+  "id": "rb-kinematics",
+  "vw": 360,
+  "lang": "ar",
+  "step": 6,
+  "kind": "label-crosses-line",
+  "detail": "«درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)",
+  "sig": "درجات الحرية والحركة الأمام…@101,192|line@180,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 360,
+  "lang": "en",
+  "step": 6,
+  "kind": "label-crosses-line",
+  "detail": "«DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)",
+  "sig": "DOF & Forward Kinematics@91,192|line@180,189,0x10"
+ }
+]

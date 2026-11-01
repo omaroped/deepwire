@@ -1,0 +1,142 @@
+{
+  "generatedAt": "2026-11-01T20:46:33.442Z",
+  "base": "http://127.0.0.1:3100",
+  "frames": [
+    {
+      "name": "rb-localization-loop-ar-1440.png",
+      "concept": "rb-localization",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-localization?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "فلتر الجسيمات الحقيقي يعمل بلا توقف: الحركة تبعثر السحابة، الرصد يزن جسيماتها، إعادة الاشتقاق تقرّبها من موقع الروبوت — ويُختطف الروبوت في كل دورة رابعة فتعيد السحابة الانتشار من جديد",
+      "animateElements": 106,
+      "ok": true
+    },
+    {
+      "name": "rb-localization-loop-ar-390.png",
+      "concept": "rb-localization",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-localization?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "فلتر الجسيمات الحقيقي يعمل بلا توقف: الحركة تبعثر السحابة، الرصد يزن جسيماتها، إعادة الاشتقاق تقرّبها من موقع الروبوت — ويُختطف الروبوت في كل دورة رابعة فتعيد السحابة الانتشار من جديد",
+      "animateElements": 106,
+      "ok": true
+    },
+    {
+      "name": "rb-localization-loop-en-1440.png",
+      "concept": "rb-localization",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-localization?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "The real particle filter running forever: motion scatters the cloud, sensing weighs its particles, resampling tightens them onto the robot's pose — and every fourth cycle the robot is kidnapped and the cloud re-spreads",
+      "animateElements": 106,
+      "ok": true
+    },
+    {
+      "name": "rb-localization-loop-en-390.png",
+      "concept": "rb-localization",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-localization?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "The real particle filter running forever: motion scatters the cloud, sensing weighs its particles, resampling tightens them onto the robot's pose — and every fourth cycle the robot is kidnapped and the cloud re-spreads",
+      "animateElements": 106,
+      "ok": true
+    },
+    {
+      "name": "rb-slam-loop-ar-1440.png",
+      "concept": "rb-slam",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-slam?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "الروبوت يجوب الغرفة في جولة مسحٍ من عشر محطات فتتكوّن خريطتها خلفه، ثم يتسلل الانحراف فينحرف المسار المُعتقَد عن الجدران الحقيقية؛ إغلاق الحلقة يقيس العودة الحقيقية إلى البداية ويُشدّ العُقَد فتستقيم الخريطة، ثم تُمسَح اللوحة لتبدأ دورة جديدة من شبكة المجهول.",
+      "animateElements": 74,
+      "ok": true
+    },
+    {
+      "name": "rb-slam-loop-ar-390.png",
+      "concept": "rb-slam",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-slam?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "الروبوت يجوب الغرفة في جولة مسحٍ من عشر محطات فتتكوّن خريطتها خلفه، ثم يتسلل الانحراف فينحرف المسار المُعتقَد عن الجدران الحقيقية؛ إغلاق الحلقة يقيس العودة الحقيقية إلى البداية ويُشدّ العُقَد فتستقيم الخريطة، ثم تُمسَح اللوحة لتبدأ دورة جديدة من شبكة المجهول.",
+      "animateElements": 74,
+      "ok": true
+    },
+    {
+      "name": "rb-slam-loop-en-1440.png",
+      "concept": "rb-slam",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-slam?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "The rover patrols ten scan stations and the map fills behind it; drift then bends the believed chain away from the true walls, loop closure measures the true return to the start and pulls the nodes tight until the map straightens, and the board clears for a fresh run from the unknown grid.",
+      "animateElements": 74,
+      "ok": true
+    },
+    {
+      "name": "rb-slam-loop-en-390.png",
+      "concept": "rb-slam",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-slam?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "The rover patrols ten scan stations and the map fills behind it; drift then bends the believed chain away from the true walls, loop closure measures the true return to the start and pulls the nodes tight until the map straightens, and the board clears for a fresh run from the unknown grid.",
+      "animateElements": 74,
+      "ok": true
+    }
+  ]
+}

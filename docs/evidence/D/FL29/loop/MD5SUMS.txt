@@ -1,0 +1,8 @@
+5bbfb57ed31dd23aaebb058b5307458a  rb-localization-loop-ar-1440.png
+d1dacc4fc818bdf018252f1babf3f117  rb-localization-loop-ar-390.png
+310a1eca43f8768b2d4ef6f3f0961273  rb-localization-loop-en-1440.png
+b9a4c29ea3a987f8529422e1f0c94342  rb-localization-loop-en-390.png
+d6c9603777a44e0bf0b2f8d55298dd5b  rb-slam-loop-ar-1440.png
+8b5656e4823f8c606dc540a3b20e10f6  rb-slam-loop-ar-390.png
+4b445e1766b2e631b2da3e715765d02d  rb-slam-loop-en-1440.png
+7df8df5c20d712b04e6f8a26e18ec8d4  rb-slam-loop-en-390.png

@@ -282,11 +282,17 @@ export function Header({
               ⌘K
             </span>
           </button>
-          {/* glossary trigger (drawer carries it < sm) */}
+          {/* glossary trigger — visible at every width. FL33 (w4): below
+              sm the drawer carried it, so the ONLY glossary path on a
+              phone was hamburger -> glossary row -> entry = 3 taps, which
+              left nat (the one phoneHidden concept) with no <=2-tap path
+              from home. The trigger rides the toggles row at 390
+              (~228 px of the 358 px budget) -> glossary = tap 1, entry =
+              tap 2. The drawer row stays as redundant access. */}
           <button
             onClick={onOpenGlossary}
             aria-label={d.glossary.open}
-            className="hidden h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)] sm:grid"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
           >
             <BookOpenText className="h-[18px] w-[18px]" aria-hidden="true" />
           </button>

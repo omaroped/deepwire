@@ -1,0 +1,8 @@
+83d3b0c684b999eb22a7aa693efbaea7  home-two-taps-green-1440-ar.txt
+0627a9a4010ecae9faa18b7397d89a0a  home-two-taps-green-1440-en.txt
+9a86a4ec8af3beb60a943ba6d0cc23da  home-two-taps-green-390-ar.txt
+5df2d725180c2ae16e6e5c719a17f458  home-two-taps-green-390-en.txt
+bae6cd078d403c3bfe87e3557f3160f7  manifest-1440-ar.json
+b1c90aacca5012c62c337b581903147a  manifest-1440-en.json
+9c23b8d84d27733ce9411558e43cb7f2  manifest-390-ar.json
+c726a8f88c2475c689528d34c2a2525d  manifest-390-en.json

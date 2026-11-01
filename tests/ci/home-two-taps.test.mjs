@@ -11,13 +11,14 @@
  * Paths walked per row (ascending expected taps, first success wins —
  * the recorded count is the cheapest path that actually landed):
  *
- *   390 (phone — the header toggles collapse below sm, the drawer
- *        carries the surfaces):
+ *   390 (phone — the module tabs stay in the drawer, but the glossary
+ *        trigger rides the header toggles row at every width since the
+ *        FL33 fix; before it the phone glossary path was 3 taps):
  *     drawer row   (2 taps): hamburger → the concept's drawer row
  *                  (DrawerConcepts renders it for every phone-visible
  *                  concept; phone-hidden rows are max-md:hidden).
- *     glossary     (3 taps): hamburger → the drawer's glossary row →
- *                  the term card's open-concept pill.
+ *     glossary     (2 taps): the header glossary trigger → the term
+ *                  card's open-concept pill.
  *     palette      (3 taps): hamburger → the drawer's search row →
  *                  type the concept name → the concept row.
  *
@@ -134,12 +135,13 @@ async function walkRow(page, { id, lang, vw, base }) {
       }
     } catch { /* fall through */ }
 
-    /* ---- path 2: drawer → glossary → term pill (3 taps) ---- */
+    /* ---- path 2: header glossary trigger → term pill (2 taps; the
+            trigger is scoped to <header> — the drawer's redundant row
+            must never win the match) ---- */
     try {
       taps = 0;
       await home();
-      await openDrawer();
-      await click(page.getByRole("button", { name: d.glossary.open }).locator("visible=true"));
+      await click(page.locator("header").getByRole("button", { name: d.glossary.open }).locator("visible=true"));
       await settleSheet();
       const pill = page.getByRole("button", { name: `${d.glossary.openConcept}: ${title}` }).locator("visible=true");
       await pill.first().waitFor({ state: "visible", timeout: 10_000 });

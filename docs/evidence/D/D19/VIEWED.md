@@ -35,3 +35,13 @@ viewed by w6 before this note was written.
 - offline-home-replay-390.png — home offline: hero + terminal + ambient from the shell cache, 30 cards reachable — the landing works offline.
 - offline-fallback-page-390.png — a never-visited route offline: the SW's fallback chain served the cached /ar shell (a working page, not a dead end) — the /ar/offline page is the last resort below this.
 - offline-page-390.png — /ar/offline served from the install-time precache while offline: DW tile, "أنت غير متصل بالإنترنت", honest copy, أعد المحاولة button — the §6 fallback page exists and renders.
+
+## cwv-law (2026-11-01, w6 — the §6.1 live measurement law) — 5 PNGs, opened and read at 2× before these lines were written
+
+All shots are the law's own post-measurement screenshots (390×844 DPR 2 under the agreed throttling profile), `docs/evidence/D/D19/cwv-law/shots/` — lesson pages arrive as the deep-linked overlay, already open, which is the measured state:
+
+- cwv-390-ar.png — home /ar at LCP 1976–2000 ms: hero H1 + subtitle on real Plex Arabic, stats pill, CTA, terminal typing «نظام أسما…», ambient canvas below, SSR-visible terms bar «موافق» — the measured LCP element is the dw-rise-solid subtitle paragraph; no blank regions, no fallback-metric text.
+- cwv-390-ar-robotics-rb-ik.png — rb-ik at LCP 1664–1688 ms: lesson overlay open on arrival — AR narration «ما الزوايا التي تُوصل القابض إلى هنا؟», IK scene (الهدف / اسحبني), math card 0.38 م / 0.28 م / 0.47 م / 85.4°, RTL transport, terms bar; no clipped labels. Step-change long task measured 97–135 ms after this shot.
+- cwv-390-ar-python-py-loops.png — py-loops at LCP 1632–1652 ms: overlay open on arrival, AR narration + scene painted clean; step task 119–170 ms, with the honest 219 ms attempt-1 noise row recorded by the two-strike rule in lawtest-green.txt.
+- cwv-390-ar-networking-nat.png — nat at LCP 1676–1708 ms: overlay open on arrival — the phoneHidden placeholder «الرسوم التعليمية لهذا الدرس لم تجهز للهواتف بعد» + نظرة عامة paragraph (the LCP element) fully painted; step route recorded as a LOUD skip (no phone step control, D18).
+- cwv-390-en-robotics-rb-ik.png — EN spot at LCP 1620 ms: lesson overlay open on arrival, LTR chrome («the target» / «drag me»), EN math card, EN terms bar; no RTL leaks.

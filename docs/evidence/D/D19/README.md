@@ -89,3 +89,35 @@ any D19 code change — fontPreloadKb 284 KB > 280 FAIL. After: ~161 KB ✓.
 Reproduce: `bun run build && PORT=3100 NODE_ENV=production bun .next/standalone/server.js` then
 `bunx lighthouse http://localhost:3100/ar --throttling-method=devtools --throttling.rttMs=150 --throttling.throughputKbps=1638.4 --throttling.requestLatencyMs=562 --throttling.downloadThroughputKbps=1638.4 --throttling.uploadThroughputKbps=675 --throttling.cpuSlowdownMultiplier=4 --form-factor=mobile --screenEmulation.mobile --only-categories=performance`
 and `AUDIT_BASE_URL=http://localhost:3100 node scripts/measure-step-longtasks.mjs`.
+
+## ONE AGREED PROFILE (GAPS §6.1 — recorded by w6, cwv-law lane)
+
+The two methods that disagreed above are now settled in writing:
+
+- **Budget verdicts = devtools-method throttling applied LIVE** (slow 4G:
+  150 ms RTT, 1.6384 Mbps down, 0.75 Mbps up + 4× CPU via CDP) on
+  390×844 DPR 2 mobile touch, fresh browser context per route (the
+  first-visit experience, terms bar included). This is the ORDERS wording
+  («Chromium devtools CLI») and the repo's M91 vitals convention. Every
+  budget number in `budgets.json d19` is judged by this method only.
+- **Lantern (Lighthouse `--throttling-method=simulate`) is reference-only** —
+  it pins text LCP to webfont completion under slow 4G and does not credit
+  the preloaded fonts / block period, so it reads 3.3–4.2 s where the live
+  method reads 1.6–2.0 s. It never gates.
+- **The law**: `tests/ci/d19-cwv.test.mjs` (wired at the END of `test:ci`)
+  now measures ALL of it in CI — every `budgets.json d19.lcpRoute` (LCP +
+  CLS) and every `d19.stepRoute` (long-animation-frame during a real
+  next-step click, max vs `longtaskMs`), fail-closed on budgets drift and
+  on an LCP observer that never fires. A route over budget is re-measured
+  once in a fresh context (two-strike rule against one noisy scheduler
+  slice); the budget itself never moves. nat's step route is a LOUD
+  recorded skip (no step control on the phone view — D18 phoneHidden).
+- **Reproduce standalone** (evidence, not the gate):
+  `AUDIT_BASE_URL=http://127.0.0.1:3100 node scripts/measure-d19-cwv.mjs`
+  and `node scripts/measure-step-longtasks.mjs` against the standalone
+  build; the law itself runs the same observers and budgets.
+- **On-tip numbers at wiring time** (docs/evidence/D/D19/cwv-law/): home
+  LCP 1976–2000 ms, lessons 1632–1708 ms, CLS ≤ 0.0003, step-change max
+  long task 97–170 ms (one 219 ms first-attempt noise on py-loops recorded
+  by the two-strike rule), nat step route skipped loud. EN spot rb-ik
+  LCP 1620 ms.

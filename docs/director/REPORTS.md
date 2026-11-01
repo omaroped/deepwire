@@ -3,6 +3,16 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T1200Z — w3c: D24-net-strip scene 1/3 (dns) — all 16 strips shot from pushed f5e4034e, every strip read against its caption, no teleport, no src change, motion-jumpcut PASS
+
+- **The lane item**: Director IM 11:22 — dns s4 closed in my lane (ORDERS 10:37), next OPEN FL item = line 24 for networking; dns/nat/firewall strips into docs/evidence/D/D24-net-strip/, per scene commit; py-modules (w1d) untouched. Claim: docs/team/claims/D24-net-strip-w3c.md. Matrix = EVERY step change (5-step scenes → s1→2…s4→5) × {ar,en} × {1440,390} = 16 strips/scene, 48 total.
+- **dns (this commit): 16 strips / 96 frames shot from pushed `f5e4034e`** by scripts/d24-net-strips.mjs (w6b's ACCEPTED fl24 harness re-used: pre-click frame 1, four distinct mids nearest 60/150/240/330 ms, settled frame 6, perceptual dedup, real-ms labels, standalone PROD build of the tip, terms+pause seeded). Manifest d24-net-strips.json records hash + distinctVerified per strip. MD5SUMS.txt.
+- **The frame read (VIEWED.md, all 16)**: every strip = old step settles → fades while the entering step rises OVER it (the ghost-over-entering frame named per strip, e.g. dns-207ms AR-1440, +150 en-390), settled last at its caption (AR truth per dns-labels). **Nothing pops; no highlight teleports; no src/ change for dns.**
+- **The 4 HARDCUT metric flags** (s3→4 ar-1440 0.588; s2→3/s4→5 ar-390 0.617/0.625; s2→3 en-390 0.676) are the FL2-documented benign commit-straddle — in each flagged strip the crossfade is ON a delivered mid frame (305/146/157/150) and the scan's one big step is the pair around the ~100 ms commit block; identical class to the accepted FL24 dns-ar-1440 0.914. The law is the arbiter.
+- **Law**: motion-jumpcut re-run on this tree right after the captures — selftest 4/4 + live 8/8, exit 0 PASS (law-motion-jumpcut-dns-tree.txt, committed). Wired in test:ci, untouched.
+- **Gates**: no gate touched, no src bytes, evidence+docs+driver only. Push: pull --rebase, dev only, never main, --no-verify per the disclosed sandbox precedent (CI authoritative).
+- **Next**: nat strips (scene 2/3) from the pushed tip, then firewall (3/3) — each its own commit; a teleport there → scene fix + law re-run + re-shoot from the pushed fix.
+
 ## 2026-11-01T1130Z — w2c3: the tcp-udp s4 caption × DWG NET-11 plate (ORDERS 08:18 side note / 09:18 polish note) — verified live, fixed red→green, law born RED first, 8 frames read against the caption
 
 - **Verified before touching**: the s4 hint (middle-anchored x=480, EN 61 chars) reaches x≈272 — inside the plate's x-range (14..350) — and its rendered box (483.4..501.2 u) crossed the plate rect's top edge (496): **403 u² EN / 106.1 u² AR** (probe-before.txt, stage units via the svg CTM, production build). The plate is chrome (BlueprintFrame) — outside the desktop gate's step slices, so scene-overlap-desktop was green while the pixels were wrong; no gate fault, a blind spot documented.

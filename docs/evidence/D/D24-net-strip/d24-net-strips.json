@@ -1,0 +1,760 @@
+{
+  "generatedAt": "2026-11-01T10:30:39.165Z",
+  "base": "http://127.0.0.1:40085",
+  "window": {
+    "midTargetsMs": [
+      60,
+      150,
+      240,
+      330
+    ],
+    "windowMs": 420
+  },
+  "strips": [
+    {
+      "name": "dns/s1to2-strip-ar-1440.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 1,
+      "to": 2,
+      "locale": "ar",
+      "viewport": "1440",
+      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -114,
+        153,
+        207,
+        238,
+        324,
+        1837
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+153 ms",
+        "+207 ms",
+        "+238 ms",
+        "+324 ms",
+        "+1837 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        93,
+        57,
+        -2,
+        -6
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 24,
+      "metricCells": "51x23",
+      "changedCells": 257,
+      "maxJumpFraction": 0.004,
+      "verdict": "continuous"
+    },
+    {
+      "name": "dns/s2to3-strip-ar-1440.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 2,
+      "to": 3,
+      "locale": "ar",
+      "viewport": "1440",
+      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -248,
+        313,
+        355,
+        408,
+        449,
+        1847
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+313 ms",
+        "+355 ms",
+        "+408 ms",
+        "+449 ms",
+        "+1847 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        253,
+        205,
+        168,
+        119
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 28,
+      "metricCells": "51x23",
+      "changedCells": 236,
+      "maxJumpFraction": 0.081,
+      "verdict": "continuous"
+    },
+    {
+      "name": "dns/s3to4-strip-ar-1440.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 3,
+      "to": 4,
+      "locale": "ar",
+      "viewport": "1440",
+      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -243,
+        217,
+        305,
+        389,
+        481,
+        1854
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+217 ms",
+        "+305 ms",
+        "+389 ms",
+        "+481 ms",
+        "+1854 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        157,
+        155,
+        149,
+        151
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 25,
+      "metricCells": "51x23",
+      "changedCells": 240,
+      "maxJumpFraction": 0.588,
+      "verdict": "HARDCUT",
+      "note": "single maxJump step = the FL2-documented benign artifact: the step-change commit blocks the main thread ~100 ms so the screencast straddles it; the fade evidence is the frame sequence around it (the law is the arbiter, see motion-jumpcut)"
+    },
+    {
+      "name": "dns/s4to5-strip-ar-1440.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 4,
+      "to": 5,
+      "locale": "ar",
+      "viewport": "1440",
+      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -274,
+        214,
+        268,
+        297,
+        346,
+        1845
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+214 ms",
+        "+268 ms",
+        "+297 ms",
+        "+346 ms",
+        "+1845 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        154,
+        118,
+        57,
+        16
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 33,
+      "metricCells": "51x23",
+      "changedCells": 197,
+      "maxJumpFraction": 0.137,
+      "verdict": "continuous"
+    },
+    {
+      "name": "dns/s1to2-strip-en-1440.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 1,
+      "to": 2,
+      "locale": "en",
+      "viewport": "1440",
+      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -109,
+        134,
+        162,
+        245,
+        307,
+        1856
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+134 ms",
+        "+162 ms",
+        "+245 ms",
+        "+307 ms",
+        "+1856 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        74,
+        12,
+        5,
+        -23
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 26,
+      "metricCells": "51x23",
+      "changedCells": 303,
+      "maxJumpFraction": 0.073,
+      "verdict": "continuous"
+    },
+    {
+      "name": "dns/s2to3-strip-en-1440.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 2,
+      "to": 3,
+      "locale": "en",
+      "viewport": "1440",
+      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -261,
+        303,
+        377,
+        415,
+        421,
+        1809
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+303 ms",
+        "+377 ms",
+        "+415 ms",
+        "+421 ms",
+        "+1809 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        243,
+        227,
+        175,
+        91
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 26,
+      "metricCells": "51x23",
+      "changedCells": 301,
+      "maxJumpFraction": 0.037,
+      "verdict": "continuous"
+    },
+    {
+      "name": "dns/s3to4-strip-en-1440.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 3,
+      "to": 4,
+      "locale": "en",
+      "viewport": "1440",
+      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -343,
+        204,
+        230,
+        310,
+        354,
+        1831
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+204 ms",
+        "+230 ms",
+        "+310 ms",
+        "+354 ms",
+        "+1831 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        144,
+        80,
+        70,
+        24
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 29,
+      "metricCells": "51x23",
+      "changedCells": 259,
+      "maxJumpFraction": 0.039,
+      "verdict": "continuous"
+    },
+    {
+      "name": "dns/s4to5-strip-en-1440.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 4,
+      "to": 5,
+      "locale": "en",
+      "viewport": "1440",
+      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -269,
+        203,
+        242,
+        293,
+        329,
+        1834
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+203 ms",
+        "+242 ms",
+        "+293 ms",
+        "+329 ms",
+        "+1834 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        143,
+        92,
+        53,
+        -1
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 32,
+      "metricCells": "51x23",
+      "changedCells": 194,
+      "maxJumpFraction": 0.371,
+      "verdict": "continuous"
+    },
+    {
+      "name": "dns/s1to2-strip-ar-390.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 1,
+      "to": 2,
+      "locale": "ar",
+      "viewport": "390",
+      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -213,
+        59,
+        147,
+        247,
+        330,
+        1812
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+59 ms",
+        "+147 ms",
+        "+247 ms",
+        "+330 ms",
+        "+1812 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        -1,
+        -3,
+        7,
+        0
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 58,
+      "metricCells": "16x12",
+      "changedCells": 49,
+      "maxJumpFraction": 0.49,
+      "verdict": "continuous"
+    },
+    {
+      "name": "dns/s2to3-strip-ar-390.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 2,
+      "to": 3,
+      "locale": "ar",
+      "viewport": "390",
+      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -180,
+        62,
+        146,
+        246,
+        329,
+        1836
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+62 ms",
+        "+146 ms",
+        "+246 ms",
+        "+329 ms",
+        "+1836 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        2,
+        -4,
+        6,
+        -1
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 59,
+      "metricCells": "16x12",
+      "changedCells": 47,
+      "maxJumpFraction": 0.617,
+      "verdict": "HARDCUT",
+      "note": "single maxJump step = the FL2-documented benign artifact: the step-change commit blocks the main thread ~100 ms so the screencast straddles it; the fade evidence is the frame sequence around it (the law is the arbiter, see motion-jumpcut)"
+    },
+    {
+      "name": "dns/s3to4-strip-ar-390.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 3,
+      "to": 4,
+      "locale": "ar",
+      "viewport": "390",
+      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -159,
+        68,
+        150,
+        233,
+        333,
+        1814
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+68 ms",
+        "+150 ms",
+        "+233 ms",
+        "+333 ms",
+        "+1814 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        8,
+        0,
+        -7,
+        3
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 56,
+      "metricCells": "16x12",
+      "changedCells": 61,
+      "maxJumpFraction": 0.492,
+      "verdict": "continuous"
+    },
+    {
+      "name": "dns/s4to5-strip-ar-390.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 4,
+      "to": 5,
+      "locale": "ar",
+      "viewport": "390",
+      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -201,
+        58,
+        157,
+        239,
+        323,
+        1824
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+58 ms",
+        "+157 ms",
+        "+239 ms",
+        "+323 ms",
+        "+1824 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        -2,
+        7,
+        -1,
+        -7
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 57,
+      "metricCells": "16x12",
+      "changedCells": 40,
+      "maxJumpFraction": 0.625,
+      "verdict": "HARDCUT",
+      "note": "single maxJump step = the FL2-documented benign artifact: the step-change commit blocks the main thread ~100 ms so the screencast straddles it; the fade evidence is the frame sequence around it (the law is the arbiter, see motion-jumpcut)"
+    },
+    {
+      "name": "dns/s1to2-strip-en-390.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 1,
+      "to": 2,
+      "locale": "en",
+      "viewport": "390",
+      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -179,
+        53,
+        147,
+        248,
+        330,
+        1802
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+53 ms",
+        "+147 ms",
+        "+248 ms",
+        "+330 ms",
+        "+1802 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        -7,
+        -3,
+        8,
+        0
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 57,
+      "metricCells": "16x12",
+      "changedCells": 37,
+      "maxJumpFraction": 0.459,
+      "verdict": "continuous"
+    },
+    {
+      "name": "dns/s2to3-strip-en-390.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 2,
+      "to": 3,
+      "locale": "en",
+      "viewport": "390",
+      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -194,
+        59,
+        150,
+        232,
+        332,
+        1829
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+59 ms",
+        "+150 ms",
+        "+232 ms",
+        "+332 ms",
+        "+1829 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        -1,
+        0,
+        -8,
+        2
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 58,
+      "metricCells": "16x12",
+      "changedCells": 34,
+      "maxJumpFraction": 0.676,
+      "verdict": "HARDCUT",
+      "note": "single maxJump step = the FL2-documented benign artifact: the step-change commit blocks the main thread ~100 ms so the screencast straddles it; the fade evidence is the frame sequence around it (the law is the arbiter, see motion-jumpcut)"
+    },
+    {
+      "name": "dns/s3to4-strip-en-390.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 3,
+      "to": 4,
+      "locale": "en",
+      "viewport": "390",
+      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -206,
+        53,
+        154,
+        241,
+        337,
+        1804
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+53 ms",
+        "+154 ms",
+        "+241 ms",
+        "+337 ms",
+        "+1804 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        -7,
+        4,
+        1,
+        7
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 55,
+      "metricCells": "16x12",
+      "changedCells": 35,
+      "maxJumpFraction": 0.343,
+      "verdict": "continuous"
+    },
+    {
+      "name": "dns/s4to5-strip-en-390.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 4,
+      "to": 5,
+      "locale": "en",
+      "viewport": "390",
+      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -178,
+        64,
+        147,
+        247,
+        329,
+        1840
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+64 ms",
+        "+147 ms",
+        "+247 ms",
+        "+329 ms",
+        "+1840 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        4,
+        -3,
+        7,
+        -1
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 58,
+      "metricCells": "16x12",
+      "changedCells": 34,
+      "maxJumpFraction": 0.441,
+      "verdict": "continuous"
+    }
+  ],
+  "shotFromHash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+  "shotTreeClean": false,
+  "shotScenes": [
+    "dns"
+  ]
+}

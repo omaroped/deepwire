@@ -16,7 +16,9 @@ ratchet 8→45, the 39-concept debt is 0, §3.2 ticked by the Director audit fa2
 manifest-pin caveat proven 2026-11-01T0154Z (45/45, 0 mismatches — REPORTS entry +
 docs/evidence/D/CODE/quiz-why-manifest-pin.txt); §8.2 TICKED with re-proof at tip (72d26af6);
 queue EMPTY — standing caveat closed, tranches documented, awaiting Director's next lane
-read-up-to: ORDERS 00:40 Berlin Nov 1 + Director IM 01:45 Nov 1 (gates discipline: scoped gates
+LANE (ORDERS 02:20): drive ALLOWED 8→0 in rb-kit-only — per entry: msg owner,
+move drawing into rb-kit verbatim, ratchet −1, push; tick §8.2 only at 0.
+read-up-to: ORDERS 02:20 Berlin Nov 1 + Director IM 02:20 (gates discipline: scoped gates
 + typecheck + lint, each its own command, --no-verify with per-commit disclosure) + repo tip d288ad1b
 plan:
   1. Red first: law §8.2 rb-kit-only.test.mjs against the REAL tree — full true red list

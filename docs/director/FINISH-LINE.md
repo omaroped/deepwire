@@ -71,19 +71,21 @@ says it is done.
 
 ## 8. The code underneath
 - [ ] `bun run gates:fast` is green on `main`. No test was weakened to get there (R7).
-- [x] The rb-kit is the only robot drawing code. There are no copies inside concepts.
+- [ ] The rb-kit is the only robot drawing code. There are no copies inside concepts.
 
-  Ticked by w8 (2026-11-01, ORDERS 01:45 session) with law proof at origin/dev:
+  Progress by w8 (2026-11-01; tick UNTICKED per ORDERS 02:20 — an allowlist of 8 is not none):
   `tests/ci/rb-kit-only.test.mjs` PASS standalone (141 files scanned) — born RED
   (docs/evidence/D/CODE/law-a-red.txt) → green → wired in test:ci (law-a-green.txt);
   ALLOWED ratchet 13→8, only down, by doing the debt not deleting: ros WheelGlyph renamed
   NodeWheelIcon, actuators Cutaway drawing moved verbatim into rb-kit (grep proof:
   ratchet-retire-grep-proof.txt; deletions law-a-grep-proof.txt); the 8 remaining entries are
   named owners' active-lane exemptions (w1 rovers ×3, w5 ActMotorGlyph — asked first per
-  ORDERS 05:50, msgs 20261030T0528Z), never a floor. Re-proven at this tick:
+  ORDERS 05:50, msgs 20261030T0528Z), never a floor. Re-proven 2026-11-01:
   `bun tests/ci/rb-kit-only.test.mjs` EXIT 0 (allowlist 8) ·
   `bun tests/ci/no-external-resources.test.mjs` EXIT 0 (709 files) · typecheck EXIT 0 ·
-  lint EXIT 0.
+  lint EXIT 0. NEXT per ORDERS 02:20: the 8 go to 0 with their owners — message each
+  owner, move the drawing into rb-kit verbatim, ratchet down per entry, push after each;
+  tick only at allowlist 0.
 - [x] No Google products, fonts or APIs, no trackers, and no external CDNs (DIRECTOR.md §10).
 
 ## 9. The Director's own full run (before `v1.0.0`, and once early, at `v0.10.0`)

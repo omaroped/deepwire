@@ -155,7 +155,7 @@ function StepRoot({ labels }: { labels: DNSLabels }) {
 function StepAuth({ labels }: { labels: DNSLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Device x={200} y={300} kind="server" label={labels.resolver} color="var(--net-cyan)" />
+      <Device x={200} y={300} kind="server" label={labels.resolver} color="var(--net-cyan)" scale={1.5} /> {/* s4fit parity: both device labels 21 u (ORDERS 08:18) */}
       <Device x={700} y={300} kind="db" label={labels.auth} color="var(--net-green)" scale={1.5} />
       {/* query → */}
       <Wire d="M 260 300 L 640 300" color="var(--net-green)" flow flowSpeed={3.5} glowClass="dw-glow-green" />

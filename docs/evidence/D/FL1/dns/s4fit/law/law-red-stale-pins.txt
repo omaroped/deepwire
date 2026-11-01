@@ -1,0 +1,109 @@
+# law-red — the STALE pins (470/462/478, tests/ci/dns-scene.test.mjs:103/126 on origin/dev) against the FIXED scene (row lifted to 404)
+# proves the pins must move WITH the fix — the old law breaks on the new geometry
+# tree: mobile-steps+test-src from b3366953, test file swapped to origin/dev's pins
+# date: 2026-11-01T09:01:53Z
+$ bun tests/ci/dns-scene.test.mjs
+✓ the scene switches to the phone composition below 640 px
+✓ the scene renders MDnsStage when narrow
+✓ the desktop scene keeps its own DWG stage
+✓ the barrel carries the DWG tag
+✓ the barrel header title renders at 16 px
+✓ five mobile steps exist
+✓ the steps author 26 sized text sites
+✓ text 0 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 1 is 44 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 2 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 3 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 4 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 5 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 6 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 7 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 8 is 40 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 9 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 10 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 11 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 12 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 13 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 14 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 15 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 16 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 17 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 18 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 19 is 40 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 20 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 21 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 22 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 23 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 24 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 25 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ the mixed-string rows use MixedLbl (isolate, per-string dir)
+✓ q1 (contains .com) is a MixedLbl
+✓ the referral is a MixedLbl
+✓ the TLD label (خادم .com) is a MixedLbl
+✓ the record type (سجل نوع A) is a MixedLbl
+✓ the three questions render from the q1/q2/q3 keys
+✓ the A record keeps the real mapping
+✓ the cache card keeps the real mapping
+✓ the TTL chip keeps the real lease
+✓ the root's answer chip keeps .com ?
+✓ the answer rides back to the resolver (dashed return)
+✓ the query wires still flow (the live-traffic teaching)
+✓ the resolver keeps its questions-panel hint
+✓ the cache step keeps the TTL hint
+✓ the root step keeps both root notes
+✓ the name step keeps the why prose
+✓ dns meta.yaml sets phoneHidden: false
+✓ dns is not phoneHidden in the generated manifest
+✓ the scene file stays within its 218-line ratchet baseline (split-count 219)
+✓ no mobile-steps line exceeds 160 chars
+✓ s4: the answer pill keeps its authored box
+✗ s4: the return stroke is broken into two horizontal segments — got false, want true
+✗ s4: the stroke sits on the pill's center row, so the x-clearance is the disjointness — got false, want true
+✗ s4: the arrowhead tip stays outside the pill (tip ? vs pill left 290) — got false, want true
+✓ s4: the stroke paints behind the pill (stroke 2351 < chip 2636)
+✓ s2: the chain rows carry no badge glyph circles (the mac s1 row-bullet class — found 0)
+✓ s2: the chain row bands are authored (w, h)
+✓ s2: the bare cyan numbers still ride each row (x, size)
+✓ s2: the row bands keep their 840 u span (the questions' seat)
+✓ s2: the number column sits inside the row band (x 115 in 60..900)
+✓ s2: the sequence row keeps 1 → 2 → 3 (the panel readout)
+✓ no w3 scratch scripts on dev
+✓ s4 desktop: the verdict Check is authored with literal geometry
+✓ s4 desktop (ar): every label string resolves against the labels module
+✓ s4 desktop (ar): the check box stays clear of the «title» label (check 855.1..884.9 × 285.1..314.9 vs label 375.4..584.6 × 40.4..67.6)
+✓ s4 desktop (ar): the check box stays clear of the «recordType» label (check 855.1..884.9 × 285.1..314.9 vs label 670.1..729.9 × 189.2..206.8)
+✓ s4 desktop (ar): the check box stays clear of the «authHint» label (check 855.1..884.9 × 285.1..314.9 vs label 306.8..653.3 × 419.8..440.2)
+✓ s4 desktop (ar): the check box stays clear of the «example.com → » label (check 855.1..884.9 × 285.1..314.9 vs label 574.7..825.3 × 219.5..240.5)
+✓ s4 desktop (ar): the check box stays clear of the «example.com ?» label (check 855.1..884.9 × 285.1..314.9 vs label 402.5..497.5 × 255.8..273.2)
+✓ s4 desktop (ar): the check box stays clear of the «93.184.216.34» label (check 855.1..884.9 × 285.1..314.9 vs label 402.3..497.7 × 327.8..345.2)
+✓ s4 desktop (ar): the check box stays clear of the «resolver» label (check 855.1..884.9 × 285.1..314.9 vs label 146.2..253.8 × 334.5..353.5)
+✓ s4 desktop (ar): the check box stays clear of the «auth» label (check 855.1..884.9 × 285.1..314.9 vs label 660.5..739.5 × 334.5..353.5)
+✓ s4 desktop (en): every label string resolves against the labels module
+✓ s4 desktop (en): the check box stays clear of the «title» label (check 855.1..884.9 × 285.1..314.9 vs label 327.5..632.5 × 41.6..66.4)
+✓ s4 desktop (en): the check box stays clear of the «recordType» label (check 855.1..884.9 × 285.1..314.9 vs label 659.8..740.2 × 189.9..206.1)
+✓ s4 desktop (en): the check box stays clear of the «authHint» label (check 855.1..884.9 × 285.1..314.9 vs label 275.6..684.4 × 420.7..439.3)
+✓ s4 desktop (en): the check box stays clear of the «example.com → » label (check 855.1..884.9 × 285.1..314.9 vs label 574.7..825.3 × 219.5..240.5)
+✓ s4 desktop (en): the check box stays clear of the «example.com ?» label (check 855.1..884.9 × 285.1..314.9 vs label 402.5..497.5 × 255.8..273.2)
+✓ s4 desktop (en): the check box stays clear of the «93.184.216.34» label (check 855.1..884.9 × 285.1..314.9 vs label 402.3..497.7 × 327.8..345.2)
+✓ s4 desktop (en): the check box stays clear of the «resolver» label (check 855.1..884.9 × 285.1..314.9 vs label 172.6..227.4 × 335.3..352.7)
+✓ s4 desktop (en): the check box stays clear of the «auth» label (check 855.1..884.9 × 285.1..314.9 vs label 637.8..762.2 × 335.3..352.7)
+✓ s5 desktop: the verdict Check is authored with literal geometry
+✓ s5 desktop (ar): every label string resolves against the labels module
+✓ s5 desktop (ar): the check box stays clear of the «title» label (check 745.1..774.9 × 165.1..194.9 vs label 375.4..584.6 × 40.4..67.6)
+✓ s5 desktop (ar): the check box stays clear of the «cache» label (check 745.1..774.9 × 165.1..194.9 vs label 456.1..583.9 × 159.2..176.8)
+✓ s5 desktop (ar): the check box stays clear of the «cacheHint» label (check 745.1..774.9 × 165.1..194.9 vs label 251.0..709.0 × 429.8..450.2)
+✓ s5 desktop (ar): the check box stays clear of the «example.com · » label (check 745.1..774.9 × 165.1..194.9 vs label 407.2..632.8 × 190.1..209.9)
+✓ s5 desktop (ar): the check box stays clear of the «TTL 3600s» label (check 745.1..774.9 × 165.1..194.9 vs label 336.6..403.4 × 391.8..409.2)
+✓ s5 desktop (ar): the check box stays clear of the «browser» label (check 745.1..774.9 × 165.1..194.9 vs label 190.1..249.9 × 334.5..353.5)
+✓ s5 desktop (ar): the check box stays clear of the «resolver» label (check 745.1..774.9 × 165.1..194.9 vs label 466.2..573.8 × 334.5..353.5)
+✓ s5 desktop (en): every label string resolves against the labels module
+✓ s5 desktop (en): the check box stays clear of the «title» label (check 745.1..774.9 × 165.1..194.9 vs label 327.5..632.5 × 41.6..66.4)
+✓ s5 desktop (en): the check box stays clear of the «cache» label (check 745.1..774.9 × 165.1..194.9 vs label 502.0..538.0 × 159.9..176.1)
+✓ s5 desktop (en): the check box stays clear of the «cacheHint» label (check 745.1..774.9 × 165.1..194.9 vs label 189.4..770.6 × 430.7..449.3)
+✓ s5 desktop (en): the check box stays clear of the «example.com · » label (check 745.1..774.9 × 165.1..194.9 vs label 407.2..632.8 × 190.1..209.9)
+✓ s5 desktop (en): the check box stays clear of the «TTL 3600s» label (check 745.1..774.9 × 165.1..194.9 vs label 336.6..403.4 × 391.8..409.2)
+✓ s5 desktop (en): the check box stays clear of the «browser» label (check 745.1..774.9 × 165.1..194.9 vs label 193.7..246.3 × 335.3..352.7)
+✓ s5 desktop (en): the check box stays clear of the «resolver» label (check 745.1..774.9 × 165.1..194.9 vs label 492.6..547.4 × 335.3..352.7)
+✓ the dns desktop label model covered every character (no fallback guesses)
+dns-scene: 3 FAILURES
+exit: 1

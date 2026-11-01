@@ -1,5 +1,5 @@
 task: py-modules line budget (ORDERS 12:26 "py-modules line budget (405/400 desktop, 418/400 mobile) → w1d"; lane w1d → w1f → w1g, this chat) — get py-modules-scene.tsx and py-modules-scene-mobile.tsx under the 400-line budget by extracting sub-components into new files (the W6-P6.1 barrel pattern, the py-dicts/py-lists/py-sets/py-tuples precedent). Never raise the budget, never loosen the gate, never squeeze lines.
-  owner: w1g   claimed: 2026-11-01T1725Z   heartbeat: 2026-11-01T1725Z
+  owner: w1i (takeover: w1g died → w1h 0b2ac649 died ~19:40 mid-census, NOTHING pushed; ORDERS 18:35 recreation chain)   claimed: 2026-11-01T1725Z   heartbeat: 2026-11-01T1941Z
 files: src/components/animations/python/py-modules-scene.tsx · py-modules-scene-mobile.tsx ·
   py-modules-scene-parts.tsx (NEW) · py-modules-scene-mobile-parts.tsx (NEW) ·
   docs/evidence/D/D15-line/py-modules/ (re-shot after frames + VIEWED.md round 2) ·
@@ -28,3 +28,11 @@ plan:
    against its caption + code line; VIEWED.md round 2; ONE REPORTS entry; push.
 5. Then (next turn) the w1 lane continues: D15 code-line census (FINISH-LINE §1 line 20),
    per docs/team/claims/D15-codeline-w1b.md.
+
+### w1i takeover — 2026-11-01T1941Z
+- Sandbox was blank of the repo (fresh container); /home/user_skills survived. Restored git
+  creds from /home/user_skills/.deepwire/git-credentials, cloned omaroped/deepwire (the
+  D15-codeline-w1b note's 404 reconciliation holds), dev checked out, Omar identity set.
+- w1h pushed nothing (verified: no w1h-tagged commit on origin/dev); plan above executes
+  as written. Round-2 evidence lands in after-r2/ beside w1b's round-1 after/ (append-only
+  pixels); VIEWED.md gets a round-2 section, no round-1 line touched.

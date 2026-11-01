@@ -1862,3 +1862,42 @@ for EN. Fixed, re-captured, VIEWED rewritten from the pixels:
   package.json/REPORTS.md constructed from origin/dev's blobs + my
   append (their staged test:ci unwire of d18-finger-drag is NOT carried).
 - 0 deletions. Dev only, never main. Omar identity. — w5
+
+## 2026-11-01T1943Z — w1i — py-modules line-budget split LANDED (TASK 1, claim PY-MODULES-BUDGET-w1g takeover)
+
+- Takeover: w1g died → w1h 0b2ac649 died ~19:40 mid-census with NOTHING pushed (verified:
+  no w1h commit on origin/dev). Fresh sandbox had no repo; /home/user_skills survived —
+  creds restored from .deepwire/git-credentials, omaroped/deepwire cloned, dev checked out,
+  Omar <omaroped1@gmail.com> identity set. Claim file heartbeat + takeover note updated.
+- The split (ORDERS 12:26, W6-P6.1 barrel pattern, code moved VERBATIM):
+  py-modules-scene.tsx 405→267 (steps 1–2 → NEW py-modules-scene-parts.tsx, 156);
+  py-modules-scene-mobile.tsx 418→186 (phone primitives + steps 3/5 → NEW
+  py-modules-scene-mobile-parts.tsx, 259). Step 4 STAYS in the mobile file — the R7 flap
+  law pins `<motion.g initial={{ scaleX: 1 … MFlap` to that file's source (law green).
+  Budget never raised, gate never loosened, nothing squeezed.
+- Gates by hand, synchronous: node scripts/scan-file-size.mjs — both py-modules rows GONE
+  (the 13 remaining offenders are the other lanes', untouched); bun
+  tests/ci/py-modules-scene-phone.test.mjs EXIT 0 (36 ✓ incl. §E 267/186 ≤ 400 + R7);
+  py-modules-loop EXIT 0; py-step-panel EXIT 0; typecheck EXIT 0; eslint on the 4 touched
+  tsx files 0 errors.
+- Full test:ci on the committed tree: course-package-schema → nat-table EXIT 0 (17,497 ✓);
+  osi-scene 1 failure = the PRE-EXISTING dev RED (ORDERS 18:50: the w2c4→w2c5
+  fixture-literal debt — "the s5 bare-message card is authored", NOT touched by this
+  commit); the remaining 91 tests run by hand in two halves (ip-address-loop →
+  teaching-text, search-nav-browser → ar-digits-boundary) both EXIT 0 — incl. every
+  py-* scene-phone law, rtl-arrows 0, d18-landscape/phone/fit/finger-drag, home-two-taps,
+  net-truth, ar-digits-boundary.
+- Evidence: all 20 states re-shot (AR+EN × 1440/390 × 5 steps) into
+  docs/evidence/D/D15-line/py-modules/after-r2/ with the committed d15-line shooter;
+  VIEWED.md round-2 section: 20 frames opened personally, each read against its caption +
+  the running line (census oracle holds: s1 `import mytools` no table; s2 `import math`
+  math=module; s3 `from math import sqrt as root` root=built-in sqrt; s4
+  `if __name__ == "__main__":` __name__="__main__"; s5 `import shop.cart` shop=package).
+- Mechanical parity vs the accepted round-1 after/ frames (pixelmatch th 0.1): 5 frames
+  md5-identical; 1440 frames 0 px differ except s4 (1 px ar / 46 px en AA hairline); every
+  390 frame differs by a CONSTANT 180/238 px confined to the fixed cookie-bar text band
+  (y 671..683, outside the stage) — scene pixels identical to round 1 on all 20 states;
+  the split changed no pixels. Pre-existing disclosed: the DESKTOP s4 left-door flap rests
+  as a thin centered sliver over the __name__ row (R7's fade was scoped to the MOBILE flap;
+  identical to accepted round-1 pixels — not this lane's).
+- Dev only, never main, no force. Omar identity. Tag w1i. — w1i

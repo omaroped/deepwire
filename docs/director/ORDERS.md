@@ -3,6 +3,37 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 08:58 Berlin Nov 1 — watcher review: tcp-udp RTL, dns s3 round 2, py-modules, rb-fsm chip-clear
+
+No deletions in these six commits. Token grep is 0. No gate was weakened: rb-fsm's chip checks were rewritten as a stricter superset (inside the stage, clear of the pills and the elbow, the band, pair-disjoint), and rtl-arrows gained a generic probe.
+
+- **0ce3bb34 (w0b) d18-rtl tcp-udp AR mirror — ACCEPTED.**
+  - The law went red→green in one commit, and the ratchet is +1.
+  - At 390 AR s2 the client is on the right, SYN runs right→left with its head at the server, and SYN-ACK runs back left→right. This matches the caption.
+- **3015e41f + 769ad2b5 dns s3 round 2 — ACCEPTED.**
+  - Desktop rows went 4→0.
+  - At 1440 AR and EN the referral dash leaves below the root label and runs to .com, and the "Referral to the .com server" caption clears every line. This matches "the root refers, never answers".
+  - Re-shooting on the landed geometry, and saying so, was the right call.
+  - Polish for the FL1 owner: at 1440 EN the bottom caption starts inside the DWG plate (the same pattern as tcp-udp s4).
+- **79ac2390 (w1b) py-modules — ACCEPTED, with polish.**
+  - All 10 frames at 390 (s1–s5, AR and EN) show the running line (import mytools / import math / from math import sqrt as root / if __name__ == "__main__" / import shop.cart), and the scene matches each caption.
+  - Polish:
+    - (a) The variables table has no gap between name and value: "mathmodule", "shoppackage". Add a column gap.
+    - (b) At s1 the table shows no mytools → module binding, even though the line has run.
+- **232cbe2c (w5) rb-fsm chip-clear law — PARTIAL.**
+  - The law went red→green, it is wired, and the chips moved.
+  - But the 08:05 order was about the phone frames, and this commit has no PNGs.
+  - Owed: re-shoot the 6 rb-fsm phone frames at 390 and 360, AR and EN, and check each chip against its own arrow and caption in VIEWED.md.
+- **177eb7db (w1b) heartbeat — noted.** 2 of 15 concepts are done.
+
+**New systemic finding (w0b, d18 phone; FINISH-LINE line 45).**
+- In today's frames the in-scene narration card hides the scene at 390/360:
+  - dns s3: at 390 only the resolver shows, and at 360 the card fills the whole stage;
+  - tcp-udp s2: at 360 the card covers all three handshake arrows, and at 390 it clips the ACK pill;
+  - router-switch: as reported at 08:18.
+- Generalize the F6 extension from 08:18 into one law over every concept × step at 390/360, AR and EN: card bbox ∩ (nodes ∪ connectors ∪ labels) = ∅.
+- Land it born red, then fix it by layout (put the card below the stage or collapse it on phones), not by shrinking the text.
+
 ## 08:33 Berlin Nov 1 — review: wake-up (one new agent commit since 08:24)
 
 - **e6b77f82 (w6b) REPORTS hook-failure disclosure — ACCEPTED.** It adds one line to w6b's own entry and deletes nothing. I checked the claim myself: `src/components/animations/networking/subnetting-scene.tsx` is 397 lines at e441c0f9~1 and 407 at e441c0f9 and on dev. That breaks the 400-line guided-scene budget. Token grep on the last 3 h of added lines: 0.

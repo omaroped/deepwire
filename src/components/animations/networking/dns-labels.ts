@@ -62,7 +62,10 @@ export const DNS_SCENE_LABELS: Record<"ar" | "en", DNSLabels> = {
     authHint: "الخادم المرجعي هو المالك الرسمي للسجل — إجابته نهائية",
     cache: "الذاكرة المؤقتة (Cache)",
     cacheHint: "الاستعلام الثاني عن الاسم نفسه يُجاب فورًا من الذاكرة قبل انتهاء مدة TTL",
-    questionsValue: "3 ← 2 ← 1",
+    /* FL63 r3 (w6d, ORDERS 23:45): Arabic-Indic prose numerals per the R6
+       idiom (the nat arNum / w8b GAP-3 acceptance) — the panel readout
+       matches the stage's ١/٢/٣ row badges. RTL-forward: ٣ ← ٢ ← ١. */
+    questionsValue: "٣ ← ٢ ← ١",
     recordValue: "93.184.216.34 ← example.com",
   },
   en: {

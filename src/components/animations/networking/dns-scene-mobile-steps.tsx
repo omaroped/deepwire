@@ -29,6 +29,16 @@ import { MStage, StageBg, MPanel, MHint, MRow } from "../robotics/rb-mobile-stag
 import { SCENE_EASE as EASE } from "../motion";
 import type { DNSLabels } from "./dns-labels";
 
+/* FL63 (w6d, ORDERS 23:45): the R6 display boundary, dns-local — AR prose
+   numerals are Arabic-Indic (the nat arNum / w8b GAP-3 idiom), EN Latin.
+   Built from code points (the no-arabic-literals law). IP:port tokens
+   NEVER pass through here — one digit system per token. */
+const qNum = (n: number, lang: "ar" | "en"): string => {
+  const s = String(n);
+  if (lang !== "ar") return s;
+  return s.replace(/[0-9]/g, (d) => String.fromCharCode(0x0660 + Number(d)));
+};
+
 const NET = "var(--mod-networking)";
 const RB = "var(--mod-robotics)";
 const CYAN = "var(--net-cyan)";
@@ -109,7 +119,7 @@ export function MStepChain({ labels: L }: { labels: DNSLabels }) {
                   18c769e8 era): the row's cyan stroke + the bare cyan number
                   + the question carry the chain-node identity */}
               <text x={115} y={y + 35} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
-                {i + 1}
+                {qNum(i + 1, L.lang)}
               </text>
               <MixedLbl x={545} y={y + 35} size={38} fill="var(--ink)" text={q} />
             </motion.g>

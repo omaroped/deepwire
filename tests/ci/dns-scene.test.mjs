@@ -177,6 +177,9 @@ ok("the name step keeps the why prose", STEPS.includes("L.whyText") && STEPS.inc
     ok(`s2: the number column sits inside the row band (x ${nx} in 60..${60 + rw})`, nx > 60 && nx < 60 + rw);
   }
   ok("s2: the sequence row renders the labels-tree readout", S2.includes("value={L.questionsValue}"));
+  /* FL63 r3 (w6d): the row numerals ride the R6 display boundary — the
+     badge is lang-aware (Arabic-Indic in AR), never a bare {i + 1}. */
+  ok("s2: the row numerals go through the lang-aware qNum boundary", S2.includes("qNum(i + 1, L.lang)"));
 }
 
 /* ---------- L14 hygiene: no scratch scripts on dev ---------- */
@@ -230,9 +233,13 @@ ok("no w3 scratch scripts on dev", !scripts.includes("tmp-w3"));
 {
   const DNSL = (await import(new URL("../../src/components/animations/networking/dns-labels.ts", import.meta.url).href)).DNS_SCENE_LABELS;
   /* FL63 (w6d): the mapping strings' truth moved here with the labels
-     tree — EN keeps the source→result order, AR reads RTL-forward. */
-  ok("labels: the s2 questions readout keeps 1 → 2 → 3 (EN) and 3 ← 2 ← 1 (AR)",
-    DNSL.en.questionsValue === "1 → 2 → 3" && DNSL.ar.questionsValue === "3 ← 2 ← 1");
+     tree — EN keeps the source→result order, AR reads RTL-forward.
+     FL63 r3 (w6d, ORDERS 23:45): the AR prose numerals are Arabic-Indic
+     (the R6 idiom, w8b GAP-3 acceptance) — the readout now matches the
+     stage's ١/٢/٣ row badges. Same truth, one digit system, no threshold
+     moved. */
+  ok("labels: the s2 questions readout keeps 1 → 2 → 3 (EN) and ٣ ← ٢ ← ١ (AR, Arabic-Indic)",
+    DNSL.en.questionsValue === "1 → 2 → 3" && DNSL.ar.questionsValue === "٣ ← ٢ ← ١");
   ok("labels: the A record keeps the real mapping both ways (EN source→address, AR address←source)",
     DNSL.en.recordValue === "example.com → 93.184.216.34" && DNSL.ar.recordValue === "93.184.216.34 ← example.com");
   const s4 = SCENE.slice(SCENE.indexOf("function StepAuth"), SCENE.indexOf("function StepCache"));

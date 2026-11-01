@@ -1,0 +1,10 @@
+{
+  "generatedAt": "2026-11-01T23:02:59.747Z",
+  "base": "http://127.0.0.1:3100",
+  "frames": [
+    "quiz-q1-en-1440.png",
+    "quiz-q2-en-1440.png",
+    "quiz-q1-ar-1440.png",
+    "quiz-q2-ar-1440.png"
+  ]
+}

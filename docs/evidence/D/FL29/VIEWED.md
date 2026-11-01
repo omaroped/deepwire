@@ -99,3 +99,30 @@ node_modules/next 16.1.3. The probe and shot scripts live outside the repo
 viewport added, same seeds/flow). Panel/plot bands (y ≥ 330) stay under the fold
 at rest on both widths — reachable by the frame's own scroll, same disclosed debt
 class as the portrait python compositions (d18-fit), NOT part of this gap.
+
+## GAP-1 r2 — the «اقرأ الصورة» label dropped + typos + one digit style (Director 23:19)
+
+The quiz component has NO image slot: `src/lib/quiz/types.ts` `BaseQuestion`
+carries prompt/explanation only; quiz-card/quiz-bodies render no picture. The
+r1 questions promised pixels the page cannot render. Per ORDERS 22:30 both
+allowed halves are done: (b) the label is dropped — q1/q2 re-worded as
+step-state recall («في الخطوة ٣…» / "In step 3 (sensing)…", no "frozen frame"),
+not counted toward the §8 picture-question requirement; (a) one msgs/ line to
+the quiz owner (docs/team/msgs/20261101T2255Z-w8-to-w6d.md) stating the schema
+gap and naming the rb-slam pair as equally affected — component work stops here
+per the Director's instruction.
+
+Same commit fixes, in the two questions only: typos «تحتقطه» → «تحتضنه»,
+«المنشرة» → «المنتشرة»; one digit style per locale — AR now renders
+Arabic-Indic everywhere (stems ٣/٤/٢, explanation ranges ٢٫٩٥/٥٫٢٦/٥٫٤٤/٣٫٥٥,
+count ٢٠٠) matching the chip's ١٢/٦٠/٢٨; EN stays Western (3/4/2, 2.95…, 200)
+matching "12 cm · 60% within 28 cm".
+
+RENDER PROOF (quiz-r2/, full-viewport 1440, question scrolled into view by stem
+text, opened): quiz-q1-ar-1440.png + quiz-q2-ar-1440.png + quiz-q1-en-1440.png +
+quiz-q2-en-1440.png — q2 AR shows the full corrected stem (٤ / ٢ / ١٢ / ٦٠٪ / ٢٨,
+«تحتضنه», «المنتشرة», no label); q1 EN shows "In step 3 (sensing)…" with Western
+digits and q2 EN "step 4 / step 2" below it. Gates: quiz-census GREEN 45/45 ·
+218 q · shape valid; contracts:lint clean; both touched files compile and render
+(the 20 gap2/ frames + these 4 come from the same served build). AR terms-dialog
+click needed an evaluate() click after a hit-test timeout — disclosed.

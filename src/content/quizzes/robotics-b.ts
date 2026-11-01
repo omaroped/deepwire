@@ -3,11 +3,15 @@
    (rb-localization, rb-cognition, rb-middleware, rb-distributed,
    rb-transparency, rb-scaling, rb-architectures).
    5 questions each: 3 mcq + 1 ordering + 1 matching, bilingual,
-   teaching explanations. FL29 (w8b, §8 "≥2 read-the-picture"): the
-   rb-localization mcq q1/q2 are picture questions pinned to real
-   frames (docs/evidence/D/FL29/guided/) — the platform cap is
-   2–3 mcq per bank, so picture questions REPLACE plain ones, the
-   rb-slam served-bank pattern.
+   teaching explanations. FL29 GAP-1 r2 (Director 22:30 + 23:19): the
+   rb-localization mcq q1/q2 were labelled «اقرأ الصورة»/"Read the
+   picture", but the quiz component has NO image slot (schema
+   BaseQuestion carries prompt/explanation only) — the label promised
+   pixels the page does not render, so the label is DROPPED and the
+   questions stay honest step-state recall (not counted toward the
+   §8 picture-question requirement; a msgs/ line asks the quiz owner
+   for the slot). One digit style per locale: AR renders
+   Arabic-Indic everywhere in these questions, EN Western.
    ============================================================ */
 
 import type { QuizQuestion } from "@/lib/quiz/types";
@@ -16,16 +20,20 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
   /* ---------------- rb-localization ---------------- */
   "rb-localization": [
     {
-      /* q1 — «اقرأ الصورة» (FL29 §8 GAP-1): pinned to the s3 still in
-         docs/evidence/D/FL29/guided/rb-localization-s3-{ar,en}-1440.png —
-         dashed range rays leave the robot toward the numbered beacons,
-         most ticks faded, a few glow heavy. */
+      /* q1 — step-3 recall (FL29 GAP-1 r2: the «اقرأ الصورة» label is
+         dropped — the quiz component has no image slot, so the label
+         promised pixels the page does not render; Director 22:30/23:19).
+         Pinned to the s3 state in docs/evidence/D/FL29/guided/
+         rb-localization-s3-{ar,en}-1440.png — dashed range rays leave
+         the robot toward the numbered beacons, most ticks faded, a few
+         glow heavy. AR carries Arabic-Indic digits only (one digit
+         style per locale, R6). */
       id: "rb-localization-q1",
       conceptId: "rb-localization",
       type: "mcq",
       prompt: {
-        ar: "«اقرأ الصورة»: لقطة مجمدة من الخطوة 3 (الرصد) — شعاعات متقطعة تمدّها يد الروبوت نحو المعلّمات المرقّمة، ومعظم الجسيمات خافتة وعدد قليل منها ثقيل ومضيء. لماذا خفت معظمها وثقل ذلك القليل؟",
-        en: "«Read the picture»: a frozen frame from step 3 (sensing) — dashed rays reach from the robot's hand to the numbered landmarks, most particles have faded and a few stand heavy and glowing. Why did most fade while that few grew heavy?",
+        ar: "في الخطوة ٣ (الرصد): شعاعات متقطعة تمدّها يد الروبوت نحو المعلّمات المرقّمة، ومعظم الجسيمات خافتة وعدد قليل منها ثقيل ومضيء. لماذا خفت معظمها وثقل ذلك القليل؟",
+        en: "In step 3 (sensing): dashed rays reach from the robot toward the numbered landmarks, most particles have faded and a few stand heavy and glowing. Why did most fade while that few grew heavy?",
       },
       options: {
         ar: [
@@ -57,22 +65,24 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       correctIndex: 0,
       explanation: {
-        ar: "الوزن ثمنُ المطابقة: الجسيم الذي تنبأ بمسافات قريبة من 2.95 و5.26 و5.44 و3.55 أمتار إلى المعلمات الأربع يثقل، وما خالفها يخفت. لا صلاحية بالزمن، ولا وزن لقرب معلم واحد، ولا اقتصاد حساب في القرار.",
+        ar: "الوزن ثمنُ المطابقة: الجسيم الذي تنبأ بمسافات قريبة من ٢٫٩٥ و٥٫٢٦ و٥٫٤٤ و٣٫٥٥ أمتار إلى المعلمات الأربع يثقل، وما خالفها يخفت. لا صلاحية بالزمن، ولا وزن لقرب معلم واحد، ولا اقتصاد حساب في القرار.",
         en: "Weight is the price of agreement: a particle predicting ranges near 2.95, 5.26, 5.44 and 3.55 metres to the four landmarks grows heavy; a contradiction fades. Not expiry by time, not closeness to one landmark, not compute thrift.",
       },
     },
     {
-      /* q2 — «اقرأ الصورة» (FL29 §8 GAP-1): pinned to the s4 still in
-         docs/evidence/D/FL29/guided/rb-localization-s4-en-1440.png —
-         empty room, dense cluster under the dashed violet BeliefEllipse
-         at the robot, chip "error 12 cm · 60% within 28 cm" /
-         «الخطأ ١٢ سم · ٦٠٪ ضمن ٢٨ سم». */
+      /* q2 — step-4 recall (FL29 GAP-1 r2: label dropped, same reason as
+         q1). Pinned to the s4 state in docs/evidence/D/FL29/guided/
+         rb-localization-s4-en-1440.png — empty room, dense cluster under
+         the dashed violet BeliefEllipse at the robot, chip "error 12 cm ·
+         60% within 28 cm" / «الخطأ ١٢ سم · ٦٠٪ ضمن ٢٨ سم». Typos fixed
+         (تحتقطه → تحتضنه، المنشرة → المنتشرة), stem digits Arabic-Indic
+         (٤ / ٢) matching the chip's ١٢/٦٠/٢٨ — one digit style per locale. */
       id: "rb-localization-q2",
       conceptId: "rb-localization",
       type: "mcq",
       prompt: {
-        ar: "«اقرأ الصورة»: لقطة مجمدة من الخطوة 4 (إعادة الاشتقاق): معظم الغرفة خاوية، وحول الروبوت عنقود كثيف تحتقطه هالة بيضاوية بنفسجية متقطعة، وتحتها شارة «الخطأ ١٢ سم · ٦٠٪ ضمن ٢٨ سم». ماذا حدث بين هذه اللقطة ولقطة الخطوة 2 المنشرة؟",
-        en: "«Read the picture»: a frozen frame from step 4 (resampling): most of the room is empty, a dense cluster hugs the robot under a dashed violet ellipse, and the chip reads «error 12 cm · 60% within 28 cm». What happened between this frame and the spread one of step 2?",
+        ar: "في الخطوة ٤ (إعادة الاشتقاق): معظم الغرفة خاوية، وحول الروبوت عنقود كثيف تحتضنه هالة بيضاوية بنفسجية متقطعة، وتحته شارة «الخطأ ١٢ سم · ٦٠٪ ضمن ٢٨ سم». ماذا حدث بين هذه الحالة وحالة الخطوة ٢ المنتشرة؟",
+        en: "In step 4 (resampling): most of the room is empty, a dense cluster hugs the robot under a dashed violet ellipse, and the chip reads «error 12 cm · 60% within 28 cm». What happened between this state and the spread one of step 2?",
       },
       options: {
         ar: [
@@ -104,7 +114,7 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       correctIndex: 0,
       explanation: {
-        ar: "من لقطة الانتشار إلى لقطة التقارب: الرصد وزن الجسيمات بمطابقة مسافات المعلمات، ثم إعادة الاشتقاق حذفت الخافت ونسخت الثقيل — يبقى العدد 200 لكن النسخ تتكدس حول الأرجح تحت القطع الناقص. لا إعادة انتشار عشوائي — ذلك عمل الخطف.",
+        ar: "من حالة الانتشار إلى حالة التقارب: الرصد وزن الجسيمات بمطابقة مسافات المعلمات، ثم إعادة الاشتقاق حذفت الخافت ونسخت الثقيل — يبقى العدد ٢٠٠ لكن النسخ تتكدس حول الأرجح تحت القطع الناقص. لا إعادة انتشار عشوائي — ذلك عمل الخطف.",
         en: "Sensing weighted the particles by matching landmark ranges; resampling dropped the faint and copied the heavy — the count stays 200 but copies crowd the likeliest under the ellipse. Random re-spread is the kidnap's job, not resampling's.",
       },
     },

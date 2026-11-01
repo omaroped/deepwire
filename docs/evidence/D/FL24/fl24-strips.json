@@ -190,6 +190,186 @@
       "changedCells": 50,
       "maxJumpFraction": 0.54,
       "verdict": "continuous"
+    },
+    {
+      "name": "rb-kinematics-step-strip-ar-1440.png",
+      "course": "robotics",
+      "concept": "rb-kinematics",
+      "from": 2,
+      "to": 3,
+      "locale": "ar",
+      "viewport": "1440",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -99,
+        224,
+        249,
+        279,
+        354,
+        1825
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+224 ms",
+        "+249 ms",
+        "+279 ms",
+        "+354 ms",
+        "+1825 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        164,
+        99,
+        39,
+        24
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 20,
+      "metricCells": "51x23",
+      "changedCells": 97,
+      "maxJumpFraction": 0.01,
+      "verdict": "continuous"
+    },
+    {
+      "name": "rb-kinematics-step-strip-ar-390.png",
+      "course": "robotics",
+      "concept": "rb-kinematics",
+      "from": 2,
+      "to": 3,
+      "locale": "ar",
+      "viewport": "390",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -138,
+        63,
+        147,
+        246,
+        329,
+        1804
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+63 ms",
+        "+147 ms",
+        "+246 ms",
+        "+329 ms",
+        "+1804 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        3,
+        -3,
+        6,
+        -1
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 34,
+      "metricCells": "16x12",
+      "changedCells": 29,
+      "maxJumpFraction": 0.276,
+      "verdict": "continuous"
+    },
+    {
+      "name": "rb-kinematics-step-strip-en-1440.png",
+      "course": "robotics",
+      "concept": "rb-kinematics",
+      "from": 2,
+      "to": 3,
+      "locale": "en",
+      "viewport": "1440",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -102,
+        132,
+        204,
+        307,
+        399,
+        1880
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+132 ms",
+        "+204 ms",
+        "+307 ms",
+        "+399 ms",
+        "+1880 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        72,
+        54,
+        67,
+        69
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 22,
+      "metricCells": "51x23",
+      "changedCells": 105,
+      "maxJumpFraction": 0.038,
+      "verdict": "continuous"
+    },
+    {
+      "name": "rb-kinematics-step-strip-en-390.png",
+      "course": "robotics",
+      "concept": "rb-kinematics",
+      "from": 2,
+      "to": 3,
+      "locale": "en",
+      "viewport": "390",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -143,
+        61,
+        151,
+        246,
+        323,
+        1809
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+61 ms",
+        "+151 ms",
+        "+246 ms",
+        "+323 ms",
+        "+1809 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        1,
+        1,
+        6,
+        -7
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 35,
+      "metricCells": "16x12",
+      "changedCells": 35,
+      "maxJumpFraction": 0.086,
+      "verdict": "continuous"
     }
   ],
   "provenance": "w3e re-shoot on tip ebd2ef2b (ORDERS 21:31 QUEUES item 2 + Director IM 22:58); cells merged per course turn; driver scripts/fl24-step-strips.mjs UNCHANGED; each strip entry + PNG is one atomic run"

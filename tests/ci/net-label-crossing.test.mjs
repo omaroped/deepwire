@@ -459,7 +459,10 @@ if (!skipped) {
 const FL1_RED_BIRTH = {
   /* FROZEN at the s1-s4 phone-corpus addendum birth (w2c5): 132 keys at
      birth (docs/evidence/D/FL1/addendum-s1-s4/), shrunk as fixes land:
-     subnetting 28, http-https 26, dhcp 22 retired (law re-runs 0/0).
+     subnetting 28, http-https 26, dhcp 22, tcp-udp 22 retired (law
+     re-runs 0/0); 2026-11-02T0135Z mac-address class A (s4 device labels
+     vs wire corridor, 6 keys) retired — law re-run mac@390 = 2 (the
+     table-stack class B only), mac@360 = 0.
      2026-11-02T0030Z repair: b07b0d01 (w3e FL27-net, a different law
      file) re-added 26 retired http-https keys + kept 4 dhcp s4 keys
      from a stale checkout — restored here to the true ledger (56).
@@ -473,14 +476,8 @@ const FL1_RED_BIRTH = {
   "ip-address@390:ar:s3:label-crosses-pill:64@165,285|pill@170,266": 1,
   "ip-address@390:en:s3:label-crosses-pill:32@209,277|pill@170,259": 1,
   "ip-address@390:en:s3:label-crosses-pill:64@165,277|pill@170,259": 1,
-  "mac-address@360:ar:s4:label-crosses-line:الهاتف@184,321|path@89,302,184x19": 1,
-  "mac-address@360:en:s4:label-crosses-line:phone@184,318|path@89,299,184x19": 1,
-  "mac-address@360:en:s4:label-crosses-line:switch@46,298|path@81,293,96x27": 1,
   "mac-address@390:ar:s4:label-crosses-label:MAC الهاتف → منفذ 2@125,289|MAC الحاسوب → منفذ 5@125,304": 1,
-  "mac-address@390:ar:s4:label-crosses-line:الهاتف@199,329|path@95,309,202x21": 1,
   "mac-address@390:en:s4:label-crosses-label:phone MAC → port 2@125,286|laptop MAC → port 5@125,301": 1,
-  "mac-address@390:en:s4:label-crosses-line:phone@199,326|path@95,306,202x21": 1,
-  "mac-address@390:en:s4:label-crosses-line:switch@47,304|path@87,300,105x30": 1,
   "packets@390:ar:s2:label-crosses-label:192.168.1.10@49,326|الوجهة@49,341": 1,
   "packets@390:ar:s2:label-crosses-label:93.184.216.34@49,357|الترتيب@49,373": 1,
   "packets@390:en:s2:label-crosses-label:192.168.1.10@49,323|Destination@49,338": 1,

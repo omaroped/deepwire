@@ -1,0 +1,4 @@
+docs/evidence/D/FL1/addendum-s1-s4/frames/mac-address-s4/after/fl1-mac-address-s4-ar-390.png  http://127.0.0.1:4311/ar/networking/mac-address?step=4
+docs/evidence/D/FL1/addendum-s1-s4/frames/mac-address-s4/after/fl1-mac-address-s4-ar-360.png  http://127.0.0.1:4311/ar/networking/mac-address?step=4
+docs/evidence/D/FL1/addendum-s1-s4/frames/mac-address-s4/after/fl1-mac-address-s4-en-390.png  http://127.0.0.1:4311/en/networking/mac-address?step=4
+docs/evidence/D/FL1/addendum-s1-s4/frames/mac-address-s4/after/fl1-mac-address-s4-en-360.png  http://127.0.0.1:4311/en/networking/mac-address?step=4

@@ -260,7 +260,11 @@ export function MStepLocal({ labels: L }: { labels: MacLabels }) {
           {L.lanBox}
         </Lbl>
         <Device x={120} y={168} kind="switch" color="var(--mod-networking)" scale={1.8} />
-        <Lbl x={120} y={246} size={38} weight={700} anchor="middle" fill="var(--ink)">
+        {/* FL1 s4 phone corpus (w2c5): the label's right edge sat 1 u from the
+            blue wire's rising tail (172,206) — EN "switch" measured ~118 u wide
+            and grazed the stroke band. x 120 → 104 keeps the label under the
+            glyph and clears the tail by 17 u (both langs, one site). */}
+        <Lbl x={104} y={246} size={38} weight={700} anchor="middle" fill="var(--ink)">
           {L.switchDev}
         </Lbl>
         {/* the switch table — real ports */}
@@ -284,13 +288,18 @@ export function MStepLocal({ labels: L }: { labels: MacLabels }) {
         </motion.g>
         {/* the two members as label rows (dots, no glyphs — the labels
             must clear the chip row below with real margin) */}
+        {/* FL1 s4 phone corpus (w2c5): the member row drops 310 → 326 — the
+            51 u line-box of a 38 u label tops at baseline−30, so at 310 the
+            boxes (280..331) ate the wire corridor (278..292) that w3's graze
+            fix routes under the table card; at 326 the boxes (296..347) clear
+            the corridor by 4 u and keep 11 u to the LAN-frame chip below. */}
         <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, ...EASE }}>
-          <circle cx={470} cy={310} r={7} fill={BLUE} />
-          <Lbl x={492} y={310} size={38} anchor="start" fill="var(--ink)">
+          <circle cx={470} cy={326} r={7} fill={BLUE} />
+          <Lbl x={492} y={326} size={38} anchor="start" fill="var(--ink)">
             {L.phone}
           </Lbl>
-          <circle cx={770} cy={310} r={7} fill={GREEN} />
-          <Lbl x={792} y={310} size={38} anchor="start" fill="var(--ink)">
+          <circle cx={770} cy={326} r={7} fill={GREEN} />
+          <Lbl x={792} y={326} size={38} anchor="start" fill="var(--ink)">
             {L.laptop}
           </Lbl>
         </motion.g>
@@ -298,8 +307,12 @@ export function MStepLocal({ labels: L }: { labels: MacLabels }) {
             through the corridor UNDER the switch-table card — they hold
             y >= 278 while x >= 244 (card bottom 270) and only lift to the
             switch past the card's left edge; Law 7d samples both paths. */}
+        {/* FL1 s4 phone corpus (w2c5): the corridor itself is w3's accepted
+            geometry (ORDERS 04:45) and is byte-identical — only the first M
+            point grows a vertical drop so each wire still meets its member
+            dot (now at y 326) after the row moved below the corridor. */}
         <Wire
-          d="M 470 282 C 440 290 360 292 280 288 C 250 286 236 284 226 280 C 206 272 198 244 172 206"
+          d="M 470 319 L 470 282 C 440 290 360 292 280 288 C 250 286 236 284 226 280 C 206 272 198 244 172 206"
           color={BLUE}
           width={2.4}
           flow
@@ -307,7 +320,7 @@ export function MStepLocal({ labels: L }: { labels: MacLabels }) {
           glowClass="dw-glow-networking"
         />
         <Wire
-          d="M 770 280 C 690 280 560 282 420 278 C 330 278 262 278 232 278 C 210 273 200 250 196 222"
+          d="M 770 319 L 770 280 C 690 280 560 282 420 278 C 330 278 262 278 232 278 C 210 273 200 250 196 222"
           color={GREEN}
           width={2.4}
           flow

@@ -1,0 +1,46 @@
+✓ rb-actuators: AR and EN step counts match (R7)
+✗ rb-actuators: §8 fields complete on every AR step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage,s5:stage+mis", want ""
+✗ rb-actuators: §8 fields complete on every EN step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage,s5:stage+mis", want ""
+✓ rb-ai: AR and EN step counts match (R7)
+✗ rb-ai: §8 fields complete on every AR step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage+mis,s5:stage+mis", want ""
+✗ rb-ai: §8 fields complete on every EN step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage+mis,s5:stage+mis", want ""
+✓ rb-frames: AR and EN step counts match (R7)
+✗ rb-frames: §8 fields complete on every AR step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage,s5:stage+mis", want ""
+✗ rb-frames: §8 fields complete on every EN step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage,s5:stage+mis", want ""
+✓ rb-fsm: AR and EN step counts match (R7)
+✗ rb-fsm: §8 fields complete on every AR step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage,s5:stage+mis", want ""
+✗ rb-fsm: §8 fields complete on every EN step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage,s5:stage+mis", want ""
+✓ rb-ik: AR and EN step counts match (R7)
+✗ rb-ik: §8 fields complete on every AR step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage,s5:stage+mis", want ""
+✗ rb-ik: §8 fields complete on every EN step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage,s5:stage+mis", want ""
+✓ rb-localization: AR and EN step counts match (R7)
+✗ rb-localization: §8 fields complete on every AR step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage+mis,s4:stage,s5:stage+mis", want ""
+✗ rb-localization: §8 fields complete on every EN step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage+mis,s4:stage,s5:stage+mis", want ""
+✓ rb-pid: AR and EN step counts match (R7)
+✗ rb-pid: §8 fields complete on every AR step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage,s5:stage+mis", want ""
+✗ rb-pid: §8 fields complete on every EN step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage,s5:stage+mis", want ""
+✓ rb-planning: AR and EN step counts match (R7)
+✗ rb-planning: §8 fields complete on every AR step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage,s5:stage", want ""
+✗ rb-planning: §8 fields complete on every EN step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage,s5:stage", want ""
+✓ rb-ros: AR and EN step counts match (R7)
+✗ rb-ros: §8 fields complete on every AR step (R1-R6) — got "s3:stage,s4:stage,s5:mis", want ""
+✗ rb-ros: §8 fields complete on every EN step (R1-R6) — got "s3:stage,s4:stage,s5:mis", want ""
+✓ rb-safety: AR and EN step counts match (R7)
+✗ rb-safety: §8 fields complete on every AR step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage+mis,s5:stage+mis", want ""
+✗ rb-safety: §8 fields complete on every EN step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage+mis,s5:stage+mis", want ""
+✓ rb-see-think-act: AR and EN step counts match (R7)
+✗ rb-see-think-act: §8 fields complete on every AR step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage,s5:stage+mis", want ""
+✗ rb-see-think-act: §8 fields complete on every EN step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage,s5:stage+mis", want ""
+✓ rb-sensors: AR and EN step counts match (R7)
+✗ rb-sensors: §8 fields complete on every AR step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage,s5:stage", want ""
+✗ rb-sensors: §8 fields complete on every EN step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage,s5:stage", want ""
+✓ rb-slam: AR and EN step counts match (R7)
+✗ rb-slam: §8 fields complete on every AR step (R1-R6) — got "s1:stage+mis,s2:stage+mis,s3:stage,s4:stage,s5:stage+mis", want ""
+✗ rb-slam: §8 fields complete on every EN step (R1-R6) — got "s1:stage+mis,s2:stage+mis,s3:stage,s4:stage,s5:stage+mis", want ""
+✓ rb-vision: AR and EN step counts match (R7)
+✗ rb-vision: §8 fields complete on every AR step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage+mis,s5:stage+mis", want ""
+✗ rb-vision: §8 fields complete on every EN step (R1-R6) — got "s1:stage+mis,s2:stage,s3:stage,s4:stage+mis,s5:stage+mis", want ""
+✓ the rb skip-list holds exactly w5's lane (may only shrink)
+✓ rb-kinematics exists in the registry (the skip is real, not a name drift)
+✓ fl27-rb-teaching: in-scope robotics concepts enumerated (fail-closed floor)
+fl27-rb-teaching (FINISH-LINE §3 line 27, robotics): 28 FAILURES — missing §8 fields per concept×step:

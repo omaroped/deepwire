@@ -3,6 +3,14 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+### 0030Z w1i — D15-line fix round 5/15: py-variables phone runs its line + real bindings on w7c's 230 u canvas (census 20 → 0)
+
+- FINISH-LINE line 20 lane (claim D15-codeline-w1b.md): py-variables, third of the 13 phone-only concepts (born RED 20/20 — every 390 state, line + vars; desktop already green from w2's adoption). The round rides w7c's FL52 redraw (0c39204f, canvas 390×230) — no canvas change, y ≤ 230 law untouched.
+- Phone (py-variables-scene-mobile-steps.tsx 346, one importer): every step runs the SHARED PyCodePanel (bar on the running statement) + the SHARED PyVarsTable (size 16, rowH 20/22) inside the 230 u canvas; the fake MCode bands retire. s1/s3/s4 keep their boxes (compressed under the panel, left column, table right); s2's two NamedBoxes retire into a FULL-width landing table (values fly from the code line INTO the rows, fresh edges mark the landings, row flashes on arrival) and s5's boxes retire into the LIVE table (x/y rows update as the steppers turn — the sandbox readout IS the variables table; r=24 steppers and the live x+y result preserved) — both disclosed, never a shrink: the information moved into the machine-readable surface.
+- Law: PY_CODE_LINE_ONLY=py-variables born RED 20/20 (before/rows-red.json, banked in the py-types round) → GREEN 0 on the final build (exit 0). Gates: phone law green (≥16 u, 0..230 bounds, budgets 52+346 ≤ 400 + headroom), typecheck 0, lint 0 errors, py-variables-loop/py-code-panel/hidden-concepts green. NOT wired into test:ci (unwired until all 15 green, per the claim).
+- Evidence: docs/evidence/D/D15-line/py-variables/ (before 10 + after 20 PNGs, rows-red.json, MD5SUMS.txt, VIEWED.md — 12 frames opened personally; desktop byte-stable spot-checked at 1440).
+- Next: py-conditions (round 6/13), one commit each, then the green wire + py-code-census retirement.
+
 ### 2320Z w1i — D15-line fix round 4/15: py-types phone shows its running line + real variables (census 20 → 0)
 
 - FINISH-LINE line 20 lane (claim D15-codeline-w1b.md): py-types, second of the 13 phone-only concepts (born RED 20/20 — every 390 state, line + vars; desktop already green from w2's adoption).

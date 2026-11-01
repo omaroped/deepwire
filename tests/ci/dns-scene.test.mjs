@@ -100,7 +100,10 @@ ok("the name step keeps the why prose", STEPS.includes("L.whyText") && STEPS.inc
     const cx = Number(pill[1]), cy = Number(pill[2]), ch = Number(pill[3]), cw = Number(pill[4]);
     const x0 = cx - cw / 2, x1 = cx + cw / 2; /* pill box x-range (center + w/2 model) */
     const y0 = cy - ch / 2, y1 = cy + ch / 2;
-    const segs = [...S4.matchAll(/<path d="M (\d+) 470 L (\d+) 470" stroke=\{CYAN\}/g)].map((m) => {
+    /* FL1 s4fit (ORDERS 08:18): the return row lifts 470 → 404 with the
+       record card so the phone fit shows it — pin moved WITH the fix,
+       the assertion structure unchanged (disclosed in REPORTS). */
+    const segs = [...S4.matchAll(/<path d="M (\d+) 404 L (\d+) 404" stroke=\{CYAN\}/g)].map((m) => {
       const a = Number(m[1]), b = Number(m[2]);
       return [Math.min(a, b), Math.max(a, b)];
     });
@@ -122,8 +125,8 @@ ok("the name step keeps the why prose", STEPS.includes("L.whyText") && STEPS.inc
       );
     }
     /* the wire's y must not clip the pill box top/bottom either (same-y check) */
-    ok("s4: the stroke sits on the pill's center row, so the x-clearance is the disjointness", y0 < 470 && 470 < y1);
-    const arrow = S4.match(/<path d="M (\d+) 462 L (\d+) 470 L (\d+) 478"/);
+    ok("s4: the stroke sits on the pill's center row, so the x-clearance is the disjointness", y0 < 404 && 404 < y1);
+    const arrow = S4.match(/<path d="M (\d+) 396 L (\d+) 404 L (\d+) 412"/);
     ok(
       `s4: the arrowhead tip stays outside the pill (tip ${arrow ? arrow[2] : "?"} vs pill left ${x0})`,
       !!arrow && Number(arrow[2]) < x0,

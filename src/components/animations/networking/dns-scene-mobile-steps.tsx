@@ -169,30 +169,34 @@ export function MStepAuth({ labels: L }: { labels: DNSLabels }) {
         <Device x={170} y={120} kind="server" color={CYAN} scale={1.8} />
         <Wire d="M 280 120 C 380 120 480 120 620 120" color={GREEN} width={2.6} flow flowSpeed={3.5} glowClass="dw-glow-green" />
         <Device x={740} y={120} kind="db" color={GREEN} scale={1.8} />
-        <Lbl x={170} y={222} size={38} weight={700} fill="var(--ink)">
+        <Lbl x={170} y={196} size={38} weight={700} fill="var(--ink)">
           {L.resolver}
         </Lbl>
-        <Lbl x={740} y={222} size={38} weight={700} fill="var(--ink)">
+        <Lbl x={740} y={196} size={38} weight={700} fill="var(--ink)">
           {L.auth}
         </Lbl>
         {/* the A record card — FL1 (§1 box 2): the two rows were 7 u
             apart centre-to-centre at 38/40 u text (the glyph boxes
             intruded ~2 px at 360); the card grows 8 u and the rows
-            split to a 58 u rhythm (type bottom ≈ 344, value top ≈ 349). */}
+            split to a 58 u rhythm. FL1 s4fit (ORDERS 08:18): the whole
+            block lifts 48 u — the phone stage shows the record and the
+            return pill inside the guided fit's visible band (the rows
+            keep the 58 u rhythm: type bottom ≈ 296, value top ≈ 301). */}
         <motion.g initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, ...EASE }}>
-          <rect x={60} y={280} width={840} height={128} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
-          <MixedLbl x={480} y={316} size={38} fill="var(--ink-2)" text={L.recordType} />
-          <MixedLbl x={480} y={374} size={40} weight={600} fill={GREEN} text="example.com → 93.184.216.34" />
+          <rect x={60} y={232} width={840} height={128} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
+          <MixedLbl x={480} y={268} size={38} fill="var(--ink-2)" text={L.recordType} />
+          <MixedLbl x={480} y={326} size={40} weight={600} fill={GREEN} text="example.com → 93.184.216.34" />
         </motion.g>
         {/* the answer rides back — ORDERS 04:45 fix: the return stroke
             BREAKS behind the pill instead of striking through the label
             (§1 "No label crosses a line"): two segments stop 16 u short
-            of the pill box on each side and paint before it */}
+            of the pill box on each side and paint before it. FL1 s4fit:
+            the row lifts 470 → 404 with the card. */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.4 }}>
-          <path d="M 692 470 L 666 470" stroke={CYAN} strokeWidth={2.6} fill="none" strokeDasharray="7 7" />
-          <path d="M 274 470 L 248 470" stroke={CYAN} strokeWidth={2.6} fill="none" strokeDasharray="7 7" />
-          <path d="M 264 462 L 248 470 L 264 478" fill="none" stroke={CYAN} strokeWidth={2.6} strokeLinecap="round" />
-          <Chip x={470} y={470} label="93.184.216.34" color={CYAN} fontSize={38} h={56} w={360} lift />
+          <path d="M 692 404 L 666 404" stroke={CYAN} strokeWidth={2.6} fill="none" strokeDasharray="7 7" />
+          <path d="M 274 404 L 248 404" stroke={CYAN} strokeWidth={2.6} fill="none" strokeDasharray="7 7" />
+          <path d="M 264 396 L 248 404 L 264 412" fill="none" stroke={CYAN} strokeWidth={2.6} strokeLinecap="round" />
+          <Chip x={470} y={404} label="93.184.216.34" color={CYAN} fontSize={38} h={56} w={360} lift />
         </motion.g>
       </MStage>
       <MPanel>

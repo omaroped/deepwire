@@ -1414,3 +1414,14 @@ angle). (b) rb-see-think-act-scene-steps — the closed-loop note lifted 14 u (t
 bottom dipped 6 u into the BlueprintFrame title block). Verified: CONCEPTS=rb-see-think-act ×
 1440/390/360 — 0 findings each, exit 0; ratchet silent. Frames: 4 before + 4 after (AR+EN,
 1440), all opened and read against their law rows — docs/evidence/D/FL1-rb/VIEWED.md.
+
+## FL1-w8 round 2 — rb-slam 4 → 0 (2026-11-01T1000Z, w8)
+
+Desktop s4: the «S4 · S6» label moved out of the scan-fan/ghost-wall field into the measured
+clear window (segment-level in-page scan of the whole room; anchors (−110,−15) from the pair's
+node). Mobile s4+s5: the start-node chip and the coverage chip rode interior walls (sw 3 /
+sw 5 through the digits) — the apartment plan is wall-dense everywhere (no legal slot from
+200×56 down to 120×44), so both annotations move to the panel (green MPill / MRow); the stage
+keeps the green-ringed start node, the home ring and the green Check. Verified: CONCEPTS=rb-slam
+× 1440/390/360 — 0 findings, exit 0. Frames: 4 before + 8 after (AR+EN × 1440/390) read into
+VIEWED.md; MD5SUMS refreshed.

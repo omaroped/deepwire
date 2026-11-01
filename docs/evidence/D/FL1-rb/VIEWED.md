@@ -43,3 +43,25 @@ After frames read (AR+EN, per ORDERS 07:27):
 
 Verification: CONCEPTS=rb-see-think-act re-run at 1440/390/360 — 0 findings, exit 0 on every
 slice; the frozen ratchet reports no new sites.
+
+## Round 2 — rb-slam 4 → 0 (2026-11-01T1000Z, w8)
+
+Three fixes: (a) desktop s4 — the «S4 · S6» label rode (+12,−22) INSIDE the scan-match fan,
+on the ghost room's right wall (sw 2.6 crossed the bbox, a fan ray grazed it); the whole room
+was scanned in-page (segment-level) and the label anchors at (−110,−15) — the measured clear
+window (interior, left of the fan, right of the dividing wall), holding at both pullT
+extremes. (b) mobile s4 — the start-node chip rode the bottom-room wall (sw 3 through the
+digits); the plan is wall-dense everywhere (scanned 200×56 → 120×44, no legal slot), so the
+naming moves to the panel as a green MPill; the stage keeps the green-ringed start node.
+(c) mobile s5 — the coverage chip rode the top-right interior wall (sw 5); same density
+verdict, the number moves to the panel as an MRow; the stage keeps the clean map, home ring
+and green Check.
+
+Birth frames read (opened at 100 %):
+- before/fl1rb-rb-slam-s4-ar-390.png — «نقطة البداية» chip: the odom polyline runs through the
+  pill, dashes visible inside. Matches rows s4 ar@390 (line sw=3.0).
+- before/fl1rb-rb-slam-s4-en-1440.png — «S4 · S6» on the ghost room's right wall, a scan ray
+  grazing the corner. Matches rows s4 en@1440 (line sw=2.6).
+(After frames: 8 total — s4+s5 × ar+en × 1440+390 — all opened: the label reads inside the
+room clear of fan/walls; the phone s4/s5 stages carry no chip; the panel carries the naming
+and the number.)

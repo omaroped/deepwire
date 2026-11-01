@@ -207,7 +207,14 @@ export function StepClosure({ labels: L, stepT }: { labels: RbSlamLabels; stepT:
       {nodes.map((p, k) => (
         <NodeDot key={k} p={p} color={k === 0 ? GREEN : ACC} r={k === 0 ? 7.5 : 6} ring={k === 0} />
       ))}
-      <Lbl x={s46.x + 12} y={s46.y - 22} size={11} fill={CYAN}>{"S4 · S6"}</Lbl>
+      {/* FL1-w8 (rb-label-crossing birth, s4 ar+en@1440): the label rode at
+          (+12, −22) — INSIDE the scan-match fan and on the ghost room's
+          right wall (sw 2.6 crossed the bbox; a fan ray grazed it). The
+          clear window (measured in-page: the whole room scanned) is the
+          interior left of the fan, right of the dividing wall — the label
+          anchors at (−110, −15) from the pair's node and holds at both
+          pullT extremes (the ghost fades out; the fan is node-anchored). */}
+      <Lbl x={s46.x - 110} y={s46.y - 15} size={11} fill={CYAN}>{"S4 · S6"}</Lbl>
       <Lbl x={n0.x} y={n0.y + 26} size={11} fill={GREEN}>{L.startNode}</Lbl>
       {pullT > 0.85 ? <Aura x={n0.x} y={n0.y} r={30} color={AMBER} pulse={false} peak={0.55} suffix="slam-loop" /> : null}
       {/* left lane: the loop-closure chip + the edge legend */}

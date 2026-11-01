@@ -236,10 +236,17 @@ export function MStepClosure({ labels: L, stepT }: MStepProps) {
           const start = k === 0;
           return <circle key={k} cx={s.x} cy={s.y} r={start ? 20 : 16} fill="var(--card)" stroke={start ? GREEN : "var(--ink-2)"} strokeWidth={start ? 3.5 : 2.5} />;
         })}
-        <Chip x={300} y={486} label={L.startNode} color={GREEN} fontSize={38} h={50} />
+        {/* FL1-w8 (rb-label-crossing): the start-node chip used to ride the
+            map at (300,486) — the apartment plan is dense enough that NO
+            wall-free slot exists for a phone-legible chip anywhere on the
+            stage (scanned 200×56 down to 120×44), and the bottom room's
+            wall crossed the digit bbox (the s4 ar+en@390 birth rows). The
+            naming moves to the panel below as a green pill — the stage
+            keeps the green-ringed start node; the color ties them. */}
       </MStage>
       <MPanel>
         <MHint text={L.s4Hint} />
+        <MPill label={L.startNode} color={GREEN} />
         <MRow label={L.closureChip} value={fmtLen(LOOP_ERROR_M, L.lang)} color={AMBER} />
         <MRow label={L.residual} value={`≤ ${fmtLen(relaxError(), L.lang)}`} color={GREEN} />
         {pullT > 0.999 ? (
@@ -267,10 +274,16 @@ export function MStepEverywhere({ labels: L }: MStepProps) {
         <Room walls={WALLS} view={VIEW} />
         <MobileRobotGlyph pose={GRAPH_NODES_RELAXED[0]} view={VIEW} />
         <Check x={home.x + 52} y={home.y - 40} size={44} color={GREEN} />
-        <Chip x={856} y={64} label={`${numIn(L.lang, String(cov))}%`} color={GREEN} fontSize={38} h={52} />
+        {/* FL1-w8 (rb-label-crossing birth, s5 en@390/360): the coverage chip
+            rode the map's top-right corner and an interior wall (sw 5)
+            crossed the digits. The apartment plan is wall-dense everywhere
+            (scanned 200x56 down to 120x44 — no legal slot), so the number
+            moves to the panel below as an MRow; the stage keeps the clean
+            map, the home ring and the green Check. */}
       </MStage>
       <MPanel>
         <MHint text={L.s5Hint} />
+        <MRow label={L.coverage} value={`${numIn(L.lang, String(Math.round(mapCoverage(GRID_STAGES[10]) * 100)))}%`} color={ACC} />
         {/* the 3-column mini table: one line each, SLAM carries both */}
         <div dir="auto" className="mb-3 grid grid-cols-3 overflow-hidden rounded-lg border border-[var(--hairline)] text-center">
           <div dir="auto" className="border-b border-[var(--hairline)] bg-[var(--panel)] px-1 py-1.5 text-[12px] text-[var(--ink-3)]">

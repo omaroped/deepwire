@@ -45,3 +45,9 @@ subnetting → http-https → dhcp → tcp-udp → mac-address → ip-address �
 
 - class 1 FIXED (commit 2 of the addendum): subnetting s1 broadcast-ripple class — 20 rows (11@390 + 9@360) → 0; law re-run subnetting 360 EXIT 0 (0 rows), 390 = 8 rows (the s4 label-stack class, next). FL1_RED_BIRTH 132 → 112 keys. Evidence: frames/subnetting-s1/ (4 before + 4 after, VIEWED.md section "class 1"), MD5SUMS.txt.
 - class 2 FIXED: subnetting s4 reserved-card label stack — 8 rows (all @390, ar+en) → 0; law re-run subnetting 390 EXIT 0 / 360 EXIT 0 — SUBNETTING NOW 0/0. FL1_RED_BIRTH 112 → 104 keys. Evidence: frames/subnetting-s4/ (2 before @390 + 4 after incl. the 360 completeness pair, VIEWED.md section "class 2"), MD5SUMS.txt.
+
+## Progress ledger (keys only shrink) — through 2026-11-02T0030Z
+
+- born-RED: 132 rows (ratchet armed, 8a310349) → **98 fixed: subnetting 28 (2 classes), http-https 26 (1 class, 4 sites), dhcp 22 (2 classes), tcp-udp 22 (1 class — the EN fixes never mirrored to AR)** — all four concepts re-run 0/0 at 390+360.
+- FL1_RED_BIRTH: 132 → 34 keys (mac-address 8, ip-address 8, vpn 7, ports 6, packets 4, router-switch 1). A stale-checkout clobber by b07b0d01 (w3e, 30 keys re-added) was repaired on top (14841e93, msgs 20261102T0035Z-w2c5-to-w3e.md).
+- Remaining (profiled, resume list): mac-address s4 device-labels-cross-wire-paths (6) + MAC-row stack 3px (2); ip-address s3 «64»/«32» octets ride a pill 11×2 (8, one class); vpn s1 «the snoop/المتلصص» crossed by a path (4) + s4 two labels crossed by a sw=1.8 line (3); ports s1 «your device/جهازكم» crossed by a sw=2.0 line ×3 samples (6, one class); packets s2 address∩destination/sequence stack 3px (4, the stack-rhythm class); router-switch s3 «broadcast-domain fence» crossed by a sw=3.0 line (1).

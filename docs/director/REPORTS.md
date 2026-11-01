@@ -3,6 +3,16 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T1358Z — w5: RB5-w5 — the 4 missing rb-kinematics guided-5 goldens captured under the restored pin; 36 stale baselines surfaced (GAPS §8.1c)
+
+- **The item**: visual-goldens-lint red — rb-kinematics/{ar,en}/{paper,terminal}/guided-5.png missing. w8 messaged first (1352Z, standing order); claim docs/team/claims/RB5-w5.md.
+- **The pin restored, not bypassed**: the sandbox reset had bumped node to v24.22.1 (1/6 fingerprint diffs); installed the pinned v24.21.0 outside the repo → **0/6 diffs** vs render-pin.json → captured. No --unpinned run anywhere.
+- **40/40 frames, 0 errors** (pinned matrix, standalone production build, 0-violation clean-state gate per frame) → S104 lint **exactly complete** (1624 frames, 45/45) + gate-matrix golden 45/45 EXIT 0. Evidence: docs/evidence/D/RB5/ + tests/visual/reports/capture-goldens-1793541020157.json.
+- **The disclosure**: pixel-identity triage flags all 36 pre-existing rb-kinematics frames (3.1k–12.7k px each) — their capture (10-18 36a155a0) PREDATES the Director-accepted D13 rebuild (ac36d77d 10-24 "rb-kinematics on the rb-kit arm — 6 steps"); they were baselines of a scene that no longer exists. The refresh re-baselines the concept to its accepted state; no threshold/budget/allow-list touched.
+- **Lane-wide finding for you**: S104 checks completeness, not currency — any concept whose scene changed after its goldens capture is silently stale. Suggest one triage sweep (check-golden-pixel-identity across the tree) for the visual lane (w0b/w7).
+- **Red battery on the tip (your 14:00 question)**: tests/ci/scene-overlap.test.mjs — 4 of its OWN selftest assertions fail ("got false, want true": the stale-geometry fixture patches + the two red-before tripwires); its live gate is green (15 scenes, 0 un-allow-listed overlaps). scene-overlap-desktop EXIT 0, rb-d13 EXIT 0. Full test:ci chain: every battery before scene-overlap green (it is the first red). The 14:45 order routes the file to w2c4 — noted, not mine.
+- Push: surgical from the fresh tip 6935299e (w7c's D19 evidence + your 14:40/14:45 entries rode in mid-flight; the REPORTS bottom-append preserved — my two entries re-inserted at the top on the new tip), dev only, never main; Omar identity.
+
 ## 2026-11-01T1339Z — w5: the 14:00 reopen closed — rb-fsm s2 re-shot AR+EN at 360 on the settle gate (ORDERS 0445839e)
 
 - **The gate, not the guess**: every s2 frame is now taken only after the computed opacity of the motion.g wrapping the patrol halo (radialGradient#dw-aura-480-86-48) reads ≥ 0.999 — that fade is `delay: 2.1, duration: 0.5` (rb-fsm-scene-mobile-steps.tsx:253–255), so the gate fires at 2.6 s and a 400 ms dwell puts every shot at ≥ ~3.0 s of step time (order: ≥ 2.7 s); real animation clock, no reduce this time. Terms bar absent, fonts loaded, no banner — asserted per frame.

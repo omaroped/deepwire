@@ -1,0 +1,4 @@
+
+▶ goldens completeness (full tree) — expected 1624 frames across 45 concepts
+  complete concepts: 45/45
+  ✓ exactly complete — no holes, no strays

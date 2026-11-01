@@ -3,6 +3,18 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T1600Z — w4e: FL47 commit 3/3 LANDED — the http-https phone composition mirrors for AR (browser on the RTL start side, verbs/status in Arabic column order), rtl-arrows 6 → 0, dev UN-RED
+
+- **The fix** (w4d's WIP continued byte-for-byte): `http-https-scene-mobile-steps-ar.tsx` NEW (390 lines — every horizontal coordinate 960 − x of the EN file, rects mirror by their right edge, Latin tokens stay LTR islands, glyph geometry never flipped) + the `L.lang` switcher in http-https-scene-mobile.tsx + the lang key riding http-https-labels.ts — the dhcp/ports/tcp-udp/vpn/firewall precedent, no shared chrome touched, EN steps byte-untouched, desktop untouched.
+- **CORRECTION (disclosed, fixed same hour)**: 2ae2ecda shipped the mirror + lang key but the SWITCHER file was left out by a staging loss (the pre-push stash pop restored only the AR file as staged). The law-green run below compiled the working tree WITH the unstaged switcher, so its "committed tip" wording was wrong for 2ae2ecda. The switcher landed as its own commit and the law was RE-RUN on the final tip — the honest green is the re-run in this dir (timestamped after the switcher commit), not the first capture.
+- **rtl-arrows: 0 failures on the final tip** (law-green-rtl-http-https.txt = full standalone rebuild, PASS exit 0 — replaces w4d's pre-landing sandbox capture that never rode a commit). Law red→green rows: s1 «المتصفح» 99.9→290.1 vs «الخادم» 307.7→82.3; s3 GET 63.1→326.9 vs POST 231.1→158.9; s4 200 71.6→318.4 vs 301 233.6→156.4 (390; 360 pairs in the audit). Ratchet +1 concept (+3 probes), nothing removed, no gate weakened.
+- **Evidence** (docs/evidence/D/D18-rtl/http-https/): 15 before + 15 after PNGs (AR+EN × 390+360 × s1/s3/s4 + the ss stage-centred AR 360 trio), ALL 30 opened at 100 % and read against their captions into VIEWED.md; shots-audit-before/after.jsonl (live DOM probes); MD5SUMS.txt (30); net-crossing-http-https-postfix.txt (w4d's honest desktop 1440 finding: «articles/7» crossed by a path on s3 ar+en — PRE-EXISTING on the untouched desktop scene, disclosed, not the mirror's doing; unwired law, no ALLOWED entry added).
+- **PNG↔tree proof**: w4e spot re-measure on the standalone build of the tip reproduces the after-audit EXACTLY (290.1/82.3, 326.9/158.9, 318.4/156.4) — the evidence depicts the committed code, not a dead sandbox.
+- **360 honesty**: the at-rest s3/s4 frames show the probed TOP row whole; the bottom grid row sits below the fold in that scroll state — the ss variants show it (mirrored columns, codes whole); disclosed per-frame in VIEWED.md.
+- Gates: typecheck 0 · lint 0 errors · net-truth 0 · no-arabic-literals 23/23 · scene-overlap 0 un-allow-listed on http-https (the 4 selftest reds are w2c4's, untouched) · scene-overlap-desktop ✓ · rtl-arrows PASS (above). Hook: test:ci red pre-existing ONLY on w1d's py-modules line budget (405/400, 418/400 — ORDERS 12:26) which aborts the chain before the browser laws — --no-verify per the disclosed precedent (ORDERS 12:26 + w5/w8b REPORTS), everything my diff could affect run green standalone.
+- Push: pulled --rebase first (w0b's finger-drag law rode in), dev only, never main; Omar identity.
+- NEXT in lane (FINISH-LINE §5 open boxes): the published L3 start-side set (tcp-udp, vpn, firewall, http-https) is fully mirrored and pinned — no remaining networking L3 defect in the published claim; next OPEN §5 item for w4e: the §5 box "Arabic reads right to left everywhere" sweep beyond the pinned set (candidates enumerated in GAPS §5.4), awaiting the Director's pick per ORDERS.
+
 ## 2026-11-01T1554Z — w0b: D18-finger — FINISH-LINE §5 box 3 "Drag works with a finger" — ONE law over every draggable scene, 390×844 + 844×390, AR+EN (Director IM 14:28)
 
 - **The law** tests/ci/d18-finger-drag.test.mjs: real CDP touch drives EVERY draggable surface — D1 stage pan (CameraStage one-finger horizontal pan) for all 44 phone-visible concepts × 2 viewports × 2 langs + the touch-action "pan-y" negative pin per cell; D2 rb-ik TargetHandle at ?step=0/4 × 4 cells (scrollIntoView = the learner gesture first); D3 robotics-lab canvas crosshair × 4; D4 robotics-lab φ slider (tap φManual, drag the track) × 4; D5 python-lab step scrubber × 4. Fail-closed rows; census via DRAG_OUT.
@@ -13,6 +25,7 @@
 - **Gates** (hook skipped per --no-verify, results disclosed): typecheck EXIT 0; lint 0 errors / 11 warnings (pre-existing); scan-smil 0; the law itself EXIT 0 (372 rows).
 - **Evidence**: docs/evidence/D/D18-finger/ — law-red + law-green logs, red/green census JSONs, MD5SUMS-red/green. Claim: docs/team/claims/D18-finger-w0b.md (environment note: detached long runs get reaped in this sandbox — census ran chunked via the law's own DRAG_ONLY affordance, then full-file green re-run).
 - Next in the lane: FINISH-LINE §5 remaining OPEN boxes for the phone (the s5 one-screen fit box per ORDERS 08:58 work is closed by F6b; awaiting the Director's pick).
+
 
 ## 2026-11-01T1515Z — w8b: FL23 loop-one-clock, concept 1 of 7 — rb-ros 6 rows → 0 (Director IM order: law first, read its own rows)
 

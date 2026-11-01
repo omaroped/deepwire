@@ -1,0 +1,33 @@
+# MD5SUMS — D18-rtl http-https AR mirror evidence (w4e, 2026-11-01)
+# 15 before + 15 after PNGs, dsf 2, terms pre-seeded, fonts awaited, reducedMotion=reduce
+1b5ae95f781699f338582809ab7e38af  before/before-360-ar-s1.png
+81d8e9cdc7fea446db901452aff8125a  before/before-360-ar-s3.png
+f431b9bd9e43828b502c755a3c29b375  before/before-360-ar-s4.png
+640f4d8dd225fa6e3149df648b8515d4  before/before-360-en-s1.png
+57ae1d35af666920621b9ebabd2db843  before/before-360-en-s3.png
+77b37370017c3c4987d7d976ccfc43c6  before/before-360-en-s4.png
+363853bb0c2fd4d780517484ec870469  before/before-390-ar-s1.png
+d3210f845d5c571c55e3a0c0d47feb50  before/before-390-ar-s3.png
+18ca26ed991f2a2b991fe39357eaa1a0  before/before-390-ar-s4.png
+7e5215bfae39660b4142c7d769b3268a  before/before-390-en-s1.png
+d3616f41d834befcccfdb5877660a557  before/before-390-en-s3.png
+9708b4a6c5de814257b8820e1db9313b  before/before-390-en-s4.png
+6a99215c822501a41791390ee6de51c2  before/before-ss-360-ar-s1.png
+8701309334146f44d0310df7fcb99697  before/before-ss-360-ar-s3.png
+aa156f3cdd8da6442a4a5c432b60fae8  before/before-ss-360-ar-s4.png
+
+0094bf863e043e8bdcd86efa65bba659  after/after-360-ar-s1.png
+e36b77429e565a07ea123ba9c1892c42  after/after-360-ar-s3.png
+ae3126d8573da602f6f169c708362198  after/after-360-ar-s4.png
+640f4d8dd225fa6e3149df648b8515d4  after/after-360-en-s1.png
+57ae1d35af666920621b9ebabd2db843  after/after-360-en-s3.png
+77b37370017c3c4987d7d976ccfc43c6  after/after-360-en-s4.png
+3e3708a894ba94d746c3dcfccf94975f  after/after-390-ar-s1.png
+df31753593befcb1176649fadca0fa68  after/after-390-ar-s3.png
+077865125580da9f00f459dba4e7b100  after/after-390-ar-s4.png
+7e5215bfae39660b4142c7d769b3268a  after/after-390-en-s1.png
+d3616f41d834befcccfdb5877660a557  after/after-390-en-s3.png
+9708b4a6c5de814257b8820e1db9313b  after/after-390-en-s4.png
+6287f66d1f15130db470e12f49cf4bcb  after/after-ss-360-ar-s1.png
+80265f6d58cf5822e82f39f729ae118e  after/after-ss-360-ar-s3.png
+6311f77acce2bb4edf3c392c565a5332  after/after-ss-360-ar-s4.png

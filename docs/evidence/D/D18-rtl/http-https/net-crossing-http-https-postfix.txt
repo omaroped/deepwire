@@ -1,0 +1,13 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  RED http-https s3 ar@1440 [label-crosses-line] «articles/7» (539,389) crossed by a path sw=2.4 near (554,406)
+  RED http-https s3 ar@1440 [label-crosses-line] «articles/7» (539,614) crossed by a path sw=2.4 near (554,630)
+  · ar@1440 http-https: done
+  RED http-https s3 en@1440 [label-crosses-line] «articles/7» (539,389) crossed by a path sw=2.4 near (554,406)
+  RED http-https s3 en@1440 [label-crosses-line] «articles/7» (539,614) crossed by a path sw=2.4 near (554,630)

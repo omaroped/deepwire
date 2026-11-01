@@ -255,7 +255,25 @@ if (process.env.SCENE_OVERLAP_DESKTOP_VERBOSE) {
   ok(`selftest (red-before): the w4 StepMethods finding fires EN+AR on the rejected geometry — «methodsHint» × Device:server@480,120 (2 lines, exact rects)`, hhStale.findings.filter((fd) => fd.step === "StepMethods" && fd.text === "L:methodsHint" && fd.target === "Device:server@480,120").length === 2);
   ok(`selftest (green-after): the live http-https StepMethods holds ZERO findings in both locales (this fix holds)`, ["en", "ar"].every((loc) => !hh.findings.some((fd) => fd.step === "StepMethods" && fd.locale === loc)));
   const sb = reports.find((r) => r.slug === "subnetting");
-  ok(`selftest (live pin): subnetting StepMath EN «mathNote» × Check@640,304 (owner w2b)`, sb.findings.some((fd) => fd.step === "StepMath" && fd.locale === "en" && fd.text === "L:mathNote" && fd.target === "Check@640,304"));
+  /* 1b. subnetting — the w2b finding is FIXED in this commit (the check
+   * rides x=704, right of the card). The live pin died with the fix;
+   * the red-before proof is the fixture patching the rejected geometry
+   * (Check x 704 → 640) back onto the live source: the detector MUST
+   * fire EN (the AR string is narrower — the precision line keeps
+   * guarding that on the SAME stale source), while the LIVE scene
+   * holds zero in both locales. */
+  const sbSrc = fs.readFileSync(path.join(NET, "subnetting-scene.tsx"), "utf8");
+  const sbStaleSrc = sbSrc.replace(
+    "<Check x={704} y={304} size={18} color={GREEN} />",
+    "<Check x={640} y={304} size={18} color={GREEN} />",
+  );
+  ok(`selftest (fixture): the rejected-geometry patch applied (Check 704 → 640 — the retired live-pin geometry)`, sbStaleSrc !== sbSrc && sbStaleSrc.includes("<Check x={640} y={304}"));
+  const sbLabels = (await import(path.join(NET, "subnetting-labels.ts"))).SUBNETTING_SCENE_LABELS;
+  const sbStale = extractScene("subnetting", sbStaleSrc.replace(/\blabels\./g, "L."), sbLabels, {
+    strict: true, stepRe: STEP_RE, stepFilter: isStepName, locals: DESKTOP_LOCALS["subnetting"] ?? {},
+  });
+  ok(`selftest (red-before): the w2b StepMath finding fires EN on the rejected geometry — «mathNote» × Check@640,304 (exact rect)`, sbStale.findings.some((fd) => fd.step === "StepMath" && fd.locale === "en" && fd.text === "L:mathNote" && fd.target === "Check@640,304"));
+  ok(`selftest (green-after): the live subnetting StepMath holds ZERO findings in both locales (this fix holds)`, !["en", "ar"].some((loc) => sb.findings.some((fd) => fd.step === "StepMath" && fd.locale === loc)));
   /* 1c. tls — the w4 finding is FIXED in this commit (the caption rides
    * x=530, clear of the check). The live pin died with the fix; the
    * red-before proof is the fixture patching the rejected geometry
@@ -330,7 +348,7 @@ if (process.env.SCENE_OVERLAP_DESKTOP_VERBOSE) {
    * shorter AR strings clear their glyphs; an AR firing would be a
    * metric-model false positive (the vpn precedent's precision rule). */
   ok(`selftest (precision): AR «stoppedAtThreshold» clears Cross@546,428 — no false positive`, !fw.findings.some((fd) => fd.step === "StepStateful" && fd.locale === "ar" && fd.text === "L:stoppedAtThreshold"));
-  ok(`selftest (precision): AR «mathNote» clears Check@640,304 — no false positive`, !sb.findings.some((fd) => fd.step === "StepMath" && fd.locale === "ar" && fd.text === "L:mathNote"));
+  ok(`selftest (precision): AR «mathNote» clears Check@640,304 on the rejected geometry — the finding is EN-specific`, !sbStale.findings.some((fd) => fd.step === "StepMath" && fd.locale === "ar" && fd.text === "L:mathNote"));
   ok(`selftest (precision): AR «identityConfirmed» clears Check@445,436 — no false positive`, !tl.findings.some((fd) => fd.step === "StepCert" && fd.locale === "ar" && fd.text === "L:identityConfirmed"));
 
   /* 4. GREEN-ON-CLEAN scenes — the fully-literal desktop compositions

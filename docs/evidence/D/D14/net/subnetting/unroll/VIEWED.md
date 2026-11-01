@@ -41,3 +41,32 @@ s3, all four surfaces (ar/en × 390/360, full + zoom):
   bottom band; the subnetSize tag under the /26 chip is partially under it
   before and after alike (compared the before/after 360 fulls — identical
   coverage). Not this lane.
+
+## DESKTOP round (w2c2, Director 07:19 order 2 — scene-overlap-desktop 1→0)
+
+The gate's last un-allow-listed desktop overlap was this scene's StepMath at
+1440: EN «mathNote» × Check@640,304 (intrusion 9.2 × 19.8 u — the green ✓ sat
+on "retur**ns**"). AR cleared (precision-guarded). Four frames at the desktop
+viewport, shot in the law's own context (1440×900, reduced motion, fonts
+ready, ?step=3 deep link), every one opened at 100 % against the step caption
+(«قانون البتات المستعارة» / "the borrowed-bits law" — the three math rows, the
+/26 chip, 64 addresses each):
+
+- fl1-subnetting-en-s3-before-1440.png — the defect live: the ✓ circle rides
+  ON the tail of "the original always returns", the glyphs struck through.
+- fl1-subnetting-ar-s3-before-1440.png — the AR row clears (the ✓ near
+  «دائمًا» but off the glyphs), matching the gate's EN-only firing.
+- fl1-subnetting-en-s3-after-1440.png — the fix: the check rides in the
+  stage margin right of the card (x=704, box 691.5..716.5 — 54.8 u clear of
+  the EN label's right edge 636.7, 11.5 u clear of the card edge 680),
+  vertically aligned with the conclusion row; the caption text is whole.
+- fl1-subnetting-ar-s3-after-1440.png — same slot, AR whole («الأصل يعود
+  دائمًا» untouched).
+
+The phone composition has no StepMath check (unchanged bytes) — the 390/360
+frames above remain the phone surfaces' evidence; no re-shoot owed there.
+Gate state: scene-overlap-desktop exit 0 — 15 scenes, 474 texts × 250 boxes,
+0 un-allow-listed overlaps (was 1); the rejected geometry (Check@640,304) is
+pinned as the gate's red-before fixture, the live scene holds zero in both
+locales. subnetting-scene laws green (Law 10 worst poke 3.0 ≤ 4, bands 6/6);
+typecheck + eslint clean. MD5SUMS-before/-after/-all carry the four 1440 rows.

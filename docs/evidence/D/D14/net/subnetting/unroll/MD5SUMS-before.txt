@@ -6,3 +6,5 @@ f0d2f530403641ec87c760bee42c334f  fl1-subnetting-ar-s3-before-360.png
 821affba17b69a7c72b0e0a8b0bb7feb  fl1-subnetting-en-s3-zoom-math-panel-before-390.png
 d7a7640bb24f6c5b7f831048461f1da1  fl1-subnetting-en-s3-before-360.png
 7edb085076426ff4356ac0bbd1738eb6  fl1-subnetting-en-s3-zoom-math-panel-before-360.png
+3a509ae742cd1b336514a71cd215a70b  fl1-subnetting-ar-s3-before-1440.png
+9c1c684fde7298a6699121c85e2a1a13  fl1-subnetting-en-s3-before-1440.png

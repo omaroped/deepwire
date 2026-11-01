@@ -255,8 +255,18 @@ function StepMath({ labels }: { labels: SubnettingLabels }) {
             </Lbl>
           </motion.g>
         ))}
-        <motion.g initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.55, ...EASE }} style={{ transformOrigin: "640px 304px" }}>
-          <Check x={640} y={304} size={18} color={GREEN} />
+        <motion.g initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.55, ...EASE }} style={{ transformOrigin: "704px 304px" }}>
+          {/* the check rides clear RIGHT of the card (the scene-overlap-desktop
+              finding, owner w2b): at x=640 the EN «mathNote» box (313.4 u wide
+              at size 16/700 → right edge 636.7) poked 9.2u into the Check box
+              (r = 11·18/18 + 1.5 = 12.5 → left edge 627.5), 19.8u on y — the
+              ✓ sat on "returns". x=704 puts the box at 691.5..716.5: 54.8 u
+              clear of the EN label right edge, 11.5 u clear of the card's
+              right edge (680), clear of the strip band (ends 654); the AR
+              string (right edge 590.8) clears further. Never an ALLOWED
+              entry — the rejected geometry stays pinned in the gate's
+              red-before fixture. */}
+          <Check x={704} y={304} size={18} color={GREEN} />
         </motion.g>
       </motion.g>
 

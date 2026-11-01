@@ -91,8 +91,13 @@ ok("the broadcast-containment note rides the panel as prose", (STEPS.match(/MHin
    * and the row band (112..848) must never narrow back inside it. */
   const panelX = Number(STEPS.match(/rect x=\{(\d+)\} y=\{150\} width=\{(\d+)\} height=\{250\}/)[1]);
   const panelW = Number(STEPS.match(/rect x=\{\d+\} y=\{150\} width=\{(\d+)\} height=\{250\}/)[1]);
-  const rowX = Number(STEPS.match(/rect x=\{(\d+)\} y=\{l\.y - 24\} width=\{(\d+)\} height=\{48\}/)[1]);
-  const rowW = Number(STEPS.match(/rect x=\{\d+\} y=\{l\.y - 24\} width=\{(\d+)\} height=\{48\}/)[1]);
+  /* pin moved WITH the Law 10 fix (disclosed): the row rects grew to
+     y = l.y − 27, h 54 (w4's remedies) — the checked property (the band
+     spans ≥ 112..848 in x, the panel floor) is unchanged; the old
+     −24/48 literal cannot return. */
+  const rowBand = STEPS.match(/rect x=\{(\d+)\} y=\{l\.y - \d+\} width=\{(\d+)\} height=\{\d+\}/);
+  const rowX = Number(rowBand[1]);
+  const rowW = Number(rowBand[2]);
   ok("the s3 panel contains the measured EN mathNote row (panel 100..860 vs text 118..842)", panelX <= 100 && panelX + panelW >= 860, `panel ${panelX}..${panelX + panelW}`);
   ok("the s3 row band spans the panel floor (112..848)", rowX <= 112 && rowX + rowW >= 848, `band ${rowX}..${rowX + rowW}`);
   /* s2: the borrowed label must clear the mask-chip row (y-disjoint) */
@@ -186,14 +191,14 @@ ok("no mobile-steps line exceeds 160 chars (readable headers law; the desktop fi
 {
   const rows = [...STEPS.matchAll(/\{ y: (\d+), text: L\.(\w+), color: [A-Z_]+ \}/g)].map((m) => ({ y: Number(m[1]), key: m[2] }));
   const rect = STEPS.match(/rect x=\{112\} y=\{l\.y - (\d+)\} width=\{736\} height=\{(\d+)\}/);
-  const lbl = STEPS.match(/Lbl x=\{480\} y=\{l\.y ([+-]) (\d+)\} size=\{38\}/);
+  const lbl = STEPS.match(/Lbl x=\{480\} y=\{l\.y(?: ([+-]) (\d+))?\} size=\{38\}/);
   ok("Law 10: the s3 math literals parse (3 rows + rect + label)", rows.length === 3 && !!rect && !!lbl);
   if (rows.length === 3 && rect && lbl) {
     const TOL = 4; /* the scene-overlap CONTAIN tolerance */
     const ASC = 30, DESC = 13; /* the measured 38 u ink band */
     const rectDy = Number(rect[1]); /* rect top = l.y − rectDy */
     const rectH = Number(rect[2]);
-    const lblDy = lbl[1] === "-" ? -Number(lbl[2]) : Number(lbl[2]); /* label y = l.y + lblDy */
+    const lblDy = lbl[1] ? (lbl[1] === "-" ? -Number(lbl[2]) : Number(lbl[2])) : 0; /* label y = l.y + lblDy */
     const worst = { poke: 0, key: "", side: "" };
     for (const r of rows) {
       const lblY = r.y + lblDy;

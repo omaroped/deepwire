@@ -1,0 +1,1890 @@
+[
+ {
+  "id": "py-functions",
+  "w": 1440,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-modules",
+  "w": 1440,
+  "lang": "ar",
+  "step": 1,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-modules",
+  "w": 1440,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-modules",
+  "w": 1440,
+  "lang": "ar",
+  "step": 1,
+  "rule": "bind",
+  "detail": "caption names \".py\"/\"mytools.py\"/\"mytools\" — stage shows \"\""
+ },
+ {
+  "id": "py-exceptions",
+  "w": 1440,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-libraries",
+  "w": 1440,
+  "lang": "ar",
+  "step": 1,
+  "rule": "bind",
+  "detail": "caption names \"random\"/\"random.py\" — stage shows \"import requests · module\""
+ },
+ {
+  "id": "py-functions",
+  "w": 1440,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-modules",
+  "w": 1440,
+  "lang": "en",
+  "step": 1,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-modules",
+  "w": 1440,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-modules",
+  "w": 1440,
+  "lang": "en",
+  "step": 1,
+  "rule": "bind",
+  "detail": "caption names \"The\"/\"idea\"/\"Any\" — stage shows \"\""
+ },
+ {
+  "id": "py-exceptions",
+  "w": 1440,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "bind",
+  "detail": "caption names \"x\"/\"x\"/\"Python\" — stage shows \"\""
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "bind",
+  "detail": "caption names \"x\"/\"y\"/\"x\" — stage shows \"\""
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "bind",
+  "detail": "caption names \"int\"/\"1\"/\"2\" — stage shows \"\""
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "bind",
+  "detail": "caption names \"float\"/\"IEEE 754\"/\"0.1\" — stage shows \"\""
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-conditions",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-conditions",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-conditions",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-conditions",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-conditions",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-conditions",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-loops",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "active",
+  "detail": "3 rows, no highlight bar"
+ },
+ {
+  "id": "py-loops",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-loops",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-loops",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-loops",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-loops",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-functions",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-functions",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-functions",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-functions",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-functions",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-functions",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "bind",
+  "detail": "caption names \"append\"/\"pop\"/\"len 3\" — stage shows \"\""
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-dicts",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-dicts",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-dicts",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-dicts",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-dicts",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-dicts",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-dicts",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-dicts",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-sets",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-sets",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "active",
+  "detail": "3 rows, no highlight bar"
+ },
+ {
+  "id": "py-sets",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-sets",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-sets",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-sets",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-sets",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-sets",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "bind",
+  "detail": "caption names \"in\"/\"5 in my_set\"/\"True\" — stage shows \"\""
+ },
+ {
+  "id": "py-tuples",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-tuples",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-tuples",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-tuples",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-tuples",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-oop",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-oop",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-oop",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-oop",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-oop",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-oop",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-modules",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-modules",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-modules",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-modules",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-files",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-files",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-files",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-files",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "bind",
+  "detail": "caption names \"read()\"/\"readline()\"/\"readlines()\" — stage shows \"\\\"السطر الأول\\\" · [\\\"السطر الأول\\\", …]\""
+ },
+ {
+  "id": "py-files",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-files",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-files",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-files",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "bind",
+  "detail": "caption names \"UTF-8\"/\"cp1252\"/\"مرحبا\" — stage shows \"\""
+ },
+ {
+  "id": "py-exceptions",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-exceptions",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-exceptions",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-exceptions",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-exceptions",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-exceptions",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "bind",
+  "detail": "caption names \"try\"/\"else\"/\"except\" — stage shows \"n = int(input())\""
+ },
+ {
+  "id": "py-exceptions",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "active",
+  "detail": "3 rows, no highlight bar"
+ },
+ {
+  "id": "py-exceptions",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "bind",
+  "detail": "caption names \"random\"/\"random.py\" — stage shows \"\""
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "bind",
+  "detail": "caption names \"برنامجك\"/\"import\"/\"ModuleNotFoundError: No module named 'requests'\" — stage shows \"\""
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "bind",
+  "detail": "caption names \"The\"/\"idea\"/\"variable\" — stage shows \"\""
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-variables",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "bind",
+  "detail": "caption names \"The\"/\"idea\"/\"Here\" — stage shows \"\""
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "bind",
+  "detail": "caption names \"The\"/\"idea\"/\"The\" — stage shows \"\""
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "bind",
+  "detail": "caption names \"The\"/\"idea\"/\"The\" — stage shows \"\""
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-types",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-operators",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-conditions",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-conditions",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-conditions",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-conditions",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-conditions",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-conditions",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-loops",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "active",
+  "detail": "3 rows, no highlight bar"
+ },
+ {
+  "id": "py-loops",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-loops",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-loops",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-loops",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-loops",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "bind",
+  "detail": "caption names \"The\"/\"idea\"/\"continue\" — stage shows \"a\""
+ },
+ {
+  "id": "py-loops",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-functions",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-functions",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-functions",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-functions",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-functions",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-functions",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "bind",
+  "detail": "caption names \"The\"/\"idea\"/\"list\" — stage shows \"\""
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-dicts",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-dicts",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-dicts",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-dicts",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-dicts",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-dicts",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-dicts",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-dicts",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-sets",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-sets",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "active",
+  "detail": "3 rows, no highlight bar"
+ },
+ {
+  "id": "py-sets",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-sets",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-sets",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-sets",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-sets",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-sets",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "bind",
+  "detail": "caption names \"The\"/\"idea\"/\"The\" — stage shows \"\""
+ },
+ {
+  "id": "py-tuples",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-tuples",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-tuples",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-tuples",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-tuples",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-oop",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-oop",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-oop",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-oop",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-oop",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-oop",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-modules",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-modules",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-modules",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-modules",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-files",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-files",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-files",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-files",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "bind",
+  "detail": "caption names \"The\"/\"idea\"/\"Reading\" — stage shows \"\\\"السطر الأول\\\" · [\\\"السطر الأول\\\", …]\""
+ },
+ {
+  "id": "py-files",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-files",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-files",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-files",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "bind",
+  "detail": "caption names \"The\"/\"idea\"/\"file\" — stage shows \"\""
+ },
+ {
+  "id": "py-exceptions",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-exceptions",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-exceptions",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-exceptions",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-exceptions",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-exceptions",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "bind",
+  "detail": "caption names \"The\"/\"idea\"/\"After\" — stage shows \"n = int(input())\""
+ },
+ {
+  "id": "py-exceptions",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "active",
+  "detail": "3 rows, no highlight bar"
+ },
+ {
+  "id": "py-exceptions",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "bind",
+  "detail": "caption names \"The\"/\"idea\"/\"library\" — stage shows \"\""
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-libraries",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "bind",
+  "detail": "caption names \"The\"/\"idea\"/\"Beneath\" — stage shows \"\""
+ }
+]

@@ -309,7 +309,10 @@ export function MStepLease({ stepT = 0, labels: L }: { stepT?: number; labels: D
           fill={fillW > BAR.w / 2 + 2 ? GREEN : AMBER} opacity={0.85} className="dhcp-lease-fill"
         />
         <line x1={t1x} y1={BAR.y - 12} x2={t1x} y2={BAR.y + BAR.h + 12} stroke={AMBER} strokeWidth={2.2} strokeDasharray="5 5" />
-        <Lbl x={t1x} y={290} size={38} anchor="middle" fill={AMBER}>
+        {/* FL1 s5 addendum: the T1 label lifts 290 → 278 (the mirror of the
+            EN steps file's fix) — the Arabic descender box touched the
+            tick's top sample at 390/360. The tick keeps its full span. */}
+        <Lbl x={t1x} y={278} size={38} anchor="middle" fill={AMBER}>
           {L.t1Mark}
         </Lbl>
         <Lbl x={BAR.x + 26} y={396} size={38} anchor="start" fill="var(--ink-2)">

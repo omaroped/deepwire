@@ -318,7 +318,12 @@ function StepLease({ stepT, labels }: { stepT: number; labels: DhcpLabels }) {
       {/* the draining bar */}
       <rect x={BAR.x} y={BAR.y} width={BAR.w} height={BAR.h} rx={13} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.4} />
       <rect x={BAR.x} y={BAR.y} width={fillW} height={BAR.h} rx={13} fill={fillW > BAR.w / 2 + 2 ? GREEN : AMBER} opacity={0.85} className="dhcp-lease-fill" />
-      <line x1={t1x} y1={BAR.y - 10} x2={t1x} y2={BAR.y + BAR.h + 10} stroke={AMBER} strokeWidth={2} strokeDasharray="4 4" />
+      {/* FL1 s5 addendum: the T1 tick BREAKS behind the bar (the dns-s4
+          stroke-over-pill class — the bar is rx≈h/2, the probe's pill
+          class): two segments, 290→299 above and 327→336 below, the
+          marker still reads across the bar's midpoint. */}
+      <line x1={t1x} y1={BAR.y - 10} x2={t1x} y2={BAR.y - 1} stroke={AMBER} strokeWidth={2} strokeDasharray="4 4" />
+      <line x1={t1x} y1={BAR.y + BAR.h + 1} x2={t1x} y2={BAR.y + BAR.h + 10} stroke={AMBER} strokeWidth={2} strokeDasharray="4 4" />
       <Lbl x={t1x} y={BAR.y - 26} size={11.5} fill={AMBER}>
         {labels.t1Mark}
       </Lbl>

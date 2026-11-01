@@ -257,7 +257,15 @@ function StepSpeed({ labels }: { labels: TcpUdpLabels }) {
           )}
         </motion.g>
       ))}
-      <Lbl x={480} y={494} size={14} fill="var(--ink-2)">
+      {/* FL1 (ORDERS 08:18 side note / 09:18 polish note): the hint is
+          middle-anchored at x=480 and wide enough (EN 61 chars ≈ 415 u)
+          to reach into the DWG title plate's x-range (14..350) — at y=494
+          its descenders crossed the plate's top edge (496), live-measured
+          403 u² EN / 106 u² AR (scripts/w2c3-plate-probe.mjs). Lifted to
+          478: ~11 u clear of the plate, ~10 u clear of datagram 7's
+          caption above — both locales, no copy change. Pinned by the
+          tcp-udp-scene law's FL1 check. */}
+      <Lbl x={480} y={478} size={14} fill="var(--ink-2)">
         {labels.udpHint}
       </Lbl>
     </motion.g>

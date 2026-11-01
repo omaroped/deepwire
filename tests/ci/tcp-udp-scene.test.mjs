@@ -184,6 +184,31 @@ ok("no w3 scratch scripts on dev", !scripts.includes("tmp-w3"));
   }
 }
 
+/* ---------- FL1 (w2c3, ORDERS 08:18 side note + 09:18 polish note): the
+   desktop s4 hint must clear the DWG title plate ----------
+   The Director's 1440 EN finding: the s4 caption «UDP streams continuously…»
+   runs into the DWG NET-11 title plate at the bottom left. The plate is
+   chrome (BlueprintFrame in stage.tsx: rect x=14, y=tbY=h−44, 336×26 + the
+   dwg-title text) — outside the scene-overlap gates' step slices, so this
+   per-scene law pins the class here. The caption is middle-anchored at
+   x=480, so ANY caption wide enough (EN 61 chars ≈ 445 u) reaches into the
+   plate's x-range; the honest property is the VERTICAL clearance: the
+   caption's ink band must sit ABOVE the plate's top edge (with a ≥ 5 u
+   gap). BORN RED on the pre-fix tree (y=494 → band bottom 499 > 491). */
+{
+  const stageSrc = readFileSync(new URL("../../src/components/animations/stage.tsx", import.meta.url), "utf8");
+  const tbOff = Number(stageSrc.match(/const tbY = h - (\d+)/)[1]); /* the plate's top offset from the stage bottom */
+  const H = 540; /* the authored stage height */
+  const plateTop = H - tbOff;
+  const s4desktop = SCENE.slice(SCENE.indexOf("function StepSpeed"), SCENE.indexOf("function StepUseCases"));
+  const capY = Number(s4desktop.match(/<Lbl x=\{480\} y=\{(\d+)\} size=\{14\} fill="var\(--ink-2\)">/)[1]);
+  const DESC = 5; /* the size-14 descent (0.35 × size, the house band model) */
+  ok(
+    `FL1: the s4 hint's ink band clears the DWG plate (band bottom ${capY + DESC} ≤ plate top ${plateTop} − 5) — the ORDERS 08:18 finding`,
+    capY + DESC <= plateTop - 5,
+  );
+}
+
 /* ---------- verdict ---------- */
 const f = failures();
 console.log(f === 0 ? "tcp-udp-scene: PASS" : `tcp-udp-scene: ${f} FAILURES`);

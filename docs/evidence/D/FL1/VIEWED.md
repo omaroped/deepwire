@@ -227,3 +227,40 @@ bytes (conflict resolved to theirs, disclosed in the REPORTS entry).
   ratchet exactly.
 - polish/fl1-dns-s3-{en,ar}-1440-hint.png — the hint starts clear of the plate's box in both
   locales (the before state is visible in after-landed/fl1-dns-s3-*-1440.png, hint at 480).
+
+## AFTER frames — tcp-udp s4 × the DWG title plate (w2c3, ORDERS 08:18 side note + 09:18 polish note)
+
+The Director's finding, verified live before touching anything (scripts/w2c3-plate-probe.mjs,
+stage units via the svg CTM, production build): the s4 bottom hint «UDP streams continuously
+without waiting for acknowledgments» (middle-anchored x=480, EN 61 chars) reaches x≈272 — into
+the plate's x-range (14..350) — and at y=494 its rendered box (483.4..501.2) crossed the plate
+rect's top edge (496): overlap 403 u² EN / 106.1 u² AR (probe-before.txt; AR's caption is
+shorter but still grazes 332.6 < 350). The plate is chrome (BlueprintFrame, stage.tsx:
+rect x=14 y=540−44 336×26 + the dwg-title text) — outside the scene-overlap gates' step slices,
+which is why the gates stayed green while the pixels were wrong.
+
+- Fix: the hint lifts y 494 → 478 (one literal + a source comment; no copy change, no other
+  byte). After: caption box 467.4..485.2 vs plate top 496 — 0 u² BOTH locales (probe-after.txt);
+  ~11 u clear of the plate, ~10 u clear of datagram 7's caption above; the server lifeline ends
+  at 470 so nothing crosses it. Pinned by the FL1 check appended to tests/ci/tcp-udp-scene.test.mjs
+  — BORN RED on the pre-fix tree (law-red-plate.txt: "band bottom 499 ≤ plate top 496 − 5" fails,
+  exit 1) → GREEN after (law-green-plate.txt: "band bottom 483 ≤ 491", PASS; the law derives the
+  plate top from stage.tsx's own tbY constant, so the pin tracks the chrome).
+- Frames (8, docs/evidence/D/FL1/tcp-udp/plate/, MD5SUMS-plate.txt): before/ + after/ ×
+  {en,ar}-1440 × {full, platecrop}, shot from the production standalone build (the pre-fix tree
+  rebuilt via stash for the before round — disclosed), reduced-motion + fonts-ready + 2.5 s
+  settle, terms seed = the banner's own flat store shape (the wrapper shape summoned the consent
+  bar; discarded round, both sides re-shot clean).
+- Every frame read at 100 % against its step caption («سرعة UDP» / "UDP speed", 4/5 — the
+  narration "UDP never handshakes and never waits: datagrams stream one after another…"):
+  - before/en-full: the hint's first words «UDP streams co…» sit INSIDE the plate's rectangle,
+    the baseline inside the box — the defect exactly as the Director described it.
+  - before/ar-crop: the caption's tail «…إشعارات الاستلام (ACK)» rides the plate's right edge.
+  - after/en-full + after/ar-full: the scene matches its caption — datagrams 1,2,3,5,6,7 stream
+    client→server, datagram 4 lost (red dashed, ✗ «ضاعت — لا إعادة إرسال» / "Lost — and never
+    retried"), no ACK anywhere; the hint is WHOLE and clear above the plate, nothing touches it.
+  - after crops: ~11 u of daylight between the caption's descenders and the plate's top edge,
+    both locales.
+- Phone surfaces: not re-shot — the fix is one desktop-file literal; the phone composition
+  renders its own MStepSpeed whose hint rides MHint (the panel row, not stage-bottom geometry),
+  so the plate class cannot fire there; the 390/360 phone frames accepted at 08:18 stand.

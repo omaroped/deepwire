@@ -1,0 +1,65 @@
+✓ the scene switches to the phone composition below 640 px
+✓ the scene renders MTcpUdpStage when narrow
+✓ the barrel carries the DWG tag
+✓ five mobile steps exist
+✓ the steps author 23 sized text sites
+✓ text 0 is 52 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 1 is 40 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 2 is 40 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 3 is 38 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 4 is 38 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 5 is 38 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 6 is 40 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 7 is 38 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 8 is 38 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 9 is 38 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 10 is 38 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 11 is 38 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 12 is 38 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 13 is 38 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 14 is 38 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 15 is 38 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 16 is 38 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 17 is 38 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 18 is 38 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 19 is 40 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 20 is 40 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 21 is 38 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ text 22 is 40 u ≥ 34 u (≥ 12.3 px rendered at 360; most ≥ 38 u)
+✓ the chip "SYN seq=1000" keeps its real fields
+✓ the chip "SYN-ACK seq=2000 ack=1001" keeps its real fields
+✓ the chip "ACK ack=2001" keeps its real fields
+✓ the lost datagram is row 3 (index 2)
+✓ the lost row stops short of the server lifeline
+✓ no Arabic literals in the tsx (prose comes from the labels module)
+✓ no w3 scratch scripts on dev
+✓ selftest: the sampler fires on the synthetic dns strike
+✓ selftest: the sampler stays silent on the gapped fix
+✓ s2: the three handshake chips are authored (3)
+✓ s2: the three packet arrows are authored (3)
+✓ s2: "SYN seq=1000" rides its arrow (4 sample(s) in the pill box)
+✓ s2: "SYN seq=1000" arrow paints BEHIND the pill (line 1117 < chip 1320)
+✓ s2: "SYN-ACK seq=2000 ack=1001" rides its arrow (6 sample(s) in the pill box)
+✓ s2: "SYN-ACK seq=2000 ack=1001" arrow paints BEHIND the pill (line 1489 < chip 1690)
+✓ s2: "ACK ack=2001" rides its arrow (5 sample(s) in the pill box)
+✓ s2: "ACK ack=2001" arrow paints BEHIND the pill (line 1819 < chip 2024)
+✓ s2: the lifelines stay clear of "SYN seq=1000" (+2 u — 0 sample(s) inside)
+✓ s2: the lifelines stay clear of "SYN-ACK seq=2000 ack=1001" (+2 u — 0 sample(s) inside)
+✓ s2: the lifelines stay clear of "ACK ack=2001" (+2 u — 0 sample(s) inside)
+✓ s3: the three seq pills are authored (3)
+✓ s3: the three packet lines are authored (3)
+✓ s3: "seq=1000 ✓" rides its line (5 sample(s) in the pill box)
+✓ s3: "seq=1000 ✓" line paints BEHIND the pill (line 1036 < chip 1118)
+✓ s3: "seq=2000 ✗" rides its line (5 sample(s) in the pill box)
+✓ s3: "seq=2000 ✗" line paints BEHIND the pill (line 1291 < chip 1801)
+✓ s3: "seq=2000 ⟳" rides its line (5 sample(s) in the pill box)
+✓ s3: "seq=2000 ⟳" line paints BEHIND the pill (line 2599 < chip 2681)
+✓ s3: the lost line stays clear of the delivered pill (+2 u — 0)
+✓ s3: the lost line stays clear of the retransmit pill (+2 u — 0)
+✓ s4: the row block is authored (2 lifelines, server broken = 3 segments + 1 row template = 4 <line literals)
+✓ s4: the row line paints BEHIND the row label (line 1632 < label 2346)
+✓ s4: the five row y's are authored
+✓ s1: exactly one line template (the TCP icon's chain ticks — [0,1,2,3] map, no chip surface)
+✓ s5: no lines authored (stacked use-case rows)
+✗ FL1: the s4 hint's ink band clears the DWG plate (band bottom 499 ≤ plate top 496 − 5) — the ORDERS 08:18 finding — got false, want true
+tcp-udp-scene: 1 FAILURES

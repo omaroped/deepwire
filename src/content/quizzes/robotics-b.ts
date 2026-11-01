@@ -3,7 +3,11 @@
    (rb-localization, rb-cognition, rb-middleware, rb-distributed,
    rb-transparency, rb-scaling, rb-architectures).
    5 questions each: 3 mcq + 1 ordering + 1 matching, bilingual,
-   teaching explanations.
+   teaching explanations. FL29 (w8b, §8 "≥2 read-the-picture"): the
+   rb-localization mcq q1/q2 are picture questions pinned to real
+   frames (docs/evidence/D/FL29/guided/) — the platform cap is
+   2–3 mcq per bank, so picture questions REPLACE plain ones, the
+   rb-slam served-bank pattern.
    ============================================================ */
 
 import type { QuizQuestion } from "@/lib/quiz/types";
@@ -12,12 +16,16 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
   /* ---------------- rb-localization ---------------- */
   "rb-localization": [
     {
+      /* q1 — «اقرأ الصورة» (FL29 §8 GAP-1): pinned to the s3 still in
+         docs/evidence/D/FL29/guided/rb-localization-s3-{ar,en}-1440.png —
+         dashed range rays leave the robot toward the numbered beacons,
+         most ticks faded, a few glow heavy. */
       id: "rb-localization-q1",
       conceptId: "rb-localization",
       type: "mcq",
       prompt: {
-        ar: "في اللقطة المجمّدة للخطوة 3 (الرصد): لماذا خفت معظم الجسيمات وثقل عدد قليل منها؟",
-        en: "In the frozen frame of step 3 (sensing): why did most particles fade while a few grew heavy?",
+        ar: "«اقرأ الصورة»: لقطة مجمدة من الخطوة 3 (الرصد) — شعاعات متقطعة تمدّها يد الروبوت نحو المعلّمات المرقّمة، ومعظم الجسيمات خافتة وعدد قليل منها ثقيل ومضيء. لماذا خفت معظمها وثقل ذلك القليل؟",
+        en: "«Read the picture»: a frozen frame from step 3 (sensing) — dashed rays reach from the robot's hand to the numbered landmarks, most particles have faded and a few stand heavy and glowing. Why did most fade while that few grew heavy?",
       },
       options: {
         ar: [
@@ -54,12 +62,17 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
       },
     },
     {
+      /* q2 — «اقرأ الصورة» (FL29 §8 GAP-1): pinned to the s4 still in
+         docs/evidence/D/FL29/guided/rb-localization-s4-en-1440.png —
+         empty room, dense cluster under the dashed violet BeliefEllipse
+         at the robot, chip "error 12 cm · 60% within 28 cm" /
+         «الخطأ ١٢ سم · ٦٠٪ ضمن ٢٨ سم». */
       id: "rb-localization-q2",
       conceptId: "rb-localization",
       type: "mcq",
       prompt: {
-        ar: "في الخطوة 4 (إعادة الاشتقاق): ماذا يفعل الحلّال بالجسيمات الخافتة؟",
-        en: "In step 4 (resampling): what does the solver do to the faint particles?",
+        ar: "«اقرأ الصورة»: لقطة مجمدة من الخطوة 4 (إعادة الاشتقاق): معظم الغرفة خاوية، وحول الروبوت عنقود كثيف تحتقطه هالة بيضاوية بنفسجية متقطعة، وتحتها شارة «الخطأ ١٢ سم · ٦٠٪ ضمن ٢٨ سم». ماذا حدث بين هذه اللقطة ولقطة الخطوة 2 المنشرة؟",
+        en: "«Read the picture»: a frozen frame from step 4 (resampling): most of the room is empty, a dense cluster hugs the robot under a dashed violet ellipse, and the chip reads «error 12 cm · 60% within 28 cm». What happened between this frame and the spread one of step 2?",
       },
       options: {
         ar: [
@@ -91,8 +104,8 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       correctIndex: 0,
       explanation: {
-        ar: "إعادة الاشتقاق تحذف الخافت وتكرّر الثقيل: يبقى العدد 200 لكن النسخ تتكدس حول الأرجح. الأوزان لا تُعاد تأهيلها، ولا إعادة انتشار عشوائي — ذلك عمل الخطف — ولا أرشيف: الخفيف انتهى دوره ومعرفته كلها جاءت من الرصد.",
-        en: "Resampling drops the faint and duplicates the heavy: the count stays 200 but copies crowd the likeliest. Weights are never rehabilitated, no random re-spread — that is the kidnap's job — and no archive: the knowledge came from sensing.",
+        ar: "من لقطة الانتشار إلى لقطة التقارب: الرصد وزن الجسيمات بمطابقة مسافات المعلمات، ثم إعادة الاشتقاق حذفت الخافت ونسخت الثقيل — يبقى العدد 200 لكن النسخ تتكدس حول الأرجح تحت القطع الناقص. لا إعادة انتشار عشوائي — ذلك عمل الخطف.",
+        en: "Sensing weighted the particles by matching landmark ranges; resampling dropped the faint and copied the heavy — the count stays 200 but copies crowd the likeliest under the ellipse. Random re-spread is the kidnap's job, not resampling's.",
       },
     },
     {

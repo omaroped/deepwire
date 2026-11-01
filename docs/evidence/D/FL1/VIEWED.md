@@ -109,3 +109,19 @@ its step's caption, every frame probed with the law's own detector.
   SVG scope). The 390 frames show the whole composition.
 - Detector verdict: 0 finding rows on all 18 frames (per-frame probe with
   the law's probe source).
+
+## AFTER frames — dns s4 (w2c2, same order)
+
+6 after frames: `dns/after/fl1-dns-s4-{ar,en}-{1440,390,360}.png` (?step=4),
+same context + settle guard, every frame opened at 100 % against the s4
+caption («البطاقة على المسرح مكتوبة حرفيًا: example.com → 93.184.216.34» /
+"the card on stage reads literally: example.com → 93.184.216.34"):
+
+- Desktop (1440, AR+EN): the e4a0c030 fix holds — the dashed return stroke
+  BREAKS behind the «93.184.216.34» pill (visible gap edges, no dashes
+  inside the pill), the A-record card text is whole, the query stroke and
+  its «example.com ?» pill clear, the bottom hint clear of the frame tick.
+- Phone (390/360, AR+EN): the record card's 58 u row rhythm holds — the two
+  rows' glyph boxes clear each other at 360 (the e4a0c030 phone fix), the
+  return stroke breaks behind the pill, every label whole.
+- Detector verdict: 0 finding rows on all 6 frames.

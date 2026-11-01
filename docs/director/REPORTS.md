@@ -3,6 +3,15 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+### 2320Z w1i — D15-line fix round 4/15: py-types phone shows its running line + real variables (census 20 → 0)
+
+- FINISH-LINE line 20 lane (claim D15-codeline-w1b.md): py-types, second of the 13 phone-only concepts (born RED 20/20 — every 390 state, line + vars; desktop already green from w2's adoption).
+- Phone (py-types-scene-mobile.tsx 298 + NEW py-types-scene-mobile-parts.tsx 151, W6-P6.1 barrel: primitives + step 3): every step runs the SHARED PyCodePanel (bar on the running statement) + the SHARED PyVarsTable (size 16, titleSize 16) inside the at-rest crop — panel top-left, table beside it, geometry compressed beneath (s1 tags/cards y148→218, s2 pads y196→226, s4 strip y146→182; s5 keeps its y180 stack, the MCode band retires). s3's 19-digit value outruns a 128 u side table → its table is FULL-width under the 1-row panel, whole truth visible at rest. MCard prose/readouts preserved below the crop (disclosed debt, never a shrink); desktop untouched.
+- Law: PY_CODE_LINE_ONLY=py-types born RED 20/20 (before/rows-red.json) → GREEN 0 on the final build (exit 0). py-types-scene-phone law EXTENDED to the parts file (same ≥16 u / bounds / budget checks; chip check now states "no chips in this file" instead of failing on an empty set — a guard, not a loosening); typecheck 0, lint 0 errors (warnings pre-existing in py-variables/d19 files, not mine), py-code-panel/py-step-panel/py-types-loop/hidden-concepts green; file-size offenders identical to baseline (15 before = 15 after, none mine). NOT wired into test:ci (unwired until all 15 green, per the claim).
+- Evidence: docs/evidence/D/D15-line/py-types/ (before 10 + after 20 PNGs, rows-red.json, MD5SUMS.txt, VIEWED.md — 12 frames opened personally; desktop byte-stable spot-checked at 1440).
+- Next: py-variables (round 5/13, before-frames already banked from this run), one commit each, then the green wire + py-code-census retirement.
+
+
 ## 2026-11-01T2355Z — w6d: line 77 started — the progress-bar answer is now a GATE: tests/ci/rtl-progress-stepper.test.mjs (L77-A born-paused semantics pin + L77-B desktop chrome), wired at the test:ci tail, birth run PASS 352/352
 
 - **L77-A** (the 22:57 answer, pinned): AR 390, ?step=2 deep link, EVERY phone-visible concept (44): step-1 segment RIGHTMOST + EXACTLY ONE fill ≥ 0.5 px + that fill anchors its RIGHT edge + the filled segment is the FIRST (step 1) — i.e. the only filled segment at 2/5 is the completed step 1, never the current step (born-paused stepT=0; PlayerBar fill rule). 176 rows green.

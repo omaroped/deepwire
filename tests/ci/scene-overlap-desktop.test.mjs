@@ -21,10 +21,15 @@
  *   commit lands: the listing below is the single source of truth for
  *   the current defect set, each line carrying its owner.
  *
- * RED-FIRST PROOF (R7): the w3b finding fires LIVE in the main run
- * below (EN+AR, exact rects) — the selftests pin it (and its causality:
- * moving the Check makes the firing vanish, so the red is the authored
- * geometry, not a model artifact) so it cannot rot into silence.
+ * RED-FIRST PROOF (R7): every line still live in the main run below is
+ * pinned by a selftest (exact rects). The three w3b findings are FIXED
+ * (15d5d952 the StepRules verdict check 640 → 750 — ORDERS 04:20 item 3;
+ * 5061a4bb the s4 threshold label 480 → 452 + the nat s5 cloud
+ * y 240 → 296 — ORDERS 04:28 item 3): their live pins died with the
+ * fixes and the red-before proof now lives in FIXTURE selftests that
+ * patch the DOCUMENTED rejected geometry back onto the live source and
+ * MUST fire it, while the live scene holds zero (the vpn lifecycle).
+ * A retired pin that can no longer fire is silence, not proof.
  *
  * MACHINERY shape (all opts-scoped; the phone gate's behavior is
  * unchanged — verified: its census is byte-identical this commit):
@@ -225,39 +230,68 @@ if (process.env.SCENE_OVERLAP_DESKTOP_VERBOSE) {
 }
 
 /* ---------- selftests: the red cannot rot into silence (R7) ---------- */
-/* 1. LIVE pins — every defect in the listing above is asserted to EXIST
- * with its exact rects, per locale. If an owner's fix lands, the main
- * listing drops the line AND these live pins fail loudly until the pin
- * is retired with the fix commit (the same lifecycle as the phone
+/* 1. LIVE pins — every defect still in the listing above is asserted to
+ * EXIST with its exact rects, per locale. If an owner's fix lands, the
+ * main listing drops the line AND these live pins fail loudly until the
+ * pin is retired with the fix commit (the same lifecycle as the phone
  * gate's green-after selftests, inverted for a born-red gate). */
 {
-  const fw = reports.find((r) => r.slug === "firewall");
-  const fire = (loc) => fw.findings.find((fd) => fd.step === "StepRules" && fd.locale === loc && fd.text === "L:firstMatch" && fd.target === "Check@640,268");
-  ok(`selftest (live pin): the w3b finding fires EN — firewall StepRules «the first match decides» × Check@640,268 (${fire("en")?.overlapX ?? "?"}×${fire("en")?.overlapY ?? "?"}u — the ORDERS 02:40 PNG)`, fire("en") != null);
-  ok(`selftest (live pin): the w3b finding fires AR — «أول تطابق يحسم» × Check@640,268 (owner w3b, fix red→green)`, fire("ar") != null);
-  ok(`selftest (live pin): firewall StepStateful EN «stoppedAtThreshold» × Cross@546,428 (owner w3b)`, fw.findings.some((fd) => fd.step === "StepStateful" && fd.locale === "en" && fd.text === "L:stoppedAtThreshold" && fd.target === "Cross@546,428"));
   const hh = reports.find((r) => r.slug === "http-https");
   ok(`selftest (live pin): http-https StepMethods hint × Device:server@480,120 EN+AR (owner w4)`, hh.findings.filter((fd) => fd.step === "StepMethods" && fd.text === "L:methodsHint" && fd.target === "Device:server@480,120").length === 2);
-  const nt = reports.find((r) => r.slug === "nat");
-  ok(`selftest (live pin): nat StepWalls «unsolicited» × Device:cloud@820,240 EN+AR (owner w3b-heir)`, nt.findings.filter((fd) => fd.step === "StepWalls" && fd.text === "L:unsolicited" && fd.target === "Device:cloud@820,240").length === 2);
   const sb = reports.find((r) => r.slug === "subnetting");
   ok(`selftest (live pin): subnetting StepMath EN «mathNote» × Check@640,304 (owner w2b)`, sb.findings.some((fd) => fd.step === "StepMath" && fd.locale === "en" && fd.text === "L:mathNote" && fd.target === "Check@640,304"));
   const tl = reports.find((r) => r.slug === "tls");
   ok(`selftest (live pin): tls StepCert EN «identityConfirmed» × Check@445,436 (owner w4)`, tl.findings.some((fd) => fd.step === "StepCert" && fd.locale === "en" && fd.text === "L:identityConfirmed" && fd.target === "Check@445,436"));
 
-  /* 2. CAUSALITY — moving the w3b Check clears StepRules completely: the
-   * red is the authored geometry, not a model artifact. */
+  /* 2. RED-BEFORE FIXTURES — the three w3b findings are FIXED on dev
+   * (15d5d952 the StepRules verdict check 640 → 750, ORDERS 04:20 item 3;
+   * 5061a4bb the s4 threshold label 480 → 452 + the nat s5 cloud
+   * y 240 → 296, ORDERS 04:28 item 3). Their live pins died with the
+   * fixes; the red-before proof does not: each fixture patches the
+   * DOCUMENTED rejected geometry back onto the live source and the
+   * detector MUST fire it (exact rects), while the LIVE scene holds
+   * zero (green-after). */
+  const fw = reports.find((r) => r.slug === "firewall");
   const fwSrc = fs.readFileSync(path.join(NET, "firewall-scene.tsx"), "utf8");
-  const patched = fwSrc.replace(
-    "<Check x={640} y={268} size={17} color={GREEN} />",
-    "<Check x={760} y={268} size={17} color={GREEN} />",
-  );
-  ok(`selftest (fixture): the causality patch applied (Check 640 → 760, clear of the label and of everything else on the row)`, patched !== fwSrc && patched.includes("<Check x={760} y={268}"));
   const fwLabels = (await import(path.join(NET, "firewall-labels.ts"))).FIREWALL_SCENE_LABELS;
-  const fwFixed = extractScene("firewall", patched.replace(/\blabels\./g, "L."), fwLabels, {
+  const fwRun = (src) => extractScene("firewall", src.replace(/\blabels\./g, "L."), fwLabels, {
     strict: true, stepRe: STEP_RE, stepFilter: isStepName, locals: DESKTOP_LOCALS.firewall,
   });
-  ok(`selftest (causality): the moved Check leaves StepRules with ZERO findings in both locales — the live firing is the authored geometry`, fwFixed.findings.filter((fd) => fd.step === "StepRules").length === 0);
+  /* (a) StepRules: the rejected ORDERS 02:40 PNG geometry is Check@640,268. */
+  const fwStaleSrc = fwSrc.replace(
+    "<Check x={750} y={268} size={17} color={GREEN} />",
+    "<Check x={640} y={268} size={17} color={GREEN} />",
+  );
+  ok(`selftest (fixture): the rejected-geometry patch applied (Check 750 → 640 — the ORDERS 02:40 PNG)`, fwStaleSrc !== fwSrc && fwStaleSrc.includes("<Check x={640} y={268}"));
+  const fwStale = fwRun(fwStaleSrc);
+  ok(`selftest (red-before): the w3b StepRules finding fires EN on the rejected geometry — «the first match decides» × Check@640,268`, fwStale.findings.some((fd) => fd.step === "StepRules" && fd.locale === "en" && fd.text === "L:firstMatch" && fd.target === "Check@640,268"));
+  ok(`selftest (red-before): fires AR too — «أول تطابق يحسم» × Check@640,268`, fwStale.findings.some((fd) => fd.step === "StepRules" && fd.locale === "ar" && fd.text === "L:firstMatch" && fd.target === "Check@640,268"));
+  ok(`selftest (green-after): the live firewall StepRules holds ZERO findings in both locales (w3b 15d5d952 holds)`, ["en", "ar"].every((loc) => !fw.findings.some((fd) => fd.step === "StepRules" && fd.locale === loc)));
+  /* (b) StepStateful: the rejected geometry rides the threshold label
+   * ONTO the cross (Lbl@480 — the 5061a4bb before). */
+  const fw2StaleSrc = fwSrc.replace(
+    "<Lbl x={452} y={428} size={12} fill={DANGER}>",
+    "<Lbl x={480} y={428} size={12} fill={DANGER}>",
+  );
+  ok(`selftest (fixture): the threshold-label patch applied (Lbl 452 → 480 — the 5061a4bb rejected geometry)`, fw2StaleSrc !== fwSrc && fw2StaleSrc.includes("<Lbl x={480} y={428}"));
+  const fw2Stale = fwRun(fw2StaleSrc);
+  ok(`selftest (red-before): firewall StepStateful EN «stoppedAtThreshold» × Cross@546,428 fires on the rejected geometry`, fw2Stale.findings.some((fd) => fd.step === "StepStateful" && fd.locale === "en" && fd.text === "L:stoppedAtThreshold" && fd.target === "Cross@546,428"));
+  ok(`selftest (green-after): the live StepStateful holds zero «stoppedAtThreshold» findings in both locales (5061a4bb holds)`, ["en", "ar"].every((loc) => !fw.findings.some((fd) => fd.step === "StepStateful" && fd.locale === loc && fd.text === "L:stoppedAtThreshold")));
+  /* (c) nat StepWalls: the rejected geometry hides the cloud BEHIND the
+   * packet card (y=240 — the 5061a4bb before). */
+  const nt = reports.find((r) => r.slug === "nat");
+  const ntSrc = fs.readFileSync(path.join(NET, "nat-scene.tsx"), "utf8");
+  const ntStaleSrc = ntSrc.replace(
+    '<Device x={820} y={296} kind="cloud" color="var(--ink-2)" scale={1.2} />',
+    '<Device x={820} y={240} kind="cloud" color="var(--ink-2)" scale={1.2} />',
+  );
+  ok(`selftest (fixture): the cloud patch applied (y 296 → 240 — the 5061a4bb rejected geometry)`, ntStaleSrc !== ntSrc && ntStaleSrc.includes("Device x={820} y={240}"));
+  const ntLabels = (await import(path.join(NET, "nat-labels.ts"))).NAT_SCENE_LABELS;
+  const ntStale = extractScene("nat", ntStaleSrc.replace(/\blabels\./g, "L."), ntLabels, {
+    strict: true, stepRe: STEP_RE, stepFilter: isStepName, locals: DESKTOP_LOCALS.nat ?? {},
+  });
+  ok(`selftest (red-before): nat StepWalls «unsolicited» × Device:cloud@820,240 fires EN+AR on the rejected geometry`, ntStale.findings.filter((fd) => fd.step === "StepWalls" && fd.text === "L:unsolicited" && fd.target === "Device:cloud@820,240").length === 2);
+  ok(`selftest (green-after): the live nat StepWalls holds zero «unsolicited» findings in both locales (5061a4bb holds)`, ["en", "ar"].every((loc) => !nt.findings.some((fd) => fd.step === "StepWalls" && fd.locale === loc && fd.text === "L:unsolicited")));
 
   /* 3. PRECISION — the three EN-only firings stay SILENT in AR: the
    * shorter AR strings clear their glyphs; an AR firing would be a

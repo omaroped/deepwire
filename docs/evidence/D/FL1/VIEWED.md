@@ -216,3 +216,14 @@ bytes (conflict resolved to theirs, disclosed in the REPORTS entry).
 - MD5SUMS-after-landed.txt.
 - Verification on the landed tree (the law's probe source + thresholds verbatim): dns s2/s3/s4
   × 1440/390/360 × ar+en = 0 rows (18 pages). The defect stays dead on dev.
+
+### dns s3 bottom hint × DWG plate — the Director's 08:58 polish (w3b)
+
+- The plate's authored box is [14..350]×[496..522] (stage.tsx BlueprintFrame: x 14, y h−44,
+  336×26). The s3 rootHint at (480,506) middle-anchored put the EN box's left edge at ~317 —
+  33 u inside the plate (the AR box started at 359, grazing the edge).
+- Fix: the hint slides right 480→530 (the y=506 tick clearance kept — bottom 514 < the tick's
+  521.9): EN box [367..694], AR box [408..652] — both clear of the plate, dns-scene at the 219
+  ratchet exactly.
+- polish/fl1-dns-s3-{en,ar}-1440-hint.png — the hint starts clear of the plate's box in both
+  locales (the before state is visible in after-landed/fl1-dns-s3-*-1440.png, hint at 480).

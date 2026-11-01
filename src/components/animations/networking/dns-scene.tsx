@@ -144,8 +144,8 @@ function StepRoot({ labels }: { labels: DNSLabels }) {
         <MixedLbl x={680} y={236} size={14} fill="var(--net-violet)" anchor="middle" text={labels.referral} />
       </motion.g>
       <Note x={140} y={140} w={280} title={labels.rootNote} lines={[labels.rootNoteText]} color="var(--net-amber)" />
-      {/* FL1: the hint lifts clear of the frame's bottom centre tick (480, 522..534). */}
-      <Lbl x={480} y={506} size={15} fill="var(--ink-2)">{labels.rootHint}</Lbl>
+      {/* FL1: clear of the bottom centre tick; polish (ORDERS 08:58): 480→530 — the EN box sat 33 u inside the DWG plate [14..350]×[496..522], both locales clear now, tick clearance kept. */}
+      <Lbl x={530} y={506} size={15} fill="var(--ink-2)">{labels.rootHint}</Lbl>
     </motion.g>
   );
 }

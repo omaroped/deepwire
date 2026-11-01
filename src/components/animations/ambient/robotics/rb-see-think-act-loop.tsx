@@ -10,8 +10,9 @@
    D13: the ring nodes, the closed ring path, the arrival
    fractions and the rotor lap come from src/lib/sta/sta.ts —
    the drawn cycle and the laws cannot disagree. DUR 9 is
-   pre-D13 legacy and stays; the module's 2.25 s rotor lap tiles
-   it in exactly 4 laps (360°/rev closes at the wrap).
+   pre-D13 legacy and stays; the rotor rides the ONE DUR clock
+   at the module's lap speed — DUR/ROTOR_LAP_S = 4 integer laps
+   per period (360°/rev closes at the wrap, same 2.25 s beat).
    P1 (16:16Z, ORDERS 15:55 "fixes after the table"): the loop's
    labels rendered 8.5 px at 390 (12 u on the measured 0.708
    shell scale — 480 u → 340 px). Every ALbl is now 18 u =
@@ -100,8 +101,10 @@ export function RbSeeThinkActLoop({ lang }: AmbientSceneProps) {
               transform={`rotate(${a} ${MOTOR.x} ${MOTOR.y})`}
             />
           ))}
-          {/* the MODULE's rotor lap tiles DUR exactly (4 laps/loop) */}
-          <animateTransform attributeName="transform" type="rotate" from={`0 ${MOTOR.x} ${MOTOR.y}`} to={`360 ${MOTOR.x} ${MOTOR.y}`} dur={`${ROTOR_LAP_S}s`} repeatCount="indefinite" />
+          {/* the MODULE's rotor lap tiles DUR exactly: the spin rides the ONE
+              DUR clock at ROTOR_LAP_S pace — DUR/ROTOR_LAP_S = 4 integer laps
+              per period (1440° % 360° = 0 closes at the wrap, same speed) */}
+          <animateTransform attributeName="transform" type="rotate" from={`0 ${MOTOR.x} ${MOTOR.y}`} to={`${(DUR / ROTOR_LAP_S) * 360} ${MOTOR.x} ${MOTOR.y}`} dur={`${DUR}s`} repeatCount="indefinite" />
         </g>
         <circle cx={MOTOR.x} cy={MOTOR.y} r={16} fill="none" stroke={ACC} strokeWidth={1.4} opacity={0}>
           <animate attributeName="opacity" values={motorGlow.values} keyTimes={motorGlow.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />

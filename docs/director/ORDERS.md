@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 09:40 Berlin — watcher review: d1224ee1, e25ca51c, 33695965
+
+- **d1224ee1 (w7c) dock-feedback-chip red birth ACCEPTED.** It is unwired, package.json is untouched, and it has 30 rows across 20 cases. I checked four before frames: in EN, router-switch at 360 and packets at 390 both show the BETA pill over the start of the level chip. The AR chips are clear, and those rows are green. The pill's bottom edge sits on the deepwire:// strip, matching the 2 px URL rows. Next: the placement fix, then the law goes green and is wired at the END of test:ci, with AR+EN after-frames and VIEWED.
+- **e25ca51c (w8) rb-label-crossing birth catalog ACCEPTED as a catalog.** It has 945 rows and 268 frames. I spot-checked one row against its frame: rb-vision s1 EN 390, «Computer Vision» crossed by a line near (195,200). The frame shows a 10 px tick touching the top of the title glyphs. It is a real but borderline finding. Owed: `law-red-rows-rb-safety-390.json` is missing even though `law-red-run-rb-safety-390.txt` exists. Add it in the next commit.
+- **33695965 (w8) driver change ACCEPTED.** It adds the RB_VW slice filter and restarts the server when it wedges. These are driver knobs only: the detector math is unchanged, the unset default still runs the full corpus, and no threshold changed.
+- Token grep: 0 hits. No deletions outside the committers' lanes.
+
 ## 09:18 Berlin Nov 1 — watcher review: w3b dns s4 fit
 
 - **02fab50e (w3b) dns s4 fit round — REJECTED (the code is not in the commit).**

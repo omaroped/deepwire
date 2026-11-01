@@ -177,6 +177,110 @@ ok("the name step keeps the why prose", STEPS.includes("L.whyText") && STEPS.inc
 const scripts = readdirSync(new URL("../../scripts/", import.meta.url)).join(",");
 ok("no w3 scratch scripts on dev", !scripts.includes("tmp-w3"));
 
+/* ---------- the shared gate's text metrics (used by Law 9) — verbatim
+   from scene-overlap.test.mjs (ADV400/ADV700/ARADV measured off the
+   shipped woff2 via scripts/team/font-calibration.mjs; re-run it and
+   copy here after any font change) ---------- */
+{
+  var ARre = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  var DIACRITICS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+  var ADV400 = { "0":0.6,"1":0.6,"2":0.6,"3":0.6,"4":0.6,"5":0.6,"6":0.6,"7":0.6,"8":0.6,"9":0.6,a:0.53,b:0.58,c:0.5,d:0.58,e:0.55,f:0.32,g:0.53,h:0.57,i:0.25,j:0.25,k:0.53,l:0.27,m:0.87,n:0.57,o:0.56,p:0.58,q:0.58,r:0.37,s:0.49,t:0.35,u:0.57,v:0.49,w:0.77,x:0.51,y:0.5,z:0.46,A:0.64,B:0.65,C:0.62,D:0.67,E:0.58,F:0.56,G:0.7,H:0.71,I:0.4,J:0.51,K:0.63,L:0.5,M:0.81,N:0.71,O:0.71,P:0.61,Q:0.71,R:0.64,S:0.58,T:0.57,U:0.68,V:0.61,W:0.89,X:0.61,Y:0.59,Z:0.58," ":0.24,".":0.27,",":0.27,":":0.29,";":0.29,"·":0.33,"!":0.28,"?":0.48,"'":0.24,"’":0.27,"(":0.34,")":0.34,"[":0.32,"]":0.32,"/":0.38,"+":0.6,"-":0.4,"=":0.6,"×":0.6,"→":1,"…":0.8,"«":0.51,"»":0.51,"—":0.78,"–":0.59,"≥":0.549,"≈":0.549,"↔":1,"←":1,"−":0.6,"é":0.55,"✓":0.84,"✗":0.84,"⟳":0.84,"✕":0.84,"÷":0.6,"؟":0.48,"،":0.27,"؛":0.27,"*":0.45,"#":0.55,"&":0.6,"§":0.55,"^":0.55,"_":0.5,"⁦":0,"⁩":0 };
+  var ADV700 = { "0":0.6,"1":0.6,"2":0.6,"3":0.6,"4":0.6,"5":0.6,"6":0.6,"7":0.6,"8":0.6,"9":0.6,a:0.57,b:0.61,c:0.52,d:0.61,e:0.56,f:0.36,g:0.55,h:0.6,i:0.29,j:0.29,k:0.58,l:0.3,m:0.89,n:0.6,o:0.56,p:0.61,q:0.61,r:0.4,s:0.5,t:0.38,u:0.6,v:0.54,w:0.84,x:0.56,y:0.53,z:0.52,A:0.69,B:0.67,C:0.65,D:0.7,E:0.61,F:0.59,G:0.72,H:0.72,I:0.43,J:0.56,K:0.7,L:0.53,M:0.82,N:0.72,O:0.71,P:0.66,Q:0.71,R:0.67,S:0.62,T:0.58,U:0.69,V:0.65,W:0.97,X:0.67,Y:0.65,Z:0.61," ":0.24,".":0.31,",":0.31,":":0.33,";":0.33,"·":0.36,"!":0.32,"?":0.5,"'":0.27,"’":0.3,"(":0.34,")":0.34,"[":0.33,"]":0.33,"/":0.46,"+":0.6,"-":0.4,"=":0.6,"×":0.6,"→":1,"…":0.9,"«":0.56,"»":0.56,"—":0.78,"–":0.59,"≥":0.549,"≈":0.549,"↔":1,"←":1,"−":0.6,"é":0.55,"✓":0.84,"✗":0.84,"⟳":0.84,"✕":0.84,"÷":0.6,"؟":0.48,"،":0.27,"؛":0.27,"*":0.45,"#":0.55,"&":0.6,"§":0.55,"^":0.55,"_":0.5,"⁦":0,"⁩":0 };
+  var ARADV = { "ا":0.22,"ب":0.84,"ت":0.84,"ث":0.84,"ج":0.59,"ح":0.59,"خ":0.59,"د":0.47,"ذ":0.47,"ر":0.27,"ز":0.27,"س":1.13,"ش":1.13,"ص":1.25,"ض":1.25,"ط":0.78,"ظ":0.78,"ع":0.6,"غ":0.6,"ف":0.9,"ق":0.72,"ك":0.75,"ل":0.66,"م":0.56,"ن":0.66,"ه":0.45,"و":0.46,"ي":0.73,"ء":0.39,"ئ":0.73,"ؤ":0.46,"آ":0.22,"أ":0.22,"إ":0.22,"ة":0.45,"ى":0.73 };
+  var AR_SHAPING = 0.85, FALLBACK_ADV = 0.54;
+  var unmodeled = new Set();
+  var textW = (s, size, weight) => {
+    const table = (weight ?? 400) >= 550 ? ADV700 : ADV400;
+    let units = 0;
+    for (const ch of s.replace(DIACRITICS, "")) {
+      if (ARre.test(ch)) units += (ARADV[ch] ?? FALLBACK_ADV) * AR_SHAPING;
+      else { const a = table[ch]; if (a == null) unmodeled.add(ch); units += a ?? FALLBACK_ADV; }
+    }
+    return units * size;
+  };
+}
+
+/* ---------- Law 9 (R7, desktop composition — the Director's 03:42
+ * order, "then the dns desktop, same check"): the desktop Check boxes
+ * intersect NO label at 1440 ----------
+ * The firewall desktop law's twin (firewall-scene.test.mjs Law 9): the
+ * two desktop verdict Checks — s4 «Check@870,300» (StepAuth) and s5
+ * «Check@760,180» (StepCache) — must not intersect ANY label of their
+ * own step frame, in BOTH locales. Box models = the shared gate's
+ * (scene-overlap.test.mjs, verbatim copies): Check r = 11·size/18 +
+ * 1.5; Lbl width from the measured per-script advance tables,
+ * half-height 0.62·size (0.68 Arabic); strings resolve against
+ * dns-labels.ts (imported directly — bun runs TS natively). The label
+ * set per frame: the Scene title, the literal-geometry Lbl sites, the
+ * raw <text> record lines, the Chip labels (literal or {labels.X} —
+ * Chip renders its label as an Lbl at (x, y+0.5) weight 500) and the
+ * Device labels (devices.tsx contract: MixedLbl at local (0,44) size
+ * 14 weight 500 → global (x, y+44·scale), size 14·scale, anchor
+ * middle). Born GREEN (2026-11-01, both Checks clear of every label in
+ * both locales — the s2 chain rows never had the badge dots on
+ * desktop; the finding-3 class was mobile-only): this law PINS the
+ * clean composition so the firewall-class defect cannot land here
+ * unseen. Scale-invariant in authored units — holds at 1440. */
+{
+  const DNSL = (await import(new URL("../../src/components/animations/networking/dns-labels.ts", import.meta.url).href)).DNS_SCENE_LABELS;
+  const s4 = SCENE.slice(SCENE.indexOf("function StepAuth"), SCENE.indexOf("function StepCache"));
+  const s5 = SCENE.slice(SCENE.indexOf("function StepCache"));
+  const checks = [
+    { step: "s4", src: s4, re: /<Check x=\{(\d+)\} y=\{(\d+)\} size=\{(\d+(?:\.\d+)?)\} color="var\(--net-green\)"/ },
+    { step: "s5", src: s5, re: /<Check x=\{(\d+)\} y=\{(\d+)\} size=\{(\d+(?:\.\d+)?)\} color="var\(--net-green\)"/ },
+  ];
+  for (const c of checks) {
+    const m = c.src.match(c.re);
+    ok(`${c.step} desktop: the verdict Check is authored with literal geometry`, !!m);
+    if (!m) continue;
+    /* every text node of the frame */
+    const labels = [{ x: 480, y: 54, size: 20, weight: 700, anchor: "middle", key: "title" }];
+    for (const l of c.src.matchAll(/<Lbl x=\{([\d.]+)\} y=\{([\d.]+)\} size=\{([\d.]+)\}([^>]*)>\s*\{labels\.(\w+)\}/g)) {
+      const attrs = l[4];
+      labels.push({
+        x: Number(l[1]), y: Number(l[2]), size: Number(l[3]),
+        weight: Number(attrs.match(/weight=\{(\d+)\}/)?.[1] ?? 400),
+        anchor: attrs.match(/anchor="(\w+)"/)?.[1] ?? "middle",
+        key: l[5],
+      });
+    }
+    for (const l of c.src.matchAll(/<text x=\{(\d+)\} y=\{(\d+)\}[^>]*fontSize=\{([\d.]+)\} fontWeight=\{(\d+)\}[^>]*>\s*([^<]+?)\s*<\/text>/g)) {
+      labels.push({ x: Number(l[1]), y: Number(l[2]), size: Number(l[3]), weight: Number(l[4]), anchor: "middle", text: l[5] });
+    }
+    for (const l of c.src.matchAll(/<Chip x=\{(\d+)\} y=\{(\d+)\} label=(?:\{labels\.(\w+)\}|"([^"]+)")[^>]*?fontSize=\{([\d.]+)\}/g)) {
+      labels.push({ x: Number(l[1]), y: Number(l[2]) + 0.5, size: Number(l[5]), weight: 500, anchor: "middle", key: l[3], text: l[4] });
+    }
+    for (const l of c.src.matchAll(/<Device x=\{(\d+)\} y=\{(\d+)\} kind="\w+" label=\{labels\.(\w+)\}[^>]*?(?:scale=\{([\d.]+)\})?[^>]*\/>/g)) {
+      const scale = Number(l[4] ?? 1);
+      labels.push({ x: Number(l[1]), y: Number(l[2]) + 44 * scale, size: 14 * scale, weight: 500, anchor: "middle", key: l[3] });
+    }
+    const cx = Number(m[1]), cy = Number(m[2]);
+    const r = (11 * Number(m[3])) / 18 + 1.5; /* the gate's Check box model */
+    const box = { x1: cx - r, x2: cx + r, y1: cy - r, y2: cy + r };
+    for (const loc of ["ar", "en"]) {
+      const L = DNSL[loc];
+      ok(`${c.step} desktop (${loc}): every label string resolves against the labels module`, labels.every((el) => el.text != null || (typeof L[el.key] === "string" && L[el.key].length > 0)));
+      for (const el of labels) {
+        const t = el.text ?? L[el.key];
+        if (typeof t !== "string" || t.length === 0) continue;
+        const w = textW(t, el.size, el.weight);
+        const halfH = (ARre.test(t) ? 0.68 : 0.62) * el.size;
+        let x1 = el.x - w / 2, x2 = el.x + w / 2;
+        if (el.anchor === "start") { x1 = el.x; x2 = el.x + w; }
+        else if (el.anchor === "end") { x1 = el.x - w; x2 = el.x; }
+        const ix = Math.min(box.x2, x2) - Math.max(box.x1, x1);
+        const iy = Math.min(box.y2, el.y + halfH) - Math.max(box.y1, el.y - halfH);
+        ok(
+          `${c.step} desktop (${loc}): the check box stays clear of the «${el.key ?? t.slice(0, 14)}» label (check ${box.x1.toFixed(1)}..${box.x2.toFixed(1)} × ${box.y1.toFixed(1)}..${box.y2.toFixed(1)} vs label ${x1.toFixed(1)}..${x2.toFixed(1)} × ${(el.y - halfH).toFixed(1)}..${(el.y + halfH).toFixed(1)})`,
+          ix <= 0 || iy <= 0,
+          `intersection ${ix.toFixed(1)}×${iy.toFixed(1)} u — the firewall-law-9 class on dns desktop`,
+        );
+      }
+    }
+  }
+  ok("the dns desktop label model covered every character (no fallback guesses)", unmodeled.size === 0, `unmodeled: ${[...unmodeled].join(" ") || "none"}`);
+}
+
 /* ---------- verdict ---------- */
 const f = failures();
 console.log(f === 0 ? "dns-scene: PASS" : `dns-scene: ${f} FAILURES`);

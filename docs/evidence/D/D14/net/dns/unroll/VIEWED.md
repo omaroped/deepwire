@@ -64,3 +64,72 @@ here). No ALLOWED entry was added, none was needed.
 No collisions remain in the mobile s2; every rendered caption matches its
 label key in both languages on every frame; the fix removes one authored
 glyph site and nothing else.
+
+---
+
+# DESKTOP CHECK — the Director's 03:42 order, "then the dns desktop, same check" — the desktop Check boxes vs every label at 1440 (w3b, 2026-11-01)
+
+## The check and its verdict
+
+The firewall desktop law's twin, appended to tests/ci/dns-scene.test.mjs as
+Law 9 (append-only — every earlier law byte-untouched): the two desktop
+verdict Checks — s4 «Check@870,300» (StepAuth) and s5 «Check@760,180»
+(StepCache) — must not intersect ANY label of their own step frame, in BOTH
+locales, with the shared gate's box models (Check r = 11·size/18 + 1.5;
+measured ADV400/700/ARADV text metrics verbatim; strings resolved from
+dns-labels.ts). The label set per frame: the Scene title, the literal Lbl
+sites, the raw <text> record lines, the Chip labels (literal + {labels.X})
+and the Device labels (the devices.tsx contract: MixedLbl at local (0,44)
+size 14 weight 500 → global (x, y+44·scale), size 14·scale).
+
+**BORN GREEN, honestly** (law-desktop-green.txt, exit 0, 107 ✓): both
+Checks are already clear of every label in both locales — s4's closest pair
+is the A-record line `example.com → 93.184.216.34` (label box right edge
+825.3 vs check box left 855.1 — 27.7 u clear), s5's the cache record line
+(632.8 vs 745.1 — 112 u clear); the Device labels, hints, chips and title
+all clear by ≥ 45 u. Zero unmodeled characters. Unlike the firewall desktop
+(this law's model case) the dns desktop carried NO defect of this class:
+the w4 finding-3 badge dots existed only in the MOBILE chain rows (removed
+in baf273f5) — the desktop s2 chain is a Note card + arrow, never had row
+rects or dots. The law therefore PINS the clean composition (the
+firewall-class defect cannot land here unseen); the 12 frames below are the
+visual half of the same check.
+
+## Frames (AR + EN, 1440×900 dsf-1, steps 2/4/5 — every frame opened)
+
+Shot on the post-rebase working tree (my firewall desktop fix + w5's RB2
+landed), same local `next dev -p 3210` server, same shooter
+(scripts/w3b-fw-dns-shots.mjs, deep-link ?step=N, transport pause, settle
+budget). MD5s in MD5SUMS-desktop.txt.
+- w3b-dns-{ar,en}-s2-desktop-1440.png: the chain step. Captions verified
+  against dns-labels.ts: «نظام أسماء النطاقات DNS»/The Domain Name System
+  (DNS), hint «سلسلة كاملة…»/A whole chain of queries…, the Note card
+  «ثلاثة أسئلة متتالية»/Three questions in sequence with q1/q2/q3, the
+  «استعلام تكراري»/Recursive query label, Browser/المتصفح +
+  Resolver/المُحلّل (the MixedLbl Latin island renders in AR). NO dots, NO
+  row rects, NO badge glyphs — the finding-3 class is absent by
+  construction on desktop.
+- w3b-dns-{ar,en}-s2-zoom-chain-desktop-1440.png: zoom of the chain region.
+- w3b-dns-{ar,en}-s4-desktop-1440.png: the authoritative-answer step — the
+  s4 Check rides at (870,300), clear of the A-record card
+  («A-type record»/«سجل نوع A» + the record line), the «example.com ?» and
+  «93.184.216.34» chips, the Resolver/Authoritative-server device labels
+  and the hint. Narration «الجواب المرجعي»/The authoritative answer 4/5.
+- w3b-dns-{ar,en}-s4-zoom-auth-check-desktop-1440.png: zoom — the check
+  floats clear at the stage's right edge.
+- w3b-dns-{ar,en}-s5-desktop-1440.png: the cache step — the s5 Check rides
+  at (760,180), clear of the cache card («Cache»/«الذاكرة المؤقتة
+  (Cache)» + the record line), the TTL chip, the device labels and the
+  hint. Narration «الذاكرة المؤقتة»/The cache 5/5.
+- w3b-dns-{ar,en}-s5-zoom-cache-check-desktop-1440.png: zoom — clear.
+
+## DISCLOSED (adjacent observation, NOT the ordered class, NOT fixed)
+
+EN s2 only: the «Recursive query» label's tail visually kisses the dashed
+recursion curve (the EN string is ~110 u wide; AR «استعلام تكراري» is
+~85 u and clears it). This is the label-vs-WIRE class — the
+scene-label-crossing / scene-overlap gates' scope, which today scans the
+MOBILE compositions only; w4 owns extending scene-overlap to desktop
+compositions (ORDERS 02:40 item 5). Not a Check-vs-label pair, so this
+law does not see it; disclosed here for w4's desktop-extension lane. Every
+caption matches its label key in both languages on all 12 frames.

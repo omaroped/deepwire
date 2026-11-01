@@ -77,6 +77,10 @@ const SMUGGLED = /<image\b|<use\b|<canvas\b|getContext\s*\(|dangerouslySetInnerH
  *     (msgs/20261101T0230Z-w8-to-w1.md). 8 → 7.
  *   - rb-localization-loop.tsx RobotGlyph: the byte-identical twin — same
  *     kit LoopRobotGlyph, both usage sites (robot-a + robot-b); same msg. 7 → 6.
+ *   - rb-slam-loop-parts.tsx Rover: drawing verbatim into the kit's
+ *     LoopRover (dims + palette as props, the puck tick line x2 as the one
+ *     parametrisation); rb-slam-loop.tsx renders it with the same consts.
+ *     Same msg. 6 → 5.
  *
  * Retired 2026-10-30 per ORDERS 06:15 task 2 (owner gone or free — w8 did the
  * debt, list SHRANK 13 → 8, never grows):
@@ -90,7 +94,6 @@ const SMUGGLED = /<image\b|<use\b|<canvas\b|getContext\s*\(|dangerouslySetInnerH
  *     order (docs/team/msgs/20261030T0528Z-w8-to-w1.md / -w8-to-w5.md); their
  *     entries stay until they say otherwise. */
 const ALLOWED = [
-  { file: "src/components/animations/ambient/robotics/rb-slam-loop-parts.tsx", name: "Rover", reason: "SMIL-driven rover mirrored from the kit construction inside <animate> structure; w1's lane is ACTIVE — move assigned to w1", owner: "w1" },
   { file: "src/components/animations/ambient/robotics/rb-sensors-loop-rover.tsx", name: "Rover", reason: "SMIL rig split-file rover, dims from rb-sensors-loop-samples; move = parametrise dims through the kit; owner g2 (rb-sensors) next round", owner: "g2" },
   { file: "src/components/animations/robotics/rb-see-think-act-kit.tsx", name: "ActMotorGlyph", anchor: "ActMotorGlyph", reason: "actuation-node icon, self-documented as not a robot; w5's rb-see-think-act lane is OPEN", owner: "w5" },
   { file: "src/components/animations/robotics/rb-actuators-scene.tsx", name: "WheelSpokes", anchor: "pol(cx, 430, 13, a)", reason: "raw spoke lines augmenting the KIT's wheels at the R5 view, pixel-tied to the kit axle positions — needs a kit-side aug API; lead/g2 debt", owner: "lead" },
@@ -124,7 +127,7 @@ for (const f of scanFiles) {
 
 // the ratchet itself: the ALLOWED list must not have grown past this committed size
 // (13 at birth a7516844 → 8 after the ORDERS 06:15 retire; shrink-only)
-strictEq("allowlist ratchet (shrink only)", ALLOWED.length, 6);
+strictEq("allowlist ratchet (shrink only)", ALLOWED.length, 5);
 
 // no ALLOWED entry may point at a file that no longer exists
 for (const a of ALLOWED) {

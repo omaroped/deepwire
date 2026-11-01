@@ -90,8 +90,9 @@ import {
 } from "./rb-slam-loop-samples";
 import {
   ACC, AMBER, GREEN, VIOLET, INK, INK3, CAPTION_COLORS,
-  Fade, SnapTween, Rover,
+  Fade, SnapTween,
 } from "./rb-slam-loop-parts";
+import { LoopRover } from "@/components/animations/robotics/rb-kit";
 
 /* The manifest generator (scripts/gen-concept-manifest.ts) greps
    THIS file for the duration declaration — keep it here, in
@@ -312,7 +313,7 @@ export function RbSlamLoop({ lang }: AmbientSceneProps) {
             repeatCount="indefinite"
             calcMode="linear"
           />
-          <Rover />
+          <LoopRover ROVER={ROVER} ACC={ACC} GREEN={GREEN} INK={INK} tickX2={ROVER.puckTick} />
         </g>
       </g>
 

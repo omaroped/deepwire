@@ -1,0 +1,17 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  RED vpn s1 ar@1440 [line-through-pill] a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)
+  RED vpn s1 ar@1440 [line-through-pill] a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)
+  · ar@1440 vpn: done
+  RED vpn s1 en@1440 [line-through-pill] a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)
+  RED vpn s1 en@1440 [line-through-pill] a line sw=1.4 runs through a pill (456,411 55×28) between t=0.39..0.63 — break the stroke behind the pill (dns-s4 class)
+  · en@1440 vpn: done
+  line-through-pill: 4
+net-label-crossing: 1 concepts × 1 steps × 1440 px × ar+en — 4 finding row(s) across 1 concepts (worst: vpn = 4) — 2 birth frame(s) in /tmp/dw-fl1-shots-inHfpA
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim

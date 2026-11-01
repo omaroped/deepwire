@@ -1,0 +1,17 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the injected pill pass-through (stroke over pill) FIRES
+✓ selftest: the occluded pass-through (pill over stroke) stays SILENT
+  RED vpn s1 ar@390 [label-crosses-line] «المتلصص» (297,281) crossed by a path sw=2.0 near (313,281)
+  · ar@390 vpn: done
+  RED vpn s1 en@390 [label-crosses-line] «the snoop» (40,299) crossed by a path sw=2.0 near (59,299)
+  RED vpn s4 en@390 [label-crosses-line] «VPN gateway» (204,365) crossed by a line sw=1.8 near (216,366)
+  RED vpn s4 en@390 [label-crosses-line] «the reply returns wrapped» (96,417) crossed by a line sw=1.8 near (216,418)
+  · en@390 vpn: done
+  label-crosses-line: 4
+net-label-crossing: 1 concepts × 5 steps × 390 px × ar+en — 4 finding row(s) across 1 concepts (worst: vpn = 4) — 3 birth frame(s) in /tmp/dw-fl1-shots-2CAfAL
+net-label-crossing: ✗ findings above — fix networking-first, one concept per commit, evidence per the claim

@@ -29,9 +29,27 @@
 import type { ReactNode } from "react";
 import type { VpnLabels } from "./vpn-labels";
 
-export {
-  MStepOpen, MStepSeal, MStepTunnel, MStepUnwrap, MStepMap,
-} from "./vpn-scene-mobile-steps";
+/* D18-rtl (w4d, FL47): AR renders the MIRRORED steps (the learner's
+   device «جهازكم» on the RTL start side — the tcp-udp/dhcp switcher
+   shape; the labels tree carries the lang key). s2 (the nested seal)
+   is horizontal-symmetric — shared. */
+import { MStepSeal } from "./vpn-scene-mobile-steps";
+import { MStepOpen as MStepOpenEn, MStepTunnel as MStepTunnelEn, MStepUnwrap as MStepUnwrapEn, MStepMap as MStepMapEn } from "./vpn-scene-mobile-steps";
+import { MStepOpen as MStepOpenAr, MStepTunnel as MStepTunnelAr, MStepUnwrap as MStepUnwrapAr, MStepMap as MStepMapAr } from "./vpn-scene-mobile-steps-ar";
+
+export function MStepOpen({ labels: L }: { labels: VpnLabels }) {
+  return L.lang === "ar" ? <MStepOpenAr labels={L} /> : <MStepOpenEn labels={L} />;
+}
+export { MStepSeal };
+export function MStepTunnel({ labels: L }: { labels: VpnLabels }) {
+  return L.lang === "ar" ? <MStepTunnelAr labels={L} /> : <MStepTunnelEn labels={L} />;
+}
+export function MStepUnwrap({ labels: L }: { labels: VpnLabels }) {
+  return L.lang === "ar" ? <MStepUnwrapAr labels={L} /> : <MStepUnwrapEn labels={L} />;
+}
+export function MStepMap({ labels: L }: { labels: VpnLabels }) {
+  return L.lang === "ar" ? <MStepMapAr labels={L} /> : <MStepMapEn labels={L} />;
+}
 
 /** Phone chrome for the vpn scene: 16 px title header + DWG tag,
  * then the active M-step (stage SVG over teaching panel). */

@@ -1,0 +1,14 @@
+{"file":"before-1440-ar-s1.png","url":"http://127.0.0.1:33713/ar/networking/vpn?step=1","vp":{"width":1440,"height":900},"probe":null}
+{"file":"before-390-ar-s1.png","url":"http://127.0.0.1:33713/ar/networking/vpn?step=1","vp":{"width":390,"height":844},"probe":{"جهازكم":{"cx":75.3,"cy":346.7},"خادم داخلي":{"cx":287.2,"cy":343.5}}}
+{"file":"before-360-ar-s1.png","url":"http://127.0.0.1:33713/ar/networking/vpn?step=1","vp":{"width":360,"height":740},"probe":{"جهازكم":{"cx":70.9,"cy":362.5},"خادم داخلي":{"cx":264.1,"cy":358.7}}}
+{"file":"before-1440-en-s1.png","url":"http://127.0.0.1:33713/en/networking/vpn?step=1","vp":{"width":1440,"height":900},"probe":null}
+{"file":"before-390-en-s1.png","url":"http://127.0.0.1:33713/en/networking/vpn?step=1","vp":{"width":390,"height":844},"probe":{"جهازكم":null,"خادم داخلي":null}}
+{"file":"before-360-en-s1.png","url":"http://127.0.0.1:33713/en/networking/vpn?step=1","vp":{"width":360,"height":740},"probe":{"جهازكم":null,"خادم داخلي":null}}
+{"file":"before-1440-ar-s3.png","url":"http://127.0.0.1:42939/ar/networking/vpn?step=3","vp":{"width":1440,"height":900},"probe":null}
+{"file":"before-390-ar-s3.png","url":"http://127.0.0.1:42939/ar/networking/vpn?step=3","vp":{"width":390,"height":844},"probe":{"جهازكم":{"cx":61.2,"cy":362.2},"بوابة VPN":{"cx":328.8,"cy":362.2}}}
+{"file":"before-360-ar-s3.png","url":"http://127.0.0.1:42939/ar/networking/vpn?step=3","vp":{"width":360,"height":740},"probe":{"جهازكم":{"cx":58.1,"cy":376.7},"بوابة VPN":{"cx":302.4,"cy":376.2}}}
+{"file":"before-1440-en-s3.png","url":"http://127.0.0.1:42939/en/networking/vpn?step=3","vp":{"width":1440,"height":900},"probe":null}
+{"file":"before-390-en-s3.png","url":"http://127.0.0.1:42939/en/networking/vpn?step=3","vp":{"width":390,"height":844},"probe":{"جهازكم":null,"بوابة VPN":null}}
+{"file":"before-360-en-s3.png","url":"http://127.0.0.1:42939/en/networking/vpn?step=3","vp":{"width":360,"height":740},"probe":{"جهازكم":null,"بوابة VPN":null}}
+{"file":"before-ss-360-ar-s1.png","url":"http://127.0.0.1:34539/ar/networking/vpn?step=1","vp":{"width":360,"height":740},"probe":{"جهازكم":{"cx":70.9,"cy":307.5},"خادم داخلي":{"cx":264.1,"cy":303.7},"بوابة VPN":null}}
+{"file":"before-ss-360-ar-s3.png","url":"http://127.0.0.1:34539/ar/networking/vpn?step=3","vp":{"width":360,"height":740},"probe":{"جهازكم":{"cx":58.1,"cy":321.7},"خادم داخلي":null,"بوابة VPN":{"cx":302.4,"cy":321.2}}}

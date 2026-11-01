@@ -94,6 +94,16 @@ const RTL_SCENE_PINS = [
       "startRightOfEnd:العميل|الخادم@4",
     ],
   },
+  /* w4d (FL47, ORDERS 13:17 "Next: FL47"): the published next ratchet
+     growth (tcp-udp claim note + GAPS §5.4), one concept per commit.
+     vpn: the learner's device «جهازكم» sits LEFT of the internal server
+     (s1) and of the gateway «بوابة VPN» (s3) on the pre-fix tree — the
+     LTR start side (law-red-rtl-vpn.txt). Each pin lands WITH its AR
+     mirror variant (vpn-scene-mobile-steps-ar.tsx). */
+  {
+    id: "vpn",
+    probes: ["startRightOfEnd:جهازكم|خادم داخلي@1", "startRightOfEnd:جهازكم|بوابة VPN@3"],
+  },
 ];
 
 const ids = Object.keys(CONCEPT_SEEDS).filter((x) => !isPhoneHidden(x));

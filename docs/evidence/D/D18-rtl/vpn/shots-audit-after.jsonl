@@ -1,0 +1,12 @@
+{"file":"after-1440-ar-s1.png","url":"http://127.0.0.1:38513/ar/networking/vpn?step=1","vp":{"width":1440,"height":900},"probe":null}
+{"file":"after-390-ar-s1.png","url":"http://127.0.0.1:38513/ar/networking/vpn?step=1","vp":{"width":390,"height":844},"probe":{"جهازكم":{"cx":314.7,"cy":346.7},"خادم داخلي":{"cx":102.8,"cy":343.5}}}
+{"file":"after-360-ar-s1.png","url":"http://127.0.0.1:38513/ar/networking/vpn?step=1","vp":{"width":360,"height":740},"probe":{"جهازكم":{"cx":289.1,"cy":362.5},"خادم داخلي":{"cx":95.9,"cy":358.7}}}
+{"file":"after-1440-en-s1.png","url":"http://127.0.0.1:38513/en/networking/vpn?step=1","vp":{"width":1440,"height":900},"probe":null}
+{"file":"after-390-en-s1.png","url":"http://127.0.0.1:38513/en/networking/vpn?step=1","vp":{"width":390,"height":844},"probe":{"جهازكم":null,"خادم داخلي":null}}
+{"file":"after-360-en-s1.png","url":"http://127.0.0.1:38513/en/networking/vpn?step=1","vp":{"width":360,"height":740},"probe":{"جهازكم":null,"خادم داخلي":null}}
+{"file":"after-1440-ar-s3.png","url":"http://127.0.0.1:36525/ar/networking/vpn?step=3","vp":{"width":1440,"height":900},"probe":null}
+{"file":"after-390-ar-s3.png","url":"http://127.0.0.1:36525/ar/networking/vpn?step=3","vp":{"width":390,"height":844},"probe":{"جهازكم":{"cx":328.8,"cy":362.2},"بوابة VPN":{"cx":61.2,"cy":362.2}}}
+{"file":"after-360-ar-s3.png","url":"http://127.0.0.1:36525/ar/networking/vpn?step=3","vp":{"width":360,"height":740},"probe":{"جهازكم":{"cx":301.9,"cy":376.7},"بوابة VPN":{"cx":58.6,"cy":376.2}}}
+{"file":"after-1440-en-s3.png","url":"http://127.0.0.1:36525/en/networking/vpn?step=3","vp":{"width":1440,"height":900},"probe":null}
+{"file":"after-390-en-s3.png","url":"http://127.0.0.1:36525/en/networking/vpn?step=3","vp":{"width":390,"height":844},"probe":{"جهازكم":null,"بوابة VPN":null}}
+{"file":"after-360-en-s3.png","url":"http://127.0.0.1:36525/en/networking/vpn?step=3","vp":{"width":360,"height":740},"probe":{"جهازكم":null,"بوابة VPN":null}}

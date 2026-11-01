@@ -3,6 +3,10 @@
    ============================================================ */
 
 export interface VpnLabels {
+  /* D18-rtl (w4d): the lang key rides the labels tree — the phone
+     compositions mirror the sequence direction per lang (the tcp-udp/
+     dhcp precedent: labels lang key + -ar steps file). */
+  lang: "ar" | "en";
   title: string;
   cafe: string;
   company: string;
@@ -38,6 +42,7 @@ export interface VpnLabels {
 
 export const VPN_SCENE_LABELS: Record<"ar" | "en", VpnLabels> = {
   ar: {
+    lang: "ar",
     title: "الشبكة الافتراضية الخاصة VPN",
     cafe: "المقهى",
     company: "شركتكم",
@@ -71,6 +76,7 @@ export const VPN_SCENE_LABELS: Record<"ar" | "en", VpnLabels> = {
     sameNetwork: "على الشبكة نفسها",
   },
   en: {
+    lang: "en",
     title: "Virtual Private Network (VPN)",
     cafe: "the café",
     company: "your company",

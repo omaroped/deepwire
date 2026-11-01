@@ -1,0 +1,1448 @@
+[
+  {
+    "id": "ip-address",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "dns",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "ports",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "mac-address",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "packets",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "nat",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 3,
+    "path": "glossary",
+    "ok": false
+  },
+  {
+    "id": "dhcp",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "osi",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "subnetting",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "router-switch",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "tcp-udp",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "http-https",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "tls",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "firewall",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "vpn",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-see-think-act",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-actuators",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-sensors",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-pid",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-fsm",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-frames",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-kinematics",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-ik",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-localization",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-slam",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-planning",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-vision",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-ros",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-ai",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-safety",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-variables",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-types",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-operators",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-conditions",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-loops",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-functions",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-lists",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-dicts",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-sets",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-tuples",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-oop",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-modules",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-files",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-exceptions",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-libraries",
+    "lang": "ar",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  }
+]
+[
+  {
+    "id": "ip-address",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "dns",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "ports",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "mac-address",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "packets",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "nat",
+    "lang": "en",
+    "vw": "390",
+    "taps": 3,
+    "path": "glossary",
+    "ok": false
+  },
+  {
+    "id": "dhcp",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "osi",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "subnetting",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "router-switch",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "tcp-udp",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "http-https",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "tls",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "firewall",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "vpn",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-see-think-act",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-actuators",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-sensors",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-pid",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-fsm",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-frames",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-kinematics",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-ik",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-localization",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-slam",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-planning",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-vision",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-ros",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-ai",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "rb-safety",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-variables",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-types",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-operators",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-conditions",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-loops",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-functions",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-lists",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-dicts",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-sets",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-tuples",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-oop",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-modules",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-files",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-exceptions",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  },
+  {
+    "id": "py-libraries",
+    "lang": "en",
+    "vw": "390",
+    "taps": 2,
+    "path": "drawer-row",
+    "ok": true
+  }
+]
+[
+  {
+    "id": "ip-address",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "dns",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "ports",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "mac-address",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "packets",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "nat",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "dhcp",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "osi",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "subnetting",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "router-switch",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "tcp-udp",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "http-https",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "tls",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "firewall",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "vpn",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "rb-see-think-act",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-actuators",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-sensors",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-pid",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-fsm",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-frames",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-kinematics",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-ik",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-localization",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-slam",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-planning",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-vision",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-ros",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-ai",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-safety",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-variables",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-types",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-operators",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-conditions",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-loops",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-functions",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-lists",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-dicts",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-sets",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-tuples",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-oop",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-modules",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-files",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-exceptions",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-libraries",
+    "lang": "ar",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  }
+]
+[
+  {
+    "id": "ip-address",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "dns",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "ports",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "mac-address",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "packets",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "nat",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "dhcp",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "osi",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "subnetting",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "router-switch",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "tcp-udp",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "http-https",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "tls",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "firewall",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "vpn",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 1,
+    "path": "card",
+    "ok": true
+  },
+  {
+    "id": "rb-see-think-act",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-actuators",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-sensors",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-pid",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-fsm",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-frames",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-kinematics",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-ik",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-localization",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-slam",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-planning",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-vision",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-ros",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-ai",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "rb-safety",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-variables",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-types",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-operators",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-conditions",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-loops",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-functions",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-lists",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-dicts",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-sets",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-tuples",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-oop",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-modules",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-files",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-exceptions",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  },
+  {
+    "id": "py-libraries",
+    "lang": "en",
+    "vw": "1440",
+    "taps": 2,
+    "path": "glossary",
+    "ok": true
+  }
+]

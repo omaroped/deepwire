@@ -1,0 +1,26 @@
+# re-run by w3e 2026-11-01T1830Z on the pushed tip (dev @ 6e27457c at run time; the two commits above it — 468180b8, 6f5e5186 — are docs/director-only, so the tested src IS the review-18:35 tip's src),
+# fresh standalone production build of the clean tree (git status --porcelain = 0; `bunx next build` exit 0 in 7m35s, static+public copied per the build script), PLAYWRIGHT_BROWSERS_PATH=/home/user_skills/.deepwire/pw-browsers,
+# bun tests/ci/motion-jumpcut.test.mjs — exit 0. Run TWICE back-to-back on the same build (≈1815Z and ≈1826Z): both PASS, identical verdict lines — two-strike green.
+# WHY: Director IM 18:20 — "Run the dns HARDCUT gate on the tip". This law is the wired arbiter (the d24-net-strips.json jump-fraction scan is informational per the harness header). Verdict formula and the 0.55 threshold untouched.
+# TICK NOT TAKEN: ORDERS 18:50 moved FINISH-LINE line 24 to w5b ("w5b … moved to FINISH-LINE line 24 … must check docs/team/claims/ first") — newer than the 18:20 nudge, so w3e records the green gate and does not tick; no FINISH-LINE byte touched.
+# SANDBOX DISCLOSURE: the first (detached) gate attempt died mid-build and its selftest flaked once ("fewer than 4 rAF samples captured") — environment, not code: a 30-line rAF probe against the same chromium-1234 captured 32 samples/500 ms with the exact good-crossfade opacity shape; both foreground re-runs below are clean.
+# Manifest on this tip (informational scan, untouched): dns 16/16 continuous — the 4 owed cells ride msClock=raf at 0.178/0.245/0.289/0.35 (were 0.588/0.617/0.676/0.625 HARDCUT); firewall 6 HARDCUT + nat-390 verdict-absent cells remain firewall/nat lanes' open work, not dns.
+# origin/dev src drift after the run (89023a5d): rb-ai-loop.tsx + rb-vision-loop.tsx only (w8b loop pulses) — neither is a gate specimen nor a step-transition path.
+FL2 — step changes never jump-cuts: the §7 T2 leave/enter contract
+— selftest: synthetic stage, the checker must bite every defect shape
+  ✓ good crossfade passes (clean)
+  ✓ missing leave layer FAILS (1 defect(s) caught)
+  ✓ mis-sized clone FAILS (1 defect(s) caught)
+  ✓ frozen ghost FAILS (instant contract) (1 defect(s) caught)
+— live: one specimen per course × {next, prev} × {run, paused, reduce-spot}
+… reusing the current standalone build
+  ✓ networking/dns next s1: contract holds
+  ✓ networking/dns prev s3: contract holds
+  ✓ robotics/rb-kinematics next s2: contract holds
+  ✓ robotics/rb-kinematics prev s3: contract holds
+  ✓ python/py-loops next s1: contract holds
+  ✓ python/py-loops prev s3: contract holds
+  ✓ networking/dns next s1 PAUSED: contract holds
+  ✓ robotics/rb-kinematics next s2 REDUCE: contract holds
+— summary
+motion-jumpcut: PASS — the leave/enter contract holds everywhere

@@ -191,7 +191,7 @@ function MPills({ labels: L, ys, font, w, h, pop = false }: {
 /* the event chip's ride route per module event (s5 runs the table
    in order; forward events ride the elbows, loop-backs the rails) */
 const [F1, F2, F3, F4, F5] = FULL_YS;
-const CHIP_RX = [820, 840]; /* out of the pill, onto the elbow rail */
+const CHIP_RX = [780, 796]; /* out of the pill, inside the stage edge: the WHOLE ride window (start AND pause) clears 960−8 for every chip label in BOTH locales (the rb-fsm chip-fit law takes max(xs); was [820, 840] — the rail tip — where the long chips poked up to 1066 past 960) */
 const HOP_ROUTES: Record<FsmEvent, Array<[number, number]>> = {
   start: [[CHIP_RX[0], F1], [CHIP_RX[1], F1], [CHIP_RX[1], F2], [CHIP_RX[0], F2]],
   see: [[CHIP_RX[0], F2], [CHIP_RX[1], F2], [CHIP_RX[1], F3], [CHIP_RX[0], F3]],
@@ -342,7 +342,7 @@ export function MStepReact({ labels: L, stepT }: MStepProps<RbFsmLabels>) {
         <g opacity={op}>
           <MobileRobotGlyph pose={pose} view={v} />
         </g>
-        {/* event chips: avoid command, path clear, route re-acquired */}
+        {/* event chips: avoid cmd, path clear, route re-acquired */}
         <RideChip label={L.evAvoidCmd} color={VIOLET} xs={[CHIP_RX[0], CHIP_RX[1], CHIP_RX[1], CHIP_RX[0]]}
           ys={[y3, y3, y4, y4]} delay={0.5} dur={1.3} />
         <RideChip label={L.evClear} color={CYAN} xs={[CHIP_RX[0], CHIP_RX[1], CHIP_RX[1], CHIP_RX[0]]}

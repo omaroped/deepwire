@@ -318,7 +318,7 @@ function StepReact({ labels: L, stepT = 0 }: { labels: RbFsmLabels; stepT?: numb
         <MobileRobotGlyph pose={pose} view={VIEW} />
       </g>
 
-      {/* event chips: avoid command, path clear, route re-acquired */}
+      {/* event chips: avoid cmd, path clear, route re-acquired */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [790, 790, 738, 738], y: [340, 386, 405, 405] }}
         transition={{ delay: 0.5, duration: 1.3, times: [0, 0.1, 0.85, 1], ease: "linear" }}>
         <Chip x={0} y={0} label={L.evAvoidCmd} color={VIOLET} fontSize={12} h={26} />

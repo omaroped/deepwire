@@ -341,4 +341,93 @@ strictEq("suspension bob amplitude 5 cm", BOB_M, 0.05);
     desktopSrc.includes("useNarrowViewport(640)"));
 }
 
+/* ============================================================
+   RB3-w5 — the event-chip STAGE-FIT law (Director IM Nov 1 05:45;
+   w0's D18-rtl finding "rb-fsm s3 right-edge label clip", re-pointed
+   to w5 by GAPS §1.1). The mobile strip steps ride event chips out
+   of the state pills; RideChip pauses at max(xs) and Chip centers
+   its pill there with w = max(46, measuredText + 22) (text-prims.tsx,
+   the Q3.6 measured width + 22 u). The law: for EVERY RideChip call
+   site, in BOTH locales, the chip's extreme right edge stays inside
+   the 960 u stage with an 8 u pad — max(xs) + (textW + 22)/2 ≤ 952.
+
+   Text measure: the repo's calibration tables, verbatim from
+   firewall-scene.test.mjs (ADV400/ADV700/ARADV, measured off the
+   shipped woff2 via scripts/team/font-calibration.mjs; re-run it and
+   copy here after any font change). Chip renders Lbl at weight 500
+   → 500 < 550 → the ADV400 table, the firewall/dns convention.
+   CHIP_FONT is parsed from the scene so a font change cannot
+   silently invalidate the model; the xs tokens (CHIP_RX[0/1],
+   PILL_X, literals) are resolved from the scene's own constants.
+
+   BORN RED (2026-11-01, tip 4f724cea): 5 firings — evStart EN 967.2,
+   evSee AR 989.3 + EN 1066.2 (the s3 site w0 saw), evAvoidCmd EN
+   993.6, evClear AR 966.0 — all past 952 at the pause x 840.
+   (The block was re-applied verbatim after a tree-advance wipe —
+   the sources come back from the same edit set; the law text and
+   the fix are unchanged. Disclosed in REPORTS 0645Z.)
+   ============================================================ */
+{
+  const readS = (f) => (existsSync(f) ? readFileSync(f, "utf8") : "");
+  const stepsSrc = readS(join(ROOT, "src/components/animations/robotics/rb-fsm-scene-mobile-steps.tsx"));
+  const stageSrc = readS(join(ROOT, "src/components/animations/robotics/rb-mobile-stage.tsx"));
+  const LBL = (await import(new URL("../../src/components/animations/robotics/rb-fsm-scene-labels.ts", import.meta.url).href)).RB_FSM_SCENE_LABELS;
+
+  const ARre = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  const DIACRITICS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+  const ADV400 = { "0":0.6,"1":0.6,"2":0.6,"3":0.6,"4":0.6,"5":0.6,"6":0.6,"7":0.6,"8":0.6,"9":0.6,a:0.53,b:0.58,c:0.5,d:0.58,e:0.55,f:0.32,g:0.53,h:0.57,i:0.25,j:0.25,k:0.53,l:0.27,m:0.87,n:0.57,o:0.56,p:0.58,q:0.58,r:0.37,s:0.49,t:0.35,u:0.57,v:0.49,w:0.77,x:0.51,y:0.5,z:0.46,A:0.64,B:0.65,C:0.62,D:0.67,E:0.58,F:0.56,G:0.7,H:0.71,I:0.4,J:0.51,K:0.63,L:0.5,M:0.81,N:0.71,O:0.71,P:0.61,Q:0.71,R:0.64,S:0.58,T:0.57,U:0.68,V:0.61,W:0.89,X:0.61,Y:0.59,Z:0.58," ":0.24,".":0.27,",":0.27,":":0.29,";":0.29,"·":0.33,"!":0.28,"?":0.48,"'":0.24,"’":0.27,"(":0.34,")":0.34,"[":0.32,"]":0.32,"/":0.38,"+":0.6,"-":0.4,"=":0.6,"×":0.6,"→":1,"…":0.8,"«":0.51,"»":0.51,"—":0.78,"–":0.59,"≥":0.549,"≈":0.549,"↔":1,"←":1,"−":0.6,"é":0.55,"✓":0.84,"✗":0.84,"⟳":0.84,"✕":0.84,"÷":0.6,"؟":0.48,"،":0.27,"؛":0.27,"*":0.45,"#":0.55,"&":0.6,"§":0.55,"^":0.55,"_":0.5,"⁦":0,"⁩":0 };
+  const ARADV = { "ا":0.22,"ب":0.84,"ت":0.84,"ث":0.84,"ج":0.59,"ح":0.59,"خ":0.59,"د":0.47,"ذ":0.47,"ر":0.27,"ز":0.27,"س":1.13,"ش":1.13,"ص":1.25,"ض":1.25,"ط":0.78,"ظ":0.78,"ع":0.6,"غ":0.6,"ف":0.9,"ق":0.72,"ك":0.75,"ل":0.66,"م":0.56,"ن":0.66,"ه":0.45,"و":0.46,"ي":0.73,"ء":0.39,"ئ":0.73,"ؤ":0.46,"آ":0.22,"أ":0.22,"إ":0.22,"ة":0.45,"ى":0.73 };
+  const AR_SHAPING = 0.85, FALLBACK_ADV = 0.54;
+  const unmodeled = new Set();
+  const textW = (s, size) => {
+    let units = 0;
+    for (const ch of s.replace(DIACRITICS, "")) {
+      if (ARre.test(ch)) units += (ARADV[ch] ?? FALLBACK_ADV) * AR_SHAPING;
+      else { const a = ADV400[ch]; if (a == null) unmodeled.add(ch); units += a ?? FALLBACK_ADV; }
+    }
+    return units * size;
+  };
+
+  const stageM = stageSrc.match(/export const STAGE_W = (\d+(?:\.\d+)?)/);
+  ok("the shared mobile stage width constant is 960 u", !!stageM && Number(stageM[1]) === 960, `STAGE_W ${stageM ? stageM[1] : "missing"}`);
+  const EDGE = stageM ? Number(stageM[1]) : 960;
+  const PAD = 8;
+
+  const fontM = stepsSrc.match(/const CHIP_FONT = (\d+(?:\.\d+)?)/);
+  ok("the chip font constant is present in the mobile steps", !!fontM, `CHIP_FONT ${fontM ? fontM[1] : "missing"}`);
+  const CHIP_FONT = fontM ? Number(fontM[1]) : 40;
+  ok("the event chips render at the accepted 40 u", CHIP_FONT === 40, `CHIP_FONT ${CHIP_FONT}`);
+
+  const rx = stepsSrc.match(/const CHIP_RX = \[(\d+(?:\.\d+)?),\s*(\d+(?:\.\d+)?)\]/);
+  const px = stepsSrc.match(/const PILL_X = (\d+(?:\.\d+)?)/);
+  ok("CHIP_RX and PILL_X are present", !!rx && !!px);
+  const consts = {
+    "CHIP_RX[0]": rx ? Number(rx[1]) : NaN,
+    "CHIP_RX[1]": rx ? Number(rx[2]) : NaN,
+    "PILL_X": px ? Number(px[1]) : NaN,
+  };
+
+  const sites = [...stepsSrc.matchAll(/<RideChip\s+label=\{L\.([A-Za-z0-9_]+)\}[\s\S]*?xs=\{([^}]*)\}\s*,?\s*ys=/g)];
+  ok("every RideChip call site is caught by the law (5: s2 start, s3 see, s4 avoidCmd + clear, s5 resume)", sites.length === 5, `found ${sites.length}`);
+
+  for (const m of sites) {
+    const key = m[1];
+    const xs = m[2].replace(/^\s*\[/, "").replace(/\]\s*$/, "").split(",").map((t) => {
+      const k = t.trim();
+      return k in consts ? consts[k] : Number(k);
+    });
+    ok(`chip ${key}: every xs token resolved to a number`, xs.every((v) => Number.isFinite(v)), xs.join(","));
+    const maxX = Math.max(...xs);
+    for (const loc of ["ar", "en"]) {
+      const label = LBL[loc][key];
+      ok(`chip ${key} label resolves in ${loc}`, typeof label === "string" && label.length > 0);
+      const w = textW(label, CHIP_FONT) + 22;
+      const right = maxX + w / 2;
+      ok(`chip ${key} (${loc}): right edge ${right.toFixed(1)} ≤ ${EDGE - PAD} (pause x ${maxX} + half pill ${(w / 2).toFixed(1)})`,
+        right <= EDGE - PAD);
+    }
+  }
+  ok("every chip-label character is modeled by the calibration tables (no fallback guesses)", unmodeled.size === 0, `unmodeled: ${[...unmodeled].join(" ") || "none"}`);
+}
+
 process.exit(failures() === 0 ? 0 : 1);

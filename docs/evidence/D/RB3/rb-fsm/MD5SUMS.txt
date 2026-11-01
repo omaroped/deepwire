@@ -1,0 +1,19 @@
+# MD5SUMS — RB3-w5 rb-fsm event-chip stage-fit frames (16)
+# before = pre-fix tree (CHIP_RX [820,840], the long EN labels); after = the fix ([780,796] + EN obstacle seen / avoid cmd)
+# shot with the plateau detector (the chip's ride pause), cookie accepted, goto→reload so the framer clock restarts warm
+24412ea2843f1d810d7da9d93afb38f5  before/fsm-desk-s3-ar-1440.png
+c77976343f6038f8d33422b75683c08b  before/fsm-desk-s3-en-1440.png
+ce89a02e62a608ef6cbd52c13caf4258  before/fsm-s2-ar-390.png
+5e4f6e0a372373d0fbf8f717216b5495  before/fsm-s2-en-390.png
+8117626c19129b1db63821b552df0c0b  before/fsm-s3-ar-390.png
+eb759d8a06ca883bdf55af256b31532b  before/fsm-s3-en-390.png
+cddae7594e4607ca55ed52eddff8cf04  before/fsm-s4-ar-390.png
+e387262462f4516fd916f8870de3519c  before/fsm-s4-en-390.png
+b0cd43f990c277114cb84b11a70a799a  after/fsm-desk-s3-ar-1440.png
+74b03ebbda49835bd6e7e6ed818d920b  after/fsm-desk-s3-en-1440.png
+9b65c0b421e8a7cca6dd373ea446319d  after/fsm-s2-ar-390.png
+48ffb7fc4cd73f6ca58377d8da7f3151  after/fsm-s2-en-390.png
+11531bbec40bca3e181fd1801fad854f  after/fsm-s3-ar-390.png
+6c0de142f9828e03b0e151ba5794bcb2  after/fsm-s3-en-390.png
+788b2668e80453a105b4f739a5831f43  after/fsm-s4-ar-390.png
+dea12a671eb45e83273f4fbeba6b91fe  after/fsm-s4-en-390.png

@@ -25,7 +25,7 @@ were exactly the pushed hash below.
 |---|---|---|
 | dns | `f5e4034e` | 16 |
 | nat | `51852be6` | 8 desktop + 8 phone=the D18 phoneHidden gate (disclosed below) |
-| firewall | (this section grows per scene commit) | — |
+| firewall | `e8f6513e` | 16 |
 
 ---
 
@@ -235,3 +235,151 @@ error rows stay in `d24-net-strips.json` (append-only honesty).
 **No teleport found on any desktop nat strip — no src/ change for nat.**
 The nat phone cells are DISCLOSED, not skipped: blocked by the concept's
 own D18 phoneHidden gate (evidence above), the Director's note.
+
+---
+
+## firewall — 16 strips / 96 frames, shot from pushed hash `e8f6513e` (tree clean, srcClean=true)
+
+Captions read against `src/components/animations/networking/firewall-labels.ts`.
+Same protocol. **No teleport anywhere**: the persistent trio (laptop /
+red wall / cloud) holds its exact position across every transition and
+never moves without a fade; every new element (rules card, conn-table
+card, whitelist chips, arcs, tags) fades in at the position where it
+settles.
+
+### desktop 1440
+
+- `firewall/s1to2-strip-ar-1440.png` (−395/197/288/345/381/1846):
+  pre-click = s1 per «كل الطرق بين النصفين تمر من بوابة واحدة — لا طريق
+  آخر» (الشبكة الداخلية dashed box with 3 devices, البوابة واحدة chip on
+  the red wall, الإنترنت cloud); 197 hold; 288 old ~85 %; 345 old ~55 %;
+  381 old ~30 % (even ghosting); settled = s2 per «القواعد تُفحص
+  بالترتيب — وأول تطابق يحسم» (DENY port 23 / ALLOW port 443 highlighted
+  / رفض كل الباقي, «حزمة :443» chip, check). Fade ✓
+- `firewall/s1to2-strip-en-1440.png` (−278/163/250/275/347/1842):
+  pre-click = s1 ("every route between the two halves passes one gate —
+  no other path"); 163 hold; 250 old ~85 %; 275 old ~60 %; 347 old ~30 %;
+  settled = s2 ("rules are examined in order — the first match decides").
+  Fade ✓
+- `firewall/s2to3-strip-ar-1440.png` (−242/198/229/269/346/1843) —
+  metric HARDCUT 0.69, **read clean**: pre-click = s2; **198 the
+  low-visibility overlap — the leaving rules card's pale box + chip
+  ghost AND the entering s3's empty wall-card ghost, both ≤ 15 %** (the
+  ~100 ms commit block swallowed the mid-fade frames before it); 229
+  the s3 ghosts (laptop left / wall centre / cloud right) ~15 %; 269
+  ~40 %; 346 ~80 % with the s3 caption; settled = s3 per «جدار عديم
+  الحالة لا يتذكر الطلب — فالرد المشروع يُوقف كمتسلل» (طلب خارج arc,
+  the wall, الرد أُوقف). The flag = the pre-click→198 changed-cell flip
+  around the commit block; the enter side is progressive across
+  229→346; nothing moves without a fade. Fade ✓
+- `firewall/s2to3-strip-en-1440.png` (−263/213/261/288/316/1865) —
+  metric HARDCUT 0.667, **read clean**: same shape — 213 the
+  low-visibility overlap (leaving card box + chip ghost over the
+  entering trio ghosts); 261 ~35 %; 288 ~55 %; 316 ~75 %; settled = s3
+  ("a stateless firewall forgets the request — the legitimate reply is
+  stopped as an intruder"). Fade ✓
+- `firewall/s3to4-strip-ar-1440.png` (−397/203/280/313/370/1852):
+  pre-click = s3; 203 hold; 280 old ~85 %; 313 old ~65 %; 370 old ~40 %
+  + جدول الاتصالات ghost; settled = s4 per «جدول الاتصالات يتذكّر —
+  فالرد المطابق يعبر فورًا» (conn 1 row highlighted, الرقم طابق الدفتر,
+  the pass arc, رد مزعوم stopped). Fade ✓
+- `firewall/s3to4-strip-en-1440.png` (−227/211/277/312/359/1857):
+  pre-click = s3; 211 hold; 277 old ~65 %; 312 old ~45 % + the
+  connection-table ghost; 359 old ~15 %; settled = s4 ("the connection
+  table remembers — the matching reply crosses instantly"). Fade ✓
+- `firewall/s4to5-strip-ar-1440.png` (−303/145/207/240/338/1897):
+  pre-click = s4; 145 old ~80 %; 207 old ~35 % (the persistent trio
+  holds); 240 old ~30 % + laptop double-ghost; 338 old ~25 %; settled =
+  s5 per «كل شيء ممنوع افتراضيًا — والاستثناءات وحدها تمر» (القائمة
+  البيضاء chip, the allow arc, the deny chips, سلّة المنع). The
+  whitelist/deny elements enter between the last mid and the settled
+  capture (drift recorded) — the leave side is on the frames, the trio
+  never moves. Fade ✓
+- `firewall/s4to5-strip-en-1440.png` (−289/134/172/223/332/1860):
+  pre-click = s4; 134 old ~85 %; 172 old ~55 %; 223 old ~40 %; 332 old
+  ~15 % (trio only); settled = s5 ("everything denied by default —
+  exceptions alone pass" + whitelist :443 · :53 + the :443/53 pass
+  chips + the red 23 deny). Fade ✓
+
+### phone 390 (the authored mobile composition + its step band)
+
+- `firewall/s1to2-strip-ar-390.png` (−177/60/149/248/331/1824):
+  pre-click = s1 with band; 60 the band left first, old ~90 %; **149
+  the leave mid-fade ON the frame (old ~30 %, even ghosting)**; 248 the
+  crossfade low point (blank); 331 «حزمة :443» ghost entering; settled
+  = s2 band («القواعد تُفحص بالترتيب…»). Fade ✓
+- `firewall/s2to3-strip-ar-390.png` (−198/61/143/241/325/1808) —
+  metric HARDCUT 0.66, **read clean**: pre-click = s2 with band; 61 the
+  leaving rules card mid-fade (the pale box ghost + the chip, the small
+  row text below visibility at this opacity); **143 the overlap — old
+  card ghost ~15 % AND the entering laptop/wall/cloud ghosts ~20 %**;
+  241 old gone, the trio ~70 %; 325 solid; settled = s3 band («جدار
+  عديم الحالة…»). The flag = the 61→143 pair around the commit block.
+  Fade ✓
+- `firewall/s3to4-strip-ar-390.png` (−185/87/150/242/324/1829):
+  pre-click = s3 with band; 87 band left, old ~95 %; 150 old ~60 %
+  (طلب خارج ghost + laptop double-ghost); 242 old ~15 %; 324 the trio
+  (the low point); settled = s4 band («جدول الاتصالات يتذكّر…» + the
+  conn 1 card). The s4 card enters after the last mid — leave side on
+  frames. Fade ✓
+- `firewall/s4to5-strip-ar-390.png` (−249/73/143/245/326/1816) —
+  metric HARDCUT 0.667, **read clean**: pre-click = s4 with band; 73
+  band left, old ~90 %; **143 the overlap — جدول الاتصالات ghost ~35 %
+  + the entering trio**; 245 old ~5 %; 326 the trio (low point);
+  settled = s5 band («كل شيء ممنوع افتراضيًا…» + القائمة البيضاء +
+  ✓:443/✗ chips). The flag = the 245→326→settled gap swallowing the
+  enter mid-fade; the leave and overlap are ON the frames; the trio
+  never moves. Fade ✓
+- `firewall/s1to2-strip-en-390.png` (−177/63/148/247/348/1828):
+  pre-click = s1 with band; 63 band left; **148 the leave mid-fade ON
+  the frame (old ~30 %)**; 247 blank low point; 348 "packet :443" ghost;
+  settled = s2 band ("rules are examined in order…"). Fade ✓
+- `firewall/s2to3-strip-en-390.png` (−133/70/142/243/324/1834) —
+  metric HARDCUT 0.811, **read clean**: pre-click = s2 with band; 70
+  the leaving card mid-fade (pale box + chip); **142 the overlap — old
+  ghost ~15 % + the entering laptop/wall/cloud ghosts**; 243 the trio
+  ~70 %; 324 solid; settled = s3 band ("a stateless firewall forgets
+  the request…"). The flag = the 70→142 straddle. Fade ✓
+- `firewall/s3to4-strip-en-390.png` (−133/66/149/246/326/1812):
+  pre-click = s3 with band; 66 band left; 149 old ~50 % (request out
+  ghost + laptop double-ghost); 246 old ~10 %; 326 the trio; settled =
+  s4 band ("the connection table remembers…"). Fade ✓
+- `firewall/s4to5-strip-en-390.png` (−251/51/147/242/325/1824) —
+  metric HARDCUT 0.688, **read clean**: pre-click = s4 with band; 51
+  band left; **147 the overlap — connection-table ghost ~20 % + the
+  trio entering**; 242 the trio; 325 the trio; settled = s5 band
+  ("everything denied by default…" + whitelist + ✓:443/✗ chips). Fade ✓
+
+**The 6 HARDCUT flags** (s2→3 on all four cells 0.66–0.811; s4→5 ar-390
+0.667 / en-390 0.688) share ONE shape: the ~100 ms commit block ate the
+delivered frames around the crossfade's lowest-visibility moment, so
+the scan's biggest changed-cell step lands on the pair around it. In
+every flagged strip the overlap itself is ON a delivered frame (198 /
+213 / 61→143 / 142 / 143 / 147) and the enter side is progressive
+across the following frames — the same benign artifact the motion-
+jumpcut header documents and the accepted FL24 verdict carried. The
+law is the arbiter. **No teleport found — no src/ change for
+firewall.**
+
+---
+
+## The law link (all three scenes)
+
+`node tests/ci/motion-jumpcut.test.mjs` re-run on this tree right after
+the firewall captures: selftest 4/4 + live 8/8 → PASS exit 0
+(`law-motion-jumpcut-firewall-tree.txt`; the dns-tree run is
+`law-motion-jumpcut-dns-tree.txt`). The law is wired in test:ci,
+append-only, untouched by this task — the only src bytes on the dev tip
+between the shots are OTHER agents' lanes (w7c dock-chip, w2c4
+deep-links, w5 rb-fsm), none of them scenes.
+
+## The tally
+
+- strips: dns 16 + nat 8 (+8 phone cells blocked by the nat
+  phoneHidden gate, disclosed with probes + gate frames) + firewall 16
+  = **40 strips / 240 frames shot + 2 gate disclosure frames**.
+- teleports found: **0** — no scene needed a fix, no src/ change in
+  this task, the stage's §7 T2 leave/enter mechanism held everywhere
+  it was exercisable (nat@390 excluded: its step change is not
+  reachable on the phone BY DESIGN until the D18 phoneHidden gate
+  lifts — the Director's own note, ORDERS 10:20).

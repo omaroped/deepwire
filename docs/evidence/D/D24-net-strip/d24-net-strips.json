@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-01T11:02:15.635Z",
-  "base": "http://127.0.0.1:46337",
+  "generatedAt": "2026-11-01T11:12:52.857Z",
+  "base": "http://127.0.0.1:38189",
   "window": {
     "midTargetsMs": [
       60,
@@ -1206,12 +1206,754 @@
       "viewport": "390",
       "hash": "51852be6b778f592253086f6ada7d888a7c29700",
       "error": "next button \"Next step\" not visible"
+    },
+    {
+      "name": "firewall/s1to2-strip-ar-1440.png",
+      "course": "networking",
+      "concept": "firewall",
+      "from": 1,
+      "to": 2,
+      "locale": "ar",
+      "viewport": "1440",
+      "hash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -395,
+        197,
+        288,
+        345,
+        381,
+        1846
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+197 ms",
+        "+288 ms",
+        "+345 ms",
+        "+381 ms",
+        "+1846 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        137,
+        138,
+        105,
+        51
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 38,
+      "metricCells": "51x23",
+      "changedCells": 216,
+      "maxJumpFraction": 0.204,
+      "verdict": "continuous"
+    },
+    {
+      "name": "firewall/s2to3-strip-ar-1440.png",
+      "course": "networking",
+      "concept": "firewall",
+      "from": 2,
+      "to": 3,
+      "locale": "ar",
+      "viewport": "1440",
+      "hash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -242,
+        198,
+        229,
+        269,
+        346,
+        1843
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+198 ms",
+        "+229 ms",
+        "+269 ms",
+        "+346 ms",
+        "+1843 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        138,
+        79,
+        29,
+        16
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 30,
+      "metricCells": "51x23",
+      "changedCells": 203,
+      "maxJumpFraction": 0.69,
+      "verdict": "HARDCUT",
+      "note": "single maxJump step = the FL2-documented benign artifact: the step-change commit blocks the main thread ~100 ms so the screencast straddles it; the fade evidence is the frame sequence around it (the law is the arbiter, see motion-jumpcut)"
+    },
+    {
+      "name": "firewall/s3to4-strip-ar-1440.png",
+      "course": "networking",
+      "concept": "firewall",
+      "from": 3,
+      "to": 4,
+      "locale": "ar",
+      "viewport": "1440",
+      "hash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -397,
+        203,
+        280,
+        313,
+        370,
+        1852
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+203 ms",
+        "+280 ms",
+        "+313 ms",
+        "+370 ms",
+        "+1852 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        143,
+        130,
+        73,
+        40
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 36,
+      "metricCells": "51x23",
+      "changedCells": 158,
+      "maxJumpFraction": 0.146,
+      "verdict": "continuous"
+    },
+    {
+      "name": "firewall/s4to5-strip-ar-1440.png",
+      "course": "networking",
+      "concept": "firewall",
+      "from": 4,
+      "to": 5,
+      "locale": "ar",
+      "viewport": "1440",
+      "hash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -303,
+        145,
+        207,
+        240,
+        338,
+        1897
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+145 ms",
+        "+207 ms",
+        "+240 ms",
+        "+338 ms",
+        "+1897 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        85,
+        57,
+        0,
+        8
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 31,
+      "metricCells": "51x23",
+      "changedCells": 198,
+      "maxJumpFraction": 0.434,
+      "verdict": "continuous"
+    },
+    {
+      "name": "firewall/s1to2-strip-en-1440.png",
+      "course": "networking",
+      "concept": "firewall",
+      "from": 1,
+      "to": 2,
+      "locale": "en",
+      "viewport": "1440",
+      "hash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -278,
+        163,
+        250,
+        275,
+        347,
+        1842
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+163 ms",
+        "+250 ms",
+        "+275 ms",
+        "+347 ms",
+        "+1842 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        103,
+        100,
+        35,
+        17
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 31,
+      "metricCells": "51x23",
+      "changedCells": 214,
+      "maxJumpFraction": 0.215,
+      "verdict": "continuous"
+    },
+    {
+      "name": "firewall/s2to3-strip-en-1440.png",
+      "course": "networking",
+      "concept": "firewall",
+      "from": 2,
+      "to": 3,
+      "locale": "en",
+      "viewport": "1440",
+      "hash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -263,
+        213,
+        261,
+        288,
+        316,
+        1865
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+213 ms",
+        "+261 ms",
+        "+288 ms",
+        "+316 ms",
+        "+1865 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        153,
+        111,
+        48,
+        -14
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 30,
+      "metricCells": "51x23",
+      "changedCells": 216,
+      "maxJumpFraction": 0.667,
+      "verdict": "HARDCUT",
+      "note": "single maxJump step = the FL2-documented benign artifact: the step-change commit blocks the main thread ~100 ms so the screencast straddles it; the fade evidence is the frame sequence around it (the law is the arbiter, see motion-jumpcut)"
+    },
+    {
+      "name": "firewall/s3to4-strip-en-1440.png",
+      "course": "networking",
+      "concept": "firewall",
+      "from": 3,
+      "to": 4,
+      "locale": "en",
+      "viewport": "1440",
+      "hash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -227,
+        211,
+        277,
+        312,
+        359,
+        1857
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+211 ms",
+        "+277 ms",
+        "+312 ms",
+        "+359 ms",
+        "+1857 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        151,
+        127,
+        72,
+        29
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 30,
+      "metricCells": "51x23",
+      "changedCells": 167,
+      "maxJumpFraction": 0.347,
+      "verdict": "continuous"
+    },
+    {
+      "name": "firewall/s4to5-strip-en-1440.png",
+      "course": "networking",
+      "concept": "firewall",
+      "from": 4,
+      "to": 5,
+      "locale": "en",
+      "viewport": "1440",
+      "hash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -289,
+        134,
+        172,
+        223,
+        332,
+        1860
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+134 ms",
+        "+172 ms",
+        "+223 ms",
+        "+332 ms",
+        "+1860 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        74,
+        22,
+        -17,
+        2
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 32,
+      "metricCells": "51x23",
+      "changedCells": 211,
+      "maxJumpFraction": 0.436,
+      "verdict": "continuous"
+    },
+    {
+      "name": "firewall/s1to2-strip-ar-390.png",
+      "course": "networking",
+      "concept": "firewall",
+      "from": 1,
+      "to": 2,
+      "locale": "ar",
+      "viewport": "390",
+      "hash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -177,
+        60,
+        149,
+        248,
+        331,
+        1824
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+60 ms",
+        "+149 ms",
+        "+248 ms",
+        "+331 ms",
+        "+1824 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        0,
+        -1,
+        8,
+        1
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 57,
+      "metricCells": "16x12",
+      "changedCells": 50,
+      "maxJumpFraction": 0.34,
+      "verdict": "continuous"
+    },
+    {
+      "name": "firewall/s2to3-strip-ar-390.png",
+      "course": "networking",
+      "concept": "firewall",
+      "from": 2,
+      "to": 3,
+      "locale": "ar",
+      "viewport": "390",
+      "hash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -198,
+        61,
+        143,
+        241,
+        325,
+        1808
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+61 ms",
+        "+143 ms",
+        "+241 ms",
+        "+325 ms",
+        "+1808 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        1,
+        -7,
+        1,
+        -5
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 57,
+      "metricCells": "16x12",
+      "changedCells": 53,
+      "maxJumpFraction": 0.66,
+      "verdict": "HARDCUT",
+      "note": "single maxJump step = the FL2-documented benign artifact: the step-change commit blocks the main thread ~100 ms so the screencast straddles it; the fade evidence is the frame sequence around it (the law is the arbiter, see motion-jumpcut)"
+    },
+    {
+      "name": "firewall/s3to4-strip-ar-390.png",
+      "course": "networking",
+      "concept": "firewall",
+      "from": 3,
+      "to": 4,
+      "locale": "ar",
+      "viewport": "390",
+      "hash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -185,
+        87,
+        150,
+        242,
+        324,
+        1829
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+87 ms",
+        "+150 ms",
+        "+242 ms",
+        "+324 ms",
+        "+1829 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        27,
+        0,
+        2,
+        -6
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 58,
+      "metricCells": "16x12",
+      "changedCells": 63,
+      "maxJumpFraction": 0.413,
+      "verdict": "continuous"
+    },
+    {
+      "name": "firewall/s4to5-strip-ar-390.png",
+      "course": "networking",
+      "concept": "firewall",
+      "from": 4,
+      "to": 5,
+      "locale": "ar",
+      "viewport": "390",
+      "hash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -249,
+        73,
+        143,
+        245,
+        326,
+        1816
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+73 ms",
+        "+143 ms",
+        "+245 ms",
+        "+326 ms",
+        "+1816 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        13,
+        -7,
+        5,
+        -4
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 57,
+      "metricCells": "16x12",
+      "changedCells": 33,
+      "maxJumpFraction": 0.667,
+      "verdict": "HARDCUT",
+      "note": "single maxJump step = the FL2-documented benign artifact: the step-change commit blocks the main thread ~100 ms so the screencast straddles it; the fade evidence is the frame sequence around it (the law is the arbiter, see motion-jumpcut)"
+    },
+    {
+      "name": "firewall/s1to2-strip-en-390.png",
+      "course": "networking",
+      "concept": "firewall",
+      "from": 1,
+      "to": 2,
+      "locale": "en",
+      "viewport": "390",
+      "hash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -177,
+        63,
+        148,
+        247,
+        348,
+        1828
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+63 ms",
+        "+148 ms",
+        "+247 ms",
+        "+348 ms",
+        "+1828 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        3,
+        -2,
+        7,
+        18
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 59,
+      "metricCells": "16x12",
+      "changedCells": 47,
+      "maxJumpFraction": 0.234,
+      "verdict": "continuous"
+    },
+    {
+      "name": "firewall/s2to3-strip-en-390.png",
+      "course": "networking",
+      "concept": "firewall",
+      "from": 2,
+      "to": 3,
+      "locale": "en",
+      "viewport": "390",
+      "hash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -133,
+        70,
+        142,
+        243,
+        324,
+        1834
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+70 ms",
+        "+142 ms",
+        "+243 ms",
+        "+324 ms",
+        "+1834 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        10,
+        -8,
+        3,
+        -6
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 58,
+      "metricCells": "16x12",
+      "changedCells": 53,
+      "maxJumpFraction": 0.811,
+      "verdict": "HARDCUT",
+      "note": "single maxJump step = the FL2-documented benign artifact: the step-change commit blocks the main thread ~100 ms so the screencast straddles it; the fade evidence is the frame sequence around it (the law is the arbiter, see motion-jumpcut)"
+    },
+    {
+      "name": "firewall/s3to4-strip-en-390.png",
+      "course": "networking",
+      "concept": "firewall",
+      "from": 3,
+      "to": 4,
+      "locale": "en",
+      "viewport": "390",
+      "hash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -133,
+        66,
+        149,
+        246,
+        326,
+        1812
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+66 ms",
+        "+149 ms",
+        "+246 ms",
+        "+326 ms",
+        "+1812 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        6,
+        -1,
+        6,
+        -4
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 55,
+      "metricCells": "16x12",
+      "changedCells": 34,
+      "maxJumpFraction": 0.412,
+      "verdict": "continuous"
+    },
+    {
+      "name": "firewall/s4to5-strip-en-390.png",
+      "course": "networking",
+      "concept": "firewall",
+      "from": 4,
+      "to": 5,
+      "locale": "en",
+      "viewport": "390",
+      "hash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
+      "mode": "screencast",
+      "msClock": "cdp",
+      "pickedMs": [
+        -251,
+        51,
+        147,
+        242,
+        325,
+        1824
+      ],
+      "pickedLabels": [
+        "pre-click",
+        "+51 ms",
+        "+147 ms",
+        "+242 ms",
+        "+325 ms",
+        "+1824 ms (settled)"
+      ],
+      "midTargetsMs": [
+        60,
+        150,
+        240,
+        330
+      ],
+      "driftMs": [
+        -9,
+        -3,
+        2,
+        -5
+      ],
+      "distinctVerified": true,
+      "framesDelivered": 58,
+      "metricCells": "16x12",
+      "changedCells": 32,
+      "maxJumpFraction": 0.688,
+      "verdict": "HARDCUT",
+      "note": "single maxJump step = the FL2-documented benign artifact: the step-change commit blocks the main thread ~100 ms so the screencast straddles it; the fade evidence is the frame sequence around it (the law is the arbiter, see motion-jumpcut)"
     }
   ],
-  "shotFromHash": "51852be6b778f592253086f6ada7d888a7c29700",
+  "shotFromHash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
   "shotTreeClean": true,
   "shotScenes": [
-    "nat"
+    "firewall"
   ],
   "shotTreeSrcClean": true,
   "shotTreeDirtyPaths": []

@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-11-01T18:08:36.083Z",
+  "base": "http://127.0.0.1:3100",
+  "frames": [
+    {
+      "name": "rb-ai-loop-ar-1440.png",
+      "concept": "rb-ai",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-ai?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "شريط زمني يجري: ذراع مبرمجة تعمل على خط الإنتاج، فشبكة تتدرب في المحاكاة بالمكافأة، فتُنقل المهارة إلى الروبوت الحقيقي، ثم نموذج واحد يستقبل صورة وأمرًا لغويًا فيتحرك",
+      "animateElements": 46,
+      "ok": true
+    },
+    {
+      "name": "rb-ai-loop-ar-390.png",
+      "concept": "rb-ai",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-ai?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "شريط زمني يجري: ذراع مبرمجة تعمل على خط الإنتاج، فشبكة تتدرب في المحاكاة بالمكافأة، فتُنقل المهارة إلى الروبوت الحقيقي، ثم نموذج واحد يستقبل صورة وأمرًا لغويًا فيتحرك",
+      "animateElements": 46,
+      "ok": true
+    },
+    {
+      "name": "rb-ai-loop-en-1440.png",
+      "concept": "rb-ai",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-ai?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "A timeline runs: a scripted arm working the production line, then a network training in simulation by reward, then the skill moves onto the real robot, then one model takes an image and a language command and moves",
+      "animateElements": 46,
+      "ok": true
+    },
+    {
+      "name": "rb-ai-loop-en-390.png",
+      "concept": "rb-ai",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-ai?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "A timeline runs: a scripted arm working the production line, then a network training in simulation by reward, then the skill moves onto the real robot, then one model takes an image and a language command and moves",
+      "animateElements": 46,
+      "ok": true
+    }
+  ]
+}

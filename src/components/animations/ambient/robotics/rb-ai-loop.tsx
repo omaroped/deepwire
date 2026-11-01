@@ -20,12 +20,18 @@
 
 import React from "react";
 export { RB_AI_LOOP_LABELS } from "./rb-ai-loop-texts";
-import { Amb, ALbl, AChip, Timed, PhaseDot, GlowNode, Ripple } from "../shared";
+import { Amb, ALbl, AChip, Timed, PhaseDot, Ripple } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_AI_LOOP_TEXTS, RB_AI_LOOP_LABELS } from "./rb-ai-loop-texts";
 import { MobileRobotSide, fitView, makeView } from "../../robotics/rb-kit";
 
 const DUR = 12;
+
+/* four pulses per period (one per 3 s) — the two glow nodes' exact old
+   rhythm (a GlowNode dur={3} would be a second clock), restated as
+   keyTimes fractions of DUR; pulse seams are value-continuous. */
+const PULSE_KT = "0;.125;.25;.375;.5;.625;.75;.875;1";
+
 const ACC = "var(--mod-robotics)";
 const CYAN = "var(--net-cyan)";
 const GREEN = "var(--net-green)";
@@ -127,7 +133,16 @@ export function RbAiLoop({ lang }: AmbientSceneProps) {
           <circle cx={243} cy={139} r={2.2} fill={GREEN} opacity={0.75} />
           <circle cx={261} cy={118} r={2.2} fill={GREEN} opacity={0.75} />
           <circle cx={278} cy={110} r={2.2} fill={GREEN} opacity={0.75} />
-          <GlowNode x={292} y={112} r={3.5} color={GREEN} dur={3} />
+          <g>
+            <circle cx={292} cy={112} r={3.5} fill={GREEN}>
+              <animate attributeName="r" values="3.5;5.075;3.5;5.075;3.5;5.075;3.5;5.075;3.5" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+              <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1;.45;1" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+            </circle>
+            <circle cx={292} cy={112} r={8.4} fill="none" stroke={GREEN} strokeWidth={1} opacity={0.25}>
+              <animate attributeName="r" values="7;11.2;7;11.2;7;11.2;7;11.2;7" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+              <animate attributeName="opacity" values=".35;0;.35;.35;0;.35;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+            </circle>
+          </g>
         </g>
       </Timed>
       {/* two failed tries, then the glowing one */}
@@ -169,7 +184,16 @@ export function RbAiLoop({ lang }: AmbientSceneProps) {
           <path d={IMG_IN} fill="none" stroke={CYAN} strokeWidth={1} strokeDasharray="2 4" opacity={0.35} />
           <path d={LANG_IN} fill="none" stroke={VIOLET} strokeWidth={1} strokeDasharray="2 4" opacity={0.35} />
           <path d={MOTION_IN} fill="none" stroke={ACC} strokeWidth={1} strokeDasharray="2 4" opacity={0.35} />
-          <GlowNode x={392} y={152} r={5} color={VIOLET} dur={3} />
+          <g>
+            <circle cx={392} cy={152} r={5} fill={VIOLET}>
+              <animate attributeName="r" values="5;7.25;5;7.25;5;7.25;5;7.25;5" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+              <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1;.45;1" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+            </circle>
+            <circle cx={392} cy={152} r={12} fill="none" stroke={VIOLET} strokeWidth={1} opacity={0.25}>
+              <animate attributeName="r" values="10;16;10;16;10;16;10;16;10" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+              <animate attributeName="opacity" values=".35;0;.35;.35;0;.35;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
+            </circle>
+          </g>
           <ALbl x={392} y={126} size={12} fill={VIOLET}>
             {"VLA"}
           </ALbl>

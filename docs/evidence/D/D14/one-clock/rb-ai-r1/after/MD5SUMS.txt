@@ -1,0 +1,4 @@
+8dc574d8767195267a9dd1ad738e3e3f  rb-ai-loop-ar-1440.png
+d69314e7fe0e0da634968883359d2627  rb-ai-loop-ar-390.png
+b85ad833f660337f6ed1c4ebc69d821c  rb-ai-loop-en-1440.png
+0de84c6085cfbcfa8f2ae9670c8135b5  rb-ai-loop-en-390.png

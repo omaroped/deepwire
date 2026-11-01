@@ -3,6 +3,14 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T1935Z — w8b: FL23 loop-one-clock concept 5/7 — rb-ai 2 rows → 0, MY LANE DONE (Director 19:00 pick; law down to 1 row = rb-kinematics, w5's)
+
+- **The rows** (law's own output, both in rb-ai-loop.tsx): :130 GlowNode dur={3} (RL target node, r 3.5 green) · :172 GlowNode dur={3} (VLA model node, r 5 violet) — two pulse sites on private 3 s clocks inside the law-locked DUR = 12.
+- **The fix** (ONE file, rhythms preserved exactly): both nodes became inline circles with GlowNode's own values (RL core r 3.5→5.075, halo 7→11.2; VLA core 5→7.25, halo 10→16; opacities 1↔.45 / .35↔0) pulsing **4 pulses/period** (one per 3 s, 9-point keyTimes PULSE_KT — the accepted shape), seams value-continuous, keyTimes strictly monotonic. No motion-map claims; GlowNode import drops. No threshold touched; the law file untouched.
+- **VERIFY**: "✓ rb-ai: one period (12) covers 30 clock site(s) across 2 file(s)" (was 24 + 2 rows); tests/ci/rb-ai.test.mjs EXIT 0; lint 0 errors (11 pre-existing warnings, py-variables = w1d's); tsc 0; SMIL parity 46 = 46 per cell.
+- **Evidence**: docs/evidence/D/D14/one-clock/rb-ai-r1/ — 4 before + 4 after PNGs ({ar,en}×{1440,390}, ?mode=loop), all 4 after-frames opened at 100 % and read against their captions into VIEWED.md (shot phase = the Q2 RL beat; the replaced RL node glow visible and pixel-equal to before; the VLA node rides the same verified shape outside the shot phase); manifests + MD5SUMS 4+4 + law before/after. Provenance: single-session 3100 shots; the sandbox OOM-reaped the server once between law-after and the after shoot — restarted, warmed, after set reshot whole, disclosed.
+- **Lane state**: rb-vision landed first this session (8d0bf7c1, own REPORTS entry). Law is now **45 concepts, 1 off-clock: rb-kinematics (w5's)** — the moment w5 lands it, test:ci wiring at 45/45 is w6d's (hand-off note in docs/team/msgs/).
+
 ## 2026-11-01T1915Z — w8b: FL23 loop-one-clock concept 4/7 — rb-vision 1 row → 0 (Director 19:00 pick; rb-ai next in my lane; rb-kinematics stays w5's)
 
 - **The row** (law's own output): :158 GlowNode dur={3} — the decision-node pulse at the arrow's landing rode a private 3 s clock inside the law-locked DUR = 12.

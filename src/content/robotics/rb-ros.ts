@@ -110,7 +110,7 @@ export const rbRos: BilingualConcept = {
           "id": "nodes",
           "title": "عقد لا عملاق واحد",
           "duration": 10,
-          "narration": "الفكرة: لا عملاق واحد — البرنامج العملاق يُشطب على المسرح وتقفز منه ثلاث عقد مستقلة، لكل بطاقة اسم وخدمة واحدة: ⁦/camera⁩ تقرأ العالم، و⁦/planner⁩ يحسب المسار، و⁦/driver⁩ يقود العجلات. مثال بالأرقام: ثلاث عقد تكفي لتسيير روبوتنا — عقدة عين وعقدة دماغ وعقدة تروس — كل واحدة عملية مستقلة تُشغَّل وحدها. خطأ شائع: أن العقد يجب أن تكون بلغة واحدة أو داخل عملية واحدة — لا؛ عقدة مكتوبة ببايثون وأخرى بـ rclcpp تتكلمان على الموضوع نفسه بلا أن يعرف أحدهما تفاصيل الآخر. في الواقع: في ROS 2 تُشغَّل كل عقدة بأمر ros2 run وتُكتب بـ rclcpp أو rclpy — خرائط الملاحة والتخطيط والقيادة عقد منفصلة فعلًا."
+          "narration": "الفكرة: لا عملاق واحد — البرنامج العملاق يُشطب على المسرح وتقفز منه ثلاث عقد مستقلة، لكل بطاقة اسم وخدمة واحدة: ⁦/camera⁩ تقرأ العالم، و⁦/planner⁩ يحسب المسار، و⁦/driver⁩ يقود العجلات. مثال بالأرقام: 3 عقد تكفي لتسيير روبوتنا كاملًا — /camera العين و/planner الدماغ و/driver التروس — 3 برامج مستقلة تُشغَّل كل واحدة وحدها وتتكامل كفريق واحد. خطأ شائع: أن العقد يجب أن تكون بلغة واحدة أو داخل عملية واحدة — لا؛ عقدة مكتوبة ببايثون وأخرى بـ rclcpp تتكلمان على الموضوع نفسه بلا أن يعرف أحدهما تفاصيل الآخر. في الواقع: في ROS 2 تُشغَّل كل عقدة بأمر ros2 run وتُكتب بـ rclcpp أو rclpy — خرائط الملاحة والتخطيط والقيادة عقد منفصلة فعلًا."
         },
         {
           "id": "topics",
@@ -142,7 +142,7 @@ export const rbRos: BilingualConcept = {
           "id": "nodes",
           "title": "Nodes, not one giant",
           "duration": 10,
-          "narration": "The idea: no single giant — the giant program is crossed out on stage and three independent nodes pop out, each card wearing a name and one service: /camera reads the world, /planner plans the route, /driver drives the wheels. Worked example: three nodes suffice to run our robot — an eye node, a brain node, a gear node — each an independent process launched on its own. Common mistake: that nodes must share one language or one process — no; a Python node and an rclcpp node talk on the same topic without knowing each other's details. In real life: ROS 2 launches each node with ros2 run and writes it in rclcpp or rclpy — navigation maps, planning and driving really are separate nodes."
+          "narration": "The idea: no single giant — the giant program is crossed out on stage and three independent nodes pop out, each card wearing a name and one service: /camera reads the world, /planner plans the route, /driver drives the wheels. Worked example: 3 nodes suffice to run our whole robot — /camera the eye, /planner the brain, /driver the gears — 3 independent programs, each launched on its own, completing each other like one team. Common mistake: that nodes must share one language or one process — no; a Python node and an rclcpp node talk on the same topic without knowing each other's details. In real life: ROS 2 launches each node with ros2 run and writes it in rclcpp or rclpy — navigation maps, planning and driving really are separate nodes."
         },
         {
           "id": "topics",

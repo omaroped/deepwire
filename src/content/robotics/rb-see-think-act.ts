@@ -119,7 +119,7 @@ export const rbSeeThinkAct: BilingualConcept = {
         {
           "id": "spine",
           "title": "الحلقة التي يُبنى عليها كل شيء",
-          "narration": "الفكرة: ثلاث مراحل على حلقة واحدة — يحسّ فتفكّر فيعمل — ثم يعود سهم العالم إلى العين فيبدأ الدور من جديد؛ بلا سهم العودة لا توجد دورة أصلًا. مثال بالأرقام: ثلاث مراحل فقط (إحساس، تفكير، عمل) تكرر نفسها بلا توقف — والعودة هي الحلقة الرابعة الخفية. في الواقع: كل درس قادم في هذا المقرر يتوسع في صندوق واحد من هذه الحلقة — المشغّلات في العمل، والحساسات في الإحساس، والتحكم والسلوك في التفكير.",
+          "narration": "الفكرة: ثلاث مراحل على حلقة واحدة — يحسّ فتفكّر فيعمل — ثم يعود سهم العالم إلى العين فيبدأ الدور من جديد؛ بلا سهم العودة لا توجد دورة أصلًا. مثال بالأرقام: 3 مراحل فقط (إحساس، تفكير، عمل) تكرر نفسها بلا توقف — والسهم العائد هو الحلقة الرابعة الخفية التي تُغلق الدورة. في الواقع: كل درس قادم في هذا المقرر يتوسع في صندوق واحد من هذه الحلقة — المشغّلات في العمل، والحساسات في الإحساس، والتحكم والسلوك في التفكير.",
           "duration": 11
         },
         {
@@ -151,7 +151,7 @@ export const rbSeeThinkAct: BilingualConcept = {
         {
           "id": "spine",
           "title": "The loop everything is built on",
-          "narration": "The idea: three phases on one ring — it senses, then thinks, then acts — and the world's arrow returns to the eye so the turn starts anew; without the return arrow there is no cycle at all. Worked example: just three phases (sense, think, act) repeat without pause — and the return is the hidden fourth stroke. In real life: every coming lesson in this course expands one box of this loop — actuators into Act, sensors into Sense, control and behavior into Think.",
+          "narration": "The idea: three phases on one ring — it senses, then thinks, then acts — and the world's arrow returns to the eye so the turn starts anew; without the return arrow there is no cycle at all. Worked example: just 3 phases (sense, think, act) repeat without pause — and the return arrow is the hidden fourth stroke that closes the loop. In real life: every coming lesson in this course expands one box of this loop — actuators into Act, sensors into Sense, control and behavior into Think.",
           "duration": 11
         },
         {

@@ -76,7 +76,7 @@ steps:
       duration: 14
     - id: vla
       title: "نماذج الرؤية واللغة والعمل"
-      narration: "الفكرة: تجمع نماذج (VLA) الرؤية واللغة والتحكم الحركي في شبكة عصبية موحدة؛ فتستقبل صورة المشهد والأمر البشري لتُنتج زوايا المفاصل مباشرة. مثال بالأرقام: يتدفق تيار الصور وأمر «أحضر الكوب الأزرق» إلى نموذج موحد، فيصدر مباشرة إحداثيات زوايا المفصلين لتحريك الذراع نحو الهدف. في الواقع: نماذج Google RT-2 وOpenVLA تعتمد بنية المحولات (Transformers) لتحويل الرموز اللغوية والبصرية إلى مسارات حركة روبوتية دون وسائط برمجية منفصلة."
+      narration: "الفكرة: تجمع نماذج (VLA) الرؤية واللغة والتحكم الحركي في شبكة عصبية موحدة؛ فتستقبل صورة المشهد والأمر البشري لتُنتج زوايا المفاصل مباشرة. مثال بالأرقام: يتدفق تيار الصور وأمر «أحضر الكوب الأزرق» إلى نموذج موحّد، فيصدر مباشرة زاويتا المفصلين — 64° و38° — الزاويتان نفسان اللتان يقف عندهما الذراع عند الكوب في المشهد، بلا أي خطوة وسيطة. في الواقع: نماذج Google RT-2 وOpenVLA تعتمد بنية المحولات (Transformers) لتحويل الرموز اللغوية والبصرية إلى مسارات حركة روبوتية دون وسائط برمجية منفصلة."
       duration: 13
     - id: today
       title: "محطات تطور الذكاء المجسد"
@@ -98,7 +98,7 @@ steps:
       duration: 14
     - id: vla
       title: "Vision-Language-Action foundation models"
-      narration: "The idea: Vision-Language-Action (VLA) models unify visual perception, natural language, and low-level motor control into a single end-to-end neural network. Worked example: The visual feed and the command \"bring the blue cup\" stream into one model, which directly generates the two joint angles required to reach the target. In real life: Models like Google RT-2 and OpenVLA employ Transformer architectures to map multimodal tokens straight into joint trajectories without intermediate planning pipelines."
+      narration: "The idea: Vision-Language-Action (VLA) models unify visual perception, natural language, and low-level motor control into a single end-to-end neural network. Worked example: The visual feed and the command \"bring the blue cup\" stream into one model, which directly generates the two joint angles — 64° and 38° — the very pose the arm holds at the cup in the scene, with no intermediate step. In real life: Models like Google RT-2 and OpenVLA employ Transformer architectures to map multimodal tokens straight into joint trajectories without intermediate planning pipelines."
       duration: 13
     - id: today
       title: "Evolutionary milestones of embodied AI"

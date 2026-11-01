@@ -133,7 +133,7 @@ export const rbIk: BilingualConcept = {
         {
           "id": "motion",
           "title": "الحلّال الحقيقي أثناء العمل",
-          "narration": "الفكرة: الهدف يركض على حرف الباء والذراع تلاحقه إطارًا بإطار — المحلّل نفسه الذي اختبرناه بوحداته؛ راقبوا المنحنيات الحية: θ1 وθ2 وd. مثال بالأرقام: عند كل إطار يُعاد حل المثلث من جديد، فيمر مسارٌ من ثوانٍ بعشرات الحلول المتتالية. في الواقع: ذراع التعامل مع الصناديق يحسب هذا المسار عشرات المرات في الثانية. سؤال سريع: هدفٌ على بعد 0.80 م من القاعدة، وذراع l1 = 0.50 م وl2 = 0.40 م — هل يوجد حل؟ أ) نعم، فـ0.80 بين 0.10 و0.90 ب) لا، لأنه فوق 0.47 ج) لا، لأنه فوق 0.90. الجواب: أ.",
+          "narration": "الفكرة: الهدف يركض على حرف الباء والذراع تلاحقه إطارًا بإطار — المحلّل نفسه الذي اختبرناه بوحداته؛ راقبوا المنحنيات الحية: θ1 وθ2 وd. مثال بالأرقام: المثلث يُعاد حلّه عند كل إطار من مسار الباء الممتد 13 ثانية، و3 منحنيات حية (θ1 وθ2 وd) تتحدّث معه إطارًا بإطار — عشرات الحلول المتتالية عبر مسارٍ واحد. في الواقع: ذراع التعامل مع الصناديق يحسب هذا المسار عشرات المرات في الثانية. سؤال سريع: هدفٌ على بعد 0.80 م من القاعدة، وذراع l1 = 0.50 م وl2 = 0.40 م — هل يوجد حل؟ أ) نعم، فـ0.80 بين 0.10 و0.90 ب) لا، لأنه فوق 0.47 ج) لا، لأنه فوق 0.90. الجواب: أ.",
           "duration": 13
         }
       ],
@@ -165,7 +165,7 @@ export const rbIk: BilingualConcept = {
         {
           "id": "motion",
           "title": "The real solver at work",
-          "narration": "The idea: the target runs the B stroke and the arm tracks it frame by frame — the same solver we unit-tested with its units; watch the three live plots: θ1, θ2 and d. Worked example: the triangle is re-solved at every frame, so a path of a few seconds passes through dozens of consecutive solutions. In real life: a box-handling arm computes this path tens of times per second. Quick check: a target 0.80 m from the base on an arm with l1 = 0.50 m and l2 = 0.40 m — does a solution exist? a) Yes, 0.80 lies between 0.10 and 0.90. b) No, it is above 0.47. c) No, it is above 0.90. Answer: a.",
+          "narration": "The idea: the target runs the B stroke and the arm tracks it frame by frame — the same solver we unit-tested with its units; watch the three live plots: θ1, θ2 and d. Worked example: the triangle is re-solved at every frame of the 13-second B stroke, and the 3 live plots (θ1, θ2 and d) refresh with it — dozens of consecutive solutions along one path. In real life: a box-handling arm computes this path tens of times per second. Quick check: a target 0.80 m from the base on an arm with l1 = 0.50 m and l2 = 0.40 m — does a solution exist? a) Yes, 0.80 lies between 0.10 and 0.90. b) No, it is above 0.47. c) No, it is above 0.90. Answer: a.",
           "duration": 13
         }
       ]

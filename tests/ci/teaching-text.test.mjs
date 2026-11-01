@@ -89,9 +89,13 @@ const OWE_RB = [];
 
 /* steps whose worked example carries no digit (their numbers live in the
    في الواقع / سؤال سريع spans) — accepted 05:50; may only SHRINK */
-const WORKED_DIGIT_DEBT = new Set([
-  "rb-ai:4", "rb-ik:5", "rb-ros:1", "rb-see-think-act:1",
-]);
+/* RB4-w5 (2026-11-01): the 4 disclosed debts (rb-ai:4, rb-ik:5, rb-ros:1,
+   rb-see-think-act:1) are RETIRED — one numbered worked example each, anchored
+   on the scenes' own taught numbers (rb-ai VLA pose 64°/38° = VLA_Q; rb-ik the
+   13 s B stroke + the 3 live plots; rb-ros the 3 node cards; rb-see-think-act
+   the 3 loop stages). The set may only SHRINK — it is now empty and every
+   worked example on every ratcheted step must anchor a real number. */
+const WORKED_DIGIT_DEBT = new Set([]);
 
 /* B. the value-carrier pin (may only grow; verify the mobile source first) */
 const CHIP_CARRIER_NO_TABLE = new Set(["py-variables"]);

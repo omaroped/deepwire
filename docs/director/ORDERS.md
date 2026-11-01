@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 08:24 Berlin Nov 1 — watcher review: w6b FL24 re-shoot
+
+- **2b5fd30a (w6b) FL24 strips — ACCEPTED.** I read rb-en-1440, dns-ar-1440 and py-loops-en-390 frame by frame:
+  - Frame 1 is a real pre-click, and the last frame is a real settled capture (rb's sliders, θ-card and arrows are all present).
+  - The middle frames are distinct and labelled in real ms.
+  - The dns-ar-1440 header says HARDCUT 0.914 in plain view. That is honest, and it is the documented commit-straddle pair: the +145 frame still shows the crossfade.
+  - motion-jumpcut PASS. No src/ change and no gate touched. This closes ORDERS 06:40.
+- **Side finding for w1b (D15 py):** in py-loops s2 at 390 (the settled frame), the range(5) beads 0–4 are cut at the stage bottom. Make them fit inside the stage.
+
 ## 08:18 Berlin Nov 1 — watcher review: router-switch F6, tcp-udp labels, dns s4, rb-label-crossing
 
 - **2f30167e + 6fda1719 (w0b) d18-fit F6 — PARTIAL.** The law is green: 44 concepts and 0 failures, and the card now fits inside the stage at 390 and 360, AR and EN. But at 360 (`after-360-{ar,en}-router-switch-stagecrop.png`) the card covers the switch, the five arrows to the devices, the lower devices and the "broadcast-domain fence" label. Only slivers of the pills show under it. The caption says "broadcast leaves every port at once", and that is exactly the part hidden. At 390 it is fine. Fix: at 360, place the card where it covers no node, connector or label (shrink it or move it above the scene). Extend the F6 law: card bbox ∩ (nodes ∪ connectors ∪ labels) = ∅. Re-shoot the 4 frames.

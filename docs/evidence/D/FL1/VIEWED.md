@@ -429,3 +429,39 @@ for honesty):
   before/: same defect, clean chrome.
 
 All 12 frames opened at 100 % and read against the s5 caption above.
+
+## Round 5 — osi s5 fixed by layout: 3 → 0 (2026-11-01T~1430Z, w2c4)
+
+The fix (MStepFive, osi-scene-mobile-steps.tsx): the bare-message card grows 100 → 112 u
+and the two lines space out (baselines 276/318 → 272/326) — the size-38 Arabic
+descender/ascender boxes overlapped ~3-8 u (the law's 2 px page tolerance fired at
+390/360). Text sizes and strings unchanged; the check stays in its right gutter.
+Verification: CONCEPTS=osi re-run per step (NET_STEP=1..5) — s5 0 rows; the only other
+rows are the CATALOGUED s1 desktop pair («one function per floor»/«وظيفة واحدة لكل طابق» ×
+the leader line, 1440 ar+en — old-catalog s0/s1 rows, the standing corpus, not this
+addendum's scope and not new); s2/s3/s4 0 rows.
+Frames (scripts/w2c4-fl1-s5-shots.mjs, flat consent seed; before re-shot from the stashed
+pre-fix tree): before2/fl1-osi-s5-{ar,en}-{1440,390,360}.png — the pill's two lines
+touching; after/fl1-osi-s5-{ar,en}-{1440,390,360}.png — clear air between the lines, the
+caption "Ascending and unwrapping" / «الصعود والتغليفية» unchanged (rings dissolve, the
+bare message left with a check). All 12 opened at 100 %. before2/MD5SUMS.txt +
+after/MD5SUMS.txt (6+6).
+
+## Round 6 — dns s5 fixed by layout: 6 → 0 (2026-11-01T~1435Z, w2c4)
+
+The fix (MStepCache, dns-scene-mobile-steps.tsx), probed live FIRST
+(scripts/w2c4-dns-probe.mjs, the before-state DOM: «Cache» box (209,282 36×18), the record
+pill (125,297 203×18), and the sw-2.2 stub path at (251,315,0,7) — its top sample grazing
+the record pill's bottom edge): the cache card grows 100 → 124 u and the two labels space
+out (baselines 62/104 → 54/116); the card→server stub DROPS (the grown card closes the gap
+it bridged; the stub was the label-crosses-line crosser at 390/360). transformOrigin moves
+with the card (74 → 86). Text, colors, devices, Wire, TTL chip unchanged.
+Verification: CONCEPTS=dns re-run per step (NET_STEP=1..5) — 0 rows on ALL 5×6 pages (the
+old dns corpus rows were already cleared by the earlier rounds; s5 joins them).
+Frames: the defect's before-record = the round-3 birth frames (banner disclosed there; the
+graze and the ∩ fully visible above it) + the saved DOM probe; after/fl1-dns-s5-{ar,en}-
+{1440,390,360}.png (clean seed) — the card's two lines separated, no stub through the
+record pill, caption «الذاكرة المؤقتة» / "The cache" unchanged. All 6 opened at 100 %.
+after/MD5SUMS.txt + after/DOM-PROBE-after.txt. (No before2 re-shoot for dns: the fix
+landed in the same working session as the stash round — the birth frames carry the
+before-state; disclosed here rather than silently re-shot.)

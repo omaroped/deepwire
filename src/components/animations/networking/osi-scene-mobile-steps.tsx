@@ -282,14 +282,18 @@ export function MStepUp({ labels: L }: { labels: OsiLabels }) {
             onion's own centre (300) — the check rides in its own right
             gutter, clear of the card edge by ~11 u (the vpn s4 law) */}
         <motion.g initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.2, ...EASE }}>
+          {/* FL1 s5 addendum: the card grows 100 → 112 and the two lines
+              space out (baselines 276/318 → 272/326) — the size-38 Arabic
+              descender/ascender boxes overlapped ~3-8 u (the law's 2 px
+              page tolerance fired at 390/360). Text size unchanged. */}
           <rect
-            x={74} y={240} width={452} height={100} rx={12}
+            x={74} y={240} width={452} height={112} rx={12}
             fill={`color-mix(in srgb, ${FLOOR_COLORS[0]} 14%, var(--card))`} stroke={FLOOR_COLORS[0]} strokeWidth={2}
           />
-          <Lbl x={300} y={276} size={38} weight={700} fill={FLOOR_COLORS[0]} anchor="middle">
+          <Lbl x={300} y={272} size={38} weight={700} fill={FLOOR_COLORS[0]} anchor="middle">
             {L.bareMessage}
           </Lbl>
-          <Lbl x={300} y={318} size={38} fill="var(--ink-2)" anchor="middle">
+          <Lbl x={300} y={326} size={38} fill="var(--ink-2)" anchor="middle">
             {L.asWritten}
           </Lbl>
           <Check x={560} y={290} size={38} color={FLOOR_COLORS[0]} />

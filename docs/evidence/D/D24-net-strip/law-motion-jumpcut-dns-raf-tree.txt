@@ -1,0 +1,21 @@
+# re-run by w3e 2026-11-01T16xxZ on this tree (dev @ 34887f33 = adffdea3/2ae2ecda lineage + the w3c/w3d re-shoot evidence; my own re-shoot of the 4 cells applied on top),
+# standalone build of the same tree; PLAYWRIGHT_BROWSERS_PATH set; node tests/ci/motion-jumpcut.test.mjs — exit 0
+# DISCLOSED: at shoot time the shared worktree carried foreign-lane dirt (http-https labels, rb-kinematics/rb-kit ar-digits fix, d18-finger test/evidence deletions) — none of it a dns path; the dns scene files are byte-identical to HEAD (git diff empty on src/**dns*)
+FL2 — step changes never jump-cuts: the §7 T2 leave/enter contract
+— selftest: synthetic stage, the checker must bite every defect shape
+  ✓ good crossfade passes (clean)
+  ✓ missing leave layer FAILS (1 defect(s) caught)
+  ✓ mis-sized clone FAILS (1 defect(s) caught)
+  ✓ frozen ghost FAILS (instant contract) (1 defect(s) caught)
+— live: one specimen per course × {next, prev} × {run, paused, reduce-spot}
+… reusing the current standalone build
+  ✓ networking/dns next s1: contract holds
+  ✓ networking/dns prev s3: contract holds
+  ✓ robotics/rb-kinematics next s2: contract holds
+  ✓ robotics/rb-kinematics prev s3: contract holds
+  ✓ python/py-loops next s1: contract holds
+  ✓ python/py-loops prev s3: contract holds
+  ✓ networking/dns next s1 PAUSED: contract holds
+  ✓ robotics/rb-kinematics next s2 REDUCE: contract holds
+— summary
+motion-jumpcut: PASS — the leave/enter contract holds everywhere

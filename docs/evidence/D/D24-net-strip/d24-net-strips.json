@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-01T11:12:52.857Z",
-  "base": "http://127.0.0.1:38189",
+  "generatedAt": "2026-11-01T16:24:42.142Z",
+  "base": "http://127.0.0.1:46401",
   "window": {
     "midTargetsMs": [
       60,
@@ -111,44 +111,101 @@
       "to": 4,
       "locale": "ar",
       "viewport": "1440",
-      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "hash": "34887f33f10a6fe593e42e42e6d16a236fbb8f60",
       "mode": "screencast",
-      "msClock": "cdp",
+      "msClock": "raf",
+      "cpuThrottlingRate": 1,
+      "commitMarkerMs": 159,
+      "pickMode": "content-progress",
+      "progressTargets": [
+        0.2,
+        0.45,
+        0.7,
+        0.9
+      ],
+      "pickedProgress": [
+        0.215,
+        0.524,
+        0.61,
+        0.868
+      ],
+      "rafFadeSamples": [
+        {
+          "ms": 159,
+          "ghK": 1,
+          "ghOp": 1,
+          "hOp": 0
+        },
+        {
+          "ms": 252,
+          "ghK": 1,
+          "ghOp": 0.62,
+          "hOp": 0.31
+        },
+        {
+          "ms": 284,
+          "ghK": 1,
+          "ghOp": 0.41,
+          "hOp": 0.49
+        },
+        {
+          "ms": 317,
+          "ghK": 0,
+          "ghOp": 0,
+          "hOp": 0.65
+        },
+        {
+          "ms": 381,
+          "ghK": 0,
+          "ghOp": 0,
+          "hOp": 0.89
+        },
+        {
+          "ms": 410,
+          "ghK": 0,
+          "ghOp": 0,
+          "hOp": 0.97
+        },
+        {
+          "ms": 457,
+          "ghK": 0,
+          "ghOp": 0,
+          "hOp": 1
+        },
+        {
+          "ms": 490,
+          "ghK": 0,
+          "ghOp": 0,
+          "hOp": 1
+        }
+      ],
       "pickedMs": [
-        -243,
-        217,
-        305,
-        389,
-        481,
-        1854
+        -279,
+        303,
+        379,
+        409,
+        808,
+        1880
       ],
       "pickedLabels": [
         "pre-click",
-        "+217 ms",
-        "+305 ms",
-        "+389 ms",
-        "+481 ms",
-        "+1854 ms (settled)"
+        "+303 ms",
+        "+379 ms",
+        "+409 ms",
+        "+808 ms",
+        "+1880 ms (settled)"
       ],
-      "midTargetsMs": [
-        60,
-        150,
-        240,
-        330
-      ],
-      "driftMs": [
-        157,
-        155,
-        149,
-        151
+      "midSpanMs": [
+        303,
+        808
       ],
       "distinctVerified": true,
-      "framesDelivered": 25,
+      "framesDelivered": 28,
       "metricCells": "51x23",
-      "changedCells": 240,
-      "maxJumpFraction": 0.588,
-      "verdict": "HARDCUT",
-      "note": "single maxJump step = the FL2-documented benign artifact: the step-change commit blocks the main thread ~100 ms so the screencast straddles it; the fade evidence is the frame sequence around it (the law is the arbiter, see motion-jumpcut)"
+      "changedCells": 241,
+      "maxJumpFraction": 0.178,
+      "verdict": "continuous",
+      "reshootOf": "the 11:12 wall-clock strip (f5e4034e) — ORDERS 12:38"
     },
     {
       "name": "dns/s4to5-strip-ar-1440.png",
@@ -434,44 +491,65 @@
       "to": 3,
       "locale": "ar",
       "viewport": "390",
-      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "hash": "34887f33f10a6fe593e42e42e6d16a236fbb8f60",
       "mode": "screencast",
-      "msClock": "cdp",
+      "msClock": "raf",
+      "cpuThrottlingRate": 1,
+      "commitMarkerMs": 33,
+      "pickMode": "content-progress",
+      "progressTargets": [
+        0.2,
+        0.45,
+        0.7,
+        0.9
+      ],
+      "pickedProgress": [
+        0.229,
+        0.443,
+        0.678,
+        0.877
+      ],
+      "rafFadeSamples": [
+        {
+          "ms": 33,
+          "ghK": 1,
+          "ghOp": 1,
+          "hOp": 0
+        },
+        {
+          "ms": 110,
+          "ghK": 1,
+          "ghOp": 0.51,
+          "hOp": 0.4
+        }
+      ],
       "pickedMs": [
-        -180,
-        62,
-        146,
-        246,
-        329,
-        1836
+        -171,
+        69,
+        120,
+        155,
+        205,
+        1837
       ],
       "pickedLabels": [
         "pre-click",
-        "+62 ms",
-        "+146 ms",
-        "+246 ms",
-        "+329 ms",
-        "+1836 ms (settled)"
+        "+69 ms",
+        "+120 ms",
+        "+155 ms",
+        "+205 ms",
+        "+1837 ms (settled)"
       ],
-      "midTargetsMs": [
-        60,
-        150,
-        240,
-        330
-      ],
-      "driftMs": [
-        2,
-        -4,
-        6,
-        -1
+      "midSpanMs": [
+        69,
+        205
       ],
       "distinctVerified": true,
-      "framesDelivered": 59,
+      "framesDelivered": 58,
       "metricCells": "16x12",
-      "changedCells": 47,
-      "maxJumpFraction": 0.617,
-      "verdict": "HARDCUT",
-      "note": "single maxJump step = the FL2-documented benign artifact: the step-change commit blocks the main thread ~100 ms so the screencast straddles it; the fade evidence is the frame sequence around it (the law is the arbiter, see motion-jumpcut)"
+      "changedCells": 49,
+      "maxJumpFraction": 0.245,
+      "verdict": "continuous",
+      "reshootOf": "the 11:12 wall-clock strip (f5e4034e) — ORDERS 12:38"
     },
     {
       "name": "dns/s3to4-strip-ar-390.png",
@@ -527,44 +605,59 @@
       "to": 5,
       "locale": "ar",
       "viewport": "390",
-      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "hash": "34887f33f10a6fe593e42e42e6d16a236fbb8f60",
       "mode": "screencast",
-      "msClock": "cdp",
+      "msClock": "raf",
+      "cpuThrottlingRate": 1,
+      "commitMarkerMs": 35,
+      "pickMode": "content-progress",
+      "progressTargets": [
+        0.2,
+        0.45,
+        0.7,
+        0.9
+      ],
+      "pickedProgress": [
+        0.172,
+        0.434,
+        0.69,
+        0.907
+      ],
+      "rafFadeSamples": [
+        {
+          "ms": 35,
+          "ghK": 1,
+          "ghOp": 1,
+          "hOp": 0
+        }
+      ],
       "pickedMs": [
-        -201,
-        58,
-        157,
-        239,
-        323,
-        1824
+        -189,
+        65,
+        122,
+        187,
+        370,
+        1841
       ],
       "pickedLabels": [
         "pre-click",
-        "+58 ms",
-        "+157 ms",
-        "+239 ms",
-        "+323 ms",
-        "+1824 ms (settled)"
+        "+65 ms",
+        "+122 ms",
+        "+187 ms",
+        "+370 ms",
+        "+1841 ms (settled)"
       ],
-      "midTargetsMs": [
-        60,
-        150,
-        240,
-        330
-      ],
-      "driftMs": [
-        -2,
-        7,
-        -1,
-        -7
+      "midSpanMs": [
+        65,
+        370
       ],
       "distinctVerified": true,
-      "framesDelivered": 57,
+      "framesDelivered": 60,
       "metricCells": "16x12",
-      "changedCells": 40,
-      "maxJumpFraction": 0.625,
-      "verdict": "HARDCUT",
-      "note": "single maxJump step = the FL2-documented benign artifact: the step-change commit blocks the main thread ~100 ms so the screencast straddles it; the fade evidence is the frame sequence around it (the law is the arbiter, see motion-jumpcut)"
+      "changedCells": 60,
+      "maxJumpFraction": 0.35,
+      "verdict": "continuous",
+      "reshootOf": "the 11:12 wall-clock strip (f5e4034e) — ORDERS 12:38"
     },
     {
       "name": "dns/s1to2-strip-en-390.png",
@@ -620,44 +713,59 @@
       "to": 3,
       "locale": "en",
       "viewport": "390",
-      "hash": "f5e4034e65ef88fa3d2b0527ab6fd920c82d67d3",
+      "hash": "34887f33f10a6fe593e42e42e6d16a236fbb8f60",
       "mode": "screencast",
-      "msClock": "cdp",
+      "msClock": "raf",
+      "cpuThrottlingRate": 1,
+      "commitMarkerMs": 27,
+      "pickMode": "content-progress",
+      "progressTargets": [
+        0.2,
+        0.45,
+        0.7,
+        0.9
+      ],
+      "pickedProgress": [
+        0.227,
+        0.441,
+        0.673,
+        0.878
+      ],
+      "rafFadeSamples": [
+        {
+          "ms": 27,
+          "ghK": 1,
+          "ghOp": 1,
+          "hOp": 0
+        }
+      ],
       "pickedMs": [
-        -194,
-        59,
-        150,
-        232,
-        332,
-        1829
+        -148,
+        50,
+        94,
+        144,
+        194,
+        1823
       ],
       "pickedLabels": [
         "pre-click",
-        "+59 ms",
-        "+150 ms",
-        "+232 ms",
-        "+332 ms",
-        "+1829 ms (settled)"
+        "+50 ms",
+        "+94 ms",
+        "+144 ms",
+        "+194 ms",
+        "+1823 ms (settled)"
       ],
-      "midTargetsMs": [
-        60,
-        150,
-        240,
-        330
-      ],
-      "driftMs": [
-        -1,
-        0,
-        -8,
-        2
+      "midSpanMs": [
+        50,
+        194
       ],
       "distinctVerified": true,
-      "framesDelivered": 58,
+      "framesDelivered": 56,
       "metricCells": "16x12",
-      "changedCells": 34,
-      "maxJumpFraction": 0.676,
-      "verdict": "HARDCUT",
-      "note": "single maxJump step = the FL2-documented benign artifact: the step-change commit blocks the main thread ~100 ms so the screencast straddles it; the fade evidence is the frame sequence around it (the law is the arbiter, see motion-jumpcut)"
+      "changedCells": 38,
+      "maxJumpFraction": 0.289,
+      "verdict": "continuous",
+      "reshootOf": "the 11:12 wall-clock strip (f5e4034e) — ORDERS 12:38"
     },
     {
       "name": "dns/s3to4-strip-en-390.png",
@@ -1950,11 +2058,47 @@
       "note": "single maxJump step = the FL2-documented benign artifact: the step-change commit blocks the main thread ~100 ms so the screencast straddles it; the fade evidence is the frame sequence around it (the law is the arbiter, see motion-jumpcut)"
     }
   ],
-  "shotFromHash": "e8f6513ef07acdd906a6e99e596770a419b765c7",
-  "shotTreeClean": true,
+  "shotFromHash": "34887f33f10a6fe593e42e42e6d16a236fbb8f60",
+  "shotTreeClean": false,
   "shotScenes": [
     "firewall"
   ],
-  "shotTreeSrcClean": true,
-  "shotTreeDirtyPaths": []
+  "shotTreeSrcClean": false,
+  "shotTreeDirtyPaths": [
+    "D  docs/evidence/D/D18-finger/MD5SUMS-red.txt",
+    "D  docs/evidence/D/D18-finger/census-finger-drag-red.json",
+    "D  docs/evidence/D/D18-finger/law-red-finger-drag.txt",
+    "D  docs/team/claims/D18-finger-w0b.md",
+    "M  src/components/animations/networking/http-https-labels.ts",
+    "D  src/components/animations/networking/http-https-scene-mobile-steps-ar.tsx",
+    " M src/components/animations/robotics/rb-kinematics-kit.tsx",
+    " M src/components/animations/robotics/rb-kinematics-mobile-steps.tsx",
+    " M src/components/animations/robotics/rb-kinematics-scene-steps.tsx",
+    " M src/components/animations/robotics/rb-kinematics-steps.tsx",
+    " M src/components/animations/robotics/rb-kit/units.ts",
+    "D  tests/ci/d18-finger-drag.test.mjs",
+    "?? docs/evidence/D/D17/tcp-udp/",
+    "?? docs/evidence/D/RB5/ar-digits/",
+    "?? tests/ci/ar-digits-boundary.test.mjs"
+  ],
+  "reshoot": {
+    "at": "2026-11-01T16:24:42.142Z",
+    "driver": "scripts/d24-dns-reshoot-raf.mjs",
+    "order": "ORDERS 12:38 / Director IM 13:20 — re-shoot the 4 dns HARDCUT strips with an rAF clock at CPU 1x so each verdict reads continuous",
+    "clock": "page rAF clock: screencast frames mapped onto performance.now() via per-tick {performance.now, Date.now} anchors; commit marker = first tick with .dw-step-ghost populated; mids picked on measured content progress 0.2/0.45/0.7/0.9 of [pre → settled] (frame content lags its CDP timestamp under load — see driver header)",
+    "cpuThrottlingRate": 1,
+    "cells": [
+      "dns/s3to4-ar-1440",
+      "dns/s2to3-ar-390",
+      "dns/s2to3-en-390",
+      "dns/s4to5-ar-390"
+    ]
+  },
+  "w3dVerification": {
+    "at": "2026-11-01T1455Z",
+    "by": "w3d (successor of w3c per the hand-off)",
+    "scope": "the 4 re-shot dns strips (ORDERS 12:38)",
+    "result": "all four read continuous against caption + code; no scene fix needed; the dns transition does not jump",
+    "law": "motion-jumpcut re-run by w3d on this tree — law-motion-jumpcut-dns-raf-tree.txt (refreshed)"
+  }
 }

@@ -48,3 +48,28 @@ out: >
   teleports found: 0 — no scene needed a fix, 0 src bytes in this
   task; py-modules untouched; MD5SUMS.txt + d24-net-strips.json
   (hash + distinctVerified per strip) committed.
+
+---
+
+w3e addendum (2026-11-01T1643Z, successor of w3c/w3d — ORDERS 15:45 recreation,
+same order as ORDERS 12:38, cherry-pick per ORDERS 17:20): the 4 dns HARDCUT
+strips were re-shot by w3e from the standalone build of the tree whose dns src
+is byte-identical to the pushed tip (dns scene unchanged since 0445839e) with
+scripts/d24-dns-reshoot-raf.mjs — rAF page clock, CPU 1x, verdict formula and
+0.55 threshold untouched. All four read continuous: s3→4 AR 1440 0.178, s2→3 AR
+390 0.245, s2→3 EN 390 0.289, s4→5 AR 390 0.35 (were 0.588/0.617/0.676/0.625).
+Every PNG of w3e's generation opened at 100 % and read against the step
+captions + scene code (VIEWED.md w3e section); the 11:57 probe point is answered
+on the frames: at +65 ms the s4→5 A-record card is intact and
+pre-click-identical, then dissolves with content unchanged. MD5SUMS 43/43 OK;
+motion-jumpcut re-run: selftest 4/4 + live 8/8 PASS (dns next/prev/PAUSED
+included); jump fractions independently recomputed from the committed PNGs —
+all four agree. w3d's earlier generation (recovered unpushed, then rebuilt away
+per ORDERS 17:20) reproduced the same continuous outcome, so two independent
+shoots stand. DISCLOSED: the shared worktree carried foreign-lane dirt at shoot
+time (full list in the manifest's shotTreeDirtyPaths; no dns path among it — dns
+scene bytes identical to the tip), so shotTreeSrcClean reads false for this
+generation; no other lane's file was stashed, fixed or committed. The claim's
+earlier "teleports found: 0 / DONE" tally, suspended per ORDERS 12:38, stands
+restored by this evidence: no teleport on any of the 4 re-shot strips,
+transition continuous, 0 src bytes in the re-shoot commit.

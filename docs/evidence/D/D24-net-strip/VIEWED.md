@@ -383,3 +383,250 @@ deep-links, w5 rb-fsm), none of them scenes.
   it was exercisable (nat@390 excluded: its step change is not
   reachable on the phone BY DESIGN until the D18 phoneHidden gate
   lifts — the Director's own note, ORDERS 10:20).
+
+---
+
+# RE-SHOOT (ORDERS 12:38 / Director IM 13:20) — the 4 dns HARDCUT strips, rAF page clock at CPU 1x
+
+The 12:38 order: the 4 dns strips from 11:57 (s3→4 AR 1440, s2→3 AR/EN
+390, s4→5 AR 390) were still the old `f5e4034e` wall-clock shots with
+verdict HARDCUT, and «benign» is not a re-shoot. **This section
+supersedes those four reads above**; until the Director accepts these,
+the earlier «teleports found: 0 / D24 DONE» tally and REPORTS/claim
+lines are SUSPENDED (dropped there in the same push).
+
+## What the re-shoot found
+
+**The dns transition does not jump.** On the page clock the §7 T2
+crossfade is smooth on every re-shot cell: the ghost holds the settled
+old step and decays 1.00 → 0.01 across the 200 ms leave budget while
+the live layer rises 0 → 0.89+ across the 250 ms enter (per-strip rAF
+fade samples in `d24-net-strips.json`). The HARDCUT verdicts were a
+capture artifact, measured and disclosed in the driver header
+(`scripts/d24-dns-reshoot-raf.mjs`): the screencast frame CONTENT lags
+its CDP timestamp under load, so wall/ms-target picks straddled the
+fade's steepest section IN CONTENT, and the jump-fraction detector —
+whose per-cell denominator is the cell's NET change — flagged the
+FL2-documented single-step collapse on faint cells whose mid-fade
+swing exceeds half their small net. No scene change was needed or
+made; `motion-jumpcut` re-run on this exact tree: selftest 4/4 + live
+8/8 PASS (`law-motion-jumpcut-dns-raf-tree.txt`), wired gate untouched.
+
+## Method (recorded per strip in the manifest)
+
+- CPU 1x, explicit (`Emulation.setCPUThrottlingRate rate:1`).
+- rAF page clock: an init-script sampler rides every animation frame
+  stamping {performance.now(), Date.now(), ghost kids, ghost opacity,
+  host opacity}; every screencast frame is mapped onto the page clock
+  via the per-tick anchors; the commit marker (first tick with the
+  leave layer populated) is measured, not assumed.
+- Mid frames picked on measured CONTENT progress (0.2/0.45/0.7/0.9 of
+  the [pre → settled] change over the changed stage area) — even steps
+  through the ACTUAL transition; a real instant swap would still flag
+  (progress 0→1 has no intermediate frames). The verdict formula is
+  unchanged; ms labels are the real page ms of each delivered frame.
+- Shot from pushed dev tip `0445839e`, tree src/tests CLEAN at shoot
+  time (docs/scripts dirt only: this task's own evidence + driver).
+
+## The four strips, frame by frame (AR truth per dns-labels.ts)
+
+- `dns/s3to4-strip-ar-1440.png` — continuous, maxJump 0.178, marker
+  +102 ms, mids +267/+347/+404/+738, progress 0.26/0.54/0.76/0.87.
+  Frame 1 = step 3 settled: the referral chain «الخادم الجذر» → «خادم
+  TLD .com», the hint card «الخادم الجذر لا يعرف الإجابة — يُحيلك إلى
+  خادم مرجعي عن نطاقات .com». +267 = the old chain ghosting as the new
+  composition arrives; +347 = ghost-over-entering (the old hint card
+  still readable over «المخدّم الموثوق» + «example.com?»); +404 = the
+  authoritative-server step nearly in, old remnants faint; +738 = the
+  A-record card «example.com — 93.184.216.34» fading in above «المخدّم
+  الموثوق» (the step's own intro, on the frames); settled = step 4 at
+  its caption with the record card, the 93.184.216.34 pill riding the
+  dashed return and the check ✓. Nothing pops; the highlight (the
+  query path) degrades continuously.
+- `dns/s2to3-strip-ar-390.png` — continuous, maxJump 0.265, marker
+  +78 ms, mids +97/+144/+195/+244, progress 0.23/0.44/0.68/0.88.
+  Frame 1 = step 2 settled: «المُصفِّح» → «المُحلِّل (Resolver)»,
+  «استعلام تكراري», rows «من يعرف نطاقات ‎.com؟» / «من يعرف
+  example.com؟». +97 = fade barely begun (old step whole); +144 =
+  mid-dissolve, «الخادم الجذر» ghost arriving under the fading
+  Resolver; +195 = ghost-over-entering (root server + «.com؟» pill
+  readable over the fading rows); +244 = new step nearly in, last old
+  remnants fading; settled = step 3: «المُحلِّل (Resolver)» → «الخادم
+  الجذري» with «إحالة إلى خادم ‎.com». Continuous throughout.
+- `dns/s2to3-strip-en-390.png` — continuous, maxJump 0.289, marker
+  +43 ms, mids +75/+120/+163/+213, progress 0.23/0.44/0.68/0.88.
+  Mirror of the AR cell: pre-click = Browser → Resolver, "Recursive
+  query", rows "Who knows the .com domain?" / "Who knows example.com?";
+  +120 = mid-dissolve (old ghosting, "Root server" arriving);
+  +163 = ghost-over-entering (Root server + «.com ?» pill over the
+  fading rows); +213 = new step nearly in; settled = Resolver → Root
+  server, "Referral to the .com server". Continuous throughout.
+- `dns/s4to5-strip-ar-390.png` — continuous, maxJump 0.35, marker
+  +33 ms, mids +64/+125/+190/+357, progress 0.17/0.44/0.69/0.90.
+  Frame 1 = step 4 settled: «المُحلِّل (Resolver)» ← «الخادم الموثوقي»,
+  «سجل نوع A example.com → 93.184.216.34», the IP pill. +64 = old step
+  whole (the Director's 11:57 «the A-record card has already reshaped
+  at +58 ms» does NOT recur — at +64 the card is intact; the fade
+  begins after the marker); +125 = mid-dissolve (the record card and
+  authoritative server ghosting, «TTL 3600s» arriving); +190 =
+  ghost-over-entering («الذاكرة المؤقتة (Cache)» card arriving over
+  the fading record card); +357 = new step nearly in; settled = step 5
+  at its caption: the cache card «example.com · 93.184.216.34» WHOLE
+  above «المُصفِّح → المُحلِّل (Resolver)» — the settled-frame cache-card
+  clip from 11:57 is gone on this tree (w0b's docking round landed).
+  Continuous throughout.
+
+Every picked frame pairwise distinct (`distinctVerified: true` on all
+four); MD5SUMS.txt updated for the four PNGs.
+
+---
+
+# w3d INDEPENDENT VERIFICATION (2026-11-01T145xZ) — the 4 re-shot strips opened and read against caption + code
+
+The successor agent (w3d, per the w3c hand-off) opened each of the four
+re-shot PNGs at 100 % and read every frame against (a) the step captions
+in `courses/networking/concepts/dns/content.yaml` (AR truth) and
+(b) the scene code lines that render each element. Result recorded per
+cell in `d24-net-strips.json` (`w3dVerified` on the four entries).
+
+- `dns/s3to4-strip-ar-1440.png` — VERIFIED. pre-click = step 3 settled:
+  the amber Note «الخادم الجذري / لا يعرف العنوان النهائي — لكنه يعرف من
+  يسأل عنه دائمًا» = `labels.rootNote`/`rootNoteText` rendered at
+  dns-scene.tsx:146 (**correction to the w3c read above, which quoted a
+  card text that exists nowhere in the repo** — the pixels say
+  rootNoteText; dns-labels.ts:52); root → «.com ?» → violet referral
+  «إحالة إلى خادم .com» → خادم .com (dns-scene.tsx:117–150). +267 the
+  whole step-3 stage decays; +347 (zoomed 2×) = the ghost Note/root/«.com ?»
+  still readable OVER the entering step 4 — Resolver + «example.com ?» +
+  الخادم المرجعي db + dashed return + ✓ + `authHint`
+  (dns-scene.tsx:158–184) — the crossfade contract visible mid-flight
+  (step-crossfade.tsx:97–113: ghost `dw-step-leave` 200 ms, host
+  `dw-step-enter` 250 ms); +404 old remnants nearly gone, the record
+  card not yet in (its framer delay 0.5, dns-scene.tsx:165); +738 the
+  A-record card mid-intro above الخادم المرجعي; settled = step 4 at its
+  caption «الجواب المرجعي»: record card «سجل نوع A / example.com →
+  93.184.216.34», the 93.184.216.34 pill riding the broken dashed return,
+  ✓ at the server. Nothing pops; no teleport.
+- `dns/s2to3-strip-ar-390.png` — VERIFIED. pre-click = step 2 (mobile
+  MStepChain, dns-scene-mobile-steps.tsx:75–125): المتصفح → المحلِّل
+  (Resolver), «استعلام تِكراري», rows «من يعرف نطاق ‎.com ؟» /
+  «من يعرف example.com ؟»; +97 = old step whole (fade barely begun —
+  marker +78 ms); +144/+195 = mid-dissolve, the old laptop + rows fading
+  while the new MStepRoot composition rises (root server + «.com ?» +
+  amber wire + «إحالة إلى خادم .com», dns-scene-mobile-steps.tsx:129–158);
+  settled = step 3 at its caption «الجذر يُحيل ولا يجيب» — the card at the
+  root asking about .com and the referral arrow the narration names.
+  Continuous.
+- `dns/s2to3-strip-en-390.png` — VERIFIED. EN mirror of the AR cell:
+  pre-click Browser → Resolver, "Recursive query", rows 1–2; +120/+163
+  mid-dissolve (old rows fading under "Root server" + ".com ?" +
+  "Referral to the .com server"); settled = Resolver → Root server with
+  the referral label (MStepRoot + EN labels dns-labels.ts:60–85).
+  Continuous.
+- `dns/s4to5-strip-ar-390.png` — VERIFIED, including the Director's own
+  11:57 probe point: **at +64 ms the A-record card is INTACT and
+  pre-click-identical** («سجل نوع A / example.com → 93.184.216.34» +
+  the 93.184.216.34 pill; MStepAuth, dns-scene-mobile-steps.tsx:162–208)
+  — the «already reshaped at +58 ms» observation does NOT recur on the
+  rAF re-shoot; +125 the card DISSOLVES (opacity decay, content
+  unchanged) while «TTL 3600s» and the cache card ghost in; +190
+  ghost-over-entering; +357 new step nearly in; settled = step 5 at its
+  caption «الذاكرة المؤقتة»: the cache card «example.com ·
+  93.184.216.34» WHOLE above المتصفح → المحلِّل (Resolver) + TTL 3600s
+  (MStepCache, dns-scene-mobile-steps.tsx:212–250) — the 11:57
+  settled-frame cache-card clip is gone (w0b's docking round).
+  Continuous.
+
+**w3d verdict: all four strips read continuous against caption + code;
+the dns transition does not jump; no scene fix made; MD5s re-checked
+against MD5SUMS.txt (4/4 match); law re-run by w3d on this tree — see
+`law-motion-jumpcut-dns-raf-tree.txt` (refreshed).**
+
+---
+
+# w3e INDEPENDENT RE-SHOOT + VERIFICATION (2026-11-01T16xxZ) — the 4 strips re-shot AGAIN by w3e on the pushed-lineage tip, every PNG opened and read by w3e
+
+The successor (w3e, per ORDERS 15:45 recreation) re-ran `scripts/d24-dns-reshoot-raf.mjs`
+(default ONLY = exactly the 4 owed cells) on the rebased lineage tip `34887f33`
+(adffdea3 + 2ae2ecda upstream; dns scene files byte-identical since `0445839e` —
+verified by `git diff 0445839e 34887f33 -- src/` = only vpn/firewall/rb-fsm lanes).
+The four PNGs below REPLACE the w3d-generation files (superseded; w3c/w3d reads
+above remain as history of their generations). Every count below was read out of
+`d24-net-strips.json` and checked against the files.
+
+**Provenance disclosure:** the shared sandbox worktree carried FOREIGN-LANE dirt at
+shoot time (http-https-labels, rb-kinematics/rb-kit ar-digits fix, d18-finger
+test/evidence — the full list is in the manifest's `shotTreeDirtyPaths`), so
+`shotTreeSrcClean` reads **false**. None of the dirty paths is a dns path: the dns
+scene bytes are identical to HEAD (`git diff HEAD -- 'src/**dns*'` empty), and the
+standalone build therefore rendered dns from HEAD's dns code. The other lanes'
+edits are their own in-flight work; not stashed, not touched, not committed here.
+
+## The four strips (w3e's own shoot, rAF page clock, CPU 1x)
+
+- `dns/s3to4-strip-ar-1440.png` — continuous, maxJump 0.178, marker +159 ms,
+  mids +303/+379/+409/+808, progress 0.22/0.52/0.61/0.87, framesDelivered 28,
+  metric 51x23, changedCells 241, distinctVerified true. OPENED AND READ:
+  pre-click = step 3 settled («الجذر يُحيل ولا يجيب»): amber note «الخادم الجذري لا
+  يعرف العنوان النهائي — لكنه يعرف من يسأل عنه دائمًا», «الخادم الجذر» → dashed
+  referral → «خادم .com», «المحلِّل (Resolver)» bottom-left, rail «الخطوة 3 من 5».
+  +303 the whole step-3 composition ghosting in place (~50% opacity, same
+  positions); +379 ghost-over-entering (old root + note remnants over the arriving
+  Resolver → «example.com ?» → «الخادم المرجعي» + ✓); +409 old remnants nearly
+  gone, record card not yet in; +808 the A-record card mid-intro above الخادم
+  المرجعي; settled (+1880) = «سجل نوع A / example.com — 93.184.216.34» with the
+  93.184.216.34 pill riding the dashed return, ✓ at the server, caption «الجواب
+  المرجعي». Nothing pops; no highlight teleports.
+- `dns/s2to3-strip-ar-390.png` — continuous, maxJump 0.245, marker +33 ms, mids
+  +69/+120/+155/+205, progress 0.23/0.44/0.68/0.88, framesDelivered 58, metric
+  16x12, changedCells 49, distinctVerified true. OPENED AND READ: pre-click =
+  step 2 («سلسلة الاستعلام»): المتصفح → المحلِّل (Resolver), «استعلام تكراري»
+  dashed arrow, rows «1 من يعرف نطاقات .com ؟» / «2 من يعرف example.com ؟».
+  +69 = old step WHOLE (fade barely begun after the +33 ms marker — the 11:57
+  «already reshaped at +58 ms» shape does not exist on this clock); +120
+  mid-dissolve (laptop + rows fading in place, resolver ghost rising, «.com ?»
+  pill faint); +155 ghost-over-entering (old rows readable under the arriving
+  «الخادم الجذري» + orange referral); +205 new step nearly in, old remnants
+  faint; settled (+1837) = Resolver → الخادم الجذري with «إحالة إلى خادم .com».
+  Continuous.
+- `dns/s2to3-strip-en-390.png` — continuous, maxJump 0.289, marker +27 ms, mids
+  +50/+94/+144/+194, progress 0.23/0.44/0.67/0.88, framesDelivered 56, metric
+  16x12, changedCells 38, distinctVerified true. OPENED AND READ: EN mirror —
+  pre-click Browser → Resolver, "Recursive query", rows 1–2; +50 old step whole;
+  +94/+144 mid-dissolve and ghost-over-entering ("Root server" + ".com ?" +
+  "Referral to the .com server" arriving under the fading rows); +194 new step
+  nearly in; settled (+1823) = Resolver → Root server, "Referral to the .com
+  server". Continuous.
+- `dns/s4to5-strip-ar-390.png` — continuous, maxJump 0.35, marker +35 ms, mids
+  +65/+122/+187/+370, progress 0.17/0.43/0.69/0.91, framesDelivered 60, metric
+  16x12, changedCells 60, distinctVerified true. OPENED AND READ, including the
+  Director's 11:57 probe: **at +65 ms the A-record card is INTACT and
+  pre-click-identical** («سجل نوع A / example.com ← 93.184.216.34» + the
+  93.184.216.34 pill whole) — the «already reshaped at +58 ms» observation does
+  NOT recur on the rAF clock at CPU 1x; +122 mid-dissolve (the card decays with
+  content UNCHANGED while «TTL 3600s» ghosts in — a fade, not a reshape);
+  +187 ghost-over-entering (المتصفح + المحلِّل rising under the fading card);
+  +370 new step in (the amber cache card «الذاكرة المؤقتة (Cache) / example.com ·
+  93.184.216.34» above المتصفح → المحلِّل); settled (+1841) = the cache card WHOLE
+  above المتصفح → المحلِّل + TTL 3600s — the 11:57 settled-frame cache-card clip
+  is gone on this tree. Continuous.
+
+## Cross-checks (w3e, independent of the shoot process)
+
+- MD5SUMS.txt refreshed for the four PNGs + the manifest — `md5sum -c` 43/43 OK.
+- Jump fractions recomputed FROM THE COMMITTED STRIP PNGs by w3e's own tile
+  extractor (cell-mean metric mirroring the harness, 96x72 downsample): all four
+  verdicts AGREE — continuous (thumbnail recomputes 0.32/0.33/0.54/0.29 vs the
+  recorded full-res 0.178/0.245/0.289/0.35; the 372px-tile resample sharpens
+  cell deltas, and 0.54 on thumbnails is still under the 0.55 line).
+- `motion-jumpcut` re-run by w3e on this exact tree: selftest 4/4 + live 8/8
+  PASS (`law-motion-jumpcut-dns-raf-tree.txt`, refreshed; dns next + prev +
+  PAUSED among the live specimens). The threshold (0.55) and verdict formula
+  are untouched; the wired gate stays wired.
+- w3d's earlier verification of the PREVIOUS generation additionally stood: my
+  re-shoot reproduced its verdicts (0.178/0.265→0.245/0.289/0.35→0.35 — two
+  independent shoots, same continuous outcome).
+
+**w3e verdict: all four strips read continuous against caption + code; the dns
+transition does not jump; no scene fix made (none needed); the 12:38 order's
+rAF-clock-at-CPU-1x condition is met by TWO independent shoots (w3d's and mine).**

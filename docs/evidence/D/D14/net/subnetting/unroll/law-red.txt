@@ -1,0 +1,71 @@
+✓ the scene switches to the phone composition below 640 px
+✓ the scene renders MSubnetStage when narrow
+✓ the barrel carries the DWG tag
+✓ five mobile steps exist
+✓ the steps author 27 sized text sites
+✓ text 0 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 1 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 2 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 3 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 4 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 5 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 6 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 7 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 8 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 9 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 10 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 11 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 12 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 13 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 14 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 15 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 16 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 17 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 18 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 19 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 20 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 21 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 22 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 23 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 24 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 25 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 26 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ the broadcast-domain label rides the stage
+✓ the /24 · 256 chip stays real
+✓ 8 host cards light danger-red together
+✓ the broadcast ripple keeps its one-shot pulse
+✓ the divider slides 24 → 25 → 26
+✓ exactly two host cells flip (bits 24 and 25)
+✓ the 32-bit bar keeps 32 cells
+✓ the mask chips /24 /25 /26 ride the bar
+✓ the borrowed-bits label rides under the flip
+✓ the doubling/halving annotations ride the chips
+✓ the three math rows ride the panel (borrow → divide → return)
+✓ the /26 result chip rides the stage
+✓ the panel row rides the check-sum
+✓ the .0 network cell and the .63 broadcast cell ride the bar
+✓ the two reserved cards carry the real addresses
+✓ the reserved tag rides both cards
+✓ the usable-count note rides the panel
+✓ all four subnets ride the map
+✓ the real ranges ride the fences
+✓ the router rides its own top lane
+✓ the broadcast-containment note rides the panel as prose
+✓ the s3 panel contains the measured EN mathNote row (panel 100..860 vs text 118..842)
+✓ the s3 row band spans the panel floor (112..848)
+✓ the borrowed label clears the /24 chip row (label bottom < chip top)
+✓ the .0/.63 labels clear the reserved cards (label bottom < card top)
+✓ the quad name clears its range chip (name bottom < chip top)
+✓ the router label starts clear of the router glyph (label left > glyph right)
+✓ s1 the /24 · 256 chip sits fully inside the broadcast card (≥ 8 u per side)
+✓ s1 the ripple origin dot stays ≥ 40 u inside the card edges (composition pin)
+✓ s1 the broadcast card keeps ≥ 16 u stage margin right (over-widening guard)
+✓ no Math.random anywhere in the mobile steps
+✓ the barrel re-exports every step the scene wires
+✓ the desktop scene stays within its 400-line budget
+✓ no mobile-steps line exceeds 160 chars (readable headers law; the desktop file's pre-existing long lines are w3's wired-law lane)
+✓ Law 10: the s3 math literals parse (3 rows + rect + label)
+✗ Law 10: all 3 s3 math labels' ink bands sit inside their rows (worst poke 5.0 u ≤ TOL 4) — got false, want true
+   ✗ Law 10: worst poke 5.0 u on «L:borrowedTwo» (top) — TOL 4
+✓ Law 10: the grown row bands keep ≥ 4 u gaps (12, 12)
+✓ Law 10: the row bands stay inside the arithmetic card (150..400)

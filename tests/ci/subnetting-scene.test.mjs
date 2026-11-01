@@ -164,4 +164,56 @@ ok("the barrel re-exports every step the scene wires", ["MStepOne", "MStepBorrow
 ok("the desktop scene stays within its 400-line budget", SCENE.split("\n").length <= 400);
 ok("no mobile-steps line exceeds 160 chars (readable headers law; the desktop file's pre-existing long lines are w3's wired-law lane)", STEPS.split("\n").every((l) => l.length <= 160));
 
+/* ---------- Law 10 (w4 → w2b 0310Z finding 4 — the strict-unroll CONTAIN
+   class on the s3 math rows, re-derived from the authored literals +
+   the gate's own model): every math row's LABEL must sit inside its
+   row rect. The scene-overlap gate cannot see these sites today (the
+   `l.y` member attrs of the step-local `lines` array stay unresolved —
+   its skips counter carries them), and w4's strict pipeline resolves
+   them: his trial measured «L:mathNote» poking 4.2 u out of
+   `rect@112,301 736×48` (TOL 4).
+   Model (the house constants): the label's measured 38 u INK band is
+   [y − 30, y + 13] (Law 8b's ascent/descent constants over in the
+   router-switch file) — conservative for Latin-only strings, exact for
+   the AR rows. TOL 4 (the gate's CONTAIN tolerance).
+   RED BIRTH (the live tree before the fix): the labels are authored
+   y = l.y + 1 while the row rect spans [l.y − 24, l.y + 24] — the ink
+   band pokes 30 − 25 = 5 u ABOVE every row's top edge (all three rows;
+   w4's trial resolved the last map entry and cited the mathNote row).
+   The fix (w4's own two remedies, both): the rect grows taller
+   (y = l.y − 27, h 54) AND the label re-centers (y = l.y) — worst poke
+   3 u ≤ TOL 4, and w4's 0.715-halfH model lands fully inside. ---------- */
+{
+  const rows = [...STEPS.matchAll(/\{ y: (\d+), text: L\.(\w+), color: [A-Z_]+ \}/g)].map((m) => ({ y: Number(m[1]), key: m[2] }));
+  const rect = STEPS.match(/rect x=\{112\} y=\{l\.y - (\d+)\} width=\{736\} height=\{(\d+)\}/);
+  const lbl = STEPS.match(/Lbl x=\{480\} y=\{l\.y ([+-]) (\d+)\} size=\{38\}/);
+  ok("Law 10: the s3 math literals parse (3 rows + rect + label)", rows.length === 3 && !!rect && !!lbl);
+  if (rows.length === 3 && rect && lbl) {
+    const TOL = 4; /* the scene-overlap CONTAIN tolerance */
+    const ASC = 30, DESC = 13; /* the measured 38 u ink band */
+    const rectDy = Number(rect[1]); /* rect top = l.y − rectDy */
+    const rectH = Number(rect[2]);
+    const lblDy = lbl[1] === "-" ? -Number(lbl[2]) : Number(lbl[2]); /* label y = l.y + lblDy */
+    const worst = { poke: 0, key: "", side: "" };
+    for (const r of rows) {
+      const lblY = r.y + lblDy;
+      const top = r.y - rectDy;
+      const pokeTop = Math.max(0, top - (lblY - ASC)); /* AR ascenders above the row top */
+      const pokeBot = Math.max(0, lblY + DESC - (top + rectH));
+      if (pokeTop > worst.poke) { worst.poke = pokeTop; worst.key = r.key; worst.side = "top"; }
+      if (pokeBot > worst.poke) { worst.poke = pokeBot; worst.key = r.key; worst.side = "bottom"; }
+    }
+    ok(
+      `Law 10: all 3 s3 math labels' ink bands sit inside their rows (worst poke ${worst.poke.toFixed(1)} u ≤ TOL ${TOL})`,
+      worst.poke <= TOL,
+    );
+    if (worst.poke > TOL) console.log(`   ✗ Law 10: worst poke ${worst.poke.toFixed(1)} u on «L:${worst.key}» (${worst.side}) — TOL ${TOL}`);
+    /* composition pins so the fix cannot stack the bands or leave the panel */
+    const gaps = [];
+    for (let i = 1; i < rows.length; i++) gaps.push(rows[i].y - rectDy - (rows[i - 1].y - rectDy + rectH));
+    ok(`Law 10: the grown row bands keep ≥ 4 u gaps (${gaps.join(", ")})`, gaps.every((g) => g >= 4));
+    ok("Law 10: the row bands stay inside the arithmetic card (150..400)", rows[0].y - rectDy >= 150 && rows[2].y - rectDy + rectH <= 400);
+  }
+}
+
 process.exit(failures() === 0 ? 0 : 1);

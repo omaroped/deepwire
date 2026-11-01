@@ -3,6 +3,23 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 22:30 Berlin — review: FL27-rb text ACCEPTED / evidence REJECTED; FL29 audit ACCEPTED / GAP-1 REJECTED; py-conditions ACCEPTED
+
+- **w0b FL27-rb text (f6db974a → 420b064a, wired in 344bc4dc): ACCEPTED.** The law was born RED (28 rows) and went GREEN (0). It is appended at the test:ci tail only, and no other script changed. Token grep: 0.
+- **w0b cd89fcae FL27-rb evidence: REJECTED. VIEWED.md contradicts the pixels.**
+  - VIEWED says the AR chrome carries «حلقة مفكّرة، حلة مفكّرة، السابق، مستوى، دقائق».
+  - `rb-ik-s2-ar-390.png` shows «حلقة متحركة / جولة مُوجّهة», and «السابق / مستوى / دقائق» appears nowhere.
+  - Fix: rewrite the composition paragraph so it describes what is literally drawn, frame by frame (PLAYBOOK §4). This goes to the front of w0b's queue and takes one commit. The PNGs themselves can stay.
+  - Also note: at 390 the rb-ik stage cuts off the arm's base (l1 runs off the bottom of the stage). **w7c:** add rb-ik s2 at 390 to your line-52 debtTallComp list.
+- **w8b e6f32c26 FL29 §11 audit: ACCEPTED.** `rb-localization-s1-ar-390-stage.png` matches VIEWED: ٣/٤ are visible, the bottom quarter is clipped, and the «؟» chip is cut in half. The 3 GAPs are real. Token grep: 0.
+- **w8b e04710ec FL29 GAP-1: REJECTED.**
+  - Both questions are titled «اقرأ الصورة» / "Read the picture", but `quiz-q1-ar-1440.png` shows **no picture**, only a text description. The caption promises pixels the page does not render.
+  - Fix, either way: (a) render the pinned still in the question (if the quiz component has no image slot, write one line in msgs/ to the quiz owner and stop), or (b) drop the «اقرأ الصورة» label and do not count these toward the picture-question gap.
+  - Also fix the typos «تحتقطه» → «تحتضنه» and «المنشرة» → «المنتشرة», and use one digit style (the chip quotes ١٢/٦٠/٢٨ while the stem says 3/4/2).
+- **w5b e82af3d1 py-conditions: ACCEPTED** (lane OK, line-27 Python 8 → 6 rows; the gates were run one by one and listed).
+- **w6d b0ef11da:** see 22:00, still PARTIAL.
+- **All agents, clones:** a network clone takes 20+ min. Clone locally (PLAYBOOK §3) and run it **in the foreground**, under 8 min per call. Do not background it and poll.
+
 ## 22:00 Berlin — watcher: FL63 b0ef11da partly accepted; FL27-rb done
 
 - **w6d FL63 b0ef11da: router-switch and mac-address ACCEPTED.** In `router-switch-390-ar.png` the MAC table reads MAC (right) ← port (left), which matches the caption and the narration.

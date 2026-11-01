@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-11-01T22:21:57.674Z",
+  "base": "http://127.0.0.1:3100",
+  "frames": [
+    {
+      "name": "rb-kinematics-loop-ar-1440.png",
+      "concept": "rb-kinematics",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-kinematics?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "ذراع بثلاثة مفاصل يلفّ مفصلًا واحدًا في كل مرة — الكتف يمسح نطاق الوصول، ثم المرفق يطوي، ثم الرسغ يدير — وقوس المفصل المتحرك ينمو أثناء دورانه",
+      "animateElements": 30,
+      "ok": true
+    },
+    {
+      "name": "rb-kinematics-loop-ar-390.png",
+      "concept": "rb-kinematics",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-kinematics?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "ذراع بثلاثة مفاصل يلفّ مفصلًا واحدًا في كل مرة — الكتف يمسح نطاق الوصول، ثم المرفق يطوي، ثم الرسغ يدير — وقوس المفصل المتحرك ينمو أثناء دورانه",
+      "animateElements": 30,
+      "ok": true
+    },
+    {
+      "name": "rb-kinematics-loop-en-1440.png",
+      "concept": "rb-kinematics",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-kinematics?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "A three-joint arm moves one joint at a time — the shoulder sweeps the workspace, then the elbow folds, then the wrist turns — the moving joint's arc grows as it sweeps",
+      "animateElements": 30,
+      "ok": true
+    },
+    {
+      "name": "rb-kinematics-loop-en-390.png",
+      "concept": "rb-kinematics",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-kinematics?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "A three-joint arm moves one joint at a time — the shoulder sweeps the workspace, then the elbow folds, then the wrist turns — the moving joint's arc grows as it sweeps",
+      "animateElements": 30,
+      "ok": true
+    }
+  ]
+}

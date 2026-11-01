@@ -1,0 +1,461 @@
+[
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)",
+  "sig": "درجات الحرية والحركة الأمام…@101,193|line@195,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a path sw=1.4 near (196,435)",
+  "sig": "١@193,427|path@169,414,52x21"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a line sw=2.0 near (195,435)",
+  "sig": "١@193,427|line@141,435,108x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a line sw=1.6 near (195,435)",
+  "sig": "١@193,427|line@189,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)",
+  "sig": "درجات الحرية والحركة الأمام…@101,193|line@195,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a path sw=1.4 near (196,435)",
+  "sig": "١@193,427|path@169,414,52x21"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a line sw=2.0 near (195,435)",
+  "sig": "١@193,427|line@141,435,108x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a line sw=1.6 near (195,435)",
+  "sig": "١@193,427|line@189,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)",
+  "sig": "درجات الحرية والحركة الأمام…@101,193|line@195,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a path sw=1.4 near (196,435)",
+  "sig": "١@193,427|path@169,414,52x21"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a line sw=2.0 near (195,435)",
+  "sig": "١@193,427|line@141,435,108x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a line sw=1.6 near (195,435)",
+  "sig": "١@193,427|line@189,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)",
+  "sig": "درجات الحرية والحركة الأمام…@101,193|line@195,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a path sw=1.4 near (196,435)",
+  "sig": "١@193,427|path@169,414,52x21"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a line sw=2.0 near (195,435)",
+  "sig": "١@193,427|line@141,435,108x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a line sw=1.6 near (195,435)",
+  "sig": "١@193,427|line@189,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«من الإطار الأساسي، بالمتر» (131,704) ∩ «زوايا واحدة، وجواب واحد لا …» (113,721) by 128×3 px",
+  "sig": "من الإطار الأساسي، بالمتر@131,704|زوايا واحدة، وجواب واحد لا …@113,721"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)",
+  "sig": "درجات الحرية والحركة الأمام…@101,193|line@195,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«x» (218,405) crossed by a path sw=1.4 near (218,414)",
+  "sig": "x@218,405|path@169,414,52x21"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a path sw=1.4 near (196,435)",
+  "sig": "١@193,427|path@169,414,52x21"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a line sw=2.0 near (195,435)",
+  "sig": "١@193,427|line@141,435,108x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a line sw=1.6 near (195,435)",
+  "sig": "١@193,427|line@189,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«y» (191,380) crossed by a line sw=1.6 near (195,397)",
+  "sig": "y@191,380|line@195,397,0x14"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)",
+  "sig": "درجات الحرية والحركة الأمام…@101,193|line@195,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a path sw=1.4 near (196,435)",
+  "sig": "١@193,427|path@169,414,52x21"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a line sw=2.0 near (195,435)",
+  "sig": "١@193,427|line@141,435,108x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (193,427) crossed by a line sw=1.6 near (195,435)",
+  "sig": "١@193,427|line@189,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«R = ٠.٩٩ م» (225,442) crossed by a line sw=1.6 near (226,443)",
+  "sig": "R = ٠.٩٩ م@225,442|line@226,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«R = ٠.٩٩ م» (225,442) crossed by a line sw=1.6 near (238,443)",
+  "sig": "R = ٠.٩٩ م@225,442|line@238,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)",
+  "sig": "DOF & Forward Kinematics@95,193|line@195,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a path sw=1.4 near (196,435)",
+  "sig": "1@191,427|path@169,414,52x21"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a line sw=2.0 near (192,435)",
+  "sig": "1@191,427|line@141,435,108x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a line sw=1.6 near (195,435)",
+  "sig": "1@191,427|line@189,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)",
+  "sig": "DOF & Forward Kinematics@95,193|line@195,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a path sw=1.4 near (196,435)",
+  "sig": "1@191,427|path@169,414,52x21"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a line sw=2.0 near (192,435)",
+  "sig": "1@191,427|line@141,435,108x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a line sw=1.6 near (195,435)",
+  "sig": "1@191,427|line@189,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)",
+  "sig": "DOF & Forward Kinematics@95,193|line@195,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a path sw=1.4 near (196,435)",
+  "sig": "1@191,427|path@169,414,52x21"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a line sw=2.0 near (192,435)",
+  "sig": "1@191,427|line@141,435,108x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a line sw=1.6 near (195,435)",
+  "sig": "1@191,427|line@189,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)",
+  "sig": "DOF & Forward Kinematics@95,193|line@195,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a path sw=1.4 near (196,435)",
+  "sig": "1@191,427|path@169,414,52x21"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a line sw=2.0 near (192,435)",
+  "sig": "1@191,427|line@141,435,108x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a line sw=1.6 near (195,435)",
+  "sig": "1@191,427|line@189,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)",
+  "sig": "DOF & Forward Kinematics@95,193|line@195,189,0x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a path sw=1.4 near (196,435)",
+  "sig": "1@191,427|path@169,414,52x21"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a line sw=2.0 near (192,435)",
+  "sig": "1@191,427|line@141,435,108x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (191,427) crossed by a line sw=1.6 near (195,435)",
+  "sig": "1@191,427|line@189,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«R = 0.99 m» (220,442) crossed by a line sw=1.6 near (226,443)",
+  "sig": "R = 0.99 m@220,442|line@226,435,6x8"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«R = 0.99 m» (220,442) crossed by a line sw=1.6 near (238,443)",
+  "sig": "R = 0.99 m@220,442|line@238,435,6x8"
+ }
+]

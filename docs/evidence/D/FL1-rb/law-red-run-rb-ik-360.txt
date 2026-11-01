@@ -1,0 +1,37 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-ik s0 ar@360 [label-crosses-line] «الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-ik s0 ar@360 [label-crosses-label] «أسحب الهدف إلى أي نقطة» (117,214) ∩ «الذراع تحسب الزوايا التي تُ…» (75,231) by 126×2 px
+  RED rb-ik s1 ar@360 [label-crosses-line] «الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-ik s1 ar@360 [label-crosses-label] «أسحب الهدف إلى أي نقطة» (117,214) ∩ «الذراع تحسب الزوايا التي تُ…» (75,231) by 126×2 px
+  RED rb-ik s2 ar@360 [label-crosses-line] «الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-ik s2 ar@360 [label-crosses-line] «⁦θ1 = ٨٠.٢°⁩» (131,423) crossed by a line sw=1.8 near (169,438)
+  RED rb-ik s2 ar@360 [label-crosses-line] «⁦θ1 = ٨٠.٢°⁩» (131,423) crossed by a path sw=1.8 near (134,438)
+  RED rb-ik s2 ar@360 [label-crosses-line] «⁦θ1 = ٨٠.٢°⁩» (131,423) crossed by a line sw=11.0 near (126,430)
+  RED rb-ik s2 ar@360 [label-crosses-line] «⁦l1 = ٠.٥٠ م⁩» (73,369) crossed by a line sw=11.0 near (133,390)
+  RED rb-ik s3 ar@360 [label-crosses-line] «الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-ik s4 ar@360 [label-crosses-line] «الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-ik s4 ar@360 [label-crosses-line] «اسحبني» (295,372) crossed by a circle sw=2.6 near (296,373)
+  RED rb-ik s4 ar@360 [label-crosses-label] «الثقب الداخلي — أقرب مما يظ…» (54,634) ∩ «⁦|l2 − l1| = ٠.١٠ م⁩» (54,650) by 85×3 px
+  · ar@360 rb-ik: done
+  RED rb-ik s0 en@360 [label-crosses-line] «Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-ik s1 en@360 [label-crosses-line] «Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-ik s2 en@360 [label-crosses-line] «Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-ik s2 en@360 [label-crosses-line] «⁦θ1 = 80.2°⁩» (128,423) crossed by a line sw=1.8 near (169,438)
+  RED rb-ik s2 en@360 [label-crosses-line] «⁦θ1 = 80.2°⁩» (128,423) crossed by a path sw=1.8 near (134,438)
+  RED rb-ik s2 en@360 [label-crosses-line] «⁦θ1 = 80.2°⁩» (128,423) crossed by a line sw=11.0 near (124,441)
+  RED rb-ik s2 en@360 [label-crosses-line] «⁦l1 = 0.50 m⁩» (67,369) crossed by a line sw=11.0 near (133,387)
+  RED rb-ik s3 en@360 [label-crosses-line] «Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-ik s4 en@360 [label-crosses-line] «Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-ik s4 en@360 [label-crosses-line] «drag me» (290,372) crossed by a circle sw=2.6 near (296,373)
+  · en@360 rb-ik: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-ik-360.json
+  label-crosses-line: 20
+  label-crosses-label: 3
+rb-label-crossing: 1 concepts × 360 px × ar+en — 23 finding row(s) across 1 concepts (worst: rb-ik = 23) — 10 birth frame(s) in /tmp/dw-fl1rb-shots-IDCKCl
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

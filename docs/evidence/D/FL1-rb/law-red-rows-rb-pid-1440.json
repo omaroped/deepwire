@@ -1,0 +1,56 @@
+[
+ {
+  "id": "rb-pid",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«فجوة الخطأ» (915,507) crossed by a line sw=1.2 near (936,508)",
+  "sig": "فجوة الخطأ@915,507|line@936,469,0x89"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«the command reaches the rob…» (950,501) crossed by a path sw=2.0 near (1125,501)",
+  "sig": "the command reaches the rob…@950,501|path@1075,435,51x153"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«the measurement rides home» (330,474) crossed by a path sw=2.0 near (343,492)",
+  "sig": "the measurement rides home@330,474|path@342,408,52x150"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the command reaches the rob…» (950,501) crossed by a path sw=2.0 near (1125,501)",
+  "sig": "the command reaches the rob…@950,501|path@1075,435,51x153"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the measurement rides home» (330,474) crossed by a path sw=2.0 near (343,492)",
+  "sig": "the measurement rides home@330,474|path@342,408,52x150"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«the error gap» (907,507) crossed by a line sw=1.2 near (936,508)",
+  "sig": "the error gap@907,507|line@936,469,0x89"
+ }
+]

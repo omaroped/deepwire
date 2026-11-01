@@ -1,0 +1,254 @@
+[
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "تحديد الموقع@142,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«١» (66,418) crossed by a line sw=1.4 near (70,419)",
+  "sig": "١@66,418|line@69,417,5x3"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "تحديد الموقع@142,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«١» (66,418) crossed by a line sw=1.4 near (70,419)",
+  "sig": "١@66,418|line@69,417,5x3"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "تحديد الموقع@142,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«١» (66,418) crossed by a line sw=1.4 near (70,419)",
+  "sig": "١@66,418|line@69,417,5x3"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "تحديد الموقع@142,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«قياس المسافات إلى المعالم ي…» (75,218) crossed by a line sw=1.4 near (256,225)",
+  "sig": "قياس المسافات إلى المعالم ي…@75,218|line@256,219,0x6"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«٤» (65,260) crossed by a line sw=1.4 near (67,274)",
+  "sig": "٤@65,260|line@61,274,6x0"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (66,418) crossed by a line sw=1.4 near (70,425)",
+  "sig": "١@66,418|line@68,361,69x66"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«٢» (288,418) crossed by a line sw=1.4 near (289,426)",
+  "sig": "٢@288,418|line@137,361,155x66"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«٣» (288,260) crossed by a line sw=1.4 near (290,270)",
+  "sig": "٣@288,260|line@137,269,155x93"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«٤» (65,260) crossed by a line sw=1.4 near (71,272)",
+  "sig": "٤@65,260|line@68,269,69x93"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "تحديد الموقع@142,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«٤» (65,260) crossed by a line sw=1.0 near (67,274)",
+  "sig": "٤@65,260|line@61,274,6x0"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (141,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "Localization@141,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«1» (64,418) crossed by a line sw=1.4 near (70,419)",
+  "sig": "1@64,418|line@69,417,5x3"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (141,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "Localization@141,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«1» (64,418) crossed by a line sw=1.4 near (70,419)",
+  "sig": "1@64,418|line@69,417,5x3"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (141,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "Localization@141,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«1» (64,418) crossed by a line sw=1.4 near (70,419)",
+  "sig": "1@64,418|line@69,417,5x3"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (141,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "Localization@141,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«ranging the landmarks weigh…» (82,209) crossed by a line sw=1.4 near (256,225)",
+  "sig": "ranging the landmarks weigh…@82,209|line@256,219,0x6"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«4» (64,260) crossed by a line sw=1.4 near (67,274)",
+  "sig": "4@64,260|line@61,274,6x0"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«1» (64,418) crossed by a line sw=1.4 near (72,424)",
+  "sig": "1@64,418|line@68,361,69x66"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«2» (288,418) crossed by a line sw=1.4 near (289,426)",
+  "sig": "2@288,418|line@137,361,155x66"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«3» (288,260) crossed by a line sw=1.4 near (290,270)",
+  "sig": "3@288,260|line@137,269,155x93"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«4» (64,260) crossed by a line sw=1.4 near (71,272)",
+  "sig": "4@64,260|line@68,269,69x93"
+ }
+]

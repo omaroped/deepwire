@@ -1,0 +1,25 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-ros s0 ar@360 [label-crosses-line] «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-ros s1 ar@360 [label-crosses-line] «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-ros s2 ar@360 [label-crosses-line] «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-ros s3 ar@360 [label-crosses-line] «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-ros s4 ar@360 [label-crosses-line] «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-ros s4 ar@360 [label-crosses-label] «بادلوا الحديد بمحاكي» (131,554) ∩ «العقد لا تشعر بالفرق» (132,571) by 96×2 px
+  · ar@360 rb-ros: done
+  RED rb-ros s0 en@360 [label-crosses-line] «ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-ros s1 en@360 [label-crosses-line] «ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-ros s2 en@360 [label-crosses-line] «ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-ros s3 en@360 [label-crosses-line] «ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-ros s4 en@360 [label-crosses-line] «ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)
+  · en@360 rb-ros: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-ros-360.json
+  label-crosses-line: 10
+  label-crosses-label: 1
+rb-label-crossing: 1 concepts × 360 px × ar+en — 11 finding row(s) across 1 concepts (worst: rb-ros = 11) — 10 birth frame(s) in /tmp/dw-fl1rb-shots-Hstd9U
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

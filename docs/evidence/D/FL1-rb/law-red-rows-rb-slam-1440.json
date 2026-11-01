@@ -1,0 +1,20 @@
+[
+ {
+  "id": "rb-slam",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«S4 · S6» (891,424) crossed by a line sw=2.6 near (922,438)",
+  "sig": "S4 · S6@891,424|line@922,418,0x279"
+ },
+ {
+  "id": "rb-slam",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«S4 · S6» (891,424) crossed by a line sw=2.6 near (922,438)",
+  "sig": "S4 · S6@891,424|line@922,418,0x279"
+ }
+]

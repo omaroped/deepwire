@@ -1,0 +1,155 @@
+[
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)",
+  "sig": "الحركة العكسية@147,191|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)",
+  "sig": "الحركة العكسية@147,191|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)",
+  "sig": "الحركة العكسية@147,191|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦θ1 = ٨٠.٢°⁩» (143,446) crossed by a line sw=1.8 near (180,464)",
+  "sig": "⁦θ1 = ٨٠.٢°⁩@143,446|line@130,420,130x72"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦θ1 = ٨٠.٢°⁩» (143,446) crossed by a path sw=1.8 near (145,463)",
+  "sig": "⁦θ1 = ٨٠.٢°⁩@143,446|path@135,460,27x32"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)",
+  "sig": "الحركة العكسية@147,191|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-label",
+  "detail": "«انقر على بطاقة لتقليب الحل …» (49,686) ∩ «الحلّال يختار بقاعدة: حدود …» (49,702) by 179×2 px",
+  "sig": "انقر على بطاقة لتقليب الحل …@49,686|الحلّال يختار بقاعدة: حدود …@49,702"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)",
+  "sig": "الحركة العكسية@147,191|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«اسحبني» (323,390) crossed by a circle sw=2.6 near (322,391)",
+  "sig": "اسحبني@323,390|circle@66,285,259x259"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)",
+  "sig": "Inverse Kinematics@122,191|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)",
+  "sig": "Inverse Kinematics@122,191|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)",
+  "sig": "Inverse Kinematics@122,191|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦θ1 = 80.2°⁩» (140,446) crossed by a line sw=1.8 near (180,464)",
+  "sig": "⁦θ1 = 80.2°⁩@140,446|line@130,420,130x72"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦θ1 = 80.2°⁩» (140,446) crossed by a path sw=1.8 near (145,463)",
+  "sig": "⁦θ1 = 80.2°⁩@140,446|path@135,460,27x32"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦θ1 = 80.2°⁩» (140,446) crossed by a line sw=11.0 near (135,459)",
+  "sig": "⁦θ1 = 80.2°⁩@140,446|line@130,315,29x177"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦l1 = 0.50 m⁩» (74,387) crossed by a line sw=11.0 near (143,410)",
+  "sig": "⁦l1 = 0.50 m⁩@74,387|line@130,315,29x177"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)",
+  "sig": "Inverse Kinematics@122,191|line@195,189,0x10"
+ }
+]

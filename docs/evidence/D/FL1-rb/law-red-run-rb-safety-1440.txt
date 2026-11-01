@@ -1,0 +1,49 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-safety s0 ar@1440 [label-crosses-line] «١» (751,840) crossed by a path sw=1.4 near (756,851)
+  RED rb-safety s0 ar@1440 [label-crosses-line] «١» (751,840) crossed by a line sw=2.0 near (754,851)
+  RED rb-safety s0 ar@1440 [label-crosses-line] «١» (751,840) crossed by a line sw=1.6 near (754,851)
+  RED rb-safety s1 ar@1440 [label-crosses-line] «١» (751,840) crossed by a path sw=1.4 near (756,851)
+  RED rb-safety s1 ar@1440 [label-crosses-line] «١» (751,840) crossed by a line sw=2.0 near (754,851)
+  RED rb-safety s1 ar@1440 [label-crosses-line] «١» (751,840) crossed by a line sw=1.6 near (754,851)
+  RED rb-safety s2 ar@1440 [label-crosses-line] «١» (718,840) crossed by a path sw=1.4 near (722,851)
+  RED rb-safety s2 ar@1440 [label-crosses-line] «١» (718,840) crossed by a line sw=2.0 near (720,851)
+  RED rb-safety s2 ar@1440 [label-crosses-line] «١» (718,840) crossed by a line sw=1.6 near (720,851)
+  RED rb-safety s2 ar@1440 [label-crosses-line] «تقترب يدك فيبطئ ثم يقف — زم…» (589,719) crossed by a line sw=11.3 near (800,743)
+  RED rb-safety s2 ar@1440 [label-crosses-line] «تقترب يدك فيبطئ ثم يقف — زم…» (589,719) crossed by a line sw=2.3 near (805,738)
+  RED rb-safety s4 ar@1440 [label-crosses-line] «٢» (455,317) crossed by a circle sw=2.0 near (456,322)
+  RED rb-safety s4 ar@1440 [label-crosses-line] «١» (411,372) crossed by a path sw=1.4 near (415,383)
+  RED rb-safety s4 ar@1440 [label-crosses-line] «١» (411,372) crossed by a line sw=2.0 near (413,383)
+  RED rb-safety s4 ar@1440 [label-crosses-line] «١» (411,372) crossed by a line sw=1.6 near (413,383)
+  RED rb-safety s4 ar@1440 [label-crosses-line] «سريع في الفراغ، يبطئ عند اق…» (543,288) crossed by a circle sw=2.0 near (586,311)
+  RED rb-safety s4 ar@1440 [label-crosses-line] «سريع في الفراغ، يبطئ عند اق…» (543,288) crossed by a circle sw=2.4 near (721,291)
+  RED rb-safety s4 ar@1440 [label-crosses-line] «سريع في الفراغ، يبطئ عند اق…» (543,288) crossed by a line sw=2.4 near (712,301)
+  RED rb-safety s4 ar@1440 [label-crosses-line] «سريع في الفراغ، يبطئ عند اق…» (543,288) crossed by a line sw=2.4 near (712,309)
+  RED rb-safety s4 ar@1440 [label-crosses-line] «سريع في الفراغ، يبطئ عند اق…» (543,288) crossed by a line sw=2.4 near (712,309)
+  RED rb-safety s4 ar@1440 [label-crosses-label] «DWG RBT-14 · SAFETY» (206,748) ∩ «توقف ٥٠ سم · ٣٠ سم» (408,737) by 7×7 px
+  · ar@1440 rb-safety: done
+  RED rb-safety s0 en@1440 [label-crosses-line] «1» (748,840) crossed by a path sw=1.4 near (759,851)
+  RED rb-safety s0 en@1440 [label-crosses-line] «1» (748,840) crossed by a line sw=2.0 near (750,851)
+  RED rb-safety s0 en@1440 [label-crosses-line] «1» (748,840) crossed by a line sw=1.6 near (754,851)
+  RED rb-safety s1 en@1440 [label-crosses-line] «1» (748,840) crossed by a path sw=1.4 near (759,851)
+  RED rb-safety s1 en@1440 [label-crosses-line] «1» (748,840) crossed by a line sw=2.0 near (750,851)
+  RED rb-safety s1 en@1440 [label-crosses-line] «1» (748,840) crossed by a line sw=1.6 near (754,851)
+  RED rb-safety s2 en@1440 [label-crosses-line] «1» (715,840) crossed by a path sw=1.4 near (725,851)
+  RED rb-safety s2 en@1440 [label-crosses-line] «1» (715,840) crossed by a line sw=2.0 near (717,851)
+  RED rb-safety s2 en@1440 [label-crosses-line] «1» (715,840) crossed by a line sw=1.6 near (720,851)
+  RED rb-safety s2 en@1440 [label-crosses-line] «your hand nears — it slows,…» (522,719) crossed by a line sw=11.3 near (802,740)
+  RED rb-safety s2 en@1440 [label-crosses-line] «your hand nears — it slows,…» (522,719) crossed by a line sw=2.3 near (807,735)
+  [skip] fonts rb-safety s4 hung >30s — en@1440 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  · en@1440 rb-safety: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-safety-1440.json
+  label-crosses-line: 31
+  label-crosses-label: 1
+rb-label-crossing: 1 concepts × 1440 px × ar+en — 32 finding row(s) across 1 concepts (worst: rb-safety = 32) — 1 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27) — 7 birth frame(s) in /tmp/dw-fl1rb-shots-6gdzWs
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

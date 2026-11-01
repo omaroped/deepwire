@@ -1,0 +1,36 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-ai s0 ar@390 [label-crosses-line] «الذكاء الاصطناعي في الروبوت…» (100,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-ai s1 ar@390 [label-crosses-line] «الذكاء الاصطناعي في الروبوت…» (100,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-ai s2 ar@390 [label-crosses-line] «الذكاء الاصطناعي في الروبوت…» (100,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-ai s3 ar@390 [label-crosses-line] «الذكاء الاصطناعي في الروبوت…» (100,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-ai s3 ar@390 [label-crosses-line] «١» (111,484) crossed by a path sw=1.4 near (115,493)
+  RED rb-ai s3 ar@390 [label-crosses-line] «١» (111,484) crossed by a line sw=2.0 near (113,493)
+  RED rb-ai s3 ar@390 [label-crosses-line] «١» (111,484) crossed by a line sw=1.6 near (113,493)
+  RED rb-ai s3 ar@390 [label-crosses-line] «١» (111,484) crossed by a path sw=1.6 near (113,489)
+  RED rb-ai s4 ar@390 [label-crosses-line] «الذكاء الاصطناعي في الروبوت…» (100,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-ai s4 ar@390 [label-crosses-line] «١» (304,463) crossed by a path sw=1.4 near (307,472)
+  RED rb-ai s4 ar@390 [label-crosses-line] «١» (304,463) crossed by a line sw=2.0 near (306,472)
+  RED rb-ai s4 ar@390 [label-crosses-line] «١» (304,463) crossed by a line sw=1.6 near (306,472)
+  · ar@390 rb-ai: done
+  RED rb-ai s0 en@390 [label-crosses-line] «AI in Robotics» (142,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-ai s1 en@390 [label-crosses-line] «AI in Robotics» (142,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-ai s2 en@390 [label-crosses-line] «AI in Robotics» (142,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-ai s3 en@390 [label-crosses-line] «AI in Robotics» (142,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-ai s3 en@390 [label-crosses-line] «1» (109,484) crossed by a path sw=1.4 near (115,493)
+  RED rb-ai s3 en@390 [label-crosses-line] «1» (109,484) crossed by a line sw=2.0 near (110,493)
+  RED rb-ai s3 en@390 [label-crosses-line] «1» (109,484) crossed by a line sw=1.6 near (113,493)
+  RED rb-ai s3 en@390 [label-crosses-line] «1» (109,484) crossed by a path sw=1.6 near (113,489)
+  [skip] probe rb-ai s4 hung >30s — en@390 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  · en@390 rb-ai: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-ai-390.json
+  label-crosses-line: 20
+rb-label-crossing: 1 concepts × 390 px × ar+en — 20 finding row(s) across 1 concepts (worst: rb-ai = 20) — 1 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27) — 9 birth frame(s) in /tmp/dw-fl1rb-shots-cHbQ7J
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

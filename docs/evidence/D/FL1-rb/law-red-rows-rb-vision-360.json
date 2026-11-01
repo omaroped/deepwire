@@ -1,0 +1,92 @@
+[
+ {
+  "id": "rb-vision",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«الرؤية الحاسوبية» (136,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "الرؤية الحاسوبية@136,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-vision",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الرؤية الحاسوبية» (136,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "الرؤية الحاسوبية@136,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-vision",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«الرؤية الحاسوبية» (136,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "الرؤية الحاسوبية@136,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-vision",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«الرؤية الحاسوبية» (136,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "الرؤية الحاسوبية@136,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-vision",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الرؤية الحاسوبية» (136,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "الرؤية الحاسوبية@136,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-vision",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Computer Vision» (125,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "Computer Vision@125,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-vision",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Computer Vision» (125,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "Computer Vision@125,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-vision",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Computer Vision» (125,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "Computer Vision@125,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-vision",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Computer Vision» (125,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "Computer Vision@125,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-vision",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«Computer Vision» (125,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "Computer Vision@125,197|line@180,189,0x10"
+ }
+]

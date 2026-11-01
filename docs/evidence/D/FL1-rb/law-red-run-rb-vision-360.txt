@@ -1,0 +1,23 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-vision s0 ar@360 [label-crosses-line] «الرؤية الحاسوبية» (136,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-vision s1 ar@360 [label-crosses-line] «الرؤية الحاسوبية» (136,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-vision s2 ar@360 [label-crosses-line] «الرؤية الحاسوبية» (136,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-vision s3 ar@360 [label-crosses-line] «الرؤية الحاسوبية» (136,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-vision s4 ar@360 [label-crosses-line] «الرؤية الحاسوبية» (136,197) crossed by a line sw=1.5 near (180,198)
+  · ar@360 rb-vision: done
+  RED rb-vision s0 en@360 [label-crosses-line] «Computer Vision» (125,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-vision s1 en@360 [label-crosses-line] «Computer Vision» (125,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-vision s2 en@360 [label-crosses-line] «Computer Vision» (125,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-vision s3 en@360 [label-crosses-line] «Computer Vision» (125,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-vision s4 en@360 [label-crosses-line] «Computer Vision» (125,197) crossed by a line sw=1.5 near (180,198)
+  · en@360 rb-vision: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-vision-360.json
+  label-crosses-line: 10
+rb-label-crossing: 1 concepts × 360 px × ar+en — 10 finding row(s) across 1 concepts (worst: rb-vision = 10) — 10 birth frame(s) in /tmp/dw-fl1rb-shots-Kuznub
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

@@ -1,0 +1,31 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@1440 rb-fsm: done
+  · en@1440 rb-fsm: done
+  [skip] fonts rb-fsm s1 hung >30s — ar@390 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+  · ar@390 rb-fsm: done
+  [skip] fonts rb-fsm s1 hung >30s — en@390 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+  · en@390 rb-fsm: done
+  [skip] goto rb-fsm s0 ar@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:36557/ar/robotics/rb-fsm?step=0
+  [skip] goto rb-fsm s1 ar@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:36557/ar/robotics/rb-fsm?step=1
+  [skip] goto rb-fsm s2 ar@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:36557/ar/robotics/rb-fsm?step=2
+  [skip] goto rb-fsm s3 ar@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:36557/ar/robotics/rb-fsm?step=3
+  [skip] goto rb-fsm s4 ar@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:36557/ar/robotics/rb-fsm?step=4
+  · ar@360 rb-fsm: done
+  [skip] goto rb-fsm s0 en@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:36557/en/robotics/rb-fsm?step=0
+  [skip] goto rb-fsm s1 en@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:36557/en/robotics/rb-fsm?step=1
+  [skip] goto rb-fsm s2 en@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:36557/en/robotics/rb-fsm?step=2
+  [skip] goto rb-fsm s3 en@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:36557/en/robotics/rb-fsm?step=3
+  [skip] goto rb-fsm s4 en@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:36557/en/robotics/rb-fsm?step=4
+  · en@360 rb-fsm: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-fsm.json
+  probe-error: 1
+rb-label-crossing: 1 concepts × 1440/390/360 px × ar+en — 1 finding row(s) across 1 concepts (worst: rb-fsm = 1) — 2 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27)
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

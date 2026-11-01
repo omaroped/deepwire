@@ -1,0 +1,101 @@
+[
+ {
+  "id": "rb-ros",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "نظام ROS 2 والمحاكاة@118,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "نظام ROS 2 والمحاكاة@118,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "نظام ROS 2 والمحاكاة@118,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "نظام ROS 2 والمحاكاة@118,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "نظام ROS 2 والمحاكاة@118,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«بادلوا الحديد بمحاكي» (131,554) ∩ «العقد لا تشعر بالفرق» (132,571) by 96×2 px",
+  "sig": "بادلوا الحديد بمحاكي@131,554|العقد لا تشعر بالفرق@132,571"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "ROS 2 & Simulation@117,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "ROS 2 & Simulation@117,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "ROS 2 & Simulation@117,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "ROS 2 & Simulation@117,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "ROS 2 & Simulation@117,197|line@180,189,0x10"
+ }
+]

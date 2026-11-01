@@ -1,0 +1,20 @@
+[
+ {
+  "id": "rb-slam",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«نقطة البداية» (103,391) crossed by a line sw=3.0 near (143,391)",
+  "sig": "نقطة البداية@103,391|line@88,390,101x2"
+ },
+ {
+  "id": "rb-slam",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«start node» (102,410) crossed by a line sw=3.0 near (143,409)",
+  "sig": "start node@102,410|line@88,408,101x2"
+ }
+]

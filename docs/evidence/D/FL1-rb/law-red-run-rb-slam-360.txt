@@ -1,0 +1,12 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@360 rb-slam: done
+  · en@360 rb-slam: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-slam-360.json
+rb-label-crossing: 1 concepts × 360 px × ar+en — 0 finding row(s) across 0 concepts
+rb-label-crossing: ✓ bbox ∩ polyline = ∅ and label ∩ label = ∅ on every scanned frame

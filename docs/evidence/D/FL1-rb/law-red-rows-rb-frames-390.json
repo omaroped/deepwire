@@ -1,0 +1,686 @@
+[
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«الإطارات المرجعية» (140,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "الإطارات المرجعية@140,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«x» (76,483) crossed by a line sw=5.0 near (76,492)",
+  "sig": "x@76,483|line@55,492,280x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«x» (76,483) crossed by a line sw=1.5 near (82,492)",
+  "sig": "x@76,483|line@82,486,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=5.0 near (55,458)",
+  "sig": "y@51,459|line@55,344,0x148"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.5 near (55,466)",
+  "sig": "y@51,459|line@55,466,6x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.5 near (55,476)",
+  "sig": "y@51,459|line@55,476,6x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.6 near (55,476)",
+  "sig": "y@51,459|line@55,476,0x12"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-label",
+  "detail": "«x» (76,483) ∩ «العالم» (79,468) by 4×3 px",
+  "sig": "x@76,483|العالم@79,468"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-label",
+  "detail": "«القاعدة» (121,467) ∩ «الكاميرا» (149,453) by 13×4 px",
+  "sig": "القاعدة@121,467|الكاميرا@149,453"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الإطارات المرجعية» (140,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "الإطارات المرجعية@140,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«x» (76,483) crossed by a line sw=5.0 near (76,492)",
+  "sig": "x@76,483|line@55,492,280x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«x» (76,483) crossed by a line sw=1.5 near (82,492)",
+  "sig": "x@76,483|line@82,486,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=5.0 near (55,458)",
+  "sig": "y@51,459|line@55,344,0x148"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.5 near (55,466)",
+  "sig": "y@51,459|line@55,466,6x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.5 near (55,476)",
+  "sig": "y@51,459|line@55,476,6x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.6 near (55,476)",
+  "sig": "y@51,459|line@55,476,0x12"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«x» (76,483) ∩ «العالم» (79,468) by 4×3 px",
+  "sig": "x@76,483|العالم@79,468"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«القاعدة» (121,467) ∩ «الكاميرا» (149,453) by 13×4 px",
+  "sig": "القاعدة@121,467|الكاميرا@149,453"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«الإطارات المرجعية» (140,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "الإطارات المرجعية@140,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«x» (76,483) crossed by a line sw=5.0 near (76,492)",
+  "sig": "x@76,483|line@55,492,280x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«x» (76,483) crossed by a line sw=1.5 near (82,492)",
+  "sig": "x@76,483|line@82,486,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=5.0 near (55,458)",
+  "sig": "y@51,459|line@55,344,0x148"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.5 near (55,466)",
+  "sig": "y@51,459|line@55,466,6x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.5 near (55,476)",
+  "sig": "y@51,459|line@55,476,6x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.6 near (55,476)",
+  "sig": "y@51,459|line@55,476,0x12"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«x» (76,483) ∩ «العالم» (79,468) by 4×3 px",
+  "sig": "x@76,483|العالم@79,468"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«القاعدة» (121,467) ∩ «الكاميرا» (149,453) by 13×4 px",
+  "sig": "القاعدة@121,467|الكاميرا@149,453"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«الإطارات المرجعية» (140,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "الإطارات المرجعية@140,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الإطارات المرجعية» (140,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "الإطارات المرجعية@140,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«x» (76,483) crossed by a line sw=5.0 near (76,492)",
+  "sig": "x@76,483|line@55,492,280x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«x» (76,483) crossed by a line sw=1.5 near (82,492)",
+  "sig": "x@76,483|line@82,486,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (243,350)",
+  "sig": "الكرة لم تتحرك سنتيمترًا@132,349|line@243,344,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (233,350)",
+  "sig": "الكرة لم تتحرك سنتيمترًا@132,349|line@233,344,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (222,350)",
+  "sig": "الكرة لم تتحرك سنتيمترًا@132,349|line@222,344,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (211,350)",
+  "sig": "الكرة لم تتحرك سنتيمترًا@132,349|line@211,344,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (200,350)",
+  "sig": "الكرة لم تتحرك سنتيمترًا@132,349|line@200,344,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (190,350)",
+  "sig": "الكرة لم تتحرك سنتيمترًا@132,349|line@190,344,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (179,350)",
+  "sig": "الكرة لم تتحرك سنتيمترًا@132,349|line@179,344,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (168,350)",
+  "sig": "الكرة لم تتحرك سنتيمترًا@132,349|line@168,344,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (157,350)",
+  "sig": "الكرة لم تتحرك سنتيمترًا@132,349|line@157,344,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (147,350)",
+  "sig": "الكرة لم تتحرك سنتيمترًا@132,349|line@147,344,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (136,350)",
+  "sig": "الكرة لم تتحرك سنتيمترًا@132,349|line@136,344,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=5.0 near (55,458)",
+  "sig": "y@51,459|line@55,344,0x148"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.5 near (55,466)",
+  "sig": "y@51,459|line@55,466,6x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.5 near (55,476)",
+  "sig": "y@51,459|line@55,476,6x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.6 near (55,476)",
+  "sig": "y@51,459|line@55,476,0x12"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«x» (76,483) ∩ «العالم» (79,468) by 4×3 px",
+  "sig": "x@76,483|العالم@79,468"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«القاعدة» (246,440) ∩ «الكاميرا» (274,426) by 13×4 px",
+  "sig": "القاعدة@246,440|الكاميرا@274,426"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Coordinate Frames» (124,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Coordinate Frames@124,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«x» (76,483) crossed by a line sw=5.0 near (76,492)",
+  "sig": "x@76,483|line@55,492,280x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«x» (76,483) crossed by a line sw=1.5 near (82,492)",
+  "sig": "x@76,483|line@82,486,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=5.0 near (55,458)",
+  "sig": "y@51,459|line@55,344,0x148"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.5 near (55,466)",
+  "sig": "y@51,459|line@55,466,6x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.5 near (55,476)",
+  "sig": "y@51,459|line@55,476,6x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.6 near (55,476)",
+  "sig": "y@51,459|line@55,476,0x12"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-label",
+  "detail": "«x» (76,483) ∩ «world» (76,468) by 7×3 px",
+  "sig": "x@76,483|world@76,468"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-label",
+  "detail": "«base» (126,467) ∩ «camera» (143,453) by 15×4 px",
+  "sig": "base@126,467|camera@143,453"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Coordinate Frames» (124,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Coordinate Frames@124,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«x» (76,483) crossed by a line sw=5.0 near (76,492)",
+  "sig": "x@76,483|line@55,492,280x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«x» (76,483) crossed by a line sw=1.5 near (82,492)",
+  "sig": "x@76,483|line@82,486,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=5.0 near (55,458)",
+  "sig": "y@51,459|line@55,344,0x148"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.5 near (55,466)",
+  "sig": "y@51,459|line@55,466,6x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.5 near (55,476)",
+  "sig": "y@51,459|line@55,476,6x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.6 near (55,476)",
+  "sig": "y@51,459|line@55,476,0x12"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«x» (76,483) ∩ «world» (76,468) by 7×3 px",
+  "sig": "x@76,483|world@76,468"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«base» (126,467) ∩ «camera» (143,453) by 15×4 px",
+  "sig": "base@126,467|camera@143,453"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Coordinate Frames» (124,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Coordinate Frames@124,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«x» (76,483) crossed by a line sw=5.0 near (76,492)",
+  "sig": "x@76,483|line@55,492,280x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«x» (76,483) crossed by a line sw=1.5 near (82,492)",
+  "sig": "x@76,483|line@82,486,0x6"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=5.0 near (55,458)",
+  "sig": "y@51,459|line@55,344,0x148"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.5 near (55,466)",
+  "sig": "y@51,459|line@55,466,6x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.5 near (55,476)",
+  "sig": "y@51,459|line@55,476,6x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«y» (51,459) crossed by a line sw=1.6 near (55,476)",
+  "sig": "y@51,459|line@55,476,0x12"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«x» (76,483) ∩ «world» (76,468) by 7×3 px",
+  "sig": "x@76,483|world@76,468"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«base» (126,467) ∩ «camera» (143,453) by 15×4 px",
+  "sig": "base@126,467|camera@143,453"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Coordinate Frames» (124,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Coordinate Frames@124,198|line@195,189,0x10"
+ }
+]

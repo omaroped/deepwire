@@ -1,0 +1,209 @@
+[
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "الحركة العكسية@140,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-label",
+  "detail": "«أسحب الهدف إلى أي نقطة» (117,214) ∩ «الذراع تحسب الزوايا التي تُ…» (75,231) by 126×2 px",
+  "sig": "أسحب الهدف إلى أي نقطة@117,214|الذراع تحسب الزوايا التي تُ…@75,231"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "الحركة العكسية@140,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«أسحب الهدف إلى أي نقطة» (117,214) ∩ «الذراع تحسب الزوايا التي تُ…» (75,231) by 126×2 px",
+  "sig": "أسحب الهدف إلى أي نقطة@117,214|الذراع تحسب الزوايا التي تُ…@75,231"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "الحركة العكسية@140,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦θ1 = ٨٠.٢°⁩» (131,423) crossed by a line sw=1.8 near (169,438)",
+  "sig": "⁦θ1 = ٨٠.٢°⁩@131,423|line@121,399,119x66"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦θ1 = ٨٠.٢°⁩» (131,423) crossed by a path sw=1.8 near (134,438)",
+  "sig": "⁦θ1 = ٨٠.٢°⁩@131,423|path@126,436,25x29"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦θ1 = ٨٠.٢°⁩» (131,423) crossed by a line sw=11.0 near (126,430)",
+  "sig": "⁦θ1 = ٨٠.٢°⁩@131,423|line@121,303,26x162"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦l1 = ٠.٥٠ م⁩» (73,369) crossed by a line sw=11.0 near (133,390)",
+  "sig": "⁦l1 = ٠.٥٠ م⁩@73,369|line@121,303,26x162"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "الحركة العكسية@140,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "الحركة العكسية@140,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«اسحبني» (295,372) crossed by a circle sw=2.6 near (296,373)",
+  "sig": "اسحبني@295,372|circle@62,276,236x236"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«الثقب الداخلي — أقرب مما يظ…» (54,634) ∩ «⁦|l2 − l1| = ٠.١٠ م⁩» (54,650) by 85×3 px",
+  "sig": "الثقب الداخلي — أقرب مما يظ…@54,634|⁦|l2 − l1| = ٠.١٠ م⁩@54,650"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "Inverse Kinematics@116,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "Inverse Kinematics@116,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "Inverse Kinematics@116,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦θ1 = 80.2°⁩» (128,423) crossed by a line sw=1.8 near (169,438)",
+  "sig": "⁦θ1 = 80.2°⁩@128,423|line@121,399,119x66"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦θ1 = 80.2°⁩» (128,423) crossed by a path sw=1.8 near (134,438)",
+  "sig": "⁦θ1 = 80.2°⁩@128,423|path@126,436,25x29"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦θ1 = 80.2°⁩» (128,423) crossed by a line sw=11.0 near (124,441)",
+  "sig": "⁦θ1 = 80.2°⁩@128,423|line@121,303,26x162"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦l1 = 0.50 m⁩» (67,369) crossed by a line sw=11.0 near (133,387)",
+  "sig": "⁦l1 = 0.50 m⁩@67,369|line@121,303,26x162"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "Inverse Kinematics@116,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)",
+  "sig": "Inverse Kinematics@116,190|line@180,189,0x10"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«drag me» (290,372) crossed by a circle sw=2.6 near (296,373)",
+  "sig": "drag me@290,372|circle@62,276,236x236"
+ }
+]

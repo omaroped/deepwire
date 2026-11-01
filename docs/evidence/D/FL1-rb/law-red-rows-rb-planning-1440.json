@@ -1,0 +1,209 @@
+[
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«تخطيط المسار» (657,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "تخطيط المسار@657,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«A» (398,681) crossed by a line sw=2.4 near (403,693)",
+  "sig": "A@398,681|line@403,290,633x403"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«B» (1031,278) crossed by a line sw=2.4 near (1031,293)",
+  "sig": "B@1031,278|line@403,290,633x403"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«تخطيط المسار» (657,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "تخطيط المسار@657,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«A» (398,681) crossed by a line sw=2.4 near (403,693)",
+  "sig": "A@398,681|line@403,290,633x403"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«B» (1031,278) crossed by a line sw=2.4 near (1031,293)",
+  "sig": "B@1031,278|line@403,290,633x403"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«تخطيط المسار» (657,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "تخطيط المسار@657,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«A» (398,681) ∩ «g ٠» (394,672) by 11×10 px",
+  "sig": "A@398,681|g ٠@394,672"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«A» (398,681) ∩ «h ١٨» (389,691) by 11×10 px",
+  "sig": "A@398,681|h ١٨@389,691"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«تخطيط المسار» (657,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "تخطيط المسار@657,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«تخطيط المسار» (657,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "تخطيط المسار@657,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)",
+  "sig": "B@1031,278|polyline@403,290,633x403"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«A» (398,681) crossed by a line sw=1.4 near (406,693)",
+  "sig": "A@398,681|line@406,693,8x0"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "Path Planning@648,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«A» (398,681) crossed by a line sw=2.4 near (403,693)",
+  "sig": "A@398,681|line@403,290,633x403"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«B» (1031,278) crossed by a line sw=2.4 near (1031,293)",
+  "sig": "B@1031,278|line@403,290,633x403"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "Path Planning@648,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«A» (398,681) crossed by a line sw=2.4 near (403,693)",
+  "sig": "A@398,681|line@403,290,633x403"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«B» (1031,278) crossed by a line sw=2.4 near (1031,293)",
+  "sig": "B@1031,278|line@403,290,633x403"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "Path Planning@648,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«A» (398,681) ∩ «g 0» (392,672) by 11×10 px",
+  "sig": "A@398,681|g 0@392,672"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«A» (398,681) ∩ «h 18» (386,691) by 11×10 px",
+  "sig": "A@398,681|h 18@386,691"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "Path Planning@648,205|line@720,195,0x13"
+ }
+]

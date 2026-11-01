@@ -1,0 +1,389 @@
+[
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«المشغّلات والمحركات» (629,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "المشغّلات والمحركات@629,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«المشغّلات والمحركات» (629,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "المشغّلات والمحركات@629,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«المشغّلات والمحركات» (629,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "المشغّلات والمحركات@629,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«N» (331,514) crossed by a path sw=20.0 near (339,507)",
+  "sig": "N@331,514|path@337,459,23x133"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«S» (548,514) crossed by a path sw=20.0 near (552,540)",
+  "sig": "S@548,514|path@530,459,23x133"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«المشغّلات والمحركات» (629,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "المشغّلات والمحركات@629,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«علبة التروس» (255,551) crossed by a line sw=1.0 near (325,554)",
+  "sig": "علبة التروس@255,551|line@325,539,80x15"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«مقسّم الزاوية» (262,634) crossed by a line sw=1.0 near (329,635)",
+  "sig": "مقسّم الزاوية@262,634|line@329,599,45x36"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«عمود الخرج» (610,585) crossed by a line sw=1.0 near (617,588)",
+  "sig": "عمود الخرج@610,585|line@592,539,25x48"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«المشغّلات والمحركات» (629,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "المشغّلات والمحركات@629,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "Actuators & Motors@622,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "Actuators & Motors@622,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "Actuators & Motors@622,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«N» (331,514) crossed by a path sw=20.0 near (339,507)",
+  "sig": "N@331,514|path@337,459,23x133"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«S» (548,514) crossed by a path sw=20.0 near (552,540)",
+  "sig": "S@548,514|path@530,459,23x133"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)",
+  "sig": "Actuators & Motors@622,205|line@720,195,0x13"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«المشغّلات والمحركات» (126,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "المشغّلات والمحركات@126,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«المشغّلات والمحركات» (126,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "المشغّلات والمحركات@126,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«المشغّلات والمحركات» (126,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "المشغّلات والمحركات@126,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«N» (75,321) crossed by a path sw=10.0 near (82,318)",
+  "sig": "N@75,321|path@80,304,9x52"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«S» (161,321) crossed by a path sw=10.0 near (164,341)",
+  "sig": "S@161,321|path@156,304,9x52"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«S» (161,321) crossed by a line sw=1.0 near (167,332)",
+  "sig": "S@161,321|line@131,330,54x2"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«المشغّلات والمحركات» (126,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "المشغّلات والمحركات@126,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«المحرك الصغير» (188,284) crossed by a line sw=1.2 near (267,300)",
+  "sig": "المحرك الصغير@188,284|line@265,298,5x5"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«المشغّلات والمحركات» (126,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "المشغّلات والمحركات@126,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«S» (131,321) crossed by a line sw=1.0 near (136,338)",
+  "sig": "S@131,321|line@130,334,56x31"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Actuators & Motors» (123,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Actuators & Motors@123,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Actuators & Motors» (123,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Actuators & Motors@123,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Actuators & Motors» (123,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Actuators & Motors@123,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«N» (75,321) crossed by a path sw=10.0 near (82,318)",
+  "sig": "N@75,321|path@80,304,9x52"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«S» (161,321) crossed by a path sw=10.0 near (164,341)",
+  "sig": "S@161,321|path@156,304,9x52"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«S» (161,321) crossed by a line sw=1.0 near (167,332)",
+  "sig": "S@161,321|line@131,330,54x2"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Actuators & Motors» (123,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Actuators & Motors@123,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«Actuators & Motors» (123,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Actuators & Motors@123,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«S» (131,321) crossed by a line sw=1.0 near (136,338)",
+  "sig": "S@131,321|line@130,334,56x31"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«المشغّلات والمحركات» (121,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "المشغّلات والمحركات@121,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«المشغّلات والمحركات» (121,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "المشغّلات والمحركات@121,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«N» (71,308) crossed by a path sw=10.0 near (77,306)",
+  "sig": "N@71,308|path@75,294,8x48"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«S» (149,308) crossed by a path sw=10.0 near (152,327)",
+  "sig": "S@149,308|path@145,294,8x48"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«S» (149,308) crossed by a line sw=1.0 near (155,319)",
+  "sig": "S@149,308|line@122,318,49x2"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«المشغّلات والمحركات» (121,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "المشغّلات والمحركات@121,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«المحرك الصغير» (173,274) crossed by a line sw=1.2 near (245,290)",
+  "sig": "المحرك الصغير@173,274|line@244,288,4x4"
+ },
+ {
+  "id": "rb-actuators",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: waitForTimeout: Target page, context or browser has been closed",
+  "sig": "err"
+ }
+]

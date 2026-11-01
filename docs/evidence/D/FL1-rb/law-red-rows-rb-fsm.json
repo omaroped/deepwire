@@ -1,0 +1,11 @@
+[
+ {
+  "id": "rb-fsm",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "Error: waitForTimeout: Target page, context or browser has been closed",
+  "sig": "err"
+ }
+]

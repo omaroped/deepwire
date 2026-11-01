@@ -1,0 +1,155 @@
+[
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "التحكم المغلق و PID@127,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«الهدف المطلوب» (80,296) crossed by a path sw=2.0 near (163,301)",
+  "sig": "الهدف المطلوب@80,296|path@163,285,65x16"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-label",
+  "detail": "«التحكم المغلق و PID» (127,198) ∩ «الحلقة المغلقة بأربع محطات» (122,215) by 137×4 px",
+  "sig": "التحكم المغلق و PID@127,198|الحلقة المغلقة بأربع محطات@122,215"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "التحكم المغلق و PID@127,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الهدف المطلوب» (80,296) crossed by a path sw=2.0 near (163,301)",
+  "sig": "الهدف المطلوب@80,296|path@163,285,65x16"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«التحكم المغلق و PID» (127,198) ∩ «الحلقة المغلقة بأربع محطات» (122,215) by 137×4 px",
+  "sig": "التحكم المغلق و PID@127,198|الحلقة المغلقة بأربع محطات@122,215"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "التحكم المغلق و PID@127,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "التحكم المغلق و PID@127,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "التحكم المغلق و PID@127,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«التحكم المغلق و PID» (127,198) ∩ «محاكاة حقيقية للحلقة» (139,215) by 112×4 px",
+  "sig": "التحكم المغلق و PID@127,198|محاكاة حقيقية للحلقة@139,215"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«١٠» (191,468) ∩ «الزمن · ث» (170,484) by 8×2 px",
+  "sig": "١٠@191,468|الزمن · ث@170,484"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Closed-Loop Control & PID» (95,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Closed-Loop Control & PID@95,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-label",
+  "detail": "«Closed-Loop Control & PID» (95,198) ∩ «four stations, one ring» (126,215) by 139×3 px",
+  "sig": "Closed-Loop Control & PID@95,198|four stations, one ring@126,215"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Closed-Loop Control & PID» (95,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Closed-Loop Control & PID@95,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«Closed-Loop Control & PID» (95,198) ∩ «four stations, one ring» (126,215) by 139×3 px",
+  "sig": "Closed-Loop Control & PID@95,198|four stations, one ring@126,215"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Closed-Loop Control & PID» (95,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Closed-Loop Control & PID@95,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Closed-Loop Control & PID» (95,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Closed-Loop Control & PID@95,198|line@195,189,0x10"
+ }
+]

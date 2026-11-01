@@ -1,0 +1,290 @@
+[
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«x» (509,653) crossed by a line sw=5.0 near (508,660)",
+  "sig": "x@509,653|line@477,660,485x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«x» (509,653) crossed by a line sw=1.5 near (511,660)",
+  "sig": "x@509,653|line@511,652,0x8"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«y» (475,621) crossed by a line sw=5.0 near (477,619)",
+  "sig": "y@475,621|line@477,404,0x256"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«y» (475,621) crossed by a line sw=1.5 near (477,626)",
+  "sig": "y@475,621|line@477,626,8x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«x» (509,653) crossed by a line sw=5.0 near (508,660)",
+  "sig": "x@509,653|line@477,660,485x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«x» (509,653) crossed by a line sw=1.5 near (511,660)",
+  "sig": "x@509,653|line@511,652,0x8"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«y» (475,621) crossed by a line sw=5.0 near (477,619)",
+  "sig": "y@475,621|line@477,404,0x256"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«y» (475,621) crossed by a line sw=1.5 near (477,626)",
+  "sig": "y@475,621|line@477,626,8x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«x» (509,653) crossed by a line sw=5.0 near (508,660)",
+  "sig": "x@509,653|line@477,660,485x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«x» (509,653) crossed by a line sw=1.5 near (511,660)",
+  "sig": "x@509,653|line@511,652,0x8"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«y» (475,621) crossed by a line sw=5.0 near (477,619)",
+  "sig": "y@475,621|line@477,404,0x256"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«y» (475,621) crossed by a line sw=1.5 near (477,626)",
+  "sig": "y@475,621|line@477,626,8x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«x» (509,653) crossed by a line sw=5.0 near (508,660)",
+  "sig": "x@509,653|line@477,660,485x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«x» (509,653) crossed by a line sw=1.5 near (511,660)",
+  "sig": "x@509,653|line@511,652,0x8"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«y» (475,621) crossed by a line sw=5.0 near (477,619)",
+  "sig": "y@475,621|line@477,404,0x256"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«y» (475,621) crossed by a line sw=1.5 near (477,626)",
+  "sig": "y@475,621|line@477,626,8x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«x» (509,653) crossed by a line sw=5.0 near (508,660)",
+  "sig": "x@509,653|line@477,660,485x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«x» (509,653) crossed by a line sw=1.5 near (511,660)",
+  "sig": "x@509,653|line@511,652,0x8"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«y» (475,621) crossed by a line sw=5.0 near (477,619)",
+  "sig": "y@475,621|line@477,404,0x256"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«y» (475,621) crossed by a line sw=1.5 near (477,626)",
+  "sig": "y@475,621|line@477,626,8x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«x» (509,653) crossed by a line sw=5.0 near (508,660)",
+  "sig": "x@509,653|line@477,660,485x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«x» (509,653) crossed by a line sw=1.5 near (511,660)",
+  "sig": "x@509,653|line@511,652,0x8"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«y» (475,621) crossed by a line sw=5.0 near (477,619)",
+  "sig": "y@475,621|line@477,404,0x256"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«y» (475,621) crossed by a line sw=1.5 near (477,626)",
+  "sig": "y@475,621|line@477,626,8x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«x» (509,653) crossed by a line sw=5.0 near (508,660)",
+  "sig": "x@509,653|line@477,660,485x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«x» (509,653) crossed by a line sw=1.5 near (511,660)",
+  "sig": "x@509,653|line@511,652,0x8"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«y» (475,621) crossed by a line sw=5.0 near (477,619)",
+  "sig": "y@475,621|line@477,404,0x256"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«y» (475,621) crossed by a line sw=1.5 near (477,626)",
+  "sig": "y@475,621|line@477,626,8x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«x» (509,653) crossed by a line sw=5.0 near (508,660)",
+  "sig": "x@509,653|line@477,660,485x0"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«x» (509,653) crossed by a line sw=1.5 near (511,660)",
+  "sig": "x@509,653|line@511,652,0x8"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«y» (475,621) crossed by a line sw=5.0 near (477,619)",
+  "sig": "y@475,621|line@477,404,0x256"
+ },
+ {
+  "id": "rb-frames",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«y» (475,621) crossed by a line sw=1.5 near (477,626)",
+  "sig": "y@475,621|line@477,626,8x0"
+ }
+]

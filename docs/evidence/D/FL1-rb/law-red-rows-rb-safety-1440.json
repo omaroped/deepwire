@@ -1,0 +1,290 @@
+[
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«١» (751,840) crossed by a path sw=1.4 near (756,851)",
+  "sig": "١@751,840|path@720,824,67x27"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«١» (751,840) crossed by a line sw=2.0 near (754,851)",
+  "sig": "١@751,840|line@684,851,139x0"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«١» (751,840) crossed by a line sw=1.6 near (754,851)",
+  "sig": "١@751,840|line@746,851,8x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«١» (751,840) crossed by a path sw=1.4 near (756,851)",
+  "sig": "١@751,840|path@720,824,67x27"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«١» (751,840) crossed by a line sw=2.0 near (754,851)",
+  "sig": "١@751,840|line@684,851,139x0"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«١» (751,840) crossed by a line sw=1.6 near (754,851)",
+  "sig": "١@751,840|line@746,851,8x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,840) crossed by a path sw=1.4 near (722,851)",
+  "sig": "١@718,840|path@686,824,67x27"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,840) crossed by a line sw=2.0 near (720,851)",
+  "sig": "١@718,840|line@650,851,139x0"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,840) crossed by a line sw=1.6 near (720,851)",
+  "sig": "١@718,840|line@712,851,8x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«تقترب يدك فيبطئ ثم يقف — زم…» (589,719) crossed by a line sw=11.3 near (800,743)",
+  "sig": "تقترب يدك فيبطئ ثم يقف — زم…@589,719|line@781,723,31x53"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«تقترب يدك فيبطئ ثم يقف — زم…» (589,719) crossed by a line sw=2.3 near (805,738)",
+  "sig": "تقترب يدك فيبطئ ثم يقف — زم…@589,719|line@782,724,31x53"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«٢» (455,317) crossed by a circle sw=2.0 near (456,322)",
+  "sig": "٢@455,317|circle@358,301,111x111"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«١» (411,372) crossed by a path sw=1.4 near (415,383)",
+  "sig": "١@411,372|path@379,356,67x27"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«١» (411,372) crossed by a line sw=2.0 near (413,383)",
+  "sig": "١@411,372|line@343,383,139x0"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«١» (411,372) crossed by a line sw=1.6 near (413,383)",
+  "sig": "١@411,372|line@405,383,8x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«سريع في الفراغ، يبطئ عند اق…» (543,288) crossed by a circle sw=2.0 near (586,311)",
+  "sig": "سريع في الفراغ، يبطئ عند اق…@543,288|circle@568,290,133x133"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«سريع في الفراغ، يبطئ عند اق…» (543,288) crossed by a circle sw=2.4 near (721,291)",
+  "sig": "سريع في الفراغ، يبطئ عند اق…@543,288|circle@702,282,19x19"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«سريع في الفراغ، يبطئ عند اق…» (543,288) crossed by a line sw=2.4 near (712,301)",
+  "sig": "سريع في الفراغ، يبطئ عند اق…@543,288|line@712,301,0x28"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«سريع في الفراغ، يبطئ عند اق…» (543,288) crossed by a line sw=2.4 near (712,309)",
+  "sig": "سريع في الفراغ، يبطئ عند اق…@543,288|line@701,309,10x16"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«سريع في الفراغ، يبطئ عند اق…» (543,288) crossed by a line sw=2.4 near (712,309)",
+  "sig": "سريع في الفراغ، يبطئ عند اق…@543,288|line@712,309,10x16"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«DWG RBT-14 · SAFETY» (206,748) ∩ «توقف ٥٠ سم · ٣٠ سم» (408,737) by 7×7 px",
+  "sig": "DWG RBT-14 · SAFETY@206,748|توقف ٥٠ سم · ٣٠ سم@408,737"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«1» (748,840) crossed by a path sw=1.4 near (759,851)",
+  "sig": "1@748,840|path@720,824,67x27"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«1» (748,840) crossed by a line sw=2.0 near (750,851)",
+  "sig": "1@748,840|line@684,851,139x0"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«1» (748,840) crossed by a line sw=1.6 near (754,851)",
+  "sig": "1@748,840|line@746,851,8x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«1» (748,840) crossed by a path sw=1.4 near (759,851)",
+  "sig": "1@748,840|path@720,824,67x27"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«1» (748,840) crossed by a line sw=2.0 near (750,851)",
+  "sig": "1@748,840|line@684,851,139x0"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«1» (748,840) crossed by a line sw=1.6 near (754,851)",
+  "sig": "1@748,840|line@746,851,8x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,840) crossed by a path sw=1.4 near (725,851)",
+  "sig": "1@715,840|path@686,824,67x27"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,840) crossed by a line sw=2.0 near (717,851)",
+  "sig": "1@715,840|line@650,851,139x0"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,840) crossed by a line sw=1.6 near (720,851)",
+  "sig": "1@715,840|line@712,851,8x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«your hand nears — it slows,…» (522,719) crossed by a line sw=11.3 near (802,740)",
+  "sig": "your hand nears — it slows,…@522,719|line@781,723,31x53"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«your hand nears — it slows,…» (522,719) crossed by a line sw=2.3 near (807,735)",
+  "sig": "your hand nears — it slows,…@522,719|line@782,724,31x53"
+ }
+]

@@ -1,0 +1,69 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-actuators s0 ar@1440 [label-crosses-line] «المشغّلات والمحركات» (629,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-actuators s1 ar@1440 [label-crosses-line] «المشغّلات والمحركات» (629,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-actuators s2 ar@1440 [label-crosses-line] «المشغّلات والمحركات» (629,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-actuators s2 ar@1440 [label-crosses-line] «N» (331,514) crossed by a path sw=20.0 near (339,507)
+  RED rb-actuators s2 ar@1440 [label-crosses-line] «S» (548,514) crossed by a path sw=20.0 near (552,540)
+  RED rb-actuators s3 ar@1440 [label-crosses-line] «المشغّلات والمحركات» (629,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-actuators s3 ar@1440 [label-crosses-line] «علبة التروس» (255,551) crossed by a line sw=1.0 near (325,554)
+  RED rb-actuators s3 ar@1440 [label-crosses-line] «مقسّم الزاوية» (262,634) crossed by a line sw=1.0 near (329,635)
+  RED rb-actuators s3 ar@1440 [label-crosses-line] «عمود الخرج» (610,585) crossed by a line sw=1.0 near (617,588)
+  RED rb-actuators s4 ar@1440 [label-crosses-line] «المشغّلات والمحركات» (629,205) crossed by a line sw=1.5 near (720,205)
+  · ar@1440 rb-actuators: done
+  RED rb-actuators s0 en@1440 [label-crosses-line] «Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-actuators s1 en@1440 [label-crosses-line] «Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-actuators s2 en@1440 [label-crosses-line] «Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-actuators s2 en@1440 [label-crosses-line] «N» (331,514) crossed by a path sw=20.0 near (339,507)
+  RED rb-actuators s2 en@1440 [label-crosses-line] «S» (548,514) crossed by a path sw=20.0 near (552,540)
+  [skip] fonts rb-actuators s3 hung >30s — en@1440 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+  RED rb-actuators s4 en@1440 [label-crosses-line] «Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)
+  · en@1440 rb-actuators: done
+  RED rb-actuators s0 ar@390 [label-crosses-line] «المشغّلات والمحركات» (126,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-actuators s1 ar@390 [label-crosses-line] «المشغّلات والمحركات» (126,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-actuators s2 ar@390 [label-crosses-line] «المشغّلات والمحركات» (126,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-actuators s2 ar@390 [label-crosses-line] «N» (75,321) crossed by a path sw=10.0 near (82,318)
+  RED rb-actuators s2 ar@390 [label-crosses-line] «S» (161,321) crossed by a path sw=10.0 near (164,341)
+  RED rb-actuators s2 ar@390 [label-crosses-line] «S» (161,321) crossed by a line sw=1.0 near (167,332)
+  RED rb-actuators s3 ar@390 [label-crosses-line] «المشغّلات والمحركات» (126,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-actuators s3 ar@390 [label-crosses-line] «المحرك الصغير» (188,284) crossed by a line sw=1.2 near (267,300)
+  RED rb-actuators s4 ar@390 [label-crosses-line] «المشغّلات والمحركات» (126,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-actuators s4 ar@390 [label-crosses-line] «S» (131,321) crossed by a line sw=1.0 near (136,338)
+  · ar@390 rb-actuators: done
+  RED rb-actuators s0 en@390 [label-crosses-line] «Actuators & Motors» (123,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-actuators s1 en@390 [label-crosses-line] «Actuators & Motors» (123,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-actuators s2 en@390 [label-crosses-line] «Actuators & Motors» (123,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-actuators s2 en@390 [label-crosses-line] «N» (75,321) crossed by a path sw=10.0 near (82,318)
+  RED rb-actuators s2 en@390 [label-crosses-line] «S» (161,321) crossed by a path sw=10.0 near (164,341)
+  RED rb-actuators s2 en@390 [label-crosses-line] «S» (161,321) crossed by a line sw=1.0 near (167,332)
+  RED rb-actuators s3 en@390 [label-crosses-line] «Actuators & Motors» (123,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-actuators s4 en@390 [label-crosses-line] «Actuators & Motors» (123,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-actuators s4 en@390 [label-crosses-line] «S» (131,321) crossed by a line sw=1.0 near (136,338)
+  · en@390 rb-actuators: done
+  [skip] probe rb-actuators s0 hung >30s — ar@360 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+  RED rb-actuators s1 ar@360 [label-crosses-line] «المشغّلات والمحركات» (121,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-actuators s2 ar@360 [label-crosses-line] «المشغّلات والمحركات» (121,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-actuators s2 ar@360 [label-crosses-line] «N» (71,308) crossed by a path sw=10.0 near (77,306)
+  RED rb-actuators s2 ar@360 [label-crosses-line] «S» (149,308) crossed by a path sw=10.0 near (152,327)
+  RED rb-actuators s2 ar@360 [label-crosses-line] «S» (149,308) crossed by a line sw=1.0 near (155,319)
+  RED rb-actuators s3 ar@360 [label-crosses-line] «المشغّلات والمحركات» (121,197) crossed by a line sw=1.5 near (180,198)
+  RED rb-actuators s3 ar@360 [label-crosses-line] «المحرك الصغير» (173,274) crossed by a line sw=1.2 near (245,290)
+  · ar@360 rb-actuators: done
+  [skip] goto rb-actuators s0 en@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:36115/en/robotics/rb-actuators?step=0
+  [skip] goto rb-actuators s1 en@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:36115/en/robotics/rb-actuators?step=1
+  [skip] goto rb-actuators s2 en@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:36115/en/robotics/rb-actuators?step=2
+  [skip] goto rb-actuators s3 en@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:36115/en/robotics/rb-actuators?step=3
+  [skip] goto rb-actuators s4 en@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:36115/en/robotics/rb-actuators?step=4
+  · en@360 rb-actuators: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-actuators.json
+  label-crosses-line: 42
+  probe-error: 1
+rb-label-crossing: 1 concepts × 1440/390/360 px × ar+en — 43 finding row(s) across 1 concepts (worst: rb-actuators = 43) — 2 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27) — 22 birth frame(s) in /tmp/dw-fl1rb-shots-Vj2kMz
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

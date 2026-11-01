@@ -1,0 +1,18 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-ik s2 ar@1440 [label-crosses-line] «⁦θ1 = ٨٠.٢°⁩» (487,594) crossed by a line sw=1.8 near (538,610)
+  RED rb-ik s4 ar@1440 [label-crosses-line] «اسحبني» (764,534) crossed by a circle sw=2.6 near (763,546)
+  · ar@1440 rb-ik: done
+  RED rb-ik s2 en@1440 [label-crosses-line] «⁦θ1 = 80.2°⁩» (484,594) crossed by a line sw=1.8 near (538,610)
+  RED rb-ik s2 en@1440 [label-crosses-line] «⁦l1 = 0.50 m⁩» (396,523) crossed by a line sw=11.0 near (467,544)
+  RED rb-ik s4 en@1440 [label-crosses-line] «drag me» (756,534) crossed by a circle sw=2.6 near (762,536)
+  · en@1440 rb-ik: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-ik-1440.json
+  label-crosses-line: 5
+rb-label-crossing: 1 concepts × 1440 px × ar+en — 5 finding row(s) across 1 concepts (worst: rb-ik = 5) — 4 birth frame(s) in /tmp/dw-fl1rb-shots-hIy6yW
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

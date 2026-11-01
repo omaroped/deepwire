@@ -1,0 +1,44 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-localization s0 ar@360 [label-crosses-line] «تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-localization s0 ar@360 [label-crosses-line] «١» (66,418) crossed by a line sw=1.4 near (70,419)
+  RED rb-localization s1 ar@360 [label-crosses-line] «تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-localization s1 ar@360 [label-crosses-line] «١» (66,418) crossed by a line sw=1.4 near (70,419)
+  RED rb-localization s2 ar@360 [label-crosses-line] «تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-localization s2 ar@360 [label-crosses-line] «١» (66,418) crossed by a line sw=1.4 near (70,419)
+  RED rb-localization s3 ar@360 [label-crosses-line] «تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-localization s3 ar@360 [label-crosses-line] «قياس المسافات إلى المعالم ي…» (75,218) crossed by a line sw=1.4 near (256,225)
+  RED rb-localization s3 ar@360 [label-crosses-line] «٤» (65,260) crossed by a line sw=1.4 near (67,274)
+  RED rb-localization s3 ar@360 [label-crosses-line] «١» (66,418) crossed by a line sw=1.4 near (70,425)
+  RED rb-localization s3 ar@360 [label-crosses-line] «٢» (288,418) crossed by a line sw=1.4 near (289,426)
+  RED rb-localization s3 ar@360 [label-crosses-line] «٣» (288,260) crossed by a line sw=1.4 near (290,270)
+  RED rb-localization s3 ar@360 [label-crosses-line] «٤» (65,260) crossed by a line sw=1.4 near (71,272)
+  RED rb-localization s4 ar@360 [label-crosses-line] «تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-localization s4 ar@360 [label-crosses-line] «٤» (65,260) crossed by a line sw=1.0 near (67,274)
+  · ar@360 rb-localization: done
+  RED rb-localization s0 en@360 [label-crosses-line] «Localization» (141,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-localization s0 en@360 [label-crosses-line] «1» (64,418) crossed by a line sw=1.4 near (70,419)
+  RED rb-localization s1 en@360 [label-crosses-line] «Localization» (141,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-localization s1 en@360 [label-crosses-line] «1» (64,418) crossed by a line sw=1.4 near (70,419)
+  RED rb-localization s2 en@360 [label-crosses-line] «Localization» (141,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-localization s2 en@360 [label-crosses-line] «1» (64,418) crossed by a line sw=1.4 near (70,419)
+  RED rb-localization s3 en@360 [label-crosses-line] «Localization» (141,190) crossed by a line sw=1.5 near (180,191)
+  RED rb-localization s3 en@360 [label-crosses-line] «ranging the landmarks weigh…» (82,209) crossed by a line sw=1.4 near (256,225)
+  RED rb-localization s3 en@360 [label-crosses-line] «4» (64,260) crossed by a line sw=1.4 near (67,274)
+  RED rb-localization s3 en@360 [label-crosses-line] «1» (64,418) crossed by a line sw=1.4 near (72,424)
+  RED rb-localization s3 en@360 [label-crosses-line] «2» (288,418) crossed by a line sw=1.4 near (289,426)
+  RED rb-localization s3 en@360 [label-crosses-line] «3» (288,260) crossed by a line sw=1.4 near (290,270)
+  RED rb-localization s3 en@360 [label-crosses-line] «4» (64,260) crossed by a line sw=1.4 near (71,272)
+  [skip] fonts rb-localization s4 hung >30s — en@360 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  · en@360 rb-localization: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-localization-360.json
+  label-crosses-line: 28
+rb-label-crossing: 1 concepts × 360 px × ar+en — 28 finding row(s) across 1 concepts (worst: rb-localization = 28) — 1 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27) — 9 birth frame(s) in /tmp/dw-fl1rb-shots-L3nXVi
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

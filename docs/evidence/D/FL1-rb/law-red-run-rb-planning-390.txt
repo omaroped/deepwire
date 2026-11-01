@@ -1,0 +1,49 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-planning s0 ar@390 [label-crosses-line] «تخطيط المسار» (148,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-planning s0 ar@390 [label-crosses-line] «A» (61,387) crossed by a circle sw=1.6 near (70,403)
+  RED rb-planning s0 ar@390 [label-crosses-line] «B» (320,223) crossed by a circle sw=1.6 near (328,239)
+  RED rb-planning s0 ar@390 [label-crosses-line] «A» (61,387) crossed by a line sw=2.0 near (66,397)
+  RED rb-planning s0 ar@390 [label-crosses-line] «B» (320,223) crossed by a line sw=2.0 near (320,235)
+  RED rb-planning s1 ar@390 [label-crosses-line] «تخطيط المسار» (148,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-planning s1 ar@390 [label-crosses-line] «A» (61,387) crossed by a circle sw=1.6 near (70,403)
+  RED rb-planning s1 ar@390 [label-crosses-line] «B» (320,223) crossed by a circle sw=1.6 near (328,239)
+  RED rb-planning s1 ar@390 [label-crosses-line] «A» (61,387) crossed by a line sw=2.0 near (66,397)
+  RED rb-planning s1 ar@390 [label-crosses-line] «B» (320,223) crossed by a line sw=2.0 near (320,235)
+  RED rb-planning s2 ar@390 [label-crosses-line] «تخطيط المسار» (148,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-planning s2 ar@390 [label-crosses-line] «B» (320,223) crossed by a circle sw=1.6 near (328,239)
+  RED rb-planning s3 ar@390 [label-crosses-line] «تخطيط المسار» (148,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-planning s3 ar@390 [label-crosses-line] «A» (61,387) crossed by a circle sw=1.6 near (70,403)
+  RED rb-planning s3 ar@390 [label-crosses-line] «B» (320,223) crossed by a circle sw=1.6 near (328,239)
+  RED rb-planning s4 ar@390 [label-crosses-line] «تخطيط المسار» (148,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-planning s4 ar@390 [label-crosses-line] «B» (320,223) crossed by a polyline sw=2.2 near (324,240)
+  RED rb-planning s4 ar@390 [label-crosses-line] «A» (61,387) crossed by a line sw=1.4 near (68,397)
+  · ar@390 rb-planning: done
+  RED rb-planning s0 en@390 [label-crosses-line] «Path Planning» (141,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-planning s0 en@390 [label-crosses-line] «A» (61,387) crossed by a circle sw=1.6 near (70,403)
+  RED rb-planning s0 en@390 [label-crosses-line] «B» (320,223) crossed by a circle sw=1.6 near (328,239)
+  RED rb-planning s0 en@390 [label-crosses-line] «A» (61,387) crossed by a line sw=2.0 near (66,397)
+  RED rb-planning s0 en@390 [label-crosses-line] «B» (320,223) crossed by a line sw=2.0 near (320,235)
+  RED rb-planning s1 en@390 [label-crosses-line] «Path Planning» (141,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-planning s1 en@390 [label-crosses-line] «A» (61,387) crossed by a circle sw=1.6 near (70,403)
+  RED rb-planning s1 en@390 [label-crosses-line] «B» (320,223) crossed by a circle sw=1.6 near (328,239)
+  RED rb-planning s1 en@390 [label-crosses-line] «A» (61,387) crossed by a line sw=2.0 near (66,397)
+  RED rb-planning s1 en@390 [label-crosses-line] «B» (320,223) crossed by a line sw=2.0 near (320,235)
+  RED rb-planning s2 en@390 [label-crosses-line] «Path Planning» (141,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-planning s2 en@390 [label-crosses-line] «B» (320,223) crossed by a circle sw=1.6 near (328,239)
+  RED rb-planning s3 en@390 [label-crosses-line] «Path Planning» (141,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-planning s3 en@390 [label-crosses-line] «A» (61,387) crossed by a circle sw=1.6 near (70,403)
+  RED rb-planning s3 en@390 [label-crosses-line] «B» (320,223) crossed by a circle sw=1.6 near (328,239)
+  RED rb-planning s4 en@390 [label-crosses-line] «Path Planning» (141,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-planning s4 en@390 [label-crosses-line] «B» (320,223) crossed by a polyline sw=2.2 near (324,240)
+  RED rb-planning s4 en@390 [label-crosses-line] «A» (61,387) crossed by a line sw=1.4 near (68,397)
+  · en@390 rb-planning: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-planning-390.json
+  label-crosses-line: 36
+rb-label-crossing: 1 concepts × 390 px × ar+en — 36 finding row(s) across 1 concepts (worst: rb-planning = 36) — 10 birth frame(s) in /tmp/dw-fl1rb-shots-HOSKCn
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

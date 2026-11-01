@@ -1,0 +1,15 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-slam s4 ar@390 [label-crosses-line] «نقطة البداية» (103,391) crossed by a line sw=3.0 near (143,391)
+  · ar@390 rb-slam: done
+  RED rb-slam s4 en@390 [label-crosses-line] «start node» (102,410) crossed by a line sw=3.0 near (143,409)
+  · en@390 rb-slam: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-slam-390.json
+  label-crosses-line: 2
+rb-label-crossing: 1 concepts × 390 px × ar+en — 2 finding row(s) across 1 concepts (worst: rb-slam = 2) — 2 birth frame(s) in /tmp/dw-fl1rb-shots-noHa9S
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

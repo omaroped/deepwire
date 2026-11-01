@@ -1,0 +1,884 @@
+[
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=5.0 near (779,247)",
+  "sig": "تحديد الموقع@661,243|line@395,247,650x0"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (767,247)",
+  "sig": "تحديد الموقع@661,243|line@767,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (754,247)",
+  "sig": "تحديد الموقع@661,243|line@754,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (740,247)",
+  "sig": "تحديد الموقع@661,243|line@740,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (727,247)",
+  "sig": "تحديد الموقع@661,243|line@727,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (713,247)",
+  "sig": "تحديد الموقع@661,243|line@713,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (700,247)",
+  "sig": "تحديد الموقع@661,243|line@700,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (686,247)",
+  "sig": "تحديد الموقع@661,243|line@686,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (673,247)",
+  "sig": "تحديد الموقع@661,243|line@673,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=5.0 near (779,247)",
+  "sig": "تحديد الموقع@661,243|line@395,247,650x0"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (767,247)",
+  "sig": "تحديد الموقع@661,243|line@767,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (754,247)",
+  "sig": "تحديد الموقع@661,243|line@754,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (740,247)",
+  "sig": "تحديد الموقع@661,243|line@740,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (727,247)",
+  "sig": "تحديد الموقع@661,243|line@727,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (713,247)",
+  "sig": "تحديد الموقع@661,243|line@713,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (700,247)",
+  "sig": "تحديد الموقع@661,243|line@700,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (686,247)",
+  "sig": "تحديد الموقع@661,243|line@686,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (673,247)",
+  "sig": "تحديد الموقع@661,243|line@673,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=5.0 near (779,247)",
+  "sig": "تحديد الموقع@661,243|line@395,247,650x0"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (767,247)",
+  "sig": "تحديد الموقع@661,243|line@767,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (754,247)",
+  "sig": "تحديد الموقع@661,243|line@754,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (740,247)",
+  "sig": "تحديد الموقع@661,243|line@740,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (727,247)",
+  "sig": "تحديد الموقع@661,243|line@727,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (713,247)",
+  "sig": "تحديد الموقع@661,243|line@713,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (700,247)",
+  "sig": "تحديد الموقع@661,243|line@700,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (686,247)",
+  "sig": "تحديد الموقع@661,243|line@686,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (673,247)",
+  "sig": "تحديد الموقع@661,243|line@673,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=5.0 near (779,247)",
+  "sig": "تحديد الموقع@661,243|line@395,247,650x0"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (767,247)",
+  "sig": "تحديد الموقع@661,243|line@767,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (754,247)",
+  "sig": "تحديد الموقع@661,243|line@754,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (740,247)",
+  "sig": "تحديد الموقع@661,243|line@740,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (727,247)",
+  "sig": "تحديد الموقع@661,243|line@727,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (713,247)",
+  "sig": "تحديد الموقع@661,243|line@713,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (700,247)",
+  "sig": "تحديد الموقع@661,243|line@700,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (686,247)",
+  "sig": "تحديد الموقع@661,243|line@686,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (673,247)",
+  "sig": "تحديد الموقع@661,243|line@673,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«٥.٤٤ م» (761,361) crossed by a line sw=1.4 near (781,369)",
+  "sig": "٥.٤٤ م@761,361|line@781,354,2x15"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.4 near (661,270)",
+  "sig": "تحديد الموقع@661,243|line@659,269,11x9"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«٥.٢٦ م» (766,632) crossed by a line sw=1.4 near (784,640)",
+  "sig": "٥.٢٦ م@766,632|line@784,640,12x9"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.4 near (351,753)",
+  "sig": "DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«٢.٩٥ م» (473,565) crossed by a line sw=1.4 near (485,582)",
+  "sig": "٢.٩٥ م@473,565|line@471,582,14x3"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.4 near (704,245)",
+  "sig": "تحديد الموقع@661,243|line@694,234,10x11"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.4 near (763,271)",
+  "sig": "تحديد الموقع@661,243|line@752,269,13x7"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.4 near (678,264)",
+  "sig": "تحديد الموقع@661,243|line@678,250,6x14"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«٥.٤٤ م» (761,361) crossed by a line sw=1.4 near (778,382)",
+  "sig": "٥.٤٤ م@761,361|line@776,373,4x14"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (437,679) crossed by a line sw=1.4 near (442,688)",
+  "sig": "١@437,679|line@440,525,172x165"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«٢» (996,679) crossed by a line sw=1.4 near (997,689)",
+  "sig": "٢@996,679|line@612,525,388x165"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«٣» (995,281) crossed by a line sw=1.4 near (997,294)",
+  "sig": "٣@995,281|line@612,292,388x233"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«٤» (435,281) crossed by a line sw=1.4 near (444,297)",
+  "sig": "٤@435,281|line@440,292,172x233"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=5.0 near (779,247)",
+  "sig": "تحديد الموقع@661,243|line@395,247,650x0"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (767,247)",
+  "sig": "تحديد الموقع@661,243|line@767,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (754,247)",
+  "sig": "تحديد الموقع@661,243|line@754,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (740,247)",
+  "sig": "تحديد الموقع@661,243|line@740,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (727,247)",
+  "sig": "تحديد الموقع@661,243|line@727,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (713,247)",
+  "sig": "تحديد الموقع@661,243|line@713,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (700,247)",
+  "sig": "تحديد الموقع@661,243|line@700,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (686,247)",
+  "sig": "تحديد الموقع@661,243|line@686,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.5 near (673,247)",
+  "sig": "تحديد الموقع@661,243|line@673,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.0 near (661,270)",
+  "sig": "تحديد الموقع@661,243|line@659,269,11x9"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.0 near (351,753)",
+  "sig": "DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.0 near (704,245)",
+  "sig": "تحديد الموقع@661,243|line@694,234,10x11"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.0 near (763,271)",
+  "sig": "تحديد الموقع@661,243|line@752,269,13x7"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«تحديد الموقع» (661,243) crossed by a line sw=1.0 near (678,264)",
+  "sig": "تحديد الموقع@661,243|line@678,250,6x14"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=5.0 near (782,247)",
+  "sig": "Localization@658,243|line@395,247,650x0"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (781,247)",
+  "sig": "Localization@658,243|line@781,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (767,247)",
+  "sig": "Localization@658,243|line@767,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (754,247)",
+  "sig": "Localization@658,243|line@754,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (740,247)",
+  "sig": "Localization@658,243|line@740,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (727,247)",
+  "sig": "Localization@658,243|line@727,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (713,247)",
+  "sig": "Localization@658,243|line@713,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (700,247)",
+  "sig": "Localization@658,243|line@700,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (686,247)",
+  "sig": "Localization@658,243|line@686,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (673,247)",
+  "sig": "Localization@658,243|line@673,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (659,247)",
+  "sig": "Localization@658,243|line@659,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=5.0 near (782,247)",
+  "sig": "Localization@658,243|line@395,247,650x0"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (781,247)",
+  "sig": "Localization@658,243|line@781,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (767,247)",
+  "sig": "Localization@658,243|line@767,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (754,247)",
+  "sig": "Localization@658,243|line@754,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (740,247)",
+  "sig": "Localization@658,243|line@740,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (727,247)",
+  "sig": "Localization@658,243|line@727,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (713,247)",
+  "sig": "Localization@658,243|line@713,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (700,247)",
+  "sig": "Localization@658,243|line@700,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (686,247)",
+  "sig": "Localization@658,243|line@686,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (673,247)",
+  "sig": "Localization@658,243|line@673,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (659,247)",
+  "sig": "Localization@658,243|line@659,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=5.0 near (782,247)",
+  "sig": "Localization@658,243|line@395,247,650x0"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (781,247)",
+  "sig": "Localization@658,243|line@781,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (767,247)",
+  "sig": "Localization@658,243|line@767,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (754,247)",
+  "sig": "Localization@658,243|line@754,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (740,247)",
+  "sig": "Localization@658,243|line@740,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (727,247)",
+  "sig": "Localization@658,243|line@727,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (713,247)",
+  "sig": "Localization@658,243|line@713,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (700,247)",
+  "sig": "Localization@658,243|line@700,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (686,247)",
+  "sig": "Localization@658,243|line@686,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (673,247)",
+  "sig": "Localization@658,243|line@673,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Localization» (658,243) crossed by a line sw=1.5 near (659,247)",
+  "sig": "Localization@658,243|line@659,247,0x8"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "goto failed",
+  "sig": "err"
+ },
+ {
+  "id": "rb-localization",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "probe-error",
+  "detail": "goto failed",
+  "sig": "err"
+ }
+]

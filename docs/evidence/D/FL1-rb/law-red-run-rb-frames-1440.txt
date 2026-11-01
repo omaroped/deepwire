@@ -1,0 +1,48 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-frames s0 ar@1440 [label-crosses-line] «x» (509,653) crossed by a line sw=5.0 near (508,660)
+  RED rb-frames s0 ar@1440 [label-crosses-line] «x» (509,653) crossed by a line sw=1.5 near (511,660)
+  RED rb-frames s0 ar@1440 [label-crosses-line] «y» (475,621) crossed by a line sw=5.0 near (477,619)
+  RED rb-frames s0 ar@1440 [label-crosses-line] «y» (475,621) crossed by a line sw=1.5 near (477,626)
+  RED rb-frames s1 ar@1440 [label-crosses-line] «x» (509,653) crossed by a line sw=5.0 near (508,660)
+  RED rb-frames s1 ar@1440 [label-crosses-line] «x» (509,653) crossed by a line sw=1.5 near (511,660)
+  RED rb-frames s1 ar@1440 [label-crosses-line] «y» (475,621) crossed by a line sw=5.0 near (477,619)
+  RED rb-frames s1 ar@1440 [label-crosses-line] «y» (475,621) crossed by a line sw=1.5 near (477,626)
+  RED rb-frames s2 ar@1440 [label-crosses-line] «x» (509,653) crossed by a line sw=5.0 near (508,660)
+  RED rb-frames s2 ar@1440 [label-crosses-line] «x» (509,653) crossed by a line sw=1.5 near (511,660)
+  RED rb-frames s2 ar@1440 [label-crosses-line] «y» (475,621) crossed by a line sw=5.0 near (477,619)
+  RED rb-frames s2 ar@1440 [label-crosses-line] «y» (475,621) crossed by a line sw=1.5 near (477,626)
+  RED rb-frames s4 ar@1440 [label-crosses-line] «x» (509,653) crossed by a line sw=5.0 near (508,660)
+  RED rb-frames s4 ar@1440 [label-crosses-line] «x» (509,653) crossed by a line sw=1.5 near (511,660)
+  RED rb-frames s4 ar@1440 [label-crosses-line] «y» (475,621) crossed by a line sw=5.0 near (477,619)
+  RED rb-frames s4 ar@1440 [label-crosses-line] «y» (475,621) crossed by a line sw=1.5 near (477,626)
+  · ar@1440 rb-frames: done
+  RED rb-frames s0 en@1440 [label-crosses-line] «x» (509,653) crossed by a line sw=5.0 near (508,660)
+  RED rb-frames s0 en@1440 [label-crosses-line] «x» (509,653) crossed by a line sw=1.5 near (511,660)
+  RED rb-frames s0 en@1440 [label-crosses-line] «y» (475,621) crossed by a line sw=5.0 near (477,619)
+  RED rb-frames s0 en@1440 [label-crosses-line] «y» (475,621) crossed by a line sw=1.5 near (477,626)
+  RED rb-frames s1 en@1440 [label-crosses-line] «x» (509,653) crossed by a line sw=5.0 near (508,660)
+  RED rb-frames s1 en@1440 [label-crosses-line] «x» (509,653) crossed by a line sw=1.5 near (511,660)
+  RED rb-frames s1 en@1440 [label-crosses-line] «y» (475,621) crossed by a line sw=5.0 near (477,619)
+  RED rb-frames s1 en@1440 [label-crosses-line] «y» (475,621) crossed by a line sw=1.5 near (477,626)
+  RED rb-frames s2 en@1440 [label-crosses-line] «x» (509,653) crossed by a line sw=5.0 near (508,660)
+  RED rb-frames s2 en@1440 [label-crosses-line] «x» (509,653) crossed by a line sw=1.5 near (511,660)
+  RED rb-frames s2 en@1440 [label-crosses-line] «y» (475,621) crossed by a line sw=5.0 near (477,619)
+  RED rb-frames s2 en@1440 [label-crosses-line] «y» (475,621) crossed by a line sw=1.5 near (477,626)
+  [skip] fonts rb-frames s3 hung >30s — en@1440 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  RED rb-frames s4 en@1440 [label-crosses-line] «x» (509,653) crossed by a line sw=5.0 near (508,660)
+  RED rb-frames s4 en@1440 [label-crosses-line] «x» (509,653) crossed by a line sw=1.5 near (511,660)
+  RED rb-frames s4 en@1440 [label-crosses-line] «y» (475,621) crossed by a line sw=5.0 near (477,619)
+  RED rb-frames s4 en@1440 [label-crosses-line] «y» (475,621) crossed by a line sw=1.5 near (477,626)
+  · en@1440 rb-frames: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-frames-1440.json
+  label-crosses-line: 32
+rb-label-crossing: 1 concepts × 1440 px × ar+en — 32 finding row(s) across 1 concepts (worst: rb-frames = 32) — 1 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27) — 8 birth frame(s) in /tmp/dw-fl1rb-shots-1ZyfOj
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

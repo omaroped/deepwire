@@ -1,0 +1,40 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-safety s0 ar@390 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s0 ar@390 [label-crosses-line] «١» (154,442) crossed by a path sw=1.4 near (157,451)
+  RED rb-safety s0 ar@390 [label-crosses-line] «١» (154,442) crossed by a line sw=2.0 near (156,451)
+  RED rb-safety s0 ar@390 [label-crosses-line] «١» (154,442) crossed by a line sw=1.6 near (156,451)
+  RED rb-safety s1 ar@390 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s1 ar@390 [label-crosses-line] «١» (154,442) crossed by a path sw=1.4 near (157,451)
+  RED rb-safety s1 ar@390 [label-crosses-line] «١» (154,442) crossed by a line sw=2.0 near (156,451)
+  RED rb-safety s1 ar@390 [label-crosses-line] «١» (154,442) crossed by a line sw=1.6 near (156,451)
+  RED rb-safety s2 ar@390 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s2 ar@390 [label-crosses-line] «١» (178,521) crossed by a path sw=1.4 near (182,529)
+  RED rb-safety s2 ar@390 [label-crosses-line] «١» (178,521) crossed by a line sw=2.0 near (180,529)
+  RED rb-safety s2 ar@390 [label-crosses-line] «١» (178,521) crossed by a line sw=1.6 near (180,529)
+  RED rb-safety s3 ar@390 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s4 ar@390 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s4 ar@390 [label-crosses-line] «١» (114,376) crossed by a circle sw=2.0 near (118,393)
+  RED rb-safety s4 ar@390 [label-crosses-line] «٢» (137,333) crossed by a circle sw=2.0 near (138,344)
+  RED rb-safety s4 ar@390 [label-crosses-line] «١» (114,376) crossed by a path sw=1.4 near (117,385)
+  RED rb-safety s4 ar@390 [label-crosses-line] «١» (114,376) crossed by a line sw=2.0 near (116,385)
+  RED rb-safety s4 ar@390 [label-crosses-line] «١» (114,376) crossed by a line sw=1.6 near (116,385)
+  · ar@390 rb-safety: done
+  RED rb-safety s0 en@390 [label-crosses-line] «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s0 en@390 [label-crosses-line] «1» (152,442) crossed by a path sw=1.4 near (157,451)
+  RED rb-safety s0 en@390 [label-crosses-line] «1» (152,442) crossed by a line sw=2.0 near (153,451)
+  RED rb-safety s0 en@390 [label-crosses-line] «1» (152,442) crossed by a line sw=1.6 near (156,451)
+  RED rb-safety s1 en@390 [label-crosses-line] «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s1 en@390 [label-crosses-line] «1» (152,442) crossed by a path sw=1.4 near (157,451)
+  RED rb-safety s1 en@390 [label-crosses-line] «1» (152,442) crossed by a line sw=2.0 near (153,451)
+  RED rb-safety s1 en@390 [label-crosses-line] «1» (152,442) crossed by a line sw=1.6 near (156,451)
+  RED rb-safety s2 en@390 [label-crosses-line] «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s2 en@390 [label-crosses-line] «1» (176,521) crossed by a path sw=1.4 near (182,529)
+  RED rb-safety s2 en@390 [label-crosses-line] «1» (176,521) crossed by a line sw=2.0 near (178,529)
+  RED rb-safety s2 en@390 [label-crosses-line] «1» (176,521) crossed by a line sw=1.6 near (180,529)
+  RED rb-safety s3 en@390 [label-crosses-line] «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)

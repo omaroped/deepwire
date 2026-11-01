@@ -1,0 +1,18 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-pid s2 ar@1440 [label-crosses-line] «فجوة الخطأ» (915,507) crossed by a line sw=1.2 near (936,508)
+  · ar@1440 rb-pid: done
+  RED rb-pid s0 en@1440 [label-crosses-line] «the command reaches the rob…» (950,501) crossed by a path sw=2.0 near (1125,501)
+  RED rb-pid s0 en@1440 [label-crosses-line] «the measurement rides home» (330,474) crossed by a path sw=2.0 near (343,492)
+  RED rb-pid s1 en@1440 [label-crosses-line] «the command reaches the rob…» (950,501) crossed by a path sw=2.0 near (1125,501)
+  RED rb-pid s1 en@1440 [label-crosses-line] «the measurement rides home» (330,474) crossed by a path sw=2.0 near (343,492)
+  RED rb-pid s2 en@1440 [label-crosses-line] «the error gap» (907,507) crossed by a line sw=1.2 near (936,508)
+  [skip] fonts rb-pid s4 hung >30s — en@1440 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  · en@1440 rb-pid: done

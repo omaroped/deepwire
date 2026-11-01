@@ -1,0 +1,47 @@
+[
+ {
+  "id": "rb-ik",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦θ1 = ٨٠.٢°⁩» (487,594) crossed by a line sw=1.8 near (538,610)",
+  "sig": "⁦θ1 = ٨٠.٢°⁩@487,594|line@448,561,178x99"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«اسحبني» (764,534) crossed by a circle sw=2.6 near (763,546)",
+  "sig": "اسحبني@764,534|circle@399,387,365x365"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦θ1 = 80.2°⁩» (484,594) crossed by a line sw=1.8 near (538,610)",
+  "sig": "⁦θ1 = 80.2°⁩@484,594|line@448,561,178x99"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«⁦l1 = 0.50 m⁩» (396,523) crossed by a line sw=11.0 near (467,544)",
+  "sig": "⁦l1 = 0.50 m⁩@396,523|line@448,418,40x242"
+ },
+ {
+  "id": "rb-ik",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«drag me» (756,534) crossed by a circle sw=2.6 near (762,536)",
+  "sig": "drag me@756,534|circle@399,387,365x365"
+ }
+]

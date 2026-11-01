@@ -1,0 +1,497 @@
+[
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a path sw=1.4 near (722,597)",
+  "sig": "١@718,586|path@686,570,67x27"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a line sw=2.0 near (720,597)",
+  "sig": "١@718,586|line@650,597,139x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a line sw=1.6 near (720,597)",
+  "sig": "١@718,586|line@712,597,8x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = ٠.٤٢ م» (707,517) crossed by a line sw=11.9 near (755,538)",
+  "sig": "l1 = ٠.٤٢ م@707,517|line@720,525,50x45"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = ٠.٤٢ م» (707,517) crossed by a line sw=2.5 near (761,535)",
+  "sig": "l1 = ٠.٤٢ م@707,517|line@721,526,50x45"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = ٠.٤٢ م» (707,517) crossed by a line sw=1.2 near (738,534)",
+  "sig": "l1 = ٠.٤٢ م@707,517|line@710,514,50x45"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = ٠.٤٢ م» (707,517) crossed by a line sw=1.2 near (760,520)",
+  "sig": "l1 = ٠.٤٢ م@707,517|line@760,509,0x11"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a path sw=1.4 near (722,597)",
+  "sig": "١@718,586|path@686,570,67x27"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a line sw=2.0 near (720,597)",
+  "sig": "١@718,586|line@650,597,139x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a line sw=1.6 near (720,597)",
+  "sig": "١@718,586|line@712,597,8x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = ٠.٤٢ م» (707,517) crossed by a line sw=11.9 near (755,538)",
+  "sig": "l1 = ٠.٤٢ م@707,517|line@720,525,50x45"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = ٠.٤٢ م» (707,517) crossed by a line sw=2.5 near (761,535)",
+  "sig": "l1 = ٠.٤٢ م@707,517|line@721,526,50x45"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = ٠.٤٢ م» (707,517) crossed by a line sw=1.2 near (738,534)",
+  "sig": "l1 = ٠.٤٢ م@707,517|line@710,514,50x45"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = ٠.٤٢ م» (707,517) crossed by a line sw=1.2 near (760,520)",
+  "sig": "l1 = ٠.٤٢ م@707,517|line@760,509,0x11"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a path sw=1.4 near (722,597)",
+  "sig": "١@718,586|path@686,570,67x27"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a line sw=2.0 near (720,597)",
+  "sig": "١@718,586|line@650,597,139x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a line sw=1.6 near (720,597)",
+  "sig": "١@718,586|line@712,597,8x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a path sw=1.4 near (722,597)",
+  "sig": "١@718,586|path@686,570,67x27"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a line sw=2.0 near (720,597)",
+  "sig": "١@718,586|line@650,597,139x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a line sw=1.6 near (720,597)",
+  "sig": "١@718,586|line@712,597,8x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«x» (749,558) crossed by a path sw=1.4 near (750,570)",
+  "sig": "x@749,558|path@686,570,67x27"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a path sw=1.4 near (722,597)",
+  "sig": "١@718,586|path@686,570,67x27"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a line sw=2.0 near (720,597)",
+  "sig": "١@718,586|line@650,597,139x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a line sw=1.6 near (720,597)",
+  "sig": "١@718,586|line@712,597,8x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«y» (716,526) crossed by a line sw=1.6 near (720,547)",
+  "sig": "y@716,526|line@720,547,0x18"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a path sw=1.4 near (722,597)",
+  "sig": "١@718,586|path@686,570,67x27"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a line sw=2.0 near (720,597)",
+  "sig": "١@718,586|line@650,597,139x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«١» (718,586) crossed by a line sw=1.6 near (720,597)",
+  "sig": "١@718,586|line@712,597,8x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a path sw=1.4 near (725,597)",
+  "sig": "1@715,586|path@686,570,67x27"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a line sw=2.0 near (717,597)",
+  "sig": "1@715,586|line@650,597,139x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a line sw=1.6 near (720,597)",
+  "sig": "1@715,586|line@712,597,8x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = 0.42 m» (701,517) crossed by a line sw=11.9 near (755,538)",
+  "sig": "l1 = 0.42 m@701,517|line@720,525,50x45"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = 0.42 m» (701,517) crossed by a line sw=2.5 near (761,535)",
+  "sig": "l1 = 0.42 m@701,517|line@721,526,50x45"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = 0.42 m» (701,517) crossed by a line sw=10.5 near (770,525)",
+  "sig": "l1 = 0.42 m@701,517|line@766,471,3x54"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = 0.42 m» (701,517) crossed by a line sw=1.2 near (738,534)",
+  "sig": "l1 = 0.42 m@701,517|line@710,514,50x45"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = 0.42 m» (701,517) crossed by a line sw=1.2 near (760,520)",
+  "sig": "l1 = 0.42 m@701,517|line@760,509,0x11"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a path sw=1.4 near (725,597)",
+  "sig": "1@715,586|path@686,570,67x27"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a line sw=2.0 near (717,597)",
+  "sig": "1@715,586|line@650,597,139x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a line sw=1.6 near (720,597)",
+  "sig": "1@715,586|line@712,597,8x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = 0.42 m» (701,517) crossed by a line sw=11.9 near (755,538)",
+  "sig": "l1 = 0.42 m@701,517|line@720,525,50x45"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = 0.42 m» (701,517) crossed by a line sw=2.5 near (761,535)",
+  "sig": "l1 = 0.42 m@701,517|line@721,526,50x45"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = 0.42 m» (701,517) crossed by a line sw=10.5 near (770,525)",
+  "sig": "l1 = 0.42 m@701,517|line@766,471,3x54"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = 0.42 m» (701,517) crossed by a line sw=1.2 near (738,534)",
+  "sig": "l1 = 0.42 m@701,517|line@710,514,50x45"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«l1 = 0.42 m» (701,517) crossed by a line sw=1.2 near (760,520)",
+  "sig": "l1 = 0.42 m@701,517|line@760,509,0x11"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a path sw=1.4 near (725,597)",
+  "sig": "1@715,586|path@686,570,67x27"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a line sw=2.0 near (717,597)",
+  "sig": "1@715,586|line@650,597,139x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a line sw=1.6 near (720,597)",
+  "sig": "1@715,586|line@712,597,8x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«x» (749,558) crossed by a path sw=1.4 near (750,570)",
+  "sig": "x@749,558|path@686,570,67x27"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a path sw=1.4 near (725,597)",
+  "sig": "1@715,586|path@686,570,67x27"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a line sw=2.0 near (717,597)",
+  "sig": "1@715,586|line@650,597,139x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a line sw=1.6 near (720,597)",
+  "sig": "1@715,586|line@712,597,8x10"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«y» (716,526) crossed by a line sw=1.6 near (720,547)",
+  "sig": "y@716,526|line@720,547,0x18"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a path sw=1.4 near (725,597)",
+  "sig": "1@715,586|path@686,570,67x27"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a line sw=2.0 near (717,597)",
+  "sig": "1@715,586|line@650,597,139x0"
+ },
+ {
+  "id": "rb-kinematics",
+  "vw": 1440,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«1» (715,586) crossed by a line sw=1.6 near (720,597)",
+  "sig": "1@715,586|line@712,597,8x10"
+ }
+]

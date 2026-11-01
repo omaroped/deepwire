@@ -1,0 +1,60 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-sensors s0 ar@1440 [label-crosses-line] «الروبوت» (521,580) crossed by a line sw=1.0 near (530,582)
+  RED rb-sensors s0 ar@1440 [label-crosses-line] «الروبوت» (521,580) crossed by a line sw=1.0 near (541,580)
+  RED rb-sensors s0 ar@1440 [label-crosses-line] «الروبوت» (521,580) crossed by a line sw=1.0 near (552,582)
+  RED rb-sensors s1 ar@1440 [label-crosses-line] «الروبوت» (521,580) crossed by a line sw=1.0 near (530,582)
+  RED rb-sensors s1 ar@1440 [label-crosses-line] «الروبوت» (521,580) crossed by a line sw=1.0 near (541,580)
+  RED rb-sensors s1 ar@1440 [label-crosses-line] «الروبوت» (521,580) crossed by a line sw=1.0 near (552,582)
+  · ar@1440 rb-sensors: done
+  RED rb-sensors s0 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (517,581)
+  RED rb-sensors s0 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (530,582)
+  RED rb-sensors s0 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (541,580)
+  RED rb-sensors s0 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (552,582)
+  RED rb-sensors s0 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (565,581)
+  RED rb-sensors s1 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (517,581)
+  RED rb-sensors s1 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (530,582)
+  RED rb-sensors s1 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (541,580)
+  RED rb-sensors s1 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (552,582)
+  RED rb-sensors s1 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (565,581)
+  [skip] fonts rb-sensors s4 hung >30s — en@1440 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+  · en@1440 rb-sensors: done
+  RED rb-sensors s0 ar@390 [label-crosses-line] «الروبوت» (72,372) crossed by a line sw=5.0 near (71,391)
+  RED rb-sensors s0 ar@390 [label-crosses-line] «١» (187,304) crossed by a line sw=1.0 near (188,313)
+  RED rb-sensors s0 ar@390 [label-crosses-label] «٠» (308,373) ∩ «نقرة» (301,388) by 4×5 px
+  [skip] goto rb-sensors s1 ar@390 failed: TimeoutError: goto: Timeout 30000ms exceeded.
+  [skip] goto rb-sensors s2 hung >30s — ar@390 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] goto rb-sensors s2 ar@390 failed: TimeoutError: goto: Timeout 30000ms exceeded.
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+  [skip] goto rb-sensors s4 ar@390 failed: Error: goto: Target page, context or browser has been closed
+  · ar@390 rb-sensors: done
+  [skip] goto rb-sensors s0 en@390 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:39681/en/robotics/rb-sensors?step=0
+  [skip] goto rb-sensors s1 en@390 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:39681/en/robotics/rb-sensors?step=1
+  [skip] goto rb-sensors s2 en@390 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:39681/en/robotics/rb-sensors?step=2
+  [skip] goto rb-sensors s3 en@390 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:39681/en/robotics/rb-sensors?step=3
+  [skip] goto rb-sensors s4 en@390 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:39681/en/robotics/rb-sensors?step=4
+  · en@390 rb-sensors: done
+  [skip] goto rb-sensors s0 ar@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:39681/ar/robotics/rb-sensors?step=0
+  [skip] goto rb-sensors s1 ar@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:39681/ar/robotics/rb-sensors?step=1
+  [skip] goto rb-sensors s2 ar@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:39681/ar/robotics/rb-sensors?step=2
+  [skip] goto rb-sensors s3 ar@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:39681/ar/robotics/rb-sensors?step=3
+  [skip] goto rb-sensors s4 ar@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:39681/ar/robotics/rb-sensors?step=4
+  · ar@360 rb-sensors: done
+  [skip] goto rb-sensors s0 en@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:39681/en/robotics/rb-sensors?step=0
+  [skip] goto rb-sensors s1 en@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:39681/en/robotics/rb-sensors?step=1
+  [skip] goto rb-sensors s2 en@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:39681/en/robotics/rb-sensors?step=2
+  [skip] goto rb-sensors s3 en@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:39681/en/robotics/rb-sensors?step=3
+  [skip] goto rb-sensors s4 en@360 failed: Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:39681/en/robotics/rb-sensors?step=4
+  · en@360 rb-sensors: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-sensors.json
+  label-crosses-line: 18
+  label-crosses-label: 1
+  probe-error: 1
+rb-label-crossing: 1 concepts × 1440/390/360 px × ar+en — 20 finding row(s) across 1 concepts (worst: rb-sensors = 20) — 2 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27) — 5 birth frame(s) in /tmp/dw-fl1rb-shots-hjvERN
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

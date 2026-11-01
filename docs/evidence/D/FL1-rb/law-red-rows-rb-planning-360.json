@@ -1,0 +1,326 @@
+[
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«تخطيط المسار» (140,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "تخطيط المسار@140,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«A» (58,369) crossed by a circle sw=1.6 near (66,384)",
+  "sig": "A@58,369|circle@55,371,14x14"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«B» (293,219) crossed by a circle sw=1.6 near (302,234)",
+  "sig": "B@293,219|circle@290,221,14x14"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«A» (58,369) crossed by a line sw=2.0 near (62,378)",
+  "sig": "A@58,369|line@62,228,235x150"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«B» (293,219) crossed by a line sw=2.0 near (294,231)",
+  "sig": "B@293,219|line@62,228,235x150"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«تخطيط المسار» (140,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "تخطيط المسار@140,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«A» (58,369) crossed by a circle sw=1.6 near (66,384)",
+  "sig": "A@58,369|circle@55,371,14x14"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«B» (293,219) crossed by a circle sw=1.6 near (302,234)",
+  "sig": "B@293,219|circle@290,221,14x14"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«A» (58,369) crossed by a line sw=2.0 near (62,378)",
+  "sig": "A@58,369|line@62,228,235x150"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«B» (293,219) crossed by a line sw=2.0 near (294,231)",
+  "sig": "B@293,219|line@62,228,235x150"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«تخطيط المسار» (140,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "تخطيط المسار@140,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«B» (293,219) crossed by a circle sw=1.6 near (302,234)",
+  "sig": "B@293,219|circle@290,221,14x14"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«تخطيط المسار» (140,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "تخطيط المسار@140,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«A» (58,369) crossed by a circle sw=1.6 near (66,384)",
+  "sig": "A@58,369|circle@55,371,14x14"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«B» (293,219) crossed by a circle sw=1.6 near (302,234)",
+  "sig": "B@293,219|circle@290,221,14x14"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«تخطيط المسار» (140,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "تخطيط المسار@140,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«B» (293,219) crossed by a polyline sw=2.2 near (298,233)",
+  "sig": "B@293,219|polyline@62,228,235x150"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«A» (58,369) crossed by a line sw=1.4 near (64,378)",
+  "sig": "A@58,369|line@64,378,6x0"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«Path Planning» (135,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "Path Planning@135,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«A» (58,369) crossed by a circle sw=1.6 near (66,384)",
+  "sig": "A@58,369|circle@55,371,14x14"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«B» (293,219) crossed by a circle sw=1.6 near (302,234)",
+  "sig": "B@293,219|circle@290,221,14x14"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«A» (58,369) crossed by a line sw=2.0 near (62,378)",
+  "sig": "A@58,369|line@62,228,235x150"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«B» (293,219) crossed by a line sw=2.0 near (294,231)",
+  "sig": "B@293,219|line@62,228,235x150"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Path Planning» (135,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "Path Planning@135,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«A» (58,369) crossed by a circle sw=1.6 near (66,384)",
+  "sig": "A@58,369|circle@55,371,14x14"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«B» (293,219) crossed by a circle sw=1.6 near (302,234)",
+  "sig": "B@293,219|circle@290,221,14x14"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«A» (58,369) crossed by a line sw=2.0 near (62,378)",
+  "sig": "A@58,369|line@62,228,235x150"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«B» (293,219) crossed by a line sw=2.0 near (294,231)",
+  "sig": "B@293,219|line@62,228,235x150"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Path Planning» (135,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "Path Planning@135,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«B» (293,219) crossed by a circle sw=1.6 near (302,234)",
+  "sig": "B@293,219|circle@290,221,14x14"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Path Planning» (135,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "Path Planning@135,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«A» (58,369) crossed by a circle sw=1.6 near (66,384)",
+  "sig": "A@58,369|circle@55,371,14x14"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«B» (293,219) crossed by a circle sw=1.6 near (302,234)",
+  "sig": "B@293,219|circle@290,221,14x14"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«Path Planning» (135,197) crossed by a line sw=1.5 near (180,198)",
+  "sig": "Path Planning@135,197|line@180,189,0x10"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«B» (293,219) crossed by a polyline sw=2.2 near (298,233)",
+  "sig": "B@293,219|polyline@62,228,235x150"
+ },
+ {
+  "id": "rb-planning",
+  "vw": 360,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«A» (58,369) crossed by a line sw=1.4 near (64,378)",
+  "sig": "A@58,369|line@64,378,6x0"
+ }
+]

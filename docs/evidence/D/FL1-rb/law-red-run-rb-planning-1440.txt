@@ -1,0 +1,40 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-planning s0 ar@1440 [label-crosses-line] «تخطيط المسار» (657,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-planning s0 ar@1440 [label-crosses-line] «A» (398,681) crossed by a line sw=2.4 near (403,693)
+  RED rb-planning s0 ar@1440 [label-crosses-line] «B» (1031,278) crossed by a line sw=2.4 near (1031,293)
+  RED rb-planning s1 ar@1440 [label-crosses-line] «تخطيط المسار» (657,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-planning s1 ar@1440 [label-crosses-line] «A» (398,681) crossed by a line sw=2.4 near (403,693)
+  RED rb-planning s1 ar@1440 [label-crosses-line] «B» (1031,278) crossed by a line sw=2.4 near (1031,293)
+  RED rb-planning s2 ar@1440 [label-crosses-line] «تخطيط المسار» (657,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-planning s2 ar@1440 [label-crosses-label] «A» (398,681) ∩ «g ٠» (394,672) by 11×10 px
+  RED rb-planning s2 ar@1440 [label-crosses-label] «A» (398,681) ∩ «h ١٨» (389,691) by 11×10 px
+  RED rb-planning s3 ar@1440 [label-crosses-line] «تخطيط المسار» (657,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-planning s4 ar@1440 [label-crosses-line] «تخطيط المسار» (657,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-planning s4 ar@1440 [label-crosses-line] «B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)
+  RED rb-planning s4 ar@1440 [label-crosses-line] «A» (398,681) crossed by a line sw=1.4 near (406,693)
+  · ar@1440 rb-planning: done
+  RED rb-planning s0 en@1440 [label-crosses-line] «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-planning s0 en@1440 [label-crosses-line] «A» (398,681) crossed by a line sw=2.4 near (403,693)
+  RED rb-planning s0 en@1440 [label-crosses-line] «B» (1031,278) crossed by a line sw=2.4 near (1031,293)
+  RED rb-planning s1 en@1440 [label-crosses-line] «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-planning s1 en@1440 [label-crosses-line] «A» (398,681) crossed by a line sw=2.4 near (403,693)
+  RED rb-planning s1 en@1440 [label-crosses-line] «B» (1031,278) crossed by a line sw=2.4 near (1031,293)
+  RED rb-planning s2 en@1440 [label-crosses-line] «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
+  RED rb-planning s2 en@1440 [label-crosses-label] «A» (398,681) ∩ «g 0» (392,672) by 11×10 px
+  RED rb-planning s2 en@1440 [label-crosses-label] «A» (398,681) ∩ «h 18» (386,691) by 11×10 px
+  RED rb-planning s3 en@1440 [label-crosses-line] «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
+  [skip] fonts rb-planning s4 hung >30s — en@1440 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  · en@1440 rb-planning: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-planning-1440.json
+  label-crosses-line: 19
+  label-crosses-label: 4
+rb-label-crossing: 1 concepts × 1440 px × ar+en — 23 finding row(s) across 1 concepts (worst: rb-planning = 23) — 1 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27) — 9 birth frame(s) in /tmp/dw-fl1rb-shots-ItXj76
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

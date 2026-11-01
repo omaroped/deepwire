@@ -1,0 +1,71 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-kinematics s0 ar@360 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+  RED rb-kinematics s0 ar@360 [label-crosses-line] «١» (178,405) crossed by a path sw=1.4 near (181,413)
+  RED rb-kinematics s0 ar@360 [label-crosses-line] «١» (178,405) crossed by a line sw=2.0 near (180,413)
+  RED rb-kinematics s0 ar@360 [label-crosses-line] «١» (178,405) crossed by a line sw=1.6 near (180,413)
+  RED rb-kinematics s1 ar@360 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+  RED rb-kinematics s1 ar@360 [label-crosses-line] «١» (178,405) crossed by a path sw=1.4 near (181,413)
+  RED rb-kinematics s1 ar@360 [label-crosses-line] «١» (178,405) crossed by a line sw=2.0 near (180,413)
+  RED rb-kinematics s1 ar@360 [label-crosses-line] «١» (178,405) crossed by a line sw=1.6 near (180,413)
+  RED rb-kinematics s2 ar@360 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+  RED rb-kinematics s2 ar@360 [label-crosses-line] «١» (178,405) crossed by a path sw=1.4 near (181,413)
+  RED rb-kinematics s2 ar@360 [label-crosses-line] «١» (178,405) crossed by a line sw=2.0 near (180,413)
+  RED rb-kinematics s2 ar@360 [label-crosses-line] «١» (178,405) crossed by a line sw=1.6 near (180,413)
+  RED rb-kinematics s3 ar@360 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+  RED rb-kinematics s3 ar@360 [label-crosses-line] «١» (178,405) crossed by a path sw=1.4 near (181,413)
+  RED rb-kinematics s3 ar@360 [label-crosses-line] «١» (178,405) crossed by a line sw=2.0 near (180,413)
+  RED rb-kinematics s3 ar@360 [label-crosses-line] «١» (178,405) crossed by a line sw=1.6 near (180,413)
+  RED rb-kinematics s3 ar@360 [label-crosses-label] «من الإطار الأساسي، بالمتر» (119,658) ∩ «زوايا واحدة، وجواب واحد لا …» (102,673) by 121×3 px
+  RED rb-kinematics s4 ar@360 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+  RED rb-kinematics s4 ar@360 [label-crosses-line] «x» (200,386) crossed by a path sw=1.4 near (201,394)
+  RED rb-kinematics s4 ar@360 [label-crosses-line] «١» (178,405) crossed by a path sw=1.4 near (181,413)
+  RED rb-kinematics s4 ar@360 [label-crosses-line] «١» (178,405) crossed by a line sw=2.0 near (180,413)
+  RED rb-kinematics s4 ar@360 [label-crosses-line] «١» (178,405) crossed by a line sw=1.6 near (180,413)
+  RED rb-kinematics s4 ar@360 [label-crosses-line] «y» (177,363) crossed by a line sw=1.6 near (180,378)
+  RED rb-kinematics s4 ar@360 [label-crosses-label] «كل مفصل يدير الوصلات التي ب…» (100,234) ∩ «نجمع الحدود واحدًا واحدًا ح…» (72,251) by 162×2 px
+  RED rb-kinematics s5 ar@360 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+  RED rb-kinematics s5 ar@360 [label-crosses-line] «١» (178,405) crossed by a path sw=1.4 near (181,413)
+  RED rb-kinematics s5 ar@360 [label-crosses-line] «١» (178,405) crossed by a line sw=2.0 near (180,413)
+  RED rb-kinematics s5 ar@360 [label-crosses-line] «١» (178,405) crossed by a line sw=1.6 near (180,413)
+  RED rb-kinematics s5 ar@360 [label-crosses-line] «R = ٠.٩٩ م» (206,419) crossed by a line sw=1.6 near (208,420)
+  RED rb-kinematics s5 ar@360 [label-crosses-line] «R = ٠.٩٩ م» (206,419) crossed by a line sw=1.6 near (219,420)
+  · ar@360 rb-kinematics: done
+  RED rb-kinematics s0 en@360 [label-crosses-line] «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+  RED rb-kinematics s0 en@360 [label-crosses-line] «1» (176,405) crossed by a path sw=1.4 near (184,413)
+  RED rb-kinematics s0 en@360 [label-crosses-line] «1» (176,405) crossed by a line sw=2.0 near (178,413)
+  RED rb-kinematics s0 en@360 [label-crosses-line] «1» (176,405) crossed by a line sw=1.6 near (180,413)
+  RED rb-kinematics s1 en@360 [label-crosses-line] «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+  RED rb-kinematics s1 en@360 [label-crosses-line] «1» (176,405) crossed by a path sw=1.4 near (184,413)
+  RED rb-kinematics s1 en@360 [label-crosses-line] «1» (176,405) crossed by a line sw=2.0 near (178,413)
+  RED rb-kinematics s1 en@360 [label-crosses-line] «1» (176,405) crossed by a line sw=1.6 near (180,413)
+  RED rb-kinematics s2 en@360 [label-crosses-line] «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+  RED rb-kinematics s2 en@360 [label-crosses-line] «1» (176,405) crossed by a path sw=1.4 near (184,413)
+  RED rb-kinematics s2 en@360 [label-crosses-line] «1» (176,405) crossed by a line sw=2.0 near (178,413)
+  RED rb-kinematics s2 en@360 [label-crosses-line] «1» (176,405) crossed by a line sw=1.6 near (180,413)
+  [skip] probe rb-kinematics s3 hung >30s — en@360 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  RED rb-kinematics s4 en@360 [label-crosses-line] «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+  RED rb-kinematics s4 en@360 [label-crosses-line] «x» (200,386) crossed by a path sw=1.4 near (201,394)
+  RED rb-kinematics s4 en@360 [label-crosses-line] «1» (176,405) crossed by a path sw=1.4 near (184,413)
+  RED rb-kinematics s4 en@360 [label-crosses-line] «1» (176,405) crossed by a line sw=2.0 near (178,413)
+  RED rb-kinematics s4 en@360 [label-crosses-line] «1» (176,405) crossed by a line sw=1.6 near (180,413)
+  RED rb-kinematics s4 en@360 [label-crosses-line] «y» (177,363) crossed by a line sw=1.6 near (180,378)
+  RED rb-kinematics s5 en@360 [label-crosses-line] «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+  RED rb-kinematics s5 en@360 [label-crosses-line] «1» (176,405) crossed by a path sw=1.4 near (184,413)
+  RED rb-kinematics s5 en@360 [label-crosses-line] «1» (176,405) crossed by a line sw=2.0 near (178,413)
+  RED rb-kinematics s5 en@360 [label-crosses-line] «1» (176,405) crossed by a line sw=1.6 near (180,413)
+  RED rb-kinematics s5 en@360 [label-crosses-line] «R = 0.99 m» (201,419) crossed by a line sw=1.6 near (208,420)
+  RED rb-kinematics s5 en@360 [label-crosses-line] «R = 0.99 m» (201,419) crossed by a line sw=1.6 near (219,420)
+  · en@360 rb-kinematics: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-kinematics-360.json
+  label-crosses-line: 52
+  label-crosses-label: 2
+rb-label-crossing: 1 concepts × 360 px × ar+en — 54 finding row(s) across 1 concepts (worst: rb-kinematics = 54) — 1 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27) — 11 birth frame(s) in /tmp/dw-fl1rb-shots-sznoxj
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

@@ -1,0 +1,92 @@
+[
+ {
+  "id": "rb-ros",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "ROS 2 & Simulation@121,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "ROS 2 & Simulation@121,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "ROS 2 & Simulation@121,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "ROS 2 & Simulation@121,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ros",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "ROS 2 & Simulation@121,198|line@195,189,0x10"
+ }
+]

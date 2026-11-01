@@ -1,0 +1,119 @@
+[
+ {
+  "id": "rb-ai",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (998,599) crossed by a line sw=2.0 near (1000,610)",
+  "sig": "١@998,599|line@853,610,274x0"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (998,599) crossed by a line sw=1.2 near (998,621)",
+  "sig": "١@998,599|line@996,619,11x9"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (998,599) crossed by a path sw=1.4 near (1003,610)",
+  "sig": "١@998,599|path@967,583,67x27"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (998,599) crossed by a line sw=2.0 near (1001,610)",
+  "sig": "١@998,599|line@931,610,139x0"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (998,599) crossed by a line sw=1.6 near (1001,610)",
+  "sig": "١@998,599|line@993,610,8x10"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«١» (1066,568) crossed by a path sw=1.4 near (1070,579)",
+  "sig": "١@1066,568|path@1034,552,67x27"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«١» (1066,568) crossed by a line sw=2.0 near (1068,579)",
+  "sig": "١@1066,568|line@998,579,139x0"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«١» (1066,568) crossed by a line sw=1.6 near (1068,579)",
+  "sig": "١@1066,568|line@1060,579,8x10"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«1» (995,599) crossed by a line sw=2.0 near (996,610)",
+  "sig": "1@995,599|line@853,610,274x0"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«1» (995,599) crossed by a line sw=1.2 near (996,619)",
+  "sig": "1@995,599|line@996,619,11x9"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«1» (995,599) crossed by a path sw=1.4 near (1006,610)",
+  "sig": "1@995,599|path@967,583,67x27"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«1» (995,599) crossed by a line sw=2.0 near (997,610)",
+  "sig": "1@995,599|line@931,610,139x0"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 1440,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«1» (995,599) crossed by a line sw=1.6 near (1001,610)",
+  "sig": "1@995,599|line@993,610,8x10"
+ }
+]

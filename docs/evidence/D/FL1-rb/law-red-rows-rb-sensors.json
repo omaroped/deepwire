@@ -1,0 +1,182 @@
+[
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«الروبوت» (521,580) crossed by a line sw=1.0 near (530,582)",
+  "sig": "الروبوت@521,580|line@509,541,32x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«الروبوت» (521,580) crossed by a line sw=1.0 near (541,580)",
+  "sig": "الروبوت@521,580|line@541,541,0x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«الروبوت» (521,580) crossed by a line sw=1.0 near (552,582)",
+  "sig": "الروبوت@521,580|line@541,541,32x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الروبوت» (521,580) crossed by a line sw=1.0 near (530,582)",
+  "sig": "الروبوت@521,580|line@509,541,32x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الروبوت» (521,580) crossed by a line sw=1.0 near (541,580)",
+  "sig": "الروبوت@521,580|line@541,541,0x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الروبوت» (521,580) crossed by a line sw=1.0 near (552,582)",
+  "sig": "الروبوت@521,580|line@541,541,32x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (517,581)",
+  "sig": "the rover@514,580|line@472,541,70x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (530,582)",
+  "sig": "the rover@514,580|line@509,541,32x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (541,580)",
+  "sig": "the rover@514,580|line@541,541,0x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (552,582)",
+  "sig": "the rover@514,580|line@541,541,32x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (565,581)",
+  "sig": "the rover@514,580|line@541,541,70x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (517,581)",
+  "sig": "the rover@514,580|line@472,541,70x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (530,582)",
+  "sig": "the rover@514,580|line@509,541,32x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (541,580)",
+  "sig": "the rover@514,580|line@541,541,0x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (552,582)",
+  "sig": "the rover@514,580|line@541,541,32x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (565,581)",
+  "sig": "the rover@514,580|line@541,541,70x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«الروبوت» (72,372) crossed by a line sw=5.0 near (71,391)",
+  "sig": "الروبوت@72,372|line@39,391,211x0"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«١» (187,304) crossed by a line sw=1.0 near (188,313)",
+  "sig": "١@187,304|line@71,310,130x33"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-label",
+  "detail": "«٠» (308,373) ∩ «نقرة» (301,388) by 4×5 px",
+  "sig": "٠@308,373|نقرة@301,388"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "probe-error",
+  "detail": "Error: waitForTimeout: Target page, context or browser has been closed",
+  "sig": "err"
+ }
+]

@@ -1,0 +1,93 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-frames s0 ar@390 [label-crosses-line] «الإطارات المرجعية» (140,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-frames s0 ar@390 [label-crosses-line] «x» (76,483) crossed by a line sw=5.0 near (76,492)
+  RED rb-frames s0 ar@390 [label-crosses-line] «x» (76,483) crossed by a line sw=1.5 near (82,492)
+  RED rb-frames s0 ar@390 [label-crosses-line] «y» (51,459) crossed by a line sw=5.0 near (55,458)
+  RED rb-frames s0 ar@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.5 near (55,466)
+  RED rb-frames s0 ar@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.5 near (55,476)
+  RED rb-frames s0 ar@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.6 near (55,476)
+  RED rb-frames s0 ar@390 [label-crosses-label] «x» (76,483) ∩ «العالم» (79,468) by 4×3 px
+  RED rb-frames s0 ar@390 [label-crosses-label] «القاعدة» (121,467) ∩ «الكاميرا» (149,453) by 13×4 px
+  RED rb-frames s1 ar@390 [label-crosses-line] «الإطارات المرجعية» (140,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-frames s1 ar@390 [label-crosses-line] «x» (76,483) crossed by a line sw=5.0 near (76,492)
+  RED rb-frames s1 ar@390 [label-crosses-line] «x» (76,483) crossed by a line sw=1.5 near (82,492)
+  RED rb-frames s1 ar@390 [label-crosses-line] «y» (51,459) crossed by a line sw=5.0 near (55,458)
+  RED rb-frames s1 ar@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.5 near (55,466)
+  RED rb-frames s1 ar@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.5 near (55,476)
+  RED rb-frames s1 ar@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.6 near (55,476)
+  RED rb-frames s1 ar@390 [label-crosses-label] «x» (76,483) ∩ «العالم» (79,468) by 4×3 px
+  RED rb-frames s1 ar@390 [label-crosses-label] «القاعدة» (121,467) ∩ «الكاميرا» (149,453) by 13×4 px
+  RED rb-frames s2 ar@390 [label-crosses-line] «الإطارات المرجعية» (140,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-frames s2 ar@390 [label-crosses-line] «x» (76,483) crossed by a line sw=5.0 near (76,492)
+  RED rb-frames s2 ar@390 [label-crosses-line] «x» (76,483) crossed by a line sw=1.5 near (82,492)
+  RED rb-frames s2 ar@390 [label-crosses-line] «y» (51,459) crossed by a line sw=5.0 near (55,458)
+  RED rb-frames s2 ar@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.5 near (55,466)
+  RED rb-frames s2 ar@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.5 near (55,476)
+  RED rb-frames s2 ar@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.6 near (55,476)
+  RED rb-frames s2 ar@390 [label-crosses-label] «x» (76,483) ∩ «العالم» (79,468) by 4×3 px
+  RED rb-frames s2 ar@390 [label-crosses-label] «القاعدة» (121,467) ∩ «الكاميرا» (149,453) by 13×4 px
+  RED rb-frames s3 ar@390 [label-crosses-line] «الإطارات المرجعية» (140,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-frames s4 ar@390 [label-crosses-line] «الإطارات المرجعية» (140,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-frames s4 ar@390 [label-crosses-line] «x» (76,483) crossed by a line sw=5.0 near (76,492)
+  RED rb-frames s4 ar@390 [label-crosses-line] «x» (76,483) crossed by a line sw=1.5 near (82,492)
+  RED rb-frames s4 ar@390 [label-crosses-line] «الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (243,350)
+  RED rb-frames s4 ar@390 [label-crosses-line] «الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (233,350)
+  RED rb-frames s4 ar@390 [label-crosses-line] «الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (222,350)
+  RED rb-frames s4 ar@390 [label-crosses-line] «الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (211,350)
+  RED rb-frames s4 ar@390 [label-crosses-line] «الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (200,350)
+  RED rb-frames s4 ar@390 [label-crosses-line] «الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (190,350)
+  RED rb-frames s4 ar@390 [label-crosses-line] «الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (179,350)
+  RED rb-frames s4 ar@390 [label-crosses-line] «الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (168,350)
+  RED rb-frames s4 ar@390 [label-crosses-line] «الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (157,350)
+  RED rb-frames s4 ar@390 [label-crosses-line] «الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (147,350)
+  RED rb-frames s4 ar@390 [label-crosses-line] «الكرة لم تتحرك سنتيمترًا» (132,349) crossed by a line sw=1.5 near (136,350)
+  RED rb-frames s4 ar@390 [label-crosses-line] «y» (51,459) crossed by a line sw=5.0 near (55,458)
+  RED rb-frames s4 ar@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.5 near (55,466)
+  RED rb-frames s4 ar@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.5 near (55,476)
+  RED rb-frames s4 ar@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.6 near (55,476)
+  RED rb-frames s4 ar@390 [label-crosses-label] «x» (76,483) ∩ «العالم» (79,468) by 4×3 px
+  RED rb-frames s4 ar@390 [label-crosses-label] «القاعدة» (246,440) ∩ «الكاميرا» (274,426) by 13×4 px
+  · ar@390 rb-frames: done
+  RED rb-frames s0 en@390 [label-crosses-line] «Coordinate Frames» (124,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-frames s0 en@390 [label-crosses-line] «x» (76,483) crossed by a line sw=5.0 near (76,492)
+  RED rb-frames s0 en@390 [label-crosses-line] «x» (76,483) crossed by a line sw=1.5 near (82,492)
+  RED rb-frames s0 en@390 [label-crosses-line] «y» (51,459) crossed by a line sw=5.0 near (55,458)
+  RED rb-frames s0 en@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.5 near (55,466)
+  RED rb-frames s0 en@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.5 near (55,476)
+  RED rb-frames s0 en@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.6 near (55,476)
+  RED rb-frames s0 en@390 [label-crosses-label] «x» (76,483) ∩ «world» (76,468) by 7×3 px
+  RED rb-frames s0 en@390 [label-crosses-label] «base» (126,467) ∩ «camera» (143,453) by 15×4 px
+  RED rb-frames s1 en@390 [label-crosses-line] «Coordinate Frames» (124,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-frames s1 en@390 [label-crosses-line] «x» (76,483) crossed by a line sw=5.0 near (76,492)
+  RED rb-frames s1 en@390 [label-crosses-line] «x» (76,483) crossed by a line sw=1.5 near (82,492)
+  RED rb-frames s1 en@390 [label-crosses-line] «y» (51,459) crossed by a line sw=5.0 near (55,458)
+  RED rb-frames s1 en@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.5 near (55,466)
+  RED rb-frames s1 en@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.5 near (55,476)
+  RED rb-frames s1 en@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.6 near (55,476)
+  RED rb-frames s1 en@390 [label-crosses-label] «x» (76,483) ∩ «world» (76,468) by 7×3 px
+  RED rb-frames s1 en@390 [label-crosses-label] «base» (126,467) ∩ «camera» (143,453) by 15×4 px
+  RED rb-frames s2 en@390 [label-crosses-line] «Coordinate Frames» (124,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-frames s2 en@390 [label-crosses-line] «x» (76,483) crossed by a line sw=5.0 near (76,492)
+  RED rb-frames s2 en@390 [label-crosses-line] «x» (76,483) crossed by a line sw=1.5 near (82,492)
+  RED rb-frames s2 en@390 [label-crosses-line] «y» (51,459) crossed by a line sw=5.0 near (55,458)
+  RED rb-frames s2 en@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.5 near (55,466)
+  RED rb-frames s2 en@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.5 near (55,476)
+  RED rb-frames s2 en@390 [label-crosses-line] «y» (51,459) crossed by a line sw=1.6 near (55,476)
+  RED rb-frames s2 en@390 [label-crosses-label] «x» (76,483) ∩ «world» (76,468) by 7×3 px
+  RED rb-frames s2 en@390 [label-crosses-label] «base» (126,467) ∩ «camera» (143,453) by 15×4 px
+  RED rb-frames s3 en@390 [label-crosses-line] «Coordinate Frames» (124,198) crossed by a line sw=1.5 near (195,200)
+  [skip] fonts rb-frames s4 hung >30s — en@390 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  · en@390 rb-frames: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-frames-390.json
+  label-crosses-line: 62
+  label-crosses-label: 14
+rb-label-crossing: 1 concepts × 390 px × ar+en — 76 finding row(s) across 1 concepts (worst: rb-frames = 76) — 1 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27) — 9 birth frame(s) in /tmp/dw-fl1rb-shots-ysAYBG
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

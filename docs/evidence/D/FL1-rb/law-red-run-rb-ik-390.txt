@@ -1,0 +1,34 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-ik s0 ar@390 [label-crosses-line] «الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)
+  RED rb-ik s1 ar@390 [label-crosses-line] «الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)
+  RED rb-ik s2 ar@390 [label-crosses-line] «الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)
+  RED rb-ik s2 ar@390 [label-crosses-line] «⁦θ1 = ٨٠.٢°⁩» (143,446) crossed by a line sw=1.8 near (180,464)
+  RED rb-ik s2 ar@390 [label-crosses-line] «⁦θ1 = ٨٠.٢°⁩» (143,446) crossed by a path sw=1.8 near (145,463)
+  RED rb-ik s3 ar@390 [label-crosses-line] «الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)
+  RED rb-ik s3 ar@390 [label-crosses-label] «انقر على بطاقة لتقليب الحل …» (49,686) ∩ «الحلّال يختار بقاعدة: حدود …» (49,702) by 179×2 px
+  RED rb-ik s4 ar@390 [label-crosses-line] «الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)
+  RED rb-ik s4 ar@390 [label-crosses-line] «اسحبني» (323,390) crossed by a circle sw=2.6 near (322,391)
+  · ar@390 rb-ik: done
+  RED rb-ik s0 en@390 [label-crosses-line] «Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)
+  RED rb-ik s1 en@390 [label-crosses-line] «Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)
+  RED rb-ik s2 en@390 [label-crosses-line] «Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)
+  RED rb-ik s2 en@390 [label-crosses-line] «⁦θ1 = 80.2°⁩» (140,446) crossed by a line sw=1.8 near (180,464)
+  RED rb-ik s2 en@390 [label-crosses-line] «⁦θ1 = 80.2°⁩» (140,446) crossed by a path sw=1.8 near (145,463)
+  RED rb-ik s2 en@390 [label-crosses-line] «⁦θ1 = 80.2°⁩» (140,446) crossed by a line sw=11.0 near (135,459)
+  RED rb-ik s2 en@390 [label-crosses-line] «⁦l1 = 0.50 m⁩» (74,387) crossed by a line sw=11.0 near (143,410)
+  RED rb-ik s3 en@390 [label-crosses-line] «Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)
+  [skip] fonts rb-ik s4 hung >30s — en@390 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  · en@390 rb-ik: done
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-ik-390.json
+  label-crosses-line: 16
+  label-crosses-label: 1
+rb-label-crossing: 1 concepts × 390 px × ar+en — 17 finding row(s) across 1 concepts (worst: rb-ik = 17) — 1 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27) — 9 birth frame(s) in /tmp/dw-fl1rb-shots-FksLp3
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

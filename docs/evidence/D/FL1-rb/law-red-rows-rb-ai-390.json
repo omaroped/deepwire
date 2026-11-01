@@ -1,0 +1,182 @@
+[
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "ar",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«الذكاء الاصطناعي في الروبوت…» (100,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "الذكاء الاصطناعي في الروبوت…@100,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الذكاء الاصطناعي في الروبوت…» (100,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "الذكاء الاصطناعي في الروبوت…@100,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«الذكاء الاصطناعي في الروبوت…» (100,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "الذكاء الاصطناعي في الروبوت…@100,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«الذكاء الاصطناعي في الروبوت…» (100,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "الذكاء الاصطناعي في الروبوت…@100,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (111,484) crossed by a path sw=1.4 near (115,493)",
+  "sig": "١@111,484|path@87,472,52x21"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (111,484) crossed by a line sw=2.0 near (113,493)",
+  "sig": "١@111,484|line@59,493,108x0"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (111,484) crossed by a line sw=1.6 near (113,493)",
+  "sig": "١@111,484|line@107,493,6x8"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«١» (111,484) crossed by a path sw=1.6 near (113,489)",
+  "sig": "١@111,484|path@113,489,164x36"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«الذكاء الاصطناعي في الروبوت…» (100,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "الذكاء الاصطناعي في الروبوت…@100,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«١» (304,463) crossed by a path sw=1.4 near (307,472)",
+  "sig": "١@304,463|path@280,451,52x21"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«١» (304,463) crossed by a line sw=2.0 near (306,472)",
+  "sig": "١@304,463|line@252,472,108x0"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«١» (304,463) crossed by a line sw=1.6 near (306,472)",
+  "sig": "١@304,463|line@300,472,6x8"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "en",
+  "step": 0,
+  "kind": "label-crosses-line",
+  "detail": "«AI in Robotics» (142,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "AI in Robotics@142,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«AI in Robotics» (142,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "AI in Robotics@142,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«AI in Robotics» (142,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "AI in Robotics@142,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«AI in Robotics» (142,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "AI in Robotics@142,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«1» (109,484) crossed by a path sw=1.4 near (115,493)",
+  "sig": "1@109,484|path@87,472,52x21"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«1» (109,484) crossed by a line sw=2.0 near (110,493)",
+  "sig": "1@109,484|line@59,493,108x0"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«1» (109,484) crossed by a line sw=1.6 near (113,493)",
+  "sig": "1@109,484|line@107,493,6x8"
+ },
+ {
+  "id": "rb-ai",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«1» (109,484) crossed by a path sw=1.6 near (113,489)",
+  "sig": "1@109,484|path@113,489,164x36"
+ }
+]

@@ -41,3 +41,39 @@ sessions, recreate as needed; sandbox resets wipe /tmp AND playwright chromium
 (`bunx playwright install chromium`) AND the origin remote (re-add https://github.com/
 omaroped/deepwire.git + cp /home/user_skills/.deepwire/git-credentials ~/.git-credentials).
 The net-label-crossing off-by-one (?step 1-based) is w2c's to fix — msg pending.
+
+### FL1-w8 state — 2026-11-01T1457Z (w8, round 3 pushed: rb-vision 18 → 0)
+
+DONE + PUSHED (dev): rb-vision driven to 0 — ONE class: the mobile portrait title
+(«الرؤية الحاسوبية»/"Computer Vision", authored at (195,30), bbox top ≈17.4 u) was pierced by
+stage.tsx BlueprintFrame's top centerline tick (x=w/2, y 6→18, sw 1.5) on EVERY step at
+390+360. Fix (scene-side only, rb-vision-scene-mobile.tsx): the header stack rides down as one
+composition — title 30→34, hint ys 53/74/95→58/79/100 (2-line 59/81→64/86, 1-line 62→67; same
+21 u rhythm), s1/s2 pills 122→127 (pill outline is a sw-1.6 corridor for the law). No shared
+chrome touched, no threshold moved, ratchet silent (counts only shrink). Post-fix: 0 rows on
+every slice; the union of runs covers all 30 pages (the twice-hung ar@390 s2 page scanned
+clean via RB_STEP=2 RB_VW=390). Evidence: 16 before + 16 after PNGs (AR+EN × 390+360 × s1+s4,
+full + header crops) read into VIEWED.md round 3, banner-free (consent seeded FLAT
+{version,hash,acceptedAt} per ORDERS 10:34; the birth set's 7 same-named before-frames
+re-shot banner-free from the stash-rebuilt pre-fix tree, e25ca51c originals in git history);
+MD5SUMS; REPORTS 1520Z.
+
+ALSO (ORDERS 10:37 owed item): law-red-rows-rb-safety-390.json regenerated (13 rows) + reproof
+log — it measures a birth-catalog GAP: the frozen catalog holds only rb-safety@390's addendum
+keys (s5 ×3); the s0–s4-era rows (the SAME title class + the «١»/«٢» circle class) were lost
+in the 97741dc0 remap; 10 keys read ratchet-NEW today. Disclosed in VIEWED.md; frozen list
+NOT edited; self-heals at the rb-safety round.
+
+REMAINING (ascending): rb-ros 20, rb-pid 31, rb-ik 45, rb-ai 55, rb-safety 62, rb-planning 75,
+rb-kinematics 133, rb-localization 137, rb-frames 171. rb-actuators 46 is w5's per ORDERS
+10:37 (its msg 1249Z); rb-fsm clean (w5). rb-see-think-act 0 (bc0d90b1; the ORDERS 10:37
+"re-run rb-ai/kinematics/safety, show no NEW rows vs birth" debt is folded into those rounds'
+own fix verifications — each round re-runs its concept at 1440/390/360 and reads the ratchet).
+Then: full-corpus green pass → wire at the END of test:ci (JSON.parse discipline) → push.
+
+NOTES for the next turn: same shooter (/home/z/fl1-work/fl1rb-shots.mjs this session — /tmp
+is wiped between sessions; env knobs SHOT_CONCEPT/SHOT_STEPS/SHOT_VWS/SHOT_LANGS); the
+before/after stash dance works (stash → build → shoot before → pop → build); rb-ros's title
+class is already visible in its mobile file (rb-ros-scene-mobile.tsx:130, title at (195,30) —
+same one-line header-stack pattern, but run the law FIRST and read ITS rows, never fix from
+analogy).

@@ -1,0 +1,40 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-safety s1 ar@390 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s2 ar@390 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s3 ar@390 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s4 ar@390 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s4 ar@390 [label-crosses-line] «٢» (137,333) crossed by a circle sw=2.0 near (138,344)
+  RED rb-safety s5 ar@390 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s5 ar@390 [label-crosses-label] «والسؤال باقٍ» (163,238) ∩ «من المسؤول حين تخطئ الآلة؟» (115,256) by 64×4 px
+  · ar@390 rb-safety: done
+  RED rb-safety s1 en@390 [label-crosses-line] «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s2 en@390 [label-crosses-line] «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s3 en@390 [label-crosses-line] «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s4 en@390 [label-crosses-line] «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+  RED rb-safety s4 en@390 [label-crosses-line] «2» (136,333) crossed by a circle sw=2.0 near (136,342)
+  RED rb-safety s5 en@390 [label-crosses-line] «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+  · en@390 rb-safety: done
+✗ RB ratchet: no new failing sites outside the frozen birth list (816 keys) — got false, want true
+  NEW rb-safety@390:ar:s1:label-crosses-line:السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10
+  NEW rb-safety@390:ar:s2:label-crosses-line:السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10
+  NEW rb-safety@390:ar:s3:label-crosses-line:السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10
+  NEW rb-safety@390:ar:s4:label-crosses-line:السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10
+  NEW rb-safety@390:ar:s4:label-crosses-line:٢@137,333|circle@86,334,59x59
+  NEW rb-safety@390:en:s1:label-crosses-line:Safety, Applications & Ethi…@85,198|line@195,189,0x10
+  NEW rb-safety@390:en:s2:label-crosses-line:Safety, Applications & Ethi…@85,198|line@195,189,0x10
+  NEW rb-safety@390:en:s3:label-crosses-line:Safety, Applications & Ethi…@85,198|line@195,189,0x10
+  NEW rb-safety@390:en:s4:label-crosses-line:Safety, Applications & Ethi…@85,198|line@195,189,0x10
+  NEW rb-safety@390:en:s4:label-crosses-line:2@136,333|circle@86,334,59x59
+✓ RB ratchet: every key's red count only shrank
+  shots dir (evidence): /tmp/dw-fl1rb-shots-PoDWxj
+  catalog rows → docs/evidence/D/FL1-rb/law-red-rows-rb-safety-390.json
+  label-crosses-line: 12
+  label-crosses-label: 1
+rb-label-crossing: 1 concepts × 390 px × ar+en — 13 finding row(s) across 1 concepts (worst: rb-safety = 13) — 10 birth frame(s) in /tmp/dw-fl1rb-shots-PoDWxj
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

@@ -63,10 +63,14 @@ const wrapLines = (s: string): string[] => {
 
 function Hint({ text }: { text: string }) {
   const lines = text.split(/: | — /).flatMap(wrapLines).slice(0, 3);
-  /* the 3-line block starts at 53: the 18-u title's bbox grazed the
-     48 start at 16 u (the ai s1 lesson); 21 u spacing carries the
-     16-u line boxes with 2.6 u of air */
-  const ys = lines.length >= 3 ? [53, 74, 95] : lines.length === 2 ? [59, 81] : [62];
+  /* the 3-line block starts at 58: the whole header stack (title 34,
+     hints, the s1/s2 pills 127) sits BELOW the BlueprintFrame top
+     centerline tick (x=w/2, y 6→18, sw 1.5 — stage.tsx furniture):
+     the old title 30 bbox top ≈17.4 u was pierced by the tick's tip
+     on EVERY step at 390+360 (rb-label-crossing, 18 birth rows);
+     the desktop scene already clears it with the title at y=54.
+     21 u spacing carries the 16-u line boxes with 2.6 u of air. */
+  const ys = lines.length >= 3 ? [58, 79, 100] : lines.length === 2 ? [64, 86] : [67];
   return (
     <>
       {lines.map((ln, i) => (
@@ -107,7 +111,10 @@ export function RbVisionMobileScene({ step, stepT = 0, labels: L }: {
   void stepT;
   return (
     <Scene title={L.title} dwg="DWG RBT-11 · VISION" accentVar={ACC} w={390} h={680}>
-      <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
+      {/* title 30 → 34: bbox top ≈23.7 u — 5.6 u of real air under the
+          frame's top centerline tick (ends y=18), the desktop title's
+          own clearance pattern (y=54 on 960×540) */}
+      <Lbl x={195} y={34} size={18} weight={700}>{L.title}</Lbl>
       <Hint text={M_HINTS(L)[step] ?? L.s1Hint} />
       {step === 0 ? <MPixels labels={L} /> : null}
       {step === 1 ? <MEdges labels={L} /> : null}
@@ -123,7 +130,11 @@ export function RbVisionMobileScene({ step, stepT = 0, labels: L }: {
 function MPixels({ labels: L }: { labels: RbVisionLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Chip x={195} y={122} label={L.stateObject} color={CYAN} fontSize={16} h={28} />
+      {/* pill 122 → 127 rides the header shift: the hint block's 3rd
+          line now ends ≈109 u, so the pill outline (top stroke y−14)
+          keeps 3.8 u off it, and the pill bottom (141) still clears
+          the grid (M_GY0 150) by 9 u */}
+      <Chip x={195} y={127} label={L.stateObject} color={CYAN} fontSize={16} h={28} />
       <MGrid values={PIX} />
       <Lbl x={195} y={M_GY0 + PIX_ROWS * M_PITCH + 22} size={16} fill={INK2}>{L.rawNumbers}</Lbl>
       <NoteLines text={L.pixelNote} y={478} />
@@ -136,7 +147,7 @@ function MPixels({ labels: L }: { labels: RbVisionLabels }) {
 function MEdges({ labels: L }: { labels: RbVisionLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Chip x={195} y={122} label={L.edgeChip} color={VIOLET} fontSize={16} h={28} />
+      <Chip x={195} y={127} label={L.edgeChip} color={VIOLET} fontSize={16} h={28} />
       <MGrid values={sobelEdges()} />
       <Lbl x={mCellX(0)} y={M_GY0 + PIX_ROWS * M_PITCH + 22} size={16} anchor="start" fill={INK2}>{L.gradDark}</Lbl>
       <Lbl x={mCellX(PIX_COLS - 3)} y={M_GY0 + PIX_ROWS * M_PITCH + 22} size={16} anchor="end" fill={VIOLET}>{L.gradLight}</Lbl>

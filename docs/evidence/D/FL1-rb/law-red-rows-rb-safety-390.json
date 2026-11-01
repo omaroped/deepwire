@@ -1,0 +1,119 @@
+[
+ {
+  "id": "rb-safety",
+  "vw": 390,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 390,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«٢» (137,333) crossed by a circle sw=2.0 near (138,344)",
+  "sig": "٢@137,333|circle@86,334,59x59"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 390,
+  "lang": "ar",
+  "step": 5,
+  "kind": "label-crosses-label",
+  "detail": "«والسؤال باقٍ» (163,238) ∩ «من المسؤول حين تخطئ الآلة؟» (115,256) by 64×4 px",
+  "sig": "والسؤال باقٍ@163,238|من المسؤول حين تخطئ الآلة؟@115,256"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Safety, Applications & Ethi…@85,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Safety, Applications & Ethi…@85,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Safety, Applications & Ethi…@85,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Safety, Applications & Ethi…@85,198|line@195,189,0x10"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-line",
+  "detail": "«2» (136,333) crossed by a circle sw=2.0 near (136,342)",
+  "sig": "2@136,333|circle@86,334,59x59"
+ },
+ {
+  "id": "rb-safety",
+  "vw": 390,
+  "lang": "en",
+  "step": 5,
+  "kind": "label-crosses-line",
+  "detail": "«Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)",
+  "sig": "Safety, Applications & Ethi…@85,198|line@195,189,0x10"
+ }
+]

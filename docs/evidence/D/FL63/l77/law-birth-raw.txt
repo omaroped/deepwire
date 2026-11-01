@@ -1,0 +1,354 @@
+… reusing the current standalone build
+✓ L77-A ip-address: step-1 segment RIGHTMOST (rtl)
+✓ L77-A ip-address: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A ip-address: the one fill anchors its RIGHT edge
+✓ L77-A ip-address: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A dns: step-1 segment RIGHTMOST (rtl)
+✓ L77-A dns: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A dns: the one fill anchors its RIGHT edge
+✓ L77-A dns: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A ports: step-1 segment RIGHTMOST (rtl)
+✓ L77-A ports: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A ports: the one fill anchors its RIGHT edge
+✓ L77-A ports: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A mac-address: step-1 segment RIGHTMOST (rtl)
+✓ L77-A mac-address: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A mac-address: the one fill anchors its RIGHT edge
+✓ L77-A mac-address: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A packets: step-1 segment RIGHTMOST (rtl)
+✓ L77-A packets: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A packets: the one fill anchors its RIGHT edge
+✓ L77-A packets: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A dhcp: step-1 segment RIGHTMOST (rtl)
+✓ L77-A dhcp: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A dhcp: the one fill anchors its RIGHT edge
+✓ L77-A dhcp: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A osi: step-1 segment RIGHTMOST (rtl)
+✓ L77-A osi: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A osi: the one fill anchors its RIGHT edge
+✓ L77-A osi: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A subnetting: step-1 segment RIGHTMOST (rtl)
+✓ L77-A subnetting: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A subnetting: the one fill anchors its RIGHT edge
+✓ L77-A subnetting: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A router-switch: step-1 segment RIGHTMOST (rtl)
+✓ L77-A router-switch: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A router-switch: the one fill anchors its RIGHT edge
+✓ L77-A router-switch: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A tcp-udp: step-1 segment RIGHTMOST (rtl)
+✓ L77-A tcp-udp: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A tcp-udp: the one fill anchors its RIGHT edge
+✓ L77-A tcp-udp: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A http-https: step-1 segment RIGHTMOST (rtl)
+✓ L77-A http-https: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A http-https: the one fill anchors its RIGHT edge
+✓ L77-A http-https: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A tls: step-1 segment RIGHTMOST (rtl)
+✓ L77-A tls: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A tls: the one fill anchors its RIGHT edge
+✓ L77-A tls: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A firewall: step-1 segment RIGHTMOST (rtl)
+✓ L77-A firewall: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A firewall: the one fill anchors its RIGHT edge
+✓ L77-A firewall: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A vpn: step-1 segment RIGHTMOST (rtl)
+✓ L77-A vpn: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A vpn: the one fill anchors its RIGHT edge
+✓ L77-A vpn: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A rb-see-think-act: step-1 segment RIGHTMOST (rtl)
+✓ L77-A rb-see-think-act: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A rb-see-think-act: the one fill anchors its RIGHT edge
+✓ L77-A rb-see-think-act: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A rb-actuators: step-1 segment RIGHTMOST (rtl)
+✓ L77-A rb-actuators: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A rb-actuators: the one fill anchors its RIGHT edge
+✓ L77-A rb-actuators: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A rb-sensors: step-1 segment RIGHTMOST (rtl)
+✓ L77-A rb-sensors: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A rb-sensors: the one fill anchors its RIGHT edge
+✓ L77-A rb-sensors: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A rb-pid: step-1 segment RIGHTMOST (rtl)
+✓ L77-A rb-pid: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A rb-pid: the one fill anchors its RIGHT edge
+✓ L77-A rb-pid: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A rb-fsm: step-1 segment RIGHTMOST (rtl)
+✓ L77-A rb-fsm: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A rb-fsm: the one fill anchors its RIGHT edge
+✓ L77-A rb-fsm: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A rb-frames: step-1 segment RIGHTMOST (rtl)
+✓ L77-A rb-frames: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A rb-frames: the one fill anchors its RIGHT edge
+✓ L77-A rb-frames: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A rb-kinematics: step-1 segment RIGHTMOST (rtl)
+✓ L77-A rb-kinematics: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A rb-kinematics: the one fill anchors its RIGHT edge
+✓ L77-A rb-kinematics: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A rb-ik: step-1 segment RIGHTMOST (rtl)
+✓ L77-A rb-ik: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A rb-ik: the one fill anchors its RIGHT edge
+✓ L77-A rb-ik: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A rb-localization: step-1 segment RIGHTMOST (rtl)
+✓ L77-A rb-localization: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A rb-localization: the one fill anchors its RIGHT edge
+✓ L77-A rb-localization: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A rb-slam: step-1 segment RIGHTMOST (rtl)
+✓ L77-A rb-slam: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A rb-slam: the one fill anchors its RIGHT edge
+✓ L77-A rb-slam: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A rb-planning: step-1 segment RIGHTMOST (rtl)
+✓ L77-A rb-planning: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A rb-planning: the one fill anchors its RIGHT edge
+✓ L77-A rb-planning: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A rb-vision: step-1 segment RIGHTMOST (rtl)
+✓ L77-A rb-vision: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A rb-vision: the one fill anchors its RIGHT edge
+✓ L77-A rb-vision: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A rb-ros: step-1 segment RIGHTMOST (rtl)
+✓ L77-A rb-ros: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A rb-ros: the one fill anchors its RIGHT edge
+✓ L77-A rb-ros: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A rb-ai: step-1 segment RIGHTMOST (rtl)
+✓ L77-A rb-ai: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A rb-ai: the one fill anchors its RIGHT edge
+✓ L77-A rb-ai: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A rb-safety: step-1 segment RIGHTMOST (rtl)
+✓ L77-A rb-safety: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A rb-safety: the one fill anchors its RIGHT edge
+✓ L77-A rb-safety: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A py-variables: step-1 segment RIGHTMOST (rtl)
+✓ L77-A py-variables: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A py-variables: the one fill anchors its RIGHT edge
+✓ L77-A py-variables: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A py-types: step-1 segment RIGHTMOST (rtl)
+✓ L77-A py-types: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A py-types: the one fill anchors its RIGHT edge
+✓ L77-A py-types: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A py-operators: step-1 segment RIGHTMOST (rtl)
+✓ L77-A py-operators: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A py-operators: the one fill anchors its RIGHT edge
+✓ L77-A py-operators: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A py-conditions: step-1 segment RIGHTMOST (rtl)
+✓ L77-A py-conditions: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A py-conditions: the one fill anchors its RIGHT edge
+✓ L77-A py-conditions: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A py-loops: step-1 segment RIGHTMOST (rtl)
+✓ L77-A py-loops: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A py-loops: the one fill anchors its RIGHT edge
+✓ L77-A py-loops: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A py-functions: step-1 segment RIGHTMOST (rtl)
+✓ L77-A py-functions: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A py-functions: the one fill anchors its RIGHT edge
+✓ L77-A py-functions: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A py-lists: step-1 segment RIGHTMOST (rtl)
+✓ L77-A py-lists: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A py-lists: the one fill anchors its RIGHT edge
+✓ L77-A py-lists: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A py-dicts: step-1 segment RIGHTMOST (rtl)
+✓ L77-A py-dicts: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A py-dicts: the one fill anchors its RIGHT edge
+✓ L77-A py-dicts: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A py-sets: step-1 segment RIGHTMOST (rtl)
+✓ L77-A py-sets: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A py-sets: the one fill anchors its RIGHT edge
+✓ L77-A py-sets: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A py-tuples: step-1 segment RIGHTMOST (rtl)
+✓ L77-A py-tuples: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A py-tuples: the one fill anchors its RIGHT edge
+✓ L77-A py-tuples: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A py-oop: step-1 segment RIGHTMOST (rtl)
+✓ L77-A py-oop: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A py-oop: the one fill anchors its RIGHT edge
+✓ L77-A py-oop: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A py-modules: step-1 segment RIGHTMOST (rtl)
+✓ L77-A py-modules: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A py-modules: the one fill anchors its RIGHT edge
+✓ L77-A py-modules: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A py-files: step-1 segment RIGHTMOST (rtl)
+✓ L77-A py-files: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A py-files: the one fill anchors its RIGHT edge
+✓ L77-A py-files: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A py-exceptions: step-1 segment RIGHTMOST (rtl)
+✓ L77-A py-exceptions: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A py-exceptions: the one fill anchors its RIGHT edge
+✓ L77-A py-exceptions: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-A py-libraries: step-1 segment RIGHTMOST (rtl)
+✓ L77-A py-libraries: at 2/5 exactly ONE segment is filled (the completed prefix; born-paused stepT=0)
+✓ L77-A py-libraries: the one fill anchors its RIGHT edge
+✓ L77-A py-libraries: the filled segment is the FIRST (step 1), the RIGHTMOST
+✓ L77-B ip-address: next LEFT of prev (rtl order)
+✓ L77-B ip-address: prev+next icons mirrored
+✓ L77-B ip-address: step-1 segment RIGHTMOST (rtl)
+✓ L77-B ip-address: fills anchor to the RIGHT edge
+✓ L77-B dns: next LEFT of prev (rtl order)
+✓ L77-B dns: prev+next icons mirrored
+✓ L77-B dns: step-1 segment RIGHTMOST (rtl)
+✓ L77-B dns: fills anchor to the RIGHT edge
+✓ L77-B ports: next LEFT of prev (rtl order)
+✓ L77-B ports: prev+next icons mirrored
+✓ L77-B ports: step-1 segment RIGHTMOST (rtl)
+✓ L77-B ports: fills anchor to the RIGHT edge
+✓ L77-B mac-address: next LEFT of prev (rtl order)
+✓ L77-B mac-address: prev+next icons mirrored
+✓ L77-B mac-address: step-1 segment RIGHTMOST (rtl)
+✓ L77-B mac-address: fills anchor to the RIGHT edge
+✓ L77-B packets: next LEFT of prev (rtl order)
+✓ L77-B packets: prev+next icons mirrored
+✓ L77-B packets: step-1 segment RIGHTMOST (rtl)
+✓ L77-B packets: fills anchor to the RIGHT edge
+✓ L77-B dhcp: next LEFT of prev (rtl order)
+✓ L77-B dhcp: prev+next icons mirrored
+✓ L77-B dhcp: step-1 segment RIGHTMOST (rtl)
+✓ L77-B dhcp: fills anchor to the RIGHT edge
+✓ L77-B osi: next LEFT of prev (rtl order)
+✓ L77-B osi: prev+next icons mirrored
+✓ L77-B osi: step-1 segment RIGHTMOST (rtl)
+✓ L77-B osi: fills anchor to the RIGHT edge
+✓ L77-B subnetting: next LEFT of prev (rtl order)
+✓ L77-B subnetting: prev+next icons mirrored
+✓ L77-B subnetting: step-1 segment RIGHTMOST (rtl)
+✓ L77-B subnetting: fills anchor to the RIGHT edge
+✓ L77-B router-switch: next LEFT of prev (rtl order)
+✓ L77-B router-switch: prev+next icons mirrored
+✓ L77-B router-switch: step-1 segment RIGHTMOST (rtl)
+✓ L77-B router-switch: fills anchor to the RIGHT edge
+✓ L77-B tcp-udp: next LEFT of prev (rtl order)
+✓ L77-B tcp-udp: prev+next icons mirrored
+✓ L77-B tcp-udp: step-1 segment RIGHTMOST (rtl)
+✓ L77-B tcp-udp: fills anchor to the RIGHT edge
+✓ L77-B http-https: next LEFT of prev (rtl order)
+✓ L77-B http-https: prev+next icons mirrored
+✓ L77-B http-https: step-1 segment RIGHTMOST (rtl)
+✓ L77-B http-https: fills anchor to the RIGHT edge
+✓ L77-B tls: next LEFT of prev (rtl order)
+✓ L77-B tls: prev+next icons mirrored
+✓ L77-B tls: step-1 segment RIGHTMOST (rtl)
+✓ L77-B tls: fills anchor to the RIGHT edge
+✓ L77-B firewall: next LEFT of prev (rtl order)
+✓ L77-B firewall: prev+next icons mirrored
+✓ L77-B firewall: step-1 segment RIGHTMOST (rtl)
+✓ L77-B firewall: fills anchor to the RIGHT edge
+✓ L77-B vpn: next LEFT of prev (rtl order)
+✓ L77-B vpn: prev+next icons mirrored
+✓ L77-B vpn: step-1 segment RIGHTMOST (rtl)
+✓ L77-B vpn: fills anchor to the RIGHT edge
+✓ L77-B rb-see-think-act: next LEFT of prev (rtl order)
+✓ L77-B rb-see-think-act: prev+next icons mirrored
+✓ L77-B rb-see-think-act: step-1 segment RIGHTMOST (rtl)
+✓ L77-B rb-see-think-act: fills anchor to the RIGHT edge
+✓ L77-B rb-actuators: next LEFT of prev (rtl order)
+✓ L77-B rb-actuators: prev+next icons mirrored
+✓ L77-B rb-actuators: step-1 segment RIGHTMOST (rtl)
+✓ L77-B rb-actuators: fills anchor to the RIGHT edge
+✓ L77-B rb-sensors: next LEFT of prev (rtl order)
+✓ L77-B rb-sensors: prev+next icons mirrored
+✓ L77-B rb-sensors: step-1 segment RIGHTMOST (rtl)
+✓ L77-B rb-sensors: fills anchor to the RIGHT edge
+✓ L77-B rb-pid: next LEFT of prev (rtl order)
+✓ L77-B rb-pid: prev+next icons mirrored
+✓ L77-B rb-pid: step-1 segment RIGHTMOST (rtl)
+✓ L77-B rb-pid: fills anchor to the RIGHT edge
+✓ L77-B rb-fsm: next LEFT of prev (rtl order)
+✓ L77-B rb-fsm: prev+next icons mirrored
+✓ L77-B rb-fsm: step-1 segment RIGHTMOST (rtl)
+✓ L77-B rb-fsm: fills anchor to the RIGHT edge
+✓ L77-B rb-frames: next LEFT of prev (rtl order)
+✓ L77-B rb-frames: prev+next icons mirrored
+✓ L77-B rb-frames: step-1 segment RIGHTMOST (rtl)
+✓ L77-B rb-frames: fills anchor to the RIGHT edge
+✓ L77-B rb-kinematics: next LEFT of prev (rtl order)
+✓ L77-B rb-kinematics: prev+next icons mirrored
+✓ L77-B rb-kinematics: step-1 segment RIGHTMOST (rtl)
+✓ L77-B rb-kinematics: fills anchor to the RIGHT edge
+✓ L77-B rb-ik: next LEFT of prev (rtl order)
+✓ L77-B rb-ik: prev+next icons mirrored
+✓ L77-B rb-ik: step-1 segment RIGHTMOST (rtl)
+✓ L77-B rb-ik: fills anchor to the RIGHT edge
+✓ L77-B rb-localization: next LEFT of prev (rtl order)
+✓ L77-B rb-localization: prev+next icons mirrored
+✓ L77-B rb-localization: step-1 segment RIGHTMOST (rtl)
+✓ L77-B rb-localization: fills anchor to the RIGHT edge
+✓ L77-B rb-slam: next LEFT of prev (rtl order)
+✓ L77-B rb-slam: prev+next icons mirrored
+✓ L77-B rb-slam: step-1 segment RIGHTMOST (rtl)
+✓ L77-B rb-slam: fills anchor to the RIGHT edge
+✓ L77-B rb-planning: next LEFT of prev (rtl order)
+✓ L77-B rb-planning: prev+next icons mirrored
+✓ L77-B rb-planning: step-1 segment RIGHTMOST (rtl)
+✓ L77-B rb-planning: fills anchor to the RIGHT edge
+✓ L77-B rb-vision: next LEFT of prev (rtl order)
+✓ L77-B rb-vision: prev+next icons mirrored
+✓ L77-B rb-vision: step-1 segment RIGHTMOST (rtl)
+✓ L77-B rb-vision: fills anchor to the RIGHT edge
+✓ L77-B rb-ros: next LEFT of prev (rtl order)
+✓ L77-B rb-ros: prev+next icons mirrored
+✓ L77-B rb-ros: step-1 segment RIGHTMOST (rtl)
+✓ L77-B rb-ros: fills anchor to the RIGHT edge
+✓ L77-B rb-ai: next LEFT of prev (rtl order)
+✓ L77-B rb-ai: prev+next icons mirrored
+✓ L77-B rb-ai: step-1 segment RIGHTMOST (rtl)
+✓ L77-B rb-ai: fills anchor to the RIGHT edge
+✓ L77-B rb-safety: next LEFT of prev (rtl order)
+✓ L77-B rb-safety: prev+next icons mirrored
+✓ L77-B rb-safety: step-1 segment RIGHTMOST (rtl)
+✓ L77-B rb-safety: fills anchor to the RIGHT edge
+✓ L77-B py-variables: next LEFT of prev (rtl order)
+✓ L77-B py-variables: prev+next icons mirrored
+✓ L77-B py-variables: step-1 segment RIGHTMOST (rtl)
+✓ L77-B py-variables: fills anchor to the RIGHT edge
+✓ L77-B py-types: next LEFT of prev (rtl order)
+✓ L77-B py-types: prev+next icons mirrored
+✓ L77-B py-types: step-1 segment RIGHTMOST (rtl)
+✓ L77-B py-types: fills anchor to the RIGHT edge
+✓ L77-B py-operators: next LEFT of prev (rtl order)
+✓ L77-B py-operators: prev+next icons mirrored
+✓ L77-B py-operators: step-1 segment RIGHTMOST (rtl)
+✓ L77-B py-operators: fills anchor to the RIGHT edge
+✓ L77-B py-conditions: next LEFT of prev (rtl order)
+✓ L77-B py-conditions: prev+next icons mirrored
+✓ L77-B py-conditions: step-1 segment RIGHTMOST (rtl)
+✓ L77-B py-conditions: fills anchor to the RIGHT edge
+✓ L77-B py-loops: next LEFT of prev (rtl order)
+✓ L77-B py-loops: prev+next icons mirrored
+✓ L77-B py-loops: step-1 segment RIGHTMOST (rtl)
+✓ L77-B py-loops: fills anchor to the RIGHT edge
+✓ L77-B py-functions: next LEFT of prev (rtl order)
+✓ L77-B py-functions: prev+next icons mirrored
+✓ L77-B py-functions: step-1 segment RIGHTMOST (rtl)
+✓ L77-B py-functions: fills anchor to the RIGHT edge
+✓ L77-B py-lists: next LEFT of prev (rtl order)
+✓ L77-B py-lists: prev+next icons mirrored
+✓ L77-B py-lists: step-1 segment RIGHTMOST (rtl)
+✓ L77-B py-lists: fills anchor to the RIGHT edge
+✓ L77-B py-dicts: next LEFT of prev (rtl order)
+✓ L77-B py-dicts: prev+next icons mirrored
+✓ L77-B py-dicts: step-1 segment RIGHTMOST (rtl)
+✓ L77-B py-dicts: fills anchor to the RIGHT edge
+✓ L77-B py-sets: next LEFT of prev (rtl order)
+✓ L77-B py-sets: prev+next icons mirrored
+✓ L77-B py-sets: step-1 segment RIGHTMOST (rtl)
+✓ L77-B py-sets: fills anchor to the RIGHT edge
+✓ L77-B py-tuples: next LEFT of prev (rtl order)
+✓ L77-B py-tuples: prev+next icons mirrored
+✓ L77-B py-tuples: step-1 segment RIGHTMOST (rtl)
+✓ L77-B py-tuples: fills anchor to the RIGHT edge
+✓ L77-B py-oop: next LEFT of prev (rtl order)
+✓ L77-B py-oop: prev+next icons mirrored
+✓ L77-B py-oop: step-1 segment RIGHTMOST (rtl)
+✓ L77-B py-oop: fills anchor to the RIGHT edge
+✓ L77-B py-modules: next LEFT of prev (rtl order)
+✓ L77-B py-modules: prev+next icons mirrored
+✓ L77-B py-modules: step-1 segment RIGHTMOST (rtl)
+✓ L77-B py-modules: fills anchor to the RIGHT edge
+✓ L77-B py-files: next LEFT of prev (rtl order)
+✓ L77-B py-files: prev+next icons mirrored
+✓ L77-B py-files: step-1 segment RIGHTMOST (rtl)
+✓ L77-B py-files: fills anchor to the RIGHT edge
+✓ L77-B py-exceptions: next LEFT of prev (rtl order)
+✓ L77-B py-exceptions: prev+next icons mirrored
+✓ L77-B py-exceptions: step-1 segment RIGHTMOST (rtl)
+✓ L77-B py-exceptions: fills anchor to the RIGHT edge
+✓ L77-B py-libraries: next LEFT of prev (rtl order)
+✓ L77-B py-libraries: prev+next icons mirrored
+✓ L77-B py-libraries: step-1 segment RIGHTMOST (rtl)
+✓ L77-B py-libraries: fills anchor to the RIGHT edge
+rtl-progress-stepper: PASS

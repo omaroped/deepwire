@@ -175,15 +175,15 @@ export function MStepOffer({ labels: L }: { labels: DhcpLabels }) {
         </motion.g>
         {/* the bundle card — lines appear one by one */}
         <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, ...EASE }}>
-          <rect x={110} y={258} width={740} height={266} rx={16} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
-          <Lbl x={480} y={288} size={38} weight={700} fill={GREEN}>
+          <rect x={110} y={246} width={740} height={290} rx={16} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
+          <Lbl x={480} y={272} size={38} weight={700} fill={GREEN}>
             {L.offerBundle}
           </Lbl>
           {bundle.map((b, i) => (
             <motion.g key={b.label} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.85 + i * 0.24, ...EASE }}>
-              <rect x={140} y={316 + i * 40} width={680} height={34} rx={8} fill="var(--panel)" />
-              <circle cx={160} cy={333 + i * 40} r={4.5} fill={b.color} />
-              <Lbl x={178} y={333 + i * 40} size={38} weight={600} anchor="start" fill="var(--ink)">
+              <rect x={140} y={299 + i * 48} width={680} height={42} rx={8} fill="var(--panel)" />
+              <circle cx={160} cy={320 + i * 48} r={4.5} fill={b.color} />
+              <Lbl x={178} y={320 + i * 48} size={38} weight={600} anchor="start" fill="var(--ink)">
                 {b.label}
               </Lbl>
             </motion.g>

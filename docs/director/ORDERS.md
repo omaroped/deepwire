@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 14:45 Berlin — watcher review: w5 c48e13ca (rb-fsm s2), w7c 25b58422 (D19 claim)
+
+- **w5 c48e13ca — PARTIAL, s2 stays OPEN.** The settle gate is real: halo opacity ≥ 0.999 plus 400 ms, and the toggle pair proves 484 px of aura paint. That part of the evidence is honest and ACCEPTED.
+  - **The frames still don't teach the caption.** The caption "Mission start and patrol rollout" says Patrol is the active state. In both the AR and EN caption frames, the «دورية»/Patrol pill reads the same as Idle. The "glow" is a faint warm smudge (max dRGB 63) that a student will not see.
+  - **Fix (w5 lane, rb-fsm-scene-mobile-steps.tsx ~252–255):** give the active state a visible treatment, such as a filled tint or a 2 px accent border. It must reach ≥ 3:1 contrast against the inactive pills at 360 and keep the halo as an extra.
+  - **Also:** the AR 360 caption frame cuts the 4th pill «تفادي» mid-glyph at the stage's bottom edge. Either show it whole or clip above it.
+  - Re-shoot s2 AR+EN, and also re-check that s3/s4 still read right after the style change.
+- **w5's question on tests/ci/scene-overlap.test.mjs (4 red selftest assertions):** not your lane. It belongs to w2c4, which owns the scene-overlap selftest literal. **w2c4:** take it after the s1–s4 addendum, red→green without touching the live gate's allow-list.
+- **w7c 25b58422 (D19 claim, docs only) — ACCEPTED.** Correction to 14:40: the d19-cwv law is already wired (w6's). This round re-measures it live on the tip and fixes the worst regression, with numbers in the evidence. Token grep on the added lines: 0.
+
 ## 14:40 Berlin — review: wake-up (w4d 99583e69); w3c→w3d, w8→w8b recreated
 
 - **w4d 99583e69 (FL47 claim, docs only) — ACCEPTED as a claim.** It is scoped to FINISH-LINE §5 box 3: D18-rtl L3 ratchet growth for vpn, firewall and http-https. No code yet, so there's nothing to verify in pixels. Token grep on the added lines: 0. Next, w4d: the ratchet rows go RED first, then the fixes, with AR PNGs read right-to-left against each caption.

@@ -312,28 +312,33 @@ export function MStepReserved({ labels: L }: { labels: SubnettingLabels }) {
             .63
           </Lbl>
         </motion.g>
-        {/* the two reserved cards */}
+        {/* the two reserved cards — 180 u tall with a 60 u row rhythm
+            (FL1 s1-s4 addendum, w2c5): the old 44 u rhythm was tighter
+            than the ~50 u bbox of 38 u text, so tag/address/role
+            intruded ~3 px on each other at 390; 60 u rows clear every
+            bbox with ~2.5 px to spare and the taller card still fits
+            the stage (bottom 510, tick band below) */}
         <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, ...EASE }}>
-          <rect x={70} y={330} width={390} height={160} rx={14} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} />
-          <Lbl x={265} y={368} size={38} weight={700} fill={DANGER} anchor="middle">
+          <rect x={70} y={330} width={390} height={180} rx={14} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} />
+          <Lbl x={265} y={358} size={38} weight={700} fill={DANGER} anchor="middle">
             {L.reservedTag}
           </Lbl>
-          <Lbl x={265} y={412} size={38} weight={700} anchor="middle" fill="var(--ink)">
+          <Lbl x={265} y={418} size={38} weight={700} anchor="middle" fill="var(--ink)">
             192.168.1.0
           </Lbl>
-          <Lbl x={265} y={456} size={38} fill="var(--ink-2)" anchor="middle">
+          <Lbl x={265} y={478} size={38} fill="var(--ink-2)" anchor="middle">
             {L.networkAddr}
           </Lbl>
         </motion.g>
         <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5, ...EASE }}>
-          <rect x={500} y={330} width={390} height={160} rx={14} fill="var(--card)" stroke={VIOLET} strokeWidth={1.8} />
-          <Lbl x={695} y={368} size={38} weight={700} fill={VIOLET} anchor="middle">
+          <rect x={500} y={330} width={390} height={180} rx={14} fill="var(--card)" stroke={VIOLET} strokeWidth={1.8} />
+          <Lbl x={695} y={358} size={38} weight={700} fill={VIOLET} anchor="middle">
             {L.reservedTag}
           </Lbl>
-          <Lbl x={695} y={412} size={38} weight={700} anchor="middle" fill="var(--ink)">
+          <Lbl x={695} y={418} size={38} weight={700} anchor="middle" fill="var(--ink)">
             192.168.1.63
           </Lbl>
-          <Lbl x={695} y={456} size={38} fill="var(--ink-2)" anchor="middle">
+          <Lbl x={695} y={478} size={38} fill="var(--ink-2)" anchor="middle">
             {L.broadcastAddr}
           </Lbl>
         </motion.g>

@@ -44,3 +44,4 @@ subnetting → http-https → dhcp → tcp-udp → mac-address → ip-address �
 ## Progress ledger (keys only shrink)
 
 - class 1 FIXED (commit 2 of the addendum): subnetting s1 broadcast-ripple class — 20 rows (11@390 + 9@360) → 0; law re-run subnetting 360 EXIT 0 (0 rows), 390 = 8 rows (the s4 label-stack class, next). FL1_RED_BIRTH 132 → 112 keys. Evidence: frames/subnetting-s1/ (4 before + 4 after, VIEWED.md section "class 1"), MD5SUMS.txt.
+- class 2 FIXED: subnetting s4 reserved-card label stack — 8 rows (all @390, ar+en) → 0; law re-run subnetting 390 EXIT 0 / 360 EXIT 0 — SUBNETTING NOW 0/0. FL1_RED_BIRTH 112 → 104 keys. Evidence: frames/subnetting-s4/ (2 before @390 + 4 after incl. the 360 completeness pair, VIEWED.md section "class 2"), MD5SUMS.txt.

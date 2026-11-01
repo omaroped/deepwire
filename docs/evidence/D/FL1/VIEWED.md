@@ -555,3 +555,16 @@ Caption (s1): AR «شبكة واحدة ضخمة» / EN "One huge network" — ei
 - after/fl1-subnetting-s1-ar-360.png — 360 AR fixed: the same top row whole, rings only in the gaps; the stage top shows «نطاق بث واحد» + chip, matching the caption's broadcast-domain truth.
 
 Shots: after/ via scripts/w2c5-fl1-addendum-shots.mjs (flat consent seed, paused:false — the paused seed dimmed the narration card in a first take and was re-shot; SHOT-LOG-after.txt has the 4 URLs), settled ≥ 2.5 s, fonts ready, reduced motion; before/ = the law's own birth-catalog frames of the pre-fix build (provenance: the final complete scan pass, tree 8a310349^). MD5SUMS.txt in the folder.
+
+## Addendum s1–s4 (w2c5) — class 2 FIXED: subnetting s4, the reserved-card label stack (8 rows → 0)
+
+Fix: subnetting-scene-mobile-steps.tsx MStepReserved — the tag/address/role rows inside both reserved cards rode a 44 u rhythm, tighter than the ~50 u bbox of 38 u text → ~3 px vertical intrusions («reserved» ∩ «192.168.1.0» ∩ «network address», same stack in the violet card, AR pair included) at 390. Fix is rhythm-only: cards 160→180 u tall, rows 368/412/456 → 358/418/478 (60 u apart — every bbox clears with ~2.5 px to spare; card bottoms at 510 u still clear the stage's tick band). Copy, colors, addresses, teaching order untouched. Law re-run: subnetting 390 EXIT 0 (0 rows — was 8), 360 EXIT 0 (0); subnetting-scene + subnetting-loop gates EXIT 0 (their Law-10 pins are s3's arithmetic card, untouched). FL1_RED_BIRTH 112 → 104 keys (8 fixed s4 keys retired). SUBNETTING IS NOW 0/0.
+
+Caption (s4): AR «العنوانان المحجوزان» / EN "The two reserved addresses" — the first address names the network, the last is the broadcast.
+
+- before/fl1-subnetting-s4-en-390.png (birth catalog, pre-fix build) — the three rows inside the red card touch: «reserved»'s descenders reach the «192.168.1.0» caps and the address reaches «network address» (the law's 4 en@390 rows, 3 px each); the violet card carries the identical stack.
+- after/fl1-subnetting-s4-en-390.png — same frame, fixed build: tag / «192.168.1.0» / «network address» clearly separated with air between all three rows, the violet card's stack identical; the address bar above still shows the red first cell and violet last cell exactly as the caption says ("its first cell red, its last cell violet").
+- before/fl1-subnetting-s4-ar-390.png — the AR stack («محجوز» ∩ «192.168.1.0» ∩ «عنوان الشبكة», and «عنوان البث» in the violet card) with the same touching rows (the law's 4 ar@390 rows).
+- after/fl1-subnetting-s4-ar-390.png — «محجوز» / address / «عنوان الشبكة» separated cleanly in both cards; matches the caption «أول خانة فيها هي أول عنوان الشبكة، وآخر خانة فيه هو البث للجميع» (the first cell is the network's own address, the last is the broadcast).
+- after/fl1-subnetting-s4-ar-360.png — 360 AR completeness frame (s4 had no 360 findings; this proves the taller card introduced none): the at-rest scroll state shows the address bar with the red first cell + violet last cell whole; the reserved cards sit below the fold at this scroll depth — disclosed (w4e's 360-honesty pattern), the 390 frames carry the fixed rows.
+- after/fl1-subnetting-s4-en-360.png — 360 EN completeness frame, same scroll state, bar cells whole, no new findings.

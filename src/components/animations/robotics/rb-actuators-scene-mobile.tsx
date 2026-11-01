@@ -23,7 +23,7 @@
 import { motion } from "framer-motion";
 import { Lbl, Chip } from "../shared";
 import type { RbActuatorsLabels } from "./rb-actuators-scene-labels";
-import { MobileRobotSide, makeView, fmtLen, q2 } from "./rb-kit";
+import { MobileRobotSide, makeView, fmtLen, q2, WheelSpokes } from "./rb-kit";
 import {
   pwmHigh, servoHigh, stepperHigh, wheelAngle, pulseToAngleDeg,
   stepsToAngleDeg, STEP_DEG, SERVO_FRAME_MS, scopeSamples,
@@ -246,18 +246,8 @@ export function MStepChoose({ labels: L, stepT }: { labels: RbActuatorsLabels; s
       {ticks.map((x) => (
         <line key={x} x1={x} y1={196} x2={x} y2={202} stroke={INK3} strokeWidth={1.6} opacity={0.8} />))}
       <MobileRobotSide view={R5} />
-      {[0.05, 0.14, 0.26, 0.35].map((m) => {
-        const cx = q2(R5.origin.x + m * R5.pxPerM);
-        return (
-          <g key={m} transform={`rotate(${q2(-wdeg)} ${cx} 190)`}>
-            {[0, 90, 180, 270].map((a) => {
-              const [sx, sy] = pol(cx, 190, 9, a);
-              return (
-                <line key={a} x1={cx} y1={190} x2={sx} y2={sy} stroke="var(--card)" strokeWidth={2} opacity={0.9} />
-              );
-            })}</g>
-        );
-      })}
+      {/* spokes at the kit's axles — the kit's WheelSpokes aug (LAW §8 / ORDERS 02:20) */}
+      <WheelSpokes view={R5} cy={190} r={9} wdeg={wdeg} strokeWidth={2} />
       <MLaneChip y={222} label={travelLbl} color={ACC} glow h={28} delay={0.45} />
       {/* the three job → motor chips (the text names the part) */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>

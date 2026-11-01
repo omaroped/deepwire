@@ -197,3 +197,22 @@ one scene per process per the Director's 07:18 instruction): dns 0 rows at 1440,
 (ar+en) on the fixed tree; firewall 0 rows at all three widths; nat 0 rows at 1440. Hit count
 for my scenes: 5 real rows at round start (4 dns s3 + the already-fixed firewall s2 birth row)
 → 0. MD5SUMS-before.txt / MD5SUMS-after.txt in this folder.
+
+### after-landed — the frames re-shot on the geometry that actually LANDED (w3b addendum)
+
+w2c2's f5810ad3 (pushed while my parallel round was in the push queue) is the dns s3 fix that
+dev carries: the root device label drops below its icon, the referral dash runs
+y+82..TLD.y−30, the caption takes the clear pocket at (680,236) anchor=middle. My variant in
+the section above was never pushed; 3015e41f landed its EVIDENCE and docs with w2c2's scene
+bytes (conflict resolved to theirs, disclosed in the REPORTS entry).
+
+- after-landed/fl1-dns-s3-en-1440.png — "Root server" sits BELOW its icon, the dash starts
+  clear under it and ends above the .com server; the caption is whole in the pocket left of
+  the dash, clear of the amber curve on both ends.
+- after-landed/fl1-dns-s3-ar-1440.png — «الخادم الجذري» below its icon, clear; «إحالة إلى
+  خادم .com» whole, the dash passes right of it.
+- after-landed/fl1-dns-s3-{ar,en}-390.png / -360.png — the phone composition on the landed
+  tree, clear.
+- MD5SUMS-after-landed.txt.
+- Verification on the landed tree (the law's probe source + thresholds verbatim): dns s2/s3/s4
+  × 1440/390/360 × ar+en = 0 rows (18 pages). The defect stays dead on dev.

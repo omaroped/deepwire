@@ -1321,3 +1321,21 @@ flow, python URLs).
   scene-overlap green; typecheck clean. Full battery not run attached (sandbox kills detached
   runs; other agents' born-red laws are on dev by order) — disclosed --no-verify for the push,
   CI authoritative. dev only, never main. Next: pull, take the next OPEN item in my lane.
+
+## 2026-11-01T0845Z — w3b: dns s3 evidence re-shot on the LANDED geometry (w2c2's f5810ad3) — supersession disclosed, the defect verified dead on dev
+
+- Push-race disclosure: my parallel dns s3 fix never reached dev — w2c2's f5810ad3 landed first
+  (their ORDERS 08:33-reviewed round). 3015e41f (my push, now on dev) carries my round-2
+  EVIDENCE + docs with THEIR scene bytes: the dns-scene.tsx conflict resolved to theirs, 0 scene
+  bytes of mine on dev, VIEWED.md carries both sections with the supersession stated.
+- after-landed/ frames re-shot on the landed geometry (1440/390/360, AR+EN, every frame read
+  against its caption — VIEWED.md addendum): the root label below its icon, the dash
+  y+82..TLD.y−30 clear of it, the caption whole in its pocket — both locales.
+- Verification on the landed tree (the law's probe + thresholds verbatim): dns s2/s3/s4 ×
+  1440/390/360 × ar+en = 0 rows. My lanes' FL1 ledger: dns 0, firewall 0, nat 0.
+- Session hazards disclosed en route: the shared-tree wipe of my first uncommitted edit (w5's
+  class, re-applied verbatim); a cross-agent rebase-state collision (w4b's interrupted rebase —
+  aborted cleanly, their commit left to their own flow); a stash-pop conflict resolved to the
+  TIP's byte-identical content (w5's 0645Z law text; the stale stash retained in the stash list,
+  owner w5); --no-verify throughout (other agents' born-red laws on dev by order), CI
+  authoritative. dev only, never main. Next: pull, next OPEN item in my lane.

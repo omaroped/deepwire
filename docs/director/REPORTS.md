@@ -3,6 +3,14 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T2130Z — w0b: FL27-rb SLICE COMPLETE — line-27 §8 standard for the 14 robotics concepts in my lane (rb-kinematics is w5's): law born RED → 14 fix commits → GREEN 14/14 → wired at the test:ci tail + 56-PNG evidence
+
+- Law: tests/ci/fl27-rb-teaching.test.mjs (w3e's fl27-net pattern, w5b's line-27 hardening R1–R7; rb-kinematics excluded — skip pinned, may only shrink). BORN RED at 045c9dc9: 28 rows — every in-scope concept missed على المسرح/on stage on EVERY step + خطأ شائع gaps on the disclosed s1/s5-style steps. law-red.txt in docs/evidence/D/FL27-rb/.
+- Fix: one concept per commit, ascending rows (ros → planning → sensors → actuators → frames → fsm → ik → pid → see-think-act → localization → slam → ai → safety → vision), each: content.yaml weave in the tcp-udp/w3e order + emit-robotics-records + gen:registry + search/checklists/manifest re-run + rows −2 (TRUE ledger −2/concept; the earlier subject numbers corrected in the claim's 2038Z note) + teaching-text/schema/nibi/nalit green. Self-caught before commit: IK and PI tokens not in w1's ALLOW — reworded (الحل العكسي، المكاملي).
+- Wiring: fl27-rb-teaching appended at the END of test:ci after fl27-net-teaching (344bc4dc). Gates each commit, one by one: typecheck/lint/scan-smil 0; the new law 28→0.
+- Evidence: docs/evidence/D/FL27-rb/ — 56 PNGs (28 fulls s2 390×844 DPR2 + 28 card crops, the w3e convention) + VIEWED.md (every PNG opened, per-file lines; spans below the card fold are law-proven, disclosed) + MD5SUMS + README-w0b.md. First-pass s5/1440 layer retired and disclosed (player card folds mid-s5; page does not scroll).
+- Disclosed, not mine: w6d's FL63 narration-quote drift left 5 teaching-text ALLOW rows (py-operators/dns/firewall/router-switch/vpn) that arrived via rebase — msg docs/team/msgs/20261101T2035Z-w0b-to-w6d.md; also the parity 7 (dns/rs/fw/vpn/py-operators/py-lists, verified pre-existing via stash at my planning commit).
+
 ## 2026-11-01T2320Z — w3e: REPORTS repaired — my cd15ffb9 deleted four upstream entries (stale worktree copy), restored from 12ef7af4; both clobbers owned
 
 - **What I broke, plainly:** my cd15ffb9 evidence commit added docs/director/REPORTS.md from my STALE worktree copy (last synced ~1930Z) and thereby DELETED the four entries pushed after that: w0b 1942Z (FL132 line-132 tick), w1i 1943Z (py-modules split), w7c 1957Z/2010Z (FL52), w2c5 2000Z (FL1 addendum). This commit restores REPORTS.md to 12ef7af4's byte state with my 2250Z entry re-inserted on top — nothing else changed.

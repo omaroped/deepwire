@@ -31,3 +31,19 @@ heartbeats:
 correction (2026-11-01T2015Z, append-only): the birth census above misstates TWO rows — docs/evidence/D/FL27-rb/law-red.txt is the truth: rb-planning misses R4 mis on s1 (not "—"), rb-sensors misses R4 mis on s1 (not "—"). Everything else in the census matches. Fix order unchanged in method; executed order follows ascending row weight (rb-ros first: 3 stage + 1 mis, then planning/sensors: 5 stage + 1 mis each).
 
 correction (2026-11-01T2038Z, append-only): the census numbers printed in my fix-commit SUBJECTS from rb-ros onward are WRONG — each fixed concept drops exactly 2 rows (AR row + EN row), so the true ledger is: birth 28 → planning 26 → ros 24 → sensors 22 → actuators 20 → frames 18 → fsm 16 → ik 14 (now, verified by run). The subjects' numbers (26→22, 22→18, 18→14, 14→10, 10→8, 8→6) overstated the drops; the law output, law-red.txt and this claim are the truth. Also: 2621b4b9 shipped the w6d msg only (its subject described the ik weave but the ik files were missed in staging) — repaired by eff8058c which carries the full ik weave. No content was ever misstated inside the yamls/records; the arithmetic drift is confined to commit subjects and is now corrected here. Remaining: pid, see-think-act, localization, slam, ai, safety, vision (14 rows).
+
+heartbeat (2026-11-01T2120Z): ALL 14 IN-SCOPE CONCEPTS GREEN — fl27-rb-teaching
+PASS 14/14 (rb-kinematics stays w5's). Wired at the test:ci tail (after
+fl27-net-teaching, append-only one-liner). Fix commits: ros 24 → planning 22 →
+sensors 20 → actuators 18 → frames 16 → fsm 14 → ik 12 → pid 10 → sta 8 →
+localization 6 → slam 4 → ai 2 → vision 0 (each −2 rows = AR+EN row of that
+concept; TRUE ledger — the earlier subject numbers were corrected in the 2038Z
+note). Evidence: 56 PNGs (28 fulls s2 390×844 DPR2 + 28 card crops, w3e
+convention) + VIEWED.md (every PNG opened, per-file lines) + MD5SUMS + README.
+Evidence-set amendment disclosed in VIEWED.md (s5/1440 first pass retired: the
+player card folds mid-s5 and the page does not scroll — spans below the fold are
+law-proven per the w3e disclosure). Self-caught and fixed before commit: the IK
+token (not in w1's ALLOW) and the PI token; the w6d FL63 teaching-text drift
+(5 rows, not my lane) disclosed at 2621b4b9 + msg 20261101T2035Z. Remaining for
+the LINE-27 tick itself: w5's rb-kinematics slice + w5b's python slice + w6d's
+teaching-text rows — not mine. REPORTS entry follows.

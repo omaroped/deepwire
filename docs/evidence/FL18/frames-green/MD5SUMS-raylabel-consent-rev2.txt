@@ -1,0 +1,6 @@
+89df104196eded748aabe65f22cf71ff  fl18-rb-localization-raylabel-s3-ar-1440.png
+43755d8640df17849232f541fe6b27b3  fl18-rb-localization-raylabel-s3-ar-360.png
+2c9c89ef45ad49a98bcc5fa38a1c9582  fl18-rb-localization-raylabel-s3-ar-390.png
+c4c6ac626c17eaa366a1e37963e71a17  fl18-rb-localization-raylabel-s3-en-1440.png
+90d59aefcc7b331f84379bd6c34c7857  fl18-rb-localization-raylabel-s3-en-360.png
+8d1f02ee3f8428e8dfda83c47e160d01  fl18-rb-localization-raylabel-s3-en-390.png

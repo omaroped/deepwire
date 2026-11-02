@@ -54,6 +54,13 @@ const SHOTS = process.env.RAYLABEL_SHOTS || mkdtempSync(join(tmpdir(), "dw-rayla
 mkdirSync(OUT_DIR, { recursive: true });
 mkdirSync(SHOTS, { recursive: true });
 
+/* Consent seeded BEFORE first paint (Director ORDERS 23:26 re-shoot): the
+   pre-paint bootstrapScript (locale layout) reads the same deepwire-terms-v1
+   key and sets html[data-terms-accepted] before the first frame, so the
+   terms bar never paints — same house pattern as rb-fsm-phone-fit. */
+const TERMS = { version: "beta-1", hash: "p1aceh0lder-d0tn0t-5h1p-bef0re-c0unse1", acceptedAt: "2026-10-30T00:00:00.000Z" };
+const SEED = `try { localStorage.setItem("deepwire-terms-v1", ${JSON.stringify(JSON.stringify(TERMS))}); } catch {}`;
+
 const PAGES = [
   { lang: "ar", caption: "المتوافق يضيء" },
   { lang: "en", caption: "agreement glows" },
@@ -401,9 +408,11 @@ let selftest = null;
 if (serverUp.up && browser) {
   for (const cfg of PAGES) {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce", deviceScaleFactor: 1 });
+    await ctx.addInitScript(SEED);
     const page = await ctx.newPage();
     for (const W of WIDTHS) {
       const vctx = W.tag === "1440" ? ctx : await browser.newContext({ viewport: { width: W.w, height: W.h }, reducedMotion: "reduce", deviceScaleFactor: 1 });
+      if (W.tag !== "1440") await vctx.addInitScript(SEED);
       const vpage = W.tag === "1440" ? page : await vctx.newPage();
       const url = `${serverUp.base}/${cfg.lang}/robotics/rb-localization?step=3`;
       const g = await bounded(vpage.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 }), `goto s3 ${cfg.lang}@${W.tag}`);

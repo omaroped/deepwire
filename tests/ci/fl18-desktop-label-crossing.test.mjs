@@ -471,8 +471,11 @@ const FL18_DESKTOP_RED_BIRTH = {  /* FROZEN from docs/evidence/FL18/law-red.txt 
      Policy: APPEND-ONLY while any of the 45×2 slice re-scans are still landing
      (concepts un-scanned at freeze time may add keys — that is STRICTENING),
      then keys may ONLY shrink (fixes) and counts may only fall. Probe-error
-     env noise is never frozen. 337 keys frozen
-     (337 appended by this freeze, 0 held as fixed/absent-this-run). */
+     env noise is never frozen. 337 keys frozen at birth; shrink history:
+     class 1 (d686a50f) retired 116 rb-localization title-vs-wall keys
+     -> 221; class 2 retires the 4 rb-planning s2 label∩label keys
+     (A badge vs the start cell g/h pair) -> 217. */
+
   "dhcp@1440:ar:s2:label-crosses-line:التهيئة الآلية للعناوين DHCP@599,232|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@540,288|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@540,288|path@462,272,493x237": 1,
@@ -640,8 +643,6 @@ const FL18_DESKTOP_RED_BIRTH = {  /* FROZEN from docs/evidence/FL18/law-red.txt 
   "rb-planning@1440:ar:s1:label-crosses-line:A@398,681|line@403,290,633x403": 1,
   "rb-planning@1440:ar:s1:label-crosses-line:B@1031,278|line@403,290,633x403": 1,
   "rb-planning@1440:ar:s1:label-crosses-line:تخطيط المسار@657,205|line@720,195,0x13": 1,
-  "rb-planning@1440:ar:s2:label-crosses-label:A@398,681|g ٠@394,672": 1,
-  "rb-planning@1440:ar:s2:label-crosses-label:A@398,681|h ١٨@389,691": 1,
   "rb-planning@1440:ar:s2:label-crosses-line:تخطيط المسار@657,205|line@720,195,0x13": 1,
   "rb-planning@1440:ar:s3:label-crosses-line:تخطيط المسار@657,205|line@720,195,0x13": 1,
   "rb-planning@1440:ar:s4:label-crosses-line:A@398,681|line@406,693,8x0": 1,
@@ -653,8 +654,6 @@ const FL18_DESKTOP_RED_BIRTH = {  /* FROZEN from docs/evidence/FL18/law-red.txt 
   "rb-planning@1440:en:s1:label-crosses-line:A@398,681|line@403,290,633x403": 1,
   "rb-planning@1440:en:s1:label-crosses-line:B@1031,278|line@403,290,633x403": 1,
   "rb-planning@1440:en:s1:label-crosses-line:Path Planning@648,205|line@720,195,0x13": 1,
-  "rb-planning@1440:en:s2:label-crosses-label:A@398,681|g 0@392,672": 1,
-  "rb-planning@1440:en:s2:label-crosses-label:A@398,681|h 18@386,691": 1,
   "rb-planning@1440:en:s2:label-crosses-line:Path Planning@648,205|line@720,195,0x13": 1,
   "rb-planning@1440:en:s3:label-crosses-line:Path Planning@648,205|line@720,195,0x13": 1,
   "rb-planning@1440:en:s4:label-crosses-line:A@398,681|line@406,693,8x0": 1,

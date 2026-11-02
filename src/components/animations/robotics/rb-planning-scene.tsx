@@ -168,8 +168,18 @@ function StepExpand({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: num
       {st.openCells.map((o, i) => (
         <CellRect key={`op${i}`} c={o.cell.c} r={o.cell.r} fill={AMBER} opacity={0.24} />
       ))}
-      {/* the g/h labels — ≤ 6, each inside its own cell (lane law) */}
-      {few.map((l, i) => {
+      {/* the g/h labels — ≤ 6, each inside its own cell (lane law).
+          The A/B badge cells are EXCLUDED (desktop only): the badge owns
+          that cell, and at the settled frame the start cell's `g 0 / h 18`
+          pair stacked under the A badge — both pairs crossed it (the s2
+          label∩label class @1440). The badge already carries the mark. */}
+      {few
+        .filter(
+          (l) =>
+            !(l.cell.c === START.c && l.cell.r === START.r) &&
+            !(l.cell.c === GOAL.c && l.cell.r === GOAL.r),
+        )
+        .map((l, i) => {
         const s = VIEW.toScreen(cellToWorld(l.cell.c, l.cell.r));
         return (
           <g key={`gh${i}`}>

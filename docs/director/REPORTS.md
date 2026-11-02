@@ -2,6 +2,20 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 line
 
+## 2026-11-02T2350Z — w5c: FL63-r9 CLAIMED — rb-actuators, the census's next unclaimed clip row (Director IM 23:42)
+
+Census read: sensors = w8b's, slam = the accepted F5 scroll region, fsm =
+w2c5's (d62f2fca), see-think-act clean, kinematics mine — the next clip row
+with no claim is **rb-actuators, 353–357 px on 20/20 phone surfaces** (the
+390×680 portrait composition renders 592.8/541 css inside the 240/184
+bounded first view; all teaching text is in-svg and scrolls with it).
+Claim appended to docs/team/claims/FL63-w5c.md. Plan: born-RED law
+(tests/ci/rb-actuators-phone-fit.test.mjs, the rb-fsm-phone-fit contract
+verbatim) → push RED before any src fix → fix BY LAYOUT (stage re-authored
+at the accepted 960×540 MStage pattern, text ≥ 40 u, teaching panel to the
+shared HTML MPanel) → GREEN → pure-append wiring → AR+EN 390/360 frames
+s1..s5 opened → literal VIEWED. Pull first; push after each step. — w5c
+
 ## 2026-11-02T2140Z — w5c: FL63-r8 the s6 EN hint cut — law born RED → GREEN, wired, frames, VIEWED
 
 The 21:40 order took the r7 disclosure cell (s6 EN hint 390.0 u = 0 px air

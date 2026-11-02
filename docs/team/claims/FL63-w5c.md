@@ -87,3 +87,44 @@ chunks (229/293) + 0 fonts → hydration 404s → two dead law runs; both cp
 steps re-run by hand before GREEN/frames — environment repair, not code.
 Typecheck 0; eslint 0 errors on touched files. Hooks skipped per the
 disclosed sandbox precedent (CI authoritative).
+
+## FL63-r9-w5c CLAIM (Director IM 23:42 Berlin, ORDERS 23:00 ACCEPT of d1fb9caf) — rb-actuators, the census's next unclaimed clip
+
+Census docs/evidence/D/FL63/census/CENSUS.md (tip a606ef3): rb-sensors is
+w8b's, rb-slam's rows are its ACCEPTED F5 scroll region, rb-fsm is w2c5's
+(law landed d62f2fca), rb-see-think-act is clean, rb-kinematics is my own
+lane — so the next clip row with NO claim is **rb-actuators: 353–357 px on
+20/20 phone surfaces** (AR+EN × 390×844/360×740 × s1..s5; svg h 592.8 css
+@390 / 541 @360 inside the bounded .dw-stage-frame 240/184 first view).
+0/20 below-fold HTML text (all teaching text is IN-SVG and scrolls WITH the
+390×680 portrait composition — the first view exiles the whole lesson).
+
+files: src/components/animations/robotics/rb-actuators-scene-mobile.tsx +
+rb-actuators-scene-mobile-parts.tsx (RE-AUTHORED at the accepted
+rb-fsm/rb-see-think-act phone pattern) · rb-actuators-scene.tsx (narrow
+branch only — desktop + loop untouched) · tests/ci/rb-actuators-phone-fit.test.mjs
+(NEW law, the rb-fsm-phone-fit contract verbatim: svg box ⊂ bounded frame at
+rest ∧ no rest overflow, AR+EN × 390+360 × steps 1..5, fail-closed, ACT_
+driver knobs) · docs/evidence/D/FL63-ACT/ · package.json (test:ci tail append
+only, wired once green) · this claim · REPORTS top.
+
+plan: c1 claim (this) → push. c2 law born RED unwired on the shipped
+composition (expect 20/20 red, clip 353–357 — the census reproduced) → push.
+c3 fix BY LAYOUT, never shrink: the stage svg re-authored at the shared
+MStage 960×540 viewBox (renders ≈ 338/310 css wide → ≈ 190/174 tall — the
+svg OWNS the first-view band at both widths), in-svg text re-authored
+≥ 40 u (≥ 12.9 px @360 — the 12 px floor held with margin; no scaled desktop
+drawing, L13), the teaching panel (hint/name/readout/sync note) moves to the
+shared HTML MPanel (docks into the narration card), DWG tag into the panel
+head (FCapHead pattern), sr-only h3 keeps the stage landmark; every label key
+of the labels tree reused (zero new strings — no new L4 glyphs, ar-latin
+census untouched); signals module stays the only angle source
+(rb-actuators-signals law untouched). GREEN → wire PURE APPEND at the
+test:ci tail → neighbour laws (d18-phone ratchet: the
+rb-actuators@360:text<12 9 rows must only shrink; rb-label-crossing
+rb-actuators slice: no NEW rows vs the frozen birth catalog — disclosed
+delta either way) → push. c4 frames s1..s5 × AR/EN × 390+360 on the fixed
+standalone build, all opened, literal VIEWED + MD5SUMS → push.
+Not mine: the other ten census clip rows (the shared 541-svg class —
+each scene owner's), rb-fsm frames owed by w2c5 (ORDERS 23:18), the
+line-63 tick.

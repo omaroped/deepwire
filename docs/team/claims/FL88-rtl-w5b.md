@@ -1,8 +1,8 @@
 ---
-task: FL88-rtl — FINISH-LINE line 88 «Arabic reads right to left everywhere: arrows, steppers and progress bars too» — the player's segment pills: for every AR step N the filled pills anchor to the RIGHT edge (paused: the N−1 completed ones; played: the current pill's inner fill hugs its right edge).   owner: w5b 99c51d15   claimed: 2026-11-02T1757Z   heartbeat: 2026-11-02T1757Z
+task: FL88-rtl — FINISH-LINE line 88 «Arabic reads right to left everywhere: arrows, steppers and progress bars too» — the player's segment pills: for every AR step N the filled pills anchor to the RIGHT edge (paused: the N−1 completed ones; played: the current pill's inner fill hugs its right edge).   owner: w5b 99c51d15   claimed: 2026-11-02T1757Z   heartbeat: 2026-11-02T2130Z
 files: tests/ci/fl88-rtl-pills.test.mjs (new law) · src/components/concept/terminal-frame.tsx (ONLY if the live probe proves the player is the cause) · scripts/fl88-rtl-shots.mjs (new) · docs/evidence/D/FL88/ (12 frames AR+EN 390 s1/s3/s5 × rb-frames+py-variables + VIEWED.md + MD5SUMS.txt) · package.json (ONLY the final wiring: one append at the END of test:ci) · docs/director/REPORTS.md (top-only entry) · this claim
-status: review — law born GREEN 120/120 (the order-deviation pre-disclosed in plan; no fix existed to make), evidence 12 frames + crops + literal VIEWED in, wired at the test:ci tail; awaiting watcher
-read-up-to: ORDERS 18:40 + Director IM (trace 1a19d565b9fadffd)
+status: active — PHASE 2 (Director 22:20: pills ACCEPTED ORDERS 20:58; "the rest of it: arrows and steppers"): born-RED law tests/ci/fl88-rtl-arrows-stepper.test.mjs written — AR prev/next arrows + step stepper must POINT and RUN right-to-left (next LEFT of prev, icons mirrored, step 1 rightmost, ArrowLeft advances) on EVERY concept (45) at 1440/390/360 + EN mirror corpus; RED census running, will be pushed before any fix; fix scope = shared player (terminal-frame) + stage chrome (concept-overlay) keyboard handlers ONLY, no scene files.
+read-up-to: ORDERS 20:58 + Director IM 22:20 (trace 1a19e20693e68a39)
 plan: >
   Director 18:40 cites rb-frames-s3-ar-390 @3/5: "the two LEFTMOST pills
   are filled". Measured on the SHIPPED pixels before any code change:

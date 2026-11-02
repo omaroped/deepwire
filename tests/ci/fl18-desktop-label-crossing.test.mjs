@@ -526,7 +526,10 @@ const FL18_DESKTOP_RED_BIRTH = {  /* FROZEN from docs/evidence/FL18/law-red.txt 
      env noise is never frozen. 337 keys frozen at birth; shrink history:
      class 1 (d686a50f) retired 116 rb-localization title-vs-wall keys
      -> 221; class 2 retires the 4 rb-planning s2 label∩label keys
-     (A badge vs the start cell g/h pair) -> 217. */
+     (A badge vs the start cell g/h pair) -> 217; the title∩hint class
+     (law born RED 70846940, fixed here) moves the rb-planning title Lbl
+     below the hint-chip band, which also clears the frame top-centre
+     crosshair tick and retires its 10 title-vs-tick keys -> 207. */
 
   "dhcp@1440:ar:s2:label-crosses-line:التهيئة الآلية للعناوين DHCP@599,232|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@540,288|path@462,223,459x334": 1,
@@ -694,26 +697,16 @@ const FL18_DESKTOP_RED_BIRTH = {  /* FROZEN from docs/evidence/FL18/law-red.txt 
   "rb-pid@1440:en:s2:label-crosses-line:the error gap@907,507|line@936,469,0x89": 1,
   "rb-planning@1440:ar:s1:label-crosses-line:A@398,681|line@403,290,633x403": 1,
   "rb-planning@1440:ar:s1:label-crosses-line:B@1031,278|line@403,290,633x403": 1,
-  "rb-planning@1440:ar:s1:label-crosses-line:تخطيط المسار@657,205|line@720,195,0x13": 1,
-  "rb-planning@1440:ar:s2:label-crosses-line:تخطيط المسار@657,205|line@720,195,0x13": 1,
-  "rb-planning@1440:ar:s3:label-crosses-line:تخطيط المسار@657,205|line@720,195,0x13": 1,
   "rb-planning@1440:ar:s4:label-crosses-line:A@398,681|line@406,693,8x0": 1,
   "rb-planning@1440:ar:s4:label-crosses-line:B@1031,278|polyline@403,290,633x403": 1,
-  "rb-planning@1440:ar:s4:label-crosses-line:تخطيط المسار@657,205|line@720,195,0x13": 1,
   "rb-planning@1440:ar:s5:label-crosses-line:A@398,681|polyline@403,290,633x403": 1,
   "rb-planning@1440:ar:s5:label-crosses-line:B@1031,278|polyline@403,290,633x403": 1,
-  "rb-planning@1440:ar:s5:label-crosses-line:تخطيط المسار@657,205|line@720,195,0x13": 1,
   "rb-planning@1440:en:s1:label-crosses-line:A@398,681|line@403,290,633x403": 1,
   "rb-planning@1440:en:s1:label-crosses-line:B@1031,278|line@403,290,633x403": 1,
-  "rb-planning@1440:en:s1:label-crosses-line:Path Planning@648,205|line@720,195,0x13": 1,
-  "rb-planning@1440:en:s2:label-crosses-line:Path Planning@648,205|line@720,195,0x13": 1,
-  "rb-planning@1440:en:s3:label-crosses-line:Path Planning@648,205|line@720,195,0x13": 1,
   "rb-planning@1440:en:s4:label-crosses-line:A@398,681|line@406,693,8x0": 1,
   "rb-planning@1440:en:s4:label-crosses-line:B@1031,278|polyline@403,290,633x403": 1,
-  "rb-planning@1440:en:s4:label-crosses-line:Path Planning@648,205|line@720,195,0x13": 1,
   "rb-planning@1440:en:s5:label-crosses-line:A@398,681|polyline@403,290,633x403": 1,
   "rb-planning@1440:en:s5:label-crosses-line:B@1031,278|polyline@403,290,633x403": 1,
-  "rb-planning@1440:en:s5:label-crosses-line:Path Planning@648,205|line@720,195,0x13": 1,
   "rb-safety@1440:ar:s2:label-crosses-line:تقترب يدك فيبطئ ثم يقف — زم…@589,719|line@781,723,31x53": 1,
   "rb-safety@1440:ar:s2:label-crosses-line:تقترب يدك فيبطئ ثم يقف — زم…@589,719|line@782,724,31x53": 1,
   "rb-safety@1440:ar:s4:label-crosses-label:DWG RBT-14 · SAFETY@206,748|توقف ٥٠ سم · ٣٠ سم@408,737": 1,

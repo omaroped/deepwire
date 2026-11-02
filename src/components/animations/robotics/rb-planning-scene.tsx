@@ -126,8 +126,16 @@ export function RbPlanningScene({ step, stepT = 0, labels }: GuidedSceneProps<Rb
   const hints = [L.s1Hint, L.s2Hint, L.s3Hint, L.s4Hint, L.s5Hint];
   return (
     <Scene title={L.title} dwg="DWG RBT-11 · PLANNING" accentVar={ACC}>
-      {/* the top band is the only label lane above the grid */}
-      <Lbl x={480} y={30} size={20} weight={700}>{L.title}</Lbl>
+      {/* the top band is the only label lane above the grid. The title
+          rides y=52 (NOT the old 30): CameraStage's pan/zoom hint chip
+          floats top-2 centred over this same frame (page band y 196..222
+          at 1440) and painted straight through the title at y=30 — the
+          title∩hint law (tests/ci/rb-planning-title-hint.test.mjs, born
+          RED 70846940) gates >= 4 px max-axis air; y=52 measures 7.7 px
+          clear of the chip and still clears the frame's top-centre
+          crosshair tick (scene y 6..18) by ~22 u, which retires the ten
+          rb-planning title-vs-tick keys from the FL18-desktop catalog. */}
+      <Lbl x={480} y={52} size={20} weight={700}>{L.title}</Lbl>
       <Lbl x={742} y={30} size={14} fill="var(--ink-2)">{hints[step] ?? L.s1Hint}</Lbl>
       {step === 0 ? <StepMap labels={L} /> : null}
       {step === 1 ? <StepExpand labels={L} stepT={stepT} /> : null}

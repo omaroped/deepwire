@@ -37,3 +37,4 @@ b2309f05733d91affc018486779699ef  d20-s4-pyv-s5-en-390.png
 e514b411fd2a0ad9dfe4132d2d9ecd3e  d20-s4-pyv-s5-tapped-en-390.png
 b8ed0b3bd6003d99b29ae5fa5e00c255  clips/d20-s4-take1-ar.webm
 50c39b7c13f336b53450f06a1788d157  clips/d20-s5-take1-ar.webm
+63e2cf0aa1a2654579ba6e0a8039478a  clips/d20-walkthrough-ar.webm

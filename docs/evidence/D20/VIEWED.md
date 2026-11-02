@@ -79,6 +79,21 @@
 > findings (the s5 instruction line sliced by the code panel; the ~2 s loader blip) stay
 > FLAGGED for the product owner — untouched here per orders (no code changed in this rev).
 
+> REV 10 (ORDERS 18:58 — the walkthrough cut): clips/d20-walkthrough-ar.webm — ONE AR
+> file assembled from the five ACCEPTED takes, no new shooting, no code change. ffmpeg
+> concat s1→s5 + fps=30 (CFR 30 as ordered) + libvpx VP8 800k realtime deadline
+> (default-deadline VP8 blew the sandbox time budget — disclosed), 390×844, no audio,
+> 166.80 s = 5004 frames @ 30.00 fps, md5 63e2cf0aa1a2654579ba6e0a8039478a (MD5SUMS
+> re-verified, all OK). Every cut point logged in "## The walkthrough cut" at the end
+> of this file. Watch method: frame-walk at 10 s spacing (18 frames, 0.5→166.5) +
+> ±1 s around all four joins + source-take boundary probes, on an intermediate h264
+> mp4 of the SAME filter graph, then the SHIPPED webm itself re-walked at 8 timestamps
+> (0.5/10.5/20.8/30.5/60.0/110.5/150.5/166.5) — identical content at every probe.
+> Disclosed and flagged, NOT fixed (no re-shoot, no code): the consent banner rides the
+> whole s1 segment (the accepted s1 take predates the banner-free seeding rule); short
+> white lead-in flashes at the file start and after each join (each take opens blank);
+> the two standing s5 findings stay flagged per orders.
+
 All four PNGs opened personally at full size BEFORE this file was written; every chrome
 string below is quoted from the pixels and cross-checked against the i18n catalog
 (src/lib/i18n/catalog/ar.ts · en.ts) — the ORDERS 22:30 rule: chrome is read from the
@@ -780,3 +795,75 @@ answered — matching q3 and ordering q4 untouched by the shot list).
   «5/5», «1x») — the pre-existing digit class, not this lane.
 - No consent banner on any frame or the clip (consent seeded pre-paint; guard 0 on
   every load).
+
+## The walkthrough cut (ORDERS 18:58) — one AR file from the five accepted takes
+
+File: `clips/d20-walkthrough-ar.webm` — 14,537,066 bytes, VP8, 390×844, CFR 30.00
+(5004 frames, 166.80 s), no audio. Built ONLY from the five accepted take clips
+(sha-checked in MD5SUMS): s1 home+search → s2 dns → s3 rb-see-think-act →
+s4 py-variables → s5 the py-variables quiz. No new capture, no code change; the
+order's only encode requirement (CFR -r 30) is met exactly. Codec note: the shot
+list's rig line said "VP9 WebM"; the accepted takes are VP8 (ffprobe) and the cut is
+VP8 @ 800 kbps, realtime deadline — the default deadline missed the order's time
+budget in this sandbox. Name/layout note: the shot list pre-dated the accepted
+evidence layout (it suggested docs/evidence/D/D20/walkthrough-390-ar.webm); the file
+lives beside the takes in docs/evidence/D20/clips/, the layout the Director accepted
+five scenes through.
+
+### Cut points (the order's "log every cut point")
+
+| # | Walkthrough timeline | Source take (duration) | Content at the join |
+|---|----------------------|------------------------|---------------------|
+| open | 0.000 | d20-s1-take1-ar.webm (20.32 s) | blank lead-in ≈0.0–0.9 s, then the home hero mid-fade |
+| join 1 | ≈20.32 | s1 → d20-s2-take1-ar.webm (38.68 s) | s1 ends whole on the search overlay (20.0 probed painted) |
+| join 2 | ≈59.00 | s2 → d20-s3-take1-ar.webm (50.68 s) | s2 ends whole on the paused 5/5 cache step (58.0 probed) |
+| join 3 | ≈109.68 | s3 → d20-s4-take1-ar.webm (22.24 s) | s3 ends whole on the 4/5 hertz table (108.7 probed) |
+| join 4 | ≈131.92 | s4 → d20-s5-take1-ar.webm (34.92 s) | s4 ends whole on the paused x+y=109 step (130.9 probed) |
+| end | 166.84 (container 166.80) | s5 close | home hero then the course grid — the accepted take's own closing |
+
+Joins sit at the cumulative source durations 20.32 / 59.00 / 109.68 / 131.92 s; the
+30-fps grid puts the first changed frame within 1/30 s of each. No cross-fade, no
+trim, no re-encode of picture content beyond the single CFR conform.
+
+### The watch (end to end, literal)
+
+- Tooling pass (intermediate h264 mp4, same filter graph): 18 frames at 10 s spacing
+  (0.5, 10.5 … 160.5, 166.5) + 8 frames ±1 s around the four joins + source probes
+  s1@1.0/2.0/3.0/5.0/20.0 and s2@0.1/19.9/20.2. Every frame opened at full size.
+- Shipped-file pass: the committed webm re-walked at 0.5/10.5/20.8/30.5/60.0/110.5/
+  150.5/166.5 — identical content at every probe (same graph, same sources).
+- What the timeline shows: s1 home hero («تقنية تُرى، لا تُقرأُ فحسب», «ابدأ التعلمَ ↓»,
+  terminal typing «نظام أسم النطاقات») then the search overlay typing «شبكات» with live
+  results; s2 the dns lesson reading view («نظام أسماء النطاقات DNS» / «دفتر عناوين
+  الإنترنت») and the DWG NET-02 stage steps 1/5→5/5 (example.com → 93.184.216.34, TTL
+  3600s); s3 «حلقة الإحساس والتفكير والعمل» and the DWG RBT-07 · SEE THINK ACT stage
+  (انظر·فكّر·تحرّك captions, obstacle moment, robot re-targets and drives, 5 Hz/50 Hz/
+  8 kHz table at 4/5); s4 «المتغيرات» (بايثون · 5 دقائق) and the DWG PY-01 · VARIABLES
+  stage (x = 5 · name = "DeepWire" rows, x = 4 / y = 105 / print(x + y) with x+y 109);
+  s5 the quiz (options radio list, the wrong pick tinted with its why-box, «في بايثون،
+  ماذا يحدث عند كتابة a = b؟», «تصحٍّ من الإجابة» chip) then the closing home ride.
+
+### Findings — flagged for the Director / product owner, NOT fixed here
+
+1. CONSENT BANNER RIDES THE s1 SEGMENT: visible in every probed s1 frame (source take
+   t=1.0/2.0/3.0/5.0; walkthrough 10.5, 19.3, and content up to join 1) — the bottom
+   bar «متابعة استخدامك فإن توافق على شروط الاستخدام وسياسة الخصوصية» with the «موافق»
+   button. Root cause: the accepted s1 take predates the banner-free seeding rule
+   (Director IM 08:40/09:17); the s1 STILLS were re-shot clean but the take was
+   accepted as-is, and this order forbids new shooting. s2–s5 segments: banner-free at
+   every probed frame (seeded takes). Fix = one banner-free s1 re-take + re-cut.
+2. WHITE FLASHES AT THE JOINS: the file opens blank ≈0.0–0.9 s (first paint ≈1 s) and
+   each accepted take carries its own blank lead-in, so each join shows a short white
+   flash: after join 1 painted by ≈21.0 (≤0.9 s), join 2 by 59.5 (≤0.5 s), join 3 by
+   110.2 (≤0.5 s), join 4 by 132.9 (≈0.5–0.9 s). Tails run content up to every join.
+   Fix = per-take lead-in trims — not ordered, not done (it would alter the accepted
+   takes' timeline).
+3. THE s5 CLOSE RIDES HOME: the last ≈6 s (≈160.8→166.8) show the home hero and the
+   course grid cards — the accepted take's own closing arc (shot list S5: "final frame
+   returns to the courses" ✓). Logged so the tail is not mistaken for a splice error.
+4. The two STANDING s5 findings remain flagged for the product owner, untouched per
+   orders: (a) the s5 instruction's second line sliced by the code panel's top edge;
+   (b) the ~2 s «جارٍ تجهيز الدرس…» loader blip.
+5. Numbers re-verified at this HEAD for RELEASE-NOTES-AR.md (same commit): 45 concepts
+   (courses/ tree, 15/15/15) and 218 quiz questions (ALL_QUIZ_BANKS, 45 banks) — both
+   match the notes' claims.

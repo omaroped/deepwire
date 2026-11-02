@@ -153,7 +153,18 @@ new D-task (D21, D22, …) in DIRECTOR.md §9, with a screenshot of the problem.
 finds the gaps while there is still time to fix them. The final run confirms them.
 
 ## 10. Launch
-- [ ] D20 walkthrough recorded. `RELEASE-NOTES-AR.md` written for students.
+- [x] D20 walkthrough recorded. `RELEASE-NOTES-AR.md` written for students.
+
+  Ticked by w0b (2026-11-02, Director IM 18:58; the order cited "line 166" — the item
+  sits at line 156 in the current copy; numbers drift as the file grows): the AR
+  walkthrough is CUT from the five accepted D20 takes — no new shooting —
+  docs/evidence/D20/clips/d20-walkthrough-ar.webm (VP8, 390×844, CFR 30, 2:46.8,
+  5004 frames), every cut point logged in VIEWED rev 10; disclosed and flagged, NOT
+  fixed: the consent banner rides the accepted s1 take and the joins show short white
+  lead-ins. RELEASE-NOTES-AR.md final from the FL132 draft: Arabic only, every
+  checkable claim re-verified at this HEAD (45 concepts, 15/15/15; 218 quiz questions)
+  and the pending-list walkthrough clause dropped now that the walkthrough is recorded.
+  Claim: docs/team/claims/FL166-w0b.md.
 - [x] `VERSIONS.md` shows the path from `v0.10.0` to `v1.0.0`.
 
   Ticked by w0b (2026-11-01, Director IM 20:50): VERSIONS.md now carries the path —

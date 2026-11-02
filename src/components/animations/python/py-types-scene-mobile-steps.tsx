@@ -64,7 +64,9 @@ const wrapLines = (s: string): string[] => {
 
 function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? [32, 54] : [42];
+  /* ORDERS 20:58 title-card air: the lane lifts so line 2 clears the
+     code band (y 64) by >= 4 px — was [32, 54] */
+  const ys = lines.length >= 2 ? [24, 46] : [36];
   return (
     <>
       {lines.map((ln, i) => (

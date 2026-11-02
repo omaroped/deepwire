@@ -41,7 +41,9 @@ const wrapLines = (s: string): string[] => {
 
 function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 3);
-  const ys = lines.length >= 3 ? [54, 76, 98] : lines.length === 2 ? [58, 80] : [62];
+  /* ORDERS 20:58 title-card air: the 3-line lane lifts so line 3 clears
+     the code surface (y 106/118) by >= 4 px — was [54, 76, 98] */
+  const ys = lines.length >= 3 ? [50, 70, 90] : lines.length === 2 ? [58, 80] : [62];
   return <>{lines.map((ln, i) => <Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>)}</>;
 }
 

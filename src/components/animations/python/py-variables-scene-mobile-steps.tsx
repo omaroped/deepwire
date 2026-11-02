@@ -68,7 +68,10 @@ const wrapLines = (s: string): string[] => {
 
 function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? [24, 44] : [34];
+  /* ORDERS 20:58 title-card air: the lane lifts so line 2 clears the
+     code panel (y 48/50) by >= 4 px — was [24, 44] (the panel painted
+     over the hint's lower half, the law's born-RED rows) */
+  const ys = lines.length >= 2 ? [16, 36] : [26];
   return (
     <>
       {lines.map((ln, i) => (
@@ -310,13 +313,15 @@ export function StepTry({ labels: L }: { labels: PyVariablesLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.tryHint} />
       {/* D15-line: the sandbox program runs (x/y track the steppers LIVE);
-          the boxes retire into the live table — the readout IS the table */}
-      <PyCodePanel x={16} y={48} w={218} lineNumbers={false} size={16} active={2} lines={[
+          the boxes retire into the live table — the readout IS the table;
+          y 48 -> 50 (the 20:58 title-card air: the lifted hint lane must
+          clear the panel by >= 4 px) */}
+      <PyCodePanel x={16} y={50} w={218} lineNumbers={false} size={16} active={2} lines={[
         [["x", VIOLET], [" = ", INK2], [String(val), AMBER]],
         [["y", VIOLET], [" = ", INK2], [String(other), AMBER]],
         [["print", CYAN], ["(x + y)", "var(--stage-ink)"]],
       ]} />
-      <PyVarsTable x={246} y={48} w={128} rowH={20} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={246} y={50} w={128} rowH={20} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "x", value: String(val) }, { name: "y", value: String(other) }]} />
       {/* steppers with whileTap press feedback (r=24 → 48 u ≈ 44 px).
           FL63 line 77: in AR the row is the exact MIRROR of EN — each

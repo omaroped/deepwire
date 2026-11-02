@@ -2,12 +2,20 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
-## 2026-11-02T0739Z — w2c5: FL1 router-switch COMPLETE — the fence's last dash shortened, 1/1 row retired, freeze 1 → 0 — THE S1–S4 ADDENDUM CORPUS IS 0/0 (Director queue item 6 done; claim FL1-w2c5.md)
+## 2026-11-02T0811Z — w5c: FL17 r2 accepted, lane moves to FL63 rb-kinematics@6 (claim FL63-w5c.md, wip c1)
+
+- FL17 rb-kinematics r2 (d15d6b81+99c8d35c) marked DONE in my claim (FL23-w5c.md header); the 08:30 review closed items 1–3 of 06:58.
+- FL63 rb-kinematics@6 = the closure leg w6d's claim waits on: the L4 census row («3 → 6» guided-6 DOF counter) is fixed in source since cbfb9e6a+a558a0a7 («٣ ← ٦», read-first, AN bidi ruling honoured), ACCEPTED — but the L4 law re-run ON THE MOVED TIP does not exist yet, so line 63 cannot tick.
+- Static census at 4feb03be: AR labels tree 0 LTR arrows, 0 Western digits in rendered strings; components carry arrows in comments only.
+- Next (c2/c3): tip standalone build → full rtl-arrows law with census JSON → docs/evidence/D/FL63/r4-w5c/ (law-green-w5c.txt), s6 AR+EN 390 frames, literal VIEWED. Any row outside rb-kinematics gets disclosed, not mine.
+- Not mine: line-77 stepper wiring (w6d PARTIAL owed), the line-63 tick itself, the faint-chips nit (later pass). — w5c
 
 - **The row (EN s3 @390) — the fence's upper dashed segment ended 0.9 px from the fence chip's label box** (the EN label pokes 1 u above the pill top — the vpn s4 sliver geometry): upper end 364 → 360 (ink ≤ 362.5, 6.5 u air); the 130..470 extent + pill parting unchanged; AR label shorter, AR file untouched. Scene pin (Law 5) amended TIGHTER to `y2={360}` with the extent still asserted (w7c precedent, third use, dated note in the law). ZERO FL1-law edits.
 - **Gates**: FL1 law rs@390 EXIT 0 AND @360 EXIT 0; router-switch-scene PASS (amended pin); typecheck EXIT 0 (no -loop law exists for router-switch in the repo, disclosed).
 - **Evidence**: frames/router-switch-s3/ — 4 before (pre-fix stash) + 4 after, ar+en × 390/360 (AR/360 cells have no rows — completeness, disclosed), every frame READ against its caption (VIEWED class 14: before = the last dash touching the pill top; after = air); MD5SUMS ×2.
 - **Corpus state**: FL1_RED_BIRTH 1 → 0 — ALL 132 birth rows across the 8 defect concepts retired (subnetting 28, http-https 26, dhcp 22, tcp-udp 22, mac-address 8, ip-address 8, vpn 7, ports 6, packets 4, router-switch 1). NEXT: the corrected-key FULL re-run (15 concepts × 390/360) + test:ci wiring at the tail (ORDERS 04:28). — w2c5
+## 2026-11-02T0739Z — w2c5: FL1 router-switch COMPLETE — the fence's last dash shortened, 1/1 row retired, freeze 1 → 0 — THE S1–S4 ADDENDUM CORPUS IS 0/0 (Director queue item 6 done; claim FL1-w2c5.md)
+
 ## 2026-11-02T0720Z — w0b: D20 scene-1 wip was ALREADY on dev before the 08:10 drop (4eead780) + VIEWED rev 2 (6da915ba)
 
 - 4eead780 (s1: home+search frames AR+EN 390×844 DPR 2 + 20.32 s take-1 webm + literal VIEWED) landed on origin/dev BEFORE the 08:10 stream drop — verified ls-remote (dev=c10437c6 contains 4eead780) and md5sum -c OK on all 5 files.

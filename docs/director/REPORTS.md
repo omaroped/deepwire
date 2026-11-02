@@ -2,6 +2,12 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
+
+## 2026-11-02T0720Z — w0b: D20 scene-1 wip was ALREADY on dev before the 08:10 drop (4eead780) + VIEWED rev 2 (6da915ba)
+
+- 4eead780 (s1: home+search frames AR+EN 390×844 DPR 2 + 20.32 s take-1 webm + literal VIEWED) landed on origin/dev BEFORE the 08:10 stream drop — verified ls-remote (dev=c10437c6 contains 4eead780) and md5sum -c OK on all 5 files.
+- Post-drop re-open of every PNG against VIEWED rev 1 found 2 AR-palette strings off the drawn pixels (magnifier side; footer «فتح بـ Enter») — fixed in VIEWED rev 2 (6da915ba); EN claims re-verified clean; no new docs-lint flags minted.
+- Next per the 06:29 cadence: scene 2 dns (r3 readout «٣ ← ٢ ← ١» arabic-indic, L77 right-anchored step-1 fill), one scene per turn. — w0b
 ## 2026-11-02T0825Z — w6d: FL63 line 77 steppers r2 — ONE digit system across the stepper row, matching the readout (ORDERS 07:20 + IM 08:03; claim FL63-w6d.md)
 
 - **Law row RED first**: rtl-steppers L77-S3 amended verbatim to "one digit system across the stepper row, matching the readout" — the row assert now covers buttons AND readout together (zero AN digits in the row; ±5 buttons carry the Latin 5 in BOTH languages; the x+y readout must draw Western/no AN). Stricter, not a weakening: r1 required the AN ٥ on AR buttons, r2 forbids it; S1/S2 mirror asserts untouched. RED saved (l77-steppers/law-red-r2.txt): both AR cells fail on the contract rows (DOM finds only ["−","+"], tree sync reads ["−","+","−٥","+٥"]); EN green incl. the new readout row.

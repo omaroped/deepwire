@@ -26,3 +26,5 @@ caad9a44cda42c6691955bc339ea0385  py-variables/r2/py-variables-s1-en-390-panel-f
 b0e167a33484a3b0f3079b7869320e62  py-variables/r2/py-variables-s5-ar-390-panel-fl27-r2.png
 b8c39e72917457e518bfaebb910a46e8  py-variables/r2/py-variables-s5-en-390-panel-fl27-r2.png
 756de7cc9aa98ba855c879a7785c7a2f  law-after-py-variables.txt
+ff625e2ee2afab79b6a46c34a9fe84ae  py-types/py-types-s3-ar-390-panel-fl27-r3.png
+051a84a911e650c624e78727dc80e2b2  py-types/py-types-s3-en-390-panel-fl27-r3.png

@@ -88,31 +88,77 @@ export function MStepChain({ labels: L }: { labels: DNSLabels }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        {/* the resolver hub: browser asks, resolver works for you */}
-        <Device x={150} y={116} kind="laptop" color={NET} scale={2.2} keyGlyph />
-        <Wire d="M 270 116 C 350 116 420 116 460 116" color="var(--ink-3)" width={2.6} flow flowSpeed={4} glowClass="dw-glow-networking" />
-        <Device x={570} y={116} kind="server" color={CYAN} scale={2.2} />
-        <Lbl x={150} y={222} size={38} weight={700} fill="var(--ink)">
-          {L.browser}
-        </Lbl>
-        <Lbl x={570} y={222} size={38} weight={700} fill="var(--ink)">
-          {L.resolver}
-        </Lbl>
-        {/* the recursion: the resolver walks the chain for you */}
+        {/* D20 phone fit (w6d, ORDERS IM 10:32): the stage line-up is
+            re-tiered so the chain readout AND all THREE question rows fit
+            the 390 stage band — the D20 frames (b47b423a) showed row 3
+            (EN also row 2) cut by the stage card's bottom edge, and the
+            shot-list's «٣ ← ٢ ← ١» readout drawn on NO 390 frame (the
+            panel row docks below the narration card's visible band).
+            Tiers: readout y=30 → hub y=132 (scale 2.2→1.8, the s4/s5
+            pattern) → labels y=204 → rows y=236 pitch 62 band 56 (the
+            dns-scene law's band pin moves 70→56 with the ordered fit;
+            the 840 u span + number-column pins unchanged); the recursion
+            label + its outward arrow move to the top-right (x 780, y 84)
+            clear of the readout's x-run (128..592). */}
+        {/* the chain readout drawn ON THE STAGE (the D20 shot-list S2
+            acceptance line). Visual order: AR ٣ ← ٢ ← ١ — ١ RIGHTMOST,
+            the RTL reading start, arrows pointing the reading direction
+            (the r2-pinned bidi convention, questionsValue); EN 1 → 2 → 3
+            leftmost-first. Digits ride the qNum boundary (code points);
+            the arrows are PATHS so no text glyph rides the L4 census. */}
+        <g data-dw-dns-readout="">
+          {/* slot digits are lang-dependent: AR lays ٣ ٢ ١ (١ rightmost),
+              EN lays 1 2 3 (1 leftmost) — the same three chain nodes in
+              each locale's reading order */}
+          <text x={140} y={30} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+            {qNum(L.lang === "ar" ? 3 : 1, L.lang)}
+          </text>
+          <text x={360} y={30} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+            {qNum(2, L.lang)}
+          </text>
+          <text x={580} y={30} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+            {qNum(L.lang === "ar" ? 1 : 3, L.lang)}
+          </text>
+          {(L.lang === "ar" ? [
+            <path key="a1" d="M 288 30 L 226 30" fill="none" stroke={CYAN} strokeWidth={2.6} strokeLinecap="round" />,
+            <path key="a2" d="M 232 22 L 220 30 L 232 38" fill="none" stroke={CYAN} strokeWidth={2.6} strokeLinecap="round" />,
+            <path key="a3" d="M 508 30 L 446 30" fill="none" stroke={CYAN} strokeWidth={2.6} strokeLinecap="round" />,
+            <path key="a4" d="M 452 22 L 440 30 L 452 38" fill="none" stroke={CYAN} strokeWidth={2.6} strokeLinecap="round" />,
+          ] : [
+            <path key="a1" d="M 212 30 L 274 30" fill="none" stroke={CYAN} strokeWidth={2.6} strokeLinecap="round" />,
+            <path key="a2" d="M 268 22 L 280 30 L 268 38" fill="none" stroke={CYAN} strokeWidth={2.6} strokeLinecap="round" />,
+            <path key="a3" d="M 432 30 L 494 30" fill="none" stroke={CYAN} strokeWidth={2.6} strokeLinecap="round" />,
+            <path key="a4" d="M 488 22 L 500 30 L 488 38" fill="none" stroke={CYAN} strokeWidth={2.6} strokeLinecap="round" />,
+          ])}
+        </g>
+        {/* the recursion: the resolver walks the chain for you — label
+            rides under its outward arrow, right of the readout's x-run */}
         <path d="M 640 58 C 700 26 760 18 834 24" fill="none" stroke={VIOLET} strokeWidth={2.6} strokeDasharray="7 7" />
         <path d="M 820 16 L 836 24 L 820 34" fill="none" stroke={VIOLET} strokeWidth={2.6} strokeLinecap="round" />
-        <MixedLbl x={480} y={30} size={38} fill={VIOLET} text={L.recursion} />
-        {/* the three questions, one row each */}
+        <MixedLbl x={780} y={84} size={38} fill={VIOLET} text={L.recursion} />
+        {/* the resolver hub: browser asks, resolver works for you */}
+        <Device x={150} y={132} kind="laptop" color={NET} scale={1.8} keyGlyph />
+        <Wire d="M 270 132 C 350 132 420 132 460 132" color="var(--ink-3)" width={2.6} flow flowSpeed={4} glowClass="dw-glow-networking" />
+        <Device x={570} y={132} kind="server" color={CYAN} scale={1.8} />
+        <Lbl x={150} y={204} size={38} weight={700} fill="var(--ink)">
+          {L.browser}
+        </Lbl>
+        <Lbl x={570} y={204} size={38} weight={700} fill="var(--ink)">
+          {L.resolver}
+        </Lbl>
+        {/* the three questions, one row each (data-dw-dns-row: the
+            dns-phone-fit law's probe surface — inert markers) */}
         {qs.map((q, i) => {
-          const y = 300 + i * 80;
+          const y = 236 + i * 62;
           return (
             <motion.g
               key={i}
+              data-dw-dns-row={i + 1}
               initial={{ opacity: 0, y: -14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 + i * 0.14, ...EASE }}
             >
-              <rect x={60} y={y} width={840} height={70} rx={14} fill={`color-mix(in srgb, ${CYAN} 8%, var(--card))`} stroke={CYAN} strokeWidth={2.2} />
+              <rect x={60} y={y} width={840} height={56} rx={14} fill={`color-mix(in srgb, ${CYAN} 8%, var(--card))`} stroke={CYAN} strokeWidth={2.2} />
               {/* the numbered badge circles are GONE (the w4 0310Z finding
                   3: Dot@115,{335,415,495} sat 55×55 u ON these row rects —
                   the mac-address s1 row-bullet class, removed there in the
@@ -141,23 +187,30 @@ export function MStepRoot({ labels: L }: { labels: DNSLabels }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        {/* the chain, top → bottom: resolver → root → .com */}
-        <Device x={200} y={100} kind="server" color={CYAN} scale={1.6} />
-        <Lbl x={560} y={100} size={38} weight={700} fill="var(--ink)">
+        {/* the chain, top → bottom: resolver → root → .com — D20 phone
+            fit (w6d): the chain compresses (100→68, 300→224, 490→388) so
+            the referral target node fits the 390 stage band — the D20
+            frames cut it at the stage card's bottom edge */}
+        <Device x={200} y={68} kind="server" color={CYAN} scale={1.6} />
+        <Lbl x={560} y={68} size={38} weight={700} fill="var(--ink)">
           {L.resolver}
         </Lbl>
-        <Wire d="M 200 152 C 200 190 200 214 200 246" color={AMBER} width={2.6} flow flowSpeed={5} glowClass="dw-glow-amber" />
-        <Device x={200} y={300} kind="server" color={AMBER} scale={1.6} />
-        <Lbl x={560} y={300} size={38} weight={700} fill="var(--ink)">
+        <Wire d="M 200 106 C 200 136 200 160 200 186" color={AMBER} width={2.6} flow flowSpeed={5} glowClass="dw-glow-amber" />
+        <Device x={200} y={224} kind="server" color={AMBER} scale={1.6} />
+        <Lbl x={560} y={224} size={38} weight={700} fill="var(--ink)">
           {L.root}
         </Lbl>
-        <Chip x={830} y={300} label=".com ?" color={AMBER} fontSize={38} h={56} w={200} />
+        <Chip x={830} y={224} label=".com ?" color={AMBER} fontSize={38} h={56} w={200} />
         {/* the referral: root never answers — it points */}
-        <path d="M 200 352 L 200 442" fill="none" stroke={VIOLET} strokeWidth={2.6} strokeDasharray="7 7" />
-        <path d="M 192 428 L 200 444 L 208 428" fill="none" stroke={VIOLET} strokeWidth={2.6} strokeLinecap="round" />
-        <MixedLbl x={560} y={398} size={38} fill={VIOLET} text={L.referral} />
-        <Device x={200} y={490} kind="server" color={VIOLET} scale={1.6} />
-        <MixedLbl x={560} y={490} size={38} weight={700} fill="var(--ink)" text={L.tld} />
+        <path d="M 200 262 L 200 340" fill="none" stroke={VIOLET} strokeWidth={2.6} strokeDasharray="7 7" />
+        <path d="M 192 328 L 200 344 L 208 328" fill="none" stroke={VIOLET} strokeWidth={2.6} strokeLinecap="round" />
+        <MixedLbl x={560} y={304} size={38} fill={VIOLET} text={L.referral} />
+        {/* data-dw-dns-tld: the referral's target node — the dns-phone-fit
+            law's probe surface (inert marker) */}
+        <g data-dw-dns-tld="">
+          <Device x={200} y={388} kind="server" color={VIOLET} scale={1.6} />
+          <MixedLbl x={560} y={388} size={38} weight={700} fill="var(--ink)" text={L.tld} />
+        </g>
       </MStage>
       <MPanel>
         <MHint text={L.rootNoteText} />

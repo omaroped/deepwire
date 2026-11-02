@@ -1,0 +1,12 @@
+# dns-phone-fit red — 2026-11-02T14:36:59.664Z
+locales: ar+en vps: 390/360 steps: 2/3
+failures: 9
+ar-390x844-s2: row 3 bottom 442.8 crosses band 424
+ar-390x844-s2: the stage readout is missing
+ar-390x844-s3: tld bottom 442.2 crosses band 424
+ar-360x740-s2: the stage readout is missing
+en-390x844-s2: row 2 bottom 429.4 crosses band 424
+en-390x844-s2: row 3 bottom 457.6 crosses band 424
+en-390x844-s2: the stage readout is missing
+en-390x844-s3: tld bottom 457 crosses band 424
+en-360x740-s2: the stage readout is missing

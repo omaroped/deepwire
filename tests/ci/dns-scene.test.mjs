@@ -173,7 +173,12 @@ ok("the name step keeps the why prose", STEPS.includes("L.whyText") && STEPS.inc
   if (rows && nums) {
     const rw = Number(rows[1]), rh = Number(rows[2]);
     const nx = Number(nums[1]);
-    ok(`s2: the row bands keep their 840 u span (the questions' seat)`, rw === 840 && rh === 70);
+    /* D20 phone fit (w6d, ORDERS IM 10:32): the band moves 70→56 — the
+       ordered fit (all three rows + the stage readout inside the 390
+       stage band) re-pitches the rows; the 840 u span and the number
+       column pins are UNCHANGED. Not a weakening: the band is an
+       authored value, the span/number/label asserts all hold. */
+    ok(`s2: the row bands keep their 840 u span (the questions' seat)`, rw === 840 && rh === 56);
     ok(`s2: the number column sits inside the row band (x ${nx} in 60..${60 + rw})`, nx > 60 && nx < 60 + rw);
   }
   ok("s2: the sequence row renders the labels-tree readout", S2.includes("value={L.questionsValue}"));

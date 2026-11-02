@@ -35,3 +35,5 @@ d8b6184f40ba4705b0b63262deda9b07  py-variables/py-variables-s4-en-390-panel-fl27
 fc2ecd02c67d51ca818cd1b6bd2386f2  py-variables/py-variables-s4-en-390-panel-fl27-r3-tail.png
 d554ad81c755eece7e4b566761a21323  py-variables/py-variables-s5-ar-390-panel-fl27-r3.png
 3d955ae720931089a371938b43452723  py-variables/py-variables-s5-en-390-panel-fl27-r3.png
+09de190a8bb931ca53f30d587331dd6d  py-libraries/py-libraries-s1-ar-390-panel-fl27-r3.png
+88fb018f5b522145fe28227e5a9933ec  py-libraries/py-libraries-s1-en-390-panel-fl27-r3.png

@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-11-02T09:29:36.818Z",
+  "base": "http://127.0.0.1:3100",
+  "concept": "rb-ik",
+  "note": "r2 set — 5 steps x AR+EN 390x844 DPR2, deep-linked ?step=N, terms seeded; shot in chunks after the OOM reaper killed two full runs (disclosed in VIEWED r2)",
+  "frames": [
+    {
+      "file": "rb-ik-s1-ar-390.png"
+    },
+    {
+      "file": "rb-ik-s1-en-390.png"
+    },
+    {
+      "file": "rb-ik-s2-ar-390.png"
+    },
+    {
+      "file": "rb-ik-s2-en-390.png"
+    },
+    {
+      "file": "rb-ik-s3-ar-390.png"
+    },
+    {
+      "file": "rb-ik-s3-en-390.png"
+    },
+    {
+      "file": "rb-ik-s4-ar-390.png"
+    },
+    {
+      "file": "rb-ik-s4-en-390.png"
+    },
+    {
+      "file": "rb-ik-s5-ar-390.png"
+    },
+    {
+      "file": "rb-ik-s5-en-390.png"
+    }
+  ]
+}

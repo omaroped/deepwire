@@ -25,7 +25,7 @@ import { fk2Points, solveIK2, type IkBranch, type IkSolution, type WorldPt } fro
 import {
   ACC, AMBER, CYAN, DANGER, GREEN, INK3, VIOLET,
   ARM, BASE, GEO, GEO_TGT, N, TRACK, TRACKED, P0, P1, P2, P3, P4, P5, P6,
-  Annulus, Arm2, Readout, TargetHandle, deg, fallbackPose, fmtM, num, outwardNormal, plotPath,
+  Annulus, Arm2, Readout, TargetHandle, deg, fallbackPose, fmtM, num, plotPath,
 } from "./rb-ik-scene-parts";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -45,7 +45,9 @@ function mTriangleView(elbow: WorldPt, tgt: WorldPt) {
   const ys = [BASE.y, elbow.y, tgt.y];
   const minX = Math.min(...xs) - M.l, maxX = Math.max(...xs) + M.r;
   const minY = Math.min(...ys) - M.b, maxY = Math.max(...ys) + M.t;
-  const X0 = 16, X1 = 374, Y0 = 100, Y1 = 428;
+  /* 09:3x recompose: the s2 view fits y 62..196 — the law strip below
+     ends at 268, inside the ~275-u first-view fold (d18 scroller band) */
+  const X0 = 16, X1 = 374, Y0 = 62, Y1 = 180;
   const sc = Math.min((X1 - X0) / (maxX - minX), (Y1 - Y0) / (maxY - minY));
   return {
     sc,
@@ -53,19 +55,6 @@ function mTriangleView(elbow: WorldPt, tgt: WorldPt) {
     oy: (Y0 + Y1) / 2 + ((minY + maxY) / 2) * sc,
   };
 }
-/* the s2 label anchors: midpoints of the two links pushed out along their
-   normals (the same law as the desktop step) — 0.1 m: at 16 u the labels
-   grew and their tails grazed the link capsules at 0.075 */
-function mLabelPoints(elbow: WorldPt, tgt: WorldPt, sc: number, ox: number, oy: number) {
-  const n1 = outwardNormal(BASE, elbow, tgt);
-  const n2 = outwardNormal(elbow, tgt, BASE);
-  const p = (w: WorldPt) => ({ x: ox + w.x * sc, y: oy - w.y * sc });
-  return {
-    l1: p({ x: (BASE.x + elbow.x) / 2 + n1.x * 0.1, y: (BASE.y + elbow.y) / 2 + n1.y * 0.1 }),
-    l2: p({ x: (elbow.x + tgt.x) / 2 + n2.x * 0.1, y: (elbow.y + tgt.y) / 2 + n2.y * 0.1 }),
-  };
-}
-
 /* the hint: split at «: »/« — » then a 42-char greedy wrap — at 16 u
    a line is ≈345 px; three lines end at 95.2, clear of the ring (100) */
 const wrapLines = (s: string): string[] => {
@@ -142,51 +131,46 @@ export function MStepProblem({ labels: L }: { labels: RbIkLabels }) {
   );
 }
 
-/* ---------- s2 — the geometry ---------- */
+/* ---------- s2 — the geometry (09:3x recompose, Director 09:18 order:
+   the stacked law panel sat at svg y 446..636 — below the ~275-u
+   first-view fold of the dw-stage-frame scroller (the d18 portrait
+   pattern); the scene-owner debt is paid here: triangle + d mark +
+   the three law lines author INSIDE y 0..272, nothing §5-critical
+   left to scroll. Full substitutions stay in the narration.) ---------- */
 export function MStepGeometry({ labels: L }: { labels: RbIkLabels }) {
   const st = solveIK2(BASE, GEO_TGT, ARM);
   const up = st.solutions.find((s) => s.branch === 1)!;
   const { elbow } = fk2Points(BASE, up, ARM);
   const v = mTriangleView(elbow, GEO_TGT);
-  const lbl = mLabelPoints(elbow, GEO_TGT, v.sc, v.ox, v.oy);
   const b = { x: v.ox, y: v.oy };
-  const e = { x: v.ox + elbow.x * v.sc, y: v.oy - elbow.y * v.sc };
   const t = { x: v.ox + GEO_TGT.x * v.sc, y: v.oy - GEO_TGT.y * v.sc };
   const rArc = 0.09 * v.sc;
+  /* the three law lines, ONE 16-u row each, lighting up in sequence */
   const law = [
-    `cos γ = (${ARM.l1}² + ${ARM.l2}² − ${GEO.d.toFixed(2)}²) / (2·${ARM.l1}·${ARM.l2}) = ${GEO.cosG.toFixed(2)}`,
+    `cos γ = (l1²+l2²−d²)/(2·l1·l2) = ${GEO.cosG.toFixed(2)}`,
     `γ = acos(${GEO.cosG.toFixed(2)}) = ${GEO.gam.toFixed(1)}°`,
-    `θ2 = −(180° − γ) = ${(-GEO.th2).toFixed(1).replace("-", "−")}° (${L.branchNote})`,
+    `θ2 = −(180° − γ) = ${(-GEO.th2).toFixed(1).replace("-", "−")}°`,
   ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s2Hint} lang={L.lang} />
+      <Lbl x={195} y={46} size={16} fill="var(--ink-2)">{L.s2HintShort}</Lbl>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.5 }}>
         <line x1={b.x} y1={b.y} x2={t.x} y2={t.y} stroke={AMBER} strokeWidth={1.8} strokeDasharray="6 6" />
         <DimLine x1={b.x} y1={b.y + 16} x2={t.x} y2={t.y + 16} color={AMBER} />
-        <Lbl x={(b.x + t.x) / 2} y={b.y + 34} size={16} weight={700} fill={AMBER}>{`\u2066d = ${fmtM(GEO.d, L.lang, L.unitM)}\u2069`}</Lbl>
-        <Lbl x={lbl.l1.x} y={lbl.l1.y} size={16} weight={700} fill={CYAN}>{`\u2066l1 = ${fmtM(ARM.l1, L.lang, L.unitM)}\u2069`}</Lbl>
-        <Lbl x={lbl.l2.x} y={lbl.l2.y} size={16} weight={700} fill={GREEN}>{`\u2066l2 = ${fmtM(ARM.l2, L.lang, L.unitM)}\u2069`}</Lbl>
+        <Lbl x={t.x + 6} y={b.y + 26} size={16} weight={700} anchor="start" fill={AMBER}>{`⁦d = ${fmtM(GEO.d, L.lang, L.unitM)}⁩`}</Lbl>
+        <Lbl x={b.x - 12} y={b.y - 40} size={16} weight={700} anchor="end" fill={CYAN}>{`⁦l1 = ${fmtM(ARM.l1, L.lang, L.unitM)}⁩`}</Lbl>
+        <Lbl x={t.x + 14} y={t.y - 30} size={16} weight={700} anchor="start" fill={GREEN}>{`⁦l2 = ${fmtM(ARM.l2, L.lang, L.unitM)}⁩`}</Lbl>
         <path d={`M ${b.x + rArc} ${b.y} A ${rArc} ${rArc} 0 0 0 ${b.x + rArc * Math.cos(up.a1)} ${b.y - rArc * Math.sin(up.a1)}`} fill="none" stroke={CYAN} strokeWidth={1.8} />
-        <Lbl x={b.x + (rArc + 26) * Math.cos(up.a1 / 2)} y={b.y - (rArc + 26) * Math.sin(up.a1 / 2)} size={16} fill={CYAN}>{`\u2066θ1 = ${num(`${GEO.th1.toFixed(1)}°`, L.lang)}\u2069`}</Lbl>
+        <Lbl x={b.x - 6} y={b.y + 26} size={16} anchor="end" fill={CYAN}>{`⁦θ1 = ${num(`${GEO.th1.toFixed(1)}°`, L.lang)}⁩`}</Lbl>
         <Arm2 pose={up} color={ACC} oy={v.oy} sc={v.sc} ox={v.ox} />
         <circle cx={t.x} cy={t.y} r={6} fill={AMBER} className="dw-glow-robotics" />
         <Check x={t.x + 30} y={t.y - 8} size={16} color={GREEN} />
       </motion.g>
-      <Panel h={190}>
-        <Lbl x={36} y={466} size={16} weight={700} anchor="start" fill={VIOLET}>{L.lawTitle}</Lbl>
-        {/* each law line wraps at 30 chars (16 u) into ≤ 2 rows inside its
-            52-u band; every line is an LTR isolate so the formula reads
-            left-to-right inside the rtl-detected label */}
-        {law.map((line, i) => (
-          <g key={i}>
-            <rect x={28} y={476 + i * 52} width={334} height={52} rx={8} fill={i === 2 ? VIOLET : "var(--panel)"} opacity={i === 2 ? 0.14 : 0.6} />
-            {wrapLines(line).slice(0, 2).map((ln, j) => (
-              <Lbl key={j} x={40} y={496 + j * 19 + i * 52} size={16} anchor="start" fill={i === 2 ? VIOLET : "var(--ink)"}>{`\u2066${ln}\u2069`}</Lbl>
-            ))}
-          </g>
-        ))}
-      </Panel>
+      {law.map((line, i) => (
+        <motion.g key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.55, duration: 0.4 }}>
+          <Lbl x={36} y={198 + i * 18} size={16} anchor="start" fill={i === 2 ? VIOLET : "var(--ink)"}>{`⁦${num(line, L.lang)}⁩`}</Lbl>
+        </motion.g>
+      ))}
     </motion.g>
   );
 }
@@ -294,16 +278,22 @@ export function MStepUnreachable({ labels: L }: { labels: RbIkLabels }) {
   );
 }
 
-/* ---------- s5 — IK in motion ---------- */
+/* ---------- s5 — IK in motion (09:3x recompose, Director 09:18 order:
+   the three live plots sat at svg y 460..630 — below the ~275-u
+   first-view fold; ring + ب path now sit LEFT (sc 95), the three live
+   plots RIGHT (x 222..374), all inside y 0..272. The world data
+   (TRACK/TRACKED, 48 samples, real solveIK2 per frame) is unchanged.) ---------- */
 export function MStepMotion({ labels: L, stepT }: { labels: RbIkLabels; stepT: number }) {
   const idx = Math.max(0, Math.min(N - 1, Math.floor(stepT * N)));
   const cur = TRACKED[idx];
   const w = TRACK[idx];
-  const t = w2sm(w);
+  const S5M = { sc: 95, ox: 108, oy: 178 };
+  const w2s5 = (p: WorldPt) => ({ x: S5M.ox + p.x * S5M.sc, y: S5M.oy - p.y * S5M.sc });
+  const t = w2s5(w);
   const boxes = [
-    { x: 16, y: 460, w: 112, h: 170 },
-    { x: 139, y: 460, w: 112, h: 170 },
-    { x: 262, y: 460, w: 112, h: 170 },
+    { x: 222, y: 82, w: 152, h: 32 },
+    { x: 222, y: 134, w: 152, h: 32 },
+    { x: 222, y: 186, w: 152, h: 32 },
   ];
   const plots = [
     { vals: TRACKED.map((p) => p.th1), title: L.th1Plot, color: CYAN },
@@ -312,10 +302,10 @@ export function MStepMotion({ labels: L, stepT }: { labels: RbIkLabels; stepT: n
   ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s5Hint} lang={L.lang} />
-      <Annulus breachOuter={false} breachInner={false} oy={OYM} sc={SM} ox={OXM} />
+      <Lbl x={195} y={46} size={16} fill="var(--ink-2)">{L.s5HintShort}</Lbl>
+      <Annulus breachOuter={false} breachInner={false} oy={S5M.oy} sc={S5M.sc} ox={S5M.ox} />
       {(() => {
-        const wp = (w: WorldPt) => { const q = w2sm(w); return `${q.x.toFixed(1)} ${q.y.toFixed(1)}`; };
+        const wp = (p: WorldPt) => { const q = w2s5(p); return `${q.x.toFixed(1)} ${q.y.toFixed(1)}`; };
         const dPath = `M ${wp(P0)} C ${wp(P1)} ${wp(P2)} ${wp(P3)} C ${wp(P4)} ${wp(P5)} ${wp(P6)}`;
         return (
           <g>
@@ -324,8 +314,8 @@ export function MStepMotion({ labels: L, stepT }: { labels: RbIkLabels; stepT: n
           </g>
         );
       })()}
-      {(() => { const q = w2sm(P0); return <Lbl x={q.x + 4} y={q.y + 30} size={16} fill={CYAN}>{L.lang === "en" ? `\u2066${L.pathLabel}\u2069` : L.pathLabel}</Lbl>; })()}
-      <Arm2 pose={cur.pose} color={ACC} oy={OYM} sc={SM} ox={OXM} />
+      <Lbl x={51} y={196} size={16} fill={CYAN}>{L.lang === "en" ? `⁦${L.pathLabel}⁩` : L.pathLabel}</Lbl>
+      <Arm2 pose={cur.pose} color={ACC} oy={S5M.oy} sc={S5M.sc} ox={S5M.ox} />
       <circle cx={t.x} cy={t.y} r={6} fill={AMBER} className="dw-glow-robotics" />
       <Chip x={t.x} y={t.y - 36} label={L.target} color={AMBER} fontSize={16} h={28} />
       {plots.map((p, i) => {
@@ -333,16 +323,16 @@ export function MStepMotion({ labels: L, stepT }: { labels: RbIkLabels; stepT: n
         const lo = Math.min(0, ...p.vals);
         const hi = Math.max(0, ...p.vals);
         const span = hi - lo || 1;
-        const yOf = (v: number) => bx.y + 8 + bx.h - 22 - ((v - lo) / span) * (bx.h - 30);
-        const dot = { x: bx.x + 10 + (idx / (N - 1)) * (bx.w - 20), y: yOf(p.vals[idx]) };
+        const yOf = (v: number) => bx.y + 6 + bx.h - 12 - ((v - lo) / span) * (bx.h - 16);
+        const dot = { x: bx.x + 8 + (idx / (N - 1)) * (bx.w - 16), y: yOf(p.vals[idx]) };
         const y0 = yOf(0);
         return (
           <g key={i}>
             {/* D4j2: unit in the title lane, never inside the box */}
             <Lbl x={bx.x + 2} y={bx.y - 9} size={16} anchor="start" fill={p.color}>{p.title}</Lbl>
             <rect x={bx.x} y={bx.y} width={bx.w} height={bx.h} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} />
-            <path d={plotPath(p.vals, { x: bx.x + 10, y: bx.y + 8, w: bx.w - 20, h: bx.h - 30 })} fill="none" stroke={p.color} strokeWidth={2} opacity={0.9} />
-            <line x1={bx.x + 10} y1={y0} x2={bx.x + bx.w - 10} y2={y0} stroke={INK3} strokeWidth={1} strokeDasharray="3 4" opacity={0.7} />
+            <path d={plotPath(p.vals, { x: bx.x + 8, y: bx.y + 6, w: bx.w - 16, h: bx.h - 16 })} fill="none" stroke={p.color} strokeWidth={2} opacity={0.9} />
+            <line x1={bx.x + 8} y1={y0} x2={bx.x + bx.w - 8} y2={y0} stroke={INK3} strokeWidth={1} strokeDasharray="3 4" opacity={0.7} />
             <circle cx={dot.x} cy={dot.y} r={3.4} fill={p.color} />
           </g>
         );

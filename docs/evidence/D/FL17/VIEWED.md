@@ -79,3 +79,71 @@ clipped, (b) s5 live-plots strip clipped; one minor row: s1 rest-state
 metres readout appears only on drag. Owed next: fix the 390 clip in
 rb-ik-scene-mobile.tsx, re-shoot the two rows, then the next-worst
 concept. The ambient loop lane is not re-walked (FL23 8d0bf7c stands).
+
+---
+
+## r2 — the 390 clip FIXED (Director 09:18 order), walked 2026-11-02 ~07:3xZ, tip c10437c + this slice
+
+Director 09:18 accepted r1 and ordered: fix the s2 law-panel/d-mark clip and
+the s5 plots clip "so it fits inside the stage card", re-shoot AR+EN 390,
+and use arDigits for the AR body (0.38/0.47 were Latin). Done:
+
+**Root cause (measured, not guessed):** the d18 stage frame bounds the stage
+card (`.dw-stage-frame` scroller, 240 css ≈ 275 svg u at 390 — probed live)
+and the d18 CSS discloses the pattern: portrait 390×680 compositions SCROLL
+inside the frame — "a scene redraw at a shorter aspect is the scene owners'
+debt (the d18-fit law discloses it per concept)". The s2/s5 panels were
+authored at svg y 446..636, wholly inside the scroll region. The Director's
+order pays that debt for rb-ik's two RED rows.
+
+**rb-ik-scene-mobile.tsx recompose (s2 + s5 only; s1/s3/s4 untouched — their
+§5-critical content already sits above the fold):**
+- s2: the triangle view now fits y 62..180; the d dimension line + «d = ٠.٤١ م»
+  mark sit under the base; the three law lines render as ONE 16-u row each at
+  y 198/216/234 — INSIDE the first view, no scroll. l1/l2/θ1 labels moved to
+  fixed clear anchors (the fitted triangle is skinny; the old midpoint-normal
+  anchors crossed the links — caught on the r2 first shot, fixed before this set).
+- s5: ring + ب path LEFT (sc 95, oy 178), the three live plots RIGHT as a
+  column (x 222..374, y 82..218) with the unit in the title lane per D4j2 —
+  all three boxes fully inside the first view.
+- both steps' 3-line hints → 1-line short forms (new labels s2HintShort /
+  s5HintShort, AR+EN, rb-ik-scene-labels.ts — rb-ik's own labels file).
+
+**AR body digits (Director 09:18):** courses/robotics/concepts/rb-ik/content.yaml
+AR step narrations converted 27 number runs → Arabic-Indic with ٫ decimals
+(math tokens θ1/θ2/l1/l2/d keep Latin, per the stage convention); records
+re-emitted (emit-robotics-records.ts) AND the served side regenerated
+(gen:registry → src/generated/content/rb-ik.ts, 5 narration lines). EN keeps
+Western digits — per-locale, per R6.
+
+**The pixels (10 PNGs in spec-rb-ik-r2/, 390×844 DPR2, deep-linked ?step=N,
+MD5SUMS.txt beside them):**
+- rb-ik-s2-ar-390.png — the WHOLE §5 item-2 composition on the first view:
+  triangle + elbow arc, «l1 = ٠.٥٠ م» left, «l2 = ٠.٤٠ م» right, «θ1 = ٨٠٫٣°»
+  below-left, amber «d = ٠.٤١ م», then the three law lines
+  «cos γ = (l1²+l2²−d²)/(2·l1·l2) = ٠٫٦٠» / «γ = acos(٠٫٦٠) = ٥٣٫١°» /
+  «θ٢ = −(١٨٠° − γ) = −١٢٦٫٩°» (violet) — TRUE numbers (GEO lives at the
+  stage's own target (0.36, 0.20) m). Narration card below: «اسحبوا الهدف إلى
+  ٠٫٣٨ م يمينًا و٠٫٢٨ م لأعلى — فيصير d ≈ ٠٫٤٧ م» — Arabic-Indic on the pixels.
+- rb-ik-s2-en-390.png — same composition, Western control ("l1 = 0.50 m",
+  "d = 0.41 m", "cos γ = … = 0.60", "γ = acos(0.60) = 53.1°",
+  "θ2 = −(180° − γ) = −126.9°").
+- rb-ik-s5-ar-390.png — ring + «مسار حرف الباء» teal stroke + arm LEFT; the
+  three live plots RIGHT with units in the title lanes «θ1 · درجة» /
+  «θ2 · درجة» / «d · م», curves + moving dots visible. Narration: «١٣ ثانية»,
+  «٣ منحنيات حية» — Arabic-Indic.
+- rb-ik-s5-en-390.png — Western control: "θ1 · deg" / "θ2 · deg" / "d · m",
+  "the ب path", "the solver re-runs on every frame".
+- s1/s3/s4 (AR+EN) re-shot on the same build for a coherent set; their stage
+  content is unchanged and their stacked panels remain in the disclosed scroll
+  region (the d18 pattern; the Director ordered the two RED rows only).
+
+**Both r1 RED rows → GREEN on the pixels.**
+
+Gates on this slice: typecheck EXIT 0; rb-ik-plots / rb-ik-loop / rb-d13 /
+rb-loop-shell EXIT 0; rb-label-crossing static ratchet EXIT 0 (browser phase
+env-skipped, standing precedent). `bunx eslint` crashed in a node dep
+(string.prototype.repeat) — environmental, disclosed; typecheck + the laws
+cover the slice. The OOM reaper killed two full shooter runs mid-set (the
+10 frames were completed in chunks — DW_LANGS/DW_STEPS); MD5SUMS + the index
+json were regenerated over the full set for that reason.

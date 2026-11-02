@@ -14,7 +14,7 @@ import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 
 const BASE = process.env.DW_BASE ?? "http://127.0.0.1:3100";
-const OUT = resolve("docs/evidence/D/FL17/spec-rb-ik");
+const OUT = resolve(process.env.DW_OUT ?? "docs/evidence/D/FL17/spec-rb-ik");
 const COURSE = "robotics";
 const CONCEPT = process.env.DW_CONCEPT ?? "rb-ik";
 

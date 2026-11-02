@@ -22,6 +22,7 @@ export interface RbIkLabels {
   outOfReach: string;
   /* step 2 — the geometry: triangle + law of cosines */
   s2Hint: string;
+  s2HintShort: string;
   lawTitle: string;
   /* step 3 — two solutions, learner toggle */
   s3Hint: string;
@@ -37,6 +38,7 @@ export interface RbIkLabels {
   innerNote: string;
   /* step 5 — IK in motion + three live plots */
   s5Hint: string;
+  s5HintShort: string;
   pathLabel: string;
   /* the labels tree knows its own language — the kit formatters need it */
   lang: "ar" | "en";
@@ -68,6 +70,7 @@ export const RB_IK_SCENE_LABELS: Record<"ar" | "en", RbIkLabels> = {
     solved: "لها حلّ — انظر الزاويتين",
     outOfReach: "لا حلّ — خارج المدى",
     s2Hint: "مثلث القاعدة والمرفق والهدف: قانون جيوب التمام يعطي الزوايا واحدة واحدة",
+    s2HintShort: "المثلث يُحل بالقانون نفسه كل مرة",
     lawTitle: "قانون جيوب التمام — بالأرقام الحقيقية",
     s3Hint: "هدف واحد وحلّان: مرفق لأعلى أو مرفق لأسفل — انقر لتختار الفرع النشط",
     elbowUp: "مرفق لأعلى",
@@ -80,6 +83,7 @@ export const RB_IK_SCENE_LABELS: Record<"ar" | "en", RbIkLabels> = {
     minReach: "أدنى مدى",
     innerNote: "الثقب الداخلي — أقرب مما يظنه المبتدئون:",
     s5Hint: "الهدف يركض على حرف الباء والذراع تلاحقه: الحلّال الحقيقي في كل إطار",
+    s5HintShort: "الحلّال يعيد الحل عند كل إطار من مسار الباء",
     pathLabel: "مسار حرف الباء",
   },
   en: {
@@ -103,6 +107,7 @@ export const RB_IK_SCENE_LABELS: Record<"ar" | "en", RbIkLabels> = {
     solved: "solvable — see the two angles",
     outOfReach: "no solution — out of reach",
     s2Hint: "the base–elbow–target triangle: the law of cosines yields the angles one by one",
+    s2HintShort: "One triangle, the same law every time",
     lawTitle: "law of cosines — real numbers",
     s3Hint: "one target, two answers: elbow up or elbow down — click to toggle the active one",
     elbowUp: "elbow up",
@@ -115,6 +120,7 @@ export const RB_IK_SCENE_LABELS: Record<"ar" | "en", RbIkLabels> = {
     minReach: "min reach",
     innerNote: "the inner hole — closer than beginners think:",
     s5Hint: "the target runs the ب stroke and the arm tracks it: the real solver, every frame",
+    s5HintShort: "The solver re-runs on every frame",
     pathLabel: "the ب path",
   },
 };

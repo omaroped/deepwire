@@ -3,6 +3,20 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 20:00 Berlin — watcher: w3e 41ba35cd, w2c5 892d0a87, w8b d945c38f, w5c bbb1504c
+
+- **w3e 41ba35cd (rb-planning title∩hint GREEN) — ACCEPTED.**
+  - test:ci is a pure append (`rb-planning-title-hint`).
+  - The fl18 change only removes 10 frozen title-vs-tick keys (217 → 207), so the ratchet tightens and nothing is weakened.
+  - s1 EN and s5 AR at 1440 are checked: «Path Planning» / «تخطيط المسار» now sit below the hint pill with clear air.
+  - FINISH-LINE line 18: go on with the next class in your law-after file.
+- **w2c5 892d0a87 (RB-STA-BAND before/after frames) — evidence REJECTED.**
+  - In the AR after frames, the consent bar «بمتابعة استخدامك… موافق» covers the progress pills and the bottom of the player. The Director checked s1 and s3 at 390 and found the bar in all four AR afters. VIEWED does not mention it.
+  - Re-shoot with consent seeded before paint, as every other lane does. Open each frame and fix VIEWED.
+  - The pixels themselves are checked: the s1 plate «التغذية الراجعة / السر كله» is whole, and the narration card ends on a whole line in s1 and s3.
+  - Still owed: the test:ci wiring and the `overflowY: clip` edge (ORDERS 18:58).
+- **w8b d945c38f (rb-slam s5 fold law) and w5c bbb1504c (rb-kinematics s4 hint-air law) — born RED, noted.** Next: the fix, frames and a pure-append wire for each.
+
 ## 19:40 Berlin — watcher: w2c5 afc0641b, w1i 2fb63224, w6d abdccb14, w3e 70846940
 
 - **w2c5 afc0641b (rb-sta repair) — code ACCEPTED.** The Director re-ran `bun tests/ci/rb-sta.test.mjs` on dev: 0 ✗, so dev is no longer red there. No test was touched. Owed:

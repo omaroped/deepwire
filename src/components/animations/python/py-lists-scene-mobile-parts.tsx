@@ -3,13 +3,20 @@
    Steps 4–5 (the slice window, the comprehension conveyor) plus the three
    shared mobile primitives (ShelfCell, GhostBox, Bead) live here; the
    mobile scene file imports them. Same 390×680 truth, same clocks, zero
-   copied data. One importer: py-lists-scene-mobile.tsx. */
+   copied data. One importer: py-lists-scene-mobile.tsx.
+
+   D15-line (FINISH-LINE 20, w1i round 8): s4 runs the slice read (bar on
+   `part = fruits[1:3]`) with the part table riding the card; s5 runs the
+   comprehension line (bar on it) + the squares table. The fake MCode
+   bands retire and the s5 sweep glow retires with them — the running
+   state is the bar now (disclosed, never a shrink). */
 
 import React from "react";
 import { motion } from "framer-motion";
 import { Lbl, Chip, Check, Cross } from "../shared";
 import { Pop, Fade, Rotor, ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01 } from "./py-lists-kit";
 import type { PyListsLabels } from "./py-lists-labels";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 import { PY_LISTS_SCENE_T6, PY_LISTS_SCENE_T9, PY_LISTS_SCENE_T10 } from "./py-lists-scene-texts";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -28,15 +35,6 @@ const wrapLines = (s: string): string[] => {
   if (cur) out.push(cur);
   return out;
 };
-
-export function MCode ({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.3 }}>
-      <rect x={16} y={118} width={358} height={48} rx={10} fill="var(--panel)" />
-      <g data-dw-code="true">{children}</g>
-    </motion.g>
-  );
-}
 
 export function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 3);
@@ -63,7 +61,11 @@ export function MNote({ title, text, color = ACC }: { title: string; text: strin
   </>);
 }
 
-/* a code row band: full width, LTR island under data-dw-code */
+/* Python's repr quotes str items with single quotes (the desktop q/iso
+   pair): the part table value carries one isolate per Arabic item so the
+   code order stays LTR in both locales (UAX#9 N1) */
+const q = (v: string) => `'${v.slice(1, -1)}'`;
+const iso = (v: string) => `\u2066${v}\u2069`;
 
 /* the three shared mobile primitives — also used by the mobile file's
    steps 1–3 (imported back from here) */
@@ -111,21 +113,23 @@ export function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: 
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s4Hint} />
-      {/* code + verdict — Q3.5 data-dw-code */}
-      <MCode>
-        {/* ORDERS 01:16 item 3: the phone line is a slice READ like the
-            desktop — fruits[1:3] = [...] would be slice ASSIGNMENT, a
-            different Python operation; the line names its result */}
-        <text x={36} y={144} className="svg-lbl" fontSize={16} textAnchor="start" dominantBaseline="middle" fill="var(--stage-ink)">
-          <tspan fill={VIOLET}>part</tspan>
-          <tspan fill={INK2}> = </tspan>
-          <tspan fill={VIOLET}>fruits</tspan>
-          <tspan fill={CYAN}>[1:3]</tspan>
-        </text>
-      </MCode>
+      {/* D15-line: the slice read runs (the bar ON the panel row) — the
+          fake MCode band retires (disclosed, never a shrink). ORDERS
+          01:16 item 3: the phone line is a slice READ like the desktop
+          — fruits[1:3] = [...] would be slice ASSIGNMENT, a different
+          Python operation; the line names its result */}
+      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0}
+        lines={[
+          <text key="slice-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>part</tspan>
+            <tspan fill={INK2}> = </tspan>
+            <tspan fill={VIOLET}>fruits</tspan>
+            <tspan fill={CYAN}>[1:3]</tspan>
+          </text>,
+        ]} />
       <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.5, duration: 0.25 }}
-        style={{ transformOrigin: "210px 144px" }}>
-        <Check x={210} y={144} size={18} color={GREEN} />
+        style={{ transformOrigin: "345px 126px" }}>
+        <Check x={345} y={126} size={18} color={GREEN} />
       </motion.g>
       {/* ghost copies rise to the newborn shelf */}
       <g opacity={ghosts}>
@@ -169,10 +173,15 @@ export function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: 
       <MCard>
         {/* ORDERS 23:50: the card must SAY the fact, not only tag it —
             the bare «مستثنى» read as «the slice is excluded». Title keeps
-            the subject [1:3]; the line carries the full predicate. */}
+            the subject [1:3]; the line carries the full predicate.
+            D15-line: the part table rides the card — the shelf area keeps
+            the slice window + ghost copies; the settled table sits here */}
         <Lbl x={195} y={478} size={16} weight={700} fill={GREEN}>{L.sliceSyntax}</Lbl>
-        <Lbl x={195} y={512} size={15} fill={INK2}>{L.s4CardLine}</Lbl>
-        <Lbl x={195} y={548} size={16} fill={DANGER}>{L.excluded}</Lbl>
+        <PyVarsTable x={24} y={492} w={342} rowH={24} size={16} titleSize={16} title={L.varsTitle} rows={[{
+          name: "part", value: `\u2066[${iso(q(PY_LISTS_SCENE_T9))}, ${iso(q(PY_LISTS_SCENE_T10))}]\u2069`, fresh: u >= 0.82,
+        }]} />
+        <Lbl x={195} y={580} size={15} fill={INK2}>{L.s4CardLine}</Lbl>
+        <Lbl x={195} y={608} size={16} fill={DANGER}>{L.excluded}</Lbl>
       </MCard>
     </motion.g>
   );
@@ -185,20 +194,13 @@ export function StepComprehension({ labels: L }: { labels: PyListsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s5Hint} />
-      {/* the code + its sweeping glow — Q3.5 data-dw-code */}
-      <MCode>
-        <text x={36} y={144} className="svg-lbl" fontSize={16} textAnchor="start" dominantBaseline="middle" fill="var(--stage-ink)">
-          <tspan fill={VIOLET}>squares</tspan>
-          <tspan fill={INK2}> = [</tspan>
-          <tspan fill={CYAN}>n**2</tspan>
-          <tspan fill={AMBER}> for</tspan><tspan fill={VIOLET}> n</tspan>
-          <tspan fill={AMBER}> in</tspan><tspan fill={CYAN}> (1, 2, 3)</tspan>
-          <tspan fill={INK2}>]</tspan>
-        </text>
-        <motion.rect x={22} y={122} width={64} height={38} rx={8} fill={ACC}
-          initial={{ opacity: 0.1, x: 0 }} animate={{ opacity: [0.1, 0.14, 0.1], x: [0, 145, 286] }}
-          transition={{ delay: 0.5, duration: 2.2, times: [0, 0.5, 1], ease: "linear" }} />
-      </MCode>
+      {/* D15-line: the comprehension line runs (the bar ON it) + the
+          squares table — the fake MCode band AND its sweep glow retire
+          (the running state is the bar now; disclosed, never a shrink) */}
+      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0}
+        lines={[[["squares", VIOLET], [" = [", INK2], ["n**2", CYAN], [" for", AMBER], [" n", VIOLET], [" in", AMBER], [" (1, 2, 3)", CYAN], ["]", INK2]]]} />
+      <PyVarsTable x={16} y={150} w={358} rowH={24} size={16} titleSize={16} title={L.varsTitle}
+        rows={[{ name: "squares", value: "[1, 4, 9]", fresh: true }]} />
       {/* source beads — each fades OUT the moment its ride copy takes over (discrete) */}
       {SRC.map((sx, i) => (
         <motion.g key={i} initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }}

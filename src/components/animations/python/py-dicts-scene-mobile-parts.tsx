@@ -141,7 +141,14 @@ export function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: 
           fresh: i === landed.length - 1 && u < 0.78,
         }))} />
       <Fade delay={0.4}>
-        {ORDER_Y.map((y) => (<SlotDashed key={y} x={75} y={y} w={240} h={30} />))}
+        {/* ORDERS 23:24 item 4: the lane narrows 240 -> 200 and the
+            stamps move 330 -> 300 — the player's right nav chevron
+            (player chrome, left edge at viewBox x 325.9 @360 / 331
+            @390, vertically centred) painted over stamp 3 (r 15 at
+            cx 330 = right edge 345). At cx 300 the stamp clears the
+            chevron by 10.9 u (9.5 px @360) and the drawer edge by
+            10 u (8.7 px @360), both widths, both locales. */}
+        {ORDER_Y.map((y) => (<SlotDashed key={y} x={75} y={y} w={200} h={30} />))}
       </Fade>
       {/* every frame a pure function of stepT: pair k lands in the table,
           its chip flies to drawer k, stamp k lands */}
@@ -155,9 +162,9 @@ export function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: 
         return (
           <g key={p.k}>
             <g opacity={op} transform={`translate(${-18 * (1 - op)} 0)`}>
-              <MDrawer x={75} y={y} w={240} h={30} k={p.k} v={p.v} />
+              <MDrawer x={75} y={y} w={200} h={30} k={p.k} v={p.v} />
             </g>
-            <g opacity={st} transform={`translate(330 ${y + 15}) scale(${0.5 + 0.5 * st})`}>
+            <g opacity={st} transform={`translate(300 ${y + 15}) scale(${0.5 + 0.5 * st})`}>
               <MStamp x={0} y={0} n={p.n} />
             </g>
             {fl.op > 0 ? (

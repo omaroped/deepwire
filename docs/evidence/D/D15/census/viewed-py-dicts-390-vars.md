@@ -111,3 +111,36 @@ frame; every frame itself was opened. Measured rects incl. the vars
 cell: `crops/rects-390.json`; the accepted 1440 `crops/rects.json`
 untouched. The 19:40 record `viewed-py-dicts-390-frames.md` stands as
 the history of the vars-cell-absent state it discloses.)
+
+## AMENDMENT — ORDERS 23:24 item 4: the EN s4 arrow no longer sits over stamp 3
+
+> The report: "the EN s4 arrow sits over stamp 3." Confirmed on the
+> accepted rest frame: the player's right nav chevron (›, player
+> chrome, vertically centred, w 44 px) painted over the amber stamp 3.
+
+**Measured on the live page:** the chevron's left edge sits at viewBox
+x 331 @390 / **325.9 @360** (the binding width); stamp 3 — an amber
+circle r 15 at cx 330 — reached x 345, an ~8 px overlap at 390 and
+worse at 360.
+
+**Fix (py-dicts-scene-mobile-parts.tsx, StepOrder lane only):** the
+drawer/slot lane narrows 240 → 200 u (x 75 kept) and the stamps move
+cx 330 → 300 — stamp right edge 315 now clears the chevron by
+10.9 u (9.5 px @360 / 15 px @390) and the drawer edge by 10 u
+(8.7 px @360), both locales (the svg does not mirror; the AR right
+chevron is prev at the same x). The flying key chips still land on the
+row (fy y+15 unchanged); the vars cell (y 174..280) and the hint lane
+are untouched.
+
+**Laws re-run GREEN after the fix:** py-dicts-cell-order (14 vars
+tables), py-dicts-phone-vars (20/20), py-dicts-scene-phone. No law
+pinned the drawer width or stamp x.
+
+**Re-shot frames (d15-py-390-reopen-shots, py-dicts s4 @390 slice,
+vars cell asserted in every focused frame — vars@19/31,269 340x38
+entry / 340x101 rest):** s4 AR+EN entry+rest, all 4 opened: stamps
+1/2/3 aligned at the new x, stamp 3 WHOLE with visible air to the
+chevron in EN rest (the flagged frame) and AR rest alike; drawers,
+chips, print rows, note card intact.
+
+**Failed frames: NONE — 4/4 opened.**

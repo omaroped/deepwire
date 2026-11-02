@@ -1,0 +1,43 @@
+# law-red-r8 — rb-kinematics-s6-hint-air.test.mjs BORN RED (ORDERS 21:40)
+# the r7 disclosure cell, now pinned by law: 4 FAILURES, all EN s5Hint
+# ("position needs three numbers, orientation three more — six suffice";
+# first segment = exactly 52 chars -> the Hint wrap's `<= 52` branch keeps
+# it as ONE 390.0 u line, centered at x 195):
+#   en 390 plain   minAir  0.0 px  (L0 R0 — the r7 disclosure reproduced)
+#   en 390 focused minAir −9.5 px  (clipper .dw-stage-frame slices the tail)
+#   en 360 plain   minAir  0.5 px
+#   en 360 focused minAir −12.0 px
+# AR 4/4 cells green (minAir 61–73 px) — AR untouched by the coming fix.
+# Geometry as measured: plain svgW 340 @390 / 310 @360; focused svgW 370 /
+# 340, clipper right 374 / 344 (the visible boundary the shipped frame shows).
+# landed recipe (r5 closed-loop): counter ٦/6 true, chips x·y·z·R·P·Y all lit,
+# verdict chip drawn, stepper 6/6 — every cell.
+# Run: PLAYWRIGHT_BROWSERS_PATH=$PWD/.pw-browsers bun tests/ci/rb-kinematics-s6-hint-air.test.mjs
+
+… reusing the current standalone build
+ok   ar 390 plain: lines=2 minAir=73px tail(تمامًا)=true clipR=365 svgW=340 landed(counter true chips true verdict true stepper 6/6)
+       w-air L73 R73 "الموضع يحتاج ثلاثة أرقام والاتجاه ثلاثة"
+       w-air L110.5 R110.5 "ست درجات تكفي تمامًا"
+ok   ar 390 focused: lines=2 minAir=67.5px tail(تمامًا)=true clipR=374 svgW=370 landed(counter true chips true verdict true stepper 6/6)
+       w-air L67.5 R79.5 "الموضع يحتاج ثلاثة أرقام والاتجاه ثلاثة"
+       w-air L108.5 R120.5 "ست درجات تكفي تمامًا"
+ok   ar 360 plain: lines=2 minAir=65px tail(تمامًا)=true clipR=335 svgW=310 landed(counter true chips true verdict true stepper 6/6)
+       w-air L65 R65 "الموضع يحتاج ثلاثة أرقام والاتجاه ثلاثة"
+       w-air L100 R100 "ست درجات تكفي تمامًا"
+ok   ar 360 focused: lines=2 minAir=61px tail(تمامًا)=true clipR=344 svgW=340 landed(counter true chips true verdict true stepper 6/6)
+       w-air L61 R73 "الموضع يحتاج ثلاثة أرقام والاتجاه ثلاثة"
+       w-air L98.5 R110.5 "ست درجات تكفي تمامًا"
+FAIL en 390 plain: lines=2 minAir=0px tail(suffice)=true clipR=365 svgW=340 landed(counter true chips true verdict true stepper 6/6)
+       w-air L0 R0 "position needs three numbers, orientation three more"
+       w-air L138 R138 "six suffice"
+FAIL en 390 focused: lines=2 minAir=-9.5px tail(suffice)=true clipR=374 svgW=370 landed(counter true chips true verdict true stepper 6/6)
+       w-air L2.5 R-9.5 "position needs three numbers, orientation three more"
+       w-air L150.5 R138.5 "six suffice"
+FAIL en 360 plain: lines=2 minAir=0.5px tail(suffice)=true clipR=335 svgW=310 landed(counter true chips true verdict true stepper 6/6)
+       w-air L0.5 R0.5 "position needs three numbers, orientation three more"
+       w-air L126.5 R126.5 "six suffice"
+FAIL en 360 focused: lines=2 minAir=-12px tail(suffice)=true clipR=344 svgW=340 landed(counter true chips true verdict true stepper 6/6)
+       w-air L0 R-12 "position needs three numbers, orientation three more"
+       w-air L138 R126 "six suffice"
+
+rb-kinematics-s6-hint-air: 4 FAILURES

@@ -5,6 +5,15 @@
 > AR-palette strings in rev 1 did not match the drawn pixels and are corrected below
 > (magnifier side, «فتح بـ Enter»). EN frame claims re-verified line-by-line: unchanged.
 
+> REV 3 (ORDERS 09:17): both SEARCH frames re-shot banner-free — consent seeded pre-paint
+> (localStorage deepwire-terms-v1 = {version beta-1, hash …}) via the rig's addInitScript
+> raw statements (the first re-shot attempt used the string-form arrow seed — dead code,
+> banner rode the frames; root cause fixed) plus an accept-fallback guard that saw 0 bars.
+> Frames replaced in place, MD5SUMS updated. Every rev-2 string claim re-verified against
+> the new pixels — unchanged. Newly visible with the banner gone: the AR palette runs full
+> height with the footer at the bottom edge; the EN key-terms list shows a fifth row (NIC)
+> below NAT and the next row's cut top edge at the fold.
+
 All four PNGs opened personally at full size BEFORE this file was written; every chrome
 string below is quoted from the pixels and cross-checked against the i18n catalog
 (src/lib/i18n/catalog/ar.ts · en.ts) — the ORDERS 22:30 rule: chrome is read from the
@@ -77,7 +86,8 @@ catalog/content string is named and the confidence is stated. Rig: local dev ser
   الشبكة · في تقسيم الشبكات»; Borrowed Bits «البِتات المستعارة · في تقسيم الشبكات»;
   Broadcast Address «عنوان البثّ · في تقسيم الشبكات»; VLSM «الأقنعة متغيرة الطول · في
   تقسيم الشبكات».
-- Cookie banner still pinned (disclosed).
+- No consent banner (REV 3 re-shot, consent seeded pre-paint; guard 0 → 0): the palette
+  panel runs full height and the palette footer bar sits at the frame's bottom edge.
 - Palette footer bar (RTL): «تنقّل بالأسهم» with ↑↓ glyphs at the right; «فتح بـ Enter»
   with ↵ in the middle (REV 2 correction: rev 1 dropped the drawn preposition بـ);
   «إغلاق» + an «esc» kbd chip at the left.
@@ -94,8 +104,10 @@ catalog/content string is named and the confidence is stated. Rig: local dev ser
   Network layer · in The OSI Model"; "Network Portion / Network portion · in IP
   Address"; "NAT / Network address translation · in Network Ad…" (truncated by the row
   edge as drawn).
-- Cookie banner + "OK" (pre-existing, disclosed). Footer: "↕ Navigate with arrows · ↵
-  Open with Enter · esc Esc to close" over two drawn rows at the bottom.
+- No consent banner (REV 3 re-shot, consent seeded pre-paint; guard 0 → 0). "Key terms"
+  now shows a fifth row below NAT: "NIC / Network interface card · in MAC Address", and
+  the next row's top edge is cut by the panel fold as drawn. Footer: "↕ Navigate with
+  arrows · ↵ Open with Enter · esc Esc to close" over two drawn rows at the very bottom.
 
 ## clips/d20-s1-take1-ar.webm — the AR scene-1 slice (20.32 s, 390×844, VP8, 882 KB)
 

@@ -1,5 +1,5 @@
 bf0ade14f60615e3102f0ffb31a1922f  d20-s1-home-ar-390.png
 57c97358b2c0a7667775f319fd83bd90  d20-s1-home-en-390.png
-1dd2a1211ed5f68e731c7b89d877c5f7  d20-s1-search-ar-390.png
-8b9991df67fbd252b9d86a3612f873ff  d20-s1-search-en-390.png
+2bebc6eeae0451c2212cca50b7bec15d  d20-s1-search-ar-390.png
+f09422ee7beb20cc7b17c73909f26ee2  d20-s1-search-en-390.png
 06c30aae4367b6c152f7e0f0b487c444  clips/d20-s1-take1-ar.webm

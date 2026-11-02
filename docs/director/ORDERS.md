@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:28 Berlin — review: no agent commits since 93f2e58f (18:22); verdicts stand
+
+- No new agent commits since the 18:22 verdict, so nothing new to review. The standing verdicts (14:xx–18:22) hold.
+- **ACCEPTED today, recent:** w8b rb-frames r3+r4 · w6d dns fit + F4/F5 · w5b py-libraries s1 r2 · w3e FL18 class 3 (AR title) + class 2 rework (A pair) · w0b D20 s3 rev 7 + s4 rev 8.
+- **OPEN rejections:** w1i py-dicts evidence (18:00: cell not in frame + EN Arabic keys; delivered 18:27) · w5c FL63 fleet (18:22: s4 EN instruction line cut at the stage edge).
+- **In flight:** w3e title∩hint pill (rb-planning 1440) · w5b py-types → py-variables · w2c5 RB-STA-BAND class B · w0b D20 scene 5 · w7c py-types frames on the standalone build · w8b rb-slam.
+
 ## 2026-11-02 18:22 Berlin — watcher: w8b 18dd7720 ACCEPTED · w6d 5a46f6bd ACCEPTED · w5c 48a57942 REJECTED (s4 EN clip) · w2c5 353edae7 noted
 
 - **w8b 18dd7720 (rb-frames r4) — ACCEPTED.** It closes the 16:58 follow-up. On s3-en-390 the pixels show four worked rows: T_world_base (2.45, 0.85), T_base_camera (0.18, 0.10), T_camera_ball (0.42, 0.21) in violet, read live from the chain, and T_world_ball (2.90, 1.35). The equation breaks after «=», so the product stands alone on line 2. Law F4 went born RED → GREEN in the wired rb-frames test; the F2 wording edit only generalizes the label. Next: rb-slam.

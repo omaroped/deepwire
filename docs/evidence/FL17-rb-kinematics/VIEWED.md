@@ -1,0 +1,40 @@
+# VIEWED — FL17 line 17 · rb-kinematics §5 audit (docs/evidence/FL17-rb-kinematics/)
+
+Method per README: one scene per call, AR+EN 390×844 DPR2 plain + focus (the stage's own
+ملء الشاشة affordance), every PNG opened, every digit/label quoted from the pixels and
+cross-checked against scene-texts-<scene>.txt (DOM dump). Checklist = DIRECTOR.md §5
+rb-kinematics block (B1 arcs/relative angles + readout-matches-drawing, B2 metres + axis
+triad, B3 FK chain step, B4 one-joint loop) + line-17 frame (geometry/units/numbers true,
+CI law green). Law: tests/ci/rb-kinematics.test.mjs, re-run at the wrap.
+
+## s1 — meet: a chain of joints and links (step 1)
+
+- ar-390 (plain): header «الروبوت» + «درجات الحرية وال…», stage title «درجات الحرية
+  والحركة الأمامية», hint «من الكتف إلى اليد: وصلة صلبة، فمفصل، فوصلة، فمفصل سلسلة
+  واحدة» (3 lines as drawn). The arm: hatched ground trapezoid = the fixed base, 3
+  links, joints numbered «١» (ON the base joint, bottom) «٢» (middle) «٣» (top),
+  two-finger gripper claw at the tip. Narration «سلسلة من المفاصل والوصلات» 1/6:
+  «…الوصلات الثلاث أطوالها 0.42 و0.34 و0.23 م، فإذا بُسطت مستقيمة بلغ طولها
+  0.42 + 0.34 + 0.23 = 0.99 م، والمسرح يقيس الوصلة الأولى بالأمتار: 0.42 م. خطأ
+  شائع: ظنّ أن الوصلة تنثني…» — math TRUE (0.99 = the sum), units م. Progress 1/6,
+  rightmost segment filled (RTL fill), chrome 1/6 · 1x.
+- en-390 (plain): "DOF & Forward Kinematics", hint "from shoulder to hand / link,
+  joint, link, joint / one stiff chain", same arm, joints "1" (base) "2" "3",
+  narration "A chain of joints and links" 1/6: "the three links are 0.42, 0.34 and
+  0.23 m, so" (cut at the card edge — rest below the fold, full text in the dump).
+  Byte-same geometry as AR.
+- ar-390-focus: the letterboxed full stage + legend card: «المقبض — الطرف الذي
+  نحسبه»، «المفصل — هنا تولد الحركة»، «الوصلة — عمود صلب لا ينثني»، «القاعدة
+  الثابتة»، and the dimension row drawn "l1 = ٠.٤٢ م" (teal bullet; Latin technical
+  term l1 per R6, VALUE Arabic-Indic ٠.٤٢ + م — one digit system on the stage).
+  DWG RBT-07 · DOF FK plate below.
+- en-390-focus: same composition; legend "the gripper — the tip we compute / joint —
+  where motion is born / link — a stiff rod, it never bends / the fixed base /
+  l1 = 0.42 m".
+
+Verdict s1 — §5 items served: geometry/units TRUE (links 0.42/0.34/0.23 m; the stage
+callout pins l1 = ٠.٤٢ م matching link 1; fixed base drawn as a ground symbol; gripper
+labelled the tip). Joints numbered from the base = the q1-at-base convention B1 needs.
+OBSERVATION (owner debt, not §5): the §8 narration digits are LATIN in AR (0.42…) while
+the stage draws Arabic-Indic — the D17/FL27-rb teaching-text lane (w5b), same class
+disclosed in FL63 r2; internally consistent per label, R6's letter holds.

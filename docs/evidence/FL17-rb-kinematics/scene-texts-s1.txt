@@ -1,0 +1,34 @@
+### ar (2026-11-02T05:32:41.691Z)
+svg: DWG RBT-07 · DOF FK
+svg: درجات الحرية والحركة الأمامية
+svg: ١
+svg: ٢
+svg: ٣
+svg: من الكتف إلى اليد
+svg: وصلة صلبة، فمفصل، فوصلة، فمفصل
+svg: سلسلة واحدة
+svg: المقبض — الطرف الذي نحسبه
+svg: المفصل — هنا تولد الحركة
+svg: الوصلة — عمود صلب لا ينثني
+svg: القاعدة الثابتة
+svg: l1 = ٠.٤٢ م
+narr: الفكرة: الذراع سلسلة تتناوب فيها وصلة صلبة ومفصل: وصلة، فمفصل، فوصلة، فمفصل، ثم وصلة أخيرة تحمل المقبض، تبدأ من قاعدة ثابتة ولا شيء غيرها. مثال بالأرقام: الوصلات الثلاث أطوالها 0.42 و0.34 و0.23 م، فإذا بُسطت مستقيمة بلغ طولها 0.42 + 0.34 + 0.23 = 0.99 م، والمسرح يقيس الوصلة الأولى بالأمتار: 0.42 م. خطأ شائع: ظنّ أن الوصلة تنثني — الوصلة عمود صلب لا يتغير طوله ولا شكله، وكل الانحناء يحدث عند المفصل وحده. في الواقع: الذراع الصناعية UR5 هي هذه السلسلة نفسها، لكن بست مفاصل.
+narr: الشرح
+
+### en (2026-11-02T05:32:49.311Z)
+svg: DWG RBT-07 · DOF FK
+svg: DOF & Forward Kinematics
+svg: 1
+svg: 2
+svg: 3
+svg: from shoulder to hand
+svg: link, joint, link, joint
+svg: one stiff chain
+svg: the gripper — the tip we compute
+svg: joint — where motion is born
+svg: link — a stiff rod, it never bends
+svg: the fixed base
+svg: l1 = 0.42 m
+narr: The idea: the arm is a chain that alternates a stiff link and a joint: link, joint, link, joint, then a final link carrying the gripper, starting from a fixed base and nothing else. Worked example: the three links are 0.42, 0.34 and 0.23 m, so stretched straight their length is 0.42 + 0.34 + 0.23 = 0.99 m, and the stage dimensions the first link in metres: 0.42 m. Common mistake: thinking a link bends — a link is a stiff rod whose length and shape never change; all the bending happens at the joint alone. In real life: the industrial UR5 arm is this same chain, with six joints.
+narr: Narration
+

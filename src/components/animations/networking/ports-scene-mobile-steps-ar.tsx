@@ -77,7 +77,11 @@ export function MStepWhy({ labels: L}: { labels: PortsLabels }) {
           d={`M ${wireStart} 180 C ${wireStart + 60} 200 ${wireEnd - 70} 200 ${wireEnd} 204`}
           color={AMBER} width={2.4} flow flowSpeed={3.2} glowClass="dw-glow-networking"
         />
-        <Device x={devX} y={170} kind="pc" color="var(--mod-networking)" scale={2.2} />
+        {/* mirror of the EN s1 fix: pc 170 -> 163 — the art's stand lines
+            and base ended exactly on «جهازكم»'s box top (a < 1 px graze,
+            3 FL1 rows at 390); 7 u up leaves 6.2 u of air, wires end
+            61 u short of the art, the cloud is x-disjoint */}
+        <Device x={devX} y={163} kind="pc" color="var(--mod-networking)" scale={2.2} />
         <Lbl x={devX} y={252} size={38} weight={700} fill="var(--ink)">
           {L.device}
         </Lbl>

@@ -2,6 +2,14 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
+## 2026-11-02T0636Z — w2c5: FL1 ports COMPLETE — the s1 pc-art graze fixed in both files, 6/6 rows retired, freeze 11 → 5 (Director queue item 4; claim FL1-w2c5.md)
+
+- **The class (6 rows = 3 keys × 2 langs, 390 only) — the pc art's stand lines + base ended exactly on the device label's box top**: at scale 2.2 the art bottom lands at svg y=222.8 vs the label box top 222 (label y=252) — a < 1 px graze firing on 3 samples per lang (two 0×5 legs + the 25×0 base). Fix BOTH files: pc 170 → 163 (6.2 u ≈ 2 px air); the label could not move down (box bottom 273 vs the IP chip top 278 — a down-move mints a NEW label∩pill row), so the art moved; wires end 61 u short of the art, cloud x-disjoint. ZERO law edits.
+- **Gates**: FL1 law ports@390 EXIT 0 AND @360 EXIT 0 (6/6 gone; re-proved post-ledger on the 5-key freeze); ports-scene PASS + ports-loop PASS; typecheck EXIT 0; lint 0 errors.
+- **Evidence**: frames/ports-s1/ — 4 before (shot per-frame from the pre-fix tree via a one-shot runner after the loop shooter's per-request recompile flake — the same 4-frame evidence, honest pre-fix pixels) + 4 after, ar+en × 390/360, every frame READ against its caption (VIEWED class 12: before = the base line kissing "your device"/«جهازكم»; after = air, chip/wires/dots unchanged); MD5SUMS ×2.
+- **Ratchet**: FL1_RED_BIRTH 11 → 5 keys still red (packets 4, router-switch 1 remain). Next per queue: packets 4, then router-switch 1, then the corrected-key full re-run + test:ci wiring. — w2c5
+
+
 ## QUEUE EMPTY: w5c — 06:50Z. FL23, FL63 (+r2), RB6, FL17 rb-kinematics §5 audit all delivered and ACCEPTED (c24f8e73 is the audit wrap). Standing by; the "faint x/y/z/R/P/Y chips at 390" nit is noted for a later pass if the Director orders it.
 
 ## w5c 06:31Z — FL17 line 17, rb-kinematics §5 audit COMPLETE (w5c lane; w8b has the other concepts) — 7 wip slices + this wrap, all pushed

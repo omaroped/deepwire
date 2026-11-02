@@ -472,7 +472,11 @@ const FL1_RED_BIRTH = {
      BOTH files + s4 EN the x=540 company boundary through «VPN
      gateway» + the reply chip's label sliver, 3 keys — the boundary
      now breaks around both bands) retired — law re-run vpn@390 = 0
-     AND vpn@360 = 0: VPN COMPLETE (7/7).
+     AND vpn@360 = 0: VPN COMPLETE (7/7); 2026-11-02T0645Z ports (s1
+     the pc art's stand lines + base ending exactly on the device
+     label's box top, 6 keys, BOTH files — pc 170 -> 163, 6.2 u air)
+     retired — law re-run ports@390 = 0 AND ports@360 = 0: PORTS
+     COMPLETE (6/6).
      2026-11-02T0030Z repair: b07b0d01 (w3e FL27-net, a different law
      file) re-added 26 retired http-https keys + kept 4 dhcp s4 keys
      from a stale checkout — restored here to the true ledger (56).
@@ -482,12 +486,6 @@ const FL1_RED_BIRTH = {
   "packets@390:ar:s2:label-crosses-label:93.184.216.34@49,357|الترتيب@49,373": 1,
   "packets@390:en:s2:label-crosses-label:192.168.1.10@49,323|Destination@49,338": 1,
   "packets@390:en:s2:label-crosses-label:93.184.216.34@49,354|Sequence@49,370": 1,
-  "ports@390:ar:s1:label-crosses-line:جهازكم@268,309|line@274,309,25x0": 1,
-  "ports@390:ar:s1:label-crosses-line:جهازكم@268,309|line@280,304,0x5": 1,
-  "ports@390:ar:s1:label-crosses-line:جهازكم@268,309|line@293,304,0x5": 1,
-  "ports@390:en:s1:label-crosses-line:your device@202,306|line@225,306,25x0": 1,
-  "ports@390:en:s1:label-crosses-line:your device@202,306|line@231,300,0x5": 1,
-  "ports@390:en:s1:label-crosses-line:your device@202,306|line@243,300,0x5": 1,
   "router-switch@390:en:s3:label-crosses-line:broadcast-domain fence@194,314|line@223,231,0x82": 1,
 };
 const keyOf = (r) => `${r.id}@${r.vw}:${r.lang}:s${r.step}:${r.kind}:${r.sig}`;

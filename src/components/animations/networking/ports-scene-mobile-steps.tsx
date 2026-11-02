@@ -52,7 +52,13 @@ export function MStepWhy({ labels: L }: { labels: PortsLabels }) {
         <Wire d="M 280 150 C 360 130 420 130 490 140" color={GREEN} width={2.4} flow flowSpeed={3.2} glowClass="dw-glow-networking" />
         <Wire d="M 280 165 C 360 165 420 165 490 172" color={CYAN} width={2.4} flow flowSpeed={3.2} glowClass="dw-glow-networking" />
         <Wire d="M 280 180 C 360 200 420 200 490 204" color={AMBER} width={2.4} flow flowSpeed={3.2} glowClass="dw-glow-networking" />
-        <Device x={600} y={170} kind="pc" color="var(--mod-networking)" scale={2.2} />
+        {/* pc 170 -> 163: the art's stand lines (local y 17..24) and base
+            (local y=24) end at svg y=222.8 at scale 2.2 — exactly on the
+            «your device» box top (222 at label y=252), a < 1 px graze the
+            FL1 law caught as 3 label-crosses-line rows. 7 u up leaves
+            6.2 u ≈ 2 px of air; wires end at x=490 (61 u short of the
+            art) and the cloud is x-disjoint — nothing else moves. */}
+        <Device x={600} y={163} kind="pc" color="var(--mod-networking)" scale={2.2} />
         <Lbl x={600} y={252} size={38} weight={700} fill="var(--ink)">
           {L.device}
         </Lbl>

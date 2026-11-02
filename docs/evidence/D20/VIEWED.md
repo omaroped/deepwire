@@ -34,6 +34,18 @@
 > segment lines and every other rev-4 claim re-verified against the pixels unchanged.
 > No frames re-shot and no PNG touched — md5sum -c clean (the 390 clips are w6d's now).
 
+> REV 6 (scene 3 added): the rb-see-think-act slice — 8 stills + clips/d20-s3-take1-ar.webm,
+> all banner-free (consent seeded pre-paint; the guard logged 0 bars on every load). Same
+> rig as rev 4 (390×844 DPR 2, chromium headless-shell 1200 via the executablePath
+> workaround) on the dev server after a clean .next rebuild — the sandbox reset had
+> corrupted the Turbopack cache and every route 404'd until it was wiped. The played
+> stills are PAUSE-FROZEN; this time the pause was pressed on the PLAYER BAR's own button
+> (the rig's last-match selector), so the bar reverts to ▶ while the header ring keeps
+> ▯▯ as drawn — in the dns stills the pressed control was the ring itself (it drew ▷).
+> The take's blank lead-in (the Turbopack load stall) was trimmed at the first painted
+> frame and the clip re-encoded VP8 — disclosed per §10; the trimmed clip is one
+> continuous page session, 50.68 s.
+
 All four PNGs opened personally at full size BEFORE this file was written; every chrome
 string below is quoted from the pixels and cross-checked against the i18n catalog
 (src/lib/i18n/catalog/ar.ts · en.ts) — the ORDERS 22:30 rule: chrome is read from the
@@ -285,3 +297,138 @@ catalog/content string is named and the confidence is stated. Rig: local dev ser
   pre-existing digit class, not this lane; the stage chips are arabic-indic ١ ٢ ٣.
 - No consent banner on any frame or the clip (consent seeded pre-paint per ORDERS 09:17;
   guard 0 → 0 on every load).
+
+## Scene 3 (S3: rb-see-think-act) — 390×844 DPR 2, both locales, plus the AR take clip
+
+### d20-s3-sta-step1-ar-390.png — AR sta, born-paused 1/5
+
+- Concept header (RTL): «الروبوتات» olive chip at the right, title «حلقة الإحساس و…»
+  (drawn with the trailing ellipsis), ✳ spark, ▯▯ pause control in the dark-red ring,
+  × close at the far left.
+- Tabs row: «جولة مُوجّهة» (active, pink wash) / «حلقة متحركة», a globe pill (empty),
+  ⤢ expand — the same drawn pair the corrected dns line carries.
+- Stage card: «اِرَ — فكِّر — تحرَّك» + «DWG RBT-07 · SEE THINK ACT» (mono, Latin as
+  drawn); the vertical cycle: cyan eye ring «انظر» top, violet think box «فكِّر» middle,
+  green motor ring «تحرَّك» bottom; forward arrows see→think→act; the dashed return bow
+  curves LEFT from act up to the eye (arrowhead at the eye); white feedback plate
+  bottom-left: «التغذية الراجعة» / «السرُّ كله» on two lines (the split-on-" — " fix).
+- Caption card: «الحلقة التي يُبنى عليها كل شيء» 1/5; the paragraph FITS the card
+  completely (ends «…من العالم إلى العين يغلقها.») — no cut in AR step1.
+- Player bar (RTL, left→right): «1x ⌢», «1/5», ⟲, ⏮, the big dark-red ▶ (born-paused),
+  ⏭. Five segment pills ALL PALE. Page chrome below (graduation-cap button, BETA chip)
+  as in the dns frames.
+
+### d20-s3-sta-step1-played-ar-390.png — AR step 1, played ~6 s then PAUSED
+
+- Same cycle pause-frozen mid-beat; caption identical.
+- Segments: the rightmost pill roughly half filled growing from its RIGHT edge (step 1
+  mid-fill at pause — the L77 right-anchor law mirrored for RTL), the rest pale.
+- Bar ▶ (paused via the player bar's own button); the header ring keeps ▯▯ as drawn
+  (see the REV 6 note).
+
+### d20-s3-sta-r3-ar-390.png — AR sta ?step=3, born-paused 3/5
+
+- Stage: the converge floor — the dashed DESIRED path and the solid ACTUAL path run
+  bottom-left → upper-right, the actual bowing below the desired at the start; the
+  vacuum glyph sits at the path's start (born stepT=0); the red ERROR BAR HUD top-right
+  nearly full with a small pale remainder at the track's RIGHT end (the HUD rect is
+  left-anchored in the stage svg — not RTL-mirrored; drawn as such in both locales).
+- Caption: «الحلقة تُغلق» 3/5; the paragraph FITS (ends «…يبدأ عريضًا بعد تجاوز
+  الصندوق.»).
+- Segments: the TWO RIGHTMOST pills filled (steps 1–2 completed — right-anchored ✓);
+  bar ▶ born-paused, 3/5.
+
+### d20-s3-sta-r3-played-ar-390.png — AR step 3, played ~8.5 s then PAUSED (the re-plan + drive hold)
+
+- The vacuum has DRIVEN ~60% along the path and the solid actual now nearly HUGS the
+  dashed desired (the re-plan ride on pixels); the red error bar has shrunk to a small
+  dark pill at the track's left end (~15% as drawn).
+- Caption identical to the born frame.
+- Segments: the TWO rightmost pills filled; the middle (current) pill mostly filled
+  from its RIGHT edge with a pale remainder at its left end — the same pattern the
+  corrected dns r3-played-ar line carries; bar ▶ (paused via the bar button).
+
+### d20-s3-sta-step1-en-390.png — EN sta, born-paused 1/5 (mirror)
+
+- Header LTR: «Robotics» olive chip left, «The Sense-Thin…» (drawn ellipsis), ✳, ▯▯
+  ring, × far right. Tabs «Guided» (active, pink) / «Loop», empty globe pill, ⤢.
+- Stage: «See — Think — Act» over two drawn lines + «DWG RBT-07 · SEE THINK ACT»; the
+  cycle: eye «see» cyan, think box «think» violet, motor «act» green; the dashed return
+  bow to the eye; feedback plate bottom-left: "feedback" / "the whole secret" — the
+  second line fits tight against the plate's bottom edge as drawn.
+- Caption: «The loop everything is built on» 1/5; the paragraph is CUT mid-sentence at
+  «…purest form: a» (as drawn).
+- Bar (LTR): ⏮, ▶ big born-paused, ⏭, ⟲, then «1/5» and «⌢ 1x» at the right; all five
+  segment pills PALE.
+
+### d20-s3-sta-step1-played-en-390.png — EN step 1, played ~6 s then PAUSED
+
+- Same stage pause-frozen; caption identical.
+- Segments: the leftmost pill partially filled from its LEFT edge (step 1 mid-fill at
+  pause — left-anchored for LTR), the rest pale; bar ▶ (paused via the bar button);
+  the header ring keeps ▯▯ as drawn.
+
+### d20-s3-sta-r3-en-390.png — EN sta ?step=3, born-paused 3/5
+
+- Stage: the same converge floor; the error bar nearly full, pale remainder at the
+  track's right end (the left-anchored HUD as drawn).
+- Caption: «Closing the loop» 3/5 — the EN paragraph is CUT mid-sentence at «…until the
+  actual path hugs the» (as drawn; unlike the dns EN r3 which fit — this concept's EN
+  caption runs longer).
+- Segments: the TWO LEFTMOST pills filled (left-anchored ✓); bar ▶ born-paused, 3/5.
+
+### d20-s3-sta-r3-played-en-390.png — EN step 3, played ~8.5 s then PAUSED
+
+- The robot driven ~60% along the path, actual hugging the desired; the error bar
+  shrunk to a small dark pill at the track's left end.
+- Caption identical to the born EN frame (cut at «hugs the»).
+- Segments: the TWO leftmost pills filled; the third pill's fill grown from its LEFT
+  edge with a pale remainder at its right end (near-complete at pause); bar ▶ (paused
+  via the bar button).
+
+### clips/d20-s3-take1-ar.webm — the AR scene-3 slice (50.68 s, 390×844, VP8, 2.2 MB)
+
+- One continuous page session: the lesson article hold (headline «حلقة الإحساس
+  والتفكير والعمل», chip «الروبوتات · 6 دقائق») → the rig's play press opens the
+  guided player born-paused → the loop PLAYS and AUTO-ADVANCES 1→4: t≈6 the overlay
+  born frame; t≈12 the 1/5 beat (labels انظر/فكِّر/تحرَّك + the feedback plate drawn,
+  the rightmost pill filling from its right); t≈20/t≈26 the 2/5 «المكنسة العمياء»
+  blind ride (the vacuum on the dashed lane, the red obstacle box, «!»); t≈34 the 3/5
+  «الحلقة تُغلق» converge (dashed desired vs solid actual, the red strip small); t≈44
+  the 4/5 «ساعة الحلقة» clock rows (5 Hz / 50 Hz / 8 kHz chips + tick bands; the three
+  row labels low-res in the clip sample — they match the source CLOCK_ROWS labels,
+  stated as source-corroborated). The take CLOSES holding 4/5 — the steps run ~11–12 s
+  each (longer than dns), so 5/5 is not reached inside the 50.68 s window.
+- The raw recording carried ~62 s of blank white lead-in (the Turbopack load stall) —
+  trimmed at the first painted frame and re-encoded VP8 (realtime deadline); the
+  trimmed clip is the continuous session only. Disclosed.
+- Verified by opening SEVEN sampled frames (ffmpeg ss: t=2/6/12/20/26/34/44 of the
+  trimmed clip) — the states quoted above.
+- NO DRAG on camera — there is nothing to drag: the DOM sweep found 0 draggable
+  elements and 0 drag strings (no «اسحب», no "Drag the") in the whole page HTML, the
+  STA components carry no pointer handlers (the only robotics pointer handler is
+  rb-ik's — a different concept, another lane), and the article sections draw no
+  interactive stage. The shot list's "drag target to a new corner / the drag obeys the
+  finger" acceptance has NO product surface on /ar/robotics/rb-see-think-act. Flagged
+  to the Director as a product finding (the same born-RED class as the dns
+  «٣ ← ٢ ← ١» readout): either the drag belongs to another route (the rb-ik lab drags
+  the 3R arm's target) or the interaction is owed.
+
+### Scene-3 disclosures
+
+- The shot-list S3 acceptance mapped to what exists: "See/Think/Act captions in AR" ✓
+  (the cycle labels + the AR captions «الحلقة التي يُبنى عليها كل شيء» / «المكنسة
+  العمياء» / «الحلقة تُغلق» / «ساعة الحلقة»); "the robot visibly re-targets and drives"
+  ✓ as the converge ride (the actual re-bends toward the desired and the vacuum drives
+  it, the error bar shrinking); "the drag obeys the finger" NOT FOUND (flagged above).
+- The stage svg is NOT RTL-mirrored (the cycle labels sit right of their rings in AR
+  too; the error bar fills left-anchored in both locales) — drawn as such, disclosed.
+- The played stills' pause input: the player bar's own button (the rig's last-match
+  selector) — the header ring keeps ▯▯; in the dns stills the ring itself was the
+  pressed control and drew ▷. Bar/ring states quoted as drawn.
+- EN captions cut mid-sentence at 390: step 1 («purest form: a») and r3 («hugs the»);
+  the AR captions FIT both steps (unlike dns, where the AR side was the cut one).
+- The take closes at 4/5 (steps ~11–12 s); the master take will budget the full 1→5
+  walk per the shot list.
+- No consent banner on any frame or the clip (consent seeded pre-paint; guard 0 → 0
+  on every load).

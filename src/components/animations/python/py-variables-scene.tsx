@@ -314,9 +314,11 @@ function StepTry({ labels: L }: { labels: PyVariablesLabels }) {
       {/* stepper buttons with whileTap press feedback. FL63 line 77:
           in AR the row is the exact MIRROR of EN — each pair swaps sides
           of the centered console (x → 960 − x) and + sits LEFT of −
-          (increase points the reading-forward way); labels ride the texts
-          tree, ±5 carries the Arabic-Indic ٥ in AR. The code panel and
-          console stay Western — the code island, one token one system. */}
+          (increase points the reading-forward way); labels ride the
+          texts tree. r2, ORDERS 07:20: this is a CODE-value row — the
+          ±5 buttons read Latin +5/−5 in BOTH languages, ONE digit
+          system across the stepper row matching the readout; the code
+          panel and console stay Western — the code island. */}
       {[
         { x: L.stepOrder === "rtl" ? 740 : 220, d: -1, label: L.stepDown },
         { x: L.stepOrder === "rtl" ? 580 : 380, d: 1, label: L.stepUp },

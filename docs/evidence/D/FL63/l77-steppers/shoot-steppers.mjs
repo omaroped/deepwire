@@ -1,8 +1,8 @@
 /*
  * FL63 w6d — line 77 steppers leg: the py-variables s5 sandbox AFTER
  * the RTL mirror, the four demanded frames (AR+EN × 390×844 / 360×740).
- * Needle = the ±5 stepper button (the lang-correct Arabic-Indic /
- * Western label), scrolled to center; the sandbox row sits at y 136..184
+ * Needle = the ±5 stepper button (the r2 Latin
+ * +5 button), scrolled to center; the sandbox row sits at y 136..184
  * of the 230 u stage.
  *
  * Run: bun docs/evidence/D/FL63/l77-steppers/shoot-steppers.mjs
@@ -16,9 +16,9 @@ const TERMS = { version: "beta-1", hash: "p1aceh0lder-d0tn0t-5h1p-bef0re-c0unse1
 const SEED = `try { localStorage.setItem("deepwire-terms-v1", ${JSON.stringify(JSON.stringify(TERMS))}); } catch {}`;
 
 const CELLS = [
-  { lang: "ar", w: 390, h: 844, five: "+٥" },
+  { lang: "ar", w: 390, h: 844, five: "+5" },
   { lang: "en", w: 390, h: 844, five: "+5" },
-  { lang: "ar", w: 360, h: 740, five: "+٥" },
+  { lang: "ar", w: 360, h: 740, five: "+5" },
   { lang: "en", w: 360, h: 740, five: "+5" },
 ];
 

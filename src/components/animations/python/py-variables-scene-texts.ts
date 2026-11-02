@@ -49,8 +49,8 @@ export const PY_VARIABLES_SCENE_LABELS: Record<"ar" | "en", PyVariablesLabels> =
     varsTitle: "المتغيرات",
     stepDown: "−",
     stepUp: "+",
-    stepDown5: "−٥",
-    stepUp5: "+٥",
+    stepDown5: "−5",
+    stepUp5: "+5",
     stepOrder: "rtl",
   },
   en: {

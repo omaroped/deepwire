@@ -324,10 +324,14 @@ export function StepTry({ labels: L }: { labels: PyVariablesLabels }) {
           sits LEFT of − (increase points the reading-forward way, the
           PlayerBar/progress convention); labels and the stepMirror
           flag ride the texts tree (no-arabic-literals, and the phone
-          law keeps lang literals out of the .tsx), ±5 carries the
-          Arabic-Indic ٥ in AR. The x/y code values and the x+y result
-          stay Western — the code island (data-dw-code), one token one
-          digit system. */}
+          law keeps lang literals out of the .tsx). r2, ORDERS 07:20:
+          this is a CODE-value row — the ±5 buttons read Latin +5/−5 in
+          BOTH languages, ONE digit system across the stepper row
+          matching the readout (a button that adds 5 to y = 100 must
+          read in the same digits as the 100→105 it produces); Lbl's
+          textDir renders the Latin/neutral label under an ltr isolate,
+          sign-first. The x/y code values and the x+y result stay
+          Western — the code island (data-dw-code). */}
       {[
         { x: L.stepOrder === "rtl" ? 350 : 40, d: -1, label: L.stepDown },
         { x: L.stepOrder === "rtl" ? 286 : 104, d: 1, label: L.stepUp },

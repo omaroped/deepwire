@@ -25,11 +25,16 @@
  *   L77-S2 WITHIN-PAIR: AR — the + button sits LEFT of its − partner;
  *      EN — the − button sits LEFT of its + partner (unchanged).
  *
- *   L77-S3 ONE DIGIT SYSTEM: AR stepper labels carry the Arabic-Indic ٥
- *      (U+0665) and NO Western digit (U+0030..0039); EN labels carry the
- *      Western 5 and no Arabic-Indic digit. The x/y code values and the
- *      x+y result are the CODE island (data-dw-code) and stay Western —
- *      one token, one digit system; not this law's rows.
+ *   L77-S3 ONE DIGIT SYSTEM (r2, ORDERS 07:20 + IM 08:03): ONE digit
+ *      system across the stepper row, MATCHING THE READOUT. This row
+ *      shows Python int values (code, R6): a button that adds 5 to
+ *      y = 100 must read in the same digits as the 100→105 it produces,
+ *      so the buttons read Latin +5/−5 and the x+y readout stays
+ *      Western — the row assert covers buttons AND readout together
+ *      (zero Arabic-Indic digits anywhere in the row; the ±5 buttons
+ *      carry the Latin 5 in BOTH languages). Stricter than r1, not a
+ *      weakening: r1 required the AN ٥ on AR buttons; r2 forbids it.
+ *      The x/y code values remain the CODE island (data-dw-code).
  *
  *   L77-S4 TREE SYNC: the labels tree (py-variables-scene-texts.ts, the
  *      no-arabic-literals boundary) carries exactly these strings —
@@ -37,6 +42,11 @@
  *
  * Born RED (the AR rows fail on the un-mirrored coordinates and the
  * Western 5); EN rows green at birth (they pin no regression).
+ *
+ * r2 RED (2026-11-02, ORDERS 07:20): the AR tree/DOM still carried the
+ * AN ٥ labels — under the r2 contract each AR cell finds only the ±1
+ * pair in the DOM and the tree-sync row fails (law-red-r2.txt); EN
+ * green. Latin +5/−5 on the tree → GREEN (law-green-r2.txt).
  *
  * Run: bun tests/ci/rtl-steppers.test.mjs
  * Env: AUDIT_BASE_URL attaches to a running server.
@@ -63,10 +73,12 @@ const TERMS = { version: "beta-1", hash: "p1aceh0lder-d0tn0t-5h1p-bef0re-c0unse1
 const SEED = `try { localStorage.setItem("deepwire-terms-v1", ${JSON.stringify(JSON.stringify(TERMS))}); } catch {}`;
 
 /* the line-77 stepper contract, independent of the implementation:
- * the ±1 pair and the ±5 pair, per language. AR is authored read-first
- * (logical: sign then Arabic-Indic digit). */
+ * the ±1 pair and the ±5 pair, per language. r2: BOTH languages read
+ * the code-value row in the readout's digits (Latin +5/−5, sign-first
+ * logical; the label renders under an ltr isolate — textDir sees a
+ * Latin/neutral string). */
 const LABELS = {
-  ar: { down1: "−", up1: "+", down5: "−٥", up5: "+٥" },
+  ar: { down1: "−", up1: "+", down5: "−5", up5: "+5" },
   en: { down1: "−", up1: "+", down5: "−5", up5: "+5" },
 };
 const WESTERN = /[0-9]/;
@@ -86,6 +98,7 @@ const MEASURE_SRC = `(function (want) {
   };
   return {
     found: btns.map((b) => ({ label: b.label, ...r(b.el), text: (b.el.textContent || "").trim() })),
+    codes: [...dlg.querySelectorAll("[data-dw-code]")].map((e) => (e.textContent || "").trim()),
   };
 })`;
 
@@ -129,31 +142,35 @@ if (!browser) {
           if (r.err) { expect(`${cell}: sandbox readable`, false, r.err); await ctx.close(); continue; }
           const f = r.found;
           expect(`${cell}: the four ± steppers are in the DOM`, f.length === 4, JSON.stringify(f.map((b) => b.label)));
-          if (f.length !== 4) { await ctx.close(); continue; }
 
           /* S4 — tree sync: the labels tree (the no-arabic-literals
              boundary the .tsx renders by reference) carries exactly the
-             contract strings; missing fields fail, never crash */
+             contract strings; missing fields fail, never crash. Checked
+             before the DOM-count bail so a RED state names the contract
+             row, not just a count. */
           const tree = PY_VARIABLES_SCENE_LABELS[lang] || {};
           const treeOK = tree.stepDown === want.down1 && tree.stepUp === want.up1
             && tree.stepDown5 === want.down5 && tree.stepUp5 === want.up5;
           expect(`${cell}: labels tree carries the line-77 strings (grow-only sync)`,
             treeOK, `tree ${JSON.stringify([tree.stepDown, tree.stepUp, tree.stepDown5, tree.stepUp5])}`);
 
-          /* S3 — one digit system on the chrome labels */
-          const five = f.find((b) => b.label.includes(want.up5.slice(-1)) && b.label.length > 1);
-          if (lang === "ar") {
-            const west = f.filter((b) => WESTERN.test(b.text));
-            expect(`${cell}: NO Western digit on any AR stepper label`, west.length === 0, JSON.stringify(west.map((b) => b.text)));
-            const fives = f.filter((b) => b.label.length > 1);
-            expect(`${cell}: the ±5 labels carry the Arabic-Indic ٥ (U+0665)`,
-              fives.length === 2 && fives.every((b) => ARABIC_INDIK.test(b.text)), JSON.stringify(fives.map((b) => b.text)));
-          } else {
-            const west = f.filter((b) => b.label.length > 1 && WESTERN.test(b.text));
-            expect(`${cell}: the ±5 labels carry the Western 5`, west.length === 2, JSON.stringify(west.map((b) => b.text)));
-            const an = f.filter((b) => ARABIC_INDIK.test(b.text));
-            expect(`${cell}: NO Arabic-Indic digit on any EN stepper label`, an.length === 0, JSON.stringify(an.map((b) => b.text)));
-          }
+          if (f.length !== 4) { await ctx.close(); continue; }
+
+          /* S3 — ONE DIGIT SYSTEM across the stepper row (r2): buttons
+             AND readout together in the readout's system (Western).
+             Zero Arabic-Indic digits anywhere in the row; the ±5
+             buttons carry the Latin 5 in both languages (ORDERS 07:20:
+             a button that adds 5 to y = 100 must read in the same
+             digits as the 100→105 it produces). */
+          const anRow = f.filter((b) => ARABIC_INDIK.test(b.text) || ARABIC_INDIK.test(b.label));
+          expect(`${cell}: NO Arabic-Indic digit on any stepper button (row = one system with the readout)`,
+            anRow.length === 0, JSON.stringify(anRow.map((b) => b.text)));
+          const west5 = f.filter((b) => b.label.length > 1 && WESTERN.test(b.text));
+          expect(`${cell}: the ±5 buttons read Latin +5/−5 (the readout's digits)`,
+            west5.length === 2, JSON.stringify(f.map((b) => b.text)));
+          const readout = (r.codes || []).find((t) => /x\s*\+\s*y/.test(t) && /[0-9]/.test(t));
+          expect(`${cell}: the x+y readout draws in the SAME digit system (Western, no AN)`,
+            !!readout && !ARABIC_INDIK.test(readout), JSON.stringify(r.codes || []));
 
           /* S1 — the row mirror: sorted by center x, EN reads
              −1 · +1 · −5 · +5; AR is the exact reverse (the whole row

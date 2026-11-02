@@ -195,13 +195,20 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
           player.actions.toggle();
           break;
         case "ArrowRight":
-          if (rtl) player.actions.next();
+        case "ArrowLeft": {
+          /* FINISH-LINE 88 (Director 22:20): the deck RUNS right-to-left
+             in AR — the next step sits to the LEFT of the current one, so
+             the key that points at it advances. EN runs left-to-right.
+             (The old mapping was hardcoded left-to-right in AR, and its
+             EN branch was inverted outright.) While the fullscreen focus
+             deck is open the TerminalFrame handler owns the arrows —
+             both window listeners would otherwise fire and double-step. */
+          if (document.documentElement.dataset.focus === "1") break;
+          const forward = rtl ? e.key === "ArrowLeft" : e.key === "ArrowRight";
+          if (forward) player.actions.next();
           else player.actions.prev();
           break;
-        case "ArrowLeft":
-          if (rtl) player.actions.prev();
-          else player.actions.next();
-          break;
+        }
         case "Home":
           player.actions.seekStep(0);
           break;

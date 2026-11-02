@@ -59,12 +59,21 @@ export function TerminalFrame({ dict, url, mode, onModeChange, children, deck }:
         if (!useSettingsStore.getState().keyboardShortcuts) return;
         e.preventDefault();
         if (deck.canNext) deck.onNext();
-      } else if (e.key === "ArrowRight") {
+      } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         e.preventDefault();
-        if (deck.canNext) deck.onNext();
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        if (deck.canPrev) deck.onPrev();
+        /* FINISH-LINE 88: the focused deck runs RTL in AR — the next
+           step sits to the LEFT, so ArrowLeft advances and ArrowRight
+           returns; EN keeps right-advances. (Was hardcoded
+           left-to-right with no RTL awareness.) This handler is the
+           only arrow owner in focus mode: the overlay's own keydown
+           defers while documentElement[data-focus] is set. */
+        const rtl = document.documentElement.dir === "rtl";
+        const forward = rtl ? e.key === "ArrowLeft" : e.key === "ArrowRight";
+        if (forward) {
+          if (deck.canNext) deck.onNext();
+        } else if (deck.canPrev) {
+          deck.onPrev();
+        }
       }
     };
     window.addEventListener("keydown", onKey);

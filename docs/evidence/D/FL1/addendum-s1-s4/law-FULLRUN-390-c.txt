@@ -1,0 +1,8 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the networking corpus is present (15 concepts, 5 in this run)
+⊘ chromium not launchable here (Error: launch: Executable doesn't exist at /home/z/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-he) — browser phase skipped, environment not code
+  catalog rows → docs/evidence/D/FL1/addendum-s1-s4/rows-FULLRUN-390-c.json
+net-label-crossing: 5 concepts × 5 steps × 390 px × ar+en — 0 finding row(s) across 0 concepts
+net-label-crossing: ✓ bbox ∩ polyline = ∅ and label ∩ label = ∅ on every scanned frame
+net-label-crossing: ⊘ browser phase skipped, environment not code (same env-skip the other browser laws use)

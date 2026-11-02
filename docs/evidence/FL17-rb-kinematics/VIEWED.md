@@ -76,6 +76,12 @@ readout-matches-drawing check at s3.
 - en-390-focus: "tool position x , y" / "position comes out", rows "θ1 42° / θ2 52° /
   θ3 −38°" (θ3 knob left), "(0.42, 0.81) m", "from the base frame, in metres", "one
   set of angles, one certain answer"; chip "angles go in" at joint 1; byte-same triads.
+- r2 (ORDERS 06:58 item 2): r1's ar-390-focus drew the chip's arrow tip ON the badge ١
+  circle (badge centre (178.66, 245.74), r 14; the old tip (186, 250) sat 7.9 px from
+  the centre — the digit hidden). The arrow now stops 2 px short of the badge rim: new
+  tip (169.29, 230.21), worst-case 18.0 px from the badge centre across the WHOLE
+  REST→TARGET sweep. Both r2 focus frames show ١ / 1 fully drawn with the arrowhead
+  clear of the rim; sliders ٤٢°/٥٢°/−٣٨° + «(٠.٤٢، ٠.٨١) م» byte-same as r1.
 - ar-390 (plain) + en-390 (plain): narration «الزوايا في، الموضع خارج» 3/6 states the
   convention VERBATIM: «كل زاوية تُقاس عن الوصلة التي قبلها عكس عقارب الساعة، والمحور
   y إلى الأعلى» / "each angle is measured from the link before it, counter-clockwise,
@@ -96,12 +102,16 @@ Digit systems: stage panel Arabic-Indic in AR / Latin in EN, one system per card
 
 ## s4 — chain: "FK is a chain of rotations" (step 4) — checklist B3 (the ADDED step)
 
-- ar-390-focus: the term LEDGER — «سجل الحدود — المجاميع الجارية (م)» with three term
-  rows drawn "l1·cos q1 ( — , — )", "+ l2·cos(q1+q2) ( — , — )", "+ l3·cos(q1+q2+q3)
-  ( — , — )" dimmed at the opening beat (pre-accumulation), footer «y كذلك بـ sin».
-  Stage: the BASE FRAME triad at joint ١ labelled x (red) / y (green); hint
-  «الحركة الأمامية FK سلسلة دوران / كل مفصل يدير الوصلات التي بعده / نجمع الحدود
-  واحدًا واحدًا حتى موضع الطرف».
+- ar-390-focus (r2, landed): the term LEDGER — «سجل الحدود — المجاميع الجارية (م)» with
+  all three rows LIT amber after the accumulation beat (the r2 harness presses Play,
+  waits until every sum is drawn at effective opacity ≥ 0.9 with an on-stage rect, then
+  pauses): "l1·cos q1 | (٠.٣٣، ٠.٢٦) م", "+ l2·cos(q1+q2) | (٠.٣٢، ٠.٦٠) م",
+  "+ l3·cos(q1+q2+q3) | (٠.٣٧، ٠.٨٢) م" — Arabic-Indic digits + U+060C separator +
+  م, ONE digit system, footer «y كذلك بـ sin». (r1 caught the pre-lit beat: the
+  deep-link pauses at stepT 0, so every row drew «( — , — )» — disclosed in r1,
+  re-shot landed in r2 per ORDERS 06:58 item 1.) Stage: the BASE FRAME triad at
+  joint ١ labelled x (red) / y (green); hint «الحركة الأمامية FK سلسلة دوران /
+  كل مفصل يدير الوصلات التي بعده / نجمع الحدود واحدًا واحدًا حتى موضع الطرف».
 - ar-390 (plain): narration «الحركة الأمامية سلسلة دوران» 4/6 with the WORKED
   accumulation in the pixels: «عند 38°و54°و−14° تتراكم الحدود في 0.33: x: ثم
   0.33 − 0.01 = 0.32 ثم 0.32 + 0.05 = 0.37 م؛ وفي y: … 0.26 … 0.60 … 0.82» (bidi
@@ -109,8 +119,10 @@ Digit systems: stage panel Arabic-Indic in AR / Latin in EN, one system per card
   fk(l = .42/.34/.23) at (38°, 54°, −14°): x terms 0.331 → 0.331−0.012 = 0.319 →
   0.319+0.048 = 0.367 ≈ 0.33 / 0.32 / 0.37 ✓; y terms 0.259 / +0.340 → 0.598 /
   +0.225 → 0.823 ≈ 0.26 / 0.60 / 0.82 ✓. Every running sum true.
-- en-390-focus: "the term ledger — running sums (m)", same three rows "( — , — )"
-  dimmed, "y likewise, with sin"; base triad x/y labelled.
+- en-390-focus (r2, landed): "the term ledger — running sums (m)", three LIT rows
+  "l1·cos q1 | (0.33, 0.26) m", "+ l2·cos(q1+q2) | (0.32, 0.60) m",
+  "+ l3·cos(q1+q2+q3) | (0.37, 0.82) m" (Latin digits, U+002C, m — one digit system),
+  footer "y likewise, with sin"; base triad x/y labelled. Same landed protocol.
 - en-390 (plain): "FK is a chain of rotations" 4/6: "the final position is a sum of
   three terms, because each joint turns everything after it: the direction of the
   second link is the sum of two angles, not its own angle alone. Worked example: at
@@ -121,8 +133,8 @@ multiplying as ledger terms (the accumulated angles q1, q1+q2, q1+q2+q3 ARE "eac
 turns every link after it"), running sums that update TERM BY TERM (0.33 → 0.32 → 0.37
 x; 0.26 → 0.60 → 0.82 y — all hand-verified), units م/(m), and the link-lighting beat
 rides the same step (the (—,—) → values transition; the law's timing block cited at the
-wrap). Frames caught the pre-lit beat in both langs; the lit state is the s4 loop the
-law drives.
+wrap). r1's deep-link frames held the pre-lit beat (stepT 0); the r2 landed frames
+draw every running sum IN THE PIXELS — quoted above, cross-checked in the r2 section.
 
 ## s5 — workspace: the ring of reach (step 5) — geometry truth (line-17 frame)
 
@@ -209,3 +221,58 @@ evidence; the tick itself is the Director's.
 Laws at tip fce0868f: rb-kinematics 196 green (law-rb-kinematics.txt) · loop-one-clock
 45 concepts 0 rows (law-loop-one-clock.txt) · ar-digits GREEN incl. FL63-r2 L4
 (law-ar-digits.txt).
+
+---
+
+# r2 — ORDERS 06:58 (4b738da6): both PARTIAL items closed
+
+## 1) s4 ledger filmed LIT (item 1)
+
+The r1 deep-link (?step=4) frames were paused at stepT 0, where MStepChain's
+phase(i) = stepT > i/3 has fired zero times — every row drew the placeholder
+«( — , — )». The r2 harness (shoot-scene-landed.mjs, committed here) presses the
+player's OWN Play (aria «تشغيل» / "Play"), polls until ALL THREE ledger sums sit in
+the svg text at effective opacity ≥ 0.9 (el + ancestors) with on-stage rects (the
+w5b r3 lesson: textContent alone false-positives on opacity-0 nodes), then pauses
+(«إيقاف مؤقت» / "Pause") on the landed frame — landedAtCapture:true both langs.
+
+The drawn values, quoted from the zoomed pixel crop of the AR focus frame and
+byte-identical in scene-texts-s4.txt:
+
+- AR: "l1·cos q1" → «(٠.٣٣، ٠.٢٦) م» · "+ l2·cos(q1+q2)" → «(٠.٣٢، ٠.٦٠) م» ·
+  "+ l3·cos(q1+q2+q3)" → «(٠.٣٧، ٠.٨٢) م» (digits U+0660–U+0669, separator U+060C,
+  unit م)
+- EN: "(0.33, 0.26) m" · "(0.32, 0.60) m" · "(0.37, 0.82) m"
+
+Cross-check vs fk(CHAIN_Q = 38°/54°/−14°, l = 0.42/0.34/0.23): x 0.331/0.319/0.367 →
+0.33/0.32/0.37 ✓; y 0.259/0.598/0.823 → 0.26/0.60/0.82 ✓ — the same numbers ORDERS
+06:58 recomputes. Ledger title «سجل الحدود — المجاميع الجارية (م)» / "the term
+ledger — running sums (m)" and footer «y كذلك بـ sin» / "y likewise, with sin"
+unchanged from r1.
+
+## 2) s3 arrow vs badge ١ — law row born RED → GREEN (item 2)
+
+- RED (law-s3-arrow-red.txt): new section N in rb-kinematics.test.mjs re-derives the
+  base joint's badge centre from the MOBILE module's own constants (M_AREA_Y 100 /
+  M_AREA_H 328 / MARGIN 0.12 / pad 14 → fitView) + the kit's ArmGlyph badge geometry
+  (r = max(6.5, max(7, 0.14·l·px)·0.62); badge circle r 14 at dist r+18 on the up-half
+  perpendicular to link 1; pol() carries the y-flip) and holds BOTH arrow tips
+  ≥ 16 px (rim 14 + 2 air) from the badge centre at 25 sampled poses of the
+  REST→TARGET sweep. Born RED: worst 7.9 px — 2 rows FAILED, 200 assertions.
+- Fix: the mobile s3 arrow tip (rb-kinematics-mobile-steps.tsx) moved (186, 250) →
+  (169.29, 230.21), head rebuilt along the same bearing — 2 px short of the badge rim
+  at REST, worst 18.0 px across the whole sweep. No other pixel moved: sliders
+  ٤٢°/٥٢°/−٣٨°, readout «(٠.٤٢، ٠.٨١) م» / "(0.42, 0.81) m" byte-same as r1.
+- GREEN (law-s3-arrow-green.txt): 200 assertions green, worst 18.0 px, exit 0.
+  Sibling laws re-run at the same tip: ar-digits GREEN (incl. the FL63-r2 L4 pins).
+- Re-shot AR+EN 390 (plain + focus) with the r1 protocol (shoot-scene.mjs); all four
+  PNGs opened: badge ١ / 1 fully drawn, arrowhead clear of the rim.
+
+## Author (item 3)
+
+Commits from this entry on are authored Omar <omaroped1@gmail.com> — the clone's
+git config user.name/email were Z User <z@container> before (ORDERS 06:58 item 3);
+pushed history left unrewritten per the order.
+
+Frames: rb-kinematics-{s3,s4}-{ar,en}-390{,-focus}.png (8) · MD5SUMS-r2.txt ·
+harness: shoot-scene-landed.mjs · texts regenerated at r2: scene-texts-{s3,s4}.txt.

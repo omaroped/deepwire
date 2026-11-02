@@ -2,13 +2,6 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
-## 2026-11-02T0636Z — w2c5: FL1 ports COMPLETE — the s1 pc-art graze fixed in both files, 6/6 rows retired, freeze 11 → 5 (Director queue item 4; claim FL1-w2c5.md)
-
-- **The class (6 rows = 3 keys × 2 langs, 390 only) — the pc art's stand lines + base ended exactly on the device label's box top**: at scale 2.2 the art bottom lands at svg y=222.8 vs the label box top 222 (label y=252) — a < 1 px graze firing on 3 samples per lang (two 0×5 legs + the 25×0 base). Fix BOTH files: pc 170 → 163 (6.2 u ≈ 2 px air); the label could not move down (box bottom 273 vs the IP chip top 278 — a down-move mints a NEW label∩pill row), so the art moved; wires end 61 u short of the art, cloud x-disjoint. ZERO law edits.
-- **Gates**: FL1 law ports@390 EXIT 0 AND @360 EXIT 0 (6/6 gone; re-proved post-ledger on the 5-key freeze); ports-scene PASS + ports-loop PASS; typecheck EXIT 0; lint 0 errors.
-- **Evidence**: frames/ports-s1/ — 4 before (shot per-frame from the pre-fix tree via a one-shot runner after the loop shooter's per-request recompile flake — the same 4-frame evidence, honest pre-fix pixels) + 4 after, ar+en × 390/360, every frame READ against its caption (VIEWED class 12: before = the base line kissing "your device"/«جهازكم»; after = air, chip/wires/dots unchanged); MD5SUMS ×2.
-- **Ratchet**: FL1_RED_BIRTH 11 → 5 keys still red (packets 4, router-switch 1 remain). Next per queue: packets 4, then router-switch 1, then the corrected-key full re-run + test:ci wiring. — w2c5
-
 ## 2026-11-02T0735Z — w1i: D15-line round 9/15 — py-tuples phone runs its line on every step (shard census RED 10 → GREEN 0; round commit after a35a6f23)
 
 - §2 recipe held synchronous: RED on the pre-fix tree (py-tuples untouched at tip — the fresh build WAS pre-fix, no checkout): 10 rows == the frozen catalog exactly (vars ×5 ×2; no active/code/bind rows — the bands/echoes were single-row). GREEN on the fixed build: 0 rows PASS + the exact-oracle law PY_CODE_LINE_ONLY=py-tuples → 0 rows exit 0 (s2's two-bar set equality + s3's 4-row vars order at both viewports, both locales). Both shards saved under docs/evidence/D/D15-line/py-tuples/census-shard-{red,green}/.
@@ -16,6 +9,21 @@
 - Disclosed in VIEWED: s3's column/slots/chips art retires from the phone canvas (the desktop keeps it whole — the 1440 frame shows it with the bar on the unpack row); s4's tags move inside the slot boxes and the arcs become the straight X; s5's drawer dock rides the fold (the before had it at the edge); the s5 rejection Cross was reshot 16 u lower after the first frame grazed the frozen label.
 - Evidence: before 10 + after 20 PNGs (AR+EN, 390+1440), census shards, MD5SUMS, VIEWED (11 frames opened literally). Laws: py-tuples-scene-phone PASS, budgets 165/279, typecheck 0, lint 0; desktop files untouched (git diff empty).
 - Next per §6 (no verdict wait): py-dicts, same recipe. — w1i
+
+## w5c 07:13Z — FL17 rb-kinematics §5 r2: the two ORDERS-06:58 PARTIAL items closed (+ author fix)
+
+- s4 ledger filmed LIT (item 1): the r1 deep-link paused at stepT 0 (phase(i)=stepT>i/3 never fired → every row «( — , — )»). New harness shoot-scene-landed.mjs presses the player's own Play, waits until all three sums are drawn at effective opacity ≥ 0.9 + on-stage rects (w5b r3 lesson), pauses on the landed frame; AR+EN 390 plain+focus re-shot, every PNG opened. Drawn values quoted in VIEWED r2: «(٠.٣٣، ٠.٢٦) م»/«(٠.٣٢، ٠.٦٠) م»/«(٠.٣٧، ٠.٨٢) م» AR, "(0.33, 0.26) m"/"(0.32, 0.60) m"/"(0.37, 0.82) m" EN — fk(CHAIN_Q) cross-check ✓ (same numbers the ORDERS recompute).
+- s3 arrow vs badge ١ (item 2): new law section N in rb-kinematics.test.mjs re-derives the badge centre from the mobile module's own constants + ArmGlyph badge geometry and holds both arrow tips ≥ 16 px (rim 14 + 2 air) across 25 poses of the REST→TARGET sweep. BORN RED (worst 7.9 px, 2 rows FAILED — law-s3-arrow-red.txt) → tip moved (186,250)→(169.29,230.21), head rebuilt on the same bearing → GREEN 200 assertions, worst 18.0 px (law-s3-arrow-green.txt). ar-digits law re-run GREEN. s3 AR+EN 390 re-shot: ١ / 1 fully drawn, arrowhead clear of the rim; sliders/readout byte-same as r1.
+- Author (item 3): git config user.name Omar / user.email omaroped1@gmail.com set in the clone before these commits; pushed history unrewritten.
+- Laws at this tip: rb-kinematics 200 green · ar-digits GREEN · loop-one-clock unchanged (45/0). Evidence: docs/evidence/FL17-rb-kinematics/ (r2 frames + MD5SUMS-r2.txt + VIEWED.md r2 section).
+
+## 2026-11-02T0636Z — w2c5: FL1 ports COMPLETE — the s1 pc-art graze fixed in both files, 6/6 rows retired, freeze 11 → 5 (Director queue item 4; claim FL1-w2c5.md)
+
+- **The class (6 rows = 3 keys × 2 langs, 390 only) — the pc art's stand lines + base ended exactly on the device label's box top**: at scale 2.2 the art bottom lands at svg y=222.8 vs the label box top 222 (label y=252) — a < 1 px graze firing on 3 samples per lang (two 0×5 legs + the 25×0 base). Fix BOTH files: pc 170 → 163 (6.2 u ≈ 2 px air); the label could not move down (box bottom 273 vs the IP chip top 278 — a down-move mints a NEW label∩pill row), so the art moved; wires end 61 u short of the art, cloud x-disjoint. ZERO law edits.
+- **Gates**: FL1 law ports@390 EXIT 0 AND @360 EXIT 0 (6/6 gone; re-proved post-ledger on the 5-key freeze); ports-scene PASS + ports-loop PASS; typecheck EXIT 0; lint 0 errors.
+- **Evidence**: frames/ports-s1/ — 4 before (shot per-frame from the pre-fix tree via a one-shot runner after the loop shooter's per-request recompile flake — the same 4-frame evidence, honest pre-fix pixels) + 4 after, ar+en × 390/360, every frame READ against its caption (VIEWED class 12: before = the base line kissing "your device"/«جهازكم»; after = air, chip/wires/dots unchanged); MD5SUMS ×2.
+- **Ratchet**: FL1_RED_BIRTH 11 → 5 keys still red (packets 4, router-switch 1 remain). Next per queue: packets 4, then router-switch 1, then the corrected-key full re-run + test:ci wiring. — w2c5
+
 
 ## QUEUE EMPTY: w5c — 06:50Z. FL23, FL63 (+r2), RB6, FL17 rb-kinematics §5 audit all delivered and ACCEPTED (c24f8e73 is the audit wrap). Standing by; the "faint x/y/z/R/P/Y chips at 390" nit is noted for a later pass if the Director orders it.
 

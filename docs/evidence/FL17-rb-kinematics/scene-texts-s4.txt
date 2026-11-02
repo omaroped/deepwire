@@ -1,4 +1,4 @@
-### ar (2026-11-02T05:43:19.622Z)
+### ar landedAtCapture:true (paused after the third ledger stamp; expected 3 values)
 svg: DWG RBT-07 · DOF FK
 svg: درجات الحرية والحركة الأمامية
 svg: ١
@@ -11,16 +11,16 @@ svg: x
 svg: y
 svg: سجل الحدود — المجاميع الجارية (م)
 svg: l1·cos q1
-svg: ( — , — )
+svg: (٠.٣٣، ٠.٢٦) م
 svg: + l2·cos(q1+q2)
-svg: ( — , — )
+svg: (٠.٣٢، ٠.٦٠) م
 svg: + l3·cos(q1+q2+q3)
-svg: ( — , — )
+svg: (٠.٣٧، ٠.٨٢) م
 svg: y كذلك بـ sin
 narr: الفكرة: الموضع النهائي مجموع ثلاثة حدود، لأن كل مفصل يدير كل ما بعده: اتجاه الوصلة الثانية هو مجموع زاويتين لا زاويتها وحدها. مثال بالأرقام: عند 38° و54° و−14° تتراكم الحدود في x: 0.33 ثم 0.33 − 0.01 = 0.32 ثم 0.32 + 0.05 = 0.37 م؛ وفي y: 0.26 ثم 0.60 ثم 0.82 م، فيستقر المقبض عند (0.37، 0.82) م. خطأ شائع: حساب الحد الثاني بزاويته وحدها: 0.34 × cos 54° = 0.20 م؛ والصحيح cos(q1+q2) عند 92° فيعطي 0.34 × cos 92° = −0.01 م. في الواقع: مكتبة KDL تحسب موضع الطرف بضرب دورانات متتالية كهذه.
 narr: الشرح
 
-### en (2026-11-02T05:43:27.218Z)
+### en landedAtCapture:true (paused after the third ledger stamp; expected 3 values)
 svg: DWG RBT-07 · DOF FK
 svg: DOF & Forward Kinematics
 svg: 1
@@ -33,11 +33,11 @@ svg: x
 svg: y
 svg: the term ledger — running sums (m)
 svg: l1·cos q1
-svg: ( — , — )
+svg: (0.33, 0.26) m
 svg: + l2·cos(q1+q2)
-svg: ( — , — )
+svg: (0.32, 0.60) m
 svg: + l3·cos(q1+q2+q3)
-svg: ( — , — )
+svg: (0.37, 0.82) m
 svg: y likewise, with sin
 narr: The idea: the final position is a sum of three terms, because each joint turns everything after it: the direction of the second link is the sum of two angles, not its own angle alone. Worked example: at 38°, 54° and −14° the terms accumulate in x: 0.33, then 0.33 − 0.01 = 0.32, then 0.32 + 0.05 = 0.37 m; and in y: 0.26, then 0.60, then 0.82 m, so the gripper settles at (0.37, 0.82) m. Common mistake: computing the second term with its own angle alone: 0.34 × cos 54° = 0.20 m; the right one is cos(q1+q2) at 92°, giving 0.34 × cos 92° = −0.01 m. In real life: the KDL library computes the tip position by multiplying successive rotations like these.
 narr: Narration

@@ -14,6 +14,7 @@ import {
 } from "./py-dicts-scene-texts"; /* ORDERS 18:00 — per-locale keys: AR truth + EN mirror */
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import type { PyDictsLabels } from "./py-dicts-labels";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 const INK2 = "var(--ink-2)";
 const INK3 = "var(--ink-3)";
@@ -43,15 +44,6 @@ export function MCard({ children }: { children: React.ReactNode }) {
     <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
       <rect x={16} y={446} width={358} height={190} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
       {children}
-    </motion.g>
-  );
-}
-
-export function MCode({ h = 48, children }: { h?: number; children: React.ReactNode }) {
-  return (
-    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.3 }}>
-      <rect x={16} y={118} width={358} height={h} rx={10} fill="var(--panel)" />
-      <g data-dw-code="true">{children}</g>
     </motion.g>
   );
 }
@@ -109,43 +101,63 @@ export function MKeyChip({ w, label, color }: { w: number; label: string; color:
   );
 }
 
-const ORDER_Y = [204, 244, 284];
-const ORDER_ORIGIN: Array<[number, number]> = [[135, 146], [78, 176], [186, 176]];
+const ORDER_Y = [286, 322, 358];
+/* the pair chips EMERGE from the vars row they just landed in
+   (the table IS the dict — rows grow pair by pair) and fly to
+   their drawers below */
+const ORDER_ORIGIN: Array<[number, number]> = [[210, 225], [210, 247], [210, 269]];
 
 export function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: number }) {
   const u = clamp01(stepT);
   const T = pyDictsTexts(L.lang);
   const pairs = T.T8;
   const keys = [T.T9, T.T10, T.T11];
+  const landed = pairs.filter((_, i) => u >= i * 0.25 + 0.16);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s4Hint} />
-      <MCode h={72}>
-        <Lbl x={40} y={146} size={16} anchor="start" fill="var(--stage-ink)">
+      {/* D15-line: the rebuilt-cabinet lines RUN (bar on line 1) + the
+          user table that GROWS pair by pair — the fake MCode band
+          retires (py-tuples idiom) */}
+      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0}
+        lines={[<text key="rebuild-1" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>user</tspan><tspan fill={INK2}>{" = {"}</tspan>
           <CodeTspan text={T.T9} fill={GREEN} /><tspan fill={INK2}>{": …,"}</tspan>
-        </Lbl>
-        <Lbl x={40} y={176} size={16} anchor="start" fill="var(--stage-ink)">
+        </text>,
+        <text key="rebuild-2" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
           <CodeTspan text={T.T10} fill={GREEN} /><tspan fill={INK2}>{": …, "}</tspan>
           <CodeTspan text={T.T11} fill={GREEN} /><tspan fill={INK2}>{": … }"}</tspan>
-        </Lbl>
-      </MCode>
+        </text>]} />
+      {/* D15 §8: user grows pair by pair in insertion order (python3 AR:
+          {"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27};
+          EN: {"name": "سارة", "city": "الرياض", "age": 27}) —
+          ONE variable, the grown dict across continuation rows (the
+          full 3-pair value cannot fit one 358 u row at size 16) */}
+      <PyVarsTable x={16} y={174} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+        rows={landed.map((p, i) => ({
+          name: i === 0 ? "user" : "",
+          value: i === 0 ? `{${landed.map((q, k) => `${keys[k]}: ${q.v}`).join(", ")}}` : `${keys[i]}: ${p.v}`,
+          valueNode: <>{i === 0 ? "{" : null}<CodeTspan text={keys[i]} />{": "}<CodeTspan text={p.v} />{i === landed.length - 1 ? "}" : ","}</>,
+          fresh: i === landed.length - 1 && u < 0.78,
+        }))} />
       <Fade delay={0.4}>
-        {ORDER_Y.map((y) => (<SlotDashed key={y} x={75} y={y} w={240} h={34} />))}
+        {ORDER_Y.map((y) => (<SlotDashed key={y} x={75} y={y} w={240} h={30} />))}
       </Fade>
+      {/* every frame a pure function of stepT: pair k lands in the table,
+          its chip flies to drawer k, stamp k lands */}
       {pairs.map((p, i) => {
         const y = ORDER_Y[i];
         const op = win(u, i * 0.25 + 0.1, 0.08);
         const st = win(u, i * 0.25 + 0.16, 0.08);
         const fl = flyerAt(u, i);
         const fx = lerp(ORDER_ORIGIN[i][0], 195, fl.f);
-        const fy = lerp(ORDER_ORIGIN[i][1], y + 17, fl.f);
+        const fy = lerp(ORDER_ORIGIN[i][1], y + 15, fl.f);
         return (
           <g key={p.k}>
             <g opacity={op} transform={`translate(${-18 * (1 - op)} 0)`}>
-              <MDrawer x={75} y={y} k={p.k} v={p.v} />
+              <MDrawer x={75} y={y} w={240} h={30} k={p.k} v={p.v} />
             </g>
-            <g opacity={st} transform={`translate(330 ${y + 17}) scale(${0.5 + 0.5 * st})`}>
+            <g opacity={st} transform={`translate(330 ${y + 15}) scale(${0.5 + 0.5 * st})`}>
               <MStamp x={0} y={0} n={p.n} />
             </g>
             {fl.op > 0 ? (
@@ -156,58 +168,57 @@ export function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: 
           </g>
         );
       })}
-      <Fade delay={0.55}>
-        <rect x={75} y={324} width={240} height={106} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} />
+      <MCard>
+        <Lbl x={195} y={478} size={16} weight={700} fill={AMBER}>{L.insertionOrder}</Lbl>
         <g data-dw-code="true">
-          <Lbl x={88} y={342} size={16} weight={700} anchor="start" fill={AMBER}>print(user)</Lbl>
+          <Lbl x={195} y={506} size={16} weight={700} fill={AMBER}>print(user)</Lbl>
         </g>
+        {/* print(user) — the rows highlight in the SAME insertion order
+            (the desktop print-card truth, riding the note card) */}
         {pairs.map((p, i) => {
           const vis = win(u, 0.78 + i * 0.07, 0.05);
           return (
             <g key={`row-${i}`}>
-              <rect x={84} y={358 + i * 24} width={222} height={20} rx={6} fill={GREEN} opacity={0.14 * vis} />
+              <rect x={36} y={525 + i * 26} width={318} height={22} rx={6} fill={GREEN} opacity={0.14 * vis} />
               <g data-dw-code="true" opacity={0.35 + 0.65 * vis}>
-                <Lbl x={92} y={368 + i * 24} size={16} anchor="start" fill="var(--stage-ink)">
+                <Lbl x={195} y={536 + i * 26} size={16} fill="var(--stage-ink)">
                   <CodeTspan text={keys[i]} fill={GREEN} /><tspan fill={INK2}>{": "}</tspan><CodeTspan text={p.v} fill={CYAN} />
                 </Lbl>
               </g>
             </g>
           );
         })}
-        <g opacity={win(u, 0.86, 0.06)}><Check x={338} y={342} size={17} color={GREEN} /></g>
-      </Fade>
-      <MCard>
-        <Lbl x={195} y={478} size={16} weight={700} fill={AMBER}>{L.insertionOrder}</Lbl>
-        <g data-dw-code="true">
-          <Lbl x={195} y={512} size={16} weight={700} fill={AMBER}>print(user)</Lbl>
-          <Lbl x={195} y={546} size={16} fill="var(--stage-ink)">
-            <CodeTspan text={T.T9} fill={GREEN} /><tspan fill={INK2}>{" → "}</tspan><CodeTspan text={T.T10} fill={GREEN} />
-            <tspan fill={INK2}>{" → "}</tspan><CodeTspan text={T.T11} fill={GREEN} />
-          </Lbl>
-        </g>
+        <g opacity={win(u, 0.86, 0.06)}><Check x={338} y={506} size={17} color={GREEN} /></g>
       </MCard>
     </motion.g>
   );
 }
 
-const COMP_Y = [196, 250, 304];
+const COMP_Y = [236, 290, 344];
 
 export function StepComprehension({ labels: L }: { labels: PyDictsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s5Hint} />
-      <MCode>
-        <Lbl x={40} y={146} size={16} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={VIOLET}>squares</tspan><tspan fill={INK2}>{" = {"}</tspan><tspan fill={VIOLET}>n</tspan><tspan fill={INK2}>{": "}</tspan>
-          <tspan fill={CYAN}>n**2</tspan><tspan fill={AMBER}>{" for "}</tspan><tspan fill={VIOLET}>n</tspan><tspan fill={AMBER}>{" in "}</tspan>
-          <tspan fill={CYAN}>{"(1, 2, 3)"}</tspan><tspan fill={INK2}>{"}"}</tspan>
-        </Lbl>
-      </MCode>
-      <motion.rect x={24} y={122} width={90} height={40} rx={8} fill={ACC}
+      {/* D15-line: the comprehension line RUNS (bar on it) + the squares
+          table — the fake MCode band retires (py-tuples idiom) */}
+      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0}
+        lines={[[["squares", VIOLET], [" = {", INK2], ["n", VIOLET], [": ", INK2],
+          ["n**2", CYAN], [" for ", AMBER], ["n", VIOLET], [" in ", AMBER],
+          ["(1, 2, 3)", CYAN], ["}", INK2]]]} />
+      {/* the code line sweeps its glow as it executes — re-aligned
+          to the shared panel's row band (y 112–140) */}
+      <motion.rect x={24} y={112} width={90} height={28} rx={8} fill={ACC}
         initial={{ opacity: 0.1, x: 0 }} animate={{ opacity: [0.1, 0.16, 0.1], x: [0, 130, 260] }}
         transition={{ delay: 0.5, duration: 2.0, times: [0, 0.5, 1], ease: "linear" }} />
+      {/* D15 §8: squares binds once the expression finishes
+          (python3: {n: n**2 for n in (1, 2, 3)} → {1: 1, 2: 4, 3: 9}) */}
+      <Fade delay={2.3} y={8}>
+        <PyVarsTable x={16} y={150} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+          rows={[{ name: "squares", value: "\u2066{1: 1, 2: 4, 3: 9}\u2069", fresh: true }]} />
+      </Fade>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.3, duration: 0.6 }}>
-        <Aura x={195} y={267} r={88} color={ACC} />
+        <Aura x={195} y={307} r={88} color={ACC} />
       </motion.g>
       {["1", "2", "3"].map((k, i) => (
         <motion.g key={k} initial={{ opacity: 0, scale: 0.72 }} animate={{ opacity: 1, scale: 1 }}
@@ -215,7 +226,7 @@ export function StepComprehension({ labels: L }: { labels: PyDictsLabels }) {
           <MDrawer x={75} y={COMP_Y[i]} k={k} v={["1", "4", "9"][i]} platePop={1.2 + i * 0.25} />
         </motion.g>
       ))}
-      <Fade delay={2.55}><Chip x={195} y={386} label={L.comprehension} color={ACC} fontSize={16} h={28} /></Fade>
+      <Fade delay={2.55}><Chip x={195} y={412} label={L.comprehension} color={ACC} fontSize={16} h={28} /></Fade>
       <MCard>
         <Lbl x={195} y={478} size={16} weight={700} fill={ACC}>{L.comprehension}</Lbl>
         <g data-dw-code="true">

@@ -35,6 +35,16 @@
          (code) order — cells AND code lines.
    Fixture dir matches the page truth (AR under dir=rtl — the
    live-page environment the lists law hardened).
+   CONTINUATION-ROWS AMENDMENT (ORDERS 20:58 build, disclosed):
+   the phone s4 table renders ONE variable (user, the grown dict)
+   ACROSS continuation rows — the full 3-pair value cannot fit one
+   358 u row at size 16. A continuation row ("المدينة": "الرياض",)
+   carries NO brace, so the {‑first rule cannot bind it; the
+   amendment: (a) the {‑first rule binds every brace-carrying vars
+   text exactly as before; (b) NEW: within one data-dw-vars group,
+   if ANY text carries a brace, the TOPMOST collected text must be
+   the brace-carrier (the fragment set must OPEN with its brace
+   row) — equally strict, never a gate weakening.
    EN-KEYS CONTRACT (ORDERS 18:00, born RED): the EN locale carries
    ENGLISH dict keys (name/city/age/phone) — no Arabic key literal
    on any EN surface; the Arabic keys are the AR truth only, while
@@ -107,6 +117,7 @@ writeFileSync(file, html);
 const probe = () => {
   const AR = /[\u0600-\u06FF]/;
   const CTRL = /[\u200E-\u200F\u202A-\u202E\u2066-\u2069]/;
+  const BRACE = /[{}]/;
   /* NOTE: no opacity gate — the static SSR fixture carries the
      framer-motion entrance styles (initial opacity 0); this law measures
      bidi GEOMETRY (per-character x), not paint visibility. The real-page
@@ -119,9 +130,11 @@ const probe = () => {
   for (const g of document.querySelectorAll('g[data-dw-vars="true"], g[data-dw-code="true"]')) {
     const kind = g.hasAttribute("data-dw-vars") ? "vars" : "code";
     const scene = g.closest("div[data-scene]")?.getAttribute("data-scene") ?? "?";
+    const gkey = `${scene}|${kind}|${[...g.querySelectorAll("text")].map((t) => t.textContent).join("\u0001")}`;
     const texts = [...g.querySelectorAll("text")]
       .map((t) => ({ t, r: visible(t) }))
       .filter((x) => x.r && x.t.textContent.trim() !== "");
+    let groupFirstBrace = null;
     for (const { t, r } of texts) {
       const raw = t.textContent;
       const n = raw.length;
@@ -146,14 +159,26 @@ const probe = () => {
         { length: c.end - c.start + 1 }, (_, k) => x[c.start + k])));
       const order = clusters.map((_, k) => k).sort((a, b) => lefts[a] - lefts[b]);
       const firstGlyph = [...vis].sort((a, b) => a.x - b.x)[0].ch;
+      const braced = BRACE.test(raw);
+      /* group-level: the TOPMOST collected text of a brace-set must
+         carry the brace (the fragment set opens with its brace row) */
+      if (kind === "vars" && groupFirstBrace === null) groupFirstBrace = braced;
       cells.push({
-        scene, kind,
+        scene, kind, gkey,
         text: raw.slice(0, 44),
         itemOrder: order.join("<"),
         firstGlyph,
-        opens: kind === "vars" ? firstGlyph === "{" : true,
+        braced,
+        opens: kind === "vars" ? (firstGlyph === "{" || !braced) : true,
         inOrder: order.every((v, k) => v === k),
       });
+    }
+    if (kind === "vars" && groupFirstBrace !== null) {
+      /* groupFirstBrace holds whether the TOPMOST text was the brace
+         carrier (null → no multi-cluster text in this group) */
+      if (!groupFirstBrace) {
+        cells.push({ scene, kind, gkey, text: "(group order)", itemOrder: "", firstGlyph: "", braced: true, opens: false, inOrder: true });
+      }
     }
   }
   return cells;

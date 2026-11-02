@@ -4,9 +4,10 @@
    18:00 re-shoot, ACCEPTED 19:40), and py-dicts ALL 5 STEPS at the
    phone surface 390×844 (ORDERS 19:40 "still owed: 390 phone frames …
    on every step where the vars cell is visible" — at 390 the dicts
-   composition carries the dict state in the stage's own code lane
-   g[data-dw-code] (MCode) + drawer cells on EVERY step — the oracle
-   census itself counts py-dicts@390:{ar,en}:vars = 5), AR+EN, on the
+   composition NOW carries the dict state in the SHARED PyCodePanel
+   code lane g[data-dw-code] + drawer cells + the §8 PyVarsTable on
+   EVERY step (the 20:58 phone vars build; the law:
+   tests/ci/py-dicts-phone-vars.test.mjs, born RED 20/20 → GREEN), AR+EN, on the
    FIXED tree (standalone build via the shared harness — rebuilds when
    src/ is newer than BUILD_ID, so the served page IS tip).
    ?step=N is 1-based (concept-player parseStepParam). entry pins the
@@ -256,16 +257,19 @@ for (const { concept, step, w } of SHOTS_) {
         }
         if (cell && cell.w) rects[name] = { x: cell.x, y: cell.y, w: cell.w, h: cell.h };
 
-        /* 390 (19:40): the dict CODE lane (MCode, first g[data-dw-code])
-           and the MCard readout band must sit fully in view — the phone
-           analog of the 18:00 vars-cell assert. Rects recorded for the
-           crop pass. */
+        /* 390 (19:40): the dict CODE lane (first g[data-dw-code]) and
+           the MCard readout band must sit fully in view — the phone
+           analog of the 18:00 vars-cell assert. 20:58: the VARS CELL
+           itself must also be fully in view in the focused frame (the
+           law's first-view assert covers the unfocused window; the
+           frame proves the cell's pixels). Rects recorded for crops. */
         if (!desktop) {
           const lane = await page.evaluate((pickSrc) => {
             const svg = eval(pickSrc);
             if (!svg) return null;
             const sr = svg.getBoundingClientRect();
             const gs = [...svg.querySelectorAll('g[data-dw-code="true"]')];
+            const vg = svg.querySelector('g[data-dw-vars="true"]');
             const rr = (g) => {
               if (!g) return null;
               const r = g.getBoundingClientRect();
@@ -274,6 +278,7 @@ for (const { concept, step, w } of SHOTS_) {
             return {
               svg: { x: sr.x, y: sr.y, w: sr.width, h: sr.height },
               code: rr(gs[0]),
+              vars: rr(vg),
               card: rr(gs.length > 1 ? gs[gs.length - 1] : null),
               vh: window.innerHeight,
             };
@@ -284,7 +289,10 @@ for (const { concept, step, w } of SHOTS_) {
           if (!lane.code || !lane.code.w) throw new Error("no dict code lane (g[data-dw-code]) at 390");
           if (lane.code.y < 94 || lane.code.y + lane.code.h > lane.vh - 4)
             throw new Error(`dict code lane not fully in view at 390: ${JSON.stringify(lane.code)} vh=${lane.vh}`);
-          rects390[name] = { svg: lane.svg, code: lane.code, card: lane.card };
+          if (!lane.vars || !lane.vars.w) throw new Error("no vars cell (g[data-dw-vars]) at 390 — FINISH-LINE 20");
+          if (lane.vars.y < 48 || lane.vars.y + lane.vars.h > lane.vh - 4)
+            throw new Error(`vars cell not fully in view at 390: ${JSON.stringify(lane.vars)} vh=${lane.vh}`);
+          rects390[name] = { svg: lane.svg, code: lane.code, vars: lane.vars, card: lane.card };
           pngs390.push([outDir, name]);
         }
 
@@ -340,6 +348,12 @@ for (const [outDir, name] of pngs390) {
     const sx = clamp(Math.round(R.code.x - pad), 0, imgW), sy = clamp(Math.round(R.code.y - pad), 0, imgH);
     const sw = clamp(Math.round(R.code.w + pad * 2), 1, imgW - sx), sh = clamp(Math.round(R.code.h + pad * 2), 1, imgH - sy);
     await cropPng(src, resolve(outDir, "crops", `${stem}-code-4x.png`), sx, sy, sw, sh, 4); crops++;
+  }
+  if (R.vars) {
+    /* the §8 vars cell at 4× — the 20:58 evidence crop */
+    const sx = clamp(Math.round(R.vars.x - pad), 0, imgW), sy = clamp(Math.round(R.vars.y - pad), 0, imgH);
+    const sw = clamp(Math.round(R.vars.w + pad * 2), 1, imgW - sx), sh = clamp(Math.round(R.vars.h + pad * 2), 1, imgH - sy);
+    await cropPng(src, resolve(outDir, "crops", `${stem}-vars-4x.png`), sx, sy, sw, sh, 4); crops++;
   }
   if (R.svg) {
     /* the drawer/print band and the MCard readout band, in svg-fraction space */

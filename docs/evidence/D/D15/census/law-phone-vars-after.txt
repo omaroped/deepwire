@@ -1,0 +1,23 @@
+… building (standalone missing or stale — src/ newer than BUILD_ID)
+server http://127.0.0.1:44517
+✓ s1 ar 390 vars@315..369 clip@184..424
+✓ s2 ar 390 vars@315..369 clip@184..424
+✓ s3 ar 390 vars@315..369 clip@184..424
+✓ s4 ar 390 vars@336..371 clip@184..424
+✓ s5 ar 390 vars@315..369 clip@184..424
+✓ s1 ar 360 vars@303..353 clip@184..368
+✓ s2 ar 360 vars@303..353 clip@184..368
+✓ s3 ar 360 vars@303..353 clip@184..368
+✓ s4 ar 360 vars@322..354 clip@184..368
+✓ s5 ar 360 vars@303..353 clip@184..368
+✓ s1 en 390 vars@315..369 clip@184..424
+✓ s2 en 390 vars@315..369 clip@184..424
+✓ s3 en 390 vars@315..369 clip@184..424
+✓ s4 en 390 vars@336..371 clip@184..424
+✓ s5 en 390 vars@315..369 clip@184..424
+✓ s1 en 360 vars@303..353 clip@184..368
+✓ s2 en 360 vars@303..353 clip@184..368
+✓ s3 en 360 vars@303..353 clip@184..368
+✓ s4 en 360 vars@322..354 clip@184..368
+✓ s5 en 360 vars@303..353 clip@184..368
+py-dicts phone-vars: PASS (20/rows — the vars cell is in the first view at 390+360, AR+EN, every step)

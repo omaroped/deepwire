@@ -1,5 +1,13 @@
 # VIEWED — py-dicts 390 phone frames, literal (ORDERS 19:40)
 
+> **ORDERS 20:58 disclosure (item 1): vars cell absent at 390.** The 20
+> frames below were shot on a mobile composition that carries NO
+> `data-dw-vars` variables table anywhere — the dict state lived only in
+> the code lane (MCode) and the drawer cells. FINISH-LINE line 20 counts
+> phones too. This record describes those accepted frames; the vars-cell
+> rebuild and its re-shot frames are recorded in
+> `viewed-py-dicts-390-vars.md` (same directory).
+
 > The owed 390 phone frames: AR+EN × every step 1..5 × entry+rest = 20
 > frames, `docs/evidence/D/D15/py-dicts/py-dicts-s{1..5}-{ar,en}-390-{entry,rest}-after.png`.
 > Every quote below is read from the PIXELS (the full frames plus the 4×/2×

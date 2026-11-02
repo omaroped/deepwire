@@ -1,0 +1,293 @@
+{
+ "scope": {
+  "courses": [
+   "python"
+  ],
+  "langs": [
+   "ar"
+  ],
+  "vw": 1440
+ },
+ "rows": [
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«grade» (984,389) ∩ «\"ممتاز\"» (970,403) by 34×4 px",
+   "sig": "grade@984,389|\"ممتاز\"@970,403"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«if logged_in:» (338,375) crossed by a line sw=1.2 near (406,378)",
+   "sig": "if logged_in:@338,375|line@406,368,0x292"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«تمر» (529,514) crossed by a line sw=2.0 near (529,525)",
+   "sig": "تمر@529,514|line@462,525,517x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«قهوة» (705,514) crossed by a line sw=2.0 near (707,525)",
+   "sig": "قهوة@705,514|line@462,525,517x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«هيل» (886,514) crossed by a line sw=2.0 near (888,525)",
+   "sig": "هيل@886,514|line@462,525,517x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الحد مستثنى» (1023,565) crossed by a line sw=2.2 near (1025,566)",
+   "sig": "الحد مستثنى@1023,565|line@1025,482,0x88"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«مصباح الشرط» (462,588) crossed by a path sw=2.0 near (508,606)",
+   "sig": "مصباح الشرط@462,588|path@495,588,281x40"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«a» (401,492) crossed by a line sw=3.0 near (402,502)",
+   "sig": "a@401,492|line@372,502,696x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«b» (547,492) crossed by a line sw=3.0 near (547,502)",
+   "sig": "b@547,492|line@372,502,696x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«c» (694,492) crossed by a line sw=3.0 near (695,502)",
+   "sig": "c@694,492|line@372,502,696x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«d» (839,492) crossed by a line sw=3.0 near (839,502)",
+   "sig": "d@839,492|line@372,502,696x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«e» (986,492) crossed by a line sw=3.0 near (987,502)",
+   "sig": "e@986,492|line@372,502,696x0"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«قهوة» (636,447) crossed by a path sw=1.8 near (652,458)",
+   "sig": "قهوة@636,447|path@652,348,201x109"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«هيل» (745,447) crossed by a path sw=1.8 near (759,458)",
+   "sig": "هيل@745,447|path@759,352,201x106"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«3» (626,514) crossed by a path sw=1.8 near (627,525)",
+   "sig": "3@626,514|path@567,525,99x0"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«المدينة» (863,535) crossed by a path sw=2.0 near (863,541)",
+   "sig": "المدينة@863,535|path@630,422,241x124"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«s2» (871,417) crossed by a circle sw=2.2 near (888,418)",
+   "sig": "s2@871,417|circle@677,392,265x265"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«s2» (871,417) crossed by a circle sw=2.2 near (888,418)",
+   "sig": "s2@871,417|circle@677,392,265x265"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«0» (525,479) crossed by a path sw=2.0 near (525,486)",
+   "sig": "0@525,479|path@518,470,9x91"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«battery» (529,484) crossed by a line sw=1.0 near (565,487)",
+   "sig": "battery@529,484|line@565,363,0x335"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الخصائص» (568,396) crossed by a line sw=1.0 near (617,397)",
+   "sig": "الخصائص@568,396|line@617,363,0x335"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الأساليب» (831,396) crossed by a line sw=1.0 near (875,397)",
+   "sig": "الأساليب@831,396|line@875,363,0x335"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الخصائص» (568,396) crossed by a line sw=1.0 near (569,408)",
+   "sig": "الخصائص@568,396|line@468,408,503x0"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الأساليب» (831,396) crossed by a line sw=1.0 near (834,408)",
+   "sig": "الأساليب@831,396|line@468,408,503x0"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«السطر الأول» (359,492) crossed by a path sw=1.6 near (402,492)",
+   "sig": "السطر الأول@359,492|path@402,469,31x31"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«→ \"السطر الأول / السطر الثا…» (491,429) crossed by a path sw=2.0 near (492,431)",
+   "sig": "→ \"السطر الأول / السطر الثا…@491,429|path@446,343,424x121"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«→ \"السطر الأول\"» (582,557) crossed by a path sw=2.0 near (585,572)",
+   "sig": "→ \"السطر الأول\"@582,557|path@446,532,591x74"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«مسار الخطأ» (636,539) crossed by a path sw=2.2 near (650,539)",
+   "sig": "مسار الخطأ@636,539|path@603,514,112x65"
+  }
+ ]
+}

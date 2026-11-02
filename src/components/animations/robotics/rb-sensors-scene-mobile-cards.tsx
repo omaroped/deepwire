@@ -3,6 +3,7 @@
 /* split from rb-sensors-scene-mobile.tsx (file-size ratchet) — verbatim move, no behavior change */
 
 import { Aura, Check, Lbl } from "../shared";
+import { useSvgWrap } from "../scene-text";
 import type { ReactNode } from "react";
 import { fmtAngle, fmtLen, q2, ZoomWheel } from "./rb-kit";
 import { TICKS } from "@/lib/sensors/sensors";
@@ -36,19 +37,63 @@ function MCard({ children }: { children: ReactNode }) {
   );
 }
 
+/* the card title, WORD-WRAPPED into the card by the shared text system
+   (ORDERS 22:28 item 1: «the encoder wheel» stuck out both sides and the
+   svg edge cut the trailing l — layout, never a font shrink: the 38 u
+   size stays, it is the 12.2 css px floor holder at 360). 16 u side pad
+   = >= 4 css px air at the 0.32–0.375 render scale; every title's box
+   clears the card top by >= 4 css px too (the AR marks of «المُشفِّر»
+   rode the edge at the old y). One line at y; wrapped titles at
+   yWrap[0]/yWrap[1] (the wheel card's zoom wheel moved down to cy=310
+   so the second line keeps ink air to the rim). */
+const TITLE_SIZE = 38;
+const TITLE_BUDGET = CARD.w - 32;
+
+function MCardTitle({
+  title,
+  y,
+  yWrap = [y, y + 44],
+  fill,
+  weight = 700,
+}: {
+  title: string;
+  y: number;
+  yWrap?: [number, number];
+  fill?: string;
+  weight?: number;
+}) {
+  const { rows, measureEl } = useSvgWrap(title, TITLE_BUDGET, TITLE_SIZE, weight, "wrap");
+  const two = rows != null && rows.length > 1;
+  return (
+    <g data-dw-mcard-title>
+      {measureEl}
+      {two ? (
+        <>
+          <Lbl x={CARD_CX} y={yWrap[0]} size={TITLE_SIZE} weight={weight} fill={fill}>
+            {rows![0]}
+          </Lbl>
+          <Lbl x={CARD_CX} y={yWrap[1]} size={TITLE_SIZE} weight={weight} fill={fill}>
+            {rows!.slice(1).join(" ")}
+          </Lbl>
+        </>
+      ) : (
+        <Lbl x={CARD_CX} y={y} size={TITLE_SIZE} weight={weight} fill={fill}>
+          {title}
+        </Lbl>
+      )}
+    </g>
+  );
+}
+
 /* s0/s1 — the wheel inset: a 0.06 m wheel is ≈ 18 u on the corridor,
    so the ZOOM is the only lawful wheel; ticks rotate by the module's
    own revs (revs · 360° = ω·t) and the register is the module's count */
 export function MWheelCard({ lang, revs, ticks, title, unit }: { lang: "ar" | "en"; revs: number; ticks: number; title: string; unit: string }) {
   const cx = CARD_CX;
-  const cy = 296;
+  const cy = 310; /* was 296 — the wrapped title's second line needs the ink air */
   return (
     <MCard>
-      <g data-dw-mcard-title>
-        <Lbl x={cx} y={158} size={38} weight={700}>
-          {title}
-        </Lbl>
-      </g>
+      <MCardTitle title={title} y={180} yWrap={[162, 202]} />
       {/* the wheel drawing itself is kit-owned per LAW §8 (was inline ticks) */}
       <ZoomWheel cx={cx} cy={cy} r={80} angleDeg={revs * 360} />
       <Lbl x={cx} y={438} size={44} weight={800} fill={ACC}>
@@ -81,11 +126,7 @@ export function MTriadCard({ lang, th, title }: { lang: "ar" | "en"; th: number;
   };
   return (
     <MCard>
-      <g data-dw-mcard-title>
-        <Lbl x={CARD_CX} y={156} size={38} weight={700} fill={VIOLET}>
-          {title}
-        </Lbl>
-      </g>
+      <MCardTitle title={title} y={166} fill={VIOLET} />
       {zoom(248, 0, true)}
       {zoom(368, th, false)}
       <Lbl x={CARD_CX} y={466} size={40} weight={800} fill={VIOLET}>
@@ -109,11 +150,7 @@ export function MCamCard({ lang, seen, title }: { lang: "ar" | "en"; seen: boole
   };
   return (
     <MCard>
-      <g data-dw-mcard-title>
-        <Lbl x={CARD_CX} y={158} size={38} weight={700} fill={AMBER}>
-          {title}
-        </Lbl>
-      </g>
+      <MCardTitle title={title} y={166} fill={AMBER} />
       {sector(752, ((CAM_FOV_DEG / 2) * Math.PI) / 180, AMBER)}
       {sector(872, ((ULTRA_FOV_DEG / 2) * Math.PI) / 180, GREEN)}
       <Lbl x={752} y={322} size={44} fill="var(--ink-2)">
@@ -167,11 +204,7 @@ export function MScatterCard({ lang, dots, title }: { lang: "ar" | "en"; dots: n
   const xOf = (k: number) => q2(X0 + (k / (SAMPLES.length - 1)) * (X1 - X0));
   return (
     <MCard>
-      <g data-dw-mcard-title>
-        <Lbl x={CARD_CX} y={158} size={38} weight={700} fill={CYAN}>
-          {title}
-        </Lbl>
-      </g>
+      <MCardTitle title={title} y={166} fill={CYAN} />
       <rect x={X0 - 8} y={Y0 - 8} width={X1 - X0 + 16} height={Y1 - Y0 + 16} rx={10} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.4} />
       <line x1={X0} y1={yOf(trueV)} x2={X1} y2={yOf(trueV)} stroke={GREEN} strokeWidth={3} strokeDasharray="9 7" />
       {dots > 0 ? <line x1={X0} y1={yOf(STATS.mean)} x2={X1} y2={yOf(STATS.mean)} stroke={AMBER} strokeWidth={3} /> : null}

@@ -1,0 +1,4 @@
+# rb-sensors-card-title-fit green — 2026-11-02T23:30:46.065Z
+contract: every zoom-card title renders fully inside its card, >= 4 css px air all sides — AR+EN x 390+360 x steps 1..5
+slices: RSTF_VW=* RSTF_LOC=* RSTF_STEPS=*
+ROW COUNT: 20 rows, 0 red

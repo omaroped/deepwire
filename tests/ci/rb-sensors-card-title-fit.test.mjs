@@ -13,9 +13,13 @@
  *     bottom keep the title off the card edges too)
  *
  * Probe surface: [data-dw-mcard] (the card <g>, its first <rect> is the
- * card box) and [data-dw-mcard-title] (the title <g>) — additive tags,
- * no behavior. Fail-closed: a step with no card, or a card with no
- * title, is red. Slices via RSTF_VW= RSTF_LOC= RSTF_STEPS= (driver
+ * card box) and [data-dw-mcard-title] (the title <g>, the UNION of its
+ * visible <text> rects — the shared wrap hook parks an aria-hidden
+ * measure text at (-2000,-2000) inside the group; the probe refinement
+ * happened during the birth session BEFORE wiring, and on the pre-fix
+ * tree it equals the group box the birth measured, no hidden children
+ * existed) — additive tags, no behavior. Fail-closed: a step with no
+ * card, or a card with no title, is red. Slices via RSTF_VW= RSTF_LOC= RSTF_STEPS= (driver
  * knobs only — the unset default runs the full 20-row matrix; the
  * detector math never changes). Census JSON via RSTF_OUT=<path>.
  * Evidence: docs/evidence/D/FL63/rb-sensors/.
@@ -66,9 +70,20 @@ const MEASURE = () => {
       card: { t: +cr.top.toFixed(1), b: +cr.bottom.toFixed(1), l: +cr.left.toFixed(1), r: +cr.right.toFixed(1) },
       nTitles: titles.length,
       titles: titles.map((t) => {
-        const b = t.getBoundingClientRect();
+        /* the wrap hook parks an aria-hidden measure <text> at (-2000,-2000)
+           inside the group — union ONLY the visible text rects (on the
+           pre-fix tree the group had no hidden children, so this equals
+           the group box the birth measured) */
+        const vis = [...t.querySelectorAll("text")].filter((x) => x.getAttribute("aria-hidden") !== "true");
+        const boxes = (vis.length ? vis : [t]).map((x) => x.getBoundingClientRect());
+        const b = {
+          left: Math.min(...boxes.map((x) => x.left)),
+          right: Math.max(...boxes.map((x) => x.right)),
+          top: Math.min(...boxes.map((x) => x.top)),
+          bottom: Math.max(...boxes.map((x) => x.bottom)),
+        };
         return {
-          s: (t.textContent ?? "").trim(),
+          s: (vis.length ? vis : [t]).map((x) => x.textContent ?? "").join(" | ").trim(),
           airL: +(b.left - cr.left).toFixed(1),
           airR: +(cr.right - b.right).toFixed(1),
           airT: +(b.top - cr.top).toFixed(1),

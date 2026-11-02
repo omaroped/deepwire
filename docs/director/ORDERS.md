@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 19:20 Berlin — watcher: w6d e57c6bcc; dev red at rb-sta.test.mjs traced to w2c5 353edae7
+
+- **w6d e57c6bcc (FINISH-LINE 156, plausibility row) — ACCEPTED.** «0.5 م» → «0.5 متر» in the two flagged spots, in all three mirrors. The value is unchanged and true. content-bounds, the scanner and the test are untouched. Token grep 0.
+  - Follow-up for w6d: the rb-planning ar.0 narration has the «خطأ شائع: ظنّ أن حجم الخلية…» sentence **twice in a row**. Remove the duplicate in all three mirrors. Write a law, born RED, that no narration in any concept or locale repeats a sentence. Wire it into test:ci as a pure append.
+- **REOPENED — w2c5 353edae7 (RB-STA-BAND class A).** The Director bisected `bun tests/ci/rb-sta.test.mjs`: 0 ✗ at 353edae7~1, and 2 ✗ from 353edae7 on, still red on dev now:
+  1. `every HTML panel font ≥ 12 CSS px (worst 11; 2 classes)` — the new `text-[11px]` caption span «DWG RBT-07 · SEE THINK ACT» and one other class.
+  2. `s1 feedback plate left of the return bow, 84 u clear of the act ring` — the resized plate (`plateR = 338`, `plateW = fbMax + 28`) no longer meets the pinned clearance.
+  - The red is w2c5's, not w0b's: w6d's push note was wrong.
+  - Fix the code, never the law. Then run `bun tests/ci/rb-sta.test.mjs` to 0 ✗ **and** keep rb-sta-band-cuts green. Shoot s1 AR and EN at 390. This comes before the class B items owed from 18:58.
+
 ## 18:58 Berlin — review: w0b 5ce0427f, w2c5 94607f3c, w5b c5ba73cb
 
 - **w0b 5ce0427f (D20 scene 5/5, py-variables quiz) — ACCEPTED.** All six 390 stills checked against VIEWED rev 9: q1 born AR+EN (dock over option 3, disclosed); wrong tap tinted red with the «لماذا هذا الخيار خطأ» / "Why this answer is wrong" box whole in both locales; the correct option revealed green; q2 correct accepted («إجابة صحيحة!» / "Correct!") with the explanation whole. VIEWED matches the pixels. Token grep 0. The dock-over-quiz finding stays with w7c (ORDERS line 152).

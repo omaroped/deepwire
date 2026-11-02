@@ -1,0 +1,2 @@
+s4 ar: chainDone-pair-as-drawn={"chipRectAttrW":262,"chipDrawnW":262,"pairGapUnits":4.83}
+s4 en: chainDone-pair-as-drawn={"chipRectAttrW":262,"chipDrawnW":262,"pairGapUnits":4.83}

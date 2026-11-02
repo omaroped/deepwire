@@ -649,7 +649,7 @@ const s1Deep = deepestOf("MStepMeet", /<DotRow y=\{(\d+)\} label=\{`l1 =/, "the 
 const s2Deep = deepestOf("MStepDof", /<Lbl x=\{195\} y=\{(\d+)\} size=\{16\} fill=\{AMBER\}/, "the oneArc Lbl", HALF_EM(16));
 const s3Deep = deepestOf("MStepFk", /<Lbl x=\{195\} y=\{(\d+)\} size=\{16\} fill="var\(--ink-2\)">\{L\.oneAnswer\}/, "the oneAnswer Lbl", HALF_EM(16));
 const s4Deep = deepestOf("MStepChain", /<Chip x=\{183\} y=\{(\d+)\} label=\{L\.chainDone\}/, "the chainDone Chip", 24 / 2);
-const s6Deep = deepestOf("MStepWhy", /<Chip x=\{175\} y=\{(\d+)\} label=\{L\.verdict\}/, "the verdict Chip", 26 / 2);
+const s6Deep = deepestOf("MStepWhy", /<Chip x=\{(\d+)\} y=\{(\d+)\} label=\{L\.verdict\}/, "the verdict Chip", 26 / 2);
 for (const [name, deep, h] of [["MStepMeet", s1Deep, panelHOf("MStepMeet")], ["MStepDof", s2Deep, panelHOf("MStepDof")], ["MStepFk", s3Deep, panelHOf("MStepFk")], ["MStepChain", s4Deep, panelHOf("MStepChain")], ["MStepWhy", s6Deep, panelHOf("MStepWhy")]]) {
   const bottom = CARD_TOP + h;
   const air = bottom - deep;
@@ -681,6 +681,26 @@ law(`phone s6: the check's right rim (${vRightRim.toFixed(2)}) stays >= ${CARD_I
 const vLeftRim = vChipX - vChipW / 2;
 law(`phone s6: the chip's left rim (${vLeftRim.toFixed(2)}) stays >= ${CARD_INNER} px inside the card's left edge (${CARD_TOP * 0 + 16})`,
   Number.isFinite(vLeftRim) && vLeftRim - 16 >= CARD_INNER);
+/* (c2) the SAME pair law for the s4 chainDone chip (ORDERS 15:03 class:
+   the EN pill "three terms, one certain position" measured 237.4 u and its
+   rim reached the check). One geometry, w pinned >= the widest locale. */
+const chainChipM = fnBody("MStepChain").match(/<Chip x=\{(\d+)\} y=\{\d+\} label=\{L\.chainDone\} color=\{GREEN\} fontSize=\{16\} h=\{24\}(?: w=\{(\d+)\})? \/>/);
+law("phone s4: the chainDone Chip pins its width with w={…} (same pair law as the verdict)", !!chainChipM && chainChipM[2] != null);
+const cChipX = chainChipM ? Number(chainChipM[1]) : NaN;
+const cChipW = chainChipM ? Number(chainChipM[2]) : NaN;
+const cCheckM = fnBody("MStepChain").match(/<Check x=\{(\d+)\} y=\{608\} size=\{(\d+)\} color=\{GREEN\} \/>/);
+law("phone s4: the chainDone Check is parseable with its size", !!cCheckM);
+const cCheckX = cCheckM ? Number(cCheckM[1]) : NaN;
+const cCheckR = cCheckM ? (11 * Number(cCheckM[2])) / 18 : NaN;
+const cPairGap = cCheckX - cCheckR - (cChipX + cChipW / 2);
+law(`phone s4: the check's left rim (x ${cCheckX} − r ${cCheckR.toFixed(2)}) keeps >= ${PAIR_AIR} px from the chip's right rim (x ${cChipX} + w/2 ${cChipW / 2}); gap ${cPairGap.toFixed(2)} px`,
+  Number.isFinite(cPairGap) && cPairGap >= PAIR_AIR);
+const cRightRim = cCheckX + cCheckR;
+law(`phone s4: the check's right rim (${cRightRim.toFixed(2)}) stays >= ${CARD_INNER} px inside the card's right edge (${CARD_RIGHT})`,
+  Number.isFinite(cRightRim) && CARD_RIGHT - cRightRim >= CARD_INNER);
+const cLeftRim = cChipX - cChipW / 2;
+law(`phone s4: the chip's left rim (${cLeftRim.toFixed(2)}) stays >= ${CARD_INNER} px inside the card's left edge (16)`,
+  Number.isFinite(cLeftRim) && cLeftRim - 16 >= CARD_INNER);
 
 /* ---------- the verdict ---------- */
 const fails = failures();

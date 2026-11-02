@@ -1,0 +1,76 @@
+s1 ar: text="DWG RBT-07 · DOF FK" | cps=U+0044 U+0057 U+0047 U+0020 U+0052 U+0042 U+0054 U+002d U+0030 U+0037 U+0020 U+00b7 U+0020 U+0044 U+004f U+0046 U+0020 U+0046 U+004b
+s1 ar: text="١" | cps=U+0661
+s1 ar: text="٢" | cps=U+0662
+s1 ar: text="٣" | cps=U+0663
+s1 ar: text="l1 = ٠.٤٢ م" | cps=U+006c U+0031 U+0020 U+003d U+0020 U+0660 U+002e U+0664 U+0662 U+0020 U+0645
+s2 ar: text="DWG RBT-07 · DOF FK" | cps=U+0044 U+0057 U+0047 U+0020 U+0052 U+0042 U+0054 U+002d U+0030 U+0037 U+0020 U+00b7 U+0020 U+0044 U+004f U+0046 U+0020 U+0046 U+004b
+s2 ar: text="١" | cps=U+0661
+s2 ar: text="٢" | cps=U+0662
+s2 ar: text="٣" | cps=U+0663
+s2 ar: text="٤٢°" | cps=U+0664 U+0662 U+00b0
+s2 ar: text="٥٢°" | cps=U+0665 U+0662 U+00b0
+s2 ar: text="−٣٨°" | cps=U+2212 U+0663 U+0668 U+00b0
+s2 ar: text="٣" | cps=U+0663
+s3 ar: text="DWG RBT-07 · DOF FK" | cps=U+0044 U+0057 U+0047 U+0020 U+0052 U+0042 U+0054 U+002d U+0030 U+0037 U+0020 U+00b7 U+0020 U+0044 U+004f U+0046 U+0020 U+0046 U+004b
+s3 ar: text="١" | cps=U+0661
+s3 ar: text="٢" | cps=U+0662
+s3 ar: text="٣" | cps=U+0663
+s3 ar: text="θ1" | cps=U+03b8 U+0031
+s3 ar: text="٢٢°" | cps=U+0662 U+0662 U+00b0
+s3 ar: text="θ2" | cps=U+03b8 U+0032
+s3 ar: text="٣٦°" | cps=U+0663 U+0666 U+00b0
+s3 ar: text="θ3" | cps=U+03b8 U+0033
+s3 ar: text="١٨°" | cps=U+0661 U+0668 U+00b0
+s3 ar: text="(٠.٦٣، ٠.٦٧) م" | cps=U+0028 U+0660 U+002e U+0666 U+0663 U+060c U+0020 U+0660 U+002e U+0666 U+0667 U+0029 U+0020 U+0645
+s4 ar: text="DWG RBT-07 · DOF FK" | cps=U+0044 U+0057 U+0047 U+0020 U+0052 U+0042 U+0054 U+002d U+0030 U+0037 U+0020 U+00b7 U+0020 U+0044 U+004f U+0046 U+0020 U+0046 U+004b
+s4 ar: text="١" | cps=U+0661
+s4 ar: text="٢" | cps=U+0662
+s4 ar: text="٣" | cps=U+0663
+s4 ar: text="l1·cos q1" | cps=U+006c U+0031 U+00b7 U+0063 U+006f U+0073 U+0020 U+0071 U+0031
+s4 ar: text="(٠.٣٣، ٠.٢٦) م" | cps=U+0028 U+0660 U+002e U+0663 U+0663 U+060c U+0020 U+0660 U+002e U+0662 U+0666 U+0029 U+0020 U+0645
+s4 ar: text="+ l2·cos(q1+q2)" | cps=U+002b U+0020 U+006c U+0032 U+00b7 U+0063 U+006f U+0073 U+0028 U+0071 U+0031 U+002b U+0071 U+0032 U+0029
+s4 ar: text="(٠.٣٢، ٠.٦٠) م" | cps=U+0028 U+0660 U+002e U+0663 U+0662 U+060c U+0020 U+0660 U+002e U+0666 U+0660 U+0029 U+0020 U+0645
+s4 ar: text="+ l3·cos(q1+q2+q3)" | cps=U+002b U+0020 U+006c U+0033 U+00b7 U+0063 U+006f U+0073 U+0028 U+0071 U+0031 U+002b U+0071 U+0032 U+002b U+0071 U+0033 U+0029
+s4 ar: text="(٠.٣٧، ٠.٨٢) م" | cps=U+0028 U+0660 U+002e U+0663 U+0667 U+060c U+0020 U+0660 U+002e U+0668 U+0662 U+0029 U+0020 U+0645
+s6 ar: text="DWG RBT-07 · DOF FK" | cps=U+0044 U+0057 U+0047 U+0020 U+0052 U+0042 U+0054 U+002d U+0030 U+0037 U+0020 U+00b7 U+0020 U+0044 U+004f U+0046 U+0020 U+0046 U+004b
+s6 ar: text="٦" | cps=U+0666
+s6 ar: text="٣ ← ٦" | cps=U+0663 U+0020 U+2190 U+0020 U+0666
+s6 ar: verdict-pair-as-drawn={"chipRectAttrW":300,"chipDrawnW":300,"pairGapUnits":4.22,"checkDrawnW":19.6}
+s1 en: text="DWG RBT-07 · DOF FK" | cps=U+0044 U+0057 U+0047 U+0020 U+0052 U+0042 U+0054 U+002d U+0030 U+0037 U+0020 U+00b7 U+0020 U+0044 U+004f U+0046 U+0020 U+0046 U+004b
+s1 en: text="1" | cps=U+0031
+s1 en: text="2" | cps=U+0032
+s1 en: text="3" | cps=U+0033
+s1 en: text="l1 = 0.42 m" | cps=U+006c U+0031 U+0020 U+003d U+0020 U+0030 U+002e U+0034 U+0032 U+0020 U+006d
+s2 en: text="DWG RBT-07 · DOF FK" | cps=U+0044 U+0057 U+0047 U+0020 U+0052 U+0042 U+0054 U+002d U+0030 U+0037 U+0020 U+00b7 U+0020 U+0044 U+004f U+0046 U+0020 U+0046 U+004b
+s2 en: text="1" | cps=U+0031
+s2 en: text="2" | cps=U+0032
+s2 en: text="3" | cps=U+0033
+s2 en: text="42°" | cps=U+0034 U+0032 U+00b0
+s2 en: text="52°" | cps=U+0035 U+0032 U+00b0
+s2 en: text="−38°" | cps=U+2212 U+0033 U+0038 U+00b0
+s2 en: text="3" | cps=U+0033
+s3 en: text="DWG RBT-07 · DOF FK" | cps=U+0044 U+0057 U+0047 U+0020 U+0052 U+0042 U+0054 U+002d U+0030 U+0037 U+0020 U+00b7 U+0020 U+0044 U+004f U+0046 U+0020 U+0046 U+004b
+s3 en: text="1" | cps=U+0031
+s3 en: text="2" | cps=U+0032
+s3 en: text="3" | cps=U+0033
+s3 en: text="θ1" | cps=U+03b8 U+0031
+s3 en: text="22°" | cps=U+0032 U+0032 U+00b0
+s3 en: text="θ2" | cps=U+03b8 U+0032
+s3 en: text="36°" | cps=U+0033 U+0036 U+00b0
+s3 en: text="θ3" | cps=U+03b8 U+0033
+s3 en: text="18°" | cps=U+0031 U+0038 U+00b0
+s3 en: text="(0.63, 0.67) m" | cps=U+0028 U+0030 U+002e U+0036 U+0033 U+002c U+0020 U+0030 U+002e U+0036 U+0037 U+0029 U+0020 U+006d
+s4 en: text="DWG RBT-07 · DOF FK" | cps=U+0044 U+0057 U+0047 U+0020 U+0052 U+0042 U+0054 U+002d U+0030 U+0037 U+0020 U+00b7 U+0020 U+0044 U+004f U+0046 U+0020 U+0046 U+004b
+s4 en: text="1" | cps=U+0031
+s4 en: text="2" | cps=U+0032
+s4 en: text="3" | cps=U+0033
+s4 en: text="l1·cos q1" | cps=U+006c U+0031 U+00b7 U+0063 U+006f U+0073 U+0020 U+0071 U+0031
+s4 en: text="(0.33, 0.26) m" | cps=U+0028 U+0030 U+002e U+0033 U+0033 U+002c U+0020 U+0030 U+002e U+0032 U+0036 U+0029 U+0020 U+006d
+s4 en: text="+ l2·cos(q1+q2)" | cps=U+002b U+0020 U+006c U+0032 U+00b7 U+0063 U+006f U+0073 U+0028 U+0071 U+0031 U+002b U+0071 U+0032 U+0029
+s4 en: text="(0.32, 0.60) m" | cps=U+0028 U+0030 U+002e U+0033 U+0032 U+002c U+0020 U+0030 U+002e U+0036 U+0030 U+0029 U+0020 U+006d
+s4 en: text="+ l3·cos(q1+q2+q3)" | cps=U+002b U+0020 U+006c U+0033 U+00b7 U+0063 U+006f U+0073 U+0028 U+0071 U+0031 U+002b U+0071 U+0032 U+002b U+0071 U+0033 U+0029
+s4 en: text="(0.37, 0.82) m" | cps=U+0028 U+0030 U+002e U+0033 U+0037 U+002c U+0020 U+0030 U+002e U+0038 U+0032 U+0029 U+0020 U+006d
+s6 en: text="DWG RBT-07 · DOF FK" | cps=U+0044 U+0057 U+0047 U+0020 U+0052 U+0042 U+0054 U+002d U+0030 U+0037 U+0020 U+00b7 U+0020 U+0044 U+004f U+0046 U+0020 U+0046 U+004b
+s6 en: text="6" | cps=U+0036
+s6 en: text="3 → 6" | cps=U+0033 U+0020 U+2192 U+0020 U+0036
+s6 en: verdict-pair-as-drawn={"chipRectAttrW":300,"chipDrawnW":300,"pairGapUnits":4.22,"checkDrawnW":19.6}

@@ -2,6 +2,16 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 line
 
+## 2026-11-02T1545Z — w5c: FL63 rb-kinematics@6 r6 — FLEET lift + pair laws RED→GREEN + landed fleet frames
+
+- **(1) Fleet lift**: s1–s4 cards got the s6 air — law section O extended (every card bottom vs plate top ≥ 4 px + per-card deepest-element clearance ≥ 4 px): born RED (law-red-r2: s1–s4 gap 0 px, s3 content air 0 px — 8 failures) → fixes (s1/s2 h 184; s3 h 184 + rows −10 u; s4 h 184 + ledger 28 u rhythm + note/chip lifted) → GREEN 224 (law-green-r2).
+- **(2) Verdict pair**: EN pill measured 297.3 u overlapped the check ~15 u — pair law born RED (w unpinned) → chip x 183 w=300, check x 347 → gap 4.22 u as drawn (probe).
+- **(3) s4 SAME CLASS found while viewing**: the EN chainDone pill (259.4 u) touched its check — pair law (c2) born RED (law-red-r3) → w=262, check 310→328 → gap 4.83 u as drawn → GREEN 229 (law-green-r3).
+- **Frames**: after-fleet/ — s1/s2/s3/s4/s6 × AR/EN LANDED (plain+focused, 12 focused opened): dispatch-seek raw 0.9 → the player's own Play → Node-side pause at fill ≥ 98.5 % via the player's own toggle (aria-pressed filter — the settings pause shadows it) → paused hold ~0.99. Probes: s6 ar ٦=U+0666, «٣ ← ٦» cps clean; pairs as drawn 4.22/4.83 u.
+- **Playwright**: browsers reinstalled INSIDE the clone (.pw-browsers + PLAYWRIGHT_BROWSERS_PATH per orders); sandbox traps documented in the harness headers (svg intercepts the player row on some steps → dispatched-event seeks; two build-cap kills → rebuilt + re-verified).
+- Evidence: docs/evidence/D/FL63/r5-w5c/VIEWED-r6.md, law-red/green-r2+r3, after-fleet/ (20 PNG, MD5SUMS + s4), fleet-digit-probe.txt, s4-pair-probe.txt.
+
+
 ## 2026-11-02T1445Z — w6d: D20 dns PHONE FIT (IM 10:32) — law RED 9 → GREEN 0, the «٣ ← ٢ ← ١» readout drawn on the stage, all three chain rows + the s3 referral target inside the 390 card, AR+EN 390/360 8 frames literal VIEWED
 
 - **Law first**: tests/ci/dns-phone-fit.test.mjs (browser law over the standalone build, 8 cells = ar+en × 390×844/360×740 × s2/s3; consent seeded pre-paint, SW blocked): F1 chain rows inside the visible band at rest (−2 px air, scrollTop 0) · F2 the chain readout drawn ON THE STAGE — 3 digit nodes, one system per locale, AR ٣ ← ٢ ← ١ (١ rightmost, arrows the reading direction) / EN 1 → 2 → 3 — visible at 390, present-in-tree at 360 · F3 the s3 referral target inside the band. RED (marker-only tree) law-red.txt 9 failures: s2 readout missing ×4, s2 row cuts (ar-390 row 3 442.8 vs band 424; en-390 rows 2+3 429.4/457.6), s3 tld cuts (442.2/457 vs 424). GREEN law-green.txt 0/0, same law text. Wired at the test:ci tail (pure append after net-label-crossing).

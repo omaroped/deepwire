@@ -10,9 +10,8 @@ import { Lbl, Chip, Check, Aura } from "../shared";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, clamp01, win, lerp, flyerAt, SlotDashed, Fade, Pop } from "./py-dicts-kit";
 import { CodeTspan } from "../scene-text";
 import {
-  PY_DICTS_SCENE_T8, PY_DICTS_SCENE_T9, PY_DICTS_SCENE_T10, PY_DICTS_SCENE_T11,
-  PY_DICTS_SCENE_X4, PY_DICTS_SCENE_X6,
-} from "./py-dicts-scene-texts";
+  pyDictsTexts,
+} from "./py-dicts-scene-texts"; /* ORDERS 18:00 — per-locale keys: AR truth + EN mirror */
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import type { PyDictsLabels } from "./py-dicts-labels";
 
@@ -115,19 +114,20 @@ const ORDER_ORIGIN: Array<[number, number]> = [[135, 146], [78, 176], [186, 176]
 
 export function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: number }) {
   const u = clamp01(stepT);
-  const pairs = PY_DICTS_SCENE_T8;
-  const keys = [PY_DICTS_SCENE_T9, PY_DICTS_SCENE_T10, PY_DICTS_SCENE_T11];
+  const T = pyDictsTexts(L.lang);
+  const pairs = T.T8;
+  const keys = [T.T9, T.T10, T.T11];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s4Hint} />
       <MCode h={72}>
         <Lbl x={40} y={146} size={16} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>user</tspan><tspan fill={INK2}>{" = {"}</tspan>
-          <CodeTspan text={PY_DICTS_SCENE_T9} fill={GREEN} /><tspan fill={INK2}>{": …,"}</tspan>
+          <CodeTspan text={T.T9} fill={GREEN} /><tspan fill={INK2}>{": …,"}</tspan>
         </Lbl>
         <Lbl x={40} y={176} size={16} anchor="start" fill="var(--stage-ink)">
-          <CodeTspan text={PY_DICTS_SCENE_T10} fill={GREEN} /><tspan fill={INK2}>{": …, "}</tspan>
-          <CodeTspan text={PY_DICTS_SCENE_T11} fill={GREEN} /><tspan fill={INK2}>{": … }"}</tspan>
+          <CodeTspan text={T.T10} fill={GREEN} /><tspan fill={INK2}>{": …, "}</tspan>
+          <CodeTspan text={T.T11} fill={GREEN} /><tspan fill={INK2}>{": … }"}</tspan>
         </Lbl>
       </MCode>
       <Fade delay={0.4}>
@@ -181,8 +181,8 @@ export function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: 
         <g data-dw-code="true">
           <Lbl x={195} y={512} size={16} weight={700} fill={AMBER}>print(user)</Lbl>
           <Lbl x={195} y={546} size={16} fill="var(--stage-ink)">
-            <CodeTspan text={PY_DICTS_SCENE_T9} fill={GREEN} /><tspan fill={INK2}>{" → "}</tspan><CodeTspan text={PY_DICTS_SCENE_T10} fill={GREEN} />
-            <tspan fill={INK2}>{" → "}</tspan><CodeTspan text={PY_DICTS_SCENE_T11} fill={GREEN} />
+            <CodeTspan text={T.T9} fill={GREEN} /><tspan fill={INK2}>{" → "}</tspan><CodeTspan text={T.T10} fill={GREEN} />
+            <tspan fill={INK2}>{" → "}</tspan><CodeTspan text={T.T11} fill={GREEN} />
           </Lbl>
         </g>
       </MCard>

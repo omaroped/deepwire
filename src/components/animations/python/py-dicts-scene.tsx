@@ -18,11 +18,7 @@ import { Scene, Lbl, Chip, Check, Cross, Aura, useMeasuredTextWidth } from "../s
 import { CodeTspan, useMeasuredWidths } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyDictsLabels } from "./py-dicts-labels";
-import {
-  PY_DICTS_SCENE_T1, PY_DICTS_SCENE_T2, PY_DICTS_SCENE_T3, PY_DICTS_SCENE_X4, PY_DICTS_SCENE_T5,
-  PY_DICTS_SCENE_X6, PY_DICTS_SCENE_T7, PY_DICTS_SCENE_T8, PY_DICTS_SCENE_T9, PY_DICTS_SCENE_T10,
-  PY_DICTS_SCENE_T11,
-} from "./py-dicts-scene-texts";
+import { pyDictsTexts } from "./py-dicts-scene-texts"; /* ORDERS 18:00 — per-locale keys: AR truth + EN mirror (name/city/age/phone) */
 import {
   ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, lerp, win, flyerAt,
   Pop, Fade, ScanCell, Drawer, MissingSlot, SlotDashed, KeyChip, StampBadge,
@@ -61,6 +57,7 @@ export function PyDictsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyDic
 const CAB_Y = [222, 302, 382];
 
 function StepCabinet({ labels: L }: { labels: PyDictsLabels }) {
+  const T = pyDictsTexts(L.lang);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
@@ -72,9 +69,9 @@ function StepCabinet({ labels: L }: { labels: PyDictsLabels }) {
           <text key="dict-row" className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
             <tspan fill={VIOLET}>user</tspan>
             <tspan fill="var(--ink-2)"> = {"{"}</tspan>
-            <CodeTspan text={PY_DICTS_SCENE_T1} fill={GREEN} />
+            <CodeTspan text={T.T1} fill={GREEN} />
             <tspan fill="var(--ink-2)">: </tspan>
-            <CodeTspan text={PY_DICTS_SCENE_T2} fill={CYAN} />
+            <CodeTspan text={T.T2} fill={CYAN} />
             <tspan fill="var(--ink-2)">, …{"}"}</tspan>
           </text>,
         ]} />
@@ -86,14 +83,14 @@ function StepCabinet({ labels: L }: { labels: PyDictsLabels }) {
             single LRI…PDI wrap printed {"سارة": "الاسم"}) */}
         <PyVarsTable x={740} y={140} w={180} size={12.5} titleSize={13.5} title={L.varsTitle}
           rows={[{ name: "user",
-            value: `{${PY_DICTS_SCENE_T1}: ${PY_DICTS_SCENE_T2}}`,
-            valueNode: <PyLitValue open="{" close="}" items={[PY_DICTS_SCENE_T1, PY_DICTS_SCENE_T2]} sep=": " /> }]} />
+            value: `{${T.T1}: ${T.T2}}`,
+            valueNode: <PyLitValue open="{" close="}" items={[T.T1, T.T2]} sep=": " /> }]} />
       </Fade>
       {/* the cabinet frame draws itself first */}
       <motion.rect x={318} y={200} width={294} height={268} rx={14} fill="var(--panel)" stroke={ACC} strokeWidth={2}
         initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
         transition={{ delay: 0.35, duration: 0.8, ease: "linear", opacity: { delay: 0.35, duration: 0.3 } }} />
-      {PY_DICTS_SCENE_T3.map((d, i) => (
+      {T.T3.map((d, i) => (
         <motion.g key={d.k} initial={{ opacity: 0, x: -22 }} animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.9 + i * 0.25, duration: 0.5, ease: CURVE.standard }}>
           <Drawer x={340} y={CAB_Y[i]} w={250} k={d.k} v={d.v} hot={i === 0} platePop={1.25 + i * 0.25} />
@@ -120,9 +117,10 @@ const RACE_Y = [240, 318, 396];
 const SCAN_T = [1.0, 1.69, 2.43, 3.07]; /* scanner arrivals (linear) */
 
 function StepJump({ labels: L }: { labels: PyDictsLabels }) {
-  const [kw, kwEl] = useMeasuredTextWidth(PY_DICTS_SCENE_X4, 12, 700, true);
+  const T = pyDictsTexts(L.lang);
+  const [kw, kwEl] = useMeasuredTextWidth(T.X4, 12, 700, true);
   const chipW = (kw ?? 70) + 26;
-  const cells = [PY_DICTS_SCENE_T1, PY_DICTS_SCENE_T7, PY_DICTS_SCENE_T11, PY_DICTS_SCENE_T10];
+  const cells = [T.T1, T.T7, T.T11, T.T10];
   const cx = [126, 212, 298, 384];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -136,14 +134,14 @@ function StepJump({ labels: L }: { labels: PyDictsLabels }) {
             <tspan fill={VIOLET}>city</tspan>
             <tspan fill="var(--ink-2)"> = </tspan>
             <tspan fill={VIOLET}>user</tspan>
-            <CodeTspan text={PY_DICTS_SCENE_X4} fill={CYAN} />
+            <CodeTspan text={T.X4} fill={CYAN} />
           </text>,
         ]} />
       </Fade>
-      {/* D15 §8: the lookup binds city (python3: user["المدينة"] → "الرياض") */}
+      {/* D15 §8: the lookup binds city (python3 AR: user["المدينة"] → "الرياض"; EN: user["city"]) */}
       <Fade delay={2.0} y={8}>
         <PyVarsTable x={90} y={380} w={260} title={L.varsTitle}
-          rows={[{ name: "city", value: `\u2066${PY_DICTS_SCENE_T5[1].v}\u2069`, fresh: true }]} />
+          rows={[{ name: "city", value: `\u2066${T.T5[1].v}\u2069`, fresh: true }]} />
       </Fade>
       <Fade delay={0.9}>
         <Lbl x={300} y={170} size={12} fill={GREEN}>{L.hashJump}</Lbl>
@@ -177,7 +175,7 @@ function StepJump({ labels: L }: { labels: PyDictsLabels }) {
       </Fade>
 
       {/* RIGHT — the dict: the key chip flies STRAIGHT to its drawer */}
-      {PY_DICTS_SCENE_T5.map((d, i) => (
+      {T.T5.map((d, i) => (
         <motion.g key={d.k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.18, duration: 0.4 }}>
           <Drawer x={580} y={RACE_Y[i]} w={260} k={d.k} v={d.v} hot={d.hot} />
         </motion.g>
@@ -186,7 +184,7 @@ function StepJump({ labels: L }: { labels: PyDictsLabels }) {
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.0, duration: 0.6, ease: "linear" }} />
       <motion.g initial={{ opacity: 0, x: 400, y: 208 }} animate={{ opacity: [0, 1, 1, 0], x: [400, 507, 615], y: [208, 263, 318] }}
         transition={{ delay: 1.0, duration: 0.85, times: [0, 0.5, 1], ease: "linear", opacity: { delay: 1.0, duration: 0.85, times: [0, 0.08, 0.9, 1] } }}>
-        <KeyChip w={chipW} label={PY_DICTS_SCENE_X4} color={GREEN} />
+        <KeyChip w={chipW} label={T.X4} color={GREEN} />
       </motion.g>
       <motion.rect x={580} y={318} width={260} height={58} rx={10} fill={GREEN}
         initial={{ opacity: 0 }} animate={{ opacity: [0, 0.15, 0] }} transition={{ delay: 1.78, duration: 0.6, times: [0, 0.3, 1] }} />
@@ -206,9 +204,10 @@ function StepJump({ labels: L }: { labels: PyDictsLabels }) {
 const GET_Y = [212, 282, 352];
 
 function StepGet({ labels: L }: { labels: PyDictsLabels }) {
-  const [qw, qwEl] = useMeasuredTextWidth(PY_DICTS_SCENE_X6, 12, 700, true);
+  const T = pyDictsTexts(L.lang);
+  const [qw, qwEl] = useMeasuredTextWidth(T.X6, 12, 700, true);
   const chipW = (qw ?? 74) + 26;
-  const phone = PY_DICTS_SCENE_T7.slice(1, -1);
+  const phone = T.T7.slice(1, -1);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
@@ -222,14 +221,14 @@ function StepGet({ labels: L }: { labels: PyDictsLabels }) {
             <tspan fill="var(--ink-2)"> = </tspan>
             <tspan fill={VIOLET}>user</tspan>
             <tspan fill={CYAN}>.get(</tspan>
-            <CodeTspan text={PY_DICTS_SCENE_T7} fill={GREEN} />
+            <CodeTspan text={T.T7} fill={GREEN} />
             <tspan fill={CYAN}>, </tspan>
             <CodeTspan text={'"—"'} fill={GREEN} />
             <tspan fill={CYAN}>)</tspan>
           </text>,
         ]} />
       </Fade>
-      {PY_DICTS_SCENE_T3.map((d, i) => (
+      {T.T3.map((d, i) => (
         <motion.g key={d.k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 + i * 0.25, duration: 0.4 }}>
           <Drawer x={560} y={GET_Y[i]} w={280} h={52} k={d.k} v={d.v} />
         </motion.g>
@@ -248,7 +247,7 @@ function StepGet({ labels: L }: { labels: PyDictsLabels }) {
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.3, duration: 1.2, ease: "linear" }} />
       <motion.g initial={{ opacity: 0, x: 300, y: 208 }} animate={{ opacity: [0, 1, 1, 0], x: [300, 400, 400, 700], y: [208, 240, 448, 448] }}
         transition={{ delay: 1.3, duration: 1.3, times: [0, 0.25, 0.6, 1], ease: "linear", opacity: { delay: 1.3, duration: 1.3, times: [0, 0.06, 0.93, 1] } }}>
-        <KeyChip w={chipW} label={PY_DICTS_SCENE_X6} color={CYAN} />
+        <KeyChip w={chipW} label={T.X6} color={CYAN} />
       </motion.g>
       {/* the miss: danger flash + Cross on the missing drawer */}
       <motion.rect x={560} y={422} width={280} height={52} rx={10} fill={DANGER}
@@ -276,7 +275,7 @@ function StepGet({ labels: L }: { labels: PyDictsLabels }) {
       <Fade delay={3.9}>
         <Chip x={480} y={472} label={L.noCrash} color={GREEN} fontSize={12} h={27} />
       </Fade>
-      {/* D15 §8: the fallback lands in phone (python3: user.get("الهاتف", "—") → "—") */}
+      {/* D15 §8: the fallback lands in phone (python3 AR: user.get("الهاتف", "—") → "—"; EN: user.get("phone", "—")) */}
       <Fade delay={3.85} y={8}>
         <PyVarsTable x={70} y={270} w={240} title={L.varsTitle}
           rows={[{ name: "phone", value: `\u2066"—"\u2069`, fresh: true }]} />
@@ -293,8 +292,9 @@ const ORDER_ORIGIN: Array<[number, number]> = [[340, 208], [435, 208], [530, 208
 
 function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: number }) {
   const u = clamp01(stepT);
-  const pairs = PY_DICTS_SCENE_T8;
-  const keys = [PY_DICTS_SCENE_T9, PY_DICTS_SCENE_T10, PY_DICTS_SCENE_T11];
+  const T = pyDictsTexts(L.lang);
+  const pairs = T.T8;
+  const keys = [T.T9, T.T10, T.T11];
   const [widths, wEl] = useMeasuredWidths(keys, 12, 700, true);
   const landed = pairs.filter((_, i) => u >= i * 0.25 + 0.16);
   return (
@@ -308,11 +308,11 @@ function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: number 
           <text key="rebuild-row" className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)">
             <tspan fill={VIOLET}>user</tspan>
             <tspan fill="var(--ink-2)"> = {"{"}</tspan>
-            <CodeTspan text={PY_DICTS_SCENE_T9} fill={GREEN} />
+            <CodeTspan text={T.T9} fill={GREEN} />
             <tspan fill="var(--ink-2)">: …, </tspan>
-            <CodeTspan text={PY_DICTS_SCENE_T10} fill={GREEN} />
+            <CodeTspan text={T.T10} fill={GREEN} />
             <tspan fill="var(--ink-2)">: …, </tspan>
-            <CodeTspan text={PY_DICTS_SCENE_T11} fill={GREEN} />
+            <CodeTspan text={T.T11} fill={GREEN} />
             <tspan fill="var(--ink-2)">: … {"}"}</tspan>
           </text>,
         ]} />
@@ -370,8 +370,9 @@ function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: number 
           <Check x={858} y={210} size={15} color={GREEN} />
         </g>
       </Fade>
-      {/* D15 §8: user grows pair by pair in insertion order (python3:
-          {"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27}) */}
+      {/* D15 §8: user grows pair by pair in insertion order (python3 AR:
+          {"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27};
+          EN: {"name": "سارة", "city": "الرياض", "age": 27}) */}
       <Fade delay={0.55} y={10}>
         <PyVarsTable x={500} y={380} w={400} size={12} titleSize={13} title={L.varsTitle} rows={landed.length ? [{
           name: "user",

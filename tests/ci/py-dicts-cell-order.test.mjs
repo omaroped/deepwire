@@ -35,6 +35,12 @@
          (code) order — cells AND code lines.
    Fixture dir matches the page truth (AR under dir=rtl — the
    live-page environment the lists law hardened).
+   EN-KEYS CONTRACT (ORDERS 18:00, born RED): the EN locale carries
+   ENGLISH dict keys (name/city/age/phone) — no Arabic key literal
+   on any EN surface; the Arabic keys are the AR truth only, while
+   the Arabic VALUES (سارة، الرياض، 27) stay in BOTH locales (the
+   accepted lists/tuples class). The AR truth row guards the mirror
+   from over-rotating (AR must keep الاسم).
    Run: bun tests/ci/py-dicts-cell-order.test.mjs
    ============================================================ */
 import { writeFileSync, mkdtempSync, rmSync } from "node:fs";
@@ -165,6 +171,25 @@ try {
   await page.goto(`file://${file}`, { waitUntil: "load", timeout: 60_000 });
   await page.waitForTimeout(400);
   const cells = await page.evaluate(probe);
+
+  /* ---------- the EN-keys contract rows (ORDERS 18:00, born RED) ----------
+     SSR-level: the rendered EN sections carry ENGLISH dict keys; the
+     Arabic keys survive only on the AR surfaces. Values stay Arabic in
+     both locales. */
+  const enSecs = sections.filter((s) => s.includes('data-scene="dicts-') && s.includes('-en"'));
+  const arSecs = sections.filter((s) => s.includes('data-scene="dicts-') && s.includes('-ar"'));
+  const AR_KEYS = ["الاسم", "المدينة", "العمر", "الهاتف"];
+  expect(`the EN fixtures rendered (${enSecs.length} sections)`, enSecs.length >= 4);
+  expect("EN dict keys are English — no Arabic key literal on any EN surface",
+    enSecs.length > 0 && enSecs.every((s) => !AR_KEYS.some((k) => s.includes(k))),
+    `first offender: ${enSecs.find((s) => AR_KEYS.some((k) => s.includes(k)))?.match(/data-scene="([^"]+)"/)?.[1] ?? "none"}`);
+  expect("EN carries the English keys name/city/age/phone",
+    enSecs.some((s) => s.replace(/&quot;/g, '"').includes('"name"'))
+      && enSecs.some((s) => s.replace(/&quot;/g, '"').includes('"city"'))
+      && enSecs.some((s) => s.replace(/&quot;/g, '"').includes('"age"'))
+      && enSecs.some((s) => s.replace(/&quot;/g, '"').includes('"phone"')));
+  expect("AR keeps the Arabic key truth (الاسم on the AR surfaces)",
+    arSecs.length > 0 && arSecs.some((s) => s.includes("الاسم")));
 
   /* the control MUST be flagged — the probe is not vacuous */
   const ctl = cells.find((c) => c.scene === "CONTROL");

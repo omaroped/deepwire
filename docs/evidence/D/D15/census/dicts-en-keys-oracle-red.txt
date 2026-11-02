@@ -1,0 +1,32 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+D15 code-line census: 26 red rows across 1 concepts (of 1 × 2 × 2 × 5 states)
+    26  py-dicts
+   ✗ py-dicts s1 en@1440 line: highlighted [user = {"الاسم": "سارة", …}] ≠ census «user = {"name": "سارة", …}»
+   ✗ py-dicts s1 en@1440 vars:values: table [["user","{\"الاسم\": \"سارة\"}"]] ≠ census [["user","{\"name\": \"سارة\"}"]]
+   ✗ py-dicts s2 en@1440 line: highlighted [city = user["المدينة"]] ≠ census «city = user["city"]»
+   ✗ py-dicts s3 en@1440 line: highlighted [phone = user.get("الهاتف", "—")] ≠ census «phone = user.get("phone", "—")»
+   ✗ py-dicts s4 en@1440 line: highlighted [user = {"الاسم": …, "المدينة": …, "العمر": … }] ≠ census «user = {"name": …, "city": …, "age": … }»
+   ✗ py-dicts s4 en@1440 vars:values: table [["user","{\"الاسم\": \"سارة\", \"المدينة\": \"الرياض\", \"العمر\": 27}"]] ≠ census [["user","{\"name\": \"سارة\", \"city\": \"الرياض\", \"age\": 27}"]]
+   ✗ py-dicts s1 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-dicts s1 ar@390 vars: no variables table on the stage
+   ✗ py-dicts s2 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-dicts s2 ar@390 vars: no variables table on the stage
+   ✗ py-dicts s3 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-dicts s3 ar@390 vars: no variables table on the stage
+   ✗ py-dicts s4 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-dicts s4 ar@390 vars: no variables table on the stage
+   ✗ py-dicts s5 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-dicts s5 ar@390 vars: no variables table on the stage
+   ✗ py-dicts s1 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-dicts s1 en@390 vars: no variables table on the stage
+   ✗ py-dicts s2 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-dicts s2 en@390 vars: no variables table on the stage
+   ✗ py-dicts s3 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-dicts s3 en@390 vars: no variables table on the stage
+   ✗ py-dicts s4 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-dicts s4 en@390 vars: no variables table on the stage
+   ✗ py-dicts s5 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-dicts s5 en@390 vars: no variables table on the stage
+shots: /tmp/dw-d15line-shots-vBrwFn
+D15 code-line census: 26 RED rows (birth catalog / ratchet mode)

@@ -110,10 +110,22 @@ const CENSUS = {
     { cap: { ar: ["الصف مفتاحًا للقاموس"], en: ["a tuple as dictionary key"] }, line: `distances = {("جدة", "مكة"): 79}`, vars: [["distances", `{('جدة', 'مكة'): 79}`]] },
   ],
   "py-dicts": [
-    { cap: { ar: ["درج بكل ملصق"], en: ["a label on every drawer"] }, line: `user = {"الاسم": "سارة", …}`, vars: [["user", `{"الاسم": "سارة"}`]] },
-    { cap: { ar: ["القفزة المباشرة"], en: ["the direct jump"] }, line: `city = user["المدينة"]`, vars: [["city", `"الرياض"`]] },
-    { cap: { ar: ["جلب بلا انهيار"], en: ["fetching without crashing"] }, line: `phone = user.get("الهاتف", "—")`, vars: [["phone", `"—"`]] },
-    { cap: { ar: ["الأزواج بترتيب الإدراج"], en: ["pairs in insertion order"] }, line: `user = {"الاسم": …, "المدينة": …, "العمر": … }`, vars: [["user", `{"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27}`]] },
+    /* ORDERS 18:00 — the EN-keys mirror: keys localize per locale
+       (AR الاسم/المدينة/العمر/الهاتف, EN name/city/age/phone), the
+       Arabic VALUES stay the truth in both. line/vars accept
+       {ar,en} — resolved per locale in the runner below. */
+    { cap: { ar: ["درج بكل ملصق"], en: ["a label on every drawer"] },
+      line: { ar: `user = {"الاسم": "سارة", …}`, en: `user = {"name": "سارة", …}` },
+      vars: { ar: [["user", `{"الاسم": "سارة"}`]], en: [["user", `{"name": "سارة"}`]] } },
+    { cap: { ar: ["القفزة المباشرة"], en: ["the direct jump"] },
+      line: { ar: `city = user["المدينة"]`, en: `city = user["city"]` },
+      vars: { ar: [["city", `"الرياض"`]], en: [["city", `"الرياض"`]] } },
+    { cap: { ar: ["جلب بلا انهيار"], en: ["fetching without crashing"] },
+      line: { ar: `phone = user.get("الهاتف", "—")`, en: `phone = user.get("phone", "—")` },
+      vars: { ar: [["phone", `"—"`]], en: [["phone", `"—"`]] } },
+    { cap: { ar: ["الأزواج بترتيب الإدراج"], en: ["pairs in insertion order"] },
+      line: { ar: `user = {"الاسم": …, "المدينة": …, "العمر": … }`, en: `user = {"name": …, "city": …, "age": … }` },
+      vars: { ar: [["user", `{"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27}`]], en: [["user", `{"name": "سارة", "city": "الرياض", "age": 27}`]] } },
     { cap: { ar: ["الفهم بالقواميس"], en: ["a comprehension"] }, line: "squares = {n: n**2 for n in (1, 2, 3)}", vars: [["squares", "{1: 1, 2: 4, 3: 9}"]] },
   ],
   "py-sets": [
@@ -298,6 +310,11 @@ try {
           const steps = CENSUS[concept];
           for (let s = 0; s < steps.length; s++) {
             const spec = steps[s];
+            /* line/vars may carry {ar,en} (the py-dicts EN-keys mirror):
+               resolve this locale's truth, shared rows pass through */
+            const perLang = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] : v);
+            const lineSpec = perLang(spec.line);
+            const varsSpec = perLang(spec.vars);
             const ctx = await browser.newContext({
               viewport: { width: w, height: h },
               deviceScaleFactor: mobile ? 2 : 1,
@@ -375,18 +392,18 @@ try {
                   out.push({ concept, step: s, w, lang, check: "cap", detail: `caption fragment «${frag}» not on the page` });
               }
               /* line: the highlighted row(s) */
-              const want = Array.isArray(spec.line) ? spec.line : [spec.line];
+              const want = Array.isArray(lineSpec) ? lineSpec : [lineSpec];
               if (m.lines.length === 0) {
                 out.push({ concept, step: s, w, lang, check: "line", detail: "no highlighted code line anywhere on the stage" });
-              } else if (Array.isArray(spec.line)) {
+              } else if (Array.isArray(lineSpec)) {
                 const a = [...m.lines].sort().join(" | ");
                 const b = [...want].sort().join(" | ");
-                if (a !== b) out.push({ concept, step: s, w, lang, check: "line", detail: `highlighted [${m.lines.join(" ; ")}] ≠ census [${spec.line.join(" ; ")}]` });
+                if (a !== b) out.push({ concept, step: s, w, lang, check: "line", detail: `highlighted [${m.lines.join(" ; ")}] ≠ census [${lineSpec.join(" ; ")}]` });
               } else if (!m.lines.includes(want[0])) {
-                out.push({ concept, step: s, w, lang, check: "line", detail: `highlighted [${m.lines.join(" ; ")}] ≠ census «${spec.line}»` });
+                out.push({ concept, step: s, w, lang, check: "line", detail: `highlighted [${m.lines.join(" ; ")}] ≠ census «${lineSpec}»` });
               }
               /* vars: exact rows, or none when the step has no variable state */
-              if (spec.vars === null) {
+              if (varsSpec === null) {
                 if (m.tables.length > 0)
                   out.push({ concept, step: s, w, lang, check: "vars", detail: `step has no variable state but a table renders [${m.tables.map((r) => r.join("=")).join("; ")}]` });
               } else {
@@ -394,10 +411,10 @@ try {
                   out.push({ concept, step: s, w, lang, check: "vars", detail: "no variables table on the stage" });
                 } else {
                   const got = JSON.stringify(m.tables);
-                  const wantJson = JSON.stringify(spec.vars);
+                  const wantJson = JSON.stringify(varsSpec);
                   if (got !== wantJson) {
                     const sorted = (rr) => JSON.stringify([...rr].sort((p, q) => p[0].localeCompare(q[0])));
-                    const kind = m.tables.length !== spec.vars.length ? "shape" : sorted(m.tables) === sorted(spec.vars) ? "order" : "values";
+                    const kind = m.tables.length !== varsSpec.length ? "shape" : sorted(m.tables) === sorted(varsSpec) ? "order" : "values";
                     out.push({ concept, step: s, w, lang, check: `vars:${kind}`, detail: `table ${got} ≠ census ${wantJson}` });
                   }
                 }

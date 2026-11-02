@@ -153,25 +153,25 @@ export const pyDicts: BilingualConcept = {
       {
         "id": "cabinet",
         "title": "A label on every drawer",
-        "narration": "The idea: A dictionary stores pairs, each key leading to its value, and is written in curly braces. On stage the line user = {\"الاسم\": \"سارة\", …} and a cabinet with 3 drawers, each with the key label above its value. Worked example: user holds three pairs, name, city and age, the age value is 27, so len(user) gives 3. Common mistake: Beginners think a value is read by numeric position like user[0] — in truth the key is the address, so KeyError: 0 appears. In real life: dictionaries are the shape in which JSON data arrives in Python, where every object becomes a dictionary.",
+        "narration": "The idea: A dictionary stores pairs, each key leading to its value, and is written in curly braces. On stage the line user = {\"name\": \"سارة\", …} and a cabinet with 3 drawers, each with the key label above its value. Worked example: user holds three pairs, name, city and age, the age value is 27, so len(user) gives 3. Common mistake: Beginners think a value is read by numeric position like user[0] — in truth the key is the address, so KeyError: 0 appears. In real life: dictionaries are the shape in which JSON data arrives in Python, where every object becomes a dictionary.",
         "duration": 11
       },
       {
         "id": "lookup",
         "title": "The direct jump",
-        "narration": "The idea: A dictionary jumps straight to the value from its key without scanning the drawers one by one, while a list inspects cell after cell. On stage the line user[\"المدينة\"] launches the key chip which lands on its drawer directly, while the frame scans the parallel list in 4 scans. Worked example: the list needed 4 checks to reach \"city\", the dictionary needed one jump and gave \"الرياض\". Common mistake: Beginners think a dictionary looks for a value by scanning every key, so it slows as it grows — in truth hashing leads it straight to the slot. In real life: asking for a missing key such as user[\"الهاتف\"] raises KeyError: 'الهاتف'.",
+        "narration": "The idea: A dictionary jumps straight to the value from its key without scanning the drawers one by one, while a list inspects cell after cell. On stage the line user[\"city\"] launches the key chip which lands on its drawer directly, while the frame scans the parallel list in 4 scans. Worked example: the list needed 4 checks to reach \"city\", the dictionary needed one jump and gave \"الرياض\". Common mistake: Beginners think a dictionary looks for a value by scanning every key, so it slows as it grows — in truth hashing leads it straight to the slot. In real life: asking for a missing key such as user[\"phone\"] raises KeyError: 'phone'.",
         "duration": 12
       },
       {
         "id": "get",
         "title": "Fetching without crashing",
-        "narration": "The idea: The function get fetches the value and returns a fallback you choose if the key is missing, so the program does not crash. On stage the line user.get(\"الهاتف\", \"—\") looks for a key that is not among the three drawers, the missing mark appears, then the chip \"—\" returns to the pocket instead of an alarm. Worked example: the result is \"—\", and the number of pairs after the call stays 3 as it was. Common mistake: Beginners think get adds the missing key to the dictionary — in truth it only reads, so len(user) stays 3. In real life: code that reads settings or incomplete server replies uses get so it does not break when a field is missing.",
+        "narration": "The idea: The function get fetches the value and returns a fallback you choose if the key is missing, so the program does not crash. On stage the line user.get(\"phone\", \"—\") looks for a key that is not among the three drawers, the missing mark appears, then the chip \"—\" returns to the pocket instead of an alarm. Worked example: the result is \"—\", and the number of pairs after the call stays 3 as it was. Common mistake: Beginners think get adds the missing key to the dictionary — in truth it only reads, so len(user) stays 3. In real life: code that reads settings or incomplete server replies uses get so it does not break when a field is missing.",
         "duration": 11
       },
       {
         "id": "items",
         "title": "Pairs in insertion order",
-        "narration": "The idea: for k, v in user.items() walks the pairs and hands over a key and its value together each turn, in the insertion order they were written in. On stage the three drawers show in order: name, then city, then age, and the line print(user) beneath carries its result in the same order. Worked example: there are 3 turns, in the third the key is \"العمر\" and its value 27, and print(user) prints the whole dictionary in the same order. Common mistake: Beginners think a dictionary's order is random or alphabetical — in truth it is the order of insertion and does not change with the letters. In real life: the Python documentation guarantees since version 3.7 that a dictionary keeps insertion order.",
+        "narration": "The idea: for k, v in user.items() walks the pairs and hands over a key and its value together each turn, in the insertion order they were written in. On stage the three drawers show in order: name, then city, then age, and the line print(user) beneath carries its result in the same order. Worked example: there are 3 turns, in the third the key is \"age\" and its value 27, and print(user) prints the whole dictionary in the same order. Common mistake: Beginners think a dictionary's order is random or alphabetical — in truth it is the order of insertion and does not change with the letters. In real life: the Python documentation guarantees since version 3.7 that a dictionary keeps insertion order.",
         "duration": 12
       },
       {

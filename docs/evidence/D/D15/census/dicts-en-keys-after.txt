@@ -1,0 +1,8 @@
+✓ the EN fixtures rendered (7 sections)
+✓ EN dict keys are English — no Arabic key literal on any EN surface
+✓ EN carries the English keys name/city/age/phone
+✓ AR keeps the Arabic key truth (الاسم on the AR surfaces)
+✓ the MUST-FAIL control (the pre-fix plain-string dict cell) is flagged
+✓ the fixture yielded real dict surfaces (10 over 6 tables; 3 value cells)
+✓ every dict cell/line reads in code order — AR+EN, both compositions
+py-dicts cell-order: PASS (6 vars tables, every dict cell/line in code order)

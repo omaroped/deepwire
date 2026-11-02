@@ -1,0 +1,34 @@
+FL18-desktop law-red — FINISH-LINE line 18 @ 1440 desktop (bbox ∩ polyline / label∩label)
+scope: courses=networking langs=en viewport=1440x900 (the desktop slice; 390/360 stay FL1's ratchet)
+probe: VERBATIM port of tests/ci/rb-label-crossing.test.mjs (w8's FL1-w8 law ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-02T05:59:47.264Z — selftest 4/4 PASS; hungSkips=2 fontsCapped=0 shots=6 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-red)
+rows: 14 total · 13 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
+
+RED networking/ports@1440:en:s1:label-crosses-line:your device@753,504|path@439,532,415x90
+    «your device» (753,504) crossed by a path sw=1.6 near (850,532)
+RED networking/ports@1440:en:s1:label-crosses-line:your device@753,504|path@720,532,90x90
+    «your device» (753,504) crossed by a path sw=1.6 near (810,532)
+RED networking/ports@1440:en:s1:label-crosses-line:your device@753,504|path@764,532,239x90
+    «your device» (753,504) crossed by a path sw=1.6 near (769,532)
+ENV networking/ports s2 en@1440 [probe-error] goto failed
+RED networking/dhcp@1440:en:s2:label-crosses-line:how can the address-less as…@459,288|path@462,272,493x237
+    «how can the address-less as…» (459,288) crossed by a path sw=1.6 near (802,308)
+RED networking/dhcp@1440:en:s2:label-crosses-line:how can the address-less as…@459,288|path@462,223,459x334
+    «how can the address-less as…» (459,288) crossed by a path sw=1.6 near (689,307)
+RED networking/dhcp@1440:en:s2:label-crosses-line:Dynamic Host Configuration …@538,232|path@462,223,459x334
+    «Dynamic Host Configuration …» (538,232) crossed by a path sw=1.6 near (819,260)
+RED networking/dhcp@1440:en:s4:label-crosses-line:DHCP@1009,416|line@1034,418,0x241
+    «DHCP» (1009,416) crossed by a line sw=1.4 near (1034,418)
+RED networking/osi@1440:en:s1:label-crosses-line:one function per floor@646,758|line@720,774,0x13
+    «one function per floor» (646,758) crossed by a line sw=1.5 near (720,774)
+RED networking/subnetting@1440:en:s1:label-crosses-line:.16@869,594|circle@552,356,337x337
+    «.16» (869,594) crossed by a circle sw=2.0 near (872,596)
+RED networking/subnetting@1440:en:s1:label-crosses-line:one broadcast domain@655,364|circle@552,356,337x337
+    «one broadcast domain» (655,364) crossed by a circle sw=2.0 near (657,369)
+RED networking/subnetting@1440:en:s1:label-crosses-line:.12@869,436|circle@552,356,337x337
+    «.12» (869,436) crossed by a circle sw=2.0 near (870,447)
+RED networking/http-https@1440:en:s3:label-crosses-line:articles/7@539,389|path@554,406,0x20
+    «articles/7» (539,389) crossed by a path sw=2.4 near (554,406)
+RED networking/http-https@1440:en:s3:label-crosses-line:articles/7@539,614|path@554,630,0x20
+    «articles/7» (539,614) crossed by a path sw=2.4 near (554,630)

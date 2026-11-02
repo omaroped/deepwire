@@ -283,11 +283,11 @@ export function RbKinematicsLoop({ lang }: AmbientSceneProps) {
                   {/* the TCP glow — 3 pulses per period on the ONE clock
                       (GlowNode's own dur={8} would be a second clock) */}
                   <g>
-                    <circle cx={L_PX[2]} cy={0} r={4} fill="var(--net-cyan)">
+                    <circle cx={L_PX[2]} cy={0} r={4} fill="var(--net-cyan)" data-motion-map="tcp-glow:sweep-arc">
                       <animate attributeName="r" values="4;5.8;4;5.8;4;5.8;4" keyTimes={PULSE_3_KT} dur={`${DUR}s`} repeatCount="indefinite" />
                       <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1" keyTimes={PULSE_3_KT} dur={`${DUR}s`} repeatCount="indefinite" />
                     </circle>
-                    <circle cx={L_PX[2]} cy={0} r={9.6} fill="none" stroke="var(--net-cyan)" strokeWidth={1} opacity={0.25}>
+                    <circle cx={L_PX[2]} cy={0} r={9.6} fill="none" stroke="var(--net-cyan)" strokeWidth={1} opacity={0.25} data-motion-map="tcp-halo:sweep-arc">
                       <animate attributeName="r" values="8;12.8;8;12.8;8;12.8;8" keyTimes={PULSE_3_KT} dur={`${DUR}s`} repeatCount="indefinite" />
                       <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35" keyTimes={PULSE_3_KT} dur={`${DUR}s`} repeatCount="indefinite" />
                     </circle>

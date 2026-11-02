@@ -108,7 +108,15 @@ export const RB_KINEMATICS_SCENE_LABELS: Record<"ar" | "en", RbKinematicsLabels>
     oneAnswer: "one set of angles, one certain answer",
     toolXy: "tool position x , y",
     toolPosM: "from the base frame, in metres",
-    chainHint: "forward kinematics FK is a chain of rotations: each joint turns every link after it — we sum the terms one by one up to the tool position",
+    /* FL63-r7 (ORDERS 18:22): the 52-char tail measured 375.1 u — in focus
+       mode the svg (max-width 100vw-20px = 370 px @390) is clipped by its
+       .dw-stage-frame (358 px), slicing the final glyph at 374 CSS px (the
+       shipped frame showed "positior"). Font relief is frozen by the 12 px
+       scene-text floor at plain 360 (16 u = 12.7 px), so the tail shortens
+       to "up to the tip" — the rb-kinematics-s4-hint-air law (born RED,
+       law-red-r7.txt) now holds >= 4 px of stage air in AR+EN x 390+360,
+       plain+focused. AR keeps موضع الطرف (the tip's position) unchanged. */
+    chainHint: "forward kinematics FK is a chain of rotations: each joint turns every link after it — we sum the terms one by one up to the tip",
     chainLedger: "the term ledger — running sums (m)",
     chainYNote: "y likewise, with sin",
     chainDone: "three terms, one certain position",

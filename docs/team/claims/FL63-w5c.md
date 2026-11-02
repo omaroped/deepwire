@@ -50,3 +50,17 @@ relief is FROZEN by the 12 px scene-text floor at plain 360 (16 u = 12.7 px),
 so the treatment shortens the EN chainHint tail (content-preserving wrap is
 impossible: 3 authored segments x 3-line cap; 4 lines would need a 4th y-slot
 in the drawing band). RED wip pushed before the fix per orders.
+
+## FL63-r7-w5c DONE (law GREEN, wired, frames, VIEWED)
+Fix: EN chainHint tail "up to the tool position" → "up to the tip" (one string,
+52→42 chars ≈ 375→304 u; AR untouched). Law GREEN 8/8 (law-green-r7.txt): the
+fixed line 26–38 px plain / 26–29.5 px focused, worst cell minAir 19 px (en 360
+focused, pre-existing line 1); tail pin true; landed counter 4 + fill
+98.6–98.8 % + chainDone on every cell. Wired as a PURE APPEND at the test:ci
+tail. Frames after-s4hint/ (s4 AR+EN 390 plain+focused, MD5SUMS-s4hint.txt),
+probe s4hint-digit-probe.txt, literal VIEWED-r7.md, REPORTS entry. Typecheck 0;
+lint 0 errors (11 pre-existing warnings; .pw-browsers added to eslint ignores —
+it was linting chromium's bundles). Owed + disclosed: desktop goldens
+en/paper+terminal/guided-3 re-baseline on the pinned renderer; s6 EN hint line
+390.0 u = 0 px air plain / clipped focused (out of the ordered s4 scope — the
+law extended to s6 would be born RED).

@@ -1,0 +1,42 @@
+# law-green-r7 — rb-kinematics-s4-hint-air.test.mjs GREEN after the fix
+# fix: EN chainHint tail "up to the tool position" -> "up to the tip" (52->42 chars,
+# ~375u -> ~304u); AR untouched. 8/8 cells green, worst minAir 19px (en 360 focused,
+# line 1) vs the 4px floor; the fixed line holds 26-38px. tail pin tip/الطرف true,
+# landed counter 4 fill 98.6-98.8% chainDone true on every cell.
+# Run: PLAYWRIGHT_BROWSERS_PATH=$PWD/.pw-browsers bun tests/ci/rb-kinematics-s4-hint-air.test.mjs
+
+… reusing the current standalone build
+ok   ar 390 plain: lines=3 minAir=57px tail(الطرف)=true clipR=365 svgW=340 landed(counter 4 fill 98.8% chainDone true)
+       w-air L87 R87 "الحركة الأمامية FK سلسلة دوران"
+       w-air L84 R82 "كل مفصل يدير الوصلات التي بعده"
+       w-air L57 R57 "نجمع الحدود واحدًا واحدًا حتى موضع الطرف"
+ok   ar 390 focused: lines=3 minAir=47.5px tail(الطرف)=true clipR=374 svgW=370 landed(counter 4 fill 98.8% chainDone true)
+       w-air L83 R95 "الحركة الأمامية FK سلسلة دوران"
+       w-air L78.5 R88.5 "كل مفصل يدير الوصلات التي بعده"
+       w-air L47.5 R59.5 "نجمع الحدود واحدًا واحدًا حتى موضع الطرف"
+ok   ar 360 plain: lines=3 minAir=47.5px tail(الطرف)=true clipR=335 svgW=310 landed(counter 4 fill 98.7% chainDone true)
+       w-air L77.5 R77.5 "الحركة الأمامية FK سلسلة دوران"
+       w-air L75 R73 "كل مفصل يدير الوصلات التي بعده"
+       w-air L47.5 R47.5 "نجمع الحدود واحدًا واحدًا حتى موضع الطرف"
+ok   ar 360 focused: lines=3 minAir=45px tail(الطرف)=true clipR=344 svgW=340 landed(counter 4 fill 98.7% chainDone true)
+       w-air L75 R87 "الحركة الأمامية FK سلسلة دوران"
+       w-air L72 R82 "كل مفصل يدير الوصلات التي بعده"
+       w-air L45 R57 "نجمع الحدود واحدًا واحدًا حتى موضع الطرف"
+ok   en 390 plain: lines=3 minAir=31px tail(tip)=true clipR=365 svgW=340 landed(counter 4 fill 98.6% chainDone true)
+       w-air L31 R31 "forward kinematics FK is a chain of rotations"
+       w-air L66.5 R66.5 "each joint turns every link after it"
+       w-air L38 R38 "we sum the terms one by one up to the tip"
+ok   en 390 focused: lines=3 minAir=21px tail(tip)=true clipR=374 svgW=370 landed(counter 4 fill 98.6% chainDone true)
+       w-air L33 R21 "forward kinematics FK is a chain of rotations"
+       w-air L72.5 R60.5 "each joint turns every link after it"
+       w-air L41.5 R29.5 "we sum the terms one by one up to the tip"
+ok   en 360 plain: lines=3 minAir=27.5px tail(tip)=true clipR=335 svgW=310 landed(counter 4 fill 98.7% chainDone true)
+       w-air L27.5 R27.5 "forward kinematics FK is a chain of rotations"
+       w-air L60.5 R60.5 "each joint turns every link after it"
+       w-air L34 R34 "we sum the terms one by one up to the tip"
+ok   en 360 focused: lines=3 minAir=19px tail(tip)=true clipR=344 svgW=340 landed(counter 4 fill 98.7% chainDone true)
+       w-air L31 R19 "forward kinematics FK is a chain of rotations"
+       w-air L66.5 R54.5 "each joint turns every link after it"
+       w-air L38 R26 "we sum the terms one by one up to the tip"
+
+rb-kinematics-s4-hint-air: ALL GREEN

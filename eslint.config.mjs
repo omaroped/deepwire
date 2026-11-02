@@ -136,6 +136,7 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
     "examples/**", "skills",
     "public/**", "upload/**", "download/**", "tool-results/**", "db/**",
     "tests/motion/fixtures/motion-map-clean/**", "tests/motion/fixtures/motion-map-broken/**",
+    ".pw-browsers/**",
   ]
 }];
 

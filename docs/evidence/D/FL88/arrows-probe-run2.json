@@ -1,0 +1,870 @@
+{
+ "generatedAt": "2026-11-02T22:49:00.823Z",
+ "base": "http://127.0.0.1:3311",
+ "frames": [
+  {
+   "name": "fl88arw-rb-frames-s3-ar-390",
+   "url": "http://127.0.0.1:3311/ar/robotics/rb-frames?step=3",
+   "probe": {
+    "dir": "rtl",
+    "prev": {
+     "left": 334,
+     "right": 378,
+     "cx": 356,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 234,
+     "right": 278,
+     "cx": 256,
+     "vis": true,
+     "mirror": true
+    },
+    "pills": [
+     {
+      "label": "الخطوة 1 من 5",
+      "left": 308,
+      "right": 378
+     },
+     {
+      "label": "الخطوة 2 من 5",
+      "left": 234,
+      "right": 304
+     },
+     {
+      "label": "الخطوة 3 من 5",
+      "left": 160,
+      "right": 230
+     },
+     {
+      "label": "الخطوة 4 من 5",
+      "left": 86,
+      "right": 156
+     },
+     {
+      "label": "الخطوة 5 من 5",
+      "left": 12,
+      "right": 82
+     }
+    ],
+    "counter": "3/5"
+   },
+   "deck": {
+    "prev": {
+     "left": 330,
+     "right": 374,
+     "cx": 352,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 16,
+     "right": 60,
+     "cx": 38,
+     "vis": true,
+     "mirror": true
+    }
+   },
+   "run": {
+    "key": "ArrowLeft",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowRight",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-rb-frames-s3-ar-360",
+   "url": "http://127.0.0.1:3311/ar/robotics/rb-frames?step=3",
+   "probe": {
+    "dir": "rtl",
+    "prev": {
+     "left": 304,
+     "right": 348,
+     "cx": 326,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 204,
+     "right": 248,
+     "cx": 226,
+     "vis": true,
+     "mirror": true
+    },
+    "pills": [
+     {
+      "label": "الخطوة 1 من 5",
+      "left": 284,
+      "right": 348
+     },
+     {
+      "label": "الخطوة 2 من 5",
+      "left": 216,
+      "right": 280
+     },
+     {
+      "label": "الخطوة 3 من 5",
+      "left": 148,
+      "right": 212
+     },
+     {
+      "label": "الخطوة 4 من 5",
+      "left": 80,
+      "right": 144
+     },
+     {
+      "label": "الخطوة 5 من 5",
+      "left": 12,
+      "right": 76
+     }
+    ],
+    "counter": "3/5"
+   },
+   "deck": {
+    "prev": {
+     "left": 300,
+     "right": 344,
+     "cx": 322,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 16,
+     "right": 60,
+     "cx": 38,
+     "vis": true,
+     "mirror": true
+    }
+   },
+   "run": {
+    "key": "ArrowLeft",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowRight",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-rb-frames-s3-ar-1440",
+   "url": "http://127.0.0.1:3311/ar/robotics/rb-frames?step=3",
+   "probe": {
+    "dir": "rtl",
+    "prev": {
+     "left": 1215,
+     "right": 1259,
+     "cx": 1237,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 1115,
+     "right": 1159,
+     "cx": 1137,
+     "vis": true,
+     "mirror": true
+    },
+    "pills": [
+     {
+      "label": "الخطوة 1 من 5",
+      "left": 1158.6,
+      "right": 1259
+     },
+     {
+      "label": "الخطوة 2 من 5",
+      "left": 1054.2,
+      "right": 1154.6
+     },
+     {
+      "label": "الخطوة 3 من 5",
+      "left": 949.8,
+      "right": 1050.2
+     },
+     {
+      "label": "الخطوة 4 من 5",
+      "left": 845.4,
+      "right": 945.8
+     },
+     {
+      "label": "الخطوة 5 من 5",
+      "left": 741,
+      "right": 841.4
+     }
+    ],
+    "counter": "3/5"
+   },
+   "deck": {
+    "prev": {
+     "left": 1380,
+     "right": 1424,
+     "cx": 1402,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 16,
+     "right": 60,
+     "cx": 38,
+     "vis": true,
+     "mirror": true
+    }
+   },
+   "run": {
+    "key": "ArrowLeft",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowRight",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-rb-frames-s3-en-390",
+   "url": "http://127.0.0.1:3311/en/robotics/rb-frames?step=3",
+   "probe": {
+    "dir": "ltr",
+    "prev": {
+     "left": 12,
+     "right": 56,
+     "cx": 34,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 112,
+     "right": 156,
+     "cx": 134,
+     "vis": true,
+     "mirror": false
+    },
+    "pills": [
+     {
+      "label": "Step 1 of 5",
+      "left": 12,
+      "right": 82
+     },
+     {
+      "label": "Step 2 of 5",
+      "left": 86,
+      "right": 156
+     },
+     {
+      "label": "Step 3 of 5",
+      "left": 160,
+      "right": 230
+     },
+     {
+      "label": "Step 4 of 5",
+      "left": 234,
+      "right": 304
+     },
+     {
+      "label": "Step 5 of 5",
+      "left": 308,
+      "right": 378
+     }
+    ],
+    "counter": "3/5"
+   },
+   "deck": {
+    "prev": {
+     "left": 16,
+     "right": 60,
+     "cx": 38,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 330,
+     "right": 374,
+     "cx": 352,
+     "vis": true,
+     "mirror": false
+    }
+   },
+   "run": {
+    "key": "ArrowRight",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowLeft",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-rb-frames-s3-en-360",
+   "url": "http://127.0.0.1:3311/en/robotics/rb-frames?step=3",
+   "probe": {
+    "dir": "ltr",
+    "prev": {
+     "left": 12,
+     "right": 56,
+     "cx": 34,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 112,
+     "right": 156,
+     "cx": 134,
+     "vis": true,
+     "mirror": false
+    },
+    "pills": [
+     {
+      "label": "Step 1 of 5",
+      "left": 12,
+      "right": 76
+     },
+     {
+      "label": "Step 2 of 5",
+      "left": 80,
+      "right": 144
+     },
+     {
+      "label": "Step 3 of 5",
+      "left": 148,
+      "right": 212
+     },
+     {
+      "label": "Step 4 of 5",
+      "left": 216,
+      "right": 280
+     },
+     {
+      "label": "Step 5 of 5",
+      "left": 284,
+      "right": 348
+     }
+    ],
+    "counter": "3/5"
+   },
+   "deck": {
+    "prev": {
+     "left": 16,
+     "right": 60,
+     "cx": 38,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 300,
+     "right": 344,
+     "cx": 322,
+     "vis": true,
+     "mirror": false
+    }
+   },
+   "run": {
+    "key": "ArrowRight",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowLeft",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-rb-frames-s3-en-1440",
+   "url": "http://127.0.0.1:3311/en/robotics/rb-frames?step=3",
+   "probe": {
+    "dir": "ltr",
+    "prev": {
+     "left": 181,
+     "right": 225,
+     "cx": 203,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 281,
+     "right": 325,
+     "cx": 303,
+     "vis": true,
+     "mirror": false
+    },
+    "pills": [
+     {
+      "label": "Step 1 of 5",
+      "left": 181,
+      "right": 281.4
+     },
+     {
+      "label": "Step 2 of 5",
+      "left": 285.4,
+      "right": 385.8
+     },
+     {
+      "label": "Step 3 of 5",
+      "left": 389.8,
+      "right": 490.2
+     },
+     {
+      "label": "Step 4 of 5",
+      "left": 494.2,
+      "right": 594.6
+     },
+     {
+      "label": "Step 5 of 5",
+      "left": 598.6,
+      "right": 699
+     }
+    ],
+    "counter": "3/5"
+   },
+   "deck": {
+    "prev": {
+     "left": 16,
+     "right": 60,
+     "cx": 38,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 1380,
+     "right": 1424,
+     "cx": 1402,
+     "vis": true,
+     "mirror": false
+    }
+   },
+   "run": {
+    "key": "ArrowRight",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowLeft",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-py-variables-s3-ar-390",
+   "url": "http://127.0.0.1:3311/ar/python/py-variables?step=3",
+   "probe": {
+    "dir": "rtl",
+    "prev": {
+     "left": 334,
+     "right": 378,
+     "cx": 356,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 234,
+     "right": 278,
+     "cx": 256,
+     "vis": true,
+     "mirror": true
+    },
+    "pills": [
+     {
+      "label": "الخطوة 1 من 5",
+      "left": 308,
+      "right": 378
+     },
+     {
+      "label": "الخطوة 2 من 5",
+      "left": 234,
+      "right": 304
+     },
+     {
+      "label": "الخطوة 3 من 5",
+      "left": 160,
+      "right": 230
+     },
+     {
+      "label": "الخطوة 4 من 5",
+      "left": 86,
+      "right": 156
+     },
+     {
+      "label": "الخطوة 5 من 5",
+      "left": 12,
+      "right": 82
+     }
+    ],
+    "counter": "3/5"
+   },
+   "deck": {
+    "prev": {
+     "left": 330,
+     "right": 374,
+     "cx": 352,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 16,
+     "right": 60,
+     "cx": 38,
+     "vis": true,
+     "mirror": true
+    }
+   },
+   "run": {
+    "key": "ArrowLeft",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowRight",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-py-variables-s3-ar-360",
+   "url": "http://127.0.0.1:3311/ar/python/py-variables?step=3",
+   "probe": {
+    "dir": "rtl",
+    "prev": {
+     "left": 304,
+     "right": 348,
+     "cx": 326,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 204,
+     "right": 248,
+     "cx": 226,
+     "vis": true,
+     "mirror": true
+    },
+    "pills": [
+     {
+      "label": "الخطوة 1 من 5",
+      "left": 284,
+      "right": 348
+     },
+     {
+      "label": "الخطوة 2 من 5",
+      "left": 216,
+      "right": 280
+     },
+     {
+      "label": "الخطوة 3 من 5",
+      "left": 148,
+      "right": 212
+     },
+     {
+      "label": "الخطوة 4 من 5",
+      "left": 80,
+      "right": 144
+     },
+     {
+      "label": "الخطوة 5 من 5",
+      "left": 12,
+      "right": 76
+     }
+    ],
+    "counter": "3/5"
+   },
+   "deck": {
+    "prev": {
+     "left": 300,
+     "right": 344,
+     "cx": 322,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 16,
+     "right": 60,
+     "cx": 38,
+     "vis": true,
+     "mirror": true
+    }
+   },
+   "run": {
+    "key": "ArrowLeft",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowRight",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-py-variables-s3-ar-1440",
+   "url": "http://127.0.0.1:3311/ar/python/py-variables?step=3",
+   "probe": {
+    "dir": "rtl",
+    "prev": {
+     "left": 1215,
+     "right": 1259,
+     "cx": 1237,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 1115,
+     "right": 1159,
+     "cx": 1137,
+     "vis": true,
+     "mirror": true
+    },
+    "pills": [
+     {
+      "label": "الخطوة 1 من 5",
+      "left": 1158.6,
+      "right": 1259
+     },
+     {
+      "label": "الخطوة 2 من 5",
+      "left": 1054.2,
+      "right": 1154.6
+     },
+     {
+      "label": "الخطوة 3 من 5",
+      "left": 949.8,
+      "right": 1050.2
+     },
+     {
+      "label": "الخطوة 4 من 5",
+      "left": 845.4,
+      "right": 945.8
+     },
+     {
+      "label": "الخطوة 5 من 5",
+      "left": 741,
+      "right": 841.4
+     }
+    ],
+    "counter": "3/5"
+   },
+   "deck": {
+    "prev": {
+     "left": 1380,
+     "right": 1424,
+     "cx": 1402,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 16,
+     "right": 60,
+     "cx": 38,
+     "vis": true,
+     "mirror": true
+    }
+   },
+   "run": {
+    "key": "ArrowLeft",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowRight",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-py-variables-s3-en-390",
+   "url": "http://127.0.0.1:3311/en/python/py-variables?step=3",
+   "probe": {
+    "dir": "ltr",
+    "prev": {
+     "left": 12,
+     "right": 56,
+     "cx": 34,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 112,
+     "right": 156,
+     "cx": 134,
+     "vis": true,
+     "mirror": false
+    },
+    "pills": [
+     {
+      "label": "Step 1 of 5",
+      "left": 12,
+      "right": 82
+     },
+     {
+      "label": "Step 2 of 5",
+      "left": 86,
+      "right": 156
+     },
+     {
+      "label": "Step 3 of 5",
+      "left": 160,
+      "right": 230
+     },
+     {
+      "label": "Step 4 of 5",
+      "left": 234,
+      "right": 304
+     },
+     {
+      "label": "Step 5 of 5",
+      "left": 308,
+      "right": 378
+     }
+    ],
+    "counter": "3/5"
+   },
+   "deck": {
+    "prev": {
+     "left": 16,
+     "right": 60,
+     "cx": 38,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 330,
+     "right": 374,
+     "cx": 352,
+     "vis": true,
+     "mirror": false
+    }
+   },
+   "run": {
+    "key": "ArrowRight",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowLeft",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-py-variables-s3-en-360",
+   "url": "http://127.0.0.1:3311/en/python/py-variables?step=3",
+   "probe": {
+    "dir": "ltr",
+    "prev": {
+     "left": 12,
+     "right": 56,
+     "cx": 34,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 112,
+     "right": 156,
+     "cx": 134,
+     "vis": true,
+     "mirror": false
+    },
+    "pills": [
+     {
+      "label": "Step 1 of 5",
+      "left": 12,
+      "right": 76
+     },
+     {
+      "label": "Step 2 of 5",
+      "left": 80,
+      "right": 144
+     },
+     {
+      "label": "Step 3 of 5",
+      "left": 148,
+      "right": 212
+     },
+     {
+      "label": "Step 4 of 5",
+      "left": 216,
+      "right": 280
+     },
+     {
+      "label": "Step 5 of 5",
+      "left": 284,
+      "right": 348
+     }
+    ],
+    "counter": "3/5"
+   },
+   "deck": {
+    "prev": {
+     "left": 16,
+     "right": 60,
+     "cx": 38,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 300,
+     "right": 344,
+     "cx": 322,
+     "vis": true,
+     "mirror": false
+    }
+   },
+   "run": {
+    "key": "ArrowRight",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowLeft",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-py-variables-s3-en-1440",
+   "url": "http://127.0.0.1:3311/en/python/py-variables?step=3",
+   "probe": {
+    "dir": "ltr",
+    "prev": {
+     "left": 181,
+     "right": 225,
+     "cx": 203,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 281,
+     "right": 325,
+     "cx": 303,
+     "vis": true,
+     "mirror": false
+    },
+    "pills": [
+     {
+      "label": "Step 1 of 5",
+      "left": 181,
+      "right": 281.4
+     },
+     {
+      "label": "Step 2 of 5",
+      "left": 285.4,
+      "right": 385.8
+     },
+     {
+      "label": "Step 3 of 5",
+      "left": 389.8,
+      "right": 490.2
+     },
+     {
+      "label": "Step 4 of 5",
+      "left": 494.2,
+      "right": 594.6
+     },
+     {
+      "label": "Step 5 of 5",
+      "left": 598.6,
+      "right": 699
+     }
+    ],
+    "counter": "3/5"
+   },
+   "deck": {
+    "prev": {
+     "left": 16,
+     "right": 60,
+     "cx": 38,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 1380,
+     "right": 1424,
+     "cx": 1402,
+     "vis": true,
+     "mirror": false
+    }
+   },
+   "run": {
+    "key": "ArrowRight",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowLeft",
+    "afterBack": "3/5"
+   }
+  }
+ ]
+}

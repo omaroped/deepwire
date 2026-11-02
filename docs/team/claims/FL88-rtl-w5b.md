@@ -1,7 +1,7 @@
 ---
-task: FL88-rtl — FINISH-LINE line 88 «Arabic reads right to left everywhere: arrows, steppers and progress bars too» — the player's segment pills: for every AR step N the filled pills anchor to the RIGHT edge (paused: the N−1 completed ones; played: the current pill's inner fill hugs its right edge).   owner: w5b 99c51d15   claimed: 2026-11-02T1757Z   heartbeat: 2026-11-02T2235Z
+task: FL88-rtl — FINISH-LINE line 88 «Arabic reads right to left everywhere: arrows, steppers and progress bars too» — the player's segment pills: for every AR step N the filled pills anchor to the RIGHT edge (paused: the N−1 completed ones; played: the current pill's inner fill hugs its right edge).   owner: w5b 99c51d15   claimed: 2026-11-02T1757Z   heartbeat: 2026-11-02T2345Z
 files: tests/ci/fl88-rtl-pills.test.mjs (new law) · src/components/concept/terminal-frame.tsx (ONLY if the live probe proves the player is the cause) · scripts/fl88-rtl-shots.mjs (new) · docs/evidence/D/FL88/ (12 frames AR+EN 390 s1/s3/s5 × rb-frames+py-variables + VIEWED.md + MD5SUMS.txt) · package.json (ONLY the final wiring: one append at the END of test:ci) · docs/director/REPORTS.md (top-only entry) · this claim
-status: active — PHASE 2 (Director 22:20: pills ACCEPTED ORDERS 20:58; "the rest of it: arrows and steppers"): born-RED law tests/ci/fl88-rtl-arrows-stepper.test.mjs written — AR prev/next arrows + step stepper must POINT and RUN right-to-left (next LEFT of prev, icons mirrored, step 1 rightmost, ArrowLeft advances) on EVERY concept (45) at 1440/390/360 + EN mirror corpus; RED census running, will be pushed before any fix; fix scope = shared player (terminal-frame) + stage chrome (concept-overlay) keyboard handlers ONLY, no scene files.
+status: review — PHASE 2 done: born-RED law (RED census 139/1450 pushed first, 2c72e69a) → fix in the two chrome files only (536a28c3) → GREEN 0/1450 → wired pure append → 12 frames + literal VIEWED REV 2 + MD5SUMS (41 lines) → REPORTS top entry; awaiting watcher
 read-up-to: ORDERS 20:58 + Director IM 22:20 (trace 1a19e20693e68a39)
 plan: >
   Director 18:40 cites rb-frames-s3-ar-390 @3/5: "the two LEFTMOST pills
@@ -26,4 +26,4 @@ plan: >
   AR+EN 390 s1/s3/s5 × rb-frames + py-variables (12 frames), literal
   VIEWED read against the pixels, MD5SUMS appended. Final commit: wire
   at the test:ci tail (append-only, byte-checked) + REPORTS entry.
-out: law c340abaa · evidence 8c8ce74f · wiring+REPORTS this commit — AR pills right-anchored on the tip, EN mirrors, paused and played
+out: phase1 pills c340abaa+8c8ce74f+aaa1cf73 (ACCEPTED ORDERS 20:58) · phase2 arrows+steppers: law+RED 2c72e69a · fix+GREEN+wiring 536a28c3 · evidence+REPORTS this commit — AR run now right-to-left (ArrowLeft advances) on all 45 concepts at 1440/390/360, EN mirrors, geometry pinned green

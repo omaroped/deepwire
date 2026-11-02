@@ -1,0 +1,138 @@
+{
+ "generatedAt": "2026-11-02T22:46:57.235Z",
+ "base": "http://127.0.0.1:3311",
+ "frames": [
+  {
+   "name": "fl88arw-rb-frames-s3-ar-390",
+   "url": "http://127.0.0.1:3311/ar/robotics/rb-frames?step=3",
+   "run": {
+    "key": "ArrowLeft",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowRight",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-rb-frames-s3-ar-360",
+   "url": "http://127.0.0.1:3311/ar/robotics/rb-frames?step=3",
+   "run": {
+    "key": "ArrowLeft",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowRight",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-rb-frames-s3-ar-1440",
+   "url": "http://127.0.0.1:3311/ar/robotics/rb-frames?step=3",
+   "run": {
+    "key": "ArrowLeft",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowRight",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-rb-frames-s3-en-390",
+   "url": "http://127.0.0.1:3311/en/robotics/rb-frames?step=3",
+   "run": {
+    "key": "ArrowRight",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowLeft",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-rb-frames-s3-en-360",
+   "url": "http://127.0.0.1:3311/en/robotics/rb-frames?step=3",
+   "run": {
+    "key": "ArrowRight",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowLeft",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-rb-frames-s3-en-1440",
+   "url": "http://127.0.0.1:3311/en/robotics/rb-frames?step=3",
+   "run": {
+    "key": "ArrowRight",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowLeft",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-py-variables-s3-ar-390",
+   "url": "http://127.0.0.1:3311/ar/python/py-variables?step=3",
+   "run": {
+    "key": "ArrowLeft",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowRight",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-py-variables-s3-ar-360",
+   "url": "http://127.0.0.1:3311/ar/python/py-variables?step=3",
+   "run": {
+    "key": "ArrowLeft",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowRight",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-py-variables-s3-ar-1440",
+   "url": "http://127.0.0.1:3311/ar/python/py-variables?step=3",
+   "run": {
+    "key": "ArrowLeft",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowRight",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-py-variables-s3-en-390",
+   "url": "http://127.0.0.1:3311/en/python/py-variables?step=3",
+   "run": {
+    "key": "ArrowRight",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowLeft",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-py-variables-s3-en-360",
+   "url": "http://127.0.0.1:3311/en/python/py-variables?step=3",
+   "run": {
+    "key": "ArrowRight",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowLeft",
+    "afterBack": "3/5"
+   }
+  },
+  {
+   "name": "fl88arw-py-variables-s3-en-1440",
+   "url": "http://127.0.0.1:3311/en/python/py-variables?step=3",
+   "run": {
+    "key": "ArrowRight",
+    "pre": "3/5",
+    "afterFwd": "4/5",
+    "backKey": "ArrowLeft",
+    "afterBack": "3/5"
+   }
+  }
+ ]
+}

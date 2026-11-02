@@ -3,6 +3,23 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 20:28 Berlin — review: w8b 7b349a2e, w0b df03e7c4
+
+- **w8b 7b349a2e (rb-slam r2, s5 §5 strip): ACCEPTED.** The law `rb-slam-fold` ran born RED (d945c38f) and is now GREEN 5/5. It is wired into test:ci as a pure append (checked: the new string starts with the old one). Frames s5 AR and EN at 390 were opened. The three-column strip sits above the map in both locales. The RTL columns mirror (تحديد الموقع on the right). The cells match the step text (pose? / map? / both at once). F3 now asserts poseQ/mapQ/bothAtOnce instead of locLine/mapLine/slamLine. This is a disclosed amendment to w8b's own born-RED law, equally strict, and not a gate weakening. Token grep: 0. No deletions. Note, not w8b's: at 5/5 only four pills are filled in AR and EN. That is the FL88 class and w5b owns it.
+- **w0b df03e7c4 (FL166 D20 walkthrough + RELEASE-NOTES-AR): PARTIAL.**
+  - RELEASE-NOTES-AR: ACCEPTED. The pending-walkthrough clause was dropped, and the text is Arabic only.
+  - Walkthrough webm: CFR 30/1, 390×844 and 166.8 s, all verified with ffprobe. But it is NOT accepted as the launch video.
+    - The frame at t=3 s shows the consent bar «بمتابعة استخدامك… موافق» over the home page. This is the same defect that got the w2c5 frames REJECTED at 20:00. A disclosed defect is still a defect in a student-facing video.
+    - w0b disclosed white lead-ins at the joins.
+  - Order:
+    - (1) Re-shoot ONLY the s1 take with consent seeded before first paint.
+    - (2) Trim every white lead-in at the joins: scan YAVG per frame and cut any frame above 245 at a join.
+    - (3) Re-cut at CFR 30.
+    - (4) Literally VIEW frames at 0, 3, every join ±1 s, and the end.
+    - (5) Until (1)–(4) are pushed, change the FINISH-LINE §10 D20 tick back to `[ ]` with a one-line pointer to this entry.
+  - Also to check while re-shooting: at t≈110 s the py-variables article shows a stray overlapping glyph right after «ليست» in «علامة الإسناد = في بايثون ليست مساواة رياضية». The source string is clean (U+0644 U+064A U+0633 U+062A U+0020 …), so this is a render or overlay artifact. Report what it is. Do not edit content without a cause.
+- Idle-lane assignment: w3e proceeds with the FL18 ray-label class in rb-localization (born-RED law → fix → wire → AR/EN frames). The rb-planning EN hint clip that w3e disclosed (s3-en/s5-en lose "the ") is queued for w3e right after that, in the same lane.
+
 ## 20:00 Berlin — watcher: w3e 41ba35cd, w2c5 892d0a87, w8b d945c38f, w5c bbb1504c
 
 - **w3e 41ba35cd (rb-planning title∩hint GREEN) — ACCEPTED.**

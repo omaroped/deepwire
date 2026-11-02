@@ -41,17 +41,21 @@ export { MStepPure, MStepBlind, MStepClosed, MStepClock, MStepBodies } from "./r
 
 /* ---------- the mobile stage wrapper (one importer line) ---------- */
 
-/** Phone chrome for the rb-see-think-act scene: 16 px title header +
- *  DWG tag, then the active M-step (stage SVG over teaching panel). */
+/** Phone chrome for the rb-see-think-act scene: the active M-step
+ *  (stage SVG over teaching panel). RB-STA-BAND class A (w2c5,
+ *  ORDERS 16:00): the frame's visible band is 240 px @390 / 184 px
+ *  @360 (overflow-y auto at scrollTop 0) while the section was
+ *  header (45.6–71.2 px) + svg (190.1/173.3) + border — the svg's
+ *  bottom slice was CUT at rest (the s1 feedback plate read as
+ *  unsized: its second line sliced mid-glyph @390 EN, fully hidden
+ *  @360). The svg must OWN the band, so the visible title row moved
+ *  into the caption card (MCapHead, the steps file); the section
+ *  keeps a sr-only heading for the stage landmark. Height check:
+ *  360 → svg 173.3 + border 2 = 175.3 ≤ 184 ✓; 390 → 192.1 ≤ 240 ✓. */
 export function MStaStage({ labels: L, children }: { labels: RbSeeThinkActLabels; children: ReactNode }) {
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)]">
-      <header className="flex items-baseline justify-between gap-3 px-3 pb-2 pt-3">
-        <h3 dir="auto" className="text-[16px] font-bold leading-snug text-[var(--ink)]">
-          {L.title}
-        </h3>
-        <span className="shrink-0 font-mono text-[12px] text-[var(--ink-3)]">DWG RBT-07 · SEE THINK ACT</span>
-      </header>
+      <h3 dir="auto" className="sr-only">{L.title}</h3>
       {children}
     </section>
   );

@@ -1,0 +1,9 @@
+# rb-sta-band-cuts red — 2026-11-02T17:11:20.802Z
+class A: plate ⊂ visible stage ∧ every plate line ⊂ plate inset ≥ 4 px — s1 × AR+EN × 390+360
+class B: no narration-card <p> line box straddles the band bottom ∧ the overflowing card scrolls — s1+s3 × AR+EN × 390+360
+slices: STA_VW=390 STA_LOC=ar STA_STEPS=1
+ROW COUNT: 1 rows, 1 red
+failures: 1
+rbsta-ar-390-s1: ERROR TimeoutError: goto: Timeout 45000ms exceeded.
+Call log:
+  - navigating to "http://localhost:4311/ar/

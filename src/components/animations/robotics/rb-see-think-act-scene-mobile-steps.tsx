@@ -50,6 +50,7 @@ import {
 import { ActMotorIcon, EyeGlyph, ThinkGlyph } from "./rb-see-think-act-kit";
 import { ArmGlyph, MobileRobotGlyph, fitView, makeView, type Bounds, type View } from "./rb-kit";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { useMeasuredWidths } from "../scene-text";
 import { MStage, MPanel, MHint, MRow, MSwatch, StageBg } from "./rb-mobile-stage";
 
 const ACC = "var(--mod-robotics)";
@@ -62,6 +63,22 @@ const INK3 = "var(--ink-3)";
 interface MStepProps<L> {
   labels: L;
   stepT?: number;
+}
+
+/* ---------- the caption card's head row (RB-STA-BAND class A) ----------
+   The scene title + DWG tag live HERE, in the teaching panel, after
+   the stage-band fix moved them out of the section: the frame's
+   visible band (240 px @390 / 184 px @360) is fully owned by the
+   svg now — a visible header inside the section clipped the svg's
+   bottom at rest (the plate read as unsized). h3 under the overlay
+   h1/narration h2 keeps the axe heading order. */
+export function MCapHead({ labels: L }: { labels: RbSeeThinkActLabels }) {
+  return (
+    <div className="mb-2 flex items-baseline justify-between gap-3">
+      <h3 dir="auto" className="text-[15px] font-bold leading-snug text-[var(--ink)]">{L.title}</h3>
+      <span className="shrink-0 font-mono text-[11px] text-[var(--ink-3)]">DWG RBT-07 · SEE THINK ACT</span>
+    </div>
+  );
 }
 
 /* ---------- the mobile zoom views (fitView over module sub-bounds) ----------
@@ -142,6 +159,27 @@ export function MStepPure({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
   const fb = L.feedback.split(" — ");
   const fb1 = fb.length > 0 ? fb[0] : "";
   const fb2 = fb.length > 1 ? fb[1] : "";
+  /* RB-STA-BAND class A (w2c5, ORDERS 16:00): the plate is SIZED TO
+     ITS TEXT — the two lines are measured in a hidden svg layer
+     (webfont-safe, same svg-lbl stack as Lbl), plate width = max
+     line + 2×14 u air (14 u = 4.9 px @390 / 4.5 px @360 — the old
+     fixed 322 u plate left 1.5–3.6 px air and its bottom sat below
+     the frame's visible band). The right edge stays 338 (the 14:22
+     verdict: clear of the return bow, 84 u off the act ring); rows
+     444/498 with the plate 402..538 keep every em box ≥ 12.2 u inside
+     (the text layout box rides ~29.8 u above / ~21.3 u below its
+     anchor — the first measured air was 3.6 px, this nudge puts the
+     tightest side at ≥ 4 px at both scales) and the plate 2 u clear
+     of the stage hairline. SSR fallback =
+     the measured EN width — deterministic paint. NOTE: no member-??
+     here — an SWC temp-var leak (_fb_ undefined) fires when
+     `arr[i] ?? x` sits inside JSX (the rb-kit comment) */
+  const [fbw, fbMeasure] = useMeasuredWidths([fb1, fb2], 38, 700);
+  const fbMax = Math.max(fbw[0], fbw[1]) > 0 ? Math.max(fbw[0], fbw[1]) : 287;
+  const plateW = fbMax + 28;
+  const plateR = 338;
+  const plateL = plateR - plateW;
+  const plateCx = plateR - plateW / 2;
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
@@ -158,15 +196,13 @@ export function MStepPure({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
         <path d={`M ${NODE_X - 40} ${NODE_YS.act} C 150 ${NODE_YS.act - 40}, 150 ${NODE_YS.see + 40}, ${NODE_X - 40} ${NODE_YS.see + 10}`}
           fill="none" stroke={INK3} strokeWidth={3.5} strokeDasharray="10 9" strokeLinecap="round" />
         <polygon points={`${NODE_X - 44},${NODE_YS.see + 6} ${NODE_X - 62},${NODE_YS.see + 18} ${NODE_X - 56},${NODE_YS.see - 2}`} fill={INK3} />
-        {/* the label plate LEFT of the dashed return bow (the 14:22
-            verdict: the old plate's right edge 418 touched the think
-            ring's left 422) — rows 404..526, where the bow's lowest
-            stretch passes x ≥ 348, so the right edge 338 stays left of
-            it and 84 u clear of the act ring (left 422). Measured: EN
-            fb2 renders 287 u wide → cx 177 spans 33.5..320.5 ⊂ plate. */}
-        <rect x={16} y={404} width={322} height={122} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.5} />
-        <Lbl x={177} y={438} size={38} weight={700} fill={INK3}>{fb1}</Lbl>
-        <Lbl x={177} y={492} size={38} weight={700} fill={INK3}>{fb2}</Lbl>
+        {/* the label plate RIGHT-ALIGNED to 338, width from the text —
+            rows 402..538 fully inside the VISIBLE band (the section
+            no longer carries a header — see MStaStage) */}
+        <rect x={plateL} y={402} width={plateW} height={136} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.5} />
+        <Lbl x={plateCx} y={444} size={38} weight={700} fill={INK3}>{fb1}</Lbl>
+        <Lbl x={plateCx} y={498} size={38} weight={700} fill={INK3}>{fb2}</Lbl>
+        {fbMeasure}
         {/* the command chip rides think→act on the module's beat window */}
         <motion.g
           initial={{ opacity: 0 }}
@@ -177,6 +213,7 @@ export function MStepPure({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
         </motion.g>
       </MStage>
       <MPanel>
+        <MCapHead labels={L} />
         <MHint text={L.s1Hint} />
         <div className="mb-1 flex flex-wrap items-center gap-4">
           <MSwatch color={CYAN} label={L.see} />
@@ -216,6 +253,7 @@ export function MStepBlind({ labels: L, stepT }: MStepProps<RbSeeThinkActLabels>
           y={M_BLIND_VIEW.toScreen({ x: BLIND_POSE.x, y: OBSTACLE.y0 - 0.25 }).y} size={40} weight={800} fill={DANGER}>!</Lbl>
       </MStage>
       <MPanel>
+        <MCapHead labels={L} />
         <MHint text={L.s2Hint} />
         <MRow label={L.programmedPath} value={L.openLoop} color={CYAN} />
         <MRow label={L.collision} value="!" color={DANGER} />
@@ -249,6 +287,7 @@ export function MStepClosed({ labels: L, stepT }: MStepProps<RbSeeThinkActLabels
           fill={danger ? DANGER : ACC} opacity={0.85} />
       </MStage>
       <MPanel>
+        <MCapHead labels={L} />
         <MHint text={L.s3Hint} />
         <MRow label={L.desiredPath} value={L.closedLoop} color={INK3} />
         <MRow label={L.actualPath} value={L.correction} color={ACC} />
@@ -286,6 +325,7 @@ export function MStepClock({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
         })}
       </MStage>
       <MPanel>
+        <MCapHead labels={L} />
         <MHint text={L.s4Hint} />
         {CLOCK_ROWS.map((r, i) => (
           <MRow key={r.hz} label={[L.homeRobot, L.selfDriving, L.motorCurrent][i]} value={r.hz}
@@ -338,6 +378,7 @@ export function MStepBodies({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
         </motion.g>
       </MStage>
       <MPanel>
+        <MCapHead labels={L} />
         <MHint text={L.s5Hint} />
         <MRow label={L.oneLoop} value="1" color={ACC} />
       </MPanel>

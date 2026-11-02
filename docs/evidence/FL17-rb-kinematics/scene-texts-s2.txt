@@ -1,0 +1,32 @@
+### ar (2026-11-02T05:37:12.819Z)
+svg: DWG RBT-07 · DOF FK
+svg: درجات الحرية والحركة الأمامية
+svg: ١
+svg: ٢
+svg: ٣
+svg: جمّد الكل وحرّك مفصلًا واحدًا
+svg: قوس واحد
+svg: ثلاثة أقواس، إذن ثلاث درجات
+svg: DOF
+svg: ١
+svg: ثلاث حركات مستقلة = ثلاث درجات حرية
+svg: قوس واحد لكل مفصل
+narr: الفكرة: درجة الحرية حركة مستقلة واحدة، ونعدّها بتجميد كل المفاصل وتحريك مفصل واحد فقط فيرسم قوسًا واحدًا. مثال بالأرقام: ثلاثة مفاصل ترسم ثلاثة أقواس بزوايا 42° و52° و−38° في هذه الوضعية، فيصعد العدّاد من 1 إلى 2 إلى 3: ثلاث درجات حرية. خطأ شائع: ظنّ أن الدرجات تُعدّ بالوصلات لا بالمفاصل — يتطابق العددان هنا صدفة، لكن وصلة ثابتة إضافية لا تضيف حركة فلا تضيف درجة. في الواقع: كل محرك Dynamixel يقيس زاوية مفصله بنفسه، فعدد المحركات المتسلسلة في الذراع يعدّ لك درجاتها.
+narr: الشرح
+
+### en (2026-11-02T05:37:20.450Z)
+svg: DWG RBT-07 · DOF FK
+svg: DOF & Forward Kinematics
+svg: 1
+svg: 2
+svg: 3
+svg: freeze all, move one joint
+svg: one arc
+svg: three arcs, so three DOF
+svg: DOF
+svg: 1
+svg: three independent motions = three DOF
+svg: one arc per joint
+narr: The idea: a degree of freedom is one independent motion, counted by freezing every joint and moving a single one, which draws one arc. Worked example: three joints draw three arcs, at 42°, 52° and −38° in this pose, so the counter climbs from 1 to 2 to 3: three degrees of freedom. Common mistake: thinking degrees are counted by links instead of joints — the two counts coincide here by accident, but an extra fixed link adds no motion, so it adds no degree. In real life: each Dynamixel motor measures its own joint angle, so the number of motors chained in an arm counts its degrees.
+narr: Narration
+

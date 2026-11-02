@@ -38,3 +38,29 @@ labelled the tip). Joints numbered from the base = the q1-at-base convention B1 
 OBSERVATION (owner debt, not §5): the §8 narration digits are LATIN in AR (0.42…) while
 the stage draws Arabic-Indic — the D17/FL27-rb teaching-text lane (w5b), same class
 disclosed in FL63 r2; internally consistent per label, R6's letter holds.
+
+## s2 — dof: counting the independent motions (step 2) — checklist B1
+
+- ar-390 (plain): stage draws the arm with a faint ARC stroke at joint «٢» (the beat
+  caught mid-sweep; arc grows at the joint, on the joint), joints «١» «٢» «٣», ground
+  trapezoid. Narration «عدّ الدرجات المستقلة» 2/6: «درجة الحرية حركة مستقلة واحدة،
+  وتعدها بتجميد كل المفاصل وتحريك مفصل واحد فقط فيرسم قوسًا واحدًا. مثال بالأرقام:
+  ثلاثة مفاصل ترسم ثلاثة أقواس بزوايا 42°و52°و−38° في هذه الوضعية، فيصعد العداد من
+  1 إلى 2 إلى 3: ثلاث درجات حرية…» — the pose's three joint angles IN THE PIXELS:
+  42°, 52°, −38° (negative = clockwise, CCW-positive per R4 math convention).
+- ar-390-focus: DOF panel mid-count — chip "DOF" (Latin, D17 debt), counter «١»
+  Arabic-Indic amber, «ثلاث حركات مستقلة = ثلاث درجات حرية», «قوس واحد لكل مفصل»;
+  hint «جمّد الكل وحرّك مفصلًا واحدًا / قوس واحد / ثلاثة أقواس، إذن ثلاث درجات».
+- en-390 (plain): "Counting the independent motions" 2/6: "three joints draw three
+  arcs, at 42°, 52° and −38° in this pose, so the" (cut at card edge; full text in
+  dump). Byte-same arm + arc.
+- en-390-focus: DOF panel counter "1" mid-count, "three independent motions = three
+  DOF", "one arc per joint"; hint "freeze all, move one joint / one arc / three arcs,
+  so three DOF".
+
+Verdict s2 — B1 arcs: ✓ arcs are drawn AT the joints (stroke visible at the moving
+joint in all 4 frames, mid-grow), ONE arc per joint, counted one by one (counter «١»/1
+mid-beat climbing to ٣/3 — the narration's 1→2→3). The three authored angles
+42/52/−38° are stated in the narration for THIS pose; their drawn-vs-fk match is the
+law's geometry block (cited at the wrap) and the relative-angle convention gets its
+readout-matches-drawing check at s3.

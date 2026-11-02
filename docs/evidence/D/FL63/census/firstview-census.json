@@ -1,0 +1,6162 @@
+{
+  "generatedAt": "2026-11-02T20:54:02.649Z",
+  "base": "http://127.0.0.1:3100",
+  "rows": [
+    {
+      "concept": "rb-actuators",
+      "lang": "ar",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "ar",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "ar",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "ar",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "ar",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "ar",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "ar",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "ar",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "ar",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "ar",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "ar",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "ar",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "ar",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "ar",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "ar",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "ar",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 240,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 46.6,
+          "botIn": 236.7,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "ar",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 240,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 46.6,
+          "botIn": 236.7,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "ar",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 240,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 46.6,
+          "botIn": 236.7,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "ar",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 240,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 46.6,
+          "botIn": 236.7,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "ar",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 240,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 46.6,
+          "botIn": 236.7,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "ar",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "ar",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "ar",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "ar",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "ar",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "ar",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "ar",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "ar",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "ar",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "ar",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "ar",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "ar",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "ar",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "ar",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "ar",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "ar",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "ar",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "ar",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "ar",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "ar",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "ar",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "ar",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "ar",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "ar",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "ar",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "ar",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "ar",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "ar",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "ar",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "ar",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "ar",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "ar",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "ar",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "ar",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "ar",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "ar",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 240,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 191.1,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "ar",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 240,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 191.1,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "ar",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 240,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 191.1,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "ar",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 240,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 191.1,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "ar",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 240,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 191.1,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "ar",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 466,
+        "clipPx": 226,
+        "svg": {
+          "topIn": 46.6,
+          "botIn": 236.7,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [
+          "p \"خمس حواس على جسد واحد: اثنان يحسّا\"",
+          "span \"المُشفِّر\"",
+          "span \"IMU\"",
+          "span \"الليدار\"",
+          "span \"فوق الصوتي\"",
+          "span \"الكاميرا\"",
+          "p \"داخلي يحسّ الجسد، وخارجي يحسّ العا\"",
+          "span \"الحزمة كلها على روبوت واحد\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "ar",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 617,
+        "clipPx": 377,
+        "svg": {
+          "topIn": 46.6,
+          "botIn": 236.7,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [
+          "p \"كل دورة عجلة تدفع نقرات: نقرات معد\"",
+          "p \"s = v · t · v = ٠.٣٠ m/s · ω = ٥.٠\"",
+          "span \"المشيّ\"",
+          "span \"٠ سم\"",
+          "span \"نقرة\"",
+          "span \"٠\"",
+          "span \"دورة كاملة\"",
+          "span \"٠.٠٠\"",
+          "span \"السرعة (م/ث)\"",
+          "span \"٠.٣٠\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "ar",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 491,
+        "clipPx": 251,
+        "svg": {
+          "topIn": 46.6,
+          "botIn": 236.7,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [
+          "p \"الـIMU يحسّ بالاتجاه: إطار الجسد ي\"",
+          "span \"إطار الجسد (يدور)\"",
+          "span \"إطار العالم (ثابت)\"",
+          "span \"الاتجاه\"",
+          "span \"٠°\"",
+          "span \"المجال\"",
+          "span \"± ٨°\"",
+          "span \"تغيّر الاتجاه يعني مسارًا منحنيًا \""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "ar",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 537,
+        "clipPx": 297,
+        "svg": {
+          "topIn": 46.6,
+          "botIn": 236.7,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [
+          "p \"الحسّان الواسعان الرخيصان: الكامير\"",
+          "span \"الكاميرا\"",
+          "span \"فوق الصوتي\"",
+          "span \"معالم داخل المدى\"",
+          "span \"أدنى مسافة\"",
+          "span \"بلا صدى\"",
+          "p \"قراءة تقريبية واحدة · مجال الرؤية \"",
+          "span \"الكاميرا واسعة وفوق الصوتي ضيّق — \""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "ar",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 612,
+        "clipPx": 372,
+        "svg": {
+          "topIn": 46.6,
+          "botIn": 236.7,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [
+          "p \"الليدار يقيس بدقة ثم يكرّر: عيّنة \"",
+          "span \"محاولة\"",
+          "span \"١ .. ٢٠\"",
+          "span \"المسافة\"",
+          "span \"١.٦٠ م\"",
+          "span \"المسافة الصحيحة\"",
+          "span \"٤٠ سم\"",
+          "span \"المتوسط\"",
+          "span \"—\"",
+          "span \"المتوسط ± التشتت\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "ar",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 403,
+        "clipPx": 163,
+        "svg": {
+          "topIn": 46.6,
+          "botIn": 236.7,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [
+          "p \"أين الخريطة؟ وأين الموضع؟ كلٌّ منه\"",
+          "p \"٥٢×٣٢ = ١٦٦٤ · ١٠ سم · ١٥.٠٠ م\"",
+          "span \"الاثنان معًا، خطوة بخطوة\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "ar",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 456,
+        "clipPx": 216,
+        "svg": {
+          "topIn": 46.6,
+          "botIn": 236.7,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [
+          "p \"الروبوت يجول والليدار يرسم: الأشعة\"",
+          "span \"مروحة ليزرية\"",
+          "span \"24 × ٢٧٠° · ٢.٢٠ م\"",
+          "span \"التغطية\"",
+          "span \"٠%\"",
+          "span \"محطة المسح\"",
+          "span \"٠/١٠\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "ar",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 404,
+        "clipPx": 164,
+        "svg": {
+          "topIn": 46.6,
+          "botIn": 236.7,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [
+          "p \"العودة في الممر نفسه: خطأ العجلات \"",
+          "span \"المعتقد\"",
+          "span \"الحقيقة\"",
+          "span \"الانحراف يتسلل\"",
+          "span \"٠ سم\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "ar",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 454,
+        "clipPx": 214,
+        "svg": {
+          "topIn": 46.6,
+          "botIn": 236.7,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [
+          "p \"عند البداية يتعرّف المسح على نفسه:\"",
+          "span \"نقطة البداية\"",
+          "span \"إغلاق الحلقة\"",
+          "span \"٣٢ سم\"",
+          "span \"أقصى متبقٍ بعد الاستقامة\"",
+          "span \"≤ ٧ سم\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "ar",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 606,
+        "clipPx": 366,
+        "svg": {
+          "topIn": 113.4,
+          "botIn": 303.5,
+          "h": 190.1,
+          "clipped": true
+        },
+        "below": [
+          "p \"خريطة نظيفة وموضع صحيح — غاية كل ر\"",
+          "span \"التغطية\"",
+          "span \"٨١%\"",
+          "p \"في العالم الحقيقي\"",
+          "span \"مكنسة المنزل\"",
+          "span \"مستودع الممرات\"",
+          "span \"قيادة داخل مبنى\"",
+          "span \"لغز محلول تعيش عليه كل روبوت يعمل \""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "ar",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "ar",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "ar",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "ar",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "ar",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "ar",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "ar",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "ar",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "ar",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "ar",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "ar",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "ar",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "ar",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "ar",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "ar",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "ar",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "ar",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "ar",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "ar",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "ar",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "ar",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 246,
+        "clipPx": 62,
+        "svg": {
+          "topIn": 72.2,
+          "botIn": 245.4,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "ar",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 246,
+        "clipPx": 62,
+        "svg": {
+          "topIn": 72.2,
+          "botIn": 245.4,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "ar",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 246,
+        "clipPx": 62,
+        "svg": {
+          "topIn": 72.2,
+          "botIn": 245.4,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "ar",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 246,
+        "clipPx": 62,
+        "svg": {
+          "topIn": 72.2,
+          "botIn": 245.4,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "ar",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 246,
+        "clipPx": 62,
+        "svg": {
+          "topIn": 72.2,
+          "botIn": 245.4,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "ar",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "ar",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "ar",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "ar",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "ar",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "ar",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "ar",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "ar",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "ar",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "ar",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "ar",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "ar",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "ar",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "ar",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "ar",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "ar",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "ar",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "ar",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "ar",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "ar",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "ar",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "ar",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "ar",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "ar",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "ar",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "ar",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "ar",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "ar",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "ar",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "ar",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "ar",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "ar",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "ar",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "ar",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "ar",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "ar",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 184,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 174.3,
+          "h": 173.3,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "ar",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 184,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 174.3,
+          "h": 173.3,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "ar",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 184,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 174.3,
+          "h": 173.3,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "ar",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 184,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 174.3,
+          "h": 173.3,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "ar",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 184,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 174.3,
+          "h": 173.3,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "ar",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 475,
+        "clipPx": 291,
+        "svg": {
+          "topIn": 72.2,
+          "botIn": 245.4,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"خمس حواس على جسد واحد: اثنان يحسّا\"",
+          "span \"المُشفِّر\"",
+          "span \"IMU\"",
+          "span \"الليدار\"",
+          "span \"فوق الصوتي\"",
+          "span \"الكاميرا\"",
+          "p \"داخلي يحسّ الجسد، وخارجي يحسّ العا\"",
+          "span \"الحزمة كلها على روبوت واحد\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "ar",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 626,
+        "clipPx": 442,
+        "svg": {
+          "topIn": 72.2,
+          "botIn": 245.4,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"كل دورة عجلة تدفع نقرات: نقرات معد\"",
+          "p \"s = v · t · v = ٠.٣٠ m/s · ω = ٥.٠\"",
+          "span \"المشيّ\"",
+          "span \"٠ سم\"",
+          "span \"نقرة\"",
+          "span \"٠\"",
+          "span \"دورة كاملة\"",
+          "span \"٠.٠٠\"",
+          "span \"السرعة (م/ث)\"",
+          "span \"٠.٣٠\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "ar",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 523,
+        "clipPx": 339,
+        "svg": {
+          "topIn": 72.2,
+          "botIn": 245.4,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"الـIMU يحسّ بالاتجاه: إطار الجسد ي\"",
+          "span \"إطار الجسد (يدور)\"",
+          "span \"إطار العالم (ثابت)\"",
+          "span \"الاتجاه\"",
+          "span \"٠°\"",
+          "span \"المجال\"",
+          "span \"± ٨°\"",
+          "span \"تغيّر الاتجاه يعني مسارًا منحنيًا \""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "ar",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 546,
+        "clipPx": 362,
+        "svg": {
+          "topIn": 72.2,
+          "botIn": 245.4,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"الحسّان الواسعان الرخيصان: الكامير\"",
+          "span \"الكاميرا\"",
+          "span \"فوق الصوتي\"",
+          "span \"معالم داخل المدى\"",
+          "span \"أدنى مسافة\"",
+          "span \"بلا صدى\"",
+          "p \"قراءة تقريبية واحدة · مجال الرؤية \"",
+          "span \"الكاميرا واسعة وفوق الصوتي ضيّق — \""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "ar",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 644,
+        "clipPx": 460,
+        "svg": {
+          "topIn": 72.2,
+          "botIn": 245.4,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"الليدار يقيس بدقة ثم يكرّر: عيّنة \"",
+          "span \"محاولة\"",
+          "span \"١ .. ٢٠\"",
+          "span \"المسافة\"",
+          "span \"١.٦٠ م\"",
+          "span \"المسافة الصحيحة\"",
+          "span \"٤٠ سم\"",
+          "span \"المتوسط\"",
+          "span \"—\"",
+          "span \"المتوسط ± التشتت\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "ar",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 412,
+        "clipPx": 228,
+        "svg": {
+          "topIn": 72.2,
+          "botIn": 245.4,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"أين الخريطة؟ وأين الموضع؟ كلٌّ منه\"",
+          "p \"٥٢×٣٢ = ١٦٦٤ · ١٠ سم · ١٥.٠٠ م\"",
+          "span \"الاثنان معًا، خطوة بخطوة\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "ar",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 464,
+        "clipPx": 280,
+        "svg": {
+          "topIn": 72.2,
+          "botIn": 245.4,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"الروبوت يجول والليدار يرسم: الأشعة\"",
+          "span \"مروحة ليزرية\"",
+          "span \"24 × ٢٧٠° · ٢.٢٠ م\"",
+          "span \"التغطية\"",
+          "span \"٠%\"",
+          "span \"محطة المسح\"",
+          "span \"٠/١٠\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "ar",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 413,
+        "clipPx": 229,
+        "svg": {
+          "topIn": 72.2,
+          "botIn": 245.4,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"العودة في الممر نفسه: خطأ العجلات \"",
+          "span \"المعتقد\"",
+          "span \"الحقيقة\"",
+          "span \"الانحراف يتسلل\"",
+          "span \"٠ سم\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "ar",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 463,
+        "clipPx": 279,
+        "svg": {
+          "topIn": 72.2,
+          "botIn": 245.4,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"عند البداية يتعرّف المسح على نفسه:\"",
+          "span \"نقطة البداية\"",
+          "span \"إغلاق الحلقة\"",
+          "span \"٣٢ سم\"",
+          "span \"أقصى متبقٍ بعد الاستقامة\"",
+          "span \"≤ ٧ سم\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "ar",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 639,
+        "clipPx": 455,
+        "svg": {
+          "topIn": 139,
+          "botIn": 312.2,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"خريطة نظيفة وموضع صحيح — غاية كل ر\"",
+          "span \"التغطية\"",
+          "span \"٨١%\"",
+          "p \"في العالم الحقيقي\"",
+          "span \"مكنسة المنزل\"",
+          "span \"مستودع الممرات\"",
+          "span \"قيادة داخل مبنى\"",
+          "span \"لغز محلول تعيش عليه كل روبوت يعمل \""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "ar",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "ar",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "ar",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "ar",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "ar",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "en",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "en",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "en",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "en",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "en",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "en",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "en",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "en",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "en",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "en",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "en",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "en",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "en",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "en",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "en",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "en",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 256,
+        "clipPx": 16,
+        "svg": {
+          "topIn": 65,
+          "botIn": 255.1,
+          "h": 190.1,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "en",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 256,
+        "clipPx": 16,
+        "svg": {
+          "topIn": 65,
+          "botIn": 255.1,
+          "h": 190.1,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "en",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 256,
+        "clipPx": 16,
+        "svg": {
+          "topIn": 65,
+          "botIn": 255.1,
+          "h": 190.1,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "en",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 256,
+        "clipPx": 16,
+        "svg": {
+          "topIn": 65,
+          "botIn": 255.1,
+          "h": 190.1,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "en",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 256,
+        "clipPx": 16,
+        "svg": {
+          "topIn": 65,
+          "botIn": 255.1,
+          "h": 190.1,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "en",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "en",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "en",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "en",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "en",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "en",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "en",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "en",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "en",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "en",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "en",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "en",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "en",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "en",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "en",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "en",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "en",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "en",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "en",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "en",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "en",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "en",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "en",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "en",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "en",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "en",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "en",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "en",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "en",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "en",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "en",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "en",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "en",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "en",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "en",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "en",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 240,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 191.1,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "en",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 240,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 191.1,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "en",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 240,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 191.1,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "en",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 240,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 191.1,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "en",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 240,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 191.1,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "en",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 473,
+        "clipPx": 233,
+        "svg": {
+          "topIn": 43.4,
+          "botIn": 233.5,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [
+          "p \"five senses on one body: two feel \"",
+          "span \"encoder\"",
+          "span \"IMU\"",
+          "span \"lidar\"",
+          "span \"ultrasonic\"",
+          "span \"camera\"",
+          "p \"inner senses read the body, outer \"",
+          "span \"the whole suite on one rover\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "en",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 43.4,
+          "botIn": 233.5,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [
+          "p \"every wheel revolution pushes tick\"",
+          "p \"s = v · t · v = 0.30 m/s · ω = 5.0\"",
+          "span \"travelled\"",
+          "span \"0 cm\"",
+          "span \"ticks\"",
+          "span \"0\"",
+          "span \"full turns\"",
+          "span \"0.00\"",
+          "span \"speed (m/s)\"",
+          "span \"0.30\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "en",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 498,
+        "clipPx": 258,
+        "svg": {
+          "topIn": 43.4,
+          "botIn": 233.5,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [
+          "p \"the IMU senses heading: the body f\"",
+          "span \"body frame (turns)\"",
+          "span \"world frame (fixed)\"",
+          "span \"heading\"",
+          "span \"0°\"",
+          "span \"range\"",
+          "span \"± 8°\"",
+          "span \"a changing heading means a curved \""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "en",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 561,
+        "clipPx": 321,
+        "svg": {
+          "topIn": 43.4,
+          "botIn": 233.5,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [
+          "p \"the wide cheap pair: the camera co\"",
+          "span \"camera\"",
+          "span \"ultrasonic\"",
+          "span \"landmarks in view\"",
+          "span \"1\"",
+          "span \"nearest echo\"",
+          "span \"no echo\"",
+          "p \"one coarse sample · field of view \"",
+          "span \"the camera is wide, the ultrasonic\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "en",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 611,
+        "clipPx": 371,
+        "svg": {
+          "topIn": 43.4,
+          "botIn": 233.5,
+          "h": 190.1,
+          "clipped": false
+        },
+        "below": [
+          "p \"the lidar measures finely, then re\"",
+          "span \"trials\"",
+          "span \"1 .. 20\"",
+          "span \"distance\"",
+          "span \"1.60 m\"",
+          "span \"true distance\"",
+          "span \"40 cm\"",
+          "span \"mean\"",
+          "span \"—\"",
+          "span \"mean ± spread\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "en",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 417,
+        "clipPx": 177,
+        "svg": {
+          "topIn": 65,
+          "botIn": 255.1,
+          "h": 190.1,
+          "clipped": true
+        },
+        "below": [
+          "p \"where is the map? where is the pos\"",
+          "p \"52×32 = 1664 · 10 cm · 15.00 m\"",
+          "span \"both at once, step by step\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "en",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 466,
+        "clipPx": 226,
+        "svg": {
+          "topIn": 65,
+          "botIn": 255.1,
+          "h": 190.1,
+          "clipped": true
+        },
+        "below": [
+          "p \"the rover patrols and the lidar dr\"",
+          "span \"laser fan\"",
+          "span \"24 × 270° · 2.20 m\"",
+          "span \"coverage\"",
+          "span \"0%\"",
+          "span \"scan station\"",
+          "span \"0/10\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "en",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 439,
+        "clipPx": 199,
+        "svg": {
+          "topIn": 65,
+          "botIn": 255.1,
+          "h": 190.1,
+          "clipped": true
+        },
+        "below": [
+          "p \"back down the same corridor: wheel\"",
+          "span \"believed\"",
+          "span \"truth\"",
+          "span \"drift creeps in\"",
+          "span \"0 cm\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "en",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 464,
+        "clipPx": 224,
+        "svg": {
+          "topIn": 65,
+          "botIn": 255.1,
+          "h": 190.1,
+          "clipped": true
+        },
+        "below": [
+          "p \"at the start the scan recognizes i\"",
+          "span \"start node\"",
+          "span \"loop closure\"",
+          "span \"32 cm\"",
+          "span \"max residual after closure\"",
+          "span \"≤ 7 cm\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "en",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 610,
+        "clipPx": 370,
+        "svg": {
+          "topIn": 129.4,
+          "botIn": 319.5,
+          "h": 190.1,
+          "clipped": true
+        },
+        "below": [
+          "p \"a clean map and a true pose — the \"",
+          "span \"coverage\"",
+          "span \"81%\"",
+          "p \"in the real world\"",
+          "span \"home vacuum\"",
+          "span \"warehouse aisles\"",
+          "span \"indoor driving\"",
+          "span \"a solved puzzle every indoor robot\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "en",
+      "w": 390,
+      "step": 1,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "en",
+      "w": 390,
+      "step": 2,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "en",
+      "w": 390,
+      "step": 3,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "en",
+      "w": 390,
+      "step": 4,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "en",
+      "w": 390,
+      "step": 5,
+      "m": {
+        "clientH": 240,
+        "scrollH": 593,
+        "clipPx": 353,
+        "svg": {
+          "topIn": 0,
+          "botIn": 592.8,
+          "h": 592.8,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "en",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "en",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "en",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "en",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-actuators",
+      "lang": "en",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "en",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "en",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "en",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "en",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ai",
+      "lang": "en",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "en",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "en",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "en",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "en",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-frames",
+      "lang": "en",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "en",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 239,
+        "clipPx": 55,
+        "svg": {
+          "topIn": 65,
+          "botIn": 238.3,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "en",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 239,
+        "clipPx": 55,
+        "svg": {
+          "topIn": 65,
+          "botIn": 238.3,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "en",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 239,
+        "clipPx": 55,
+        "svg": {
+          "topIn": 65,
+          "botIn": 238.3,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "en",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 239,
+        "clipPx": 55,
+        "svg": {
+          "topIn": 65,
+          "botIn": 238.3,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-fsm",
+      "lang": "en",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 239,
+        "clipPx": 55,
+        "svg": {
+          "topIn": 65,
+          "botIn": 238.3,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "en",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "en",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "en",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "en",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ik",
+      "lang": "en",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "en",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "en",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "en",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "en",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-kinematics",
+      "lang": "en",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "en",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "en",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "en",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "en",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-localization",
+      "lang": "en",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "en",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "en",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "en",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "en",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-pid",
+      "lang": "en",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "en",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "en",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "en",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "en",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-planning",
+      "lang": "en",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "en",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "en",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "en",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "en",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-ros",
+      "lang": "en",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "en",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "en",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "en",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "en",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-safety",
+      "lang": "en",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "en",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 184,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 174.3,
+          "h": 173.3,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "en",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 184,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 174.3,
+          "h": 173.3,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "en",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 184,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 174.3,
+          "h": 173.3,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "en",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 184,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 174.3,
+          "h": 173.3,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-see-think-act",
+      "lang": "en",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 184,
+        "clipPx": 0,
+        "svg": {
+          "topIn": 1,
+          "botIn": 174.3,
+          "h": 173.3,
+          "clipped": false
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "en",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 478,
+        "clipPx": 294,
+        "svg": {
+          "topIn": 65,
+          "botIn": 238.3,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"five senses on one body: two feel \"",
+          "span \"encoder\"",
+          "span \"IMU\"",
+          "span \"lidar\"",
+          "span \"ultrasonic\"",
+          "span \"camera\"",
+          "p \"inner senses read the body, outer \"",
+          "span \"the whole suite on one rover\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "en",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 598,
+        "clipPx": 414,
+        "svg": {
+          "topIn": 65,
+          "botIn": 238.3,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"every wheel revolution pushes tick\"",
+          "p \"s = v · t · v = 0.30 m/s · ω = 5.0\"",
+          "span \"travelled\"",
+          "span \"0 cm\"",
+          "span \"ticks\"",
+          "span \"0\"",
+          "span \"full turns\"",
+          "span \"0.00\"",
+          "span \"speed (m/s)\"",
+          "span \"0.30\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "en",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 570,
+        "clipPx": 386,
+        "svg": {
+          "topIn": 65,
+          "botIn": 238.3,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"the IMU senses heading: the body f\"",
+          "span \"body frame (turns)\"",
+          "span \"world frame (fixed)\"",
+          "span \"heading\"",
+          "span \"0°\"",
+          "span \"range\"",
+          "span \"± 8°\"",
+          "span \"a changing heading means a curved \""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "en",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 566,
+        "clipPx": 382,
+        "svg": {
+          "topIn": 65,
+          "botIn": 238.3,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"the wide cheap pair: the camera co\"",
+          "span \"camera\"",
+          "span \"ultrasonic\"",
+          "span \"landmarks in view\"",
+          "span \"1\"",
+          "span \"nearest echo\"",
+          "span \"no echo\"",
+          "p \"one coarse sample · field of view \"",
+          "span \"the camera is wide, the ultrasonic\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-sensors",
+      "lang": "en",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 637,
+        "clipPx": 453,
+        "svg": {
+          "topIn": 65,
+          "botIn": 238.3,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"the lidar measures finely, then re\"",
+          "span \"trials\"",
+          "span \"1 .. 20\"",
+          "span \"distance\"",
+          "span \"1.60 m\"",
+          "span \"true distance\"",
+          "span \"40 cm\"",
+          "span \"mean\"",
+          "span \"—\"",
+          "span \"mean ± spread\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "en",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 422,
+        "clipPx": 238,
+        "svg": {
+          "topIn": 87,
+          "botIn": 260.3,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"where is the map? where is the pos\"",
+          "p \"52×32 = 1664 · 10 cm · 15.00 m\"",
+          "span \"both at once, step by step\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "en",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 471,
+        "clipPx": 287,
+        "svg": {
+          "topIn": 87,
+          "botIn": 260.3,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"the rover patrols and the lidar dr\"",
+          "span \"laser fan\"",
+          "span \"24 × 270° · 2.20 m\"",
+          "span \"coverage\"",
+          "span \"0%\"",
+          "span \"scan station\"",
+          "span \"0/10\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "en",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 444,
+        "clipPx": 260,
+        "svg": {
+          "topIn": 87,
+          "botIn": 260.3,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"back down the same corridor: wheel\"",
+          "span \"believed\"",
+          "span \"truth\"",
+          "span \"drift creeps in\"",
+          "span \"0 cm\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "en",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 469,
+        "clipPx": 285,
+        "svg": {
+          "topIn": 87,
+          "botIn": 260.3,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"at the start the scan recognizes i\"",
+          "span \"start node\"",
+          "span \"loop closure\"",
+          "span \"32 cm\"",
+          "span \"max residual after closure\"",
+          "span \"≤ 7 cm\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-slam",
+      "lang": "en",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 636,
+        "clipPx": 452,
+        "svg": {
+          "topIn": 151.4,
+          "botIn": 324.6,
+          "h": 173.3,
+          "clipped": true
+        },
+        "below": [
+          "p \"a clean map and a true pose — the \"",
+          "span \"coverage\"",
+          "span \"81%\"",
+          "p \"in the real world\"",
+          "span \"home vacuum\"",
+          "span \"warehouse aisles\"",
+          "span \"indoor driving\"",
+          "span \"a solved puzzle every indoor robot\""
+        ],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "en",
+      "w": 360,
+      "step": 1,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "en",
+      "w": 360,
+      "step": 2,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "en",
+      "w": 360,
+      "step": 3,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "en",
+      "w": 360,
+      "step": 4,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    },
+    {
+      "concept": "rb-vision",
+      "lang": "en",
+      "w": 360,
+      "step": 5,
+      "m": {
+        "clientH": 184,
+        "scrollH": 541,
+        "clipPx": 357,
+        "svg": {
+          "topIn": 0,
+          "botIn": 540.5,
+          "h": 540.5,
+          "clipped": true
+        },
+        "below": [],
+        "cut": []
+      }
+    }
+  ],
+  "rank": {
+    "rb-sensors": {
+      "clip360": 460,
+      "clip390": 377,
+      "below360": 10,
+      "below390": 10,
+      "maxClip": 460,
+      "err": 0
+    },
+    "rb-slam": {
+      "clip360": 455,
+      "clip390": 370,
+      "below360": 10,
+      "below390": 10,
+      "maxClip": 455,
+      "err": 0
+    },
+    "rb-actuators": {
+      "clip360": 357,
+      "clip390": 353,
+      "below360": 0,
+      "below390": 0,
+      "maxClip": 357,
+      "err": 0
+    },
+    "rb-ai": {
+      "clip360": 357,
+      "clip390": 353,
+      "below360": 0,
+      "below390": 0,
+      "maxClip": 357,
+      "err": 0
+    },
+    "rb-frames": {
+      "clip360": 357,
+      "clip390": 353,
+      "below360": 0,
+      "below390": 0,
+      "maxClip": 357,
+      "err": 0
+    },
+    "rb-ik": {
+      "clip360": 357,
+      "clip390": 353,
+      "below360": 0,
+      "below390": 0,
+      "maxClip": 357,
+      "err": 0
+    },
+    "rb-kinematics": {
+      "clip360": 357,
+      "clip390": 353,
+      "below360": 0,
+      "below390": 0,
+      "maxClip": 357,
+      "err": 0
+    },
+    "rb-localization": {
+      "clip360": 357,
+      "clip390": 353,
+      "below360": 0,
+      "below390": 0,
+      "maxClip": 357,
+      "err": 0
+    },
+    "rb-pid": {
+      "clip360": 357,
+      "clip390": 353,
+      "below360": 0,
+      "below390": 0,
+      "maxClip": 357,
+      "err": 0
+    },
+    "rb-planning": {
+      "clip360": 357,
+      "clip390": 353,
+      "below360": 0,
+      "below390": 0,
+      "maxClip": 357,
+      "err": 0
+    },
+    "rb-ros": {
+      "clip360": 357,
+      "clip390": 353,
+      "below360": 0,
+      "below390": 0,
+      "maxClip": 357,
+      "err": 0
+    },
+    "rb-safety": {
+      "clip360": 357,
+      "clip390": 353,
+      "below360": 0,
+      "below390": 0,
+      "maxClip": 357,
+      "err": 0
+    },
+    "rb-vision": {
+      "clip360": 357,
+      "clip390": 353,
+      "below360": 0,
+      "below390": 0,
+      "maxClip": 357,
+      "err": 0
+    },
+    "rb-fsm": {
+      "clip360": 62,
+      "clip390": 16,
+      "below360": 0,
+      "below390": 0,
+      "maxClip": 62,
+      "err": 0
+    },
+    "rb-see-think-act": {
+      "clip360": 0,
+      "clip390": 0,
+      "below360": 0,
+      "below390": 0,
+      "maxClip": 0,
+      "err": 0
+    }
+  }
+}

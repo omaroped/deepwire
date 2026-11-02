@@ -1,0 +1,238 @@
+{
+ "py-types-s1-ar-390-title-air-after.png": {
+  "gap": 16.8,
+  "hint": "الشارة جزء من القيمة نفسها"
+ },
+ "py-types-s1-ar-360-title-air-after.png": {
+  "gap": 15,
+  "hint": "الشارة جزء من القيمة نفسها"
+ },
+ "py-types-s1-en-390-title-air-after.png": {
+  "gap": 8.1,
+  "hint": "never to the name"
+ },
+ "py-types-s1-en-360-title-air-after.png": {
+  "gap": 8,
+  "hint": "never to the name"
+ },
+ "py-types-s2-ar-390-title-air-after.png": {
+  "skip": true
+ },
+ "py-types-s2-ar-360-title-air-after.png": {
+  "skip": true
+ },
+ "py-types-s2-en-390-title-air-after.png": {
+  "skip": true
+ },
+ "py-types-s2-en-360-title-air-after.png": {
+  "skip": true
+ },
+ "py-types-s3-ar-390-title-air-after.png": {
+  "gap": 8.1,
+  "hint": "غير متوقع"
+ },
+ "py-types-s3-ar-360-title-air-after.png": {
+  "gap": 7,
+  "hint": "غير متوقع"
+ },
+ "py-types-s3-en-390-title-air-after.png": {
+  "gap": 8.1,
+  "hint": "unexpected tail"
+ },
+ "py-types-s3-en-360-title-air-after.png": {
+  "gap": 8,
+  "hint": "unexpected tail"
+ },
+ "py-types-s4-ar-390-title-air-after.png": {
+  "gap": 81.3,
+  "hint": "str غير قابل للتغيير"
+ },
+ "py-types-s4-ar-360-title-air-after.png": {
+  "gap": 74.8,
+  "hint": "str غير قابل للتغيير"
+ },
+ "py-types-s4-en-390-title-air-after.png": {
+  "gap": 81.3,
+  "hint": "rejected at once — str is "
+ },
+ "py-types-s4-en-360-title-air-after.png": {
+  "gap": 74.8,
+  "hint": "rejected at once — str is "
+ },
+ "py-types-s5-ar-390-title-air-after.png": {
+  "gap": 8.1,
+  "hint": "القيمة لا الاسم"
+ },
+ "py-types-s5-ar-360-title-air-after.png": {
+  "gap": 7,
+  "hint": "القيمة لا الاسم"
+ },
+ "py-types-s5-en-390-title-air-after.png": {
+  "gap": 8.1,
+  "hint": "is a property of the value"
+ },
+ "py-types-s5-en-360-title-air-after.png": {
+  "gap": 8,
+  "hint": "is a property of the value"
+ },
+ "py-oop-s1-ar-390-title-air-after.png": {
+  "gap": 14.8,
+  "hint": "— لا شيء يعمل بعد"
+ },
+ "py-oop-s1-ar-360-title-air-after.png": {
+  "gap": 13,
+  "hint": "— لا شيء يعمل بعد"
+ },
+ "py-oop-s1-en-390-title-air-after.png": {
+  "gap": 8.1,
+  "hint": "yet"
+ },
+ "py-oop-s1-en-360-title-air-after.png": {
+  "gap": 8,
+  "hint": "yet"
+ },
+ "py-oop-s2-ar-390-title-air-after.png": {
+  "gap": 25.5,
+  "hint": "الإطار ويملأ البطاقة"
+ },
+ "py-oop-s2-ar-360-title-air-after.png": {
+  "gap": 22.9,
+  "hint": "الإطار ويملأ البطاقة"
+ },
+ "py-oop-s2-en-390-title-air-after.png": {
+  "gap": 25.5,
+  "hint": "the frame and fills the ca"
+ },
+ "py-oop-s2-en-360-title-air-after.png": {
+  "gap": 23.9,
+  "hint": "the frame and fills the ca"
+ },
+ "py-oop-s3-ar-390-title-air-after.png": {
+  "gap": 24.5,
+  "hint": "والأفعال التي تجري عليها"
+ },
+ "py-oop-s3-ar-360-title-air-after.png": {
+  "gap": 20.9,
+  "hint": "والأفعال التي تجري عليها"
+ },
+ "py-oop-s3-en-390-title-air-after.png": {
+  "gap": 25.5,
+  "hint": "and the actions that run o"
+ },
+ "py-oop-s3-en-360-title-air-after.png": {
+  "gap": 23.9,
+  "hint": "and the actions that run o"
+ },
+ "py-oop-s4-ar-390-title-air-after.png": {
+  "gap": 35.7,
+  "hint": "شيء ويضيف"
+ },
+ "py-oop-s4-ar-360-title-air-after.png": {
+  "gap": 32.1,
+  "hint": "شيء ويضيف"
+ },
+ "py-oop-s4-en-390-title-air-after.png": {
+  "gap": 37.7,
+  "hint": "class inherits everything "
+ },
+ "py-oop-s4-en-360-title-air-after.png": {
+  "gap": 35.1,
+  "hint": "class inherits everything "
+ },
+ "py-oop-s5-ar-390-title-air-after.png": {
+  "gap": 25.5,
+  "hint": "بادئة الأب أولًا"
+ },
+ "py-oop-s5-ar-360-title-air-after.png": {
+  "gap": 23.9,
+  "hint": "بادئة الأب أولًا"
+ },
+ "py-oop-s5-en-390-title-air-after.png": {
+  "gap": 25.5,
+  "hint": "init runs the parent's ini"
+ },
+ "py-oop-s5-en-360-title-air-after.png": {
+  "gap": 23.9,
+  "hint": "init runs the parent's ini"
+ },
+ "py-exceptions-s1-ar-390-title-air-after.png": {
+  "gap": 142.4,
+  "hint": "ValueError فيتوقف البرنامج"
+ },
+ "py-exceptions-s1-ar-360-title-air-after.png": {
+  "gap": 129.4,
+  "hint": "ValueError فيتوقف البرنامج"
+ },
+ "py-exceptions-s1-en-390-title-air-after.png": {
+  "gap": 133.6,
+  "hint": "stops"
+ },
+ "py-exceptions-s1-en-360-title-air-after.png": {
+  "gap": 122.5,
+  "hint": "stops"
+ },
+ "py-exceptions-s2-ar-390-title-air-after.png": {
+  "gap": 24.5,
+  "hint": "يقع في الشبكة فيكمل البرنا"
+ },
+ "py-exceptions-s2-ar-360-title-air-after.png": {
+  "gap": 20.9,
+  "hint": "يقع في الشبكة فيكمل البرنا"
+ },
+ "py-exceptions-s2-en-390-title-air-after.png": {
+  "gap": 16.8,
+  "hint": "net, the program continues"
+ },
+ "py-exceptions-s2-en-360-title-air-after.png": {
+  "gap": 16,
+  "hint": "net, the program continues"
+ },
+ "py-exceptions-s3-ar-390-title-air-after.png": {
+  "gap": 63.9,
+  "hint": "ValueError و KeyError وغير"
+ },
+ "py-exceptions-s3-ar-360-title-air-after.png": {
+  "gap": 58.9,
+  "hint": "ValueError و KeyError وغير"
+ },
+ "py-exceptions-s3-en-390-title-air-after.png": {
+  "gap": 55.2,
+  "hint": "and friends"
+ },
+ "py-exceptions-s3-en-360-title-air-after.png": {
+  "gap": 50.9,
+  "hint": "and friends"
+ },
+ "py-exceptions-s4-ar-390-title-air-after.png": {
+  "gap": 15.1,
+  "hint": "دائمًا"
+ },
+ "py-exceptions-s4-ar-360-title-air-after.png": {
+  "gap": 14.4,
+  "hint": "دائمًا"
+ },
+ "py-exceptions-s4-en-390-title-air-after.png": {
+  "gap": 15.1,
+  "hint": "the always-exit path"
+ },
+ "py-exceptions-s4-en-360-title-air-after.png": {
+  "gap": 14.4,
+  "hint": "the always-exit path"
+ },
+ "py-exceptions-s5-ar-390-title-air-after.png": {
+  "gap": 15.1,
+  "hint": "فأطلق الاستثناء عمدًا"
+ },
+ "py-exceptions-s5-ar-360-title-air-after.png": {
+  "gap": 14.4,
+  "hint": "فأطلق الاستثناء عمدًا"
+ },
+ "py-exceptions-s5-en-390-title-air-after.png": {
+  "gap": 6.4,
+  "hint": "fires the exception on pur"
+ },
+ "py-exceptions-s5-en-360-title-air-after.png": {
+  "gap": 6.4,
+  "hint": "fires the exception on pur"
+ }
+}

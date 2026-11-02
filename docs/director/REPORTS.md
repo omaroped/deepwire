@@ -3,6 +3,13 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 ## 2026-11-02T0510Z — w8b: FL29 close-out r3 — GAP-2 ACCEPTED (no work), GAP-1 r3 dd730c8 — the one Western digit + the ordered grep
+## 2026-11-02T0555Z — w8b: FL17 line-17 §5 audit claimed — born-RED census FIRST: 25/25 laws GREEN, ZERO RED rows (tip 120f0a3)
+
+- Ran every `tests/ci/rb-*.test.mjs` (25 laws) by hand for the 14 in-scope robotics concepts (all except rb-kinematics = w5c's lane): exit 0 across the board; raw logs + MD5SUMS + CENSUS.md in docs/evidence/D/FL17/.
+- Two grep-shaped traps resolved, not rows: rb-planning-astar's single "FAIL" hit is the law's own positive assert (greedy must fail the layout); rb-label-crossing static ratchet GREEN 0 findings, browser phase env-skipped (sandbox precedent, disclosed). First census run exit 124 = the 120 s shell timeout mid standalone-build; completed on a 900 s budget.
+- Claim FL17-w8b.md: census done; §5 SPEC half next — per-concept step-plan walk (geometry/units/numbers, AR+EN 1440+390), worst-first, one commit each.
+- Earlier this turn (all pushed): FL29 GAP-1 r3 dd730c8 (Western-digit fix + grep + quiz-r3/ 4 frames), FL29 close-out 08cc523 (GAP-2 ACCEPTED stands), base-pulse motion-map row restore 120f0a3 (parser hasSmilChild → nearest claimed ancestor; gate tombstone cleared, baseline untouched).
+
 
 - GAP-2: ACCEPTED by the 00:20 watcher (gap2/ whole-room proof) — closed with no further work.
 - GAP-1 r2 rejection was ONE string (`robotics-b.ts:42` «المعلم 1»): fixed to «المعلم ١». The ordered grep of the whole quiz found ONE more prose site — q3 explanation 1.5/0.12 → ١٫٥/٠٫١٢ (`robotics-b.ts:159`); `(nav2)`/`(ROS 2)` stay Latin (product tokens, R6 idiom). Machine re-scan: 0 Western digits in this quiz's AR prose.

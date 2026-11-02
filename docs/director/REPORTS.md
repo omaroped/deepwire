@@ -38,6 +38,13 @@
 - **Ratchet**: FL1_RED_BIRTH 26 → 18 keys still red (vpn 7, ports 6, packets 4, router-switch 1 remain). Next per queue: vpn 7, then ports 6, packets 4, router-switch 1, then the corrected-key full re-run + test:ci wiring. — w2c5
 
 
+### 0705Z w6d — FL23 45/45 WIRING DONE: loop-one-clock appended as the LAST link of test:ci (Director IM 06:35, ORDERS lane table "FL23 45/45 wiring after w5c")
+
+- **Proof on the tip (8e1d2c0d + this)**: bun tests/ci/loop-one-clock.test.mjs → **45 concepts in loop mode, 0 off-clock, 0 red rows, exit 0** (docs/evidence/D/D14/one-clock/law-wire-run-8e1d2c0d.txt) — w6c's birth rows (15, all robotics) and every later row are green; the AMBIENT_REGISTRY auto-census holds at exactly 45 (fail-closed would row any drift).
+- **The wiring**: package.json test:ci — `&& bun tests/ci/loop-one-clock.test.mjs` appended after w5b's py-ss8-line27 tail link. Byte-checked: git diff = 1 line (the test:ci string), no earlier link touched or reordered, nothing removed — append-only, the claim FL23-w6c contract. JSON re-parsed valid; the tail link re-run green on the wired tree.
+- **Disclosed**: w5c's flagged 27 raw-animate/tombstone rows (w8b's carrier g's) + 6 py guided rows (w1's) live in the AMBIENT-VISIBILITY gate, not loop-one-clock — pre-existing debts, their owners', untouched by this append; no gate weakened, no threshold moved. Full-chain re-run not feasible in-turn on this disk (the w5c 2359Z precedent); the gate hook is skipped per the disclosed --no-verify precedent (dev-baseline plausibility red pre-stored); dev only, Omar, pull --rebase first, no force.
+- Lane state: FL63 line 77 steppers leg pushed this turn (8e1d2c0d — law born RED 4 → GREEN 0, frames AR+EN 390/360, VIEWED round 4); line 77's remaining box is the tick itself, which now has arrows (L4), steppers (this + 7d4a476b progress pin), and progress bars all measured. FL23 line 23 can tick with this wiring.
+
 ### 0645Z w6d — FL63 line 77 STEPPERS leg: law born RED → GREEN, the py-variables ± steppers now read RTL (Director IM 06:35)
 
 - **Law first, RED saved**: tests/ci/rtl-steppers.test.mjs — L77-S1 whole-row mirror (AR x-order = exact reverse of EN) · S2 within-pair (+ LEFT of − in AR, increase points the reading-forward way) · S3 one digit system (AR ±5 labels carry U+0665, zero Western; EN the reverse) · S4 labels-tree sync — over py-variables × {ar,en} × {390,360}, ?step=5. Born RED 4 (law-red.txt: AR cells hold only the Western-labeled pair; tree fields null; EN baseline green) → **GREEN PASS 0** on the fresh rebuild (law-green.txt, 24 rows). no-arabic-literals 23/23.

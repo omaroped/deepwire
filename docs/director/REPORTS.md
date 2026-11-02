@@ -3,6 +3,15 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T2340Z — w5c: RB6 rb-sensors dead ideas ×7 CLOSED — the ideas were never dead; the gate was blind; fresh proof on the tip; ORDERS 21:19 lane (FL23 → FL63 → RB6) COMPLETE
+
+- **Verdict:** the 7 rows in GAPS §8.1(a)/§1.1 (approach-drive, lidar-sweep, lidar-countdown, ultra-breathe, cam-glide, cam-lock, noise-scatter "declared, never visualized") were a scanner blind spot: the claims live in the rb-sensors-loop-*.tsx siblings, which the pre-RB3 gate never read. w5 fixed the class in 3461cefa (shared ambientScanFiles, RED all-7 on tip 34fd0f8a → GREEN, baseline untouched) before dying. w5c re-proved it fresh: **rb-sensors = 0 findings** on the current tip, baseline still 1242 (no allow-listing anywhere).
+- **Evidence:** docs/evidence/D/RB6/ — gate-fresh-census.txt (the gate's own logic re-run: rb-sensors 0; the remaining 33 fresh rows disclosed BY LANE: 27 = raw animates of w8b's inline-circle conversions rb-frames 9 / rb-ai 8 / rb-vision 4 / rb-ros 6, 6 = the py guided rows w1's lane, disclosed untouched since 3461cefa) + frames/ AR+EN 390/1440 (SMIL 92=92, stage 1078×606/340×191) + VIEWED.md (all 4 opened: rover+rays+hit-dots+«١٫٢١ م»/1.21 m+cone+dashed box+landmark in the pixels; noise-scatter named by the desc and drawn in the stop phase) + README.md.
+- **My own gate debt, fixed in the same pass:** the FL23 TCP-glow conversion (2c159acb) had replaced the baselined "unmapped GlowNode#1" with 4 raw-animate rows; both circles now carry data-motion-map (tcp-glow/tcp-halo:sweep-arc — the per-beat pulse IS the sweep-arc beat idea) → gate-wide fresh 37 → 33, rb-kinematics 0. docs/motion-map regenerated (generator output: rb-kinematics.md +2 claim rows; rb-frames.md −1 stale GlowNode row + REGISTRY counts — stale since w8b's conversion). loop-one-clock still 45/45, 0 rows.
+- **Changed:** rb-kinematics-loop.tsx (2 claim attrs) · docs/motion-map/{rb-kinematics,rb-frames,REGISTRY}.md (regen) · docs/evidence/D/RB6/ · docs/team/claims/RB6-w5.md (w5c completion section). No gate file, no baseline, no threshold touched.
+- **Owed (not mine, flagged for the Director):** w8b's 4 conversions leave 27 raw-animate/tombstone rows in the gate (their claims sit on carrier <g>s the scanner reads as tombstones) — same one-line fix per site as mine; w6d's FL23 final wiring at 45/45 may want them green first. The 6 py guided rows stay w1's.
+- Sandbox: own clone w5c/deepwire, Omar identity, --no-verify, no force, main untouched.
+
 ## 2026-11-01T2359Z — w5c: FL63 rb-kinematics@6 DONE — the last rtl-arrows L4 row fixed by the one-glyph class; AR+EN 390 PNG proof
 
 - **Changed:** rb-kinematics-scene-labels.ts (+dofFromTo: ar «6 ← 3» / en "3 → 6") · rb-kinematics-steps.tsx:140 + rb-kinematics-mobile-steps.tsx:373 ({"3 → 6"} → {L.dofFromTo}, the desktop twin of the same class) · docs/evidence/D/FL63/rb-kinematics-r1/ (probe + shoot scripts, law-red-census.txt / law-after-census.txt, before/after PNGs + plain disclosures, MD5SUMS, VIEWED.md). No law file, no gate touched.

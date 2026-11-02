@@ -1,0 +1,43 @@
+fresh total: 33
+rb-frames: 9
+rb-ai: 8
+rb-ros: 6
+rb-vision: 4
+py-loops: 3
+py-types: 1
+py-conditions: 1
+py-libraries: 1
+---
+ambient/rb-frames: unmapped animate:1
+ambient/rb-frames: unmapped animate:2
+ambient/rb-frames: unmapped animate:3
+ambient/rb-frames: unmapped animate:4
+ambient/rb-frames: tombstone base-pulse (g never moves)
+ambient/rb-frames: unmapped animate:5
+ambient/rb-frames: unmapped animate:6
+ambient/rb-frames: unmapped animate:7
+ambient/rb-frames: unmapped animate:8
+ambient/rb-vision: unmapped animate:2
+ambient/rb-vision: unmapped animate:3
+ambient/rb-vision: unmapped animate:4
+ambient/rb-vision: unmapped animate:5
+ambient/rb-ros: unmapped animateMotion:1
+ambient/rb-ros: unmapped animate:1
+ambient/rb-ros: unmapped animate:2
+ambient/rb-ros: unmapped animate:3
+ambient/rb-ros: unmapped animate:4
+ambient/rb-ros: unmapped animate:5
+ambient/rb-ai: unmapped animate:2
+ambient/rb-ai: unmapped animate:3
+ambient/rb-ai: unmapped animate:4
+ambient/rb-ai: unmapped animate:5
+ambient/rb-ai: unmapped animate:6
+ambient/rb-ai: unmapped animate:7
+ambient/rb-ai: unmapped animate:8
+ambient/rb-ai: unmapped animate:9
+guided/py-types: unmapped motion.g#42
+guided/py-conditions: unmapped motion.rect#2
+guided/py-loops: unmapped motion.g#21
+guided/py-loops: unmapped motion.g#22
+guided/py-loops: unmapped motion.g#23
+guided/py-libraries: unmapped motion.g#26

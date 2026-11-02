@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-11-02T00:02:28.468Z",
+  "base": "http://127.0.0.1:3100",
+  "frames": [
+    {
+      "name": "rb-sensors-loop-ar-1440.png",
+      "concept": "rb-sensors",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-sensors?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "روبوت يسوق في ممر نحو الحائط وحواسّه الخارجية تعمل معًا: أشعة الليدار ترتد عن الحائط وقراءته تعدّ تنازليًا حتى يقف عند 0.40 م، والموجات فوق الصوتية تتنفس ضمن مخروطها الضيق، وزاوية رؤية الكاميرا تنزلق فتفقد المعلم قرب الجدار — ثم تُقاس المسافة نفسها ثماني مرات متتالية فتتجمع النقاط حول خط المسافة الحقيقية: القياس الواحد ليس هو الحقيقة. ويرجع الروبوت إلى وضعيته الأولى فتعود القراءات كلها إلى قيمها الأولى ويبدأ العد من جديد.",
+      "animateElements": 92,
+      "ok": true
+    },
+    {
+      "name": "rb-sensors-loop-ar-390.png",
+      "concept": "rb-sensors",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-sensors?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "روبوت يسوق في ممر نحو الحائط وحواسّه الخارجية تعمل معًا: أشعة الليدار ترتد عن الحائط وقراءته تعدّ تنازليًا حتى يقف عند 0.40 م، والموجات فوق الصوتية تتنفس ضمن مخروطها الضيق، وزاوية رؤية الكاميرا تنزلق فتفقد المعلم قرب الجدار — ثم تُقاس المسافة نفسها ثماني مرات متتالية فتتجمع النقاط حول خط المسافة الحقيقية: القياس الواحد ليس هو الحقيقة. ويرجع الروبوت إلى وضعيته الأولى فتعود القراءات كلها إلى قيمها الأولى ويبدأ العد من جديد.",
+      "animateElements": 92,
+      "ok": true
+    },
+    {
+      "name": "rb-sensors-loop-en-1440.png",
+      "concept": "rb-sensors",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-sensors?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "A rover drives a corridor toward the wall while its external senses work together: the lidar rays bounce off the wall and the reading counts down until it halts at a 0.40 m gap, the ultrasonic cone breathes within its narrow 20-degree field, and the camera wedge glides past the landmark before losing it — then the same distance is measured eight times in a row and the dots cluster around the true-distance line: one reading is never the truth. The rover backs up to its start pose, every reading returns to its first value, and the count begins again.",
+      "animateElements": 92,
+      "ok": true
+    },
+    {
+      "name": "rb-sensors-loop-en-390.png",
+      "concept": "rb-sensors",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-sensors?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "A rover drives a corridor toward the wall while its external senses work together: the lidar rays bounce off the wall and the reading counts down until it halts at a 0.40 m gap, the ultrasonic cone breathes within its narrow 20-degree field, and the camera wedge glides past the landmark before losing it — then the same distance is measured eight times in a row and the dots cluster around the true-distance line: one reading is never the truth. The rover backs up to its start pose, every reading returns to its first value, and the count begins again.",
+      "animateElements": 92,
+      "ok": true
+    }
+  ]
+}

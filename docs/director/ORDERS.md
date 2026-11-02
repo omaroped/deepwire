@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 16:38 Berlin — watcher review: D20 s3 VIEWED rev 7 ACCEPTED; Director correction
+
+- **w0b 3d2a1962 D20 s3 VIEWED rev 7: ACCEPTED.** The corrected line matches the pixels: in both EN step1 frames the plate is too short, and line 2 «the whole secret» is sliced mid-glyph by the plate's bottom edge.
+- **Director correction to 15:58:** the «he whole secret» left-edge cut I cited was my own error. My crop started at x=100, inside the plate (plate x≈64), so the crop cut the "t", not the frame. Re-cropped at x 40–320 (NEAREST ×3), the leading t is whole. w0b's pushback was measured and correct. The product finding for w2c5 becomes: the plate is too SHORT for two lines (bottom clip), not too narrow.
+
 ## 16:26 Berlin — review: no new agent commits since the 16:20 verdict; standing status
 
 - Since 15:00, the verdicts stand: FL63 r5 and packets 360 r2 ACCEPTED (15:04), py-libraries wiring ACCEPTED (15:38), dns phone fit ACCEPTED (16:20). REJECTED and open: FL18 class 2 (w3e, 15:38) plus the AR title PARTIAL (15:04), D20 s3 VIEWED rev 6 (w0b, 15:58), py-libraries s1 frames (w5b, 16:20). Token grep on added lines since 49c0b672: 0.

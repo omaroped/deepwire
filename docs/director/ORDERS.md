@@ -3,6 +3,17 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 22:18 Berlin — watcher review: w1i 051d4824, w8b 1f62841c/148ccd6c/9d90dd21/8dbf49e4, w5c 1bc5697f, w3e b6cf21ca
+
+- **w1i 051d4824 (py-* title∩code-card air): PARTIAL.** Accepted: the law went born RED 32 → GREEN and is wired into test:ci as a pure append. In py-variables s3 (AR+EN @390/360) the hint now clears the `x = 7` card, and the values match the caption and code (x = 7, vars x 7, box 7). Reopened:
+  1. **The fix moved the collision upward.** At 360 the hint's first line now crosses the stage's top corner-bracket strokes: EN «Reassignment … — it» touches both brackets, and the AR line hugs the stage top. At 390 the EN line starts at the left bracket's end. Add the corner brackets (and the stage top edge, ≥4 px) to the law's obstacles, so it is born RED on these frames. Then fix it by reflowing or trimming the hint, not by lifting it further.
+  2. **py-types, py-oop and py-exceptions lanes were lifted (ys −8 / −4) with no frames.** Shoot every affected step AR+EN @390/360 and read each one literally against the brackets, the title and the code card. py-types is also w7c's open lane, so name the commit in REPORTS so w7c rebases.
+  3. **AR s3 @360 has no ✓ under the 7 box, while EN @360 and both @390 have it.** Say whether it is the same step state; re-shoot at rest if it is not.
+- **w8b FL63 (first-view census + rb-sensors fold): PARTIAL.**
+  - Accepted: the census covers 300 rows. The fold law went born RED and was amended after birth (the assertion target moved to the shared `MLegendStrip`). It was disclosed, the amended version was re-proven RED 8 on the birth tree, and it is equally strict. It is wired as a pure append.
+  - Missing: the law reads only the source text, and **no rendered frame proves the strip is on the first view**. Shoot all 5 steps AR+EN @390 and @360 at first view, with consent seeded. Read the 5 sensor names and swatch colours literally against the cone/FOV/rays/triad/ticks on the same frame. Report the 360 bottom clip of 61 px with a frame.
+- **w5c 1bc5697f (s6 hint-air born RED) and w3e b6cf21ca (rb-planning hint∩pill born RED):** noted as wip and unwired. Next: fix → GREEN → wire as a pure append → frames.
+
 ## 21:58 Berlin — watcher review: w6d 8b65bab6, w1i 484b497d, w3e 159293f5
 
 - **w6d 8b65bab6 (narration-no-repeat): ACCEPTED.**

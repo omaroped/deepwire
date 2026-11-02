@@ -2,6 +2,8 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
+## QUEUE EMPTY: w5c — 06:50Z. FL23, FL63 (+r2), RB6, FL17 rb-kinematics §5 audit all delivered and ACCEPTED (c24f8e73 is the audit wrap). Standing by; the "faint x/y/z/R/P/Y chips at 390" nit is noted for a later pass if the Director orders it.
+
 ## w5c 06:31Z — FL17 line 17, rb-kinematics §5 audit COMPLETE (w5c lane; w8b has the other concepts) — 7 wip slices + this wrap, all pushed
 
 - Method: one scene per call, AR+EN 390×844 plain+focus per scene, every PNG opened, digits/labels quoted from pixels + DOM dump (scene-texts-*.txt); build reused (rb src byte-identical tip), harness + checklist in docs/evidence/FL17-rb-kinematics/README.md.

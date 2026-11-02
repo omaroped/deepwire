@@ -2,8 +2,8 @@ FL18-desktop law-red — FINISH-LINE line 18 @ 1440 desktop (bbox ∩ polyline /
 scope: courses=networking langs=en viewport=1440x900 (the desktop slice; 390/360 stay FL1's ratchet)
 probe: VERBATIM port of tests/ci/rb-label-crossing.test.mjs (w8's FL1-w8 law ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
 server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
-run: 2026-11-02T05:59:47.264Z — selftest 4/4 PASS; hungSkips=2 fontsCapped=0 shots=6 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-red)
-rows: 14 total · 13 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
+run: 2026-11-02T08:00:32.208Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=6 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-red)
+rows: 13 total · 13 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
 
 RED networking/ports@1440:en:s1:label-crosses-line:your device@753,504|path@439,532,415x90
     «your device» (753,504) crossed by a path sw=1.6 near (850,532)
@@ -11,7 +11,6 @@ RED networking/ports@1440:en:s1:label-crosses-line:your device@753,504|path@720,
     «your device» (753,504) crossed by a path sw=1.6 near (810,532)
 RED networking/ports@1440:en:s1:label-crosses-line:your device@753,504|path@764,532,239x90
     «your device» (753,504) crossed by a path sw=1.6 near (769,532)
-ENV networking/ports s2 en@1440 [probe-error] goto failed
 RED networking/dhcp@1440:en:s2:label-crosses-line:how can the address-less as…@459,288|path@462,272,493x237
     «how can the address-less as…» (459,288) crossed by a path sw=1.6 near (802,308)
 RED networking/dhcp@1440:en:s2:label-crosses-line:how can the address-less as…@459,288|path@462,223,459x334

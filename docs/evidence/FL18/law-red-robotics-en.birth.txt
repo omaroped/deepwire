@@ -1,0 +1,277 @@
+FL18-desktop law-red — FINISH-LINE line 18 @ 1440 desktop (bbox ∩ polyline / label∩label)
+scope: courses=robotics langs=en viewport=1440x900 (the desktop slice; 390/360 stay FL1's ratchet)
+probe: VERBATIM port of tests/ci/rb-label-crossing.test.mjs (w8's FL1-w8 law ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-02T06:23:50.995Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=28 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-red)
+rows: 135 total · 135 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
+
+RED robotics/rb-actuators@1440:en:s1:label-crosses-line:Actuators & Motors@622,205|line@720,195,0x13
+    «Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-actuators@1440:en:s2:label-crosses-line:Actuators & Motors@622,205|line@720,195,0x13
+    «Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-actuators@1440:en:s2:label-crosses-line:N@331,514|path@337,459,23x133
+    «N» (331,514) crossed by a path sw=20.0 near (339,507)
+RED robotics/rb-actuators@1440:en:s2:label-crosses-line:S@548,514|path@530,459,23x133
+    «S» (548,514) crossed by a path sw=20.0 near (552,540)
+RED robotics/rb-actuators@1440:en:s3:label-crosses-line:Actuators & Motors@622,205|line@720,195,0x13
+    «Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-actuators@1440:en:s3:label-crosses-line:gear train@257,551|line@325,539,80x15
+    «gear train» (257,551) crossed by a line sw=1.0 near (325,554)
+RED robotics/rb-actuators@1440:en:s3:label-crosses-line:potentiometer@251,634|line@329,599,45x36
+    «potentiometer» (251,634) crossed by a line sw=1.0 near (329,635)
+RED robotics/rb-actuators@1440:en:s3:label-crosses-line:output shaft@600,585|line@592,539,25x48
+    «output shaft» (600,585) crossed by a line sw=1.0 near (617,588)
+RED robotics/rb-actuators@1440:en:s4:label-crosses-line:Actuators & Motors@622,205|line@720,195,0x13
+    «Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-sensors@1440:en:s1:label-crosses-line:the rover@514,580|line@472,541,70x119
+    «the rover» (514,580) crossed by a line sw=1.0 near (517,581)
+RED robotics/rb-sensors@1440:en:s1:label-crosses-line:the rover@514,580|line@509,541,32x119
+    «the rover» (514,580) crossed by a line sw=1.0 near (530,582)
+RED robotics/rb-sensors@1440:en:s1:label-crosses-line:the rover@514,580|line@541,541,0x119
+    «the rover» (514,580) crossed by a line sw=1.0 near (541,580)
+RED robotics/rb-sensors@1440:en:s1:label-crosses-line:the rover@514,580|line@541,541,32x119
+    «the rover» (514,580) crossed by a line sw=1.0 near (552,582)
+RED robotics/rb-sensors@1440:en:s1:label-crosses-line:the rover@514,580|line@541,541,70x119
+    «the rover» (514,580) crossed by a line sw=1.0 near (565,581)
+RED robotics/rb-sensors@1440:en:s4:label-crosses-label:DWG RBT-06 · SENSOR SUITE@206,748|the camera is wide, the ult…@458,744
+    «DWG RBT-06 · SENSOR SUITE» (206,748) ∩ «the camera is wide, the ult…» (458,744) by 23×13 px
+RED robotics/rb-pid@1440:en:s1:label-crosses-line:the command reaches the rob…@950,501|path@1075,435,51x153
+    «the command reaches the rob…» (950,501) crossed by a path sw=2.0 near (1125,501)
+RED robotics/rb-pid@1440:en:s1:label-crosses-line:the measurement rides home@330,474|path@342,408,52x150
+    «the measurement rides home» (330,474) crossed by a path sw=2.0 near (343,492)
+RED robotics/rb-pid@1440:en:s2:label-crosses-line:the error gap@907,507|line@936,469,0x89
+    «the error gap» (907,507) crossed by a line sw=1.2 near (936,508)
+RED robotics/rb-frames@1440:en:s1:label-crosses-line:x@509,653|line@477,660,485x0
+    «x» (509,653) crossed by a line sw=5.0 near (508,660)
+RED robotics/rb-frames@1440:en:s1:label-crosses-line:x@509,653|line@511,652,0x8
+    «x» (509,653) crossed by a line sw=1.5 near (511,660)
+RED robotics/rb-frames@1440:en:s1:label-crosses-line:y@475,621|line@477,404,0x256
+    «y» (475,621) crossed by a line sw=5.0 near (477,619)
+RED robotics/rb-frames@1440:en:s1:label-crosses-line:y@475,621|line@477,626,8x0
+    «y» (475,621) crossed by a line sw=1.5 near (477,626)
+RED robotics/rb-frames@1440:en:s2:label-crosses-line:x@509,653|line@477,660,485x0
+    «x» (509,653) crossed by a line sw=5.0 near (508,660)
+RED robotics/rb-frames@1440:en:s2:label-crosses-line:x@509,653|line@511,652,0x8
+    «x» (509,653) crossed by a line sw=1.5 near (511,660)
+RED robotics/rb-frames@1440:en:s2:label-crosses-line:y@475,621|line@477,404,0x256
+    «y» (475,621) crossed by a line sw=5.0 near (477,619)
+RED robotics/rb-frames@1440:en:s2:label-crosses-line:y@475,621|line@477,626,8x0
+    «y» (475,621) crossed by a line sw=1.5 near (477,626)
+RED robotics/rb-frames@1440:en:s4:label-crosses-line:x@509,653|line@477,660,485x0
+    «x» (509,653) crossed by a line sw=5.0 near (508,660)
+RED robotics/rb-frames@1440:en:s4:label-crosses-line:x@509,653|line@511,652,0x8
+    «x» (509,653) crossed by a line sw=1.5 near (511,660)
+RED robotics/rb-frames@1440:en:s4:label-crosses-line:y@475,621|line@477,404,0x256
+    «y» (475,621) crossed by a line sw=5.0 near (477,619)
+RED robotics/rb-frames@1440:en:s4:label-crosses-line:y@475,621|line@477,626,8x0
+    «y» (475,621) crossed by a line sw=1.5 near (477,626)
+RED robotics/rb-kinematics@1440:en:s1:label-crosses-line:l1 = 0.42 m@701,517|line@720,525,50x45
+    «l1 = 0.42 m» (701,517) crossed by a line sw=11.9 near (755,538)
+RED robotics/rb-kinematics@1440:en:s1:label-crosses-line:l1 = 0.42 m@701,517|line@721,526,50x45
+    «l1 = 0.42 m» (701,517) crossed by a line sw=2.5 near (761,535)
+RED robotics/rb-kinematics@1440:en:s1:label-crosses-line:l1 = 0.42 m@701,517|line@766,471,3x54
+    «l1 = 0.42 m» (701,517) crossed by a line sw=10.5 near (770,525)
+RED robotics/rb-kinematics@1440:en:s1:label-crosses-line:l1 = 0.42 m@701,517|line@710,514,50x45
+    «l1 = 0.42 m» (701,517) crossed by a line sw=1.2 near (738,534)
+RED robotics/rb-kinematics@1440:en:s1:label-crosses-line:l1 = 0.42 m@701,517|line@760,509,0x11
+    «l1 = 0.42 m» (701,517) crossed by a line sw=1.2 near (760,520)
+RED robotics/rb-kinematics@1440:en:s4:label-crosses-line:x@749,558|path@686,570,67x27
+    «x» (749,558) crossed by a path sw=1.4 near (750,570)
+RED robotics/rb-kinematics@1440:en:s4:label-crosses-line:y@716,526|line@720,547,0x18
+    «y» (716,526) crossed by a line sw=1.6 near (720,547)
+RED robotics/rb-ik@1440:en:s2:label-crosses-line:⁦θ1 = 80.2°⁩@484,594|line@448,561,178x99
+    «⁦θ1 = 80.2°⁩» (484,594) crossed by a line sw=1.8 near (538,610)
+RED robotics/rb-ik@1440:en:s2:label-crosses-line:⁦l1 = 0.50 m⁩@396,523|line@448,418,40x242
+    «⁦l1 = 0.50 m⁩» (396,523) crossed by a line sw=11.0 near (467,544)
+RED robotics/rb-ik@1440:en:s4:label-crosses-line:drag me@756,534|circle@399,387,365x365
+    «drag me» (756,534) crossed by a circle sw=2.6 near (762,536)
+RED robotics/rb-localization@1440:en:s1:label-crosses-line:Localization@658,243|line@395,247,650x0
+    «Localization» (658,243) crossed by a line sw=5.0 near (782,247)
+RED robotics/rb-localization@1440:en:s1:label-crosses-line:Localization@658,243|line@781,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (781,247)
+RED robotics/rb-localization@1440:en:s1:label-crosses-line:Localization@658,243|line@767,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (767,247)
+RED robotics/rb-localization@1440:en:s1:label-crosses-line:Localization@658,243|line@754,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (754,247)
+RED robotics/rb-localization@1440:en:s1:label-crosses-line:Localization@658,243|line@740,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (740,247)
+RED robotics/rb-localization@1440:en:s1:label-crosses-line:Localization@658,243|line@727,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (727,247)
+RED robotics/rb-localization@1440:en:s1:label-crosses-line:Localization@658,243|line@713,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (713,247)
+RED robotics/rb-localization@1440:en:s1:label-crosses-line:Localization@658,243|line@700,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (700,247)
+RED robotics/rb-localization@1440:en:s1:label-crosses-line:Localization@658,243|line@686,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (686,247)
+RED robotics/rb-localization@1440:en:s1:label-crosses-line:Localization@658,243|line@673,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (673,247)
+RED robotics/rb-localization@1440:en:s1:label-crosses-line:Localization@658,243|line@659,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (659,247)
+RED robotics/rb-localization@1440:en:s2:label-crosses-line:Localization@658,243|line@395,247,650x0
+    «Localization» (658,243) crossed by a line sw=5.0 near (782,247)
+RED robotics/rb-localization@1440:en:s2:label-crosses-line:Localization@658,243|line@781,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (781,247)
+RED robotics/rb-localization@1440:en:s2:label-crosses-line:Localization@658,243|line@767,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (767,247)
+RED robotics/rb-localization@1440:en:s2:label-crosses-line:Localization@658,243|line@754,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (754,247)
+RED robotics/rb-localization@1440:en:s2:label-crosses-line:Localization@658,243|line@740,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (740,247)
+RED robotics/rb-localization@1440:en:s2:label-crosses-line:Localization@658,243|line@727,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (727,247)
+RED robotics/rb-localization@1440:en:s2:label-crosses-line:Localization@658,243|line@713,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (713,247)
+RED robotics/rb-localization@1440:en:s2:label-crosses-line:Localization@658,243|line@700,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (700,247)
+RED robotics/rb-localization@1440:en:s2:label-crosses-line:Localization@658,243|line@686,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (686,247)
+RED robotics/rb-localization@1440:en:s2:label-crosses-line:Localization@658,243|line@673,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (673,247)
+RED robotics/rb-localization@1440:en:s2:label-crosses-line:Localization@658,243|line@659,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (659,247)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:Localization@658,243|line@395,247,650x0
+    «Localization» (658,243) crossed by a line sw=5.0 near (782,247)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:Localization@658,243|line@781,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (781,247)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:Localization@658,243|line@767,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (767,247)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:Localization@658,243|line@754,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (754,247)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:Localization@658,243|line@740,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (740,247)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:Localization@658,243|line@727,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (727,247)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:Localization@658,243|line@713,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (713,247)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:Localization@658,243|line@700,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (700,247)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:Localization@658,243|line@686,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (686,247)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:Localization@658,243|line@673,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (673,247)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:Localization@658,243|line@659,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (659,247)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:5.44 m@756,361|line@781,354,2x15
+    «5.44 m» (756,361) crossed by a line sw=1.4 near (781,369)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:Localization@658,243|line@659,269,11x9
+    «Localization» (658,243) crossed by a line sw=1.4 near (661,270)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:5.26 m@761,632|line@784,640,12x9
+    «5.26 m» (761,632) crossed by a line sw=1.4 near (784,640)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13
+    «DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.4 near (351,753)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:2.95 m@468,565|line@471,582,14x3
+    «2.95 m» (468,565) crossed by a line sw=1.4 near (485,582)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:Localization@658,243|line@694,234,10x11
+    «Localization» (658,243) crossed by a line sw=1.4 near (704,245)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:Localization@658,243|line@752,269,13x7
+    «Localization» (658,243) crossed by a line sw=1.4 near (763,271)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:Localization@658,243|line@678,250,6x14
+    «Localization» (658,243) crossed by a line sw=1.4 near (678,264)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:5.44 m@756,361|line@776,373,4x14
+    «5.44 m» (756,361) crossed by a line sw=1.4 near (778,382)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:1@434,679|line@440,525,172x165
+    «1» (434,679) crossed by a line sw=1.4 near (445,686)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:2@995,679|line@612,525,388x165
+    «2» (995,679) crossed by a line sw=1.4 near (997,689)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:3@995,281|line@612,292,388x233
+    «3» (995,281) crossed by a line sw=1.4 near (997,294)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:4@434,281|line@440,292,172x233
+    «4» (434,281) crossed by a line sw=1.4 near (444,297)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:Localization@658,243|line@395,247,650x0
+    «Localization» (658,243) crossed by a line sw=5.0 near (782,247)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:Localization@658,243|line@781,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (781,247)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:Localization@658,243|line@767,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (767,247)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:Localization@658,243|line@754,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (754,247)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:Localization@658,243|line@740,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (740,247)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:Localization@658,243|line@727,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (727,247)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:Localization@658,243|line@713,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (713,247)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:Localization@658,243|line@700,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (700,247)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:Localization@658,243|line@686,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (686,247)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:Localization@658,243|line@673,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (673,247)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:Localization@658,243|line@659,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (659,247)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:Localization@658,243|line@659,269,11x9
+    «Localization» (658,243) crossed by a line sw=1.0 near (661,270)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13
+    «DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.0 near (351,753)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:Localization@658,243|line@694,234,10x11
+    «Localization» (658,243) crossed by a line sw=1.0 near (704,245)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:Localization@658,243|line@752,269,13x7
+    «Localization» (658,243) crossed by a line sw=1.0 near (763,271)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:Localization@658,243|line@678,250,6x14
+    «Localization» (658,243) crossed by a line sw=1.0 near (678,264)
+RED robotics/rb-localization@1440:en:s5:label-crosses-line:Localization@658,243|line@395,247,650x0
+    «Localization» (658,243) crossed by a line sw=5.0 near (782,247)
+RED robotics/rb-localization@1440:en:s5:label-crosses-line:Localization@658,243|line@781,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (781,247)
+RED robotics/rb-localization@1440:en:s5:label-crosses-line:Localization@658,243|line@767,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (767,247)
+RED robotics/rb-localization@1440:en:s5:label-crosses-line:Localization@658,243|line@754,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (754,247)
+RED robotics/rb-localization@1440:en:s5:label-crosses-line:Localization@658,243|line@740,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (740,247)
+RED robotics/rb-localization@1440:en:s5:label-crosses-line:Localization@658,243|line@727,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (727,247)
+RED robotics/rb-localization@1440:en:s5:label-crosses-line:Localization@658,243|line@713,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (713,247)
+RED robotics/rb-localization@1440:en:s5:label-crosses-line:Localization@658,243|line@700,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (700,247)
+RED robotics/rb-localization@1440:en:s5:label-crosses-line:Localization@658,243|line@686,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (686,247)
+RED robotics/rb-localization@1440:en:s5:label-crosses-line:Localization@658,243|line@673,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (673,247)
+RED robotics/rb-localization@1440:en:s5:label-crosses-line:Localization@658,243|line@659,247,0x8
+    «Localization» (658,243) crossed by a line sw=1.5 near (659,247)
+RED robotics/rb-planning@1440:en:s1:label-crosses-line:Path Planning@648,205|line@720,195,0x13
+    «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-planning@1440:en:s1:label-crosses-line:A@398,681|line@403,290,633x403
+    «A» (398,681) crossed by a line sw=2.4 near (403,693)
+RED robotics/rb-planning@1440:en:s1:label-crosses-line:B@1031,278|line@403,290,633x403
+    «B» (1031,278) crossed by a line sw=2.4 near (1031,293)
+RED robotics/rb-planning@1440:en:s2:label-crosses-line:Path Planning@648,205|line@720,195,0x13
+    «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-planning@1440:en:s2:label-crosses-label:A@398,681|g 0@392,672
+    «A» (398,681) ∩ «g 0» (392,672) by 11×10 px
+RED robotics/rb-planning@1440:en:s2:label-crosses-label:A@398,681|h 18@386,691
+    «A» (398,681) ∩ «h 18» (386,691) by 11×10 px
+RED robotics/rb-planning@1440:en:s3:label-crosses-line:Path Planning@648,205|line@720,195,0x13
+    «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-planning@1440:en:s4:label-crosses-line:Path Planning@648,205|line@720,195,0x13
+    «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-planning@1440:en:s4:label-crosses-line:B@1031,278|polyline@403,290,633x403
+    «B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)
+RED robotics/rb-planning@1440:en:s4:label-crosses-line:A@398,681|line@406,693,8x0
+    «A» (398,681) crossed by a line sw=1.4 near (406,693)
+RED robotics/rb-planning@1440:en:s5:label-crosses-line:Path Planning@648,205|line@720,195,0x13
+    «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-planning@1440:en:s5:label-crosses-line:A@398,681|polyline@403,290,633x403
+    «A» (398,681) crossed by a polyline sw=2.4 near (403,693)
+RED robotics/rb-planning@1440:en:s5:label-crosses-line:B@1031,278|polyline@403,290,633x403
+    «B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)
+RED robotics/rb-ai@1440:en:s3:label-crosses-line:1@970,562|path@967,583,67x27
+    «1» (970,562) crossed by a path sw=1.4 near (970,583)
+RED robotics/rb-safety@1440:en:s2:label-crosses-line:your hand nears — it slows,…@522,719|line@781,723,31x53
+    «your hand nears — it slows,…» (522,719) crossed by a line sw=11.3 near (802,740)
+RED robotics/rb-safety@1440:en:s2:label-crosses-line:your hand nears — it slows,…@522,719|line@782,724,31x53
+    «your hand nears — it slows,…» (522,719) crossed by a line sw=2.3 near (807,735)
+RED robotics/rb-safety@1440:en:s4:label-crosses-line:fast in open space, slowing…@466,288|circle@314,257,199x199
+    «fast in open space, slowing…» (466,288) crossed by a circle sw=2.0 near (486,289)
+RED robotics/rb-safety@1440:en:s4:label-crosses-line:2@454,317|circle@358,301,111x111
+    «2» (454,317) crossed by a circle sw=2.0 near (454,319)
+RED robotics/rb-safety@1440:en:s4:label-crosses-line:fast in open space, slowing…@466,288|circle@568,290,133x133
+    «fast in open space, slowing…» (466,288) crossed by a circle sw=2.0 near (588,308)
+RED robotics/rb-safety@1440:en:s4:label-crosses-line:fast in open space, slowing…@466,288|circle@702,282,19x19
+    «fast in open space, slowing…» (466,288) crossed by a circle sw=2.4 near (721,291)
+RED robotics/rb-safety@1440:en:s4:label-crosses-line:fast in open space, slowing…@466,288|line@712,301,0x28
+    «fast in open space, slowing…» (466,288) crossed by a line sw=2.4 near (712,301)
+RED robotics/rb-safety@1440:en:s4:label-crosses-label:DWG RBT-14 · SAFETY@206,748|stop 50 cm · 30 cm@405,737
+    «DWG RBT-14 · SAFETY» (206,748) ∩ «stop 50 cm · 30 cm» (405,737) by 9×7 px

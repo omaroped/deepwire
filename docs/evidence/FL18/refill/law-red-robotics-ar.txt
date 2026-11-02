@@ -1,0 +1,11 @@
+FL18-desktop law-red — FINISH-LINE line 18 @ 1440 desktop (bbox ∩ polyline / label∩label)
+scope: courses=robotics langs=ar viewport=1440x900 (the desktop slice; 390/360 stay FL1's ratchet)
+probe: VERBATIM port of tests/ci/rb-label-crossing.test.mjs (w8's FL1-w8 law ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-02T08:01:22.044Z — selftest 4/4 PASS; hungSkips=0 fontsCapped=0 shots=1 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-red)
+rows: 2 total · 2 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
+
+RED robotics/rb-actuators@1440:ar:s5:label-crosses-line:المشغّلات والمحركات@629,205|line@720,195,0x13
+    «المشغّلات والمحركات» (629,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-actuators@1440:ar:s5:label-crosses-line:مفصل الكاميرا — سيرفو (SG90)@273,513|line@459,532,162x58
+    «مفصل الكاميرا — سيرفو (SG90)» (273,513) crossed by a line sw=1.0 near (459,532)

@@ -1,0 +1,33 @@
+{
+ "scope": {
+  "courses": [
+   "robotics"
+  ],
+  "langs": [
+   "ar"
+  ],
+  "vw": 1440
+ },
+ "rows": [
+  {
+   "course": "robotics",
+   "id": "rb-actuators",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«المشغّلات والمحركات» (629,205) crossed by a line sw=1.5 near (720,205)",
+   "sig": "المشغّلات والمحركات@629,205|line@720,195,0x13"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-actuators",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«مفصل الكاميرا — سيرفو (SG90)» (273,513) crossed by a line sw=1.0 near (459,532)",
+   "sig": "مفصل الكاميرا — سيرفو (SG90)@273,513|line@459,532,162x58"
+  }
+ ]
+}

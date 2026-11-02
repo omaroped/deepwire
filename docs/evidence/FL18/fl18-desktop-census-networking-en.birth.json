@@ -1,0 +1,153 @@
+{
+ "scope": {
+  "courses": [
+   "networking"
+  ],
+  "langs": [
+   "en"
+  ],
+  "vw": 1440
+ },
+ "rows": [
+  {
+   "course": "networking",
+   "id": "ports",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«your device» (753,504) crossed by a path sw=1.6 near (850,532)",
+   "sig": "your device@753,504|path@439,532,415x90"
+  },
+  {
+   "course": "networking",
+   "id": "ports",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«your device» (753,504) crossed by a path sw=1.6 near (810,532)",
+   "sig": "your device@753,504|path@720,532,90x90"
+  },
+  {
+   "course": "networking",
+   "id": "ports",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«your device» (753,504) crossed by a path sw=1.6 near (769,532)",
+   "sig": "your device@753,504|path@764,532,239x90"
+  },
+  {
+   "course": "networking",
+   "id": "ports",
+   "vw": 1440,
+   "lang": "en",
+   "step": 2,
+   "kind": "probe-error",
+   "detail": "goto failed",
+   "sig": "err"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«how can the address-less as…» (459,288) crossed by a path sw=1.6 near (802,308)",
+   "sig": "how can the address-less as…@459,288|path@462,272,493x237"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«how can the address-less as…» (459,288) crossed by a path sw=1.6 near (689,307)",
+   "sig": "how can the address-less as…@459,288|path@462,223,459x334"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Dynamic Host Configuration …» (538,232) crossed by a path sw=1.6 near (819,260)",
+   "sig": "Dynamic Host Configuration …@538,232|path@462,223,459x334"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«DHCP» (1009,416) crossed by a line sw=1.4 near (1034,418)",
+   "sig": "DHCP@1009,416|line@1034,418,0x241"
+  },
+  {
+   "course": "networking",
+   "id": "osi",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«one function per floor» (646,758) crossed by a line sw=1.5 near (720,774)",
+   "sig": "one function per floor@646,758|line@720,774,0x13"
+  },
+  {
+   "course": "networking",
+   "id": "subnetting",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«.16» (869,594) crossed by a circle sw=2.0 near (872,596)",
+   "sig": ".16@869,594|circle@552,356,337x337"
+  },
+  {
+   "course": "networking",
+   "id": "subnetting",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«one broadcast domain» (655,364) crossed by a circle sw=2.0 near (657,369)",
+   "sig": "one broadcast domain@655,364|circle@552,356,337x337"
+  },
+  {
+   "course": "networking",
+   "id": "subnetting",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«.12» (869,436) crossed by a circle sw=2.0 near (870,447)",
+   "sig": ".12@869,436|circle@552,356,337x337"
+  },
+  {
+   "course": "networking",
+   "id": "http-https",
+   "vw": 1440,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«articles/7» (539,389) crossed by a path sw=2.4 near (554,406)",
+   "sig": "articles/7@539,389|path@554,406,0x20"
+  },
+  {
+   "course": "networking",
+   "id": "http-https",
+   "vw": 1440,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«articles/7» (539,614) crossed by a path sw=2.4 near (554,630)",
+   "sig": "articles/7@539,614|path@554,630,0x20"
+  }
+ ]
+}

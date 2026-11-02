@@ -1,0 +1,67 @@
+FL18-desktop law-red — FINISH-LINE line 18 @ 1440 desktop (bbox ∩ polyline / label∩label)
+scope: courses=python langs=en viewport=1440x900 (the desktop slice; 390/360 stay FL1's ratchet)
+probe: VERBATIM port of tests/ci/rb-label-crossing.test.mjs (w8's FL1-w8 law ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-02T06:35:25.857Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=16 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-red)
+rows: 30 total · 30 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
+
+RED python/py-conditions@1440:en:s2:label-crosses-label:grade@984,389|"ممتاز"@970,403
+    «grade» (984,389) ∩ «"ممتاز"» (970,403) by 34×4 px
+RED python/py-conditions@1440:en:s4:label-crosses-line:if logged_in:@338,375|line@406,368,0x292
+    «if logged_in:» (338,375) crossed by a line sw=1.2 near (406,378)
+RED python/py-loops@1440:en:s1:label-crosses-line:تمر@529,514|line@462,525,517x0
+    «تمر» (529,514) crossed by a line sw=2.0 near (529,525)
+RED python/py-loops@1440:en:s1:label-crosses-line:قهوة@705,514|line@462,525,517x0
+    «قهوة» (705,514) crossed by a line sw=2.0 near (707,525)
+RED python/py-loops@1440:en:s1:label-crosses-line:هيل@886,514|line@462,525,517x0
+    «هيل» (886,514) crossed by a line sw=2.0 near (888,525)
+RED python/py-loops@1440:en:s2:label-crosses-line:the bound is excluded@990,565|line@1025,482,0x88
+    «the bound is excluded» (990,565) crossed by a line sw=2.2 near (1025,566)
+RED python/py-loops@1440:en:s3:label-crosses-line:the condition lamp@441,588|path@495,588,281x40
+    «the condition lamp» (441,588) crossed by a path sw=2.0 near (508,606)
+RED python/py-loops@1440:en:s4:label-crosses-line:a@401,492|line@372,502,696x0
+    «a» (401,492) crossed by a line sw=3.0 near (402,502)
+RED python/py-loops@1440:en:s4:label-crosses-line:b@547,492|line@372,502,696x0
+    «b» (547,492) crossed by a line sw=3.0 near (547,502)
+RED python/py-loops@1440:en:s4:label-crosses-line:c@694,492|line@372,502,696x0
+    «c» (694,492) crossed by a line sw=3.0 near (695,502)
+RED python/py-loops@1440:en:s4:label-crosses-line:d@839,492|line@372,502,696x0
+    «d» (839,492) crossed by a line sw=3.0 near (839,502)
+RED python/py-loops@1440:en:s4:label-crosses-line:e@986,492|line@372,502,696x0
+    «e» (986,492) crossed by a line sw=3.0 near (987,502)
+RED python/py-lists@1440:en:s4:label-crosses-line:قهوة@636,447|path@652,348,201x109
+    «قهوة» (636,447) crossed by a path sw=1.8 near (652,458)
+RED python/py-lists@1440:en:s4:label-crosses-line:هيل@745,447|path@759,352,201x106
+    «هيل» (745,447) crossed by a path sw=1.8 near (759,458)
+RED python/py-lists@1440:en:s5:label-crosses-line:3@626,514|path@567,525,99x0
+    «3» (626,514) crossed by a path sw=1.8 near (627,525)
+RED python/py-dicts@1440:en:s2:label-crosses-line:المدينة@863,535|path@630,422,241x124
+    «المدينة» (863,535) crossed by a path sw=2.0 near (863,541)
+RED python/py-sets@1440:en:s3:label-crosses-line:s2@871,417|circle@677,392,265x265
+    «s2» (871,417) crossed by a circle sw=2.2 near (888,418)
+RED python/py-sets@1440:en:s4:label-crosses-line:s2@871,417|circle@677,392,265x265
+    «s2» (871,417) crossed by a circle sw=2.2 near (888,418)
+RED python/py-tuples@1440:en:s2:label-crosses-line:0@525,479|path@518,470,9x91
+    «0» (525,479) crossed by a path sw=2.0 near (525,486)
+RED python/py-oop@1440:en:s1:label-crosses-line:attributes@564,396|line@565,363,0x335
+    «attributes» (564,396) crossed by a line sw=1.0 near (565,397)
+RED python/py-oop@1440:en:s1:label-crosses-line:battery@529,484|line@565,363,0x335
+    «battery» (529,484) crossed by a line sw=1.0 near (565,487)
+RED python/py-oop@1440:en:s1:label-crosses-line:attributes@564,396|line@617,363,0x335
+    «attributes» (564,396) crossed by a line sw=1.0 near (617,397)
+RED python/py-oop@1440:en:s1:label-crosses-line:methods@826,396|line@875,363,0x335
+    «methods» (826,396) crossed by a line sw=1.0 near (875,397)
+RED python/py-oop@1440:en:s1:label-crosses-line:attributes@564,396|line@468,408,503x0
+    «attributes» (564,396) crossed by a line sw=1.0 near (566,408)
+RED python/py-oop@1440:en:s1:label-crosses-line:methods@826,396|line@468,408,503x0
+    «methods» (826,396) crossed by a line sw=1.0 near (827,408)
+RED python/py-files@1440:en:s3:label-crosses-line:السطر الأول@359,492|path@402,469,31x31
+    «السطر الأول» (359,492) crossed by a path sw=1.6 near (402,492)
+RED python/py-files@1440:en:s3:label-crosses-line:→ "السطر الأول / السطر الثا…@491,429|path@446,343,424x121
+    «→ "السطر الأول / السطر الثا…» (491,429) crossed by a path sw=2.0 near (492,431)
+RED python/py-files@1440:en:s3:label-crosses-line:→ "السطر الأول"@582,557|path@446,532,591x74
+    «→ "السطر الأول"» (582,557) crossed by a path sw=2.0 near (585,572)
+RED python/py-exceptions@1440:en:s4:label-crosses-line:error lane@635,539|path@603,514,112x65
+    «error lane» (635,539) crossed by a path sw=2.2 near (650,539)
+RED python/py-libraries@1440:en:s5:label-crosses-line:the community stands behind…@614,715|path@812,721,11x8
+    «the community stands behind…» (614,715) crossed by a path sw=2.4 near (812,725)

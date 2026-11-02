@@ -41,16 +41,6 @@
   },
   {
    "course": "networking",
-   "id": "ports",
-   "vw": 1440,
-   "lang": "en",
-   "step": 2,
-   "kind": "probe-error",
-   "detail": "goto failed",
-   "sig": "err"
-  },
-  {
-   "course": "networking",
    "id": "dhcp",
    "vw": 1440,
    "lang": "en",

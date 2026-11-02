@@ -1,0 +1,15 @@
+{
+ "scope": {
+  "courses": [
+   "networking",
+   "robotics",
+   "python"
+  ],
+  "langs": [
+   "ar",
+   "en"
+  ],
+  "vw": 1440
+ },
+ "rows": []
+}

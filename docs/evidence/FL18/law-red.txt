@@ -1,0 +1,7 @@
+FL18-desktop law-red — FINISH-LINE line 18 @ 1440 desktop (bbox ∩ polyline / label∩label)
+scope: courses=networking,robotics,python langs=ar,en viewport=1440x900 (the desktop slice; 390/360 stay FL1's ratchet)
+probe: VERBATIM port of tests/ci/rb-label-crossing.test.mjs (w8's FL1-w8 law ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-02T08:01:52.715Z — selftest 4/4 SEE LOG; hungSkips=0 fontsCapped=0 shots=0 (/tmp/dw-fl18-shots-6NnQU9)
+rows: 0 total · 0 geometry finding row(s) — GREEN
+

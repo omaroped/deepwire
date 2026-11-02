@@ -37,6 +37,11 @@ import { ok, failures } from "./assert.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const stepsSrc = readFileSync(join(HERE, "../../src/components/animations/robotics/rb-sensors-scene-mobile-steps.tsx"), "utf8");
+const chromeSrc = readFileSync(join(HERE, "../../src/components/animations/robotics/rb-sensors-scene-mobile-chrome.tsx"), "utf8");
+
+/* the shared strip component (chrome): one definition, every step renders it */
+const stripFnStart = chromeSrc.indexOf("export function MLegendStrip");
+const stripSrc = stripFnStart >= 0 ? chromeSrc.slice(stripFnStart, chromeSrc.indexOf("}", chromeSrc.indexOf("</div>", stripFnStart)) + 1) : "";
 
 const STEPS = ["MStepInsideOut", "MStepEncoder", "MStepImu", "MStepCamera", "MStepLidar"];
 const bodyOf = (fn) => {
@@ -45,7 +50,7 @@ const bodyOf = (fn) => {
   return stepsSrc.slice(start, stepsSrc.indexOf("}", stepsSrc.indexOf("</motion.div>", start)) + 1);
 };
 const stripOf = (body) => {
-  const at = body.indexOf("data-dw-sensors-legend");
+  const at = body.indexOf("<MLegendStrip");
   const stage = body.indexOf("<MStage");
   return { at, stage, src: at >= 0 && stage >= 0 ? body.slice(at, stage) : "" };
 };
@@ -59,13 +64,11 @@ for (const fn of STEPS) {
     s.at >= 0 && s.stage >= 0 && panelAt > s.stage && s.at < s.stage);
 }
 
-/* row 2 — the strip carries ALL FIVE §5 sensor names (both locales ride
-   the shared L keys: ar + en render the same five cells) */
-for (const fn of STEPS) {
-  const s = stripOf(bodyOf(fn));
-  ok(`SF2 ${fn}: the strip carries all five §5 sensor names (nameEnc + nameImu + nameLidar + nameUltra + nameCam) — the colour→sensor identity of the cone/FOV/rays/triad/ticks fields`,
-    ["L.nameEnc", "L.nameImu", "L.nameLidar", "L.nameUltra", "L.nameCam"].every((k) => s.src.includes(k)));
-}
+/* row 2 — the shared strip carries ALL FIVE §5 sensor names (both locales
+   ride the shared L keys: ar + en render the same five cells) and its
+   data-dw-sensors-legend marker */
+ok("SF2 the MLegendStrip carries all five §5 sensor names (nameEnc + nameImu + nameLidar + nameUltra + nameCam) — the colour→sensor identity of the cone/FOV/rays/triad/ticks fields",
+  ["data-dw-sensors-legend", "L.nameEnc", "L.nameImu", "L.nameLidar", "L.nameUltra", "L.nameCam"].every((k) => stripSrc.includes(k)));
 
 /* row 3 — MOVED, not duplicated: the s1 panel's five-swatch legend lane
    is gone from below the fold (the strip is the legend now); the hint,
@@ -78,9 +81,8 @@ ok("SF3 the s1 MPanel no longer carries the five-swatch lane (L.nameEnc moved to
 /* row 4 — phone-compact: 12 px cells, no taller text/padding (the strip
    must fit the ≈240 css (390) / ≈184 css (360) window beside the ≈43 css
    title header — the window never grows) */
-const s = stripOf(bodyOf("MStepEncoder"));
 ok("SF4 the strip is phone-compact (text-[12px] cells, no text-[12.5px]/text-[13px]/py-2/py-1.5 taller cells)",
-  s.src.includes("text-[12px]") && !s.src.includes("text-[12.5px]") && !s.src.includes("text-[13px]") && !s.src.includes("py-2") && !s.src.includes("py-1.5"));
+  stripSrc.includes("text-[12px]") && !stripSrc.includes("text-[12.5px]") && !stripSrc.includes("text-[13px]") && !stripSrc.includes("py-2") && !stripSrc.includes("py-1.5"));
 
 /* row 5 — nothing else deleted: every step's MPanel keeps its hint (the
    D18 scroll region intact), and the s1 panel keeps its note + pill */

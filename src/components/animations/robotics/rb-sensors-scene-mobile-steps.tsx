@@ -23,6 +23,7 @@ import {
   LIDAR_FAN,
   MCorridor,
   MHint,
+  MLegendStrip,
   MPanel,
   MPill,
   MRow,
@@ -49,6 +50,7 @@ export function MStepInsideOut({ labels: L }: { labels: RbSensorsLabels }) {
   const enc0 = encoderAt(0);
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <MLegendStrip labels={L} />
       <MStage ariaLabel={L.title}>
         <StageBg />
         {/* the two family chips own the top lane */}
@@ -69,13 +71,6 @@ export function MStepInsideOut({ labels: L }: { labels: RbSensorsLabels }) {
       </MStage>
       <MPanel>
         <MHint text={L.s1Hint} />
-        <div className="mb-2 flex flex-wrap gap-x-4 gap-y-1">
-          <MSwatch color={ACC} label={L.nameEnc} />
-          <MSwatch color={VIOLET} label={L.nameImu} />
-          <MSwatch color={CYAN} label={L.nameLidar} />
-          <MSwatch color={GREEN} label={L.nameUltra} />
-          <MSwatch color={AMBER} label={L.nameCam} />
-        </div>
         <p dir="auto" className="mb-2 text-[12px] text-[var(--ink-3)]">
           {L.inNote}
         </p>
@@ -95,6 +90,7 @@ export function MStepEncoder({ labels: L, stepT }: MStepProps) {
   const enc = encoderAt(tSec);
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <MLegendStrip labels={L} />
       <MStage ariaLabel={L.title}>
         <StageBg />
         <Chip x={480} y={60} label={L.chipIn} color={ACC} fontSize={38} h={52} />
@@ -136,6 +132,7 @@ export function MStepImu({ labels: L, stepT }: MStepProps) {
   const th = imuAt(tSec);
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <MLegendStrip labels={L} />
       <MStage ariaLabel={L.title}>
         <StageBg />
         <Chip x={480} y={60} label={L.chipIn} color={ACC} fontSize={38} h={52} />
@@ -178,6 +175,7 @@ export function MStepCamera({ labels: L, stepT }: MStepProps) {
   const lm = VIEW.toScreen(LANDMARK);
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <MLegendStrip labels={L} />
       <MStage ariaLabel={L.title}>
         <StageBg />
         <Chip x={480} y={60} label={L.chipOut} color={ACC} fontSize={38} h={52} />
@@ -220,6 +218,7 @@ export function MStepLidar({ labels: L, stepT }: MStepProps) {
   const stopped = approach >= 1;
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <MLegendStrip labels={L} />
       <MStage ariaLabel={L.title}>
         <StageBg />
         <Chip x={480} y={60} label={L.chipOut} color={ACC} fontSize={38} h={52} />

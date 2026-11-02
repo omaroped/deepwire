@@ -161,6 +161,33 @@ export function MSwatch({ color, label }: { color: string; label: string }) {
   );
 }
 
+/** the five-sensor legend strip — the colour→sensor identity of every
+ * drawn field (cone, FOV wedge, rays, triad, wheel ticks), ON the first
+ * view ABOVE the stage svg (FL63, ORDERS 20:28; the s1 panel's swatch
+ * lane moved verbatim — the D7 text law keeps sensor NAMES out of the
+ * svg, so the strip is the legend's phone home). Phone-compact: 12 px
+ * cells, one wrapped row — the ≈240 css (390) / ≈184 css (360) window
+ * never grows. */
+export function MLegendStrip({ labels: L }: { labels: RbSensorsLabels }) {
+  const dots: Array<[string, string]> = [
+    [ACC, L.nameEnc],
+    [VIOLET, L.nameImu],
+    [CYAN, L.nameLidar],
+    [GREEN, L.nameUltra],
+    [AMBER, L.nameCam],
+  ];
+  return (
+    <div data-dw-sensors-legend className="flex flex-wrap items-center gap-x-3 gap-y-0.5 px-3 pb-1 pt-0.5">
+      {dots.map(([c, label]) => (
+        <span key={label} dir="auto" className="inline-flex items-center gap-1 text-[12px] leading-tight text-[var(--ink-2)]">
+          <span aria-hidden="true" className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: c }} />
+          {label}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 /** a token pill in HTML (the Chip, for the panel lane) */
 export function MPill({ label, color }: { label: string; color: string }) {
   return (

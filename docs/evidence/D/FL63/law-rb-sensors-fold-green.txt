@@ -1,0 +1,15 @@
+✓ SF1 MStepInsideOut: the five-sensor legend strip is authored ABOVE the stage svg (marker before <MStage>, MPanel below stays the disclosed scroll region)
+✓ SF1 MStepEncoder: the five-sensor legend strip is authored ABOVE the stage svg (marker before <MStage>, MPanel below stays the disclosed scroll region)
+✓ SF1 MStepImu: the five-sensor legend strip is authored ABOVE the stage svg (marker before <MStage>, MPanel below stays the disclosed scroll region)
+✓ SF1 MStepCamera: the five-sensor legend strip is authored ABOVE the stage svg (marker before <MStage>, MPanel below stays the disclosed scroll region)
+✓ SF1 MStepLidar: the five-sensor legend strip is authored ABOVE the stage svg (marker before <MStage>, MPanel below stays the disclosed scroll region)
+✓ SF2 the MLegendStrip carries all five §5 sensor names (nameEnc + nameImu + nameLidar + nameUltra + nameCam) — the colour→sensor identity of the cone/FOV/rays/triad/ticks fields
+✓ SF3 the s1 MPanel no longer carries the five-swatch lane (L.nameEnc moved to the strip — no duplicate legend below the fold)
+✓ SF4 the strip is phone-compact (text-[12px] cells, no text-[12.5px]/text-[13px]/py-2/py-1.5 taller cells)
+✓ SF5 MStepInsideOut: the MPanel still renders BELOW the map (hint kept — the scroll region intact)
+✓ SF5 MStepEncoder: the MPanel still renders BELOW the map (hint kept — the scroll region intact)
+✓ SF5 MStepImu: the MPanel still renders BELOW the map (hint kept — the scroll region intact)
+✓ SF5 MStepCamera: the MPanel still renders BELOW the map (hint kept — the scroll region intact)
+✓ SF5 MStepLidar: the MPanel still renders BELOW the map (hint kept — the scroll region intact)
+✓ SF5b the s1 panel keeps its note + pill (inNote + chipAllFive) — only the swatch lane moved
+rb-sensors-fold: green

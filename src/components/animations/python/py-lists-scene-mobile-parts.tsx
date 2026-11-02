@@ -109,7 +109,6 @@ export function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: 
   const gateL = clamp01((u - 0.5) / 0.15);
   const gateR = clamp01((u - 0.72) / 0.12);
   const ghosts = clamp01((u - 0.58) / 0.16);
-  const connectors = clamp01((u - 0.62) / 0.2);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s4Hint} />
@@ -131,17 +130,21 @@ export function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: 
         style={{ transformOrigin: "345px 126px" }}>
         <Check x={345} y={126} size={18} color={GREEN} />
       </motion.g>
-      {/* ghost copies rise to the newborn shelf */}
+      {/* D15-line: the part table rides UNDER the panel, inside the
+          at-rest window (the ~278 u phone crop) — the settled copy state
+          is machine-readable AND user-visible at rest */}
+      <PyVarsTable x={16} y={150} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[{
+        name: "part", value: `\u2066[${iso(q(PY_LISTS_SCENE_T9))}, ${iso(q(PY_LISTS_SCENE_T10))}]\u2069`, fresh: u >= 0.82,
+      }]} />
+      {/* ghost copies rise to the newborn shelf — compressed to the
+          window (h 32); the curl connectors retire (the table took their
+          lane; disclosed, never a shrink) */}
       <g opacity={ghosts}>
-        <GhostBox x={139} y={182} label={PY_LISTS_SCENE_T9} />
-        <GhostBox x={223} y={182} label={PY_LISTS_SCENE_T10} />
+        <GhostBox x={139} y={216} h={32} label={PY_LISTS_SCENE_T9} />
+        <GhostBox x={223} y={216} h={32} label={PY_LISTS_SCENE_T10} />
       </g>
-      <Lbl x={177} y={242} size={16} weight={700} fill={GREEN} opacity={clamp01((u - 0.82) / 0.1)}>0</Lbl>
-      <Lbl x={261} y={242} size={16} weight={700} fill={GREEN} opacity={clamp01((u - 0.9) / 0.1)}>1</Lbl>
-      <motion.path d="M 170 262 C 152 246 158 234 176 224" fill="none" stroke={GREEN} strokeWidth={1.6} strokeDasharray="5 4"
-        initial={{ pathLength: 0 }} animate={{ pathLength: connectors }} transition={{ duration: 0 }} />
-      <motion.path d="M 260 262 C 278 246 272 234 262 224" fill="none" stroke={GREEN} strokeWidth={1.6} strokeDasharray="5 4"
-        initial={{ pathLength: 0 }} animate={{ pathLength: connectors }} transition={{ duration: 0 }} />
+      <Lbl x={177} y={254} size={16} weight={700} fill={GREEN} opacity={clamp01((u - 0.82) / 0.1)}>0</Lbl>
+      <Lbl x={261} y={254} size={16} weight={700} fill={GREEN} opacity={clamp01((u - 0.9) / 0.1)}>1</Lbl>
       {/* the shelf — the kept cells stay hot under the window (the
           slice range, no time gate: the highlight must survive rest) */}
       {PY_LISTS_SCENE_T6.map((it, i) => {
@@ -173,15 +176,10 @@ export function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: 
       <MCard>
         {/* ORDERS 23:50: the card must SAY the fact, not only tag it —
             the bare «مستثنى» read as «the slice is excluded». Title keeps
-            the subject [1:3]; the line carries the full predicate.
-            D15-line: the part table rides the card — the shelf area keeps
-            the slice window + ghost copies; the settled table sits here */}
+            the subject [1:3]; the line carries the full predicate. */}
         <Lbl x={195} y={478} size={16} weight={700} fill={GREEN}>{L.sliceSyntax}</Lbl>
-        <PyVarsTable x={24} y={492} w={342} rowH={24} size={16} titleSize={16} title={L.varsTitle} rows={[{
-          name: "part", value: `\u2066[${iso(q(PY_LISTS_SCENE_T9))}, ${iso(q(PY_LISTS_SCENE_T10))}]\u2069`, fresh: u >= 0.82,
-        }]} />
-        <Lbl x={195} y={580} size={15} fill={INK2}>{L.s4CardLine}</Lbl>
-        <Lbl x={195} y={608} size={16} fill={DANGER}>{L.excluded}</Lbl>
+        <Lbl x={195} y={512} size={15} fill={INK2}>{L.s4CardLine}</Lbl>
+        <Lbl x={195} y={548} size={16} fill={DANGER}>{L.excluded}</Lbl>
       </MCard>
     </motion.g>
   );

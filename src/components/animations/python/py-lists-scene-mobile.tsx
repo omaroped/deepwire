@@ -38,7 +38,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip } from "../shared";
+import { Scene, Lbl } from "../shared";
 import { CodeTspan } from "../scene-text";
 import { Pop, Fade, QueryFlight, DrawPath, ACC, CYAN, GREEN, AMBER, VIOLET } from "./py-lists-kit";
 import type { PyListsLabels } from "./py-lists-labels";
@@ -132,33 +132,26 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
         ]} />
       <PyVarsTable x={246} y={110} w={128} rowH={22} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "a", value: `\u2066${PY_LISTS_SCENE_T4}\u2069` }, { name: "b", value: `\u2066${PY_LISTS_SCENE_T5}\u2069`, fresh: true }]} />
-      {/* the two query chips + their captions (below the panel/table) */}
-      <Fade delay={0.2}>
-        <Chip x={110} y={222} label="fruits[0]" color={CYAN} fontSize={16} h={28} />
-        <Lbl x={110} y={252} size={16} fill={CYAN}>{L.directJump}</Lbl>
-      </Fade>
-      <Fade delay={0.35}>
-        <Chip x={290} y={222} label="fruits[-1]" color={AMBER} fontSize={16} h={28} />
-        <Lbl x={290} y={252} size={16} fill={AMBER}>{L.reverseJump}</Lbl>
-      </Fade>
-      {/* the shelf with dual numbering: 0,1,2 above / -3,-2,-1 below */}
+      {/* the shelf with dual numbering: 0,1,2 above / -3,-2,-1 below —
+          D15-line: the query chips + their captions and the result pops
+          RETIRE (the panel rows a/b and the fresh table row carry them;
+          disclosed, never a shrink) — the shelf keeps its fully visible
+          at-rest pixels inside the ~278 u phone window */}
       <Fade delay={0.25} y={14}>
-        {FRUITS.map((it, i) => (<ShelfCell key={it} x={57 + i * 96} y={288} label={it} />))}
+        {FRUITS.map((it, i) => (<ShelfCell key={it} x={57 + i * 96} y={216} label={it} />))}
         {[0, 1, 2].map((i) => (
-          <Pop key={`p${i}`} x={100 + i * 96} y={270} delay={0.6 + i * 0.25}><Lbl x={100 + i * 96} y={270} size={16} weight={700} fill={CYAN}>{i}</Lbl></Pop>
+          <Pop key={`p${i}`} x={100 + i * 96} y={206} delay={0.6 + i * 0.25}><Lbl x={100 + i * 96} y={206} size={16} weight={700} fill={CYAN}>{i}</Lbl></Pop>
         ))}
         {[-3, -2, -1].map((v, i) => (
-          <Pop key={`n${i}`} x={100 + i * 96} y={372} delay={0.9 + i * 0.25}><Lbl x={100 + i * 96} y={372} size={16} weight={700} fill={AMBER}>{v}</Lbl></Pop>
+          <Pop key={`n${i}`} x={100 + i * 96} y={300} delay={0.9 + i * 0.25}><Lbl x={100 + i * 96} y={300} size={16} weight={700} fill={AMBER}>{v}</Lbl></Pop>
         ))}
       </Fade>
-      {/* jump 1: the [0] query dot flies straight into cell 0 */}
-      <QueryFlight color={CYAN} xs={[110, 95, 95, 95]} ys={[228, 306, 312, 316]} times={[0, 0.5, 0.9, 1]}
-        opKeys={[0, 1, 1, 0]} delay={1.2} dur={0.9} flashX={57} flashY={288} flashDelay={1.5} />
-      <Pop x={100} y={402} delay={2.05}><Lbl x={100} y={402} size={16} weight={800} fill={CYAN}>{PY_LISTS_SCENE_T1}</Lbl></Pop>
-      {/* jump 2: the [-1] dot hops backward cell by cell to the far end */}
-      <QueryFlight color={AMBER} xs={[340, 316, 292, 292, 292]} ys={[382, 356, 332, 324, 316]} times={[0, 0.3, 0.62, 0.88, 1]}
-        opKeys={[0, 1, 1, 1, 0]} delay={1.9} dur={1.2} flashX={249} flashY={288} flashDelay={2.5} />
-      <Pop x={292} y={402} delay={3.0}><Lbl x={292} y={402} size={16} weight={800} fill={AMBER}>{PY_LISTS_SCENE_T5}</Lbl></Pop>
+      {/* jump 1: the a-row query dot flies straight into cell 0 */}
+      <QueryFlight color={CYAN} xs={[110, 95, 95, 95]} ys={[132, 228, 238, 242]} times={[0, 0.5, 0.9, 1]}
+        opKeys={[0, 1, 1, 0]} delay={1.2} dur={0.9} flashX={57} flashY={216} flashDelay={1.5} />
+      {/* jump 2: the b-row query dot hops backward cell by cell to the far end */}
+      <QueryFlight color={AMBER} xs={[340, 316, 292, 292, 292]} ys={[296, 274, 254, 248, 244]} times={[0, 0.3, 0.62, 0.88, 1]}
+        opKeys={[0, 1, 1, 1, 0]} delay={1.9} dur={1.2} flashX={249} flashY={216} flashDelay={2.5} />
       <MCard>
         {/* D15-line: the card code echoes retire — the panel IS the reads
             now (a 2-row echo island would re-trip the census active rule);
@@ -191,43 +184,43 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
             <tspan fill={VIOLET}>last</tspan><tspan fill={INK2}> = </tspan><tspan fill={VIOLET}>fruits</tspan><tspan fill={AMBER}>.pop()</tspan>
           </text>,
         ]} />
-      <PyVarsTable x={16} y={178} w={358} rowH={24} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={16} y={182} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
         rows={[
           { name: "fruits", value: `\u2066[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]\u2069` },
           { name: "last", value: `\u2066${PY_LISTS_SCENE_T12}\u2069`, fresh: true },
         ]} />
-      {/* the leader drops from the append row onto the dock slot's top edge */}
-      <motion.path d="M 250 168 L 322 280" fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="5 4"
-        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.0, duration: 0.5, ease: "linear" }} />
-      {/* ONE shelf row, four slots — the shelf itself never moves */}
+      {/* ONE shelf row, four slots — the shelf itself never moves (the
+          full-width table takes the at-rest window; the shelf art rides
+          the fold below it — disclosed, the contract content gained the
+          pixels) */}
       <Fade delay={0.25}>
-        {FRUITS.map((it, i) => (<ShelfCell key={it} x={63 + i * 76} y={284} w={68} h={40} label={it} />))}
+        {FRUITS.map((it, i) => (<ShelfCell key={it} x={63 + i * 76} y={278} w={68} h={40} label={it} />))}
       </Fade>
       {/* len swaps: DISCRETE — the outgoing count reaches 0 before the next rises */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ delay: 0.25, duration: 1.4, times: [0, 0.15, 0.9, 1] }}>
-        <Lbl x={54} y={304} size={16} weight={700} fill={INK2} anchor="end">len 3</Lbl>
+        <Lbl x={54} y={272} size={16} weight={700} fill={INK2} anchor="end">len 3</Lbl>
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ delay: 1.75, duration: 1.15, times: [0, 0.09, 0.85, 1] }}>
-        <Lbl x={54} y={304} size={16} weight={800} fill={GREEN} anchor="end">len 4</Lbl>
+        <Lbl x={54} y={272} size={16} weight={800} fill={GREEN} anchor="end">len 4</Lbl>
       </motion.g>
-      <Pop x={54} y={304} delay={3.0}><Lbl x={54} y={304} size={16} weight={800} fill={AMBER} anchor="end">len 3</Lbl></Pop>
+      <Pop x={54} y={272} delay={3.0}><Lbl x={54} y={272} size={16} weight={800} fill={AMBER} anchor="end">len 3</Lbl></Pop>
       {/* the empty dock slot fades as the append cell slides in — and
           returns once the pop empties it again (the dock IS empty at
           rest; the leader then points at a visible slot, not at blank
           space — the 12:07 L21 note, both halves) */}
       <motion.g initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0, 0, 0.6] }}
         transition={{ duration: 4.3, times: [0, 0.35, 0.42, 0.9, 1] }}>
-        <rect x={291} y={284} width={68} height={40} rx={10} fill="none" stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 4" opacity={0.6} />
+        <rect x={291} y={278} width={68} height={40} rx={10} fill="none" stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 4" opacity={0.6} />
       </motion.g>
       {/* append: the new cell slides in and docks hot */}
       <motion.g initial={{ opacity: 0, x: 40 }} animate={{ opacity: [0, 1, 1, 0], x: [40, 0, 0, 0] }}
         transition={{ delay: 1.2, duration: 1.3, times: [0, 0.15, 0.8, 1] }}>
-        <ShelfCell x={291} y={284} w={68} h={40} label={PY_LISTS_SCENE_T12} hot />
+        <ShelfCell x={291} y={278} w={68} h={40} label={PY_LISTS_SCENE_T12} hot />
       </motion.g>
       {/* pop: the last cell lifts out and fades — the shelf stays put */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [0, 0, 14, 28], y: [0, 0, -30, -60] }}
         transition={{ delay: 2.55, duration: 1.3, times: [0, 0.08, 0.5, 1] }}>
-        <ShelfCell x={291} y={284} w={68} h={40} label={PY_LISTS_SCENE_T12} />
+        <ShelfCell x={291} y={278} w={68} h={40} label={PY_LISTS_SCENE_T12} />
       </motion.g>
       <MCard><MNote title={L.inPlace} text={L.originalStays} /></MCard>
     </motion.g>

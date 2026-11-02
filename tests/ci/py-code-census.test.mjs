@@ -324,8 +324,16 @@ let skipped = false;
 const rows = []; // { id, w, lang, step, rule, detail }
 const shotPaths = [];
 
-const pyConcepts = GENERATED_CONCEPTS.filter((c) => c.course === "python");
-ok("the manifest carries the 15 py concepts", pyConcepts.length === 15);
+/* PY_CODE_CENSUS_ONLY (comma-separated concept ids) narrows a LOCAL run
+   to one concept per call — the §2 shard rule (the 600 s tool cap cannot
+   fit a full 15-concept sweep; one shard per call, each shard's rows.json
+   + shots saved to docs/evidence as it lands). Dev convenience only: CI
+   never sets it — the wired gate always sweeps every concept. */
+const ONLY = (process.env.PY_CODE_CENSUS_ONLY || "").split(",").map((s) => s.trim()).filter(Boolean);
+const pyConcepts = GENERATED_CONCEPTS.filter((c) => c.course === "python" && (ONLY.length === 0 || ONLY.includes(c.id)));
+const pyConceptsAll = GENERATED_CONCEPTS.filter((c) => c.course === "python");
+ok(ONLY.length ? `census shard: ${ONLY.join(",")} (${pyConcepts.length} of ${pyConceptsAll.length} py concepts)` : "the manifest carries the 15 py concepts",
+  ONLY.length ? pyConcepts.length === ONLY.length : pyConcepts.length === 15);
 for (const id of Object.keys(CONTENT))
   ok(`${id}: content steps are 5×ar + 5×en`, CONTENT[id].steps.ar.length === 5 && CONTENT[id].steps.en.length === 5);
 

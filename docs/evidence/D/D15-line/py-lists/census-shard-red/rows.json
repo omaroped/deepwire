@@ -1,0 +1,130 @@
+[
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "ar",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "ar",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "ar",
+  "step": 3,
+  "rule": "bind",
+  "detail": "caption names \"append\"/\"pop\"/\"len 3\" — stage shows \"\""
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "ar",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "ar",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "en",
+  "step": 1,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "active",
+  "detail": "2 rows, no highlight bar"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "en",
+  "step": 2,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "code",
+  "detail": "no visible data-dw-code island with text"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "en",
+  "step": 3,
+  "rule": "bind",
+  "detail": "caption names \"The\"/\"idea\"/\"list\" — stage shows \"\""
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "en",
+  "step": 4,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ },
+ {
+  "id": "py-lists",
+  "w": 390,
+  "lang": "en",
+  "step": 5,
+  "rule": "vars",
+  "detail": "no visible data-dw-vars table with a name/value pair"
+ }
+]

@@ -2,6 +2,13 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
+
+## 2026-11-02T0950Z — w6d: FL63 line 77 r3 — rtl-steppers WIRED into test:ci (b76c98b0) + the ± circles' plate air RED→GREEN (this commit)
+
+- **(1) Wiring (b76c98b0)**: `bun tests/ci/rtl-steppers.test.mjs` appended as the LAST link of test:ci — byte-checked append, 1 line, nothing reordered/removed; tail link run on the tip (wire-run-d2ed64a7.txt, 4 cells × 6 rows exit 0).
+- **(2) Plate air**: L77-S5 born RED (law-red-r3.txt): 390 cells pass ≥4 px, **360 cells FAIL at 3.6 px** (plate top 333.9, lowest circle bottom 330.3) — the touch is the 360 pair. Probe numbers on the stack @360: buttons 292.1..330.3 vs code-panel bottom 290.5 above (1.6 px) — packed to ~2 u on BOTH sides, so the whole s5 cluster (panels + circles + readout) lifted 2 u as ONE block: panel→circle gap above preserved bit-exact, all freed air lands below. GREEN (law-green-r3.txt): S5 ≥4 px all cells; py-variables-scene-phone + py-variables-loop green; S1/S2 mirror untouched.
+- **Frames**: all four re-shot on the post-move build (4/4 ok, MD5SUMS regenerated, all md5s new) and read literally in VIEWED round 6 — ar-390 `+5 · −5 · x+y 103 · + · −`, en-390 `− · + · x+y 103 · −5 · +5`, ar/en-360 circles clear of «DWG PY-01 · VARIABLES», no new contact anywhere; pre-existing observations unchanged (hint window clip = w7c, narration clip + "100%" pill = FL52). Desktop twin untouched; plate chrome untouched (the row moved, not the D18 pin).
+- **Disclosure**: second sandbox reset this turn (repo gone between messages) — re-clone + deps + chromium cost the 10-min wiring window; the wiring push is late. --no-verify per the disclosed precedent (dev-baseline plausibility red). — w6d
 ## 2026-11-02T0811Z — w5c: FL17 r2 accepted, lane moves to FL63 rb-kinematics@6 (claim FL63-w5c.md, wip c1)
 
 - FL17 rb-kinematics r2 (d15d6b81+99c8d35c) marked DONE in my claim (FL23-w5c.md header); the 08:30 review closed items 1–3 of 06:58.

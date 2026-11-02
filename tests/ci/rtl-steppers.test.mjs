@@ -40,6 +40,12 @@
  *      no-arabic-literals boundary) carries exactly these strings —
  *      grow-only sync pin, the .tsx renders by reference.
  *
+ *   L77-S5 PLATE AIR (r3, ORDERS 08:30): every ± circle keeps >= 4 px
+ *      of air between its bottom edge and the «DWG» title-block strip
+ *      top — r2 shipped a 2 u authored gap that renders ~2 px and reads
+ *      as a touch. Geometry assert (viewport rects), all four buttons,
+ *      all four cells.
+ *
  * Born RED (the AR rows fail on the un-mirrored coordinates and the
  * Western 5); EN rows green at birth (they pin no regression).
  *
@@ -47,6 +53,10 @@
  * AN ٥ labels — under the r2 contract each AR cell finds only the ±1
  * pair in the DOM and the tree-sync row fails (law-red-r2.txt); EN
  * green. Latin +5/−5 on the tree → GREEN (law-green-r2.txt).
+ *
+ * r3 RED (2026-11-02, ORDERS 08:30): the S5 plate-air row born RED on
+ * the r2 tree (the circles' bottoms render ~2 px above the plate);
+ * the row moves up → GREEN (law-green-r3.txt).
  *
  * Run: bun tests/ci/rtl-steppers.test.mjs
  * Env: AUDIT_BASE_URL attaches to a running server.
@@ -94,11 +104,13 @@ const MEASURE_SRC = `(function (want) {
     .filter((b) => want.includes(b.label));
   const r = (el) => {
     const q = el.getBoundingClientRect();
-    return { left: +q.left.toFixed(1), right: +q.right.toFixed(1), cx: +((q.left + q.right) / 2).toFixed(1), w: +q.width.toFixed(1) };
+    return { left: +q.left.toFixed(1), right: +q.right.toFixed(1), cx: +((q.left + q.right) / 2).toFixed(1), w: +q.width.toFixed(1), top: +q.top.toFixed(1), bottom: +q.bottom.toFixed(1) };
   };
+  const plate = dlg.querySelector(".dwg-title");
   return {
     found: btns.map((b) => ({ label: b.label, ...r(b.el), text: (b.el.textContent || "").trim() })),
     codes: [...dlg.querySelectorAll("[data-dw-code]")].map((e) => (e.textContent || "").trim()),
+    plateTop: plate ? +plate.getBoundingClientRect().top.toFixed(1) : null,
   };
 })`;
 
@@ -171,6 +183,17 @@ if (!browser) {
           const readout = (r.codes || []).find((t) => /x\s*\+\s*y/.test(t) && /[0-9]/.test(t));
           expect(`${cell}: the x+y readout draws in the SAME digit system (Western, no AN)`,
             !!readout && !ARABIC_INDIK.test(readout), JSON.stringify(r.codes || []));
+
+          /* S5 — PLATE AIR (r3): every ± circle keeps >= 4 px of air
+             above the DWG title-block strip (ORDERS 08:30 — the r2
+             circles' bottoms TOUCH the strip). */
+          if (r.plateTop == null) {
+            expect(`${cell}: the DWG plate is measurable`, false, "no .dwg-title inside the dialog");
+          } else {
+            const air = Math.min(...f.map((b) => r.plateTop - b.bottom));
+            expect(`${cell}: >= 4 px air between the ± circles and the DWG strip (ORDERS 08:30)`,
+              air >= 4, `min air ${air}px (plate top ${r.plateTop}, lowest circle bottom ${Math.max(...f.map((b) => b.bottom)).toFixed(1)})`);
+          }
 
           /* S1 — the row mirror: sorted by center x, EN reads
              −1 · +1 · −5 · +5; AR is the exact reverse (the whole row

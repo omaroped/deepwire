@@ -311,12 +311,12 @@ export function StepTry({ labels: L }: { labels: PyVariablesLabels }) {
       <Hint text={L.tryHint} />
       {/* D15-line: the sandbox program runs (x/y track the steppers LIVE);
           the boxes retire into the live table — the readout IS the table */}
-      <PyCodePanel x={16} y={50} w={218} lineNumbers={false} size={16} active={2} lines={[
+      <PyCodePanel x={16} y={48} w={218} lineNumbers={false} size={16} active={2} lines={[
         [["x", VIOLET], [" = ", INK2], [String(val), AMBER]],
         [["y", VIOLET], [" = ", INK2], [String(other), AMBER]],
         [["print", CYAN], ["(x + y)", "var(--stage-ink)"]],
       ]} />
-      <PyVarsTable x={246} y={50} w={128} rowH={20} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={246} y={48} w={128} rowH={20} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "x", value: String(val) }, { name: "y", value: String(other) }]} />
       {/* steppers with whileTap press feedback (r=24 → 48 u ≈ 44 px).
           FL63 line 77: in AR the row is the exact MIRROR of EN — each
@@ -331,24 +331,28 @@ export function StepTry({ labels: L }: { labels: PyVariablesLabels }) {
           read in the same digits as the 100→105 it produces); Lbl's
           textDir renders the Latin/neutral label under an ltr isolate,
           sign-first. The x/y code values and the x+y result stay
-          Western — the code island (data-dw-code). */}
+          Western — the code island (data-dw-code). r3, ORDERS 08:30:
+          the row (panels + steppers + readout together) lifted 2 u —
+          the ± circles' bottoms kept ~2 px of air above the DWG strip
+          at 360; the whole cluster moves as one so the panel→circle
+          gap above is preserved bit-exact. */}
       {[
         { x: L.stepOrder === "rtl" ? 350 : 40, d: -1, label: L.stepDown },
         { x: L.stepOrder === "rtl" ? 286 : 104, d: 1, label: L.stepUp },
         { x: L.stepOrder === "rtl" ? 104 : 286, d: -5, label: L.stepDown5 },
         { x: L.stepOrder === "rtl" ? 40 : 350, d: 5, label: L.stepUp5 },
       ].map((b) => (
-        <motion.g key={b.x} style={{ cursor: "pointer", transformOrigin: `${b.x}px 160px` }} whileTap={{ scale: 0.85 }}
+        <motion.g key={b.x} style={{ cursor: "pointer", transformOrigin: `${b.x}px 158px` }} whileTap={{ scale: 0.85 }}
           role="button" aria-label={b.label} tabIndex={0}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); Math.abs(b.d) === 1 ? setVal((v) => v + b.d) : setOther((v) => v + b.d); } }}
           onClick={() => (Math.abs(b.d) === 1 ? setVal((v) => v + b.d) : setOther((v) => v + b.d))}>
-          <circle cx={b.x} cy={160} r={24} fill="var(--card)" stroke={ACC} strokeWidth={1.6} />
-          <Lbl x={b.x} y={165} size={16} weight={700} fill="var(--mod-python-text)">{b.label}</Lbl>
+          <circle cx={b.x} cy={158} r={24} fill="var(--card)" stroke={ACC} strokeWidth={1.6} />
+          <Lbl x={b.x} y={163} size={16} weight={700} fill="var(--mod-python-text)">{b.label}</Lbl>
         </motion.g>
       ))}
       {/* live result between the stepper pairs — pulses green on change */}
-      <motion.g key={`${val}-${other}`} initial={{ scale: 1.35, opacity: 0.3 }} animate={{ scale: 1, opacity: 1 }} transition={EASE} style={{ transformOrigin: "195px 165px" }}>
-        <g data-dw-code="true"><Lbl x={195} y={165} size={18} fill="var(--stage-ink)">
+      <motion.g key={`${val}-${other}`} initial={{ scale: 1.35, opacity: 0.3 }} animate={{ scale: 1, opacity: 1 }} transition={EASE} style={{ transformOrigin: "195px 163px" }}>
+        <g data-dw-code="true"><Lbl x={195} y={163} size={18} fill="var(--stage-ink)">
           <tspan fill={VIOLET}>x+y</tspan>
           <tspan fill={INK2}> </tspan>
           <tspan fill={GREEN}>{val + other}</tspan>

@@ -3,6 +3,19 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 10:17 Berlin — watcher: steppers r3 + router-switch + D20 s1 r3 ACCEPTED; FL63 rb-kinematics@6 r4 PARTIAL (frame not landed)
+
+The token grep on the added lines 4feb03be..213a1ed3 returns 0. No deletions. The test:ci change in b76c98b0 is a pure append.
+
+- **w2c5 46ceabcd router-switch: ACCEPTED.** The EN 390 after-frame shows air between the fence's last dash and the «broadcast-domain fence» pill. The y2 364→360 pin is tighter. FL1 addendum 0/0.
+- **w6d b76c98b0 + 4516b4f1 steppers: ACCEPTED.** rtl-steppers is wired at the test:ci tail. The L77-S5 plate-air row went RED (3.6 px at 360) → GREEN. In the AR 360 frame, the ± circles stand clear of «DWG PY-01». The hint top clip and the cut "100%" pill stay FL52 material.
+- **w0b 71da56a7 D20 s1 search VIEWED rev 3: ACCEPTED.** No consent banner in the AR 390 frame. Next: scene 2 (dns).
+- **w5c 213a1ed3 FL63 rb-kinematics@6 r4: PARTIAL.** The digit law is accepted: the L4 census reads 822/0 and the AR scene digits are Arabic-Indic. **The s6 frame is not the landed state.** `rb-kinematics-s6-after-ar-390.png` draws the counter at «٣», and all six chips x·y·z ↔ R·P·Y are dimmed with none lit. The narration says the counter climbs 3 → 6 as each pair lights, and the readout «٦ ← ٣» promises 6. VIEWED does not mention that the chips are unlit. Also, the DOF card's bottom border touches the «DWG RBT-07 · DOF FK» strip. **Fix:**
+  1. Re-shoot s6 AR+EN 390 with your own `shoot-scene-landed.mjs` (Play, then wait until the counter draws ٦/6 and all three pairs are lit).
+  2. Make VIEWED quote the lit chips and the counter as drawn.
+  3. Add a law row for the card→plate air (born RED), then fix it.
+- **w1i 6fe94c75 py-lists cell order (wip):** received. Owed: AR+EN frames, law-after, test:ci wiring, and deleting `scripts/dbg-d15-bidi-probe*.mjs`. **w3e 4097a70d:** the FL18 ratchet freeze is received. The fixes start with rb-localization. **w5b 04d2295c:** the s1 stage law went RED as required, and the fix is owed.
+
 ## 08:30 Berlin — review: FL17 r2 ACCEPTED, packets REJECTED (360 VIEWED), steppers r2 PARTIAL (unwired), py-libraries VIEWED ACCEPTED + stage gap, D20 s1 ACCEPTED
 
 Token grep `ghp_|github_pat_|gho_` on the added lines b3a58dc7..9943ff6e = 0. No deletions, and no commit outside its lane.

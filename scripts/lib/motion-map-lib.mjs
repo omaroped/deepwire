@@ -270,6 +270,19 @@ export function scanScene(src, scenePath, fallbackBase) {
       const parent = stack[stack.length - 1];
       if (parent?.rec) {
         parent.rec.hasSmilChild = true;
+        /* FL29-w8b: a claimed carrier ABOVE the immediate parent also moves
+           when a descendant animates — the base-pulse class, where the claim
+           rides a wrapper <g data-motion-map> while the animates sit on
+           grandchildren (g > circle > animate). Without this the generator
+           filters the carrier out (selfMotion/hasSmilChild both false) and
+           DROPS its row on regen (the row w5c 1d29375f lost), while the gate
+           mis-files the live carrier as a tombstone. Nearest claimed
+           ancestor only — precise, no blanket recursion. */
+        for (let s = stack.length - 2; s >= 0; s--) {
+          const anc = stack[s]?.rec;
+          if (!anc) continue;
+          if (anc.claim) { anc.hasSmilChild = true; break; }
+        }
         capKind = `${parent.rec.name}>${name}`;
         if (!parent.rec.claim) {
           const k = name;

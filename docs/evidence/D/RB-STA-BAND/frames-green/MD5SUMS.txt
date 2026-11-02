@@ -1,0 +1,8 @@
+50b62d725b1ca1c417a7e8d64c5591f6  frames-green/rbsta-ar-360-s1-after.png
+bb3e3a453a00934c627cd1333321fa96  frames-green/rbsta-ar-360-s3-after.png
+3accd7665b646bada0889c8f5236f28f  frames-green/rbsta-ar-390-s1-after.png
+309231075d9b77de516a05525142637a  frames-green/rbsta-ar-390-s3-after.png
+25f1897cd494f9a21dd03a4faec48dde  frames-green/rbsta-en-360-s1-after.png
+173b5dec5904b8e173e4ff3d2d06743a  frames-green/rbsta-en-360-s3-after.png
+ae811b964603c5e1de9f2c7759b6608a  frames-green/rbsta-en-390-s1-after.png
+5bf5e640885a62f856eb47c1beb5b295  frames-green/rbsta-en-390-s3-after.png

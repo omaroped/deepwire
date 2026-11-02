@@ -1,0 +1,8 @@
+938f09c62a612e3d7aee920f17575d97  frames-red/rbsta-ar-360-s1-before.png
+dc4309019cc5acf465ac1541c1b4a46d  frames-red/rbsta-ar-360-s3-before.png
+f86cc16e717fdc63b1577a0e4396f830  frames-red/rbsta-ar-390-s1-before.png
+9ed223666a25fc249bb2a5d5daa50392  frames-red/rbsta-ar-390-s3-before.png
+98fa2f6a3c4460f93e39341c8fd4f6a9  frames-red/rbsta-en-360-s1-before.png
+76ef5c12682548f62b2d276bb5287934  frames-red/rbsta-en-360-s3-before.png
+731913491a03044c43e0d6fdd53ef3e8  frames-red/rbsta-en-390-s1-before.png
+a8742962dae0d27fc98e6e7fc9435c4b  frames-red/rbsta-en-390-s3-before.png

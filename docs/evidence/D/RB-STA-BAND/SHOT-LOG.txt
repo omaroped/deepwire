@@ -1,0 +1,7 @@
+# RB-STA-BAND shot log — w2c5
+state before = fix files checked out at born-red 3ea18fad, dev server 4311 serving it
+state after  = HEAD afc0641b
+rows: rb-see-think-act s1+s3 × {en,ar} × {390x844, 360x740}, dsf 2, fonts.ready + 2.4 s settle
+frames-red:  rbsta-<loc>-<vw>-s<step>-before.png  (8)  MD5SUMS.txt
+frames-green: rbsta-<loc>-<vw>-s<step>-after.png   (8)  MD5SUMS.txt
+md5 uniqueness verified per dir (no duplicate shots, no 404 pages)

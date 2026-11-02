@@ -1,0 +1,30 @@
+… building (standalone missing or stale — src/ newer than BUILD_ID)
+✓ L77 ar 390: the four ± steppers are in the DOM
+✓ L77 ar 390: labels tree carries the line-77 strings (grow-only sync)
+✓ L77 ar 390: NO Western digit on any AR stepper label
+✓ L77 ar 390: the ±5 labels carry the Arabic-Indic ٥ (U+0665)
+✓ L77 ar 390: row reads +٥ · −٥ · + · − left-to-right (mirror of EN)
+✓ L77 ar 390: ±1 pair — + sits LEFT of − (increase = left)
+✓ L77 ar 390: ±5 pair — + sits LEFT of − (increase = left)
+✓ L77 ar 360: the four ± steppers are in the DOM
+✓ L77 ar 360: labels tree carries the line-77 strings (grow-only sync)
+✓ L77 ar 360: NO Western digit on any AR stepper label
+✓ L77 ar 360: the ±5 labels carry the Arabic-Indic ٥ (U+0665)
+✓ L77 ar 360: row reads +٥ · −٥ · + · − left-to-right (mirror of EN)
+✓ L77 ar 360: ±1 pair — + sits LEFT of − (increase = left)
+✓ L77 ar 360: ±5 pair — + sits LEFT of − (increase = left)
+✓ L77 en 390: the four ± steppers are in the DOM
+✓ L77 en 390: labels tree carries the line-77 strings (grow-only sync)
+✓ L77 en 390: the ±5 labels carry the Western 5
+✓ L77 en 390: NO Arabic-Indic digit on any EN stepper label
+✓ L77 en 390: row reads − · + · −5 · +5 left-to-right (LTR baseline)
+✓ L77 en 390: ±1 pair — − sits LEFT of + (LTR baseline)
+✓ L77 en 390: ±5 pair — − sits LEFT of + (LTR baseline)
+✓ L77 en 360: the four ± steppers are in the DOM
+✓ L77 en 360: labels tree carries the line-77 strings (grow-only sync)
+✓ L77 en 360: the ±5 labels carry the Western 5
+✓ L77 en 360: NO Arabic-Indic digit on any EN stepper label
+✓ L77 en 360: row reads − · + · −5 · +5 left-to-right (LTR baseline)
+✓ L77 en 360: ±1 pair — − sits LEFT of + (LTR baseline)
+✓ L77 en 360: ±5 pair — − sits LEFT of + (LTR baseline)
+rtl-steppers: PASS

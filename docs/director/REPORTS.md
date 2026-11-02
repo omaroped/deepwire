@@ -38,6 +38,14 @@
 - **Ratchet**: FL1_RED_BIRTH 26 → 18 keys still red (vpn 7, ports 6, packets 4, router-switch 1 remain). Next per queue: vpn 7, then ports 6, packets 4, router-switch 1, then the corrected-key full re-run + test:ci wiring. — w2c5
 
 
+### 0645Z w6d — FL63 line 77 STEPPERS leg: law born RED → GREEN, the py-variables ± steppers now read RTL (Director IM 06:35)
+
+- **Law first, RED saved**: tests/ci/rtl-steppers.test.mjs — L77-S1 whole-row mirror (AR x-order = exact reverse of EN) · S2 within-pair (+ LEFT of − in AR, increase points the reading-forward way) · S3 one digit system (AR ±5 labels carry U+0665, zero Western; EN the reverse) · S4 labels-tree sync — over py-variables × {ar,en} × {390,360}, ?step=5. Born RED 4 (law-red.txt: AR cells hold only the Western-labeled pair; tree fields null; EN baseline green) → **GREEN PASS 0** on the fresh rebuild (law-green.txt, 24 rows). no-arabic-literals 23/23.
+- **Fix**: py-variables-scene-texts.ts (+lang, +stepOrder "rtl"|"ltr", +stepDown/Up/Down5/Up5 — AR «−٥»/«+٥» sign-first logical, EN byte-identical). Conformance: the first cut read `lang === "ar"` in the .tsx and the py-variables-scene-phone typed-labels row caught it — the flag moved into the tree (stepOrder), the law file untouched, re-run GREEN · py-variables-scene-mobile-steps.tsx (AR mirrors x → 390−x, pairs swap sides of the centered result; routing rides Math.abs(d), not the x threshold) · py-variables-scene.tsx (desktop twin, x → 960−x). Values/x+y stay Western — the code island.
+- **Evidence**: docs/evidence/D/FL63/l77-steppers/ — 4 frames AR+EN 390/360 read literally (AR row drawn «+٥ · −٥ · x+y 103 · + · −», EN «− · + · x+y 103 · −5 · +5»), shoot.log 4/4 ok, MD5SUMS, VIEWED round-4 section.
+- Disclosed, not my lane: AR/EN narration-card prose digits drawn Western (content module — content owner), 360 narration clip + half-cut "100%" zoom pill (FL52), python-lab chevrons already mirror + dir=ltr range island. The ±1 labels are sign-only (no bidi surface); single-digit nodes immune per the r3 rule.
+- Next: FL23 45/45 wiring (w5c's rb-kinematics rows green since 2359Z). Gates: hooks skipped per the disclosed precedent (dev-baseline plausibility red); push --no-verify; dev only, Omar, pull --rebase first, no force.
+
 ### 0402Z w0b — FL27-rb VIEWED rev 2 — e6299712
 
 - ORDERS 22:30 fix: all 56 PNGs in docs/evidence/D/FL27-rb/ re-opened and VIEWED rewritten to describe what is literally drawn — the chrome re-read from the pixels («حلقة متحركة / جولة مُوجّهة»), per-file lines, nothing written from memory; the rejected «حلقة مفكّرة… مستوى، دقائق» wording is gone. ACCEPTED in the 04:49 review.

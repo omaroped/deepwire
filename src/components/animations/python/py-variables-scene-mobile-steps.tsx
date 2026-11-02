@@ -318,17 +318,26 @@ export function StepTry({ labels: L }: { labels: PyVariablesLabels }) {
       ]} />
       <PyVarsTable x={246} y={50} w={128} rowH={20} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "x", value: String(val) }, { name: "y", value: String(other) }]} />
-      {/* steppers with whileTap press feedback (r=24 → 48 u ≈ 44 px) */}
+      {/* steppers with whileTap press feedback (r=24 → 48 u ≈ 44 px).
+          FL63 line 77: in AR the row is the exact MIRROR of EN — each
+          pair swaps sides of the centered result (x → 390 − x) and +
+          sits LEFT of − (increase points the reading-forward way, the
+          PlayerBar/progress convention); labels and the stepMirror
+          flag ride the texts tree (no-arabic-literals, and the phone
+          law keeps lang literals out of the .tsx), ±5 carries the
+          Arabic-Indic ٥ in AR. The x/y code values and the x+y result
+          stay Western — the code island (data-dw-code), one token one
+          digit system. */}
       {[
-        { x: 40, d: -1, label: "−" },
-        { x: 104, d: 1, label: "+" },
-        { x: 286, d: -5, label: "−5" },
-        { x: 350, d: 5, label: "+5" },
+        { x: L.stepOrder === "rtl" ? 350 : 40, d: -1, label: L.stepDown },
+        { x: L.stepOrder === "rtl" ? 286 : 104, d: 1, label: L.stepUp },
+        { x: L.stepOrder === "rtl" ? 104 : 286, d: -5, label: L.stepDown5 },
+        { x: L.stepOrder === "rtl" ? 40 : 350, d: 5, label: L.stepUp5 },
       ].map((b) => (
         <motion.g key={b.x} style={{ cursor: "pointer", transformOrigin: `${b.x}px 160px` }} whileTap={{ scale: 0.85 }}
           role="button" aria-label={b.label} tabIndex={0}
-          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.x < 195 ? setVal((v) => v + b.d) : setOther((v) => v + b.d); } }}
-          onClick={() => (b.x < 195 ? setVal((v) => v + b.d) : setOther((v) => v + b.d))}>
+          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); Math.abs(b.d) === 1 ? setVal((v) => v + b.d) : setOther((v) => v + b.d); } }}
+          onClick={() => (Math.abs(b.d) === 1 ? setVal((v) => v + b.d) : setOther((v) => v + b.d))}>
           <circle cx={b.x} cy={160} r={24} fill="var(--card)" stroke={ACC} strokeWidth={1.6} />
           <Lbl x={b.x} y={165} size={16} weight={700} fill="var(--mod-python-text)">{b.label}</Lbl>
         </motion.g>

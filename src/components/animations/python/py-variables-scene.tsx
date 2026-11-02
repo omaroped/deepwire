@@ -311,17 +311,22 @@ function StepTry({ labels: L }: { labels: PyVariablesLabels }) {
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.tryHint}</Lbl>
       <NamedBox x={300} y={250} name="x" value={String(val)} />
       <NamedBox x={660} y={250} name="y" value={String(other)} />
-      {/* stepper buttons with whileTap press feedback */}
+      {/* stepper buttons with whileTap press feedback. FL63 line 77:
+          in AR the row is the exact MIRROR of EN — each pair swaps sides
+          of the centered console (x → 960 − x) and + sits LEFT of −
+          (increase points the reading-forward way); labels ride the texts
+          tree, ±5 carries the Arabic-Indic ٥ in AR. The code panel and
+          console stay Western — the code island, one token one system. */}
       {[
-        { x: 220, d: -1, label: "−" },
-        { x: 380, d: +1, label: "+" },
-        { x: 580, d: -5, label: "−5" },
-        { x: 740, d: +5, label: "+5" },
+        { x: L.stepOrder === "rtl" ? 740 : 220, d: -1, label: L.stepDown },
+        { x: L.stepOrder === "rtl" ? 580 : 380, d: 1, label: L.stepUp },
+        { x: L.stepOrder === "rtl" ? 380 : 580, d: -5, label: L.stepDown5 },
+        { x: L.stepOrder === "rtl" ? 220 : 740, d: 5, label: L.stepUp5 },
       ].map((b) => (
         <motion.g key={b.x} style={{ cursor: "pointer", transformOrigin: `${b.x}px 250px` }} whileTap={{ scale: 0.85 }}
           role="button" aria-label={b.label} tabIndex={0}
-          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.x < 480 ? setVal((v) => v + b.d) : setOther((v) => v + b.d); } }}
-          onClick={() => (b.x < 480 ? setVal((v) => v + b.d) : setOther((v) => v + b.d))}>
+          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); Math.abs(b.d) === 1 ? setVal((v) => v + b.d) : setOther((v) => v + b.d); } }}
+          onClick={() => (Math.abs(b.d) === 1 ? setVal((v) => v + b.d) : setOther((v) => v + b.d))}>
           <circle cx={b.x} cy={250} r={17} fill="var(--card)" stroke={ACC} strokeWidth={1.6} />
           <Lbl x={b.x} y={251} size={15} weight={700} fill="var(--mod-python-text)">{b.label}</Lbl>
         </motion.g>

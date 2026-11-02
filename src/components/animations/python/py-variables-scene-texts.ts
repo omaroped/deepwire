@@ -4,6 +4,7 @@
 /* ---------- labels ---------- */
 
 export interface PyVariablesLabels {
+  lang: "ar" | "en";
   varsTitle: string;
   title: string;
   boxHint: string;
@@ -17,10 +18,22 @@ export interface PyVariablesLabels {
   bindHint: string;
   consoleLabel: string;
   tryHint: string;
+  /* FL63 line 77 steppers: the ± chrome labels ride the tree (the
+     no-arabic-literals boundary). AR carries the Arabic-Indic ٥ — one
+     digit system per language (R6); the ±1 labels are sign-only.
+     stepOrder = the reading direction of the stepper row: the phone
+     law keeps lang literals out of the .tsx files, so the RTL mirror
+     rides the typed tree by reference like every lang-dependent truth. */
+  stepDown: string;
+  stepUp: string;
+  stepDown5: string;
+  stepUp5: string;
+  stepOrder: "rtl" | "ltr";
 }
 
 export const PY_VARIABLES_SCENE_LABELS: Record<"ar" | "en", PyVariablesLabels> = {
   ar: {
+    lang: "ar",
     title: "المتغيرات",
     boxHint: "المتغير: صندوق يحمل اسمًا، وفيه قيمة",
     boxNote: "الاسم على الملصق",
@@ -34,8 +47,14 @@ export const PY_VARIABLES_SCENE_LABELS: Record<"ar" | "en", PyVariablesLabels> =
     consoleLabel: "المخرجات الحية",
     tryHint: "انقروا الأزرار لتغيير القيمتين وشاهدوا المجموع يتحدث فورًا",
     varsTitle: "المتغيرات",
+    stepDown: "−",
+    stepUp: "+",
+    stepDown5: "−٥",
+    stepUp5: "+٥",
+    stepOrder: "rtl",
   },
   en: {
+    lang: "en",
     title: "Variables",
     boxHint: "A variable: a box with a name, holding a value",
     boxNote: "The name on the tag",
@@ -49,6 +68,11 @@ export const PY_VARIABLES_SCENE_LABELS: Record<"ar" | "en", PyVariablesLabels> =
     consoleLabel: "Live output",
     tryHint: "Click the steppers to change both values and watch the sum update instantly",
     varsTitle: "variables",
+    stepDown: "−",
+    stepUp: "+",
+    stepDown5: "−5",
+    stepUp5: "+5",
+    stepOrder: "ltr",
   },
 };
 

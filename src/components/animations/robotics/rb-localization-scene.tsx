@@ -232,8 +232,15 @@ export function RbLocalizationScene({ step, stepT = 0, labels }: GuidedSceneProp
           left of the wall's x-start (190.6) and clear of every seeded
           cloud tick in all states (verified against buildGuidedRun +
           buildRepeatRun, both langs). Desktop branch only — the 390×680
-          mobile composition is untouched. */}
-      <Lbl x={100} y={64} size={20} weight={700}>{L.title}</Lbl>
+          mobile composition is untouched.
+          AR mirroring (Director 16:22): an AR page reads right-to-left —
+          the left-anchored title is not mirrored. AR renders the SAME y=64
+          band at x=880: right of the room's right wall (x-end 769.4, its
+          ticks hatch INWARD so the outside-right zone x>772 is bare), clear
+          of the top-right corner brackets (y<=40 vs title top ~53) and of
+          every step's right-column content (chips/notes start y>=120). The
+          ar-title-anchor law row (born RED at x=100, 5 rows) gates it. */}
+      <Lbl x={L.lang === "ar" ? 880 : 100} y={64} size={20} weight={700}>{L.title}</Lbl>
       <Lbl x={742} y={30} size={14} fill="var(--ink-2)">{hints[step] ?? L.s1Hint}</Lbl>
       {step === 0 ? <StepWhere labels={L} /> : null}
       {step === 1 ? <StepMove labels={L} stepT={stepT} /> : null}

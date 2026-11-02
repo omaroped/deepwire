@@ -2,28 +2,26 @@ FL18-desktop law-red — FINISH-LINE line 18 @ 1440 desktop (bbox ∩ polyline /
 scope: courses=robotics langs=en viewport=1440x900 (the desktop slice; 390/360 stay FL1's ratchet)
 probe: VERBATIM port of tests/ci/rb-label-crossing.test.mjs (w8's FL1-w8 law ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
 server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
-run: 2026-11-02T14:22:07.208Z — selftest 4/4 PASS; hungSkips=0 fontsCapped=0 shots=5 (/tmp/fl18-c2-shots-en)
-rows: 11 total · 11 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
+run: 2026-11-02T16:14:05.506Z — selftest 4/4 PASS; hungSkips=0 fontsCapped=0 shots=2 (/tmp/fl18-c3-green-en)
+rows: 10 total · 10 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
 
-RED robotics/rb-planning@1440:en:s1:label-crosses-line:Path Planning@648,205|line@720,195,0x13
-    «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
-RED robotics/rb-planning@1440:en:s1:label-crosses-line:A@398,681|line@403,290,633x403
-    «A» (398,681) crossed by a line sw=2.4 near (403,693)
-RED robotics/rb-planning@1440:en:s1:label-crosses-line:B@1031,278|line@403,290,633x403
-    «B» (1031,278) crossed by a line sw=2.4 near (1031,293)
-RED robotics/rb-planning@1440:en:s2:label-crosses-line:Path Planning@648,205|line@720,195,0x13
-    «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
-RED robotics/rb-planning@1440:en:s3:label-crosses-line:Path Planning@648,205|line@720,195,0x13
-    «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
-RED robotics/rb-planning@1440:en:s4:label-crosses-line:Path Planning@648,205|line@720,195,0x13
-    «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
-RED robotics/rb-planning@1440:en:s4:label-crosses-line:B@1031,278|polyline@403,290,633x403
-    «B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)
-RED robotics/rb-planning@1440:en:s4:label-crosses-line:A@398,681|line@406,693,8x0
-    «A» (398,681) crossed by a line sw=1.4 near (406,693)
-RED robotics/rb-planning@1440:en:s5:label-crosses-line:Path Planning@648,205|line@720,195,0x13
-    «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
-RED robotics/rb-planning@1440:en:s5:label-crosses-line:A@398,681|polyline@403,290,633x403
-    «A» (398,681) crossed by a polyline sw=2.4 near (403,693)
-RED robotics/rb-planning@1440:en:s5:label-crosses-line:B@1031,278|polyline@403,290,633x403
-    «B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:5.44 m@756,361|line@781,354,2x15
+    «5.44 m» (756,361) crossed by a line sw=1.4 near (781,369)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:5.26 m@761,632|line@784,640,12x9
+    «5.26 m» (761,632) crossed by a line sw=1.4 near (784,640)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13
+    «DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.4 near (351,753)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:2.95 m@468,565|line@471,582,14x3
+    «2.95 m» (468,565) crossed by a line sw=1.4 near (485,582)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:5.44 m@756,361|line@776,373,4x14
+    «5.44 m» (756,361) crossed by a line sw=1.4 near (778,382)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:1@434,679|line@440,525,172x165
+    «1» (434,679) crossed by a line sw=1.4 near (445,686)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:2@995,679|line@612,525,388x165
+    «2» (995,679) crossed by a line sw=1.4 near (997,689)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:3@995,281|line@612,292,388x233
+    «3» (995,281) crossed by a line sw=1.4 near (997,294)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:4@434,281|line@440,292,172x233
+    «4» (434,281) crossed by a line sw=1.4 near (444,297)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13
+    «DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.0 near (351,753)

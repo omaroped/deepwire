@@ -133,7 +133,7 @@ const restartServer = async () => {
 };
 
 /* ---------- in-page probe — VERBATIM from tests/ci/rb-label-crossing.test.mjs ---------- */
-function probe() {
+function probe(optsArg) {
   const SAMPLE_PX = 3;
   const MAX_SAMPLES = 700;
   const trim = (s) => (s.length > 28 ? s.slice(0, 27) + "…" : s);
@@ -255,6 +255,58 @@ function probe() {
           `«${trim(texts[i].str)}» (${ri(a.x)},${ri(a.y)}) ∩ «${trim(texts[j].str)}» (${ri(b.x)},${ri(b.y)}) by ${ox.toFixed(0)}×${oy.toFixed(0)} px`,
           `${trim(texts[i].str)}@${ri(a.x)},${ri(a.y)}|${trim(texts[j].str)}@${ri(b.x)},${ri(b.y)}`
         );
+      }
+    }
+  }
+
+  /* ---------- contract rows (Director 16:22) — born RED, gated, never frozen ----------
+     kind open-cell-gh: every open cell the scene DRAWS (an amber tint >= 30 px)
+     must carry its g/h pair beside it (the pair bbox intersects the cell rect
+     inflated by its own width — the margin-lane placement counts) AND the pair
+     must keep >= 4 px air from every badge ring near the cell (max-axis gap).
+     scope: opts.gh (rb-planning only — amber tints are that scene's open cells).
+     kind ar-title-anchor: the scene title of an AR page must be anchored in the
+     RIGHT half of the stage (RTL mirroring — the 16:22 rejection of the left-
+     anchored «تحديد الموقع»). scope: opts.arTitle (rb-localization ar only). */
+  const opts = optsArg || {};
+  if (opts.gh) {
+    const cells = [];
+    for (const rc of stage.querySelectorAll("rect")) {
+      if (!(rc.getAttribute("fill") || "").includes("--net-amber")) continue;
+      const r = vis(rc, 20);
+      if (r && r.width >= 30 && r.height >= 30) cells.push(r);
+    }
+    const rings = lines.filter((L) => L.tag === "circle");
+    for (const r of cells) {
+      const inf = { x: r.x - r.width, right: r.right + r.width, y: r.y - r.height, bottom: r.bottom + r.height };
+      const near = (b) => b.right >= inf.x && b.x <= inf.right && b.bottom >= inf.y && b.y <= inf.bottom;
+      const gs = texts.filter((T) => /^g\s/.test(T.str) && near(T.r));
+      const hs = texts.filter((T) => /^h\s/.test(T.str) && near(T.r));
+      if (!gs.length || !hs.length) {
+        push("open-cell-gh", `open cell (${ri(r.x)},${ri(r.y)}) ${ri(r.width)}x${ri(r.height)} drawn without its g/h pair beside it (g:${gs.length} h:${hs.length})`, `opencell@${ri(r.x)},${ri(r.y)}`);
+        continue;
+      }
+      for (const T of [...gs, ...hs]) {
+        for (const R of rings) {
+          if (!near(R.r)) continue;
+          const air = Math.max(R.r.x - T.r.right, T.r.x - R.r.right, R.r.y - T.r.bottom, T.r.y - R.r.bottom);
+          if (air < 4) {
+            push("open-cell-gh", `«${trim(T.str)}» (${ri(T.r.x)},${ri(T.r.y)}) sits ${air.toFixed(1)} px from a badge ring — the pair needs >= 4 px air`, `badgeair@${ri(T.r.x)},${ri(T.r.y)}`);
+          }
+        }
+      }
+    }
+  }
+  if (opts.arTitle) {
+    const st = stage.getBoundingClientRect();
+    const T = texts.find((T) => T.str === opts.arTitle);
+    if (!T) {
+      push("ar-title-anchor", `AR title «${opts.arTitle}» not found on the stage`, "ar-title@missing");
+    } else {
+      const mid = st.x + st.width / 2;
+      const cx = T.r.x + T.r.width / 2;
+      if (cx <= mid) {
+        push("ar-title-anchor", `AR title «${T.str}» centred at ${ri(cx)} — not anchored right of the stage mid ${ri(mid)} (RTL mirroring)`, `ar-title@${ri(cx)}`);
       }
     }
   }
@@ -426,7 +478,7 @@ if (!skipped) {
               if (fnt === "capped") fontsCapped++;
               if (fnt && fnt.__hung) { if (!(await recover(`fonts ${c.id} s${n}`))) passDead = true; continue; }
               await page.waitForTimeout(SETTLE_MS);
-              let m = await bounded(page.evaluate(probe), `probe ${c.id} s${n} ${lang}@1440`);
+              let m = await bounded(page.evaluate(probe, { gh: c.id === "rb-planning", arTitle: c.id === "rb-localization" && lang === "ar" ? "\u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0645\u0648\u0642\u0639" : "" }), `probe ${c.id} s${n} ${lang}@1440`);
               if (m && m.__hung) { if (!(await recover(`probe ${c.id} s${n}`))) passDead = true; continue; }
               if (!m) { rows.push({ course, id: c.id, vw: 1440, lang, step: n, kind: "probe-error", detail: "probe evaluate failed", sig: "err" }); continue; }
               if (m.findings.length === 1 && m.findings[0].kind === "stage-missing") {
@@ -435,7 +487,7 @@ if (!skipped) {
                 if (g2) {
                   await page.waitForSelector("svg", { timeout: 25000 }).catch(() => {});
                   await page.waitForTimeout(SETTLE_MS + 800);
-                  const m2 = await bounded(page.evaluate(probe), `probe(retry) ${c.id} s${n} ${lang}@1440`);
+                  const m2 = await bounded(page.evaluate(probe, { gh: c.id === "rb-planning", arTitle: c.id === "rb-localization" && lang === "ar" ? "\u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0645\u0648\u0642\u0639" : "" }), `probe(retry) ${c.id} s${n} ${lang}@1440`);
                   if (m2 && m2.__hung) { if (!(await recover(`probe(retry) ${c.id} s${n}`))) passDead = true; continue; }
                   if (m2) m = m2;
                 } else continue;
@@ -709,6 +761,12 @@ if (frozen.size > 0) {
   if (unknown.length || grown.length) console.log(`  shots dir (evidence): ${shotsDir}`);
 }
 
+/* ---------- contract rows (Director 16:22): born RED, must reach 0, never frozen ---------- */
+const CONTRACT_KINDS = new Set(["open-cell-gh", "ar-title-anchor"]);
+const contractRows = rows.filter((r) => CONTRACT_KINDS.has(r.kind));
+ok("FL18 desktop contracts: every drawn open cell carries its g/h pair (>= 4 px badge air) + the AR title anchors right", contractRows.length === 0);
+if (contractRows.length) for (const r of contractRows.slice(0, 12)) console.log(`  CONTRACT ${r.course}/${r.id} s${r.step} ${r.lang}@1440 [${r.kind}] ${r.detail}`);
+
 /* ---------- report + catalog output ---------- */
 const OUT_DIR = process.env.FL18_OUT || join(process.cwd(), "docs", "evidence", "FL18");
 mkdirSync(OUT_DIR, { recursive: true });
@@ -753,4 +811,4 @@ console.log(
     : "fl18-desktop-label-crossing: ✗ findings above — fix the desktop scenes by class, one class per commit, evidence per the claim"
 );
 if (skipped) console.log("fl18-desktop-label-crossing: ⊘ browser phase skipped, environment not code (same env-skip the other browser laws use)");
-process.exit(failures() > 0 || (!skipped && findingRows.length > 0) ? 1 : 0);
+process.exit(failures() > 0 || (!skipped && (findingRows.length > 0 || contractRows.length > 0)) ? 1 : 0);

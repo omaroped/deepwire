@@ -609,3 +609,13 @@ Captions: s4 "It never leaves the neighborhood" (AR «لا يغادر الحي»
 - ar@360 before/after: before — «الهاتف» box top grazed by the corridor (law row, sw=3.4 band); after — clear, drops visible, «المبدِّل» whole.
 - en@360 before/after: before — "phone" struck through by the green run + "switch" tail graze; after — both clear; table rows unchanged (no 360 class-B rows — the stack only crosses at 390).
 - Law re-run: mac-address 390 = 2 rows (BOTH class-B frozen keys — the table stack, next commit) + 360 EXIT 0; FL1 ratchet "no new sites / only shrank" ✓. FL1_RED_BIRTH 34 → 28 keys (6 retired).
+## Addendum s1–s4 (w2c5) — class 8 FIXED: mac-address s4 MAC-row stack — 2 rows → 0 (ONE class: rows 42 u apart under 51 u rendered boxes); MAC-ADDRESS COMPLETE 8/8
+
+Fix (MStepLocal table block + the lanBox label, one file): the two rows sat 42 u apart while a 38 u label's rendered box is ~51 u (baseline−30..+21, measured on the live stage) — they crossed by 9 u ≈ 3 px at 390 (law: 116×3 / 121×3). Re-pack under every mac-address-scene pin, no test edited: the lanBox label lifts 94 → 84 (its 7b disjointness rides the authored constant), the card grows upward 124..270 → 108..271 (bottom ≤ 271 keeps 7d's +6 u inflated box under the wires' 278 corridor; x/w stay 250/670 so 7d's regex pins are untouched), and the title/rows re-space to 139/192/245 — rendered-box gaps 2 u / 2 u, 12 u down to the wires. Copy untouched.
+
+Captions: s4 "It never leaves the neighborhood" (AR «لا يغادر الحي»); the stage truth: the switch table with REAL ports (phone → 2, laptop → 5).
+
+- ar@390 before/after: before (the class-7 "after" frames are this class's honest before — the table rows were untouched by class A) — «MAC الحاسوب ← منفذ 5» clips «MAC الهاتف ← منفذ 2» by ~3 px inside the card (law: 116×3); after — «الشبكة المحلية» above the card, «جدول المبدِّل» title, then each MAC row whole on its own line, ports «منفذ 2»/«منفذ 5» readable, card taller with clean margins, wire drops and label clearances from class 7 unchanged.
+- en@390 before/after: before — "laptop MAC → port 5" clips "phone MAC → port 2" (law: 121×3); after — "local network" above the card, "switch table" title, both rows separated, the green laptop row whole.
+- 360 completeness pair (ar+en after only): the stack never crossed at 360 (no frozen keys) — frames document the re-spaced card renders whole at 360 too; class A's wire drops hold in all four after-b frames.
+- Law re-run: mac-address 390 EXIT 0 (0 rows) + 360 EXIT 0 (0 rows); mac-address-scene PASS (all 7b/7c/7d pins green on the re-packed constants — 0 law edits) + mac-address-loop PASS; typecheck EXIT 0. FL1_RED_BIRTH 28 → 26 keys (ip-address 8, vpn 7, ports 6, packets 4, router-switch 1 remain).

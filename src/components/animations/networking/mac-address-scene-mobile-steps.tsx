@@ -256,7 +256,9 @@ export function MStepLocal({ labels: L }: { labels: MacLabels }) {
         <StageBg />
         {/* the LAN box: switch + table + the two members (text rows) */}
         <rect x={36} y={64} width={888} height={284} rx={18} fill="none" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="9 8" />
-        <Lbl x={60} y={94} size={38} fill="var(--ink-2)" anchor="start">
+        {/* FL1 s4 class B (w2c5): 94 → 84 so the card's raised top (108)
+            keeps the 7b disjointness the L10 reject guards. */}
+        <Lbl x={60} y={84} size={38} fill="var(--ink-2)" anchor="start">
           {L.lanBox}
         </Lbl>
         <Device x={120} y={168} kind="switch" color="var(--mod-networking)" scale={1.8} />
@@ -275,14 +277,23 @@ export function MStepLocal({ labels: L }: { labels: MacLabels }) {
               rows: title → row1 ≥ 48 u, row1 → row2 = 42 u (proven safe),
               card grown 126 → 146 (bottom 270 still clears the 280 wires and
               the 310 member rows). */}
-          <rect x={250} y={124} width={670} height={146} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-          <Lbl x={525} y={148} size={38} weight={700} fill="var(--ink)">
+          {/* FL1 s4 phone corpus (w2c5), class B — the MAC-row stack: the two
+              rows sat 42 u apart but a 38 u label's rendered box is ~51 u
+              (baseline−30..+21 measured on the live stage), so the rows
+              crossed by 9 u ≈ 3 px at 390 (law: 116x3 / 121x3). Re-pack under
+              every scene-law pin: the lanBox label lifts 94 → 84 (its 7b pin
+              rides the authored constant), the card grows upward 124..270 →
+              108..271 (bottom ≤ 271 keeps law 7d's +6 u inflated box under
+              the wires' 278 corridor), and the title/rows re-space to
+              139/192/245 — rendered-box gaps 2 u / 2 u, 12 u to the wires. */}
+          <rect x={250} y={108} width={670} height={163} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+          <Lbl x={525} y={139} size={38} weight={700} fill="var(--ink)">
             {L.switchTable}
           </Lbl>
-          <Lbl x={282} y={196} size={38} anchor="start" fill="var(--ink-2)">
+          <Lbl x={282} y={192} size={38} anchor="start" fill="var(--ink-2)">
             {L.tableRowPhone}
           </Lbl>
-          <Lbl x={282} y={238} size={38} anchor="start" fill={GREEN}>
+          <Lbl x={282} y={245} size={38} anchor="start" fill={GREEN}>
             {L.tableRowLaptop}
           </Lbl>
         </motion.g>

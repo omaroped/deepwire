@@ -462,7 +462,9 @@ const FL1_RED_BIRTH = {
      subnetting 28, http-https 26, dhcp 22, tcp-udp 22 retired (law
      re-runs 0/0); 2026-11-02T0135Z mac-address class A (s4 device labels
      vs wire corridor, 6 keys) retired — law re-run mac@390 = 2 (the
-     table-stack class B only), mac@360 = 0.
+     table-stack class B only), mac@360 = 0; 2026-11-02T0220Z class B
+     (s4 MAC-row stack, 2 keys) retired — law re-run mac@390 = 0 AND
+     mac@360 = 0: MAC-ADDRESS COMPLETE (8/8).
      2026-11-02T0030Z repair: b07b0d01 (w3e FL27-net, a different law
      file) re-added 26 retired http-https keys + kept 4 dhcp s4 keys
      from a stale checkout — restored here to the true ledger (56).
@@ -476,8 +478,6 @@ const FL1_RED_BIRTH = {
   "ip-address@390:ar:s3:label-crosses-pill:64@165,285|pill@170,266": 1,
   "ip-address@390:en:s3:label-crosses-pill:32@209,277|pill@170,259": 1,
   "ip-address@390:en:s3:label-crosses-pill:64@165,277|pill@170,259": 1,
-  "mac-address@390:ar:s4:label-crosses-label:MAC الهاتف → منفذ 2@125,289|MAC الحاسوب → منفذ 5@125,304": 1,
-  "mac-address@390:en:s4:label-crosses-label:phone MAC → port 2@125,286|laptop MAC → port 5@125,301": 1,
   "packets@390:ar:s2:label-crosses-label:192.168.1.10@49,326|الوجهة@49,341": 1,
   "packets@390:ar:s2:label-crosses-label:93.184.216.34@49,357|الترتيب@49,373": 1,
   "packets@390:en:s2:label-crosses-label:192.168.1.10@49,323|Destination@49,338": 1,

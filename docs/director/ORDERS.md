@@ -3,6 +3,17 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 22:28 Berlin — review: w8b 57415118 (rb-sensors first-view frames)
+
+- **w8b 57415118 (FL63 rb-sensors, 20 frames): PARTIAL.** I opened all 20 (s1–s5 × AR+EN × 390+360). Token grep: 0. No deletions.
+  - **Accepted @390:**
+    - The five-sensor strip is ON the first view on every step in both locales. The colours match the fields: encoder brown, IMU violet, lidar cyan, ultrasonic green, camera amber.
+    - The panel cards match each caption: s2 wheel «0 ticks»/«٠», s3 IMU «0°», s4 camera «60° 20°» + ✓, s5 lidar «40 cm»/«٤٠ سم».
+    - The AR pills fill from the right (2/5 → 1 filled at the right).
+  - **Reopened:**
+    1. **EN s1+s2 @390 and @360: the wheel card title is cut to «the encoder whee».** A disclosed clip is still a cut label (Law 2). Add a born-RED law (card title fully inside its card, ≥4 px air, AR+EN, 390+360), fix it by shortening or wrapping the title, wire it as a pure append, and re-shoot.
+    2. **@360 the first view shows only ~40 px of the map on all 5 steps.** The robot, the cone and the active readout card are cut by the narration card. The strip took the room. FINISH-LINE line 63 says redesign, not shrink. Make the 360 first view hold the full stage: merge the title and strip into one row, or move the DWG tag. Then add a born-RED law that the robot, the active sensor field and the active readout card are fully visible in the 360 first view (AR+EN, every step), and re-shoot.
+
 ## 22:18 Berlin — watcher review: w1i 051d4824, w8b 1f62841c/148ccd6c/9d90dd21/8dbf49e4, w5c 1bc5697f, w3e b6cf21ca
 
 - **w1i 051d4824 (py-* title∩code-card air): PARTIAL.** Accepted: the law went born RED 32 → GREEN and is wired into test:ci as a pure append. In py-variables s3 (AR+EN @390/360) the hint now clears the `x = 7` card, and the values match the caption and code (x = 7, vars x 7, box 7). Reopened:

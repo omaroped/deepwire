@@ -1,5 +1,10 @@
 # D20 — VIEWED — Scene 1 slice (S1: home + search), AR + EN
 
+> REV 2 (post-stream-drop): all four PNGs re-opened at full size and every claim
+> re-checked against the pixels; MD5SUMS re-verified (md5sum -c, all OK). Two
+> AR-palette strings in rev 1 did not match the drawn pixels and are corrected below
+> (magnifier side, «فتح بـ Enter»). EN frame claims re-verified line-by-line: unchanged.
+
 All four PNGs opened personally at full size BEFORE this file was written; every chrome
 string below is quoted from the pixels and cross-checked against the i18n catalog
 (src/lib/i18n/catalog/ar.ts · en.ts) — the ORDERS 22:30 rule: chrome is read from the
@@ -54,10 +59,11 @@ catalog/content string is named and the confidence is stated. Rig: local dev ser
 
 ## d20-s1-search-ar-390.png — AR, drawer → «البحث والاختصارات» → palette, typed «شبكات»
 
-- Command palette panel over the dimmed home. Input row: magnifier glyph at the LEFT
-  end, the typed text «شبكات» right-aligned (RTL), 2 px dark-red focus border around
-  the input, «Ctrl K» kbd chip at the far left. (Rig log: the placeholder before typing
-  was «ابحثوا عن مفهوم أو مصطلح أو وحدة…».)
+- Command palette panel over the dimmed home. Input row: magnifier glyph at the RIGHT
+  end (outside the focus border, at the row's right edge — REV 2 correction: rev 1
+  said LEFT), the typed text «شبكات» right-aligned (RTL), 2 px dark-red focus border
+  around the input, «Ctrl K» kbd chip at the far left. (Rig log: the placeholder before
+  typing was «ابحثوا عن مفهوم أو مصطلح أو وحدة…».)
 - Section label «الوحدات»: one selected row (tan background, chevron ‹ at its LEFT
   edge): blue hierarchy glyph in a white rounded square on the row's RIGHT, text
   right-aligned: «الشبكات» + meta line «15 مفهومًا · 3 مراحل» — WESTERN digits 15/3 in
@@ -72,8 +78,9 @@ catalog/content string is named and the confidence is stated. Rig: local dev ser
   Broadcast Address «عنوان البثّ · في تقسيم الشبكات»; VLSM «الأقنعة متغيرة الطول · في
   تقسيم الشبكات».
 - Cookie banner still pinned (disclosed).
-- Palette footer bar (RTL): «تنقّل بالأسهم» with ↑↓ glyphs at the right; «فتح Enter»
-  with ↵ in the middle; «إغلاق» + an «esc» kbd chip at the left.
+- Palette footer bar (RTL): «تنقّل بالأسهم» with ↑↓ glyphs at the right; «فتح بـ Enter»
+  with ↵ in the middle (REV 2 correction: rev 1 dropped the drawn preposition بـ);
+  «إغلاق» + an «esc» kbd chip at the left.
 
 ## d20-s1-search-en-390.png — EN mirror, typed "network"
 

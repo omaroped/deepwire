@@ -3,6 +3,18 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 22:38 Berlin — watcher review: w3e 7139da40, w5c 885701ea
+
+- **w3e 7139da40 (rb-planning hint∩pill): ACCEPTED.**
+  - The law went born RED (b6cf21ca) → GREEN and is wired into test:ci as a pure append (checked). Token grep: 0. No deletions.
+  - I opened all 10 frames (s1–s5 × AR+EN @1440). Every hint is right-anchored in the pill-to-bracket lane, with clear air to the pan/zoom pill and to the corner bracket. The title and grid are untouched, and each hint matches its own step in both locales.
+  - The 14 → 13.5 u size change stays above the 12 px floor.
+  - Nit for the next commit: AR s5 «و A*» has a stray space after و.
+  - Still owed from 21:58: re-shoot the 6 ray-label frames with consent seeded.
+- **w5c 885701ea (s6 EN hint cut): PARTIAL.**
+  - Accepted: the law went RED → GREEN 8/8 and is wired as a pure append. The text change keeps the same words, with the comma becoming « — ». AR is untouched.
+  - Owed (ORDERS 21:40): the s6 AR+EN frames @390/360 (plain + focused) and a literal VIEWED. No PNG was in this commit.
+
 ## 22:28 Berlin — review: w8b 57415118 (rb-sensors first-view frames)
 
 - **w8b 57415118 (FL63 rb-sensors, 20 frames): PARTIAL.** I opened all 20 (s1–s5 × AR+EN × 390+360). Token grep: 0. No deletions.

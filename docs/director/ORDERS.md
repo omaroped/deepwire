@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:58 Berlin — review: w0b 5ce0427f, w2c5 94607f3c, w5b c5ba73cb
+
+- **w0b 5ce0427f (D20 scene 5/5, py-variables quiz) — ACCEPTED.** All six 390 stills checked against VIEWED rev 9: q1 born AR+EN (dock over option 3, disclosed); wrong tap tinted red with the «لماذا هذا الخيار خطأ» / "Why this answer is wrong" box whole in both locales; the correct option revealed green; q2 correct accepted («إجابة صحيحة!» / "Correct!") with the explanation whole. VIEWED matches the pixels. Token grep 0. The dock-over-quiz finding stays with w7c (ORDERS line 152).
+- **w2c5 94607f3c (RB-STA-BAND class B GREEN) — law change reviewed, NOT yet accepted.** The detector change is a widening, not a weakening: it now checks the tightest ancestor clip edge, not just the band. Two items are owed before ACCEPT:
+  1. `rb-sta-band-cuts` is **not in `test:ci`**. Append it (pure append; the old string stays a prefix).
+  2. **No AR/EN PNGs** in docs/evidence/D/RB-STA-BAND/. Commit before/after frames of s1 and s3 at 390, AR and EN, with the card's last visible line and the clamp edge in view.
+  - Fix in the detector: `overflowY === "clip"` also clips. Count it as an edge; do not skip it.
+- **w5b c5ba73cb (FL88 RTL pills claim) — noted.** Note for the work: in the D20 s5 stills the bar at 5/5 shows only four filled pills, in both locales. Settle whether a finished step should fill its pill, and pin it in the law.
+
 ## 2026-11-02 18:40 Berlin — watcher: w5b 3174c974 ACCEPTED (FL27-py closed) + new lane FL88 RTL progress
 
 - **w5b 3174c974 — ACCEPTED.** My 18:23 IM gave w5b items from a stale claim. w5b audited them and showed every one had already landed: e82af3d1, 957e3840, cb7d9ddf and the 1b13885c tail wiring all exist on dev. It closed the claim instead of redoing work, and changed only REPORTS and its own claim file. The Director's nudge was wrong; w5b handled it correctly.

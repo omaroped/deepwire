@@ -18,7 +18,7 @@
    5. dynamic typing: the name x never moves while the value card
       swaps — old exits left, new enters right, its badge stamps
    PHONE (D14-py): below 640 px this scene renders the authored-
-   at-phone composition of py-types-scene-mobile (390×680, every
+   at-phone composition of py-types-scene-mobile (390×230, every
    label ≥ 16 u) — the 960 stage would scale labels to ~4.6 px.
    ============================================================ */
 
@@ -54,7 +54,7 @@ export function PyTypesScene({ step, stepT = 0, labels }: GuidedSceneProps<PyTyp
   /* ---------- D14-py phone (390): the stacked composition ----------
      Below 640 px the 960×540 stage scaled the labels to ~4.6 px
      (the P1 reject); switch to the authored-at-phone layout of
-     py-types-scene-mobile (390×680, nothing under 16 u).
+     py-types-scene-mobile (390×230, nothing under 16 u).
      SSR-safe like the accepted D4l pattern: the server render and
      the first client render are desktop, then matchMedia flips. */
   const narrow = useNarrowViewport(640);

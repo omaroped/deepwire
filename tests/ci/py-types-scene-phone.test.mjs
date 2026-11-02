@@ -1,6 +1,8 @@
 /*
  * PY-TYPES — the PHONE (390) scene laws (D14-py phone lane,
- * ORDERS 17:11 + 17:13 + 18:26 "go to the Python phone scenes now").
+ * ORDERS 17:11 + 17:13 + 18:26 "go to the Python phone scenes now";
+ * FL52-w7c redraw per Director IM 04:40 "portrait concept 2/26"
+ * + 05:58 slice order).
  *
  *   Run: bun tests/ci/py-types-scene-phone.test.mjs
  *
@@ -10,18 +12,23 @@
  *    accepted D4l pattern; never a hydration mismatch, never the home
  *    page).
  * B. AUTHORED AT THE PHONE: the mobile composition renders the
- *    390×680 Scene; every authored Lbl size and Chip fontSize is
- *    ≥ 16 u (the vt stage scale lands 16 u at ≈13.5 px @360 and
- *    ≈14.7 px @390 — ≥ 12 px at BOTH widths, the lead's 14:25Z law);
- *    every literal coordinate inside 0..390 × 0..680.
- * C. LABELS BY REFERENCE: the phone file carries NO inline bilingual
- *    strings — the typed PyVariablesLabels catalog rides through; the
- *    EN labels carry no Arabic-Indic digits.
- * D. THE UN-HIDE: py-types is NOT phoneHidden in the generated
- *    manifest — its P1 row passes AR+EN at 390 (the 17:13 order: a
- *    concept loses the flag when its row passes). The shared count in
- *    hidden-concepts.test.mjs was updated in the same commit.
- * E. FILE BUDGET: both files ≤ 400 lines (W6-P6.1).
+ *    390×230 Scene (FL52-w7c redraw — the old 390×680 canvas scrolled
+ *    inside the bounded stage frame; the redrawn canvas fits WHOLE at
+ *    360+390; y coords now pinned to 0..230, a TIGHTER bound than the
+ *    old 0..680 — never weakened); every authored Lbl size and Chip
+ *    fontSize is ≥ 16 u (the vt stage scale lands 16 u at ≈ 13.5 px
+ *    @360 and ≈ 14.7 px @390 — ≥ 12 px at BOTH widths, the lead's
+ *    14:25Z law); every literal coordinate inside 0..390 × 0..230.
+ * C. LABELS BY REFERENCE: the phone files carry NO inline bilingual
+ *    strings — the typed PyTypesLabels catalog + the PY_TYPES_SCENE
+ *    texts ride through; the EN labels carry no Arabic-Indic digits.
+ * D. THE SPLIT: the step geometry lives in
+ *    py-types-scene-mobile-steps.tsx (the 06:15 pattern) — part of
+ *    the same lane and the same laws; the authored-at-phone checks
+ *    scan the UNION of both files.
+ * E. FILE BUDGET: every phone-lane file ≤ 400 lines (W6-P6.1), and
+ *    the composition file keeps ≥ 20 lines of headroom under the cap
+ *    (ORDERS 06:15).
  */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -33,11 +40,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PY = "src/components/animations/python";
 const sceneSrc = readFileSync(join(ROOT, PY, "py-types-scene.tsx"), "utf8");
 const mobSrc = readFileSync(join(ROOT, PY, "py-types-scene-mobile.tsx"), "utf8");
-/* the W6-P6.1 barrel: the phone code the split moved into the parts
-   file stays under the SAME authored-at-phone checks (B) and the file
-   budget (E) — coverage follows the code, never shrinks (the accepted
-   py-operators precedent) */
-const mobPartsSrc = readFileSync(join(ROOT, PY, "py-types-scene-mobile-parts.tsx"), "utf8");
+const stepsSrc = readFileSync(join(ROOT, PY, "py-types-scene-mobile-steps.tsx"), "utf8");
+/* the authored phone geometry lives across BOTH lane files since the
+   FL52 redraw — the authored-at-phone laws scan the union */
+const phoneSrc = `${mobSrc}\n${stepsSrc}`;
 
 /* ============================================================
    A. the SSR-safe narrow branch
@@ -47,36 +53,31 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
   sceneSrc.includes("useNarrowViewport(640)") && sceneSrc.includes("PyTypesMobileScene"));
 
 /* ============================================================
-   B. authored at the phone (390×680, ≥16 u, coords in bounds)
+   B. authored at the phone (390×230 redraw, ≥16 u, coords in bounds)
    ============================================================ */
 
-ok("the mobile composition renders the 390×680 Scene",
-  mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
-for (const [tag, src] of [["mobile", mobSrc], ["mobile-parts", mobPartsSrc]]) {
-  const sizes = [...src.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
-  const fonts = [...src.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
-  ok(`[${tag}] every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
-  ok(`[${tag}] every authored chip fontSize ≥ 16 u${fonts.length ? ` (min ${Math.min(...fonts)})` : " (no chips in this file)"}`, fonts.length === 0 || Math.min(...fonts) >= 16);
-  const xs = [...src.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
-  const ys = [...src.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
-  ok(`[${tag}] all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
-  ok(`[${tag}] all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
-}
-/* the chip law can't go vacuous: the two files together carry ≥ 1
-   authored chip fontSize (the Director 00:00 gap, closed) */
+ok("the mobile composition renders the redrawn 390×230 Scene",
+  mobSrc.includes("w={390}") && mobSrc.includes("h={230}"));
 {
-  const chips = [...mobSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g), ...mobPartsSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)];
-  ok(`the two phone files together carry ≥ 1 chip (${chips.length})`, chips.length >= 1);
+  const sizes = [...phoneSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  const fonts = [...phoneSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  ok(`every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
+  ok(`every authored chip fontSize ≥ 16 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 16);
+  const xs = [...phoneSrc.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
+  const ys = [...phoneSrc.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
+  ok(`all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
+  ok(`all ${ys.length} literal y coordinates inside 0..230`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 230));
 }
 
 /* ============================================================
    C. labels by reference — no inline bilingual, EN digit law
    ============================================================ */
 
-ok("the mobile file imports the typed labels (no inline catalog)",
-  mobSrc.includes("py-types-scene-texts") && !mobSrc.includes('"ar"'));
-ok("the mobile-parts file imports no inline catalog either",
-  mobPartsSrc.includes("py-types-labels") && !mobPartsSrc.includes('"ar"'));
+ok("the phone files import the typed labels (no inline catalog)",
+  mobSrc.includes("py-types-labels") && stepsSrc.includes("py-types-labels")
+  && stepsSrc.includes("py-types-scene-texts") && !mobSrc.includes('"ar"') && !stepsSrc.includes('"ar"'));
+ok("the composition imports the step geometry by reference (the 06:15 split)",
+  mobSrc.includes("py-types-scene-mobile-steps") && stepsSrc.includes("export function StepBadge"));
 {
   const noArabicDigits = (s) => ![...s].some((ch) => ch >= "\u0660" && ch <= "\u0669");
   for (const [name, L] of Object.entries(PY_TYPES_SCENE_LABELS.en)) {
@@ -85,20 +86,20 @@ ok("the mobile-parts file imports no inline catalog either",
 }
 
 /* ============================================================
-   D. the un-hide (behaviour + law updated in the same commit)
-   ============================================================ */
-
-/* ============================================================
    E. file budget
    ============================================================ */
 
 for (const [f, src] of [
   ["py-types-scene.tsx", sceneSrc],
   ["py-types-scene-mobile.tsx", mobSrc],
-  ["py-types-scene-mobile-parts.tsx", mobPartsSrc],
+  ["py-types-scene-mobile-steps.tsx", stepsSrc],
 ]) {
   const n = src.endsWith("\n") ? src.split("\n").length - 1 : src.split("\n").length;
   ok(`py-types file ${f} ≤ 400 lines (${n})`, n <= 400);
+}
+{
+  const n = mobSrc.endsWith("\n") ? mobSrc.split("\n").length - 1 : mobSrc.split("\n").length;
+  ok(`py-types-scene-mobile.tsx keeps ≥20 lines of headroom under 400 (${n})`, n <= 380);
 }
 
 process.exit(failures() === 0 ? 0 : 1);

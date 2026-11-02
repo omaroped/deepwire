@@ -1,0 +1,26 @@
+rb-planning title∩hint law — the scene title box vs the CameraStage pan/zoom hint pill, s1–s5 × ar+en @ 1440x900
+law: never intersect; when separated, >= 4 px max-axis air (the gh-pairs convention)
+probe: stage svg text == scene title vs the first button carrying the pill text (HintChip, top-2 centred, delay 700 ms < settle 2400 ms)
+run: 2026-11-02T18:19:27.462Z — selftest PASS 4/4; hungSkips=0 shots=10 (/tmp/titlehint-red-shots)
+rows: 10 finding row(s) — RED (born RED on the pre-fix tree at 508e80d7; the birth catalog may only shrink)
+
+RED rb-planning@1440:ar:s1:title-hint-intersect:تخطيط المسار@657,205|pill@597,196,247x26
+    title «تخطيط المسار» (657,205) 126x29 INTERSECTS the hint pill (597,196) 247x26 by 126×17 px
+RED rb-planning@1440:ar:s2:title-hint-intersect:تخطيط المسار@657,205|pill@597,196,247x26
+    title «تخطيط المسار» (657,205) 126x29 INTERSECTS the hint pill (597,196) 247x26 by 126×17 px
+RED rb-planning@1440:ar:s3:title-hint-intersect:تخطيط المسار@657,205|pill@597,196,247x26
+    title «تخطيط المسار» (657,205) 126x29 INTERSECTS the hint pill (597,196) 247x26 by 126×17 px
+RED rb-planning@1440:ar:s4:title-hint-intersect:تخطيط المسار@657,205|pill@597,196,247x26
+    title «تخطيط المسار» (657,205) 126x29 INTERSECTS the hint pill (597,196) 247x26 by 126×17 px
+RED rb-planning@1440:ar:s5:title-hint-intersect:تخطيط المسار@657,205|pill@597,196,247x26
+    title «تخطيط المسار» (657,205) 126x29 INTERSECTS the hint pill (597,196) 247x26 by 126×17 px
+RED rb-planning@1440:en:s1:title-hint-intersect:Path Planning@648,205|pill@596,196,249x26
+    title «Path Planning» (648,205) 145x29 INTERSECTS the hint pill (596,196) 249x26 by 145×17 px
+RED rb-planning@1440:en:s2:title-hint-intersect:Path Planning@648,205|pill@596,196,249x26
+    title «Path Planning» (648,205) 145x29 INTERSECTS the hint pill (596,196) 249x26 by 145×17 px
+RED rb-planning@1440:en:s3:title-hint-intersect:Path Planning@648,205|pill@596,196,249x26
+    title «Path Planning» (648,205) 145x29 INTERSECTS the hint pill (596,196) 249x26 by 145×17 px
+RED rb-planning@1440:en:s4:title-hint-intersect:Path Planning@648,205|pill@596,196,249x26
+    title «Path Planning» (648,205) 145x29 INTERSECTS the hint pill (596,196) 249x26 by 145×17 px
+RED rb-planning@1440:en:s5:title-hint-intersect:Path Planning@648,205|pill@596,196,249x26
+    title «Path Planning» (648,205) 145x29 INTERSECTS the hint pill (596,196) 249x26 by 145×17 px

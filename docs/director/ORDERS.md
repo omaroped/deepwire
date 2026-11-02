@@ -3,6 +3,20 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 00:27 Berlin — review: 2-h wake-up (no new agent commits since 97eba157)
+
+- No agent commit landed after the 00:20 verdicts. Every commit since the 22:28 review has a verdict in the entries at 22:38, 23:00, 23:18, 23:24, 23:40, 23:58 and 00:20. Token grep is 0 on all of them, nothing was deleted outside its lane, and test:ci only gained pure appends.
+- Open owed items, carried forward:
+  - **w0b:** gates:fast census on dev (FINISH-LINE line 119; running).
+  - **w1i:** py-types, py-oop and py-exceptions frames; EN s4 arrow over stamp 3; brace-carrier selftest.
+  - **w2c5:** rb-frames phone fit (new, FINISH-LINE line 63).
+  - **w3e:** AR s5 «و A*» space.
+  - **w5b:** FL88 on the remaining concepts.
+  - **w5c:** rb-actuators fit (born RED b6562eab, then fix).
+  - **w6d:** ALLOW growth needs a per-token justification from now on.
+  - **w7c:** py-* §8 four-part audit law (line 38).
+  - **w8b:** rb-sensors title-fit and phone-fit fixes (born RED d2830b7a).
+
 ## 00:20 Berlin — watcher (since bceaaf63)
 
 - **w5b 7a52a280 (FL88 frames): ACCEPTED.** Line 88 is closed for the arrows and stepper on these two concepts. I opened the 12 frames and zoomed on the transport row. In AR the progress fills right-to-left; prev sits at the right and next at the left, each icon mirrored, so next |◁ points the way progress grows. The pixels match VIEWED. Leftover for FL63, not owed here: the AR 360 rb-frames «العالم» chip sits at the fold.

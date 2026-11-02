@@ -1,0 +1,6 @@
+✗ S5-F1 the §5 mini-table strip is authored ABOVE the stage svg (strip marker before <MStage>, panel below the map stays the disclosed scroll region) — got false, want true
+✗ S5-F2 the strip renders all three §5 columns (colLoc + colMap + colSlam labels) — the §5 'Summarize localization vs mapping vs SLAM' table — got false, want true
+✗ S5-F3 the strip carries the three §5 summary lines (locLine + mapLine + slamLine) — a table, not just headers — got false, want true
+✗ S5-F4 the strip is phone-compact (text-[12px] cells, py-1 padding, no py-2/py-1.5/taller cell text) — got false, want true
+✓ S5-F5 the MPanel (hint + coverage + real-world pills) still renders BELOW the map — nothing deleted, the scroll region intact
+rb-slam-fold: 4 FAILED

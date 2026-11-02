@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-11-02T18:29:40.995Z",
+  "base": "http://127.0.0.1:3100",
+  "concept": "rb-slam",
+  "frames": [
+    {
+      "lang": "en",
+      "step": 1,
+      "file": "rb-slam-s1-en-360.png",
+      "stageTexts": []
+    },
+    {
+      "lang": "en",
+      "step": 2,
+      "file": "rb-slam-s2-en-360.png",
+      "stageTexts": []
+    },
+    {
+      "lang": "en",
+      "step": 3,
+      "file": "rb-slam-s3-en-360.png",
+      "stageTexts": []
+    },
+    {
+      "lang": "en",
+      "step": 4,
+      "file": "rb-slam-s4-en-360.png",
+      "stageTexts": []
+    },
+    {
+      "lang": "en",
+      "step": 5,
+      "file": "rb-slam-s5-en-360.png",
+      "stageTexts": []
+    }
+  ]
+}

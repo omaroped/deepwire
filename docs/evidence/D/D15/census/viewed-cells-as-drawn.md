@@ -1,4 +1,4 @@
-# VIEWED — py-lists / py-tuples vars cells AS DRAWN (ORDERS 09:58)
+# VIEWED — py-lists / py-tuples / py-dicts vars cells AS DRAWN (ORDERS 09:58 + 15:02)
 
 Method: the REAL scene compositions server-rendered (the cell-order law
 fixtures), then per value cell every character measured at its drawn x
@@ -6,7 +6,7 @@ fixtures), then per value cell every character measured at its drawn x
 «quote» IS the left-to-right reading order the learner sees. The
 `code:` line is the logical (source) order for comparison. Fixed tree:
 6fe94c75 (per-literal LTR isolate + per-item CodeTspan islands).
-Generated: 2026-11-02T09:06:26.286Z — bun scripts/d15-py-viewed-cells.mjs
+Generated: 2026-11-02T16:51:24.972Z — bun scripts/d15-py-viewed-cells.mjs
 
 ## lists-m-s1-ar
 
@@ -52,6 +52,16 @@ Generated: 2026-11-02T09:06:26.286Z — bun scripts/d15-py-viewed-cells.mjs
 - «{('جدة', 'مكة'): 79}»
   code: {('جدة', 'مكة'): 79}
 
+## dicts-d-s1-ar
+
+- «{"الاسم": "سارة"}»
+  code: {"الاسم": "سارة"}
+
+## dicts-d-s4-ar
+
+- «{"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27}»
+  code: {"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27}
+
 ## lists-m-s1-en
 
 - «["تمر", "قهوة", "هيل"]»
@@ -95,4 +105,14 @@ Generated: 2026-11-02T09:06:26.286Z — bun scripts/d15-py-viewed-cells.mjs
 
 - «{('جدة', 'مكة'): 79}»
   code: {('جدة', 'مكة'): 79}
+
+## dicts-d-s1-en
+
+- «{"الاسم": "سارة"}»
+  code: {"الاسم": "سارة"}
+
+## dicts-d-s4-en
+
+- «{"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27}»
+  code: {"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27}
 

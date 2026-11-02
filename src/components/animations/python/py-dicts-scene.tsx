@@ -27,7 +27,7 @@ import {
   ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, lerp, win, flyerAt,
   Pop, Fade, ScanCell, Drawer, MissingSlot, SlotDashed, KeyChip, StampBadge,
 } from "./py-dicts-kit";
-import { PyCodePanel, PyVarsTable } from "./py-code-panel";
+import { PyCodePanel, PyVarsTable, PyLitValue } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
@@ -79,9 +79,15 @@ function StepCabinet({ labels: L }: { labels: PyDictsLabels }) {
           </text>,
         ]} />
         {/* the §8 variables table — the name binds to the cabinet;
-            the pair value rides one LRI…PDI isolate (rb-ik pattern) */}
+            the pair value rides the accepted valueNode treatment
+            (ORDERS 15:02 — the tuples-s5 mirror class): ONE cell-level
+            LTR isolate + ONE CodeTspan island per quoted literal, so
+            UAX#9 N1 can never merge the key/value runs (the old
+            single LRI…PDI wrap printed {"سارة": "الاسم"}) */}
         <PyVarsTable x={740} y={140} w={180} size={12.5} titleSize={13.5} title={L.varsTitle}
-          rows={[{ name: "user", value: `\u2066{${PY_DICTS_SCENE_T1}: ${PY_DICTS_SCENE_T2}}\u2069` }]} />
+          rows={[{ name: "user",
+            value: `{${PY_DICTS_SCENE_T1}: ${PY_DICTS_SCENE_T2}}`,
+            valueNode: <PyLitValue open="{" close="}" items={[PY_DICTS_SCENE_T1, PY_DICTS_SCENE_T2]} sep=": " /> }]} />
       </Fade>
       {/* the cabinet frame draws itself first */}
       <motion.rect x={318} y={200} width={294} height={268} rx={14} fill="var(--panel)" stroke={ACC} strokeWidth={2}

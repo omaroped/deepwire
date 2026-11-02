@@ -22,7 +22,14 @@ const OUT_ROOT = resolve("docs/evidence/D/D15");
 const SHOTS = [
   { concept: "py-lists", step: 4 },
   { concept: "py-tuples", step: 5 },
+  { concept: "py-dicts", step: 1 },
+  { concept: "py-dicts", step: 4 },
 ];
+/* DW_CONCEPT=py-dicts DW_STEPS="1,4" — shoot a slice without re-shooting
+   the settled concepts */
+const WC = process.env.DW_CONCEPT;
+const WS = process.env.DW_STEPS ? process.env.DW_STEPS.split(",").map(Number) : null;
+const SHOTS_ = SHOTS.filter((s) => (!WC || s.concept === WC) && (!WS || WS.includes(s.step)));
 
 const server = await ensureStandaloneServer();
 if (!server.up) { console.error("✗ the standalone server did not come up"); process.exit(1); }
@@ -32,7 +39,7 @@ const browser = await launchChromium();
 if (!browser) { console.error("✗ chromium unavailable"); await server.stop(); process.exit(1); }
 
 let fail = 0;
-for (const { concept, step } of SHOTS) {
+for (const { concept, step } of SHOTS_) {
   const rec = getContentRecord(concept);
   if (!rec) { console.error(`✗ no content record for ${concept}`); process.exit(2); }
   const DUR = { ar: rec.steps.ar.map((s) => s.duration), en: rec.steps.en.map((s) => s.duration) };

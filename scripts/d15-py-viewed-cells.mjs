@@ -24,8 +24,11 @@ import { PyListsScene } from "../src/components/animations/python/py-lists-scene
 import { PyListsMobileScene } from "../src/components/animations/python/py-lists-scene-mobile";
 import { PyTuplesScene } from "../src/components/animations/python/py-tuples-scene";
 import { PyTuplesMobileScene } from "../src/components/animations/python/py-tuples-scene-mobile";
+import { PyDictsScene } from "../src/components/animations/python/py-dicts-scene";
+import { PyDictsMobileScene } from "../src/components/animations/python/py-dicts-scene-mobile";
 import { PY_LISTS_SCENE_LABELS } from "../src/components/animations/python/py-lists-labels";
 import { PY_TUPLES_SCENE_LABELS } from "../src/components/animations/python/py-tuples-labels";
+import { PY_DICTS_SCENE_LABELS } from "../src/components/animations/python/py-dicts-labels";
 
 const LIST_STEPS = [0, 2, 3]; /* s1 composed fruits, s3 grown/shrunk, s4 the slice part */
 
@@ -48,6 +51,13 @@ for (const lang of ["ar", "en"]) {
   ]) {
     const html = renderToStaticMarkup(React.createElement(Comp, { step: 4, stepT: 1, labels: TL }));
     sections.push(`<div data-scene="${tag}-${lang}">${html}</div>`);
+  }
+  /* py-dicts: desktop s1 (the composed user pair) + s4 (the grown user
+     table) carry the dict value cells; mobile renders code lines only */
+  const DL = PY_DICTS_SCENE_LABELS[lang];
+  for (const step of [0, 3]) {
+    const html = renderToStaticMarkup(React.createElement(PyDictsScene, { step, stepT: 1, labels: DL }));
+    sections.push(`<div data-scene="dicts-d-s${step + 1}-${lang}">${html}</div>`);
   }
 }
 
@@ -116,7 +126,7 @@ try {
     if (!byScene.has(c.scene)) byScene.set(c.scene, []);
     byScene.get(c.scene).push(c);
   }
-  let md = `# VIEWED — py-lists / py-tuples vars cells AS DRAWN (ORDERS 09:58)
+  let md = `# VIEWED — py-lists / py-tuples / py-dicts vars cells AS DRAWN (ORDERS 09:58 + 15:02)
 
 Method: the REAL scene compositions server-rendered (the cell-order law
 fixtures), then per value cell every character measured at its drawn x

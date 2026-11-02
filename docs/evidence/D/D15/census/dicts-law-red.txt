@@ -1,0 +1,6 @@
+✓ the MUST-FAIL control (the pre-fix plain-string dict cell) is flagged
+✓ the fixture yielded real dict surfaces (18 over 6 tables; 4 value cells)
+  ✗ dicts-d-s1-ar [vars]: "⁦{"الاسم": "سارة"}⁩" items 1<0 first "{"
+  ✗ dicts-d-s1-en [vars]: "⁦{"الاسم": "سارة"}⁩" items 1<0 first "{"
+✗ every dict cell/line reads in code order — AR+EN, both compositions — 2 mirrored surfaces
+py-dicts cell-order: 1 FAILURES

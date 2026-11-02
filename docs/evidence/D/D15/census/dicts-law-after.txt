@@ -1,0 +1,4 @@
+✓ the MUST-FAIL control (the pre-fix plain-string dict cell) is flagged
+✓ the fixture yielded real dict surfaces (18 over 6 tables; 4 value cells)
+✓ every dict cell/line reads in code order — AR+EN, both compositions
+py-dicts cell-order: PASS (6 vars tables, every dict cell/line in code order)

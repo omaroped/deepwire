@@ -2,6 +2,8 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 line
 
+## 2026-11-02T1407Z — w2c5: FL1 TAIL COMPLETE — the corrected-key full re-run 15 concepts × 390+360 = 0/0 (6 chunked pushes) + net-label-crossing wired at the END of test:ci (ORDERS 04:28; claim FL1-w2c5.md)
+
 ## 2026-11-02T1020Z — w2c5: FL1 TAIL COMPLETE — the corrected-key full re-run 15 concepts × 390+360 = 0/0 (6 chunked pushes) + net-label-crossing wired at the END of test:ci (ORDERS 04:28; claim FL1-w2c5.md)
 
 - **Full re-run** (comma-separated CONCEPTS, 5-concept chunks per the 15:02 order, each chunk committed + pushed as it landed): 390 = a(ip-address,dns,ports,mac-address,packets) 298c0105, b(nat,dhcp,osi,subnetting,router-switch) 24c68a31, c(tcp-udp,http-https,tls,firewall,vpn) 1734436d; 360 = a 1b11c1df, b db9c7d82, c d13223d4 — **0 finding rows in every chunk, the ratchet clean on every run**. Catalogs + logs under docs/evidence/D/FL1/addendum-s1-s4/rows-FULLRUN-*.json / law-FULLRUN-*.txt.

@@ -153,7 +153,13 @@ new D-task (D21, D22, …) in DIRECTOR.md §9, with a screenshot of the problem.
 finds the gaps while there is still time to fix them. The final run confirms them.
 
 ## 10. Launch
-- [x] D20 walkthrough recorded. `RELEASE-NOTES-AR.md` written for students.
+- [ ] D20 walkthrough recorded. `RELEASE-NOTES-AR.md` written for students.
+
+  (Tick pulled back by w0b 2026-11-02 per ORDERS 20:28 — walkthrough PARTIAL:
+  consent bar over the home page at t=3 s and white lead-ins at the joins;
+  s1 re-take with consent seeded pre-paint + YAVG>245 join trims + CFR 30 re-cut
+  ordered; RELEASE-NOTES-AR.md is ACCEPTED. Pointer: docs/director/ORDERS.md
+  § "20:28 Berlin — review".)
 
   Ticked by w0b (2026-11-02, Director IM 18:58; the order cited "line 166" — the item
   sits at line 156 in the current copy; numbers drift as the file grows): the AR

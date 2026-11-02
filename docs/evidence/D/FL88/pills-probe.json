@@ -1,0 +1,774 @@
+{
+ "generatedAt": "2026-11-02T19:34:07.964Z",
+ "base": "http://127.0.0.1:3311",
+ "frames": [
+  {
+   "name": "fl88-rb-frames-s1-ar-390",
+   "probe": {
+    "dir": "rtl",
+    "counter": "1/5",
+    "pills": [
+     {
+      "i": 0,
+      "label": "الخطوة 1 من 5",
+      "trackLeft": 308,
+      "trackRight": 378,
+      "fillLeft": 378,
+      "fillRight": 378,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     },
+     {
+      "i": 1,
+      "label": "الخطوة 2 من 5",
+      "trackLeft": 234,
+      "trackRight": 304,
+      "fillLeft": 304,
+      "fillRight": 304,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     },
+     {
+      "i": 2,
+      "label": "الخطوة 3 من 5",
+      "trackLeft": 160,
+      "trackRight": 230,
+      "fillLeft": 230,
+      "fillRight": 230,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     },
+     {
+      "i": 3,
+      "label": "الخطوة 4 من 5",
+      "trackLeft": 86,
+      "trackRight": 156,
+      "fillLeft": 156,
+      "fillRight": 156,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     },
+     {
+      "i": 4,
+      "label": "الخطوة 5 من 5",
+      "trackLeft": 12,
+      "trackRight": 82,
+      "fillLeft": 82,
+      "fillRight": 82,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     }
+    ]
+   }
+  },
+  {
+   "name": "fl88-rb-frames-s3-ar-390",
+   "probe": {
+    "dir": "rtl",
+    "counter": "3/5",
+    "pills": [
+     {
+      "i": 0,
+      "label": "الخطوة 1 من 5",
+      "trackLeft": 308,
+      "trackRight": 378,
+      "fillLeft": 308,
+      "fillRight": 378,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "الخطوة 2 من 5",
+      "trackLeft": 234,
+      "trackRight": 304,
+      "fillLeft": 234,
+      "fillRight": 304,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "الخطوة 3 من 5",
+      "trackLeft": 160,
+      "trackRight": 230,
+      "fillLeft": 230,
+      "fillRight": 230,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     },
+     {
+      "i": 3,
+      "label": "الخطوة 4 من 5",
+      "trackLeft": 86,
+      "trackRight": 156,
+      "fillLeft": 156,
+      "fillRight": 156,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     },
+     {
+      "i": 4,
+      "label": "الخطوة 5 من 5",
+      "trackLeft": 12,
+      "trackRight": 82,
+      "fillLeft": 82,
+      "fillRight": 82,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     }
+    ]
+   }
+  },
+  {
+   "name": "fl88-rb-frames-s5-ar-390",
+   "probe": {
+    "dir": "rtl",
+    "counter": "5/5",
+    "pills": [
+     {
+      "i": 0,
+      "label": "الخطوة 1 من 5",
+      "trackLeft": 308,
+      "trackRight": 378,
+      "fillLeft": 308,
+      "fillRight": 378,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "الخطوة 2 من 5",
+      "trackLeft": 234,
+      "trackRight": 304,
+      "fillLeft": 234,
+      "fillRight": 304,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "الخطوة 3 من 5",
+      "trackLeft": 160,
+      "trackRight": 230,
+      "fillLeft": 160,
+      "fillRight": 230,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 3,
+      "label": "الخطوة 4 من 5",
+      "trackLeft": 86,
+      "trackRight": 156,
+      "fillLeft": 86,
+      "fillRight": 156,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 4,
+      "label": "الخطوة 5 من 5",
+      "trackLeft": 12,
+      "trackRight": 82,
+      "fillLeft": 82,
+      "fillRight": 82,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     }
+    ]
+   }
+  },
+  {
+   "name": "fl88-rb-frames-s1-en-390",
+   "probe": {
+    "dir": "ltr",
+    "counter": "1/5",
+    "pills": [
+     {
+      "i": 0,
+      "label": "Step 1 of 5",
+      "trackLeft": 12,
+      "trackRight": 82,
+      "fillLeft": 12,
+      "fillRight": 12,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "Step 2 of 5",
+      "trackLeft": 86,
+      "trackRight": 156,
+      "fillLeft": 86,
+      "fillRight": 86,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "Step 3 of 5",
+      "trackLeft": 160,
+      "trackRight": 230,
+      "fillLeft": 160,
+      "fillRight": 160,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 3,
+      "label": "Step 4 of 5",
+      "trackLeft": 234,
+      "trackRight": 304,
+      "fillLeft": 234,
+      "fillRight": 234,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 4,
+      "label": "Step 5 of 5",
+      "trackLeft": 308,
+      "trackRight": 378,
+      "fillLeft": 308,
+      "fillRight": 308,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "fl88-rb-frames-s3-en-390",
+   "probe": {
+    "dir": "ltr",
+    "counter": "3/5",
+    "pills": [
+     {
+      "i": 0,
+      "label": "Step 1 of 5",
+      "trackLeft": 12,
+      "trackRight": 82,
+      "fillLeft": 12,
+      "fillRight": 82,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "Step 2 of 5",
+      "trackLeft": 86,
+      "trackRight": 156,
+      "fillLeft": 86,
+      "fillRight": 156,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "Step 3 of 5",
+      "trackLeft": 160,
+      "trackRight": 230,
+      "fillLeft": 160,
+      "fillRight": 160,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 3,
+      "label": "Step 4 of 5",
+      "trackLeft": 234,
+      "trackRight": 304,
+      "fillLeft": 234,
+      "fillRight": 234,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 4,
+      "label": "Step 5 of 5",
+      "trackLeft": 308,
+      "trackRight": 378,
+      "fillLeft": 308,
+      "fillRight": 308,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "fl88-rb-frames-s5-en-390",
+   "probe": {
+    "dir": "ltr",
+    "counter": "5/5",
+    "pills": [
+     {
+      "i": 0,
+      "label": "Step 1 of 5",
+      "trackLeft": 12,
+      "trackRight": 82,
+      "fillLeft": 12,
+      "fillRight": 82,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "Step 2 of 5",
+      "trackLeft": 86,
+      "trackRight": 156,
+      "fillLeft": 86,
+      "fillRight": 156,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "Step 3 of 5",
+      "trackLeft": 160,
+      "trackRight": 230,
+      "fillLeft": 160,
+      "fillRight": 230,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 3,
+      "label": "Step 4 of 5",
+      "trackLeft": 234,
+      "trackRight": 304,
+      "fillLeft": 234,
+      "fillRight": 304,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 4,
+      "label": "Step 5 of 5",
+      "trackLeft": 308,
+      "trackRight": 378,
+      "fillLeft": 308,
+      "fillRight": 308,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "fl88-py-variables-s1-ar-390",
+   "probe": {
+    "dir": "rtl",
+    "counter": "1/5",
+    "pills": [
+     {
+      "i": 0,
+      "label": "الخطوة 1 من 5",
+      "trackLeft": 308,
+      "trackRight": 378,
+      "fillLeft": 378,
+      "fillRight": 378,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     },
+     {
+      "i": 1,
+      "label": "الخطوة 2 من 5",
+      "trackLeft": 234,
+      "trackRight": 304,
+      "fillLeft": 304,
+      "fillRight": 304,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     },
+     {
+      "i": 2,
+      "label": "الخطوة 3 من 5",
+      "trackLeft": 160,
+      "trackRight": 230,
+      "fillLeft": 230,
+      "fillRight": 230,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     },
+     {
+      "i": 3,
+      "label": "الخطوة 4 من 5",
+      "trackLeft": 86,
+      "trackRight": 156,
+      "fillLeft": 156,
+      "fillRight": 156,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     },
+     {
+      "i": 4,
+      "label": "الخطوة 5 من 5",
+      "trackLeft": 12,
+      "trackRight": 82,
+      "fillLeft": 82,
+      "fillRight": 82,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     }
+    ]
+   }
+  },
+  {
+   "name": "fl88-py-variables-s3-ar-390",
+   "probe": {
+    "dir": "rtl",
+    "counter": "3/5",
+    "pills": [
+     {
+      "i": 0,
+      "label": "الخطوة 1 من 5",
+      "trackLeft": 308,
+      "trackRight": 378,
+      "fillLeft": 308,
+      "fillRight": 378,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "الخطوة 2 من 5",
+      "trackLeft": 234,
+      "trackRight": 304,
+      "fillLeft": 234,
+      "fillRight": 304,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "الخطوة 3 من 5",
+      "trackLeft": 160,
+      "trackRight": 230,
+      "fillLeft": 230,
+      "fillRight": 230,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     },
+     {
+      "i": 3,
+      "label": "الخطوة 4 من 5",
+      "trackLeft": 86,
+      "trackRight": 156,
+      "fillLeft": 156,
+      "fillRight": 156,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     },
+     {
+      "i": 4,
+      "label": "الخطوة 5 من 5",
+      "trackLeft": 12,
+      "trackRight": 82,
+      "fillLeft": 82,
+      "fillRight": 82,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     }
+    ]
+   }
+  },
+  {
+   "name": "fl88-py-variables-s5-ar-390",
+   "probe": {
+    "dir": "rtl",
+    "counter": "5/5",
+    "pills": [
+     {
+      "i": 0,
+      "label": "الخطوة 1 من 5",
+      "trackLeft": 308,
+      "trackRight": 378,
+      "fillLeft": 308,
+      "fillRight": 378,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "الخطوة 2 من 5",
+      "trackLeft": 234,
+      "trackRight": 304,
+      "fillLeft": 234,
+      "fillRight": 304,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "الخطوة 3 من 5",
+      "trackLeft": 160,
+      "trackRight": 230,
+      "fillLeft": 160,
+      "fillRight": 230,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 3,
+      "label": "الخطوة 4 من 5",
+      "trackLeft": 86,
+      "trackRight": 156,
+      "fillLeft": 86,
+      "fillRight": 156,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 4,
+      "label": "الخطوة 5 من 5",
+      "trackLeft": 12,
+      "trackRight": 82,
+      "fillLeft": 82,
+      "fillRight": 82,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     }
+    ]
+   }
+  },
+  {
+   "name": "fl88-py-variables-s1-en-390",
+   "probe": {
+    "dir": "ltr",
+    "counter": "1/5",
+    "pills": [
+     {
+      "i": 0,
+      "label": "Step 1 of 5",
+      "trackLeft": 12,
+      "trackRight": 82,
+      "fillLeft": 12,
+      "fillRight": 12,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "Step 2 of 5",
+      "trackLeft": 86,
+      "trackRight": 156,
+      "fillLeft": 86,
+      "fillRight": 86,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "Step 3 of 5",
+      "trackLeft": 160,
+      "trackRight": 230,
+      "fillLeft": 160,
+      "fillRight": 160,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 3,
+      "label": "Step 4 of 5",
+      "trackLeft": 234,
+      "trackRight": 304,
+      "fillLeft": 234,
+      "fillRight": 234,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 4,
+      "label": "Step 5 of 5",
+      "trackLeft": 308,
+      "trackRight": 378,
+      "fillLeft": 308,
+      "fillRight": 308,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "fl88-py-variables-s3-en-390",
+   "probe": {
+    "dir": "ltr",
+    "counter": "3/5",
+    "pills": [
+     {
+      "i": 0,
+      "label": "Step 1 of 5",
+      "trackLeft": 12,
+      "trackRight": 82,
+      "fillLeft": 12,
+      "fillRight": 82,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "Step 2 of 5",
+      "trackLeft": 86,
+      "trackRight": 156,
+      "fillLeft": 86,
+      "fillRight": 156,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "Step 3 of 5",
+      "trackLeft": 160,
+      "trackRight": 230,
+      "fillLeft": 160,
+      "fillRight": 160,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 3,
+      "label": "Step 4 of 5",
+      "trackLeft": 234,
+      "trackRight": 304,
+      "fillLeft": 234,
+      "fillRight": 234,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 4,
+      "label": "Step 5 of 5",
+      "trackLeft": 308,
+      "trackRight": 378,
+      "fillLeft": 308,
+      "fillRight": 308,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "fl88-py-variables-s5-en-390",
+   "probe": {
+    "dir": "ltr",
+    "counter": "5/5",
+    "pills": [
+     {
+      "i": 0,
+      "label": "Step 1 of 5",
+      "trackLeft": 12,
+      "trackRight": 82,
+      "fillLeft": 12,
+      "fillRight": 82,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "Step 2 of 5",
+      "trackLeft": 86,
+      "trackRight": 156,
+      "fillLeft": 86,
+      "fillRight": 156,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "Step 3 of 5",
+      "trackLeft": 160,
+      "trackRight": 230,
+      "fillLeft": 160,
+      "fillRight": 230,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 3,
+      "label": "Step 4 of 5",
+      "trackLeft": 234,
+      "trackRight": 304,
+      "fillLeft": 234,
+      "fillRight": 304,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 4,
+      "label": "Step 5 of 5",
+      "trackLeft": 308,
+      "trackRight": 378,
+      "fillLeft": 308,
+      "fillRight": 308,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     }
+    ]
+   }
+  }
+ ]
+}

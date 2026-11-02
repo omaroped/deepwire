@@ -1,0 +1,13 @@
+# rb-sta-band-cuts red — 2026-11-02T15:39:43.107Z
+class A: plate ⊂ visible stage ∧ every plate line ⊂ plate inset ≥ 4 px — s1 × AR+EN × 390+360
+class B: no narration-card <p> line box straddles the band bottom ∧ the overflowing card scrolls — s1+s3 × AR+EN × 390+360
+slices: STA_VW=* STA_LOC=* STA_STEPS=*
+ROW COUNT: 8 rows, 7 red
+failures: 7
+rbsta-ar-390-s1: "التغذية الراجعة" air 1.5px < 4 ({"l":17.7,"r":17.7,"t":1.5,"b":23.5})
+rbsta-en-390-s1: plate 391.2..434.2 escapes visible stage 249..424 | "feedback" air 1.5px < 4 ({"l":28.2,"r":28.2,"t":1.5,"b":23.5}) | band 642 slices 1 line box(es) of "The idea: three phases on one ring" [{"t":640.5,"b":662.5}]
+rbsta-en-390-s3: band 642 slices 1 line box(es) of "The idea: the real vacuum closes t" [{"t":640.5,"b":662.5}]
+rbsta-ar-360-s1: plate 385.8..424.9 escapes visible stage 256.2..368 | "التغذية الراجعة" air 2.1px < 4 ({"l":17.7,"r":17.6,"t":2.1,"b":22}) | band 538 slices 1 line box(es) of "الفكرة: ثلاث مراحل على حلقة واحدة " [{"t":528.3,"b":550.3}]
+rbsta-ar-360-s3: band 538 slices 1 line box(es) of "الفكرة: المكنسة الحقيقية تغلق الحل" [{"t":528.3,"b":550.3}]
+rbsta-en-360-s1: plate 378.6..417.8 escapes visible stage 249..368 | "feedback" air 2.1px < 4 ({"l":25.7,"r":25.6,"t":2.1,"b":22.1}) | "the whole secret" air 3.6px < 4 ({"l":3.7,"r":3.6,"t":19.5,"b":4.7}) | band 538 slices 1 line box(es) of "The idea: three phases on one ring" [{"t":527.5,"b":549.5}]
+rbsta-en-360-s3: band 538 slices 1 line box(es) of "The idea: the real vacuum closes t" [{"t":527.5,"b":549.5}]

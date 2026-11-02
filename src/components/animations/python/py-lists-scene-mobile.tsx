@@ -42,7 +42,7 @@ import { Scene, Lbl } from "../shared";
 import { CodeTspan } from "../scene-text";
 import { Pop, Fade, QueryFlight, DrawPath, ACC, CYAN, GREEN, AMBER, VIOLET } from "./py-lists-kit";
 import type { PyListsLabels } from "./py-lists-labels";
-import { PyCodePanel, PyVarsTable } from "./py-code-panel";
+import { PyCodePanel, PyVarsTable, PyLitValue } from "./py-code-panel";
 import { Hint, MCard, MNote, ShelfCell, StepSlice, StepComprehension } from "./py-lists-scene-mobile-parts";
 import { FRUITS, PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3, PY_LISTS_SCENE_T4, PY_LISTS_SCENE_T5,
   PY_LISTS_SCENE_T11, PY_LISTS_SCENE_T12 } from "./py-lists-scene-texts";
@@ -83,8 +83,13 @@ function StepShelf({ labels: L }: { labels: PyListsLabels }) {
             <tspan fill={INK2}>]</tspan>
           </text>,
         ]} />
+      {/* ORDERS 08:08: the list cell rides the valueNode path — ONE LTR
+          isolate + one CodeTspan island per literal, so the fruits read
+          [ first in code order in BOTH locales (a bare string merges the
+          items into one RTL run — UAX#9 N1 — the reopened mirror). */}
       <PyVarsTable x={16} y={150} w={358} rowH={24} size={16} titleSize={16} title={L.varsTitle}
-        rows={[{ name: "fruits", value: `\u2066[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]\u2069` }]} />
+        rows={[{ name: "fruits", value: `[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]`,
+          valueNode: <PyLitValue open="[" close="]" items={[PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3]} /> }]} />
       {/* the cells slide in left-to-right (stagger 0.25 law) */}
       {FRUITS.map((it, i) => (
         <motion.g key={it} initial={{ opacity: 0, x: 42 }} animate={{ opacity: 1, x: 0 }}
@@ -186,7 +191,8 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
         ]} />
       <PyVarsTable x={16} y={182} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
         rows={[
-          { name: "fruits", value: `\u2066[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]\u2069` },
+          { name: "fruits", value: `[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]`,
+            valueNode: <PyLitValue open="[" close="]" items={[PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3]} /> },
           { name: "last", value: `\u2066${PY_LISTS_SCENE_T12}\u2069`, fresh: true },
         ]} />
       {/* ONE shelf row, four slots — the shelf itself never moves (the

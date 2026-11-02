@@ -1,0 +1,36 @@
+✓ selftest: isolates are the caption tokens
+✓ selftest: arabic-indic digits normalize
+✓ selftest: binding fires on a real value
+✓ selftest: binding stays silent on an unrelated stage
+… reusing the current standalone build
+✓ census shard: py-tuples (1 of 15 py concepts)
+✓ py-variables: content steps are 5×ar + 5×en
+✓ py-types: content steps are 5×ar + 5×en
+✓ py-conditions: content steps are 5×ar + 5×en
+✓ py-loops: content steps are 5×ar + 5×en
+✓ py-functions: content steps are 5×ar + 5×en
+✓ py-lists: content steps are 5×ar + 5×en
+✓ py-dicts: content steps are 5×ar + 5×en
+✓ py-sets: content steps are 5×ar + 5×en
+✓ py-tuples: content steps are 5×ar + 5×en
+✓ py-operators: content steps are 5×ar + 5×en
+✓ py-oop: content steps are 5×ar + 5×en
+✓ py-exceptions: content steps are 5×ar + 5×en
+✓ py-files: content steps are 5×ar + 5×en
+✓ py-modules: content steps are 5×ar + 5×en
+✓ py-libraries: content steps are 5×ar + 5×en
+✓ the standalone production server is up
+CENSUS: 0 failing states across 0/1 concepts (8 seek misses skipped)
+  ⊘ seek miss: py-tuples@1440:ar s2 (counter 1/5)
+  ⊘ seek miss: py-tuples@1440:ar s3 (counter 1/5)
+  ⊘ seek miss: py-tuples@1440:ar s4 (counter 1/5)
+  ⊘ seek miss: py-tuples@1440:ar s5 (counter 1/5)
+  ⊘ seek miss: py-tuples@1440:en s2 (counter 1/5)
+  ⊘ seek miss: py-tuples@1440:en s3 (counter 1/5)
+  ⊘ seek miss: py-tuples@1440:en s4 (counter 1/5)
+  ⊘ seek miss: py-tuples@1440:en s5 (counter 1/5)
+shots: /tmp/dw-census-shots-LkrAPS
+✓ census ratchet: no new failing sites outside the frozen birth catalog (88 keys)
+✓ census ratchet: every key's red count only shrank
+✓ census red list empty — every py concept shows its running line + vars table (birth had 88 keys)
+py-code-census: PASS

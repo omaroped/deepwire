@@ -30,9 +30,43 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Lbl } from "../shared";
+import { CodeTspan } from "../scene-text";
 
 /** one token: [text, css colour] — the kit colour semantics */
 export type PyCodeTok = [string, string];
+
+/** ORDERS 08:08 — the CODE-ORDER literal value for a vars cell.
+ *  A list literal rendered as ONE plain string under Lbl flips the cell
+ *  rtl (textDir), and UAX#9 N1 then merges the quoted items into one RTL
+ *  run — the cell prints the mirror (['هيل', 'قهوة'] for code
+ *  ['قهوة', 'هيل']; the reopened 07:20 defect, born RED in
+ *  tests/ci/py-lists-cell-order.test.mjs). The fix rides the valueNode
+ *  path: the cell is ONE LTR isolate (direction:ltr +
+ *  unicode-bidi:isolate on the text element) and every quoted literal
+ *  is its own CodeTspan island, so the UBA can never merge the items —
+ *  each list reads `[` first, in code order, in BOTH locales.
+ *  The plain `value` string stays the row's machine-readable truth
+ *  (aria-label + the py-code-line oracle). */
+export function PyLitValue({ open, close, items, sep = ", " }: {
+  open: string;
+  close: string;
+  /** the quoted literals IN CODE ORDER ("تمر" / 'قهوة' / ("جدة")) */
+  items: string[];
+  sep?: string;
+}) {
+  return (
+    <>
+      {open}
+      {items.map((it, i) => (
+        <React.Fragment key={i}>
+          {i > 0 ? sep : null}
+          <CodeTspan text={it} />
+        </React.Fragment>
+      ))}
+      {close}
+    </>
+  );
+}
 
 const PAD_X = 16;
 const ROW_H = 26;

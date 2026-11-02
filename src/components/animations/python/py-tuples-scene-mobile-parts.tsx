@@ -23,7 +23,7 @@ import {
 import { CodeTspan } from "../scene-text";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 import type { PyTuplesLabels } from "./py-tuples-labels";
-import { PyCodePanel, PyVarsTable } from "./py-code-panel";
+import { PyCodePanel, PyVarsTable, PyLitValue } from "./py-code-panel";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";
@@ -230,8 +230,14 @@ export function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
             <tspan fill={CYAN}>)</tspan><tspan fill={INK2}>: </tspan><tspan fill={CYAN}>79</tspan><tspan fill={INK2}>{"}"}</tspan>
           </text>,
         ]} />
+      {/* ORDERS 08:08 (reopened): the distances cell rides the valueNode
+          path — ONE LTR isolate + one CodeTspan island per quoted key —
+          exactly the accepted desktop §8 treatment. The bare string
+          flipped the cell rtl and UAX#9 N1 printed the mirror
+          {79 :('مكة','جدة')}; born RED in py-lists-cell-order. */}
       <PyVarsTable x={16} y={150} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
-        rows={[{ name: "distances", value: `{(${q(PY_TUPLES_SCENE_T4)}, ${q(PY_TUPLES_SCENE_T5)}): 79}`, fresh: true }]} />
+        rows={[{ name: "distances", value: `{(${q(PY_TUPLES_SCENE_T4)}, ${q(PY_TUPLES_SCENE_T5)}): 79}`, fresh: true,
+          valueNode: <PyLitValue open="{(" close="): 79}" items={[q(PY_TUPLES_SCENE_T4), q(PY_TUPLES_SCENE_T5)]} /> }]} />
       {/* the hash gate + the wax stamp that fires as the tuple crosses */}
       <Fade delay={0.5}>
         <rect x={150} y={224} width={90} height={48} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2} />

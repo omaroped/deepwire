@@ -1,0 +1,14 @@
+✓ the MUST-FAIL control (the pre-fix plain-string cell) is flagged
+✓ the fixture yielded real list cells (16 over 16 tables)
+  ✗ lists-m-s1-ar: "⁦["تمر", "قهوة", "هيل"]⁩" items 2<1<0 first "["
+  ✗ lists-d-s1-ar: "⁦["تمر", "قهوة", "هيل"]⁩" items 2<1<0 first "["
+  ✗ lists-m-s3-ar: "⁦["تمر", "قهوة", "هيل"]⁩" items 2<1<0 first "["
+  ✗ lists-d-s3-ar: "⁦["تمر", "قهوة", "هيل"]⁩" items 2<1<0 first "["
+  ✗ tuples-m-s5-ar: "{('جدة', 'مكة'): 79}" items 1<0 first "}"
+  ✗ lists-m-s1-en: "⁦["تمر", "قهوة", "هيل"]⁩" items 2<1<0 first "["
+  ✗ lists-d-s1-en: "⁦["تمر", "قهوة", "هيل"]⁩" items 2<1<0 first "["
+  ✗ lists-m-s3-en: "⁦["تمر", "قهوة", "هيل"]⁩" items 2<1<0 first "["
+  ✗ lists-d-s3-en: "⁦["تمر", "قهوة", "هيل"]⁩" items 2<1<0 first "["
+  ✗ tuples-m-s5-en: "{('جدة', 'مكة'): 79}" items 1<0 first "}"
+✗ every list cell reads [ first, in code order — AR+EN, both compositions — 10 mirrored cells
+py-lists cell-order: 1 FAILURES

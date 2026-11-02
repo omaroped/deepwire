@@ -16,7 +16,7 @@ import { motion } from "framer-motion";
 import { Lbl, Chip, Check, Cross } from "../shared";
 import { Pop, Fade, Rotor, ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01 } from "./py-lists-kit";
 import type { PyListsLabels } from "./py-lists-labels";
-import { PyCodePanel, PyVarsTable } from "./py-code-panel";
+import { PyCodePanel, PyVarsTable, PyLitValue } from "./py-code-panel";
 import { PY_LISTS_SCENE_T6, PY_LISTS_SCENE_T9, PY_LISTS_SCENE_T10 } from "./py-lists-scene-texts";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -61,11 +61,10 @@ export function MNote({ title, text, color = ACC }: { title: string; text: strin
   </>);
 }
 
-/* Python's repr quotes str items with single quotes (the desktop q/iso
-   pair): the part table value carries one isolate per Arabic item so the
-   code order stays LTR in both locales (UAX#9 N1) */
+/* Python's repr quotes str items with single quotes (the desktop q
+   pair). The per-literal LTR islands ride the VALUE NODE (PyLitValue) —
+   the old iso() string marks retire with the mirror (ORDERS 08:08). */
 const q = (v: string) => `'${v.slice(1, -1)}'`;
-const iso = (v: string) => `\u2066${v}\u2069`;
 
 /* the three shared mobile primitives — also used by the mobile file's
    steps 1–3 (imported back from here) */
@@ -132,9 +131,14 @@ export function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: 
       </motion.g>
       {/* D15-line: the part table rides UNDER the panel, inside the
           at-rest window (the ~278 u phone crop) — the settled copy state
-          is machine-readable AND user-visible at rest */}
+          is machine-readable AND user-visible at rest. ORDERS 08:08:
+          the cell is ONE LTR isolate + one CodeTspan island per quoted
+          literal — `['قهوة', 'هيل']` reads in code order in BOTH
+          locales (the plain string mirrored it; born RED in
+          py-lists-cell-order). */}
       <PyVarsTable x={16} y={150} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[{
-        name: "part", value: `\u2066[${iso(q(PY_LISTS_SCENE_T9))}, ${iso(q(PY_LISTS_SCENE_T10))}]\u2069`, fresh: u >= 0.82,
+        name: "part", value: `[${q(PY_LISTS_SCENE_T9)}, ${q(PY_LISTS_SCENE_T10)}]`, fresh: u >= 0.82,
+        valueNode: <PyLitValue open="[" close="]" items={[q(PY_LISTS_SCENE_T9), q(PY_LISTS_SCENE_T10)]} />,
       }]} />
       {/* ghost copies rise to the newborn shelf — compressed to the
           window (h 32); the curl connectors retire (the table took their

@@ -29,7 +29,7 @@ import {
   ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01,
   Cell, GhostCell, Pop, Fade, StampRow, QueryFlight, DrawPath,
 } from "./py-lists-kit";
-import { PyCodePanel, PyVarsTable } from "./py-code-panel";
+import { PyCodePanel, PyVarsTable, PyLitValue } from "./py-code-panel";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { PyListsMobileScene } from "./py-lists-scene-mobile";
@@ -99,11 +99,14 @@ function StepShelf({ labels: L }: { labels: PyListsLabels }) {
           </text>,
         ]} />
         {/* the §8 variables table — the name is born bound to the shelf.
-            The composed list value rides ONE LRI…PDI isolate (the rb-ik
-            bidi pattern): the quoted Arabic items keep code order LTR
-            inside the table's Lbl instead of re-resolving RTL (UAX#9 N1). */}
+            ORDERS 08:08: the list cell rides the valueNode path — ONE LTR
+            isolate + one CodeTspan island per quoted literal — the fruits
+            read [ first in code order in BOTH locales (a bare string
+            merges the items into one RTL run, UAX#9 N1 — the reopened
+            mirror; born RED in py-lists-cell-order). */}
         <PyVarsTable x={690} y={396} w={180} size={12.5} titleSize={13.5} title={L.varsTitle}
-          rows={[{ name: "fruits", value: `\u2066[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]\u2069` }]} />
+          rows={[{ name: "fruits", value: `[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]`,
+            valueNode: <PyLitValue open="[" close="]" items={[PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3]} /> }]} />
       </Fade>
 
       <Fade delay={1.4} y={10}>
@@ -268,7 +271,8 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
         ]} />
         <PyVarsTable x={480} y={410} w={360} size={12.5} titleSize={13.5} title={L.varsTitle}
           rows={[
-            { name: "fruits", value: `\u2066[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]\u2069` },
+            { name: "fruits", value: `[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]`,
+              valueNode: <PyLitValue open="[" close="]" items={[PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3]} /> },
             { name: "last", value: `\u2066${PY_LISTS_SCENE_T12}\u2069`, fresh: true },
           ]} />
       </Fade>
@@ -285,9 +289,10 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
 const sliceWindow = (u: number) => ({ x: 371, w: 192 });
 const cellSpan = (i: number) => ({ a: 280 + i * 96, b: 366 + i * 96 });
 
-/* Python's repr quotes str items with single quotes */
+/* Python's repr quotes str items with single quotes. The per-literal
+   LTR islands ride the VALUE NODE (PyLitValue) — the old iso() string
+   marks retire with the mirror (ORDERS 08:08). */
 const q = (v: string) => `'${v.slice(1, -1)}'`;
-const iso = (v: string) => `\u2066${v}\u2069`;
 
 function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: number }) {
   const u = clamp01(stepT);
@@ -374,10 +379,14 @@ function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: number 
       {/* §8 table (python3: part = fruits[1:3] → ['قهوة', 'هيل']; fruits keeps 4 items) */}
       <Fade delay={0.4} y={14}>
         <PyVarsTable x={640} y={388} w={250} size={12.5} titleSize={13} title={L.varsTitle} rows={[{
-          /* SVG text ignores CSS bidi isolation here, so the row carries
-             explicit LRI…PDI marks: one around the list, one per Arabic
-             item — code order stays LTR in both locales */
-          name: "part", value: `\u2066[${iso(q(PY_LISTS_SCENE_T9))}, ${iso(q(PY_LISTS_SCENE_T10))}]\u2069`, fresh: u >= 0.82,
+          /* ORDERS 08:08: the cell is ONE LTR isolate (direction:ltr +
+             unicode-bidi:isolate on the text element) and each quoted
+             literal rides its own CodeTspan island — code order holds in
+             BOTH locales; the earlier "SVG ignores CSS isolation" note
+             was the N1 run-merge without per-item islands (disproven by
+             scripts/dbg-d15-bidi-probe2.mjs, variant E). */
+          name: "part", value: `[${q(PY_LISTS_SCENE_T9)}, ${q(PY_LISTS_SCENE_T10)}]`, fresh: u >= 0.82,
+          valueNode: <PyLitValue open="[" close="]" items={[q(PY_LISTS_SCENE_T9), q(PY_LISTS_SCENE_T10)]} />,
         }]} />
       </Fade>
 

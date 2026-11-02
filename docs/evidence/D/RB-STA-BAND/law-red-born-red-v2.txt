@@ -1,0 +1,15 @@
+# rb-sta-band-cuts red — 2026-11-02T17:17:56.474Z
+class A: plate ⊂ visible stage ∧ every plate line ⊂ plate inset ≥ 4 px — s1 × AR+EN × 390+360
+class B: no narration-card <p> line box straddles the band bottom ∧ the overflowing card scrolls — s1+s3 × AR+EN × 390+360
+slices: STA_VW=* STA_LOC=* STA_STEPS=*
+ROW COUNT: 8 rows, 7 red
+failures: 7
+rbsta-ar-390-s1: ERROR TimeoutError: goto: Timeout 45000ms exceeded.
+Call log:
+  - navigating to "http://localhost:4311/ar/
+rbsta-en-390-s1: band 642 slices 1 line box(es) of "The idea: three phases on one ring" [{"t":640.5,"b":662.5,"edge":642}]
+rbsta-en-390-s3: band 642 slices 1 line box(es) of "The idea: the real vacuum closes t" [{"t":640.5,"b":662.5,"edge":642}]
+rbsta-ar-360-s1: band 538 slices 1 line box(es) of "الفكرة: ثلاث مراحل على حلقة واحدة " [{"t":528.3,"b":550.3,"edge":538}]
+rbsta-ar-360-s3: band 538 slices 1 line box(es) of "الفكرة: المكنسة الحقيقية تغلق الحل" [{"t":528.3,"b":550.3,"edge":538}]
+rbsta-en-360-s1: band 538 slices 1 line box(es) of "The idea: three phases on one ring" [{"t":527.5,"b":549.5,"edge":538}]
+rbsta-en-360-s3: band 538 slices 1 line box(es) of "The idea: the real vacuum closes t" [{"t":527.5,"b":549.5,"edge":538}]

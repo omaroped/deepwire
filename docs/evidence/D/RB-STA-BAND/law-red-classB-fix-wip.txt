@@ -1,0 +1,14 @@
+# rb-sta-band-cuts red — 2026-11-02T17:21:52.911Z
+class A: plate ⊂ visible stage ∧ every plate line ⊂ plate inset ≥ 4 px — s1 × AR+EN × 390+360
+class B: no narration-card <p> line box straddles the band bottom ∧ the overflowing card scrolls — s1+s3 × AR+EN × 390+360
+slices: STA_VW=* STA_LOC=* STA_STEPS=*
+ROW COUNT: 8 rows, 8 red
+failures: 8
+rbsta-ar-390-s1: band 642 slices 1 line box(es) of "الفكرة: ثلاث مراحل على حلقة واحدة " [{"t":612.8,"b":634.8,"edge":630.3}]
+rbsta-ar-390-s3: band 642 slices 1 line box(es) of "الفكرة: المكنسة الحقيقية تغلق الحل" [{"t":612.8,"b":634.8,"edge":630.3}]
+rbsta-en-390-s1: band 642 slices 2 line box(es) of "The idea: three phases on one ring" [{"t":612,"b":634,"edge":629.5},{"t":640.5,"b":662.5,"edge":642}]
+rbsta-en-390-s3: band 642 slices 2 line box(es) of "The idea: the real vacuum closes t" [{"t":612,"b":634,"edge":629.5},{"t":640.5,"b":662.5,"edge":642}]
+rbsta-ar-360-s1: band 538 slices 2 line box(es) of "الفكرة: ثلاث مراحل على حلقة واحدة " [{"t":499.8,"b":521.8,"edge":517.3},{"t":528.3,"b":550.3,"edge":538}]
+rbsta-ar-360-s3: band 538 slices 2 line box(es) of "الفكرة: المكنسة الحقيقية تغلق الحل" [{"t":499.8,"b":521.8,"edge":517.3},{"t":528.3,"b":550.3,"edge":538}]
+rbsta-en-360-s1: band 538 slices 2 line box(es) of "The idea: three phases on one ring" [{"t":499,"b":521,"edge":516.5},{"t":527.5,"b":549.5,"edge":538}]
+rbsta-en-360-s3: band 538 slices 2 line box(es) of "The idea: the real vacuum closes t" [{"t":499,"b":521,"edge":516.5},{"t":527.5,"b":549.5,"edge":538}]

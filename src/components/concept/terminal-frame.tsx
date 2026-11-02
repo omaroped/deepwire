@@ -14,7 +14,7 @@
    focused; floating FABs hide via html[data-focus].
    ============================================================ */
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Pause, SkipBack, SkipForward, RotateCcw, Gauge, Maximize2, Minimize2, ChevronLeft, ChevronRight, Globe } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -335,8 +335,50 @@ export function NarrationPanel({
   useEffect(() => {
     if (!m.active) setShown(step);
   }, [m.active, step]);
+  /* RB-STA-BAND class B (w2c5, ORDERS 16:00): the card's visible band
+     ended MID-LINE of the narration prose — a 1.5 px sliver of the
+     next line @390, ~10 px @360 — the paragraph read as cut
+     mid-sentence (EN s1/s3, every lang @360). "Make it fit or
+     scroll": the flow (narration + label) now clips ITSELF at a
+     WHOLE-LINE boundary of the band (floor(band − flowTop) / lh
+     whole lines) and scrolls inside it — the cut is a clean line
+     edge and the full prose stays reachable by scrolling the flow.
+     Layout only: no text, size, or docked-cap change; the d18-fit F3
+     count holds (5 whole lines @390 ≥ 4, 3 @360 ≥ 3 — the aria-live
+     paragraph keeps its layout box, only the paint clips). */
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const flowRef = useRef<HTMLDivElement | null>(null);
+  const paraRef = useRef<HTMLParagraphElement | null>(null);
+  const [clampPx, setClampPx] = useState<number | null>(null);
+  useEffect(() => {
+    const measure = () => {
+      const card = cardRef.current;
+      const flow = flowRef.current;
+      const para = paraRef.current;
+      if (!card || !flow || !para) return;
+      const lh = parseFloat(getComputedStyle(para).lineHeight);
+      if (!(lh > 0)) return;
+      const cardB = card.getBoundingClientRect().bottom;
+      const flowT = flow.getBoundingClientRect().top;
+      const paraT = para.getBoundingClientRect().top;
+      const room = cardB - paraT;
+      if (!(room > 0)) return;
+      /* whole PARAGRAPH lines: the flow keeps the para's own top
+         offset (mt-2) and clips k × lh below the para's first line —
+         clamping from the flow's top would land the edge mid-line */
+      const next = (paraT - flowT) + Math.max(1, Math.floor(room / lh)) * lh;
+      setClampPx((prev) => (prev != null && Math.abs(prev - next) < 1 ? prev : next));
+    };
+    measure();
+    const t = window.setTimeout(measure, 700); /* late fonts/layout settle */
+    window.addEventListener("resize", measure);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
   return (
-    <div className="dw-narr-card rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-4">
+    <div ref={cardRef} className="dw-narr-card rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-4">
       {/* P10-B1 (Q6.4, axe heading-order): h2, not h3 — the overlay's visible
           heading run starts at h1 (concept title in the header) and this panel
           is its first child section; h3 skipped a level. */}
@@ -346,14 +388,21 @@ export function NarrationPanel({
           {stepIndex + 1}/{total}
         </span>
       </div>
-      <p
-        key={shown ? shown.id : "empty"}
-        aria-live="polite"
-        className={`mt-2 text-[15px] leading-[1.9] text-[var(--ink-2)]${m.active ? "" : " narration-fresh"}`}
+      <div
+        ref={flowRef}
+        className="dw-narr-flow"
+        style={clampPx != null ? { maxHeight: clampPx, overflowY: "auto", overscrollBehavior: "contain" } : undefined}
       >
-        {shown ? shown.narration : ""}
-      </p>
-      <p className="mt-2 text-xs text-[var(--ink-3)]">{dict.concept.narration}</p>
+        <p
+          ref={paraRef}
+          key={shown ? shown.id : "empty"}
+          aria-live="polite"
+          className={`mt-2 text-[15px] leading-[1.9] text-[var(--ink-2)]${m.active ? "" : " narration-fresh"}`}
+        >
+          {shown ? shown.narration : ""}
+        </p>
+        <p className="mt-2 text-xs text-[var(--ink-3)]">{dict.concept.narration}</p>
+      </div>
     </div>
   );
 }

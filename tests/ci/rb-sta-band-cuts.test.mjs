@@ -116,7 +116,12 @@ const MEASURE = () => {
   }
   out.plate = plate;
   out.fbLines = fbLines;
-  /* class B: the narration card + every <p> line box vs the band bottom */
+  /* class B: the narration card + every <p> line box vs every clip
+     edge — a line is SLICED when a clipping ancestor's bottom edge
+     cuts through its box (line.t + 1 < edge < line.b − 1). The edges
+     start at the card band; the fix (a whole-line flow clamp) clips
+     at its own boundary INSIDE the band, so the detector walks the
+     real paint order instead of assuming the band is the only cut. */
   const dlg = document.querySelector(".concept-overlay-dialog");
   const card = dlg ? dlg.querySelector(".dw-narr-card") : null;
   if (!card) return { ...out, noCard: true };
@@ -124,6 +129,17 @@ const MEASURE = () => {
   const bandB = cr.bottom;
   const paras = [];
   for (const p of card.querySelectorAll("p")) {
+    /* the clip edges this paragraph paints under: card band + every
+       clipping ancestor up to the dialog (the flow wrapper included) */
+    const edges = [bandB];
+    let anc = p.parentElement;
+    while (anc && anc !== dlg && anc !== document.body) {
+      const st = getComputedStyle(anc);
+      if (st.overflowY !== "visible" && st.overflowY !== "clip") {
+        edges.push(anc.getBoundingClientRect().bottom);
+      }
+      anc = anc.parentElement;
+    }
     const range = document.createRange();
     range.selectNodeContents(p);
     const rects = [...range.getClientRects()].filter((r) => r.width > 2 && r.height > 2);
@@ -133,12 +149,19 @@ const MEASURE = () => {
       if (last && Math.abs(last.t - r.top) < 3) last.b = Math.max(last.b, r.bottom);
       else lines.push({ t: r.top, b: r.bottom });
     }
-    const sliced = lines.filter((l) => l.t < bandB - 1 && l.b > bandB + 1);
+    const sliced = [];
+    /* the line paints inside the INTERSECTION of all ancestor clips:
+       only the tightest (lowest) clip bottom can cut it — a line
+       fully below an upper clip edge paints nothing at all */
+    const minEdge = Math.min(...edges);
+    for (const l of lines) {
+      if (l.t + 1 < minEdge && minEdge < l.b - 1) { sliced.push({ t: +l.t.toFixed(1), b: +l.b.toFixed(1), edge: +minEdge.toFixed(1) }); }
+    }
     if (lines.length) {
       paras.push({
         txt: (p.textContent || "").trim().slice(0, 34),
         lines: lines.length,
-        sliced: sliced.map((l) => ({ t: +l.t.toFixed(1), b: +l.b.toFixed(1) })),
+        sliced,
       });
     }
   }

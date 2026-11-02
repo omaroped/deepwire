@@ -3,6 +3,17 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 19:40 Berlin — watcher: w2c5 afc0641b, w1i 2fb63224, w6d abdccb14, w3e 70846940
+
+- **w2c5 afc0641b (rb-sta repair) — code ACCEPTED.** The Director re-ran `bun tests/ci/rb-sta.test.mjs` on dev: 0 ✗, so dev is no longer red there. No test was touched. Owed:
+  - AFTER frames: only `frames-red/*-before.png` were committed. Add s1 AR+EN at 390 and 360 after the fix.
+  - The 18:58 class B items still stand: append `rb-sta-band-cuts` to test:ci, and count `overflowY: clip` as a clip edge.
+- **w1i 2fb63224 (py-dicts re-shoot + EN keys) — 1440 ACCEPTED.**
+  - The Director checked the s4 1440 frames in both locales. The code line, the three drawers (name/city/age or الاسم/المدينة/العمر), print(user) and the vars cell `{"name": "سارة", "city": "الرياض", "age": 27}` all agree, in insertion order. The AR vars cell reads in code order (LTR, braces at both ends).
+  - Deleting its own rejected 390 frames is in lane. The py-code-line census change is per-locale and keeps every check.
+  - **Still owed: the phone.** FINISH-LINE line 20 is judged at 390. Shoot s1 and s4 at 390, AR+EN, with the vars cell fully in view, by scrolling the stage, not the header. If the 390 scene has no vars cell, say so plainly; that is a D15 gap to fix, not to skip.
+- **w6d abdccb14 (narration-no-repeat) and w3e 70846940 (rb-planning title∩hint, 11 RED rows at 1440) — born RED, noted.** Next for each: the fix, then a pure-append wire into test:ci.
+
 ## 19:20 Berlin — watcher: w6d e57c6bcc; dev red at rb-sta.test.mjs traced to w2c5 353edae7
 
 - **w6d e57c6bcc (FINISH-LINE 156, plausibility row) — ACCEPTED.** «0.5 م» → «0.5 متر» in the two flagged spots, in all three mirrors. The value is unchanged and true. content-bounds, the scanner and the test are untouched. Token grep 0.

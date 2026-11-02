@@ -160,16 +160,12 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
         opKeys={[0, 1, 1, 1, 0]} delay={1.9} dur={1.2} flashX={249} flashY={288} flashDelay={2.5} />
       <Pop x={292} y={402} delay={3.0}><Lbl x={292} y={402} size={16} weight={800} fill={AMBER}>{PY_LISTS_SCENE_T5}</Lbl></Pop>
       <MCard>
+        {/* D15-line: the card code echoes retire — the panel IS the reads
+            now (a 2-row echo island would re-trip the census active rule);
+            the titles keep the positive/negative caption (disclosed,
+            never a shrink) */}
         <Lbl x={195} y={478} size={16} weight={700} fill={CYAN}>{L.positiveIndex}</Lbl>
         <Lbl x={195} y={546} size={16} weight={700} fill={AMBER}>{L.negativeIndex}</Lbl>
-        <g data-dw-code="true">
-          <Lbl x={195} y={512} size={16} fill="var(--stage-ink)">
-            <tspan fill={VIOLET}>fruits</tspan><tspan fill={INK2}>[0] → </tspan><tspan fill={GREEN}>{PY_LISTS_SCENE_T4}</tspan>
-          </Lbl>
-          <Lbl x={195} y={580} size={16} fill="var(--stage-ink)">
-            <tspan fill={VIOLET}>fruits</tspan><tspan fill={INK2}>[-1] → </tspan><tspan fill={GREEN}>{PY_LISTS_SCENE_T5}</tspan>
-          </Lbl>
-        </g>
       </MCard>
     </motion.g>
   );

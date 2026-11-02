@@ -123,3 +123,23 @@ x; 0.26 → 0.60 → 0.82 y — all hand-verified), units م/(m), and the link-l
 rides the same step (the (—,—) → values transition; the law's timing block cited at the
 wrap). Frames caught the pre-lit beat in both langs; the lit state is the s4 loop the
 law drives.
+
+## s5 — workspace: the ring of reach (step 5) — geometry truth (line-17 frame)
+
+- ar-390 (plain): the reach ring drawn as a semicircular envelope CENTRED ON THE BASE
+  joint, chip «نطاق الوصول» at the edge, the folded arm inside. Narration «حلقة
+  الوصول» 5/6: «نصف القطر 0.42 + 0.34 + 0.23 = 0.99 م؛ النقطة (0.63، 0.67) م تبعد
+  0.92 م فهي داخل الحلقة، والنقطة (0.80، 0.80) م تبعد 1.13 م فهي خارجها مهما حرّكت
+  المفاصل» — hand-checked: √(.63²+.67²) = 0.920 ✓ inside; √(.80²+.80²) = 1.131 ✓
+  outside; R = the stretched sum ✓. (AR pair display bidi-flips as documented at s3.)
+- ar-390-focus: the dimension bracket under the ground line drawn «R = ٠.٩٩ م»
+  (green, Arabic-Indic value + م, Latin R per R6); legend «داخلها: كل ما يمكن بلوغه»
+  (green) / «خارجها: مستحيل مهما جهدت» (red); value row «R | ٠.٩٩ م».
+- en-390 (plain): "The ring of reach" 5/6: "the farthest point comes when the arm is
+  stretched straight. Worked example:" (cut; full text in dump). Byte-same ring.
+- en-390-focus: "the workspace" chip, "R = 0.99 m" bracket, "inside: everything
+  reachable" / "beyond: impossible however hard you try", row "R | 0.99 m".
+
+Verdict s5 — numbers/units TRUE (R = l1+l2+l3 = 0.99 m, both probe points' distances
+exact to the stated precision), inside/outside semantics drawn and stated, ring centred
+on the base joint, SI metres everywhere.

@@ -1,0 +1,5 @@
+# rb-fsm-phone-fit green — 2026-11-02T22:07:02.363Z
+contract: the rb-fsm stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × steps 1..5
+slices: FSM_VW=* FSM_LOC=* FSM_STEPS=*
+ROW COUNT: 20 rows, 0 red
+failures: 0

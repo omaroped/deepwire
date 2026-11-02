@@ -43,17 +43,18 @@ export { MStepMoods, MStepMission, MStepEvent, MStepReact, MStepLoop } from "./r
 
 /* ---------- the mobile stage wrapper (one importer line) ---------- */
 
-/** Phone chrome for the rb-fsm scene: 16 px title header + DWG tag,
- *  then the active M-step (stage SVG over teaching panel). */
+/** Phone chrome for the rb-fsm scene: the stage svg OWNS the first-view
+ *  band (FL63-fsm, ORDERS 22:40 — the visible 16 px title header used to
+ *  sit INSIDE the bounded window and pushed the svg's bottom 16 px past
+ *  the fold at 390 / 62 px at 360; the census/law red rows). The title is
+ *  sr-only for a11y and the DWG tag moved into the teaching panel head
+ *  (FCapHead, authored in -mobile-steps — the accepted rb-see-think-act
+ *  MCapHead pattern): layout, never a text shrink — every authored
+ *  viewBox unit and the 12 px floor are untouched. */
 export function MFsmStage({ labels: L, children }: { labels: RbFsmLabels; children: ReactNode }) {
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)]">
-      <header className="flex items-baseline justify-between gap-3 px-3 pb-2 pt-3">
-        <h3 dir="auto" className="text-[16px] font-bold leading-snug text-[var(--ink)]">
-          {L.title}
-        </h3>
-        <span className="shrink-0 font-mono text-[12px] text-[var(--ink-3)]">DWG RBT-03 · STATE MAP</span>
-      </header>
+      <h3 className="sr-only">{L.title}</h3>
       {children}
     </section>
   );

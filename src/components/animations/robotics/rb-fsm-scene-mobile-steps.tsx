@@ -38,6 +38,19 @@ const INK3 = "var(--ink-3)";
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const rad = (a: number) => (a * Math.PI) / 180;
 
+/* ---------- the teaching panel's head row (FL63-fsm) ----------
+   Title + DWG tag (15 px / 12 px): the caption-card chrome the stage
+   band no longer carries — the svg owns the band, the panel owns the
+   head (the accepted rb-see-think-act MCapHead pattern). */
+export function FCapHead({ labels: L }: { labels: RbFsmLabels }) {
+  return (
+    <div className="mb-2 flex items-baseline justify-between gap-3">
+      <h3 dir="auto" className="text-[15px] font-bold leading-snug text-[var(--ink)]">{L.title}</h3>
+      <span className="shrink-0 font-mono text-[12px] text-[var(--ink-3)]">DWG RBT-03 · STATE MAP</span>
+    </div>
+  );
+}
+
 /* ---------- the vertical machine layout (scaled to the card) ----------
    Five pills stacked down x=480 (idle → patrol → obstacle → avoid → resume,
    the module's STATES order); four forward elbows out the x=840 rail, two
@@ -226,6 +239,7 @@ export function MStepMoods({ labels: L }: MStepProps<RbFsmLabels>) {
         <MPills labels={L} ys={FULL_YS} font={FULL_FONT} w={FULL_W} h={FULL_H} pop />
       </MStage>
       <MPanel>
+        <FCapHead labels={L} />
         <MHint text={L.s1Hint} />
         <MPill label={L.footerChip} color={ACC} />
       </MPanel>
@@ -259,6 +273,7 @@ export function MStepMission({ labels: L, stepT }: MStepProps<RbFsmLabels>) {
         <MobileRobotGlyph pose={pose} view={v} />
       </MStage>
       <MPanel>
+        <FCapHead labels={L} />
         <MHint text={L.s2Hint} />
         <MSwatch color={INK3} label={L.patrolPath} />
       </MPanel>
@@ -306,6 +321,7 @@ export function MStepEvent({ labels: L }: MStepProps<RbFsmLabels>) {
           ys={[303.4, 303.4, 303.4, 303.4]} delay={1.0} dur={1.5} />
       </MStage>
       <MPanel>
+        <FCapHead labels={L} />
         <MHint text={L.s3Hint} />
         <MPill label={L.freezeChip} color={DANGER} />
       </MPanel>
@@ -356,6 +372,7 @@ export function MStepReact({ labels: L, stepT }: MStepProps<RbFsmLabels>) {
         </motion.g>
       </MStage>
       <MPanel>
+        <FCapHead labels={L} />
         <MHint text={L.s4Hint} />
         <MPill label={L.detourNote} color={VIOLET} />
       </MPanel>
@@ -391,6 +408,7 @@ export function MStepLoop({ labels: L, stepT }: MStepProps<RbFsmLabels>) {
         </g>
       </MStage>
       <MPanel>
+        <FCapHead labels={L} />
         <MHint text={L.s5Hint} />
         <MPill label={L.footerChip} color={GREEN} />
       </MPanel>

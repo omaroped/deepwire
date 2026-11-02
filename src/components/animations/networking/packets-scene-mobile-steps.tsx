@@ -139,18 +139,19 @@ export function MStepDissolve({ labels: L }: { labels: PacketsLabels }) {
 
 export function MStepAnatomy({ labels: L }: { labels: PacketsLabels }) {
   const fields = [
-    { y: 250, label: L.srcLabel, value: "192.168.1.10" },
-    { y: 360, label: L.dstLabel, value: "93.184.216.34" },
-    { y: 470, label: L.seqLabel, value: "#7" },
+    { y: 145, label: L.srcLabel, value: "192.168.1.10" },
+    { y: 252, label: L.dstLabel, value: "93.184.216.34" },
+    { y: 359, label: L.seqLabel, value: "#7" },
   ];
   return (
       <MStepShell title={L.title} hints={[L.envelopeNote]}>
-        {/* the header — label above value, never colliding */}
+        {/* FL1-r2: 360 narr-card top unstable (367-386 px = 425 u worst) — the labels
+            title the cards from INSIDE (y 60), pairs 145/252/359 end at 404 u (pinned). */}
         <motion.g initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25, ...EASE }}>
-          <Lbl x={250} y={140} size={38} weight={700} fill={CYAN} anchor="middle">
+          <rect x={40} y={30} width={420} height={380} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={2.2} />
+          <Lbl x={250} y={60} size={38} weight={700} fill={CYAN} anchor="middle">
             {L.headerLabel}
           </Lbl>
-          <rect x={40} y={158} width={420} height={360} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={2.2} />
           {fields.map((f) => (
             <g key={f.label}>
               <Lbl x={64} y={f.y - 30} size={38} anchor="start" fill="var(--ink-2)">
@@ -163,14 +164,14 @@ export function MStepAnatomy({ labels: L }: { labels: PacketsLabels }) {
           ))}
         </motion.g>
         <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, ...EASE }}>
-          <Lbl x={710} y={140} size={38} weight={700} fill={AMBER} anchor="middle">
+          <rect x={500} y={30} width={420} height={380} rx={12} fill={`color-mix(in srgb, ${AMBER} 12%, var(--card))`} stroke={AMBER} strokeWidth={2.2} />
+          <Lbl x={710} y={60} size={38} weight={700} fill={AMBER} anchor="middle">
             {L.payloadLabel}
           </Lbl>
-          <rect x={500} y={158} width={420} height={360} rx={12} fill={`color-mix(in srgb, ${AMBER} 12%, var(--card))`} stroke={AMBER} strokeWidth={2.2} />
           {[0, 1, 2].map((k) => (
-            <rect key={k} x={530} y={210 + k * 62} width={360 - k * 90} height={30} rx={8} fill={AMBER} opacity={0.5 - k * 0.12} />
+            <rect key={k} x={530} y={130 + k * 58} width={360 - k * 90} height={30} rx={8} fill={AMBER} opacity={0.5 - k * 0.12} />
           ))}
-          <Lbl x={710} y={440} size={38} fill="var(--ink-2)" anchor="middle">
+          <Lbl x={710} y={360} size={38} fill="var(--ink-2)" anchor="middle">
             {L.payloadContent}
           </Lbl>
         </motion.g>

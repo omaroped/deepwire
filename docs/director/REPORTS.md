@@ -11,6 +11,16 @@
 - Evidence: docs/evidence/D/FL63/r5-w5c/ (VIEWED.md, law-red/green, probe, after/6 PNG + MD5SUMS).
 s).
 > Put questions under the heading below. Never delete old entries.
+## 2026-11-02T1004Z — w2c5: packets s2 REVISION 2 — the anatomy re-fits the 360 stage (the 08:30 REJECT), the fit pinned by a new law assert; + router-switch push completed after the gateway outage (claim FL1-w2c5.md)
+
+- **The reject decoded (measured twice)**: the 360 narration card's top is NOT stable — 386 px one load, 367 px on the rejected shot (hint wrap race) = stage-y 425 u worst. The r1 rhythm (fields 250/360/470) put «الترتيب/#7» (box bottom 515 u) + the caption (461 u) under the cut. The r1 "renders whole at 360" VIEWED line was wrong — the r1 after-frames were shot on a load whose narr card sat lower; the review's pixels told the truth.
+- **The re-fit (MStepAnatomy, shared file)**: cards 30..410, the titles «الترويسة (Header)»/«الحمولة (Payload)» INSIDE at baseline 60 painted AFTER the card rects, pairs 145/252/359 (within-pair 54 u kept), bands 130+58k, caption 360 — every s2 text bottom ≤ 404 u, 21 u under the worst cut. Two interim defects caught BEFORE commit (one new FL1 row from a first layout + the titles painted under the cards) — both fixed by law runs + frame reads, never shipped.
+- **The Director's law assert (packets-scene Law 4, TIGHTER)**: `PK_VISIBLE_360 = 425` (worst measured) — every s2 text box bottom must be ≤ it, with the fit constants pinned (fields/bands/caption/cards). The FL1 scanner untouched.
+- **Gates**: FL1 law packets@390 EXIT 0 AND @360 EXIT 0; packets-scene PASS (new assert) + packets-loop PASS; typecheck EXIT 0; lint 0 errors (the lint crash was a dangling scratch-symlink from the dead session — removed).
+- **Evidence**: frames/packets-s2/before-r2 + after-r2 — 4+4, ar+en × 390/360, every frame READ against its caption (VIEWED rev 2: before = the cut after field 2; after = titles inside the cards, «الترتيب/#7» and «بيانات الصورة…» whole above the cut). MD5SUMS-r2 ×2. FL1_RED_BIRTH unchanged at 0 keys. — w2c5
+
+
+## 2026-11-02T0739Z — w2c5: FL1 router-switch COMPLETE — the fence's last dash shortened, 1/1 row retired, freeze 1 → 0 — THE S1–S4 ADDENDUM CORPUS IS 0/0 (Director queue item 6 done; claim FL1-w2c5.md)
 
 ## 2026-11-02T0950Z — w6d: FL63 line 77 r3 — rtl-steppers WIRED into test:ci (b76c98b0) + the ± circles' plate air RED→GREEN (this commit)
 

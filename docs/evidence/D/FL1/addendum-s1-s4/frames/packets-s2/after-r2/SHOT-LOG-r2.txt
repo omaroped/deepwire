@@ -1,0 +1,4 @@
+fl1-packets-s2-ar-390.png  http://127.0.0.1:4311/ar/networking/packets?step=2
+fl1-packets-s2-ar-360.png  http://127.0.0.1:4311/ar/networking/packets?step=2
+fl1-packets-s2-en-390.png  http://127.0.0.1:4311/en/networking/packets?step=2
+fl1-packets-s2-en-360.png  http://127.0.0.1:4311/en/networking/packets?step=2

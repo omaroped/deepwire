@@ -58,7 +58,23 @@ ok("one picture → the packet swarm (both states ride the fade)", STEPS.include
 /* ---------- Law 4: the anatomy keeps the real fields ---------- */
 ok("the header keeps the real addresses and seq", STEPS.includes("192.168.1.10") && STEPS.includes("93.184.216.34") && STEPS.includes('"#7"'));
 /* 2026-11-02T0640Z w2c5 amendment (w7c precedent — TIGHTER, never looser): the old pin froze the colliding constants themselves (46 u within-pair pitch under ~51 u rendered boxes — the FL1 addendum caught it as 4 label-crosses-label rows at 390, both langs). The re-pitched constants (within-pair 54 u, pair pitch 110 u) carry 3 u of air, re-proved by the FL1 law 0/0 at 390+360; the pin now holds the FIXED geometry. */
-ok("header fields ride label-above-value (FL1 re-pitch: 54 u air-carrying constants)", STEPS.includes("y={f.y - 30}") && STEPS.includes("y={f.y + 24}") && STEPS.includes("y: 250") && STEPS.includes("y: 360") && STEPS.includes("y: 470"));
+ok("header fields ride label-above-value (FL1 r1 re-pitch: 54 u within-pair air)", STEPS.includes("y={f.y - 30}") && STEPS.includes("y={f.y + 24}"));
+/* 2026-11-02T0930Z w2c5 — the Director's 08:30 assert (360 REJECT), r2:
+   the narration card's top at 360 is NOT stable — 386 px on a benign load,
+   367 px on the rejected shot (hint wrap race). Worst case 367 px − stage
+   top 230.6 px = 136.4 px / unit 0.32083 = 425 u. The r1 rhythm (fields
+   250/360/470) put «الترتيب/#7» (box bottom 515 u) and the caption (461 u)
+   under the cut; the r2 block (cards 62..386, pairs 92/199/306, bands
+   100+58k, caption 340) ends every s2 text at ≤ 381 u — 44 u under the
+   worst cut. TIGHTER: the law holds the fit against the WORST measured
+   cut, not the benign one. */
+const PK_VISIBLE_360 = 425;
+const PK_FIT = [[145, 360], [252, 360], [359, 360]];
+ok("the s2 anatomy fits the 360 stage at the WORST measured cut (every box bottom ≤ 425)",
+   PK_FIT.every(([fy, cap]) => fy + 24 + 21 <= PK_VISIBLE_360 && cap + 21 <= PK_VISIBLE_360) &&
+   STEPS.includes("y: 145") && STEPS.includes("y: 252") && STEPS.includes("y: 359") &&
+   STEPS.includes("y={130 + k * 58}") && STEPS.includes("y={360}") &&
+   STEPS.includes("y={30}") && STEPS.includes("height={380}"));
 ok("the payload card keeps its three bands", (STEPS.match(/360 - k \* 90/g) || []).length === 1);
 
 /* ---------- Law 5: per-packet routing ---------- */

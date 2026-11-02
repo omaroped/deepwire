@@ -1,0 +1,34 @@
+### ar (2026-11-02T05:48:09.523Z)
+svg: DWG RBT-07 · DOF FK
+svg: درجات الحرية والحركة الأمامية
+svg: الموضع يحتاج ثلاثة أرقام والاتجاه ثلاثة
+svg: ست درجات تكفي تمامًا
+svg: x
+svg: R
+svg: y
+svg: P
+svg: z
+svg: Y
+svg: DOF
+svg: ٣
+svg: ٣ ← ٦
+narr: الفكرة: وضع اليد في الفضاء كاملًا يحتاج موضعًا من ثلاثة أرقام واتجاهًا من ثلاثة، وكل مفصل يمنح رقمًا واحدًا من الستة؛ لذلك تستقر الأذرع الصناعية عند ستة مفاصل. مثال بالأرقام: 3 للموضع + 3 للاتجاه = 6، والعدّاد على المسرح يصعد من 3 إلى 6 كلما أضاء زوج. خطأ شائع: ظنّ أن كل مفصل إضافي يزيد دقة الوصول — بعد الستة لا يضيف قدرة جديدة على وضع اليد، بل حلولًا أكثر للهدف نفسه وحسابًا أثقل. في الواقع: الذراع الصناعية UR5 ستة مفاصل بالضبط. سؤال سريع: كم مفصلًا نحتاج على الأقل لوضع اليد في الفضاء بموضع واتجاه معًا؟ أ) 3 ب) 6 ج) 9. الجواب: ب، لأن الموضع ثلاثة أرقام والاتجاه ثلاثة.
+narr: الشرح
+
+### en (2026-11-02T05:48:17.669Z)
+svg: DWG RBT-07 · DOF FK
+svg: DOF & Forward Kinematics
+svg: position needs three numbers, orientation three more
+svg: six suffice
+svg: x
+svg: R
+svg: y
+svg: P
+svg: z
+svg: Y
+svg: DOF
+svg: 3
+svg: 3 → 6
+narr: The idea: placing a hand fully in space needs a position of three numbers and an orientation of three, and each joint supplies one of the six; that is why industrial arms settle at six joints. Worked example: 3 for position + 3 for orientation = 6, and the counter on the stage climbs from 3 to 6 as each pair lights. Common mistake: thinking each extra joint improves reach accuracy — beyond six it adds no new ability to place the hand, only more solutions for the same goal and heavier maths. In real life: the industrial UR5 arm has exactly six joints. Quick check: how many joints do we need at least to place a hand in space with position and orientation together? a) 3 b) 6 c) 9. Answer: b, because position is three numbers and orientation is three.
+narr: Narration
+

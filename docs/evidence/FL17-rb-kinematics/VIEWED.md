@@ -143,3 +143,21 @@ law drives.
 Verdict s5 — numbers/units TRUE (R = l1+l2+l3 = 0.99 m, both probe points' distances
 exact to the stated precision), inside/outside semantics drawn and stated, ring centred
 on the base joint, SI metres everywhere.
+
+## s6 — why: six joints (step 6) — the FL63-r2 one-digit-system card
+
+- ar-390-focus: DOF card — chip "DOF" (Latin, D17 debt), counter «٣» amber
+  Arabic-Indic, readout drawn «٦ ← ٣» (٦ leftmost, ٣ first-read rightmost, ← pointing
+  forward in the RTL reading) — ONE digit system in the card, the FL63-r2 accepted
+  state; pairs x—R / y—P / z—Y (green left, violet right, dashed connectors).
+- en-390-focus: counter "3", readout "3 → 6", same pairs. Byte-same geometry both
+  langs.
+- ar-390 / en-390 (plain): stage clips below the third pair (the r1/r2 disclosure);
+  narration «لماذا ستة مفاصل؟» 6/6 / "Why six joints?" 6/6 — «مثال بالأرقام: 3
+  للموضع + 3 للاتجاه = 6…» (Latin digits in the §8 text — the D17 lane debt,
+  disclosed; internally consistent per label). Progress 6/6.
+
+Verdict s6 — the DOF card carries ONE digit system per locale (Arabic-Indic AR / Latin
+EN), 3+3=6 arithmetic true, position/orientation pairing drawn. Matches the accepted
+FL63-r2 frames (docs/evidence/D/FL63/r2/after/, same build): re-shot here so the audit
+folder is self-contained.

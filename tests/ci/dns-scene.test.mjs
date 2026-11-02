@@ -105,34 +105,47 @@ ok("the name step keeps the why prose", STEPS.includes("L.whyText") && STEPS.inc
     const y0 = cy - ch / 2, y1 = cy + ch / 2;
     /* FL1 s4fit (ORDERS 08:18): the return row lifts 470 → 404 with the
        record card so the phone fit shows it — pin moved WITH the fix,
-       the assertion structure unchanged (disclosed in REPORTS). */
-    const segs = [...S4.matchAll(/<path d="M (\d+) 404 L (\d+) 404" stroke=\{CYAN\}/g)].map((m) => {
-      const a = Number(m[1]), b = Number(m[2]);
-      return [Math.min(a, b), Math.max(a, b)];
+       the assertion structure unchanged (disclosed in REPORTS).
+       w6d F4 follow-up (dns-phone-fit): the row lifts again 404 → 392,
+       and the pin stops hard-coding the row y: both segments and the
+       arrow are matched at ANY authored row and must sit on the pill's
+       OWN center (cy from the authored Chip literal above) — the row
+       literal can never drift from the pill again (stronger than the
+       404 pin; the disjointness contract itself is unchanged). */
+    const segs = [...S4.matchAll(/<path d="M (\d+) (\d+) L (\d+) \2" stroke=\{CYAN\}/g)].map((m) => {
+      const y = Number(m[2]);
+      const a = Number(m[1]), b = Number(m[3]);
+      return { y, seg: [Math.min(a, b), Math.max(a, b)] };
     });
     ok("s4: the return stroke is broken into two horizontal segments", segs.length === 2);
     const MARGIN = 8; /* ≈ 2.8 px rendered at 390 — a visible break, not a graze */
-    segs.forEach(([a, b], i) => {
+    segs.forEach(({ y, seg: [a, b] }, i) => {
       ok(
         `s4: return segment ${i + 1} stops ${MARGIN} u clear of the pill (seg [${a},${b}] vs pill x [${x0},${x1}])`,
         b < x0 - MARGIN || a > x1 + MARGIN,
       );
       ok(`s4: return segment ${i + 1} is a real stroke (≥ 20 u, len ${b - a})`, b - a >= 20);
+      ok(`s4: return segment ${i + 1} rides the pill's center row (y ${y} vs cy ${cy})`, y === cy);
     });
     if (segs.length === 2) {
-      const leftmost = Math.min(...segs.map((s) => s[0]));
-      const rightmost = Math.max(...segs.map((s) => s[1]));
+      const leftmost = Math.min(...segs.map((s) => s.seg[0]));
+      const rightmost = Math.max(...segs.map((s) => s.seg[1]));
       ok(
         `s4: the broken stroke still spans past the pill on both sides (span [${leftmost},${rightmost}] vs [${x0},${x1}])`,
         leftmost < x0 && rightmost > x1,
       );
     }
-    /* the wire's y must not clip the pill box top/bottom either (same-y check) */
-    ok("s4: the stroke sits on the pill's center row, so the x-clearance is the disjointness", y0 < 404 && 404 < y1);
-    const arrow = S4.match(/<path d="M (\d+) 396 L (\d+) 404 L (\d+) 412"/);
+    /* the stroke's row must not clip the pill box top/bottom either */
+    ok("s4: the stroke sits on the pill's center row, so the x-clearance is the disjointness", y0 < cy && cy < y1);
+    const arrow = S4.match(/<path d="M (\d+) (\d+) L (\d+) (\d+) L (\d+) (\d+)"/);
+    const arrowCentered = !!arrow && Number(arrow[2]) + Number(arrow[6]) === 2 * cy && Number(arrow[4]) === cy;
     ok(
-      `s4: the arrowhead tip stays outside the pill (tip ${arrow ? arrow[2] : "?"} vs pill left ${x0})`,
-      !!arrow && Number(arrow[2]) < x0,
+      `s4: the arrowhead rides the pill's center row (pts ${arrow ? arrow.slice(1).join("/") : "?"} vs cy ${cy})`,
+      arrowCentered,
+    );
+    ok(
+      `s4: the arrowhead tip stays outside the pill (tip ${arrow ? arrow[3] : "?"} vs pill left ${x0})`,
+      !!arrow && Number(arrow[3]) < x0,
     );
     /* paint order: the segments render before the pill (the stroke runs BEHIND it) */
     const chipAt = S4.indexOf('label="93.184.216.34" color={CYAN}');

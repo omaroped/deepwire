@@ -6,3 +6,11 @@ c862f2f409731e5f56c343036de8e1ec  dns-fit-s3-ar-360.png
 be7cb200be8093e8982adfc9e503b18e  dns-fit-s3-ar-390.png
 6ea3dd84183ff27470137ecfafe36f14  dns-fit-s3-en-360.png
 0746e17e71a98b472a7de8089ff14d03  dns-fit-s3-en-390.png
+93606ee4e3923882af167676eb45fbbf  dns-fit-s4-ar-360.png
+d0a4f3fdf479cc153fa679fbd07b3011  dns-fit-s4-ar-390.png
+6c932c90e2f4f649d22529af0ea79584  dns-fit-s4-en-360.png
+4914d12ece854c4c58d1f67637e847eb  dns-fit-s4-en-390.png
+dd5823f57cc3935cf970cd88875e1440  dns-fit-s5-ar-360.png
+7558ffce6ac061c596ff9b544fbae27f  dns-fit-s5-ar-390.png
+b05bbfcce2ccbea9f9462c8395d8dda8  dns-fit-s5-en-360.png
+7737598138a8f3f8f48f373ab5e33f7a  dns-fit-s5-en-390.png

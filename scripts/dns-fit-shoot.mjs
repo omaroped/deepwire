@@ -1,10 +1,12 @@
-/* D20 dns PHONE FIT — after-frames (w6d, Director IM 10:32 + 15:22):
-   dns s2 (chain rows + the stage readout «٣ ← ٢ ← ١») and s3 (the
-   referral target), AR+EN, 390×844 AND 360×740, DPR 2 — the same
-   surface class w0b's D20 rig shot (390×844 DPR 2, light paper theme,
-   consent seeded pre-paint per ORDERS 09:17). Reuses the current
-   standalone build (the GREEN law's build — served state IS tip).
-   Output: docs/evidence/D/FL63/dns-fit/after/*.png + MD5SUMS.txt
+/* D20 dns PHONE FIT — after-frames (w6d, Director IM 10:32 + 15:22,
+   then the F4/F5 follow-up per IM 16:20 acceptance): the s4 return
+   pill and the s5 TTL chip slice, AR+EN, 390×844 AND 360×740, DPR 2
+   — the same surface class w0b's D20 rig shot (390×844 DPR 2, light
+   paper theme, consent seeded pre-paint per ORDERS 09:17). Reuses
+   the current standalone build (the GREEN law's build — served
+   state IS tip). Output: docs/evidence/D/FL63/dns-fit/after/*.png
+   + MD5SUMS.txt (regenerated over the dir — the s2/s3 frames re-hash
+   identically: their source is untouched by this slice).
    Run: bun scripts/dns-fit-shoot.mjs
    ============================================================ */
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -26,7 +28,7 @@ const SEED = `try { localStorage.setItem("deepwire-terms-v1", ${JSON.stringify(J
 let fail = 0;
 for (const vp of [{ w: 390, h: 844 }, { w: 360, h: 740 }]) {
   for (const lang of ["ar", "en"]) {
-    for (const step of [2, 3]) {
+    for (const step of [4, 5]) {
       const name = `dns-fit-s${step}-${lang}-${vp.w}.png`;
       const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: "block" });
       await ctx.addInitScript(SEED);
@@ -34,7 +36,7 @@ for (const vp of [{ w: 390, h: 844 }, { w: 360, h: 740 }]) {
       try {
         await page.goto(`${server.base}/${lang}/networking/dns?step=${step}`, { waitUntil: "load", timeout: 120000 });
         await page.waitForSelector('[role="dialog"]', { timeout: 60000 });
-        await page.waitForSelector(".dw-stage-frame [data-dw-dns-row], .dw-stage-frame [data-dw-dns-tld]", { timeout: 60000 });
+        await page.waitForSelector(".dw-stage-frame [data-dw-dns-return], .dw-stage-frame [data-dw-dns-ttl]", { timeout: 60000 });
         await page.waitForTimeout(2600); /* fonts + framer entrance settle */
         await page.screenshot({ path: resolve(OUT, name) });
         console.log("✓", name);

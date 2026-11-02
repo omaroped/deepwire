@@ -104,3 +104,68 @@ frame. The s3 chain compresses (resolver 100→68, root 300→224, tld
   432 u) sits ~1 px from the band and the s5 TTL chip (bottom 450 u)
   crosses it by ~2 px — both are the FL1 s4fit-pinned compositions
   (w3b/w3c lane); disclosed for the owners, untouched here.
+
+---
+
+# rev 2 — the F4/F5 follow-up slice (w6d, Director IM 16:20: the two
+# disclosed findings above ordered back as the next dns slice)
+
+> Same rig as rev 1: standalone production build (the GREEN law's build,
+> scripts/dns-fit-shoot.mjs — `reusing the current standalone build`),
+> chromium headless-shell (playwright), 390×844 AND 360×740, DPR 2,
+> mobile + touch, consent seeded pre-paint (no banner on any frame),
+> deep links ?step=4 / ?step=5, entrance settled (2.6 s wait). Every
+> PNG opened personally at full size BEFORE this section was written;
+> every string below is quoted from the pixels. Law: born RED
+> (law-red-s4s5.txt: 2 failures — en-390-s4 pill bottom 423.1 vs band
+> 424 = 0.9 px air; en-390-s5 TTL probe box 429.4 vs 424 = cut 5.4 px;
+> AR + all 360 presence rows PASS — the EN band 424 px / 434.6 u at the
+> rig's 0.350 px/u is the binding band) → GREEN (law-green-s4s5.txt:
+> 0 failures, full 16-cell matrix ar+en × 390/360 × s2–s5).
+
+## The two findings → the drawn state
+
+1. **s4 return pill ~1 px of air → LIFTED, whole with clear air.**
+   `dns-fit-s4-en-390.png` reads, under the green A-record card («A-type
+   record» / «example.com → 93.184.216.34», both whole): the return row —
+   a short dashed segment, a LEFT-pointing cyan arrowhead, the pill
+   «93.184.216.34» (white fill, cyan border) WHOLE, then the right dashed
+   segment. Clear cream air between the pill's bottom edge and the stage
+   card's bottom edge — a visible gap, no graze, no cut (the law measures
+   5.1 px). `dns-fit-s4-ar-390.png` the same row RTL: pill whole with
+   generous air, arrowhead pointing left (the RTL reading direction), the
+   record card reads «سجل نوع A» / «example.com ← 93.184.216.34».
+2. **s5 TTL chip cut → LIFTED, whole with clear air.**
+   `dns-fit-s5-en-390.png` reads: the amber cache card («Cache» /
+   «example.com · 93.184.216.34») whole at the top, Browser laptop ↔
+   Resolver server over the dashed wire, labels «Browser»/«Resolver»
+   whole, then the amber-outline chip «TTL 3600s» WHOLE with clear air
+   below it to the stage card's bottom edge (the law: 5.8 px).
+   `dns-fit-s5-ar-390.png`: «ذاكرة المؤقتة (Cache)» card whole,
+   «المتصفح»/«المحلِّل (Resolver)» labels, the same «TTL 3600s» chip
+   whole with generous air.
+
+## The 360 quartet (chrome-bounded band — the presence regime)
+
+- `dns-fit-s4-en-360.png` / `dns-fit-s4-ar-360.png`: the band shows the
+  composition top — title block, the «example.com ?» chip whole, both
+  device glyphs + the dashed wire, the record card's top border entering
+  at the band's bottom edge. The return pill is drawn in the stage tree
+  (law row ✓ both locales) but below the fold of the bounded band — the
+  disclosed 360 scroll regime (rev 1 header: presence is the grow-only
+  pin, never a scroll-state pin), unchanged by this slice.
+- `dns-fit-s5-en-360.png`: the cache card whole inside the band
+  («Cache» / «example.com · 93.184.216.34»), the resolver glyph's top
+  at the band edge; `dns-fit-s5-ar-360.png`: the cache card + both
+  device glyphs whole inside the band. The TTL chip is drawn in the
+  stage tree (law row ✓ both locales), below the fold.
+
+## Chrome notes (unchanged, observed)
+
+- Consent: no banner on any frame (seeded pre-paint per ORDERS 09:17).
+- The pager lags the deep-linked step by one segment (s4 → 3 lit EN /
+  3 lit right-side RTL AR; s5 → 4 lit) — the stepper's own progress
+  semantics, out of this slice's scope, noted literally.
+- MD5SUMS.txt regenerated over after/: 16 lines; the eight s2/s3
+  hashes are byte-identical to the accepted rev-1 run (the rebuild
+  changed no s2/s3 pixel — this slice touched s4/s5 source only).

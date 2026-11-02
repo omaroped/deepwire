@@ -227,39 +227,50 @@ export function MStepAuth({ labels: L }: { labels: DNSLabels }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <Chip x={455} y={52} label="example.com ?" color={GREEN} fontSize={38} h={60} w={420} />
+        {/* FL1 s4fit + the w6d follow-up (dns-phone-fit F4, Director IM
+            16:20 carrying the disclosed finding back): the EN 390 band
+            (424 px, 434.6 u) left the return pill 0.9 px of air — the
+            whole stack lifts a further 12 u (chip 52→40, devices
+            120→108, labels 196→184, card 232→220, rows 268/326→256/314,
+            return row 404→392): every internal gap preserved (the 58 u
+            row rhythm, the 16 u card→pill gap, the 16 u stroke
+            setback), the pill bottoms at 420 u = 5.1 px air. */}
+        <Chip x={455} y={40} label="example.com ?" color={GREEN} fontSize={38} h={60} w={420} />
         {/* the last query, and the server that owns the record */}
-        <Device x={170} y={120} kind="server" color={CYAN} scale={1.8} />
-        <Wire d="M 280 120 C 380 120 480 120 620 120" color={GREEN} width={2.6} flow flowSpeed={3.5} glowClass="dw-glow-green" />
-        <Device x={740} y={120} kind="db" color={GREEN} scale={1.8} />
-        <Lbl x={170} y={196} size={38} weight={700} fill="var(--ink)">
+        <Device x={170} y={108} kind="server" color={CYAN} scale={1.8} />
+        <Wire d="M 280 108 C 380 108 480 108 620 108" color={GREEN} width={2.6} flow flowSpeed={3.5} glowClass="dw-glow-green" />
+        <Device x={740} y={108} kind="db" color={GREEN} scale={1.8} />
+        <Lbl x={170} y={184} size={38} weight={700} fill="var(--ink)">
           {L.resolver}
         </Lbl>
-        <Lbl x={740} y={196} size={38} weight={700} fill="var(--ink)">
+        <Lbl x={740} y={184} size={38} weight={700} fill="var(--ink)">
           {L.auth}
         </Lbl>
         {/* the A record card — FL1 (§1 box 2): the two rows were 7 u
             apart centre-to-centre at 38/40 u text (the glyph boxes
             intruded ~2 px at 360); the card grows 8 u and the rows
             split to a 58 u rhythm. FL1 s4fit (ORDERS 08:18): the whole
-            block lifts 48 u — the phone stage shows the record and the
-            return pill inside the guided fit's visible band (the rows
-            keep the 58 u rhythm: type bottom ≈ 296, value top ≈ 301). */}
+            block lifted 48 u; the w6d F4 follow-up lifts it a further
+            12 u (60 total) — the rows keep the 58 u rhythm. */}
         <motion.g initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, ...EASE }}>
-          <rect x={60} y={232} width={840} height={128} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
-          <MixedLbl x={480} y={268} size={38} fill="var(--ink-2)" text={L.recordType} />
-          <MixedLbl x={480} y={326} size={40} weight={600} fill={GREEN} text={L.recordValue} />
+          <rect x={60} y={220} width={840} height={128} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
+          <MixedLbl x={480} y={256} size={38} fill="var(--ink-2)" text={L.recordType} />
+          <MixedLbl x={480} y={314} size={40} weight={600} fill={GREEN} text={L.recordValue} />
         </motion.g>
         {/* the answer rides back — ORDERS 04:45 fix: the return stroke
             BREAKS behind the pill instead of striking through the label
             (§1 "No label crosses a line"): two segments stop 16 u short
             of the pill box on each side and paint before it. FL1 s4fit:
-            the row lifts 470 → 404 with the card. */}
+            the row lifted 470 → 404; the F4 follow-up: 404 → 392. */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.4 }}>
-          <path d="M 692 404 L 666 404" stroke={CYAN} strokeWidth={2.6} fill="none" strokeDasharray="7 7" />
-          <path d="M 274 404 L 248 404" stroke={CYAN} strokeWidth={2.6} fill="none" strokeDasharray="7 7" />
-          <path d="M 264 396 L 248 404 L 264 412" fill="none" stroke={CYAN} strokeWidth={2.6} strokeLinecap="round" />
-          <Chip x={470} y={404} label="93.184.216.34" color={CYAN} fontSize={38} h={56} w={360} lift />
+          <path d="M 692 392 L 666 392" stroke={CYAN} strokeWidth={2.6} fill="none" strokeDasharray="7 7" />
+          <path d="M 274 392 L 248 392" stroke={CYAN} strokeWidth={2.6} fill="none" strokeDasharray="7 7" />
+          <path d="M 264 384 L 248 392 L 264 400" fill="none" stroke={CYAN} strokeWidth={2.6} strokeLinecap="round" />
+          {/* data-dw-dns-return: the dns-phone-fit law's F4 probe surface
+              (inert marker, the w6d follow-up slice) */}
+          <g data-dw-dns-return="">
+            <Chip x={470} y={392} label="93.184.216.34" color={CYAN} fontSize={38} h={56} w={360} lift />
+          </g>
         </motion.g>
       </MStage>
       <MPanel>
@@ -301,8 +312,15 @@ export function MStepCache({ labels: L }: { labels: DNSLabels }) {
         <Lbl x={640} y={310} size={38} weight={700} fill="var(--ink)">
           {L.resolver}
         </Lbl>
-        {/* the TTL governs how long the memory holds */}
-        <Chip x={480} y={420} label="TTL 3600s" color={AMBER} fontSize={38} h={60} w={420} />
+        {/* the TTL governs how long the memory holds — data-dw-dns-ttl:
+            the dns-phone-fit law's F5 probe surface (inert marker).
+            F5 (the w6d follow-up): the EN 390 band cut the chip's probe
+            box by 5.4 px — the chip lifts 420→388 (the rest of the
+            composition untouched; 29 u clear of the labels row):
+            bottom 418 u = 5.8 px air. */}
+        <g data-dw-dns-ttl="">
+          <Chip x={480} y={388} label="TTL 3600s" color={AMBER} fontSize={38} h={60} w={420} />
+        </g>
       </MStage>
       <MPanel>
         <MHint text={L.cacheHint} />

@@ -40,9 +40,22 @@
  *     node ([data-dw-dns-tld]) is fully inside the visible band
  *     (−2 px air) — the .com server card is never cut.
  *
+ *   L-DNS-F4 RETURN PILL AIR (390, the w6d follow-up slice — the
+ *     Director 16:20 acceptance carried my own two disclosed
+ *     findings back as the next order): the s4 return pill
+ *     ([data-dw-dns-return], the 93.184.216.34 chip) is fully
+ *     inside the visible band with ≥ 4 px air below it — the
+ *     accepted 90beb91a frames showed ~1 px (EN), a touch class.
+ *
+ *   L-DNS-F5 TTL CHIP AIR (390): the s5 TTL chip ([data-dw-dns-ttl],
+ *     "TTL 3600s") is fully inside the visible band with ≥ 4 px air
+ *     below it — the accepted frames showed it CUT by ~2 px (EN).
+ *
  * Air floor 2 px: the r3 steppers precedent (the 2 px authored gap
  * reads as a touch; 3.6 px was RED there — here the floor is the
- * assert's own, stated, not inherited).
+ * assert's own, stated, not inherited). Floor 4 px for F4/F5: the
+ * Director's floor for this slice ("≥ 4 px air rows for both"),
+ * born from the two disclosed findings themselves.
  *
  * Born RED (2026-11-02, on the marker-only tree): rows 2–3 and the
  * tld node cross the band at 390 (AR and EN), and the stage readout
@@ -50,8 +63,20 @@
  * (readout top line → hub → labels → re-pitched rows) and compresses
  * the step-3 referral chain — law-green.txt.
  *
- * Sharding: DNS_FIT_ONLY=steps2,steps3 · DNS_FIT_LOCALES=ar,en ·
- * DNS_FIT_VPS=390,360 · AUDIT_BASE_URL attaches to a running server.
+ * F4/F5 born RED (2026-11-02, marker-only tree, pre-fix geometry):
+ * the EN 390 band is 424 px (434.6 u at the 0.350 px/u rig scale) —
+ * the s4 return pill bottoms at 423.1 px (0.9 px air) and the s5 TTL
+ * chip's probe box at 429.4 px (cut 5.4 px; the frame-read disclosure
+ * said ~2 px — the <g> union incl. the chip rect is the exact
+ * instrument) — law-red-s4s5.txt (AR + all 360 presence rows PASS:
+ * the EN band is the binding one). The fix lifts the whole s4 stack
+ * 12 u (all internal gaps preserved; pill bottom 420 u = 5.1 px air)
+ * and the s5 TTL chip 32 u (bottom 418 u = 5.8 px air) —
+ * law-green-s4s5.txt.
+ *
+ * Sharding: DNS_FIT_ONLY=steps2,steps3,steps4,steps5 ·
+ * DNS_FIT_LOCALES=ar,en · DNS_FIT_VPS=390,360 · AUDIT_BASE_URL
+ * attaches to a running server.
  *
  * Run: bun tests/ci/dns-phone-fit.test.mjs
  */
@@ -69,11 +94,12 @@ const expect = (name, cond, extra = "") => {
 
 const TERMS = { version: "beta-1", hash: "p1aceh0lder-d0tn0t-5h1p-bef0re-c0unse1", acceptedAt: "2026-10-30T00:00:00.000Z" };
 const SEED = `try { localStorage.setItem("deepwire-terms-v1", ${JSON.stringify(JSON.stringify(TERMS))}); } catch {}`;
-const AIR = 2; /* px of air below the stage band's cut line */
+const AIR = 2; /* px of air below the stage band's cut line (F1–F3) */
+const AIR4 = 4; /* px floor for the F4/F5 rows — the Director's floor for this slice */
 
 const LOCALES = (process.env.DNS_FIT_LOCALES || "ar,en").split(",");
 const VPS = (process.env.DNS_FIT_VPS || "390,360").split(",").map((s) => (s === "390" ? { w: 390, h: 844 } : { w: 360, h: 740 }));
-const STEPS = (process.env.DNS_FIT_ONLY || "steps2,steps3").split(",").map((s) => (s === "steps2" ? 2 : 3));
+const STEPS = (process.env.DNS_FIT_ONLY || "steps2,steps3,steps4,steps5").split(",").map((s) => Number(s.replace("steps", "")));
 
 const browser = await launchChromium();
 if (!browser) {
@@ -95,6 +121,8 @@ if (!browser) {
       const readout = frame.querySelector("[data-dw-dns-readout]");
       const rows = [...frame.querySelectorAll("[data-dw-dns-row]")];
       const tld = frame.querySelector("[data-dw-dns-tld]");
+      const ret = frame.querySelector("[data-dw-dns-return]");
+      const ttl = frame.querySelector("[data-dw-dns-ttl]");
       const fr = frame.getBoundingClientRect();
       const boxOf = (el) => {
         const r = el.getBoundingClientRect();
@@ -112,6 +140,8 @@ if (!browser) {
         frame: { t: +fr.top.toFixed(1), b: +fr.bottom.toFixed(1) },
         rows: rows.map((g) => ({ n: g.getAttribute("data-dw-dns-row"), box: boxOf(g) })),
         tld: tld ? boxOf(tld) : null,
+        ret: ret ? boxOf(ret) : null,
+        ttl: ttl ? boxOf(ttl) : null,
         readout: readout ? { box: boxOf(readout), digits } : null,
       };
     };
@@ -126,7 +156,7 @@ if (!browser) {
           try {
             await page.goto(`${BASE}/${lang}/networking/dns?step=${step}`, { waitUntil: "load", timeout: 60000 });
             await page.waitForSelector('[role="dialog"]', { timeout: 30000 });
-            await page.waitForSelector(".dw-stage-frame [data-dw-dns-row], .dw-stage-frame [data-dw-dns-tld]", { timeout: 30000 });
+            await page.waitForSelector(".dw-stage-frame [data-dw-dns-row], .dw-stage-frame [data-dw-dns-tld], .dw-stage-frame [data-dw-dns-return], .dw-stage-frame [data-dw-dns-ttl]", { timeout: 30000 });
             /* read 1 warms the layout (entrance delays ≤ 0.62 s); the
                verdict is the SECOND read — the d18-fit idiom */
             await page.waitForTimeout(2400);
@@ -185,6 +215,32 @@ if (!browser) {
                 if (!vis) redRows.push(`${cell}: readout bottom ${ro.box.b} crosses band ${m.frame.b}`);
               }
             }
+            }
+
+            /* ---- F4 the return pill ≥ 4 px air (390) / drawn (360) ---- */
+            if (step === 4) {
+              if (vp.w === 390) {
+                const ok = m.ret && m.ret.b <= m.frame.b - AIR4 && m.ret.t >= m.frame.t;
+                expect(`${cell}: the return pill fits the stage band (−${AIR4} px air)`, ok,
+                  m.ret ? `bottom ${m.ret.b} vs band ${m.frame.b}` : "return node missing");
+                if (!ok) redRows.push(`${cell}: return-pill bottom ${m.ret ? m.ret.b : "none"} vs band ${m.frame.b}`);
+              } else {
+                expect(`${cell}: the return pill is drawn in the stage tree`, !!m.ret, "return node missing");
+                if (!m.ret) redRows.push(`${cell}: the return node is missing`);
+              }
+            }
+
+            /* ---- F5 the TTL chip ≥ 4 px air (390) / drawn (360) ---- */
+            if (step === 5) {
+              if (vp.w === 390) {
+                const ok = m.ttl && m.ttl.b <= m.frame.b - AIR4 && m.ttl.t >= m.frame.t;
+                expect(`${cell}: the TTL chip fits the stage band (−${AIR4} px air)`, ok,
+                  m.ttl ? `bottom ${m.ttl.b} vs band ${m.frame.b}` : "ttl node missing");
+                if (!ok) redRows.push(`${cell}: ttl-chip bottom ${m.ttl ? m.ttl.b : "none"} vs band ${m.frame.b}`);
+              } else {
+                expect(`${cell}: the TTL chip is drawn in the stage tree`, !!m.ttl, "ttl node missing");
+                if (!m.ttl) redRows.push(`${cell}: the ttl node is missing`);
+              }
             }
 
             /* ---- F3 the referral target inside the band (390) ---- */

@@ -1,0 +1,5 @@
+# dns-phone-fit red-s4s5 — 2026-11-02T16:48:47.631Z
+locales: ar+en vps: 390/360 steps: 4/5
+failures: 2
+en-390x844-s4: return-pill bottom 423.1 vs band 424
+en-390x844-s5: ttl-chip bottom 429.4 vs band 424

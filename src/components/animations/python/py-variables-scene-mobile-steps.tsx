@@ -70,8 +70,13 @@ function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
   /* ORDERS 20:58 title-card air: the lane lifts so line 2 clears the
      code panel (y 48/50) by >= 4 px — was [24, 44] (the panel painted
-     over the hint's lower half, the law's born-RED rows) */
-  const ys = lines.length >= 2 ? [16, 36] : [26];
+     over the hint's lower half, the law's born-RED rows).
+     ORDERS 23:24 obstacles amendment: line 1 rides y 18 (was 16) —
+     its glyph box (Arabic hamzas make the bbox 24 u tall) sat 4 u off
+     the stage top = 3.7 px at the 360 render, under the law's 4 px
+     floor; y 18 gives 5.5 px at 360 / 6 px at 390. Line 2 is the
+     card-adjacent line and stays at 36. */
+  const ys = lines.length >= 2 ? [18, 36] : [26];
   return (
     <>
       {lines.map((ln, i) => (

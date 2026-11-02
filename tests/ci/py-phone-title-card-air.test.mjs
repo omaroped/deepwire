@@ -5,6 +5,25 @@
    card must clear that card's top edge by >= 4 px — AR and EN,
    at 390 AND 360, ALL steps.
    ============================================================
+   OBSTACLES AMENDMENT (Director ORDERS 23:24 item 1, born RED):
+   the card is not the only thing a hint may cross. The TITLE/
+   HINT LANE must also clear (a) the BlueprintFrame TOP CORNER
+   BRACKETS — the machined L-paths anchored at (14,14) and
+   (w-14,14) with 26 u arms; the inner double-line corners sit
+   inside the outer arms' bbox, so the outer bbox covers both —
+   by >= 4 px MAX-AXIS air (separated on at least one axis; a
+   row fails only when BOTH the horizontal and the vertical gap
+   are under the floor — a crossing), and (b) the STAGE TOP —
+   the svg's own y=0 edge — by >= 4 px vertical air. The 360
+   render scales every authored unit by 0.923, so a 4 u authored
+   air shrinks to 3.7 px — under the floor — which is exactly
+   the born-RED class: wide wrapped hint lines sliding into the
+   bracket arms at 360 only. Two MUST-FAIL controls prove the
+   new checks see the crossings (a text over the left bracket,
+   a text hugging the stage top). The disclosed SKIP class is
+   unchanged: a step with no first-view code card still cannot
+   define the lane, still prints, still counts as skip.
+   ============================================================
    The defect (what the birth proves): py-variables s3 AR at 390
    — the hint's second line «تستبدل فقط» rides y 44 in the
    390×230 canvas while the x = 7 PyCodePanel top sits at y 50:
@@ -90,12 +109,28 @@ const control = `<div class="w390" data-scene="CONTROL"><svg xmlns="http://www.w
   <text x="30" y="66" font-size="16" fill="#111">x = 7</text></g>
 </svg></div>`;
 
+/* the OBSTACLE controls (ORDERS 23:24): text A sits ON the left
+   corner bracket (both arms inside its glyph box), text B hugs
+   the stage top — the probe MUST flag A against bracket-left and
+   B against stage-top, proving neither new check is vacuous. */
+const control2 = `<div class="w390" data-scene="CONTROL2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 230" width="390" height="230">
+  <rect width="390" height="230" fill="#fff"/>
+  <g aria-hidden="true">
+    <path d="M 40 14 L 14 14 L 14 40" fill="none" stroke="#888" stroke-width="2"/>
+    <path d="M 350 14 L 376 14 L 376 40" fill="none" stroke="#888" stroke-width="2"/>
+  </g>
+  <text x="40" y="22" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#333">براكيت A</text>
+  <text x="195" y="4" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#333">STAGE-TOP B</text>
+  <g data-dw-code="true"><rect x="16" y="50" width="218" height="32" rx="10" fill="#eee" stroke="#999"/>
+  <text x="30" y="66" font-size="16" fill="#111">x = 7</text></g>
+</svg></div>`;
+
 const html = `<!doctype html><meta charset="utf-8"><style>
   body{margin:0;font-family:sans-serif}
   .w390{width:390px} .w360{width:360px}
   .w390 svg,.w360 svg{width:100%;height:auto;display:block}
   div[data-scene]{margin:4px 0;outline:1px solid #ddd}
-</style>${control}
+</style>${control}${control2}
 ${sections.map((s) => `<div class="w390" data-scene="${s.name}-s${s.step + 1}-${s.lang}-390">${s.html}</div>
 <div class="w360" data-scene="${s.name}-s${s.step + 1}-${s.lang}-360">${s.html}</div>`).join("\n")}`;
 
@@ -129,9 +164,39 @@ const probe = () => {
       continue;
     }
     const svgR = svg.getBoundingClientRect();
+    /* the TOP corner brackets (the obstacles amendment): the outer
+       BlueprintFrame L-paths anchored at y=14 with 26 u arms — the
+       exact authored d strings for this svg's viewBox width; the
+       inner corners ride inside their bbox, so the outer rect
+       covers both sets */
+    const vbW = svg.viewBox.baseVal.width;
+    const bracketD = [`M 40 14 L 14 14 L 14 40`, `M ${vbW - 40} 14 L ${vbW - 14} 14 L ${vbW - 14} 40`];
+    const brackets = [...svg.querySelectorAll("path")]
+      .filter((p) => bracketD.includes(p.getAttribute("d")))
+      .map((p) => p.getBoundingClientRect());
+    /* flight-ghost exclusion (the birth session, ORDERS 23:24): framer
+       SSR renders every motion g's INITIAL inline opacity; the scene
+       ENTRANCE (INTRO) is the outermost opacity-bearing ancestor and
+       its 0 is the entrance, not a hidden element. Any DEEPER
+       opacity-bearing ancestor at <= 0.01 marks a flight one-shot
+       (Flyer / flying chip / MTyped dot) — the transform strip parks
+       such elements at their LOCAL origin (the stage top or a top
+       corner), a position the live page never shows. Ghosts are not
+       lane rows: nothing visibly crosses an obstacle there. */
+    const isGhost = (t) => {
+      let el = t, seen = 0;
+      while (el && el !== svg) {
+        /* framer-motion SSR writes opacity as an SVG ATTRIBUTE and the
+           transform as a style — read both, treat <= 0.01 as hidden */
+        const o = el.getAttribute?.("opacity") ?? el.style?.opacity;
+        if (o !== undefined && o !== "" && Number(o) <= 0.01) seen++;
+        el = el.parentElement;
+      }
+      return seen > 1; /* innermost hidden wrapper + the entrance */
+    };
     const above = [...svg.querySelectorAll("text")]
       .map((t) => ({ t, r: t.getBoundingClientRect() }))
-      .filter((x) => x.r.height > 2 && x.t.textContent.trim() !== "" && x.r.top < cardTop - 0.5)
+      .filter((x) => x.r.height > 2 && x.t.textContent.trim() !== "" && x.r.top < cardTop - 0.5 && !isGhost(x.t))
       /* stripped-flight artifacts: a flight-in dot whose framer initial
          (x,y) was stripped lands at its LOCAL origin — the svg's top-left
          corner. Real lane text never hugs the corner (the hint lane is
@@ -146,12 +211,25 @@ const probe = () => {
       else break;
     }
     let worst = null;
+    const obst = [];
     for (const { t, r } of lane) {
       const gap = cardTop - r.bottom;
       if (!worst || gap < worst.gap) worst = { gap, text: t.textContent.trim().slice(0, 30) };
+      /* the obstacles amendment: the lane must also clear the top
+         corner brackets (max-axis air >= 4 — a row fails only when
+         BOTH axes are under the floor) and the stage top edge */
+      const label = t.textContent.trim().slice(0, 24);
+      if (r.top - svgR.top < 3.99)
+        obst.push({ text: label, obstacle: "stage-top", air: Math.round((r.top - svgR.top) * 10) / 10 });
+      brackets.forEach((b, bi) => {
+        const dx = Math.max(b.left - r.right, r.left - b.right);
+        const dy = Math.max(b.top - r.bottom, r.top - b.bottom);
+        if (dx < 3.99 && dy < 3.99)
+          obst.push({ text: label, obstacle: bi === 0 ? "bracket-left" : "bracket-right", dx: Math.round(dx * 10) / 10, dy: Math.round(dy * 10) / 10 });
+      });
     }
-    if (!worst) { rows.push({ name, ok: true, gap: null }); continue; }
-    rows.push({ name, ok: worst.gap >= 3.99, gap: Math.round(worst.gap * 10) / 10, text: worst.text });
+    if (!worst) { rows.push({ name, ok: true, gap: null, obst }); continue; }
+    rows.push({ name, ok: worst.gap >= 3.99, gap: Math.round(worst.gap * 10) / 10, text: worst.text, obst });
   }
   return rows;
 };
@@ -172,7 +250,16 @@ try {
   console.log(`${ctl && !ctl.ok ? "✓" : "✗"} the MUST-FAIL control (a title line 2 px under the card top) is flagged`);
   if (!ctl || ctl.ok) failures++;
 
-  const real = rows.filter((r) => r.name !== "CONTROL");
+  /* the OBSTACLE controls MUST be flagged — neither new check is vacuous */
+  const c2 = rows.filter((r) => r.name === "CONTROL2");
+  const c2bracket = c2.some((r) => (r.obst ?? []).some((o) => o.obstacle === "bracket-left"));
+  const c2top = c2.some((r) => (r.obst ?? []).some((o) => o.obstacle === "stage-top"));
+  console.log(`${c2bracket ? "✓" : "✗"} the MUST-FAIL bracket control (a line over the left corner bracket) is flagged`);
+  console.log(`${c2top ? "✓" : "✗"} the MUST-FAIL stage-top control (a line hugging y=0) is flagged`);
+  if (!c2bracket) failures++;
+  if (!c2top) failures++;
+
+  const real = rows.filter((r) => r.name !== "CONTROL" && r.name !== "CONTROL2");
   checked = real.length;
   const skips = real.filter((r) => r.skip);
   skipsCount = skips.length;
@@ -182,6 +269,11 @@ try {
     console.log(`  ✗ ${b.name} — worst air ${b.gap ?? "–"}px (${b.why ?? JSON.stringify(b.text)})`);
   expect_("every py-* stage title line clears the first code card by >= 4 px — AR+EN × 390+360, all steps",
     real.length > 0 && bad.length === 0, `${bad.length}/${real.length} rows under the air floor (${skips.length} disclosed skips)`);
+  const badObst = real.filter((r) => !r.skip && (r.obst ?? []).length > 0);
+  for (const b of badObst.slice(0, 200))
+    for (const o of b.obst) console.log(`  ✗ ${b.name} — ${o.obstacle} "${o.text}" ${o.air !== undefined ? `air ${o.air}px` : `dx ${o.dx}px dy ${o.dy}px`}`);
+  expect_("every py-* stage title/hint line clears the TOP CORNER BRACKETS (max-axis air >= 4 px) and the STAGE TOP (>= 4 px) — AR+EN × 390+360, all steps",
+    real.length > 0 && badObst.length === 0, `${badObst.length}/${real.length} rows crossing an obstacle`);
   expect_("the skip list matches the disclosed D15-line class (no silent waves)",
     skips.every((s) => /SKIP no first-view code card/.test(s.why ?? "")), "non-skip row inside the skip bucket");
   function expect_(name, cond, det = "") {
@@ -195,6 +287,6 @@ try {
 }
 
 console.log(failures === 0
-  ? `py-phone title-card air: PASS (${checked} scene rows incl. ${skipsCount} disclosed skips + control — every title line clears the card by >= 4 px at 390+360)`
+  ? `py-phone title-card air: PASS (${checked} scene rows incl. ${skipsCount} disclosed skips + controls — every title line clears the card, the corner brackets and the stage top by >= 4 px at 390+360)`
   : `py-phone title-card air: ${failures} FAILURES`);
 process.exit(failures === 0 ? 0 : 1);

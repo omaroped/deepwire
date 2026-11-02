@@ -1,0 +1,64 @@
+✓ the MUST-FAIL control (a title line 2 px under the card top) is flagged
+✓ the MUST-FAIL bracket control (a line over the left corner bracket) is flagged
+✓ the MUST-FAIL stage-top control (a line hugging y=0) is flagged
+  - py-files-s3-ar-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-files-s3-ar-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-files-s5-ar-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-files-s5-ar-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-files-s3-en-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-files-s3-en-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-files-s5-en-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-files-s5-en-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-libraries-s1-ar-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-libraries-s1-ar-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-libraries-s3-ar-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-libraries-s3-ar-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-libraries-s4-ar-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-libraries-s4-ar-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-libraries-s5-ar-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-libraries-s5-ar-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-libraries-s1-en-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-libraries-s1-en-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-libraries-s3-en-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-libraries-s3-en-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-libraries-s4-en-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-libraries-s4-en-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-libraries-s5-en-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-libraries-s5-en-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-sets-s1-ar-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-sets-s1-ar-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-sets-s2-ar-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-sets-s2-ar-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-sets-s5-ar-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-sets-s5-ar-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-sets-s1-en-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-sets-s1-en-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-sets-s2-en-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-sets-s2-en-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-sets-s5-en-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-sets-s5-en-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-types-s2-ar-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-types-s2-ar-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-types-s2-en-390 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+  - py-types-s2-en-360 — SKIP no first-view code card (the D15-line completeness class, disclosed)
+✓ every py-* stage title line clears the first code card by >= 4 px — AR+EN × 390+360, all steps
+  ✗ py-exceptions-s3-ar-390 — stage-top "ValueError" air -9.3px
+  ✗ py-exceptions-s3-ar-360 — stage-top "ValueError" air -8.6px
+  ✗ py-exceptions-s3-en-390 — stage-top "ValueError" air -9.3px
+  ✗ py-exceptions-s3-en-360 — stage-top "ValueError" air -8.6px
+  ✗ py-files-s2-ar-390 — bracket-left "السطر الثالث" dx -30.7px dy -20.7px
+  ✗ py-files-s2-ar-360 — bracket-left "السطر الثالث" dx -29.6px dy -19.4px
+  ✗ py-files-s2-en-390 — bracket-left "السطر الثالث" dx -30.7px dy -20.7px
+  ✗ py-files-s2-en-360 — bracket-left "السطر الثالث" dx -29.6px dy -19.4px
+  ✗ py-sets-s3-ar-390 — stage-top "الاتحاد |" air -9.3px
+  ✗ py-sets-s3-ar-360 — stage-top "الاتحاد |" air -8.6px
+  ✗ py-sets-s4-ar-390 — stage-top "التقاطع &" air -9.3px
+  ✗ py-sets-s4-ar-360 — stage-top "التقاطع &" air -8.6px
+  ✗ py-sets-s3-en-390 — stage-top "union |" air -9.3px
+  ✗ py-sets-s3-en-360 — stage-top "union |" air -8.6px
+  ✗ py-sets-s4-en-390 — stage-top "intersection &" air -9.3px
+  ✗ py-sets-s4-en-360 — stage-top "intersection &" air -8.6px
+  ✗ py-variables-s3-ar-360 — stage-top "إعادة الإسناد لا تجمع ول" air 3.7px
+✗ every py-* stage title/hint line clears the TOP CORNER BRACKETS (max-axis air >= 4 px) and the STAGE TOP (>= 4 px) — AR+EN × 390+360, all steps — 17/300 rows crossing an obstacle
+✓ the skip list matches the disclosed D15-line class (no silent waves)
+py-phone title-card air: 1 FAILURES

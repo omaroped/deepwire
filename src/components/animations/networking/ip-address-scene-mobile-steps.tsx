@@ -119,8 +119,13 @@ export function MStepBinary({ labels: L }: { labels: SceneLabels }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <Chip x={480} y={58} label="10" color={NET} fontSize={38} h={58} w={140} />
-        <path d="M 480 92 L 480 108" stroke="var(--ink-3)" strokeWidth={2} />
+        {/* the «10» chip rides 10 u higher than the first draft: the row-0
+            weight labels (128/64/32/16, 40 u → box top y=81, measured live)
+            grazed the chip's old bottom edge y=87 by 6 u ≈ 2 px at 390 —
+            the FL1 label-crosses-pill class. Bottom 77 now clears 81 by 4 u
+            in BOTH langs (the steps file is shared; labels are L-keyed). */}
+        <Chip x={480} y={48} label="10" color={NET} fontSize={38} h={58} w={140} />
+        <path d="M 480 82 L 480 108" stroke="var(--ink-3)" strokeWidth={2} />
         <path d="M 472 102 L 480 114 L 488 102" fill="none" stroke="var(--ink-3)" strokeWidth={2} strokeLinecap="round" />
         {bits.map((b, i) => {
           const row = i < 4 ? 0 : 1;

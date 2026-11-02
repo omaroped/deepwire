@@ -464,20 +464,15 @@ const FL1_RED_BIRTH = {
      vs wire corridor, 6 keys) retired — law re-run mac@390 = 2 (the
      table-stack class B only), mac@360 = 0; 2026-11-02T0220Z class B
      (s4 MAC-row stack, 2 keys) retired — law re-run mac@390 = 0 AND
-     mac@360 = 0: MAC-ADDRESS COMPLETE (8/8).
+     mac@360 = 0: MAC-ADDRESS COMPLETE (8/8); 2026-11-02T0400Z
+     ip-address (s3 row-0 weight labels rode the «10» chip's bottom
+     edge, 8 keys) retired — law re-run ip@390 = 0 AND ip@360 = 0:
+     IP-ADDRESS COMPLETE (8/8).
      2026-11-02T0030Z repair: b07b0d01 (w3e FL27-net, a different law
      file) re-added 26 retired http-https keys + kept 4 dhcp s4 keys
      from a stale checkout — restored here to the true ledger (56).
      nat phone pass hung the browser (disclosed, not frozen); the
      probe-error flake is not frozen. Keys only shrink. */
-  "ip-address@360:ar:s3:label-crosses-pill:32@192,282|pill@158,265": 1,
-  "ip-address@360:ar:s3:label-crosses-pill:64@152,282|pill@158,265": 1,
-  "ip-address@360:en:s3:label-crosses-pill:32@192,275|pill@158,258": 1,
-  "ip-address@360:en:s3:label-crosses-pill:64@152,275|pill@158,258": 1,
-  "ip-address@390:ar:s3:label-crosses-pill:32@209,285|pill@170,266": 1,
-  "ip-address@390:ar:s3:label-crosses-pill:64@165,285|pill@170,266": 1,
-  "ip-address@390:en:s3:label-crosses-pill:32@209,277|pill@170,259": 1,
-  "ip-address@390:en:s3:label-crosses-pill:64@165,277|pill@170,259": 1,
   "packets@390:ar:s2:label-crosses-label:192.168.1.10@49,326|الوجهة@49,341": 1,
   "packets@390:ar:s2:label-crosses-label:93.184.216.34@49,357|الترتيب@49,373": 1,
   "packets@390:en:s2:label-crosses-label:192.168.1.10@49,323|Destination@49,338": 1,

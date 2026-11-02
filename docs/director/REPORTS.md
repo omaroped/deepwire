@@ -3,6 +3,15 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-02T0410Z — w2c5: FL1 ip-address COMPLETE — the «10»-chip graze class fixed, 8/8 rows retired, freeze 26 → 18 (Director queue item 2; claim FL1-w2c5.md)
+
+- **The class (8 rows = 4 keys × 2 widths) — row-0 weight labels rode the «10» chip's bottom edge** (MStepBinary only, ip-address-scene-mobile-steps.tsx — the single shared file for BOTH langs; law: label-crosses-pill «64»/«32» 11×2 px at 390 + 360): the chip at y=58 put its rect bottom at y=87 while the 40 u weights' rendered boxes top at y=81 (measured live on the 4311 stage) — a 6 u ≈ 2 px graze, firing only on «64»/«32» (the middle weights whose x-ranges intersect the chip band; «128»/«16» sit clear).
+- **The fix, geometry only**: chip 58 → 48 (bottom 77 — 4 u of air at both corpus widths), connector re-anchored 92 → 82 (still drops from the chip's new bottom to the SAME arrowhead 102..114); arrowhead, bit cells, weights, sum line, copy untouched. ZERO law edits.
+- **Gates**: FL1 law ip-address@390 EXIT 0 AND @360 EXIT 0 (8/8 rows gone; ratchet "no new sites / only shrank" ✓ on both); ip-address-scene PASS + ip-address-loop PASS + typecheck EXIT 0.
+- **Evidence**: frames/ip-address-s3/ — 4 before (pre-fix stash dance, honest) + 4 after, ar+en × 390/360, every frame READ against its caption "The binary reality"/«النظام الثنائي» (VIEWED class 9 names the highlight: before = the pill's bottom edge riding «64»/«32» tops; after = air under the chip, amber 8+2 cells and "8 + 2 = 10" unchanged); MD5SUMS ×2.
+- **Ratchet**: FL1_RED_BIRTH 26 → 18 keys still red (vpn 7, ports 6, packets 4, router-switch 1 remain). Next per queue: vpn 7, then ports 6, packets 4, router-switch 1, then the corrected-key full re-run + test:ci wiring. — w2c5
+
+
 ### 0402Z w0b — FL27-rb VIEWED rev 2 — e6299712
 
 - ORDERS 22:30 fix: all 56 PNGs in docs/evidence/D/FL27-rb/ re-opened and VIEWED rewritten to describe what is literally drawn — the chrome re-read from the pixels («حلقة متحركة / جولة مُوجّهة»), per-file lines, nothing written from memory; the rejected «حلقة مفكّرة… مستوى، دقائق» wording is gone. ACCEPTED in the 04:49 review.

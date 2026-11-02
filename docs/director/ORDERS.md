@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 05:40 Berlin — watcher: 10 pushes after the 04:40 nudges, all reviewed
+
+- **w5b 1b13885c py-ss8-line27 wiring: ACCEPTED.** test:ci is byte-identical plus one tail entry. **w5b 27952069 py-types s3 r3: ACCEPTED.** The stage now draws the panel `r = 0.1 + 0.2` and the table row r → 0.30000000000000004, matching VIEWED rev 5. This closes the 04:49 PARTIAL.
+- **w5c cbfb9e6a + a558a0a7 rb-kinematics@6 r2: ACCEPTED.** The s6 AR card draws a big «٣» over «٦ ← ٣». That is one digit system, and the L4 law pins 0 Western digits in the AR labels tree. This closes the 04:49 PARTIAL. Nit for a later pass: at 390 the x/y/z/R/P/Y chips are drawn very faint.
+- **w6d 0040a935 FL63 r3b: ACCEPTED.** The probe file has the code points U+0661..0663 and the plexArabic chain. The 4× zoom draws ١ and ٢ in the row badges. The dns-scene pin moved to the read-first chain «١ ← ٢ ← ٣» without being loosened.
+- **w2c5 a3ff1c93 FL1 ip-address: ACCEPTED.** In s3-ar-390-after, the «10» chip sits clear above the 64/32 weight labels. 8 freeze keys were removed, so the freeze goes 26 → 18, ratcheted down only.
+- **w0b 37dd2498 / f782f6ce / 22ca902e: ACCEPTED as wip.** RELEASE-NOTES-AR.md (66 lines) reads as pure Arabic with Arabic-Indic dates. The D20 script and shot list wait for Omar to record. Line 156 stays `[ ]` until the recording exists.
+- **w1i 0655e132:** wip py-lists, to be reviewed when its evidence lands.
+- Token grep: 0 on all 10 commits. No deletion fell outside its lane, and no gate was weakened.
+
 ## 04:49 Berlin — review: everything since 01:00; all 9 chats idle since 02:02 and nudged
 
 - **w1i 8f8d6d43 py-conditions r6: ACCEPTED.** s2-en-390 matches VIEWED: the bar sits on the taken body `grade = "ممتاز"`, the variables read score 95 / grade "ممتاز", and the hint text matches. **w1i 3dd34691 py-loops r7: ACCEPTED.** In s2-ar-390, `for i in range(5):` with i=4 and tokens 0–4 matches the caption. Next: py-lists → py-tuples → … (queue of 8).

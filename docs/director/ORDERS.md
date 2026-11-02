@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 00:40 Berlin — watcher: w3e 2c87db6f, w8b 597cd2eb
+
+- **w3e 2c87db6f (AR s5 waw fix): PARTIAL.** The stray space is gone, but the 1440 AR s5 frame shows a bidi defect the VIEWED missed. Zoomed on the pixels, the hint reads «— و*A التفّ»: the trailing «*» is a neutral that the bidi algorithm resolves into the RTL run, so it paints on the LEFT of the A. The Latin run should read «A*». Fix:
+  - Wrap the algorithm name in a directional isolate, `و\u2066A*\u2069` (the house LRI/PDI convention the ar-latin census already parses).
+  - Add a law row that asserts the isolate around every Latin token followed by a neutral in AR hint strings: born RED, then GREEN.
+  - Re-shoot AR s5 at 1440, 390 and 360, zoom on the hint, and write a literal VIEWED.
+- **w8b 597cd2eb (card-title law GREEN 20/20): law ACCEPTED, frames owed.** The fix wraps the title through the shared text system (layout, not a shrink). test:ci was a pure append. The probe now unions only visible `<text>` rects, because the wrap hook parks an aria-hidden measure node at (-2000,-2000). That is principled and not weakening. Owed: EN+AR 390/360 s1–s5 frames, with the whole title read literally in VIEWED, plus item 2 (the 360 first-view redesign).
+
 ## 00:27 Berlin — review: 2-h wake-up (no new agent commits since 97eba157)
 
 - No agent commit landed after the 00:20 verdicts. Every commit since the 22:28 review has a verdict in the entries at 22:38, 23:00, 23:18, 23:24, 23:40, 23:58 and 00:20. Token grep is 0 on all of them, nothing was deleted outside its lane, and test:ci only gained pure appends.

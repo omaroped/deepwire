@@ -42,8 +42,21 @@
  * CI-parity surface; the dev server cannot sustain ~50 hydrated loads
  * in this 3GB sandbox — disclosed at the pills birth).
  */
-import { ensureStandaloneServer, launchChromium } from "./standalone-server.mjs";
+import { ensureStandaloneServer } from "./standalone-server.mjs";
+import { chromium as pwChromium } from "playwright";
 import path from "node:path";
+
+/* the sandbox chromium (playwright's own cache path is not provisioned
+   here — the shots harnesses have used DW_CHROME since the pills lane) */
+const CHROME = process.env.DW_CHROME ?? "/home/user_skills/.deepwire/pw-browsers/chromium-1234/chrome-linux64/chrome";
+async function launchChromium() {
+  try {
+    return await pwChromium.launch({ timeout: 30_000, executablePath: CHROME });
+  } catch (e) {
+    console.log(`⊘ chromium not launchable here (${String(e).split("\n")[0].slice(0, 140)}) — browser phase skipped, environment not code`);
+    return null;
+  }
+}
 
 const repo = path.resolve(import.meta.dirname, "..", "..");
 
@@ -81,7 +94,11 @@ const SEED = `try {
 /* geometry probe: transport pair + their icon mirroring, the stepper
    track order, the visible counter, and whether the player is laid out
    at all (phone-hidden concepts hide .dw-land-player below md). */
-const MEASURE = `([labels]) => (function () {
+/* the labels are baked into the per-locale IIFE string: Playwright evaluates
+   a STRING expression as-is (a string arrow would never be CALLED with the
+   arg — the pills-law IIFE pattern). */
+const mkMeasure = (t) => `(() => {
+  const PREV = ${JSON.stringify(t.prev)}; const NEXT = ${JSON.stringify(t.next)};
   const dir = document.documentElement.getAttribute("dir") || "none";
   const mirrored = (el) => { try {
     const cs = getComputedStyle(el);
@@ -106,8 +123,8 @@ const MEASURE = `([labels]) => (function () {
     return { left: +r.left.toFixed(1), right: +r.right.toFixed(1), cx: +(r.left + r.width / 2).toFixed(1),
              vis: r.width > 0, mirror: svg ? mirrored(svg) : null };
   };
-  const prev = grab(labels.prev);
-  const next = grab(labels.next);
+  const prev = grab(PREV);
+  const next = grab(NEXT);
   const bar = document.querySelector(".dw-land-player");
   const barR = bar ? bar.getBoundingClientRect() : null;
   let pills = null;
@@ -130,7 +147,8 @@ const MEASURE = `([labels]) => (function () {
 
 /* the focused deck's floating pair: the ONLY prev/next buttons that are
    position:absolute (the PlayerBar pair is static) */
-const DECK = `([labels]) => (function () {
+const mkDeck = (t) => `(() => {
+  const PREV = ${JSON.stringify(t.prev)}; const NEXT = ${JSON.stringify(t.next)};
   const mirrored = (el) => { try {
     const cs = getComputedStyle(el);
     if (cs.transform && cs.transform !== "none" && cs.transform.indexOf("matrix") === 0) {
@@ -153,7 +171,7 @@ const DECK = `([labels]) => (function () {
     const svg = btn.querySelector("svg");
     return { left: +r.left.toFixed(1), cx: +(r.left + r.width / 2).toFixed(1), vis: r.width > 0, mirror: svg ? mirrored(svg) : null };
   };
-  return { prev: grab(labels.prev), next: grab(labels.next) };
+  return { prev: grab(PREV), next: grab(NEXT) };
 })()`;
 
 const COUNTER = `(function () {
@@ -213,7 +231,7 @@ if (!browser) {
             await page.waitForTimeout(600);
           }
           const tag = `${concept} ${lang} @${W.tag}`;
-          const m = await page.evaluate(MEASURE, [{ prev: t.prev, next: t.next }]);
+          const m = await page.evaluate(mkMeasure(t));
 
           expect(`${tag}: A dir=${t.wantDir}`, m.dir === t.wantDir, `got ${m.dir}`);
 
@@ -244,14 +262,21 @@ if (!browser) {
               const mm = t.stepRe.exec(p.label);
               return mm ? +mm[1] : NaN;
             });
-            const rightmost = m.pills.reduce((a, b) => (b.left > a.left ? b : a), m.pills[0]);
-            const rm = t.stepRe.exec(rightmost.label);
+            /* the side pick is BY POSITION and locale-aware — that IS
+               the side assertion; the label only has to be step 1.
+               (assertion-only harness fixes pre-census, both caught in
+               earlier passes with the pixels already correct: pass 0's
+               self-contradictory label==max/min clause, pass 1's EN
+               branch reading the RIGHTMOST track — whose "Step 5 of 5"
+               label was itself the proof the mirror is right.) */
+            const sideTrack = lang === "ar"
+              ? m.pills.reduce((a, b) => (b.left > a.left ? b : a), m.pills[0])
+              : m.pills.reduce((a, b) => (b.left < a.left ? b : a), m.pills[0]);
+            const rm = t.stepRe.exec(sideTrack.label);
             const step1Side = lang === "ar" ? "rightmost" : "leftmost";
-            const step1Ok = lang === "ar"
-              ? rm && +rm[1] === 1 && +rm[1] === Math.max(...nums.filter(Number.isFinite))
-              : rm && +rm[1] === 1 && +rm[1] === Math.min(...nums.filter(Number.isFinite));
+            const step1Ok = rm && +rm[1] === 1;
             expect(`${tag}: D step 1 is the ${step1Side} track`, !!step1Ok,
-              `rightmost label ${rightmost.label}`);
+              `${step1Side} label ${sideTrack.label}`);
             const ordered = [...m.pills].sort((a, b) => (lang === "ar" ? b.left - a.left : a.left - b.left));
             const seq = ordered.map((p) => (t.stepRe.exec(p.label) || [])[1]);
             const wantSeq = m.pills.map((_, i) => String(i + 1));
@@ -267,7 +292,7 @@ if (!browser) {
             if (await focusBtn.isVisible().catch(() => false)) {
               await focusBtn.click();
               await page.waitForTimeout(450);
-              const d = await page.evaluate(DECK, [{ prev: t.prev, next: t.next }]);
+              const d = await page.evaluate(mkDeck(t));
               if (d.prev && d.next && d.prev.vis && d.next.vis) {
                 expect(`${tag}: F deck next ${lang === "ar" ? "LEFT" : "RIGHT"} of deck prev`,
                   lang === "ar" ? d.next.cx < d.prev.cx : d.next.cx > d.prev.cx,

@@ -1,0 +1,1674 @@
+… reusing the current standalone build
+✓ ip-address ar @390: A dir=rtl
+✓ ip-address ar @390: B transport measurable (fail-closed)
+✓ ip-address ar @390: B next goes LEFT of prev
+✓ ip-address ar @390: C next icon mirrored (points LEFT)
+✓ ip-address ar @390: C prev icon mirrored (points RIGHT)
+✓ ip-address ar @390: D step 1 is the rightmost track
+✓ ip-address ar @390: D track order right->left is 1..N
+✓ ip-address ar @390: F deck next LEFT of deck prev
+✓ ip-address ar @390: F deck icons mirrored
+✓ ip-address ar @390: E pre-press counter is 2/N (fail-closed)
+✗ ip-address ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ ip-address ar @390: E ArrowRight returns
+✓ ip-address ar @1440: A dir=rtl
+✓ ip-address ar @1440: B transport measurable (fail-closed)
+✓ ip-address ar @1440: B next goes LEFT of prev
+✓ ip-address ar @1440: C next icon mirrored (points LEFT)
+✓ ip-address ar @1440: C prev icon mirrored (points RIGHT)
+✓ ip-address ar @1440: D step 1 is the rightmost track
+✓ ip-address ar @1440: D track order right->left is 1..N
+✓ ip-address ar @1440: F deck next LEFT of deck prev
+✓ ip-address ar @1440: F deck icons mirrored
+✓ ip-address ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ ip-address ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ ip-address ar @1440: E ArrowRight returns
+✓ ip-address ar @360: A dir=rtl
+✓ ip-address ar @360: B transport measurable (fail-closed)
+✓ ip-address ar @360: B next goes LEFT of prev
+✓ ip-address ar @360: C next icon mirrored (points LEFT)
+✓ ip-address ar @360: C prev icon mirrored (points RIGHT)
+✓ ip-address ar @360: D step 1 is the rightmost track
+✓ ip-address ar @360: D track order right->left is 1..N
+✓ ip-address ar @360: F deck next LEFT of deck prev
+✓ ip-address ar @360: F deck icons mirrored
+✓ ip-address ar @360: E pre-press counter is 2/N (fail-closed)
+✗ ip-address ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ ip-address ar @360: E ArrowRight returns
+✓ dns ar @390: A dir=rtl
+✓ dns ar @390: B transport measurable (fail-closed)
+✓ dns ar @390: B next goes LEFT of prev
+✓ dns ar @390: C next icon mirrored (points LEFT)
+✓ dns ar @390: C prev icon mirrored (points RIGHT)
+✓ dns ar @390: D step 1 is the rightmost track
+✓ dns ar @390: D track order right->left is 1..N
+✓ dns ar @390: F deck next LEFT of deck prev
+✓ dns ar @390: F deck icons mirrored
+✓ dns ar @390: E pre-press counter is 2/N (fail-closed)
+✗ dns ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ dns ar @390: E ArrowRight returns
+✓ dns ar @1440: A dir=rtl
+✓ dns ar @1440: B transport measurable (fail-closed)
+✓ dns ar @1440: B next goes LEFT of prev
+✓ dns ar @1440: C next icon mirrored (points LEFT)
+✓ dns ar @1440: C prev icon mirrored (points RIGHT)
+✓ dns ar @1440: D step 1 is the rightmost track
+✓ dns ar @1440: D track order right->left is 1..N
+✓ dns ar @1440: F deck next LEFT of deck prev
+✓ dns ar @1440: F deck icons mirrored
+✓ dns ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ dns ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ dns ar @1440: E ArrowRight returns
+✓ dns ar @360: A dir=rtl
+✓ dns ar @360: B transport measurable (fail-closed)
+✓ dns ar @360: B next goes LEFT of prev
+✓ dns ar @360: C next icon mirrored (points LEFT)
+✓ dns ar @360: C prev icon mirrored (points RIGHT)
+✓ dns ar @360: D step 1 is the rightmost track
+✓ dns ar @360: D track order right->left is 1..N
+✓ dns ar @360: F deck next LEFT of deck prev
+✓ dns ar @360: F deck icons mirrored
+✓ dns ar @360: E pre-press counter is 2/N (fail-closed)
+✗ dns ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ dns ar @360: E ArrowRight returns
+✓ ports ar @390: A dir=rtl
+✓ ports ar @390: B transport measurable (fail-closed)
+✓ ports ar @390: B next goes LEFT of prev
+✓ ports ar @390: C next icon mirrored (points LEFT)
+✓ ports ar @390: C prev icon mirrored (points RIGHT)
+✓ ports ar @390: D step 1 is the rightmost track
+✓ ports ar @390: D track order right->left is 1..N
+✓ ports ar @390: F deck next LEFT of deck prev
+✓ ports ar @390: F deck icons mirrored
+✓ ports ar @390: E pre-press counter is 2/N (fail-closed)
+✗ ports ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ ports ar @390: E ArrowRight returns
+✓ ports ar @1440: A dir=rtl
+✓ ports ar @1440: B transport measurable (fail-closed)
+✓ ports ar @1440: B next goes LEFT of prev
+✓ ports ar @1440: C next icon mirrored (points LEFT)
+✓ ports ar @1440: C prev icon mirrored (points RIGHT)
+✓ ports ar @1440: D step 1 is the rightmost track
+✓ ports ar @1440: D track order right->left is 1..N
+✓ ports ar @1440: F deck next LEFT of deck prev
+✓ ports ar @1440: F deck icons mirrored
+✓ ports ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ ports ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ ports ar @1440: E ArrowRight returns
+✓ ports ar @360: A dir=rtl
+✓ ports ar @360: B transport measurable (fail-closed)
+✓ ports ar @360: B next goes LEFT of prev
+✓ ports ar @360: C next icon mirrored (points LEFT)
+✓ ports ar @360: C prev icon mirrored (points RIGHT)
+✓ ports ar @360: D step 1 is the rightmost track
+✓ ports ar @360: D track order right->left is 1..N
+✓ ports ar @360: F deck next LEFT of deck prev
+✓ ports ar @360: F deck icons mirrored
+✓ ports ar @360: E pre-press counter is 2/N (fail-closed)
+✗ ports ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ ports ar @360: E ArrowRight returns
+✓ mac-address ar @390: A dir=rtl
+✓ mac-address ar @390: B transport measurable (fail-closed)
+✓ mac-address ar @390: B next goes LEFT of prev
+✓ mac-address ar @390: C next icon mirrored (points LEFT)
+✓ mac-address ar @390: C prev icon mirrored (points RIGHT)
+✓ mac-address ar @390: D step 1 is the rightmost track
+✓ mac-address ar @390: D track order right->left is 1..N
+✓ mac-address ar @390: F deck next LEFT of deck prev
+✓ mac-address ar @390: F deck icons mirrored
+✓ mac-address ar @390: E pre-press counter is 2/N (fail-closed)
+✗ mac-address ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ mac-address ar @390: E ArrowRight returns
+✓ mac-address ar @1440: A dir=rtl
+✓ mac-address ar @1440: B transport measurable (fail-closed)
+✓ mac-address ar @1440: B next goes LEFT of prev
+✓ mac-address ar @1440: C next icon mirrored (points LEFT)
+✓ mac-address ar @1440: C prev icon mirrored (points RIGHT)
+✓ mac-address ar @1440: D step 1 is the rightmost track
+✓ mac-address ar @1440: D track order right->left is 1..N
+✓ mac-address ar @1440: F deck next LEFT of deck prev
+✓ mac-address ar @1440: F deck icons mirrored
+✓ mac-address ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ mac-address ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ mac-address ar @1440: E ArrowRight returns
+✓ mac-address ar @360: A dir=rtl
+✓ mac-address ar @360: B transport measurable (fail-closed)
+✓ mac-address ar @360: B next goes LEFT of prev
+✓ mac-address ar @360: C next icon mirrored (points LEFT)
+✓ mac-address ar @360: C prev icon mirrored (points RIGHT)
+✓ mac-address ar @360: D step 1 is the rightmost track
+✓ mac-address ar @360: D track order right->left is 1..N
+✓ mac-address ar @360: F deck next LEFT of deck prev
+✓ mac-address ar @360: F deck icons mirrored
+✓ mac-address ar @360: E pre-press counter is 2/N (fail-closed)
+✗ mac-address ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ mac-address ar @360: E ArrowRight returns
+✓ packets ar @390: A dir=rtl
+✓ packets ar @390: B transport measurable (fail-closed)
+✓ packets ar @390: B next goes LEFT of prev
+✓ packets ar @390: C next icon mirrored (points LEFT)
+✓ packets ar @390: C prev icon mirrored (points RIGHT)
+✓ packets ar @390: D step 1 is the rightmost track
+✓ packets ar @390: D track order right->left is 1..N
+✓ packets ar @390: F deck next LEFT of deck prev
+✓ packets ar @390: F deck icons mirrored
+✓ packets ar @390: E pre-press counter is 2/N (fail-closed)
+✗ packets ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ packets ar @390: E ArrowRight returns
+✓ packets ar @1440: A dir=rtl
+✓ packets ar @1440: B transport measurable (fail-closed)
+✓ packets ar @1440: B next goes LEFT of prev
+✓ packets ar @1440: C next icon mirrored (points LEFT)
+✓ packets ar @1440: C prev icon mirrored (points RIGHT)
+✓ packets ar @1440: D step 1 is the rightmost track
+✓ packets ar @1440: D track order right->left is 1..N
+✓ packets ar @1440: F deck next LEFT of deck prev
+✓ packets ar @1440: F deck icons mirrored
+✓ packets ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ packets ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ packets ar @1440: E ArrowRight returns
+✓ packets ar @360: A dir=rtl
+✓ packets ar @360: B transport measurable (fail-closed)
+✓ packets ar @360: B next goes LEFT of prev
+✓ packets ar @360: C next icon mirrored (points LEFT)
+✓ packets ar @360: C prev icon mirrored (points RIGHT)
+✓ packets ar @360: D step 1 is the rightmost track
+✓ packets ar @360: D track order right->left is 1..N
+✓ packets ar @360: F deck next LEFT of deck prev
+✓ packets ar @360: F deck icons mirrored
+✓ packets ar @360: E pre-press counter is 2/N (fail-closed)
+✗ packets ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ packets ar @360: E ArrowRight returns
+✓ nat ar @390: A dir=rtl
+⊘ SKIP nat ar @390: B..F — player not laid out at this width (disclosed P1 phone-hidden) — printed, ledger-tracked
+✓ nat ar @1440: A dir=rtl
+✓ nat ar @1440: B transport measurable (fail-closed)
+✓ nat ar @1440: B next goes LEFT of prev
+✓ nat ar @1440: C next icon mirrored (points LEFT)
+✓ nat ar @1440: C prev icon mirrored (points RIGHT)
+✓ nat ar @1440: D step 1 is the rightmost track
+✓ nat ar @1440: D track order right->left is 1..N
+✓ nat ar @1440: F deck next LEFT of deck prev
+✓ nat ar @1440: F deck icons mirrored
+✓ nat ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ nat ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ nat ar @1440: E ArrowRight returns
+✓ nat ar @360: A dir=rtl
+⊘ SKIP nat ar @360: B..F — player not laid out at this width (disclosed P1 phone-hidden) — printed, ledger-tracked
+✓ dhcp ar @390: A dir=rtl
+✓ dhcp ar @390: B transport measurable (fail-closed)
+✓ dhcp ar @390: B next goes LEFT of prev
+✓ dhcp ar @390: C next icon mirrored (points LEFT)
+✓ dhcp ar @390: C prev icon mirrored (points RIGHT)
+✓ dhcp ar @390: D step 1 is the rightmost track
+✓ dhcp ar @390: D track order right->left is 1..N
+✓ dhcp ar @390: F deck next LEFT of deck prev
+✓ dhcp ar @390: F deck icons mirrored
+✓ dhcp ar @390: E pre-press counter is 2/N (fail-closed)
+✗ dhcp ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ dhcp ar @390: E ArrowRight returns
+✓ dhcp ar @1440: A dir=rtl
+✓ dhcp ar @1440: B transport measurable (fail-closed)
+✓ dhcp ar @1440: B next goes LEFT of prev
+✓ dhcp ar @1440: C next icon mirrored (points LEFT)
+✓ dhcp ar @1440: C prev icon mirrored (points RIGHT)
+✓ dhcp ar @1440: D step 1 is the rightmost track
+✓ dhcp ar @1440: D track order right->left is 1..N
+✓ dhcp ar @1440: F deck next LEFT of deck prev
+✓ dhcp ar @1440: F deck icons mirrored
+✓ dhcp ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ dhcp ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ dhcp ar @1440: E ArrowRight returns
+✓ dhcp ar @360: A dir=rtl
+✓ dhcp ar @360: B transport measurable (fail-closed)
+✓ dhcp ar @360: B next goes LEFT of prev
+✓ dhcp ar @360: C next icon mirrored (points LEFT)
+✓ dhcp ar @360: C prev icon mirrored (points RIGHT)
+✓ dhcp ar @360: D step 1 is the rightmost track
+✓ dhcp ar @360: D track order right->left is 1..N
+✓ dhcp ar @360: F deck next LEFT of deck prev
+✓ dhcp ar @360: F deck icons mirrored
+✓ dhcp ar @360: E pre-press counter is 2/N (fail-closed)
+✗ dhcp ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ dhcp ar @360: E ArrowRight returns
+✓ osi ar @390: A dir=rtl
+✓ osi ar @390: B transport measurable (fail-closed)
+✓ osi ar @390: B next goes LEFT of prev
+✓ osi ar @390: C next icon mirrored (points LEFT)
+✓ osi ar @390: C prev icon mirrored (points RIGHT)
+✓ osi ar @390: D step 1 is the rightmost track
+✓ osi ar @390: D track order right->left is 1..N
+✓ osi ar @390: F deck next LEFT of deck prev
+✓ osi ar @390: F deck icons mirrored
+✓ osi ar @390: E pre-press counter is 2/N (fail-closed)
+✗ osi ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ osi ar @390: E ArrowRight returns
+✓ osi ar @1440: A dir=rtl
+✓ osi ar @1440: B transport measurable (fail-closed)
+✓ osi ar @1440: B next goes LEFT of prev
+✓ osi ar @1440: C next icon mirrored (points LEFT)
+✓ osi ar @1440: C prev icon mirrored (points RIGHT)
+✓ osi ar @1440: D step 1 is the rightmost track
+✓ osi ar @1440: D track order right->left is 1..N
+✓ osi ar @1440: F deck next LEFT of deck prev
+✓ osi ar @1440: F deck icons mirrored
+✓ osi ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ osi ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ osi ar @1440: E ArrowRight returns
+✓ osi ar @360: A dir=rtl
+✓ osi ar @360: B transport measurable (fail-closed)
+✓ osi ar @360: B next goes LEFT of prev
+✓ osi ar @360: C next icon mirrored (points LEFT)
+✓ osi ar @360: C prev icon mirrored (points RIGHT)
+✓ osi ar @360: D step 1 is the rightmost track
+✓ osi ar @360: D track order right->left is 1..N
+✓ osi ar @360: F deck next LEFT of deck prev
+✓ osi ar @360: F deck icons mirrored
+✓ osi ar @360: E pre-press counter is 2/N (fail-closed)
+✗ osi ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ osi ar @360: E ArrowRight returns
+✓ subnetting ar @390: A dir=rtl
+✓ subnetting ar @390: B transport measurable (fail-closed)
+✓ subnetting ar @390: B next goes LEFT of prev
+✓ subnetting ar @390: C next icon mirrored (points LEFT)
+✓ subnetting ar @390: C prev icon mirrored (points RIGHT)
+✓ subnetting ar @390: D step 1 is the rightmost track
+✓ subnetting ar @390: D track order right->left is 1..N
+✓ subnetting ar @390: F deck next LEFT of deck prev
+✓ subnetting ar @390: F deck icons mirrored
+✓ subnetting ar @390: E pre-press counter is 2/N (fail-closed)
+✗ subnetting ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ subnetting ar @390: E ArrowRight returns
+✓ subnetting ar @1440: A dir=rtl
+✓ subnetting ar @1440: B transport measurable (fail-closed)
+✓ subnetting ar @1440: B next goes LEFT of prev
+✓ subnetting ar @1440: C next icon mirrored (points LEFT)
+✓ subnetting ar @1440: C prev icon mirrored (points RIGHT)
+✓ subnetting ar @1440: D step 1 is the rightmost track
+✓ subnetting ar @1440: D track order right->left is 1..N
+✓ subnetting ar @1440: F deck next LEFT of deck prev
+✓ subnetting ar @1440: F deck icons mirrored
+✓ subnetting ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ subnetting ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ subnetting ar @1440: E ArrowRight returns
+✓ subnetting ar @360: A dir=rtl
+✓ subnetting ar @360: B transport measurable (fail-closed)
+✓ subnetting ar @360: B next goes LEFT of prev
+✓ subnetting ar @360: C next icon mirrored (points LEFT)
+✓ subnetting ar @360: C prev icon mirrored (points RIGHT)
+✓ subnetting ar @360: D step 1 is the rightmost track
+✓ subnetting ar @360: D track order right->left is 1..N
+✓ subnetting ar @360: F deck next LEFT of deck prev
+✓ subnetting ar @360: F deck icons mirrored
+✓ subnetting ar @360: E pre-press counter is 2/N (fail-closed)
+✗ subnetting ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ subnetting ar @360: E ArrowRight returns
+✓ router-switch ar @390: A dir=rtl
+✓ router-switch ar @390: B transport measurable (fail-closed)
+✓ router-switch ar @390: B next goes LEFT of prev
+✓ router-switch ar @390: C next icon mirrored (points LEFT)
+✓ router-switch ar @390: C prev icon mirrored (points RIGHT)
+✓ router-switch ar @390: D step 1 is the rightmost track
+✓ router-switch ar @390: D track order right->left is 1..N
+✓ router-switch ar @390: F deck next LEFT of deck prev
+✓ router-switch ar @390: F deck icons mirrored
+✓ router-switch ar @390: E pre-press counter is 2/N (fail-closed)
+✗ router-switch ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ router-switch ar @390: E ArrowRight returns
+✓ router-switch ar @1440: A dir=rtl
+✓ router-switch ar @1440: B transport measurable (fail-closed)
+✓ router-switch ar @1440: B next goes LEFT of prev
+✓ router-switch ar @1440: C next icon mirrored (points LEFT)
+✓ router-switch ar @1440: C prev icon mirrored (points RIGHT)
+✓ router-switch ar @1440: D step 1 is the rightmost track
+✓ router-switch ar @1440: D track order right->left is 1..N
+✓ router-switch ar @1440: F deck next LEFT of deck prev
+✓ router-switch ar @1440: F deck icons mirrored
+✓ router-switch ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ router-switch ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ router-switch ar @1440: E ArrowRight returns
+✓ router-switch ar @360: A dir=rtl
+✓ router-switch ar @360: B transport measurable (fail-closed)
+✓ router-switch ar @360: B next goes LEFT of prev
+✓ router-switch ar @360: C next icon mirrored (points LEFT)
+✓ router-switch ar @360: C prev icon mirrored (points RIGHT)
+✓ router-switch ar @360: D step 1 is the rightmost track
+✓ router-switch ar @360: D track order right->left is 1..N
+✓ router-switch ar @360: F deck next LEFT of deck prev
+✓ router-switch ar @360: F deck icons mirrored
+✓ router-switch ar @360: E pre-press counter is 2/N (fail-closed)
+✗ router-switch ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ router-switch ar @360: E ArrowRight returns
+✓ tcp-udp ar @390: A dir=rtl
+✓ tcp-udp ar @390: B transport measurable (fail-closed)
+✓ tcp-udp ar @390: B next goes LEFT of prev
+✓ tcp-udp ar @390: C next icon mirrored (points LEFT)
+✓ tcp-udp ar @390: C prev icon mirrored (points RIGHT)
+✓ tcp-udp ar @390: D step 1 is the rightmost track
+✓ tcp-udp ar @390: D track order right->left is 1..N
+✓ tcp-udp ar @390: F deck next LEFT of deck prev
+✓ tcp-udp ar @390: F deck icons mirrored
+✓ tcp-udp ar @390: E pre-press counter is 2/N (fail-closed)
+✗ tcp-udp ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ tcp-udp ar @390: E ArrowRight returns
+✓ tcp-udp ar @1440: A dir=rtl
+✓ tcp-udp ar @1440: B transport measurable (fail-closed)
+✓ tcp-udp ar @1440: B next goes LEFT of prev
+✓ tcp-udp ar @1440: C next icon mirrored (points LEFT)
+✓ tcp-udp ar @1440: C prev icon mirrored (points RIGHT)
+✓ tcp-udp ar @1440: D step 1 is the rightmost track
+✓ tcp-udp ar @1440: D track order right->left is 1..N
+✓ tcp-udp ar @1440: F deck next LEFT of deck prev
+✓ tcp-udp ar @1440: F deck icons mirrored
+✓ tcp-udp ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ tcp-udp ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ tcp-udp ar @1440: E ArrowRight returns
+✓ tcp-udp ar @360: A dir=rtl
+✓ tcp-udp ar @360: B transport measurable (fail-closed)
+✓ tcp-udp ar @360: B next goes LEFT of prev
+✓ tcp-udp ar @360: C next icon mirrored (points LEFT)
+✓ tcp-udp ar @360: C prev icon mirrored (points RIGHT)
+✓ tcp-udp ar @360: D step 1 is the rightmost track
+✓ tcp-udp ar @360: D track order right->left is 1..N
+✓ tcp-udp ar @360: F deck next LEFT of deck prev
+✓ tcp-udp ar @360: F deck icons mirrored
+✓ tcp-udp ar @360: E pre-press counter is 2/N (fail-closed)
+✗ tcp-udp ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ tcp-udp ar @360: E ArrowRight returns
+✓ http-https ar @390: A dir=rtl
+✓ http-https ar @390: B transport measurable (fail-closed)
+✓ http-https ar @390: B next goes LEFT of prev
+✓ http-https ar @390: C next icon mirrored (points LEFT)
+✓ http-https ar @390: C prev icon mirrored (points RIGHT)
+✓ http-https ar @390: D step 1 is the rightmost track
+✓ http-https ar @390: D track order right->left is 1..N
+✓ http-https ar @390: F deck next LEFT of deck prev
+✓ http-https ar @390: F deck icons mirrored
+✓ http-https ar @390: E pre-press counter is 2/N (fail-closed)
+✗ http-https ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ http-https ar @390: E ArrowRight returns
+✓ http-https ar @1440: A dir=rtl
+✓ http-https ar @1440: B transport measurable (fail-closed)
+✓ http-https ar @1440: B next goes LEFT of prev
+✓ http-https ar @1440: C next icon mirrored (points LEFT)
+✓ http-https ar @1440: C prev icon mirrored (points RIGHT)
+✓ http-https ar @1440: D step 1 is the rightmost track
+✓ http-https ar @1440: D track order right->left is 1..N
+✓ http-https ar @1440: F deck next LEFT of deck prev
+✓ http-https ar @1440: F deck icons mirrored
+✓ http-https ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ http-https ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ http-https ar @1440: E ArrowRight returns
+✓ http-https ar @360: A dir=rtl
+✓ http-https ar @360: B transport measurable (fail-closed)
+✓ http-https ar @360: B next goes LEFT of prev
+✓ http-https ar @360: C next icon mirrored (points LEFT)
+✓ http-https ar @360: C prev icon mirrored (points RIGHT)
+✓ http-https ar @360: D step 1 is the rightmost track
+✓ http-https ar @360: D track order right->left is 1..N
+✓ http-https ar @360: F deck next LEFT of deck prev
+✓ http-https ar @360: F deck icons mirrored
+✓ http-https ar @360: E pre-press counter is 2/N (fail-closed)
+✗ http-https ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ http-https ar @360: E ArrowRight returns
+✓ tls ar @390: A dir=rtl
+✓ tls ar @390: B transport measurable (fail-closed)
+✓ tls ar @390: B next goes LEFT of prev
+✓ tls ar @390: C next icon mirrored (points LEFT)
+✓ tls ar @390: C prev icon mirrored (points RIGHT)
+✓ tls ar @390: D step 1 is the rightmost track
+✓ tls ar @390: D track order right->left is 1..N
+✓ tls ar @390: F deck next LEFT of deck prev
+✓ tls ar @390: F deck icons mirrored
+✓ tls ar @390: E pre-press counter is 2/N (fail-closed)
+✗ tls ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ tls ar @390: E ArrowRight returns
+✓ tls ar @1440: A dir=rtl
+✓ tls ar @1440: B transport measurable (fail-closed)
+✓ tls ar @1440: B next goes LEFT of prev
+✓ tls ar @1440: C next icon mirrored (points LEFT)
+✓ tls ar @1440: C prev icon mirrored (points RIGHT)
+✓ tls ar @1440: D step 1 is the rightmost track
+✓ tls ar @1440: D track order right->left is 1..N
+✓ tls ar @1440: F deck next LEFT of deck prev
+✓ tls ar @1440: F deck icons mirrored
+✓ tls ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ tls ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ tls ar @1440: E ArrowRight returns
+✓ tls ar @360: A dir=rtl
+✓ tls ar @360: B transport measurable (fail-closed)
+✓ tls ar @360: B next goes LEFT of prev
+✓ tls ar @360: C next icon mirrored (points LEFT)
+✓ tls ar @360: C prev icon mirrored (points RIGHT)
+✓ tls ar @360: D step 1 is the rightmost track
+✓ tls ar @360: D track order right->left is 1..N
+✓ tls ar @360: F deck next LEFT of deck prev
+✓ tls ar @360: F deck icons mirrored
+✓ tls ar @360: E pre-press counter is 2/N (fail-closed)
+✗ tls ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ tls ar @360: E ArrowRight returns
+✓ firewall ar @390: A dir=rtl
+✓ firewall ar @390: B transport measurable (fail-closed)
+✓ firewall ar @390: B next goes LEFT of prev
+✓ firewall ar @390: C next icon mirrored (points LEFT)
+✓ firewall ar @390: C prev icon mirrored (points RIGHT)
+✓ firewall ar @390: D step 1 is the rightmost track
+✓ firewall ar @390: D track order right->left is 1..N
+✓ firewall ar @390: F deck next LEFT of deck prev
+✓ firewall ar @390: F deck icons mirrored
+✓ firewall ar @390: E pre-press counter is 2/N (fail-closed)
+✗ firewall ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ firewall ar @390: E ArrowRight returns
+✓ firewall ar @1440: A dir=rtl
+✓ firewall ar @1440: B transport measurable (fail-closed)
+✓ firewall ar @1440: B next goes LEFT of prev
+✓ firewall ar @1440: C next icon mirrored (points LEFT)
+✓ firewall ar @1440: C prev icon mirrored (points RIGHT)
+✓ firewall ar @1440: D step 1 is the rightmost track
+✓ firewall ar @1440: D track order right->left is 1..N
+✓ firewall ar @1440: F deck next LEFT of deck prev
+✓ firewall ar @1440: F deck icons mirrored
+✓ firewall ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ firewall ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ firewall ar @1440: E ArrowRight returns
+✓ firewall ar @360: A dir=rtl
+✓ firewall ar @360: B transport measurable (fail-closed)
+✓ firewall ar @360: B next goes LEFT of prev
+✓ firewall ar @360: C next icon mirrored (points LEFT)
+✓ firewall ar @360: C prev icon mirrored (points RIGHT)
+✓ firewall ar @360: D step 1 is the rightmost track
+✓ firewall ar @360: D track order right->left is 1..N
+✓ firewall ar @360: F deck next LEFT of deck prev
+✓ firewall ar @360: F deck icons mirrored
+✓ firewall ar @360: E pre-press counter is 2/N (fail-closed)
+✗ firewall ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ firewall ar @360: E ArrowRight returns
+✓ vpn ar @390: A dir=rtl
+✓ vpn ar @390: B transport measurable (fail-closed)
+✓ vpn ar @390: B next goes LEFT of prev
+✓ vpn ar @390: C next icon mirrored (points LEFT)
+✓ vpn ar @390: C prev icon mirrored (points RIGHT)
+✓ vpn ar @390: D step 1 is the rightmost track
+✓ vpn ar @390: D track order right->left is 1..N
+✓ vpn ar @390: F deck next LEFT of deck prev
+✓ vpn ar @390: F deck icons mirrored
+✓ vpn ar @390: E pre-press counter is 2/N (fail-closed)
+✗ vpn ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ vpn ar @390: E ArrowRight returns
+✓ vpn ar @1440: A dir=rtl
+✓ vpn ar @1440: B transport measurable (fail-closed)
+✓ vpn ar @1440: B next goes LEFT of prev
+✓ vpn ar @1440: C next icon mirrored (points LEFT)
+✓ vpn ar @1440: C prev icon mirrored (points RIGHT)
+✓ vpn ar @1440: D step 1 is the rightmost track
+✓ vpn ar @1440: D track order right->left is 1..N
+✓ vpn ar @1440: F deck next LEFT of deck prev
+✓ vpn ar @1440: F deck icons mirrored
+✓ vpn ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ vpn ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ vpn ar @1440: E ArrowRight returns
+✓ vpn ar @360: A dir=rtl
+✓ vpn ar @360: B transport measurable (fail-closed)
+✓ vpn ar @360: B next goes LEFT of prev
+✓ vpn ar @360: C next icon mirrored (points LEFT)
+✓ vpn ar @360: C prev icon mirrored (points RIGHT)
+✓ vpn ar @360: D step 1 is the rightmost track
+✓ vpn ar @360: D track order right->left is 1..N
+✓ vpn ar @360: F deck next LEFT of deck prev
+✓ vpn ar @360: F deck icons mirrored
+✓ vpn ar @360: E pre-press counter is 2/N (fail-closed)
+✗ vpn ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ vpn ar @360: E ArrowRight returns
+✓ rb-see-think-act ar @390: A dir=rtl
+✓ rb-see-think-act ar @390: B transport measurable (fail-closed)
+✓ rb-see-think-act ar @390: B next goes LEFT of prev
+✓ rb-see-think-act ar @390: C next icon mirrored (points LEFT)
+✓ rb-see-think-act ar @390: C prev icon mirrored (points RIGHT)
+✓ rb-see-think-act ar @390: D step 1 is the rightmost track
+✓ rb-see-think-act ar @390: D track order right->left is 1..N
+✓ rb-see-think-act ar @390: F deck next LEFT of deck prev
+✓ rb-see-think-act ar @390: F deck icons mirrored
+✓ rb-see-think-act ar @390: E pre-press counter is 2/N (fail-closed)
+✗ rb-see-think-act ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-see-think-act ar @390: E ArrowRight returns
+✓ rb-see-think-act ar @1440: A dir=rtl
+✓ rb-see-think-act ar @1440: B transport measurable (fail-closed)
+✓ rb-see-think-act ar @1440: B next goes LEFT of prev
+✓ rb-see-think-act ar @1440: C next icon mirrored (points LEFT)
+✓ rb-see-think-act ar @1440: C prev icon mirrored (points RIGHT)
+✓ rb-see-think-act ar @1440: D step 1 is the rightmost track
+✓ rb-see-think-act ar @1440: D track order right->left is 1..N
+✓ rb-see-think-act ar @1440: F deck next LEFT of deck prev
+✓ rb-see-think-act ar @1440: F deck icons mirrored
+✓ rb-see-think-act ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ rb-see-think-act ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-see-think-act ar @1440: E ArrowRight returns
+✓ rb-see-think-act ar @360: A dir=rtl
+✓ rb-see-think-act ar @360: B transport measurable (fail-closed)
+✓ rb-see-think-act ar @360: B next goes LEFT of prev
+✓ rb-see-think-act ar @360: C next icon mirrored (points LEFT)
+✓ rb-see-think-act ar @360: C prev icon mirrored (points RIGHT)
+✓ rb-see-think-act ar @360: D step 1 is the rightmost track
+✓ rb-see-think-act ar @360: D track order right->left is 1..N
+✓ rb-see-think-act ar @360: F deck next LEFT of deck prev
+✓ rb-see-think-act ar @360: F deck icons mirrored
+✓ rb-see-think-act ar @360: E pre-press counter is 2/N (fail-closed)
+✗ rb-see-think-act ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-see-think-act ar @360: E ArrowRight returns
+✓ rb-actuators ar @390: A dir=rtl
+✓ rb-actuators ar @390: B transport measurable (fail-closed)
+✓ rb-actuators ar @390: B next goes LEFT of prev
+✓ rb-actuators ar @390: C next icon mirrored (points LEFT)
+✓ rb-actuators ar @390: C prev icon mirrored (points RIGHT)
+✓ rb-actuators ar @390: D step 1 is the rightmost track
+✓ rb-actuators ar @390: D track order right->left is 1..N
+✓ rb-actuators ar @390: F deck next LEFT of deck prev
+✓ rb-actuators ar @390: F deck icons mirrored
+✓ rb-actuators ar @390: E pre-press counter is 2/N (fail-closed)
+✗ rb-actuators ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-actuators ar @390: E ArrowRight returns
+✓ rb-actuators ar @1440: A dir=rtl
+✓ rb-actuators ar @1440: B transport measurable (fail-closed)
+✓ rb-actuators ar @1440: B next goes LEFT of prev
+✓ rb-actuators ar @1440: C next icon mirrored (points LEFT)
+✓ rb-actuators ar @1440: C prev icon mirrored (points RIGHT)
+✓ rb-actuators ar @1440: D step 1 is the rightmost track
+✓ rb-actuators ar @1440: D track order right->left is 1..N
+✓ rb-actuators ar @1440: F deck next LEFT of deck prev
+✓ rb-actuators ar @1440: F deck icons mirrored
+✓ rb-actuators ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ rb-actuators ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-actuators ar @1440: E ArrowRight returns
+✓ rb-actuators ar @360: A dir=rtl
+✓ rb-actuators ar @360: B transport measurable (fail-closed)
+✓ rb-actuators ar @360: B next goes LEFT of prev
+✓ rb-actuators ar @360: C next icon mirrored (points LEFT)
+✓ rb-actuators ar @360: C prev icon mirrored (points RIGHT)
+✓ rb-actuators ar @360: D step 1 is the rightmost track
+✓ rb-actuators ar @360: D track order right->left is 1..N
+✓ rb-actuators ar @360: F deck next LEFT of deck prev
+✓ rb-actuators ar @360: F deck icons mirrored
+✓ rb-actuators ar @360: E pre-press counter is 2/N (fail-closed)
+✗ rb-actuators ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-actuators ar @360: E ArrowRight returns
+✓ rb-sensors ar @390: A dir=rtl
+✓ rb-sensors ar @390: B transport measurable (fail-closed)
+✓ rb-sensors ar @390: B next goes LEFT of prev
+✓ rb-sensors ar @390: C next icon mirrored (points LEFT)
+✓ rb-sensors ar @390: C prev icon mirrored (points RIGHT)
+✓ rb-sensors ar @390: D step 1 is the rightmost track
+✓ rb-sensors ar @390: D track order right->left is 1..N
+✓ rb-sensors ar @390: F deck next LEFT of deck prev
+✓ rb-sensors ar @390: F deck icons mirrored
+✓ rb-sensors ar @390: E pre-press counter is 2/N (fail-closed)
+✗ rb-sensors ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-sensors ar @390: E ArrowRight returns
+✓ rb-sensors ar @1440: A dir=rtl
+✓ rb-sensors ar @1440: B transport measurable (fail-closed)
+✓ rb-sensors ar @1440: B next goes LEFT of prev
+✓ rb-sensors ar @1440: C next icon mirrored (points LEFT)
+✓ rb-sensors ar @1440: C prev icon mirrored (points RIGHT)
+✓ rb-sensors ar @1440: D step 1 is the rightmost track
+✓ rb-sensors ar @1440: D track order right->left is 1..N
+✓ rb-sensors ar @1440: F deck next LEFT of deck prev
+✓ rb-sensors ar @1440: F deck icons mirrored
+✓ rb-sensors ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ rb-sensors ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-sensors ar @1440: E ArrowRight returns
+✓ rb-sensors ar @360: A dir=rtl
+✓ rb-sensors ar @360: B transport measurable (fail-closed)
+✓ rb-sensors ar @360: B next goes LEFT of prev
+✓ rb-sensors ar @360: C next icon mirrored (points LEFT)
+✓ rb-sensors ar @360: C prev icon mirrored (points RIGHT)
+✓ rb-sensors ar @360: D step 1 is the rightmost track
+✓ rb-sensors ar @360: D track order right->left is 1..N
+✓ rb-sensors ar @360: F deck next LEFT of deck prev
+✓ rb-sensors ar @360: F deck icons mirrored
+✓ rb-sensors ar @360: E pre-press counter is 2/N (fail-closed)
+✗ rb-sensors ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-sensors ar @360: E ArrowRight returns
+✓ rb-pid ar @390: A dir=rtl
+✓ rb-pid ar @390: B transport measurable (fail-closed)
+✓ rb-pid ar @390: B next goes LEFT of prev
+✓ rb-pid ar @390: C next icon mirrored (points LEFT)
+✓ rb-pid ar @390: C prev icon mirrored (points RIGHT)
+✓ rb-pid ar @390: D step 1 is the rightmost track
+✓ rb-pid ar @390: D track order right->left is 1..N
+✓ rb-pid ar @390: F deck next LEFT of deck prev
+✓ rb-pid ar @390: F deck icons mirrored
+✓ rb-pid ar @390: E pre-press counter is 2/N (fail-closed)
+✗ rb-pid ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-pid ar @390: E ArrowRight returns
+✓ rb-pid ar @1440: A dir=rtl
+✓ rb-pid ar @1440: B transport measurable (fail-closed)
+✓ rb-pid ar @1440: B next goes LEFT of prev
+✓ rb-pid ar @1440: C next icon mirrored (points LEFT)
+✓ rb-pid ar @1440: C prev icon mirrored (points RIGHT)
+✓ rb-pid ar @1440: D step 1 is the rightmost track
+✓ rb-pid ar @1440: D track order right->left is 1..N
+✓ rb-pid ar @1440: F deck next LEFT of deck prev
+✓ rb-pid ar @1440: F deck icons mirrored
+✓ rb-pid ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ rb-pid ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-pid ar @1440: E ArrowRight returns
+✓ rb-pid ar @360: A dir=rtl
+✓ rb-pid ar @360: B transport measurable (fail-closed)
+✓ rb-pid ar @360: B next goes LEFT of prev
+✓ rb-pid ar @360: C next icon mirrored (points LEFT)
+✓ rb-pid ar @360: C prev icon mirrored (points RIGHT)
+✓ rb-pid ar @360: D step 1 is the rightmost track
+✓ rb-pid ar @360: D track order right->left is 1..N
+✓ rb-pid ar @360: F deck next LEFT of deck prev
+✓ rb-pid ar @360: F deck icons mirrored
+✓ rb-pid ar @360: E pre-press counter is 2/N (fail-closed)
+✗ rb-pid ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-pid ar @360: E ArrowRight returns
+✓ rb-fsm ar @390: A dir=rtl
+✓ rb-fsm ar @390: B transport measurable (fail-closed)
+✓ rb-fsm ar @390: B next goes LEFT of prev
+✓ rb-fsm ar @390: C next icon mirrored (points LEFT)
+✓ rb-fsm ar @390: C prev icon mirrored (points RIGHT)
+✓ rb-fsm ar @390: D step 1 is the rightmost track
+✓ rb-fsm ar @390: D track order right->left is 1..N
+✓ rb-fsm ar @390: F deck next LEFT of deck prev
+✓ rb-fsm ar @390: F deck icons mirrored
+✓ rb-fsm ar @390: E pre-press counter is 2/N (fail-closed)
+✗ rb-fsm ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-fsm ar @390: E ArrowRight returns
+✓ rb-fsm ar @1440: A dir=rtl
+✓ rb-fsm ar @1440: B transport measurable (fail-closed)
+✓ rb-fsm ar @1440: B next goes LEFT of prev
+✓ rb-fsm ar @1440: C next icon mirrored (points LEFT)
+✓ rb-fsm ar @1440: C prev icon mirrored (points RIGHT)
+✓ rb-fsm ar @1440: D step 1 is the rightmost track
+✓ rb-fsm ar @1440: D track order right->left is 1..N
+✓ rb-fsm ar @1440: F deck next LEFT of deck prev
+✓ rb-fsm ar @1440: F deck icons mirrored
+✓ rb-fsm ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ rb-fsm ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-fsm ar @1440: E ArrowRight returns
+✓ rb-fsm ar @360: A dir=rtl
+✓ rb-fsm ar @360: B transport measurable (fail-closed)
+✓ rb-fsm ar @360: B next goes LEFT of prev
+✓ rb-fsm ar @360: C next icon mirrored (points LEFT)
+✓ rb-fsm ar @360: C prev icon mirrored (points RIGHT)
+✓ rb-fsm ar @360: D step 1 is the rightmost track
+✓ rb-fsm ar @360: D track order right->left is 1..N
+✓ rb-fsm ar @360: F deck next LEFT of deck prev
+✓ rb-fsm ar @360: F deck icons mirrored
+✓ rb-fsm ar @360: E pre-press counter is 2/N (fail-closed)
+✗ rb-fsm ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-fsm ar @360: E ArrowRight returns
+✓ rb-frames ar @390: A dir=rtl
+✓ rb-frames ar @390: B transport measurable (fail-closed)
+✓ rb-frames ar @390: B next goes LEFT of prev
+✓ rb-frames ar @390: C next icon mirrored (points LEFT)
+✓ rb-frames ar @390: C prev icon mirrored (points RIGHT)
+✓ rb-frames ar @390: D step 1 is the rightmost track
+✓ rb-frames ar @390: D track order right->left is 1..N
+✓ rb-frames ar @390: F deck next LEFT of deck prev
+✓ rb-frames ar @390: F deck icons mirrored
+✓ rb-frames ar @390: E pre-press counter is 2/N (fail-closed)
+✗ rb-frames ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-frames ar @390: E ArrowRight returns
+✓ rb-frames ar @1440: A dir=rtl
+✓ rb-frames ar @1440: B transport measurable (fail-closed)
+✓ rb-frames ar @1440: B next goes LEFT of prev
+✓ rb-frames ar @1440: C next icon mirrored (points LEFT)
+✓ rb-frames ar @1440: C prev icon mirrored (points RIGHT)
+✓ rb-frames ar @1440: D step 1 is the rightmost track
+✓ rb-frames ar @1440: D track order right->left is 1..N
+✓ rb-frames ar @1440: F deck next LEFT of deck prev
+✓ rb-frames ar @1440: F deck icons mirrored
+✓ rb-frames ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ rb-frames ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-frames ar @1440: E ArrowRight returns
+✓ rb-frames ar @360: A dir=rtl
+✓ rb-frames ar @360: B transport measurable (fail-closed)
+✓ rb-frames ar @360: B next goes LEFT of prev
+✓ rb-frames ar @360: C next icon mirrored (points LEFT)
+✓ rb-frames ar @360: C prev icon mirrored (points RIGHT)
+✓ rb-frames ar @360: D step 1 is the rightmost track
+✓ rb-frames ar @360: D track order right->left is 1..N
+✓ rb-frames ar @360: F deck next LEFT of deck prev
+✓ rb-frames ar @360: F deck icons mirrored
+✓ rb-frames ar @360: E pre-press counter is 2/N (fail-closed)
+✗ rb-frames ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-frames ar @360: E ArrowRight returns
+✓ rb-kinematics ar @390: A dir=rtl
+✓ rb-kinematics ar @390: B transport measurable (fail-closed)
+✓ rb-kinematics ar @390: B next goes LEFT of prev
+✓ rb-kinematics ar @390: C next icon mirrored (points LEFT)
+✓ rb-kinematics ar @390: C prev icon mirrored (points RIGHT)
+✓ rb-kinematics ar @390: D step 1 is the rightmost track
+✓ rb-kinematics ar @390: D track order right->left is 1..N
+✓ rb-kinematics ar @390: F deck next LEFT of deck prev
+✓ rb-kinematics ar @390: F deck icons mirrored
+✓ rb-kinematics ar @390: E pre-press counter is 2/N (fail-closed)
+✗ rb-kinematics ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/6
+✓ rb-kinematics ar @390: E ArrowRight returns
+✓ rb-kinematics ar @1440: A dir=rtl
+✓ rb-kinematics ar @1440: B transport measurable (fail-closed)
+✓ rb-kinematics ar @1440: B next goes LEFT of prev
+✓ rb-kinematics ar @1440: C next icon mirrored (points LEFT)
+✓ rb-kinematics ar @1440: C prev icon mirrored (points RIGHT)
+✓ rb-kinematics ar @1440: D step 1 is the rightmost track
+✓ rb-kinematics ar @1440: D track order right->left is 1..N
+✓ rb-kinematics ar @1440: F deck next LEFT of deck prev
+✓ rb-kinematics ar @1440: F deck icons mirrored
+✓ rb-kinematics ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ rb-kinematics ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/6
+✓ rb-kinematics ar @1440: E ArrowRight returns
+✓ rb-kinematics ar @360: A dir=rtl
+✓ rb-kinematics ar @360: B transport measurable (fail-closed)
+✓ rb-kinematics ar @360: B next goes LEFT of prev
+✓ rb-kinematics ar @360: C next icon mirrored (points LEFT)
+✓ rb-kinematics ar @360: C prev icon mirrored (points RIGHT)
+✓ rb-kinematics ar @360: D step 1 is the rightmost track
+✓ rb-kinematics ar @360: D track order right->left is 1..N
+✓ rb-kinematics ar @360: F deck next LEFT of deck prev
+✓ rb-kinematics ar @360: F deck icons mirrored
+✓ rb-kinematics ar @360: E pre-press counter is 2/N (fail-closed)
+✗ rb-kinematics ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/6
+✓ rb-kinematics ar @360: E ArrowRight returns
+✓ rb-ik ar @390: A dir=rtl
+✓ rb-ik ar @390: B transport measurable (fail-closed)
+✓ rb-ik ar @390: B next goes LEFT of prev
+✓ rb-ik ar @390: C next icon mirrored (points LEFT)
+✓ rb-ik ar @390: C prev icon mirrored (points RIGHT)
+✓ rb-ik ar @390: D step 1 is the rightmost track
+✓ rb-ik ar @390: D track order right->left is 1..N
+✓ rb-ik ar @390: F deck next LEFT of deck prev
+✓ rb-ik ar @390: F deck icons mirrored
+✓ rb-ik ar @390: E pre-press counter is 2/N (fail-closed)
+✗ rb-ik ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-ik ar @390: E ArrowRight returns
+✓ rb-ik ar @1440: A dir=rtl
+✓ rb-ik ar @1440: B transport measurable (fail-closed)
+✓ rb-ik ar @1440: B next goes LEFT of prev
+✓ rb-ik ar @1440: C next icon mirrored (points LEFT)
+✓ rb-ik ar @1440: C prev icon mirrored (points RIGHT)
+✓ rb-ik ar @1440: D step 1 is the rightmost track
+✓ rb-ik ar @1440: D track order right->left is 1..N
+✓ rb-ik ar @1440: F deck next LEFT of deck prev
+✓ rb-ik ar @1440: F deck icons mirrored
+✓ rb-ik ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ rb-ik ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-ik ar @1440: E ArrowRight returns
+✓ rb-ik ar @360: A dir=rtl
+✓ rb-ik ar @360: B transport measurable (fail-closed)
+✓ rb-ik ar @360: B next goes LEFT of prev
+✓ rb-ik ar @360: C next icon mirrored (points LEFT)
+✓ rb-ik ar @360: C prev icon mirrored (points RIGHT)
+✓ rb-ik ar @360: D step 1 is the rightmost track
+✓ rb-ik ar @360: D track order right->left is 1..N
+✓ rb-ik ar @360: F deck next LEFT of deck prev
+✓ rb-ik ar @360: F deck icons mirrored
+✓ rb-ik ar @360: E pre-press counter is 2/N (fail-closed)
+✗ rb-ik ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-ik ar @360: E ArrowRight returns
+✓ rb-localization ar @390: A dir=rtl
+✓ rb-localization ar @390: B transport measurable (fail-closed)
+✓ rb-localization ar @390: B next goes LEFT of prev
+✓ rb-localization ar @390: C next icon mirrored (points LEFT)
+✓ rb-localization ar @390: C prev icon mirrored (points RIGHT)
+✓ rb-localization ar @390: D step 1 is the rightmost track
+✓ rb-localization ar @390: D track order right->left is 1..N
+✓ rb-localization ar @390: F deck next LEFT of deck prev
+✓ rb-localization ar @390: F deck icons mirrored
+✓ rb-localization ar @390: E pre-press counter is 2/N (fail-closed)
+✗ rb-localization ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-localization ar @390: E ArrowRight returns
+✓ rb-localization ar @1440: A dir=rtl
+✓ rb-localization ar @1440: B transport measurable (fail-closed)
+✓ rb-localization ar @1440: B next goes LEFT of prev
+✓ rb-localization ar @1440: C next icon mirrored (points LEFT)
+✓ rb-localization ar @1440: C prev icon mirrored (points RIGHT)
+✓ rb-localization ar @1440: D step 1 is the rightmost track
+✓ rb-localization ar @1440: D track order right->left is 1..N
+✓ rb-localization ar @1440: F deck next LEFT of deck prev
+✓ rb-localization ar @1440: F deck icons mirrored
+✓ rb-localization ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ rb-localization ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-localization ar @1440: E ArrowRight returns
+✓ rb-localization ar @360: A dir=rtl
+✓ rb-localization ar @360: B transport measurable (fail-closed)
+✓ rb-localization ar @360: B next goes LEFT of prev
+✓ rb-localization ar @360: C next icon mirrored (points LEFT)
+✓ rb-localization ar @360: C prev icon mirrored (points RIGHT)
+✓ rb-localization ar @360: D step 1 is the rightmost track
+✓ rb-localization ar @360: D track order right->left is 1..N
+✓ rb-localization ar @360: F deck next LEFT of deck prev
+✓ rb-localization ar @360: F deck icons mirrored
+✓ rb-localization ar @360: E pre-press counter is 2/N (fail-closed)
+✗ rb-localization ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-localization ar @360: E ArrowRight returns
+✓ rb-slam ar @390: A dir=rtl
+✓ rb-slam ar @390: B transport measurable (fail-closed)
+✓ rb-slam ar @390: B next goes LEFT of prev
+✓ rb-slam ar @390: C next icon mirrored (points LEFT)
+✓ rb-slam ar @390: C prev icon mirrored (points RIGHT)
+✓ rb-slam ar @390: D step 1 is the rightmost track
+✓ rb-slam ar @390: D track order right->left is 1..N
+✓ rb-slam ar @390: F deck next LEFT of deck prev
+✓ rb-slam ar @390: F deck icons mirrored
+✓ rb-slam ar @390: E pre-press counter is 2/N (fail-closed)
+✗ rb-slam ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-slam ar @390: E ArrowRight returns
+✓ rb-slam ar @1440: A dir=rtl
+✓ rb-slam ar @1440: B transport measurable (fail-closed)
+✓ rb-slam ar @1440: B next goes LEFT of prev
+✓ rb-slam ar @1440: C next icon mirrored (points LEFT)
+✓ rb-slam ar @1440: C prev icon mirrored (points RIGHT)
+✓ rb-slam ar @1440: D step 1 is the rightmost track
+✓ rb-slam ar @1440: D track order right->left is 1..N
+✓ rb-slam ar @1440: F deck next LEFT of deck prev
+✓ rb-slam ar @1440: F deck icons mirrored
+✓ rb-slam ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ rb-slam ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-slam ar @1440: E ArrowRight returns
+✓ rb-slam ar @360: A dir=rtl
+✓ rb-slam ar @360: B transport measurable (fail-closed)
+✓ rb-slam ar @360: B next goes LEFT of prev
+✓ rb-slam ar @360: C next icon mirrored (points LEFT)
+✓ rb-slam ar @360: C prev icon mirrored (points RIGHT)
+✓ rb-slam ar @360: D step 1 is the rightmost track
+✓ rb-slam ar @360: D track order right->left is 1..N
+✓ rb-slam ar @360: F deck next LEFT of deck prev
+✓ rb-slam ar @360: F deck icons mirrored
+✓ rb-slam ar @360: E pre-press counter is 2/N (fail-closed)
+✗ rb-slam ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-slam ar @360: E ArrowRight returns
+✓ rb-planning ar @390: A dir=rtl
+✓ rb-planning ar @390: B transport measurable (fail-closed)
+✓ rb-planning ar @390: B next goes LEFT of prev
+✓ rb-planning ar @390: C next icon mirrored (points LEFT)
+✓ rb-planning ar @390: C prev icon mirrored (points RIGHT)
+✓ rb-planning ar @390: D step 1 is the rightmost track
+✓ rb-planning ar @390: D track order right->left is 1..N
+✓ rb-planning ar @390: F deck next LEFT of deck prev
+✓ rb-planning ar @390: F deck icons mirrored
+✓ rb-planning ar @390: E pre-press counter is 2/N (fail-closed)
+✗ rb-planning ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-planning ar @390: E ArrowRight returns
+✓ rb-planning ar @1440: A dir=rtl
+✓ rb-planning ar @1440: B transport measurable (fail-closed)
+✓ rb-planning ar @1440: B next goes LEFT of prev
+✓ rb-planning ar @1440: C next icon mirrored (points LEFT)
+✓ rb-planning ar @1440: C prev icon mirrored (points RIGHT)
+✓ rb-planning ar @1440: D step 1 is the rightmost track
+✓ rb-planning ar @1440: D track order right->left is 1..N
+✓ rb-planning ar @1440: F deck next LEFT of deck prev
+✓ rb-planning ar @1440: F deck icons mirrored
+✓ rb-planning ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ rb-planning ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-planning ar @1440: E ArrowRight returns
+✓ rb-planning ar @360: A dir=rtl
+✓ rb-planning ar @360: B transport measurable (fail-closed)
+✓ rb-planning ar @360: B next goes LEFT of prev
+✓ rb-planning ar @360: C next icon mirrored (points LEFT)
+✓ rb-planning ar @360: C prev icon mirrored (points RIGHT)
+✓ rb-planning ar @360: D step 1 is the rightmost track
+✓ rb-planning ar @360: D track order right->left is 1..N
+✓ rb-planning ar @360: F deck next LEFT of deck prev
+✓ rb-planning ar @360: F deck icons mirrored
+✓ rb-planning ar @360: E pre-press counter is 2/N (fail-closed)
+✗ rb-planning ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-planning ar @360: E ArrowRight returns
+✓ rb-vision ar @390: A dir=rtl
+✓ rb-vision ar @390: B transport measurable (fail-closed)
+✓ rb-vision ar @390: B next goes LEFT of prev
+✓ rb-vision ar @390: C next icon mirrored (points LEFT)
+✓ rb-vision ar @390: C prev icon mirrored (points RIGHT)
+✓ rb-vision ar @390: D step 1 is the rightmost track
+✓ rb-vision ar @390: D track order right->left is 1..N
+✓ rb-vision ar @390: F deck next LEFT of deck prev
+✓ rb-vision ar @390: F deck icons mirrored
+✓ rb-vision ar @390: E pre-press counter is 2/N (fail-closed)
+✗ rb-vision ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-vision ar @390: E ArrowRight returns
+✓ rb-vision ar @1440: A dir=rtl
+✓ rb-vision ar @1440: B transport measurable (fail-closed)
+✓ rb-vision ar @1440: B next goes LEFT of prev
+✓ rb-vision ar @1440: C next icon mirrored (points LEFT)
+✓ rb-vision ar @1440: C prev icon mirrored (points RIGHT)
+✓ rb-vision ar @1440: D step 1 is the rightmost track
+✓ rb-vision ar @1440: D track order right->left is 1..N
+✓ rb-vision ar @1440: F deck next LEFT of deck prev
+✓ rb-vision ar @1440: F deck icons mirrored
+✓ rb-vision ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ rb-vision ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-vision ar @1440: E ArrowRight returns
+✓ rb-vision ar @360: A dir=rtl
+✓ rb-vision ar @360: B transport measurable (fail-closed)
+✓ rb-vision ar @360: B next goes LEFT of prev
+✓ rb-vision ar @360: C next icon mirrored (points LEFT)
+✓ rb-vision ar @360: C prev icon mirrored (points RIGHT)
+✓ rb-vision ar @360: D step 1 is the rightmost track
+✓ rb-vision ar @360: D track order right->left is 1..N
+✓ rb-vision ar @360: F deck next LEFT of deck prev
+✓ rb-vision ar @360: F deck icons mirrored
+✓ rb-vision ar @360: E pre-press counter is 2/N (fail-closed)
+✗ rb-vision ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-vision ar @360: E ArrowRight returns
+✓ rb-ros ar @390: A dir=rtl
+✓ rb-ros ar @390: B transport measurable (fail-closed)
+✓ rb-ros ar @390: B next goes LEFT of prev
+✓ rb-ros ar @390: C next icon mirrored (points LEFT)
+✓ rb-ros ar @390: C prev icon mirrored (points RIGHT)
+✓ rb-ros ar @390: D step 1 is the rightmost track
+✓ rb-ros ar @390: D track order right->left is 1..N
+✓ rb-ros ar @390: F deck next LEFT of deck prev
+✓ rb-ros ar @390: F deck icons mirrored
+✓ rb-ros ar @390: E pre-press counter is 2/N (fail-closed)
+✗ rb-ros ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-ros ar @390: E ArrowRight returns
+✓ rb-ros ar @1440: A dir=rtl
+✓ rb-ros ar @1440: B transport measurable (fail-closed)
+✓ rb-ros ar @1440: B next goes LEFT of prev
+✓ rb-ros ar @1440: C next icon mirrored (points LEFT)
+✓ rb-ros ar @1440: C prev icon mirrored (points RIGHT)
+✓ rb-ros ar @1440: D step 1 is the rightmost track
+✓ rb-ros ar @1440: D track order right->left is 1..N
+✓ rb-ros ar @1440: F deck next LEFT of deck prev
+✓ rb-ros ar @1440: F deck icons mirrored
+✓ rb-ros ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ rb-ros ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-ros ar @1440: E ArrowRight returns
+✓ rb-ros ar @360: A dir=rtl
+✓ rb-ros ar @360: B transport measurable (fail-closed)
+✓ rb-ros ar @360: B next goes LEFT of prev
+✓ rb-ros ar @360: C next icon mirrored (points LEFT)
+✓ rb-ros ar @360: C prev icon mirrored (points RIGHT)
+✓ rb-ros ar @360: D step 1 is the rightmost track
+✓ rb-ros ar @360: D track order right->left is 1..N
+✓ rb-ros ar @360: F deck next LEFT of deck prev
+✓ rb-ros ar @360: F deck icons mirrored
+✓ rb-ros ar @360: E pre-press counter is 2/N (fail-closed)
+✗ rb-ros ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-ros ar @360: E ArrowRight returns
+✓ rb-ai ar @390: A dir=rtl
+✓ rb-ai ar @390: B transport measurable (fail-closed)
+✓ rb-ai ar @390: B next goes LEFT of prev
+✓ rb-ai ar @390: C next icon mirrored (points LEFT)
+✓ rb-ai ar @390: C prev icon mirrored (points RIGHT)
+✓ rb-ai ar @390: D step 1 is the rightmost track
+✓ rb-ai ar @390: D track order right->left is 1..N
+✓ rb-ai ar @390: F deck next LEFT of deck prev
+✓ rb-ai ar @390: F deck icons mirrored
+✓ rb-ai ar @390: E pre-press counter is 2/N (fail-closed)
+✗ rb-ai ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-ai ar @390: E ArrowRight returns
+✓ rb-ai ar @1440: A dir=rtl
+✓ rb-ai ar @1440: B transport measurable (fail-closed)
+✓ rb-ai ar @1440: B next goes LEFT of prev
+✓ rb-ai ar @1440: C next icon mirrored (points LEFT)
+✓ rb-ai ar @1440: C prev icon mirrored (points RIGHT)
+✓ rb-ai ar @1440: D step 1 is the rightmost track
+✓ rb-ai ar @1440: D track order right->left is 1..N
+✓ rb-ai ar @1440: F deck next LEFT of deck prev
+✓ rb-ai ar @1440: F deck icons mirrored
+✓ rb-ai ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ rb-ai ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-ai ar @1440: E ArrowRight returns
+✓ rb-ai ar @360: A dir=rtl
+✓ rb-ai ar @360: B transport measurable (fail-closed)
+✓ rb-ai ar @360: B next goes LEFT of prev
+✓ rb-ai ar @360: C next icon mirrored (points LEFT)
+✓ rb-ai ar @360: C prev icon mirrored (points RIGHT)
+✓ rb-ai ar @360: D step 1 is the rightmost track
+✓ rb-ai ar @360: D track order right->left is 1..N
+✓ rb-ai ar @360: F deck next LEFT of deck prev
+✓ rb-ai ar @360: F deck icons mirrored
+✓ rb-ai ar @360: E pre-press counter is 2/N (fail-closed)
+✗ rb-ai ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-ai ar @360: E ArrowRight returns
+✓ rb-safety ar @390: A dir=rtl
+✓ rb-safety ar @390: B transport measurable (fail-closed)
+✓ rb-safety ar @390: B next goes LEFT of prev
+✓ rb-safety ar @390: C next icon mirrored (points LEFT)
+✓ rb-safety ar @390: C prev icon mirrored (points RIGHT)
+✓ rb-safety ar @390: D step 1 is the rightmost track
+✓ rb-safety ar @390: D track order right->left is 1..N
+✓ rb-safety ar @390: F deck next LEFT of deck prev
+✓ rb-safety ar @390: F deck icons mirrored
+✓ rb-safety ar @390: E pre-press counter is 2/N (fail-closed)
+✗ rb-safety ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-safety ar @390: E ArrowRight returns
+✓ rb-safety ar @1440: A dir=rtl
+✓ rb-safety ar @1440: B transport measurable (fail-closed)
+✓ rb-safety ar @1440: B next goes LEFT of prev
+✓ rb-safety ar @1440: C next icon mirrored (points LEFT)
+✓ rb-safety ar @1440: C prev icon mirrored (points RIGHT)
+✓ rb-safety ar @1440: D step 1 is the rightmost track
+✓ rb-safety ar @1440: D track order right->left is 1..N
+✓ rb-safety ar @1440: F deck next LEFT of deck prev
+✓ rb-safety ar @1440: F deck icons mirrored
+✓ rb-safety ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ rb-safety ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-safety ar @1440: E ArrowRight returns
+✓ rb-safety ar @360: A dir=rtl
+✓ rb-safety ar @360: B transport measurable (fail-closed)
+✓ rb-safety ar @360: B next goes LEFT of prev
+✓ rb-safety ar @360: C next icon mirrored (points LEFT)
+✓ rb-safety ar @360: C prev icon mirrored (points RIGHT)
+✓ rb-safety ar @360: D step 1 is the rightmost track
+✓ rb-safety ar @360: D track order right->left is 1..N
+✓ rb-safety ar @360: F deck next LEFT of deck prev
+✓ rb-safety ar @360: F deck icons mirrored
+✓ rb-safety ar @360: E pre-press counter is 2/N (fail-closed)
+✗ rb-safety ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ rb-safety ar @360: E ArrowRight returns
+✓ py-variables ar @390: A dir=rtl
+✓ py-variables ar @390: B transport measurable (fail-closed)
+✓ py-variables ar @390: B next goes LEFT of prev
+✓ py-variables ar @390: C next icon mirrored (points LEFT)
+✓ py-variables ar @390: C prev icon mirrored (points RIGHT)
+✓ py-variables ar @390: D step 1 is the rightmost track
+✓ py-variables ar @390: D track order right->left is 1..N
+✓ py-variables ar @390: F deck next LEFT of deck prev
+✓ py-variables ar @390: F deck icons mirrored
+✓ py-variables ar @390: E pre-press counter is 2/N (fail-closed)
+✗ py-variables ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-variables ar @390: E ArrowRight returns
+✓ py-variables ar @1440: A dir=rtl
+✓ py-variables ar @1440: B transport measurable (fail-closed)
+✓ py-variables ar @1440: B next goes LEFT of prev
+✓ py-variables ar @1440: C next icon mirrored (points LEFT)
+✓ py-variables ar @1440: C prev icon mirrored (points RIGHT)
+✓ py-variables ar @1440: D step 1 is the rightmost track
+✓ py-variables ar @1440: D track order right->left is 1..N
+✓ py-variables ar @1440: F deck next LEFT of deck prev
+✓ py-variables ar @1440: F deck icons mirrored
+✓ py-variables ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ py-variables ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-variables ar @1440: E ArrowRight returns
+✓ py-variables ar @360: A dir=rtl
+✓ py-variables ar @360: B transport measurable (fail-closed)
+✓ py-variables ar @360: B next goes LEFT of prev
+✓ py-variables ar @360: C next icon mirrored (points LEFT)
+✓ py-variables ar @360: C prev icon mirrored (points RIGHT)
+✓ py-variables ar @360: D step 1 is the rightmost track
+✓ py-variables ar @360: D track order right->left is 1..N
+✓ py-variables ar @360: F deck next LEFT of deck prev
+✓ py-variables ar @360: F deck icons mirrored
+✓ py-variables ar @360: E pre-press counter is 2/N (fail-closed)
+✗ py-variables ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-variables ar @360: E ArrowRight returns
+✓ py-types ar @390: A dir=rtl
+✓ py-types ar @390: B transport measurable (fail-closed)
+✓ py-types ar @390: B next goes LEFT of prev
+✓ py-types ar @390: C next icon mirrored (points LEFT)
+✓ py-types ar @390: C prev icon mirrored (points RIGHT)
+✓ py-types ar @390: D step 1 is the rightmost track
+✓ py-types ar @390: D track order right->left is 1..N
+✓ py-types ar @390: F deck next LEFT of deck prev
+✓ py-types ar @390: F deck icons mirrored
+✓ py-types ar @390: E pre-press counter is 2/N (fail-closed)
+✗ py-types ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-types ar @390: E ArrowRight returns
+✓ py-types ar @1440: A dir=rtl
+✓ py-types ar @1440: B transport measurable (fail-closed)
+✓ py-types ar @1440: B next goes LEFT of prev
+✓ py-types ar @1440: C next icon mirrored (points LEFT)
+✓ py-types ar @1440: C prev icon mirrored (points RIGHT)
+✓ py-types ar @1440: D step 1 is the rightmost track
+✓ py-types ar @1440: D track order right->left is 1..N
+✓ py-types ar @1440: F deck next LEFT of deck prev
+✓ py-types ar @1440: F deck icons mirrored
+✓ py-types ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ py-types ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-types ar @1440: E ArrowRight returns
+✓ py-types ar @360: A dir=rtl
+✓ py-types ar @360: B transport measurable (fail-closed)
+✓ py-types ar @360: B next goes LEFT of prev
+✓ py-types ar @360: C next icon mirrored (points LEFT)
+✓ py-types ar @360: C prev icon mirrored (points RIGHT)
+✓ py-types ar @360: D step 1 is the rightmost track
+✓ py-types ar @360: D track order right->left is 1..N
+✓ py-types ar @360: F deck next LEFT of deck prev
+✓ py-types ar @360: F deck icons mirrored
+✓ py-types ar @360: E pre-press counter is 2/N (fail-closed)
+✗ py-types ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-types ar @360: E ArrowRight returns
+✓ py-operators ar @390: A dir=rtl
+✓ py-operators ar @390: B transport measurable (fail-closed)
+✓ py-operators ar @390: B next goes LEFT of prev
+✓ py-operators ar @390: C next icon mirrored (points LEFT)
+✓ py-operators ar @390: C prev icon mirrored (points RIGHT)
+✓ py-operators ar @390: D step 1 is the rightmost track
+✓ py-operators ar @390: D track order right->left is 1..N
+✓ py-operators ar @390: F deck next LEFT of deck prev
+✓ py-operators ar @390: F deck icons mirrored
+✓ py-operators ar @390: E pre-press counter is 2/N (fail-closed)
+✗ py-operators ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-operators ar @390: E ArrowRight returns
+✓ py-operators ar @1440: A dir=rtl
+✓ py-operators ar @1440: B transport measurable (fail-closed)
+✓ py-operators ar @1440: B next goes LEFT of prev
+✓ py-operators ar @1440: C next icon mirrored (points LEFT)
+✓ py-operators ar @1440: C prev icon mirrored (points RIGHT)
+✓ py-operators ar @1440: D step 1 is the rightmost track
+✓ py-operators ar @1440: D track order right->left is 1..N
+✓ py-operators ar @1440: F deck next LEFT of deck prev
+✓ py-operators ar @1440: F deck icons mirrored
+✓ py-operators ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ py-operators ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-operators ar @1440: E ArrowRight returns
+✓ py-operators ar @360: A dir=rtl
+✓ py-operators ar @360: B transport measurable (fail-closed)
+✓ py-operators ar @360: B next goes LEFT of prev
+✓ py-operators ar @360: C next icon mirrored (points LEFT)
+✓ py-operators ar @360: C prev icon mirrored (points RIGHT)
+✓ py-operators ar @360: D step 1 is the rightmost track
+✓ py-operators ar @360: D track order right->left is 1..N
+✓ py-operators ar @360: F deck next LEFT of deck prev
+✓ py-operators ar @360: F deck icons mirrored
+✓ py-operators ar @360: E pre-press counter is 2/N (fail-closed)
+✗ py-operators ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-operators ar @360: E ArrowRight returns
+✓ py-conditions ar @390: A dir=rtl
+✓ py-conditions ar @390: B transport measurable (fail-closed)
+✓ py-conditions ar @390: B next goes LEFT of prev
+✓ py-conditions ar @390: C next icon mirrored (points LEFT)
+✓ py-conditions ar @390: C prev icon mirrored (points RIGHT)
+✓ py-conditions ar @390: D step 1 is the rightmost track
+✓ py-conditions ar @390: D track order right->left is 1..N
+✓ py-conditions ar @390: F deck next LEFT of deck prev
+✓ py-conditions ar @390: F deck icons mirrored
+✓ py-conditions ar @390: E pre-press counter is 2/N (fail-closed)
+✗ py-conditions ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-conditions ar @390: E ArrowRight returns
+✓ py-conditions ar @1440: A dir=rtl
+✓ py-conditions ar @1440: B transport measurable (fail-closed)
+✓ py-conditions ar @1440: B next goes LEFT of prev
+✓ py-conditions ar @1440: C next icon mirrored (points LEFT)
+✓ py-conditions ar @1440: C prev icon mirrored (points RIGHT)
+✓ py-conditions ar @1440: D step 1 is the rightmost track
+✓ py-conditions ar @1440: D track order right->left is 1..N
+✓ py-conditions ar @1440: F deck next LEFT of deck prev
+✓ py-conditions ar @1440: F deck icons mirrored
+✓ py-conditions ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ py-conditions ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-conditions ar @1440: E ArrowRight returns
+✓ py-conditions ar @360: A dir=rtl
+✓ py-conditions ar @360: B transport measurable (fail-closed)
+✓ py-conditions ar @360: B next goes LEFT of prev
+✓ py-conditions ar @360: C next icon mirrored (points LEFT)
+✓ py-conditions ar @360: C prev icon mirrored (points RIGHT)
+✓ py-conditions ar @360: D step 1 is the rightmost track
+✓ py-conditions ar @360: D track order right->left is 1..N
+✓ py-conditions ar @360: F deck next LEFT of deck prev
+✓ py-conditions ar @360: F deck icons mirrored
+✓ py-conditions ar @360: E pre-press counter is 2/N (fail-closed)
+✗ py-conditions ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-conditions ar @360: E ArrowRight returns
+✓ py-loops ar @390: A dir=rtl
+✓ py-loops ar @390: B transport measurable (fail-closed)
+✓ py-loops ar @390: B next goes LEFT of prev
+✓ py-loops ar @390: C next icon mirrored (points LEFT)
+✓ py-loops ar @390: C prev icon mirrored (points RIGHT)
+✓ py-loops ar @390: D step 1 is the rightmost track
+✓ py-loops ar @390: D track order right->left is 1..N
+✓ py-loops ar @390: F deck next LEFT of deck prev
+✓ py-loops ar @390: F deck icons mirrored
+✓ py-loops ar @390: E pre-press counter is 2/N (fail-closed)
+✗ py-loops ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-loops ar @390: E ArrowRight returns
+✓ py-loops ar @1440: A dir=rtl
+✓ py-loops ar @1440: B transport measurable (fail-closed)
+✓ py-loops ar @1440: B next goes LEFT of prev
+✓ py-loops ar @1440: C next icon mirrored (points LEFT)
+✓ py-loops ar @1440: C prev icon mirrored (points RIGHT)
+✓ py-loops ar @1440: D step 1 is the rightmost track
+✓ py-loops ar @1440: D track order right->left is 1..N
+✓ py-loops ar @1440: F deck next LEFT of deck prev
+✓ py-loops ar @1440: F deck icons mirrored
+✓ py-loops ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ py-loops ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-loops ar @1440: E ArrowRight returns
+✓ py-loops ar @360: A dir=rtl
+✓ py-loops ar @360: B transport measurable (fail-closed)
+✓ py-loops ar @360: B next goes LEFT of prev
+✓ py-loops ar @360: C next icon mirrored (points LEFT)
+✓ py-loops ar @360: C prev icon mirrored (points RIGHT)
+✓ py-loops ar @360: D step 1 is the rightmost track
+✓ py-loops ar @360: D track order right->left is 1..N
+✓ py-loops ar @360: F deck next LEFT of deck prev
+✓ py-loops ar @360: F deck icons mirrored
+✓ py-loops ar @360: E pre-press counter is 2/N (fail-closed)
+✗ py-loops ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-loops ar @360: E ArrowRight returns
+✓ py-functions ar @390: A dir=rtl
+✓ py-functions ar @390: B transport measurable (fail-closed)
+✓ py-functions ar @390: B next goes LEFT of prev
+✓ py-functions ar @390: C next icon mirrored (points LEFT)
+✓ py-functions ar @390: C prev icon mirrored (points RIGHT)
+✓ py-functions ar @390: D step 1 is the rightmost track
+✓ py-functions ar @390: D track order right->left is 1..N
+✓ py-functions ar @390: F deck next LEFT of deck prev
+✓ py-functions ar @390: F deck icons mirrored
+✓ py-functions ar @390: E pre-press counter is 2/N (fail-closed)
+✗ py-functions ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-functions ar @390: E ArrowRight returns
+✓ py-functions ar @1440: A dir=rtl
+✓ py-functions ar @1440: B transport measurable (fail-closed)
+✓ py-functions ar @1440: B next goes LEFT of prev
+✓ py-functions ar @1440: C next icon mirrored (points LEFT)
+✓ py-functions ar @1440: C prev icon mirrored (points RIGHT)
+✓ py-functions ar @1440: D step 1 is the rightmost track
+✓ py-functions ar @1440: D track order right->left is 1..N
+✓ py-functions ar @1440: F deck next LEFT of deck prev
+✓ py-functions ar @1440: F deck icons mirrored
+✓ py-functions ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ py-functions ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-functions ar @1440: E ArrowRight returns
+✓ py-functions ar @360: A dir=rtl
+✓ py-functions ar @360: B transport measurable (fail-closed)
+✓ py-functions ar @360: B next goes LEFT of prev
+✓ py-functions ar @360: C next icon mirrored (points LEFT)
+✓ py-functions ar @360: C prev icon mirrored (points RIGHT)
+✓ py-functions ar @360: D step 1 is the rightmost track
+✓ py-functions ar @360: D track order right->left is 1..N
+✓ py-functions ar @360: F deck next LEFT of deck prev
+✓ py-functions ar @360: F deck icons mirrored
+✓ py-functions ar @360: E pre-press counter is 2/N (fail-closed)
+✗ py-functions ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-functions ar @360: E ArrowRight returns
+✓ py-lists ar @390: A dir=rtl
+✓ py-lists ar @390: B transport measurable (fail-closed)
+✓ py-lists ar @390: B next goes LEFT of prev
+✓ py-lists ar @390: C next icon mirrored (points LEFT)
+✓ py-lists ar @390: C prev icon mirrored (points RIGHT)
+✓ py-lists ar @390: D step 1 is the rightmost track
+✓ py-lists ar @390: D track order right->left is 1..N
+✓ py-lists ar @390: F deck next LEFT of deck prev
+✓ py-lists ar @390: F deck icons mirrored
+✓ py-lists ar @390: E pre-press counter is 2/N (fail-closed)
+✗ py-lists ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-lists ar @390: E ArrowRight returns
+✓ py-lists ar @1440: A dir=rtl
+✓ py-lists ar @1440: B transport measurable (fail-closed)
+✓ py-lists ar @1440: B next goes LEFT of prev
+✓ py-lists ar @1440: C next icon mirrored (points LEFT)
+✓ py-lists ar @1440: C prev icon mirrored (points RIGHT)
+✓ py-lists ar @1440: D step 1 is the rightmost track
+✓ py-lists ar @1440: D track order right->left is 1..N
+✓ py-lists ar @1440: F deck next LEFT of deck prev
+✓ py-lists ar @1440: F deck icons mirrored
+✓ py-lists ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ py-lists ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-lists ar @1440: E ArrowRight returns
+✓ py-lists ar @360: A dir=rtl
+✓ py-lists ar @360: B transport measurable (fail-closed)
+✓ py-lists ar @360: B next goes LEFT of prev
+✓ py-lists ar @360: C next icon mirrored (points LEFT)
+✓ py-lists ar @360: C prev icon mirrored (points RIGHT)
+✓ py-lists ar @360: D step 1 is the rightmost track
+✓ py-lists ar @360: D track order right->left is 1..N
+✓ py-lists ar @360: F deck next LEFT of deck prev
+✓ py-lists ar @360: F deck icons mirrored
+✓ py-lists ar @360: E pre-press counter is 2/N (fail-closed)
+✗ py-lists ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-lists ar @360: E ArrowRight returns
+✓ py-dicts ar @390: A dir=rtl
+✓ py-dicts ar @390: B transport measurable (fail-closed)
+✓ py-dicts ar @390: B next goes LEFT of prev
+✓ py-dicts ar @390: C next icon mirrored (points LEFT)
+✓ py-dicts ar @390: C prev icon mirrored (points RIGHT)
+✓ py-dicts ar @390: D step 1 is the rightmost track
+✓ py-dicts ar @390: D track order right->left is 1..N
+✓ py-dicts ar @390: F deck next LEFT of deck prev
+✓ py-dicts ar @390: F deck icons mirrored
+✓ py-dicts ar @390: E pre-press counter is 2/N (fail-closed)
+✗ py-dicts ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-dicts ar @390: E ArrowRight returns
+✓ py-dicts ar @1440: A dir=rtl
+✓ py-dicts ar @1440: B transport measurable (fail-closed)
+✓ py-dicts ar @1440: B next goes LEFT of prev
+✓ py-dicts ar @1440: C next icon mirrored (points LEFT)
+✓ py-dicts ar @1440: C prev icon mirrored (points RIGHT)
+✓ py-dicts ar @1440: D step 1 is the rightmost track
+✓ py-dicts ar @1440: D track order right->left is 1..N
+✓ py-dicts ar @1440: F deck next LEFT of deck prev
+✓ py-dicts ar @1440: F deck icons mirrored
+✓ py-dicts ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ py-dicts ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-dicts ar @1440: E ArrowRight returns
+✓ py-dicts ar @360: A dir=rtl
+✓ py-dicts ar @360: B transport measurable (fail-closed)
+✓ py-dicts ar @360: B next goes LEFT of prev
+✓ py-dicts ar @360: C next icon mirrored (points LEFT)
+✓ py-dicts ar @360: C prev icon mirrored (points RIGHT)
+✓ py-dicts ar @360: D step 1 is the rightmost track
+✓ py-dicts ar @360: D track order right->left is 1..N
+✓ py-dicts ar @360: F deck next LEFT of deck prev
+✓ py-dicts ar @360: F deck icons mirrored
+✓ py-dicts ar @360: E pre-press counter is 2/N (fail-closed)
+✗ py-dicts ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-dicts ar @360: E ArrowRight returns
+✓ py-sets ar @390: A dir=rtl
+✓ py-sets ar @390: B transport measurable (fail-closed)
+✓ py-sets ar @390: B next goes LEFT of prev
+✓ py-sets ar @390: C next icon mirrored (points LEFT)
+✓ py-sets ar @390: C prev icon mirrored (points RIGHT)
+✓ py-sets ar @390: D step 1 is the rightmost track
+✓ py-sets ar @390: D track order right->left is 1..N
+✓ py-sets ar @390: F deck next LEFT of deck prev
+✓ py-sets ar @390: F deck icons mirrored
+✓ py-sets ar @390: E pre-press counter is 2/N (fail-closed)
+✗ py-sets ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-sets ar @390: E ArrowRight returns
+✓ py-sets ar @1440: A dir=rtl
+✓ py-sets ar @1440: B transport measurable (fail-closed)
+✓ py-sets ar @1440: B next goes LEFT of prev
+✓ py-sets ar @1440: C next icon mirrored (points LEFT)
+✓ py-sets ar @1440: C prev icon mirrored (points RIGHT)
+✓ py-sets ar @1440: D step 1 is the rightmost track
+✓ py-sets ar @1440: D track order right->left is 1..N
+✓ py-sets ar @1440: F deck next LEFT of deck prev
+✓ py-sets ar @1440: F deck icons mirrored
+✓ py-sets ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ py-sets ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-sets ar @1440: E ArrowRight returns
+✓ py-sets ar @360: A dir=rtl
+✓ py-sets ar @360: B transport measurable (fail-closed)
+✓ py-sets ar @360: B next goes LEFT of prev
+✓ py-sets ar @360: C next icon mirrored (points LEFT)
+✓ py-sets ar @360: C prev icon mirrored (points RIGHT)
+✓ py-sets ar @360: D step 1 is the rightmost track
+✓ py-sets ar @360: D track order right->left is 1..N
+✓ py-sets ar @360: F deck next LEFT of deck prev
+✓ py-sets ar @360: F deck icons mirrored
+✓ py-sets ar @360: E pre-press counter is 2/N (fail-closed)
+✗ py-sets ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-sets ar @360: E ArrowRight returns
+✓ py-tuples ar @390: A dir=rtl
+✓ py-tuples ar @390: B transport measurable (fail-closed)
+✓ py-tuples ar @390: B next goes LEFT of prev
+✓ py-tuples ar @390: C next icon mirrored (points LEFT)
+✓ py-tuples ar @390: C prev icon mirrored (points RIGHT)
+✓ py-tuples ar @390: D step 1 is the rightmost track
+✓ py-tuples ar @390: D track order right->left is 1..N
+✓ py-tuples ar @390: F deck next LEFT of deck prev
+✓ py-tuples ar @390: F deck icons mirrored
+✓ py-tuples ar @390: E pre-press counter is 2/N (fail-closed)
+✗ py-tuples ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-tuples ar @390: E ArrowRight returns
+✓ py-tuples ar @1440: A dir=rtl
+✓ py-tuples ar @1440: B transport measurable (fail-closed)
+✓ py-tuples ar @1440: B next goes LEFT of prev
+✓ py-tuples ar @1440: C next icon mirrored (points LEFT)
+✓ py-tuples ar @1440: C prev icon mirrored (points RIGHT)
+✓ py-tuples ar @1440: D step 1 is the rightmost track
+✓ py-tuples ar @1440: D track order right->left is 1..N
+✓ py-tuples ar @1440: F deck next LEFT of deck prev
+✓ py-tuples ar @1440: F deck icons mirrored
+✓ py-tuples ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ py-tuples ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-tuples ar @1440: E ArrowRight returns
+✓ py-tuples ar @360: A dir=rtl
+✓ py-tuples ar @360: B transport measurable (fail-closed)
+✓ py-tuples ar @360: B next goes LEFT of prev
+✓ py-tuples ar @360: C next icon mirrored (points LEFT)
+✓ py-tuples ar @360: C prev icon mirrored (points RIGHT)
+✓ py-tuples ar @360: D step 1 is the rightmost track
+✓ py-tuples ar @360: D track order right->left is 1..N
+✓ py-tuples ar @360: F deck next LEFT of deck prev
+✓ py-tuples ar @360: F deck icons mirrored
+✓ py-tuples ar @360: E pre-press counter is 2/N (fail-closed)
+✗ py-tuples ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-tuples ar @360: E ArrowRight returns
+✓ py-oop ar @390: A dir=rtl
+✓ py-oop ar @390: B transport measurable (fail-closed)
+✓ py-oop ar @390: B next goes LEFT of prev
+✓ py-oop ar @390: C next icon mirrored (points LEFT)
+✓ py-oop ar @390: C prev icon mirrored (points RIGHT)
+✓ py-oop ar @390: D step 1 is the rightmost track
+✓ py-oop ar @390: D track order right->left is 1..N
+✓ py-oop ar @390: F deck next LEFT of deck prev
+✓ py-oop ar @390: F deck icons mirrored
+✓ py-oop ar @390: E pre-press counter is 2/N (fail-closed)
+✗ py-oop ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-oop ar @390: E ArrowRight returns
+✓ py-oop ar @1440: A dir=rtl
+✓ py-oop ar @1440: B transport measurable (fail-closed)
+✓ py-oop ar @1440: B next goes LEFT of prev
+✓ py-oop ar @1440: C next icon mirrored (points LEFT)
+✓ py-oop ar @1440: C prev icon mirrored (points RIGHT)
+✓ py-oop ar @1440: D step 1 is the rightmost track
+✓ py-oop ar @1440: D track order right->left is 1..N
+✓ py-oop ar @1440: F deck next LEFT of deck prev
+✓ py-oop ar @1440: F deck icons mirrored
+✓ py-oop ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ py-oop ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-oop ar @1440: E ArrowRight returns
+✓ py-oop ar @360: A dir=rtl
+✓ py-oop ar @360: B transport measurable (fail-closed)
+✓ py-oop ar @360: B next goes LEFT of prev
+✓ py-oop ar @360: C next icon mirrored (points LEFT)
+✓ py-oop ar @360: C prev icon mirrored (points RIGHT)
+✓ py-oop ar @360: D step 1 is the rightmost track
+✓ py-oop ar @360: D track order right->left is 1..N
+✓ py-oop ar @360: F deck next LEFT of deck prev
+✓ py-oop ar @360: F deck icons mirrored
+✓ py-oop ar @360: E pre-press counter is 2/N (fail-closed)
+✗ py-oop ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-oop ar @360: E ArrowRight returns
+✓ py-modules ar @390: A dir=rtl
+✓ py-modules ar @390: B transport measurable (fail-closed)
+✓ py-modules ar @390: B next goes LEFT of prev
+✓ py-modules ar @390: C next icon mirrored (points LEFT)
+✓ py-modules ar @390: C prev icon mirrored (points RIGHT)
+✓ py-modules ar @390: D step 1 is the rightmost track
+✓ py-modules ar @390: D track order right->left is 1..N
+✓ py-modules ar @390: F deck next LEFT of deck prev
+✓ py-modules ar @390: F deck icons mirrored
+✓ py-modules ar @390: E pre-press counter is 2/N (fail-closed)
+✗ py-modules ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-modules ar @390: E ArrowRight returns
+✓ py-modules ar @1440: A dir=rtl
+✓ py-modules ar @1440: B transport measurable (fail-closed)
+✓ py-modules ar @1440: B next goes LEFT of prev
+✓ py-modules ar @1440: C next icon mirrored (points LEFT)
+✓ py-modules ar @1440: C prev icon mirrored (points RIGHT)
+✓ py-modules ar @1440: D step 1 is the rightmost track
+✓ py-modules ar @1440: D track order right->left is 1..N
+✓ py-modules ar @1440: F deck next LEFT of deck prev
+✓ py-modules ar @1440: F deck icons mirrored
+✓ py-modules ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ py-modules ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-modules ar @1440: E ArrowRight returns
+✓ py-modules ar @360: A dir=rtl
+✓ py-modules ar @360: B transport measurable (fail-closed)
+✓ py-modules ar @360: B next goes LEFT of prev
+✓ py-modules ar @360: C next icon mirrored (points LEFT)
+✓ py-modules ar @360: C prev icon mirrored (points RIGHT)
+✓ py-modules ar @360: D step 1 is the rightmost track
+✓ py-modules ar @360: D track order right->left is 1..N
+✓ py-modules ar @360: F deck next LEFT of deck prev
+✓ py-modules ar @360: F deck icons mirrored
+✓ py-modules ar @360: E pre-press counter is 2/N (fail-closed)
+✗ py-modules ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-modules ar @360: E ArrowRight returns
+✓ py-files ar @390: A dir=rtl
+✓ py-files ar @390: B transport measurable (fail-closed)
+✓ py-files ar @390: B next goes LEFT of prev
+✓ py-files ar @390: C next icon mirrored (points LEFT)
+✓ py-files ar @390: C prev icon mirrored (points RIGHT)
+✓ py-files ar @390: D step 1 is the rightmost track
+✓ py-files ar @390: D track order right->left is 1..N
+✓ py-files ar @390: F deck next LEFT of deck prev
+✓ py-files ar @390: F deck icons mirrored
+✓ py-files ar @390: E pre-press counter is 2/N (fail-closed)
+✗ py-files ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-files ar @390: E ArrowRight returns
+✓ py-files ar @1440: A dir=rtl
+✓ py-files ar @1440: B transport measurable (fail-closed)
+✓ py-files ar @1440: B next goes LEFT of prev
+✓ py-files ar @1440: C next icon mirrored (points LEFT)
+✓ py-files ar @1440: C prev icon mirrored (points RIGHT)
+✓ py-files ar @1440: D step 1 is the rightmost track
+✓ py-files ar @1440: D track order right->left is 1..N
+✓ py-files ar @1440: F deck next LEFT of deck prev
+✓ py-files ar @1440: F deck icons mirrored
+✓ py-files ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ py-files ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-files ar @1440: E ArrowRight returns
+✓ py-files ar @360: A dir=rtl
+✓ py-files ar @360: B transport measurable (fail-closed)
+✓ py-files ar @360: B next goes LEFT of prev
+✓ py-files ar @360: C next icon mirrored (points LEFT)
+✓ py-files ar @360: C prev icon mirrored (points RIGHT)
+✓ py-files ar @360: D step 1 is the rightmost track
+✓ py-files ar @360: D track order right->left is 1..N
+✓ py-files ar @360: F deck next LEFT of deck prev
+✓ py-files ar @360: F deck icons mirrored
+✓ py-files ar @360: E pre-press counter is 2/N (fail-closed)
+✗ py-files ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-files ar @360: E ArrowRight returns
+✓ py-exceptions ar @390: A dir=rtl
+✓ py-exceptions ar @390: B transport measurable (fail-closed)
+✓ py-exceptions ar @390: B next goes LEFT of prev
+✓ py-exceptions ar @390: C next icon mirrored (points LEFT)
+✓ py-exceptions ar @390: C prev icon mirrored (points RIGHT)
+✓ py-exceptions ar @390: D step 1 is the rightmost track
+✓ py-exceptions ar @390: D track order right->left is 1..N
+✓ py-exceptions ar @390: F deck next LEFT of deck prev
+✓ py-exceptions ar @390: F deck icons mirrored
+✓ py-exceptions ar @390: E pre-press counter is 2/N (fail-closed)
+✗ py-exceptions ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-exceptions ar @390: E ArrowRight returns
+✓ py-exceptions ar @1440: A dir=rtl
+✓ py-exceptions ar @1440: B transport measurable (fail-closed)
+✓ py-exceptions ar @1440: B next goes LEFT of prev
+✓ py-exceptions ar @1440: C next icon mirrored (points LEFT)
+✓ py-exceptions ar @1440: C prev icon mirrored (points RIGHT)
+✓ py-exceptions ar @1440: D step 1 is the rightmost track
+✓ py-exceptions ar @1440: D track order right->left is 1..N
+✓ py-exceptions ar @1440: F deck next LEFT of deck prev
+✓ py-exceptions ar @1440: F deck icons mirrored
+✓ py-exceptions ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ py-exceptions ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-exceptions ar @1440: E ArrowRight returns
+✓ py-exceptions ar @360: A dir=rtl
+✓ py-exceptions ar @360: B transport measurable (fail-closed)
+✓ py-exceptions ar @360: B next goes LEFT of prev
+✓ py-exceptions ar @360: C next icon mirrored (points LEFT)
+✓ py-exceptions ar @360: C prev icon mirrored (points RIGHT)
+✓ py-exceptions ar @360: D step 1 is the rightmost track
+✓ py-exceptions ar @360: D track order right->left is 1..N
+✓ py-exceptions ar @360: F deck next LEFT of deck prev
+✓ py-exceptions ar @360: F deck icons mirrored
+✓ py-exceptions ar @360: E pre-press counter is 2/N (fail-closed)
+✗ py-exceptions ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-exceptions ar @360: E ArrowRight returns
+✓ py-libraries ar @390: A dir=rtl
+✓ py-libraries ar @390: B transport measurable (fail-closed)
+✓ py-libraries ar @390: B next goes LEFT of prev
+✓ py-libraries ar @390: C next icon mirrored (points LEFT)
+✓ py-libraries ar @390: C prev icon mirrored (points RIGHT)
+✓ py-libraries ar @390: D step 1 is the rightmost track
+✓ py-libraries ar @390: D track order right->left is 1..N
+✓ py-libraries ar @390: F deck next LEFT of deck prev
+✓ py-libraries ar @390: F deck icons mirrored
+✓ py-libraries ar @390: E pre-press counter is 2/N (fail-closed)
+✗ py-libraries ar @390: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-libraries ar @390: E ArrowRight returns
+✓ py-libraries ar @1440: A dir=rtl
+✓ py-libraries ar @1440: B transport measurable (fail-closed)
+✓ py-libraries ar @1440: B next goes LEFT of prev
+✓ py-libraries ar @1440: C next icon mirrored (points LEFT)
+✓ py-libraries ar @1440: C prev icon mirrored (points RIGHT)
+✓ py-libraries ar @1440: D step 1 is the rightmost track
+✓ py-libraries ar @1440: D track order right->left is 1..N
+✓ py-libraries ar @1440: F deck next LEFT of deck prev
+✓ py-libraries ar @1440: F deck icons mirrored
+✓ py-libraries ar @1440: E pre-press counter is 2/N (fail-closed)
+✗ py-libraries ar @1440: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-libraries ar @1440: E ArrowRight returns
+✓ py-libraries ar @360: A dir=rtl
+✓ py-libraries ar @360: B transport measurable (fail-closed)
+✓ py-libraries ar @360: B next goes LEFT of prev
+✓ py-libraries ar @360: C next icon mirrored (points LEFT)
+✓ py-libraries ar @360: C prev icon mirrored (points RIGHT)
+✓ py-libraries ar @360: D step 1 is the rightmost track
+✓ py-libraries ar @360: D track order right->left is 1..N
+✓ py-libraries ar @360: F deck next LEFT of deck prev
+✓ py-libraries ar @360: F deck icons mirrored
+✓ py-libraries ar @360: E pre-press counter is 2/N (fail-closed)
+✗ py-libraries ar @360: E ArrowLeft ADVANCES (run right-to-left) — got 1/5
+✓ py-libraries ar @360: E ArrowRight returns
+✓ rb-frames en @390: A dir=ltr
+✓ rb-frames en @390: B transport measurable (fail-closed)
+✓ rb-frames en @390: B next goes RIGHT of prev
+✓ rb-frames en @390: C next icon unmirrored (points RIGHT)
+✓ rb-frames en @390: C prev icon unmirrored (points LEFT)
+✗ rb-frames en @390: D step 1 is the leftmost track — rightmost label Step 5 of 5
+✓ rb-frames en @390: D track order left->right is 1..N
+✓ rb-frames en @390: F deck next RIGHT of deck prev
+✓ rb-frames en @390: F deck icons unmirrored
+✓ rb-frames en @390: E pre-press counter is 2/N (fail-closed)
+✗ rb-frames en @390: E ArrowRight ADVANCES (run left-to-right) — got 1/5
+✓ rb-frames en @390: E ArrowLeft returns
+✓ rb-frames en @1440: A dir=ltr
+✓ rb-frames en @1440: B transport measurable (fail-closed)
+✓ rb-frames en @1440: B next goes RIGHT of prev
+✓ rb-frames en @1440: C next icon unmirrored (points RIGHT)
+✓ rb-frames en @1440: C prev icon unmirrored (points LEFT)
+✗ rb-frames en @1440: D step 1 is the leftmost track — rightmost label Step 5 of 5
+✓ rb-frames en @1440: D track order left->right is 1..N
+✓ rb-frames en @1440: F deck next RIGHT of deck prev
+✓ rb-frames en @1440: F deck icons unmirrored
+✓ rb-frames en @1440: E pre-press counter is 2/N (fail-closed)
+✗ rb-frames en @1440: E ArrowRight ADVANCES (run left-to-right) — got 1/5
+✓ rb-frames en @1440: E ArrowLeft returns
+✓ rb-frames en @360: A dir=ltr
+✓ rb-frames en @360: B transport measurable (fail-closed)
+✓ rb-frames en @360: B next goes RIGHT of prev
+✓ rb-frames en @360: C next icon unmirrored (points RIGHT)
+✓ rb-frames en @360: C prev icon unmirrored (points LEFT)
+✗ rb-frames en @360: D step 1 is the leftmost track — rightmost label Step 5 of 5
+✓ rb-frames en @360: D track order left->right is 1..N
+✓ rb-frames en @360: F deck next RIGHT of deck prev
+✓ rb-frames en @360: F deck icons unmirrored
+✓ rb-frames en @360: E pre-press counter is 2/N (fail-closed)
+✗ rb-frames en @360: E ArrowRight ADVANCES (run left-to-right) — got 1/5
+✓ rb-frames en @360: E ArrowLeft returns
+✓ py-variables en @390: A dir=ltr
+✓ py-variables en @390: B transport measurable (fail-closed)
+✓ py-variables en @390: B next goes RIGHT of prev
+✓ py-variables en @390: C next icon unmirrored (points RIGHT)
+✓ py-variables en @390: C prev icon unmirrored (points LEFT)
+✗ py-variables en @390: D step 1 is the leftmost track — rightmost label Step 5 of 5
+✓ py-variables en @390: D track order left->right is 1..N
+✓ py-variables en @390: F deck next RIGHT of deck prev
+✓ py-variables en @390: F deck icons unmirrored
+✓ py-variables en @390: E pre-press counter is 2/N (fail-closed)
+✗ py-variables en @390: E ArrowRight ADVANCES (run left-to-right) — got 1/5
+✓ py-variables en @390: E ArrowLeft returns
+✓ py-variables en @1440: A dir=ltr
+✓ py-variables en @1440: B transport measurable (fail-closed)
+✓ py-variables en @1440: B next goes RIGHT of prev
+✓ py-variables en @1440: C next icon unmirrored (points RIGHT)
+✓ py-variables en @1440: C prev icon unmirrored (points LEFT)
+✗ py-variables en @1440: D step 1 is the leftmost track — rightmost label Step 5 of 5
+✓ py-variables en @1440: D track order left->right is 1..N
+✓ py-variables en @1440: F deck next RIGHT of deck prev
+✓ py-variables en @1440: F deck icons unmirrored
+✓ py-variables en @1440: E pre-press counter is 2/N (fail-closed)
+✗ py-variables en @1440: E ArrowRight ADVANCES (run left-to-right) — got 1/5
+✓ py-variables en @1440: E ArrowLeft returns
+✓ py-variables en @360: A dir=ltr
+✓ py-variables en @360: B transport measurable (fail-closed)
+✓ py-variables en @360: B next goes RIGHT of prev
+✓ py-variables en @360: C next icon unmirrored (points RIGHT)
+✓ py-variables en @360: C prev icon unmirrored (points LEFT)
+✗ py-variables en @360: D step 1 is the leftmost track — rightmost label Step 5 of 5
+✓ py-variables en @360: D track order left->right is 1..N
+✓ py-variables en @360: F deck next RIGHT of deck prev
+✓ py-variables en @360: F deck icons unmirrored
+✓ py-variables en @360: E pre-press counter is 2/N (fail-closed)
+✗ py-variables en @360: E ArrowRight ADVANCES (run left-to-right) — got 1/5
+✓ py-variables en @360: E ArrowLeft returns
+fl88-rtl-arrows-stepper (FINISH-LINE line 88, arrows + stepper, 45 concepts x 1440/390/360): 145 FAILURES, 2 skipped

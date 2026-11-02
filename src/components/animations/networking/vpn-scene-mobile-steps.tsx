@@ -75,8 +75,13 @@ export function MStepOpen({ labels: L }: { labels: VpnLabels }) {
         </Lbl>
         <Device x={330} y={128} kind="router" color="var(--ink-2)" scale={1.2} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.35 }}>
-          <MSnoop x={120} y={122} />
-          <Lbl x={120} y={172} size={38} anchor="middle" fill={DANGER}>
+          {/* eye 122 -> 114 + label 172 -> 174: the eye's lower arc grazed
+              the label's top band by ~6 u = 2-3 px at 390/360 (FL1
+              label-crosses-line, both langs) — 3.4 u of air now, and the
+              lifted eye stays x-disjoint from the café label (25.8 u AR,
+              8.6 u EN), so no new «المقهى»/"café" crossing */}
+          <MSnoop x={120} y={114} />
+          <Lbl x={120} y={174} size={38} anchor="middle" fill={DANGER}>
             {L.snoop}
           </Lbl>
         </motion.g>
@@ -214,8 +219,16 @@ export function MStepUnwrap({ labels: L }: { labels: VpnLabels }) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        {/* the company boundary */}
-        <line x1={540} y1={72} x2={540} y2={512} stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="9 8" />
+        {/* the company boundary — ONE line broken around TWO label bands
+            (the tcp-udp lifeline-break class): the EN «VPN gateway» box
+            (svg y 329..381, measured live) and the reply chip's label box
+            (top 477 — the label pokes 5 u above the opaque pill 482, the
+            only unoccluded sliver) both took the x=540 stroke. Segments
+            72..326 + 384..473 leave 3.5 u / 4 u of air; the boundary
+            still reads as one dashed rule from the zone top to the reply
+            chip. AR labels are narrower (no AR s4 rows) — EN file only. */}
+        <line x1={540} y1={72} x2={540} y2={326} stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="9 8" />
+        <line x1={540} y1={384} x2={540} y2={473} stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="9 8" />
         <Lbl x={570} y={96} size={38} anchor="start" fill="var(--ink-2)">
           {L.company}
         </Lbl>

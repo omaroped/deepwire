@@ -74,8 +74,13 @@ export function MStepOpen({ labels: L }: { labels: VpnLabels }) {
         </Lbl>
         <Device x={630} y={128} kind="router" color="var(--ink-2)" scale={1.2} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.35 }}>
-          <MSnoop x={840} y={122} />
-          <Lbl x={840} y={172} size={38} anchor="middle" fill={DANGER}>
+          {/* mirror of the EN s1 fix: eye 122 -> 114 + label 172 -> 174 —
+              the eye's lower arc grazed «المتلصص»'s top band by ~6 u =
+              2-3 px at 390/360 (FL1 label-crosses-line); 3.4 u of air now,
+              and the lifted eye stays 25.8 u clear of «المقهى»'s box
+              (measured live) — no new café crossing */}
+          <MSnoop x={840} y={114} />
+          <Lbl x={840} y={174} size={38} anchor="middle" fill={DANGER}>
             {L.snoop}
           </Lbl>
         </motion.g>

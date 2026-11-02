@@ -29,6 +29,15 @@
 - Residue: line-29 tick waits for w5's rb-kinematics half. Next in my queue: line 17 §5 audit, born-RED census first.
 
 
+## 2026-11-02T0602Z — w2c5: FL1 vpn COMPLETE — s1 snoop-eye graze (both files) + s4 EN boundary line breaks, 7/7 rows retired, freeze 18 → 11 (Director queue item 3; claim FL1-w2c5.md)
+
+- **Class 10 (s1, ar+en × 2 widths, 4 keys) — the snoop eye's lower arc grazed its own label's top band**: eye (translate y=122, scale 1.9) bottom 148.6 u vs the 38 u label's box top 142 (label y=172) — 2–3 px strike in BOTH langs. Fix both files: eye 122 → 114, label 172 → 174 (3.4 u air); the lifted eye measured x-disjoint from the café label (25.8 u AR / 8.6 u EN) BEFORE sizing — no new «المقهى» crossing (ratchet "no new sites" ✓ twice).
+- **Class 11 (s4 EN only, 3 keys) — the x=540 company boundary ran through two label bands**: the EN «VPN gateway» box (svg y 329..381) + the reply chip's label sliver (label box top 477 pokes 5 u above the opaque pill 482 — the only unoccluded band; inside the pill the stroke is occluded). Fix (EN file; AR labels narrower, no AR rows): the line breaks around BOTH bands — segments 72..326 + 384..473 (3.5 u / 4 u air; the tcp-udp lifeline-break class). ZERO law edits.
+- **Gates**: FL1 law vpn@390 EXIT 0 AND @360 EXIT 0 (7/7 gone; re-proved post-ledger on the 11-key freeze); vpn-scene PASS; typecheck EXIT 0; lint 0 errors (0 in my files). vpn has no -loop law in the repo (disclosed; scene law is its only extra gate).
+- **Evidence**: frames/vpn-s1/ + frames/vpn-s4/ — 4 before + 4 after each, ar+en × 390/360, every frame READ against its caption (VIEWED classes 10+11: before = the eye sitting on «المتلصص»/"the snoop" and the dash running between "VPN"/"gateway" into the reply chip's sliver; after = air, the boundary stopping above the label and resuming below); MD5SUMS ×4 (s1-before SHOT-LOG rebuilt after a shooter crash mid-run — the frames themselves are the first-run originals, disclosed).
+- **Ratchet**: FL1_RED_BIRTH 18 → 11 keys still red (ports 6, packets 4, router-switch 1 remain). Next per queue: ports 6, then packets 4, router-switch 1, then the corrected-key full re-run + test:ci wiring. — w2c5
+
+
 ## 2026-11-02T0410Z — w2c5: FL1 ip-address COMPLETE — the «10»-chip graze class fixed, 8/8 rows retired, freeze 26 → 18 (Director queue item 2; claim FL1-w2c5.md)
 
 - **The class (8 rows = 4 keys × 2 widths) — row-0 weight labels rode the «10» chip's bottom edge** (MStepBinary only, ip-address-scene-mobile-steps.tsx — the single shared file for BOTH langs; law: label-crosses-pill «64»/«32» 11×2 px at 390 + 360): the chip at y=58 put its rect bottom at y=87 while the 40 u weights' rendered boxes top at y=81 (measured live on the 4311 stage) — a 6 u ≈ 2 px graze, firing only on «64»/«32» (the middle weights whose x-ranges intersect the chip band; «128»/«16» sit clear).

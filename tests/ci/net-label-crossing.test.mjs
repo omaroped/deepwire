@@ -467,7 +467,12 @@ const FL1_RED_BIRTH = {
      mac@360 = 0: MAC-ADDRESS COMPLETE (8/8); 2026-11-02T0400Z
      ip-address (s3 row-0 weight labels rode the «10» chip's bottom
      edge, 8 keys) retired — law re-run ip@390 = 0 AND ip@360 = 0:
-     IP-ADDRESS COMPLETE (8/8).
+     IP-ADDRESS COMPLETE (8/8); 2026-11-02T0555Z vpn (s1 the snoop
+     eye's lower arc vs the «المتلصص»/"the snoop" label band, 4 keys,
+     BOTH files + s4 EN the x=540 company boundary through «VPN
+     gateway» + the reply chip's label sliver, 3 keys — the boundary
+     now breaks around both bands) retired — law re-run vpn@390 = 0
+     AND vpn@360 = 0: VPN COMPLETE (7/7).
      2026-11-02T0030Z repair: b07b0d01 (w3e FL27-net, a different law
      file) re-added 26 retired http-https keys + kept 4 dhcp s4 keys
      from a stale checkout — restored here to the true ledger (56).
@@ -484,13 +489,6 @@ const FL1_RED_BIRTH = {
   "ports@390:en:s1:label-crosses-line:your device@202,306|line@231,300,0x5": 1,
   "ports@390:en:s1:label-crosses-line:your device@202,306|line@243,300,0x5": 1,
   "router-switch@390:en:s3:label-crosses-line:broadcast-domain fence@194,314|line@223,231,0x82": 1,
-  "vpn@360:ar:s1:label-crosses-line:المتلصص@273,303|path@282,287,27x17": 1,
-  "vpn@360:en:s1:label-crosses-line:the snoop@37,295|path@51,280,27x17": 1,
-  "vpn@360:en:s4:label-crosses-line:VPN gateway@186,356|line@199,272,0x141": 1,
-  "vpn@390:ar:s1:label-crosses-line:المتلصص@297,281|path@307,264,29x19": 1,
-  "vpn@390:en:s1:label-crosses-line:the snoop@40,299|path@54,283,29x19": 1,
-  "vpn@390:en:s4:label-crosses-line:VPN gateway@204,365|line@216,274,0x155": 1,
-  "vpn@390:en:s4:label-crosses-line:the reply returns wrapped@96,417|line@216,274,0x155": 1
 };
 const keyOf = (r) => `${r.id}@${r.vw}:${r.lang}:s${r.step}:${r.kind}:${r.sig}`;
 const frozen = new Map(Object.entries(FL1_RED_BIRTH));

@@ -590,17 +590,23 @@ law(`phone s3: the arrowHEAD tip keeps >= ${BADGE_RIM_PX} px from the badge cent
 
 
 /* ============================================================
-   O. PHONE S6 — the DOF card clears the DWG plate (ORDERS 10:17
-      item 3: the card's bottom border TOUCHED the «DWG RBT-07 ·
-      DOF FK» strip: 0 px of air). The law: the DOF card's bottom
-      keeps >= PLATE_AIR px above the plate's top edge on the 390
-      phone scene. Every number is derived from source: the shared
-      Panel rect's authored top y and height=h (rb-kinematics-
-      scene-mobile), the MStepWhy Panel h prop, the phone Scene h
-      declared on the 390 branch (rb-kinematics-scene), and the
-      BlueprintFrame plate rule (stage.tsx: the plate's box starts
-      at h minus 44) — never a hand-measured pixel. PLATE_AIR = 4
-      px (the L77 S5 plate-air precedent: GREEN >= 4 px per cell).
+   O. PHONE CARDS — every step card clears the DWG plate (ORDERS
+      10:17 item 3 for the DOF card + ORDERS 15:03 fleet lift:
+      the s1–s4 cards shared the SAME 0 px touch — the shared
+      Panel bottom sat ON the plate top). The law has two halves:
+      (a) EVERY MStep* card's bottom keeps >= PLATE_AIR px above
+      the plate's top edge; (b) each touched card's DEEPEST drawn
+      element keeps >= CONTENT_AIR px inside the card's bottom
+      border (a lift must not create a new touch). Every number
+      is derived from source: the shared Panel rect's authored
+      top y and height=h (rb-kinematics-scene-mobile), each
+      step's own <Panel h={…}> in rb-kinematics-mobile-steps,
+      the phone Scene h declared on the 390 branch, the
+      BlueprintFrame plate rule (plate box top = h minus 44, in
+      stage.tsx), the Lbl middle-baseline half-em box, and the
+      Chip h/2 rect — never a hand-measured pixel.
+      PLATE_AIR = 4 px and CONTENT_AIR = 4 px (the L77 S5
+      plate-air precedent: GREEN >= 4 px per cell).
    ============================================================ */
 const stageFrameSrc = readFileSync(join(HERE, "../../src/components/animations/stage.tsx"), "utf8");
 const sceneRootSrc = readFileSync(join(HERE, "../../src/components/animations/robotics/rb-kinematics-scene.tsx"), "utf8");
@@ -612,15 +618,69 @@ law("phone: the rb-kinematics Scene declares its phone height on the 390 branch"
 const mSceneH = mSceneHMatch ? Number(mSceneHMatch[1]) : NaN;
 const plateRule = stageFrameSrc.match(/const tbY = h - (\d+);/);
 law("stage: the plate box top is derived as the scene height minus 44 (BlueprintFrame rule)", !!plateRule && plateRule[1] === "44");
-const whyBody = mobileStepsSrc.slice(mobileStepsSrc.indexOf("export function MStepWhy"));
-const whyPanelHMatch = whyBody.match(/<Panel h=\{(\d+)\}/);
-law("phone s6: MStepWhy carries its own Panel h prop (per-step card heights are the authored pattern)", !!whyPanelHMatch);
-const whyPanelH = whyPanelHMatch ? Number(whyPanelHMatch[1]) : NaN;
+const PLATE_TOP = mSceneH - 44;
 const PLATE_AIR = 4;
-const s6CardBottom = mPanelTop + whyPanelH;
-const s6PlateGap = mSceneH - 44 - s6CardBottom;
-law(`phone s6: the DOF card bottom (y ${mPanelTop} + h ${whyPanelH} = ${s6CardBottom}) keeps >= ${PLATE_AIR} px of air above the plate top (y ${mSceneH - 44}); drawn gap ${s6PlateGap} px`,
-  Number.isFinite(s6PlateGap) && s6PlateGap >= PLATE_AIR);
+const CONTENT_AIR = 4;
+const fnBody = (name) => mobileStepsSrc.slice(mobileStepsSrc.indexOf(`export function ${name}`));
+const panelHOf = (name) => {
+  const m = fnBody(name).match(/<Panel h=\{(\d+)\}/);
+  return m ? Number(m[1]) : NaN;
+};
+const CARD_TOP = mPanelTop;
+for (const name of ["MStepMeet", "MStepDof", "MStepFk", "MStepChain", "MStepWorkspace", "MStepWhy"]) {
+  const h = panelHOf(name);
+  const bottom = CARD_TOP + h;
+  const gap = PLATE_TOP - bottom;
+  law(`phone ${name}: card bottom (y ${CARD_TOP} + h ${h} = ${bottom}) keeps >= ${PLATE_AIR} px of air above the plate top (y ${PLATE_TOP}); gap ${gap} px`,
+    Number.isFinite(gap) && gap >= PLATE_AIR);
+}
+/* (b) the deepest drawn element per touched card, parsed from that
+   function's own source: Lbl boxes extend half an em below y
+   (dominantBaseline middle), Chip rects extend h/2 below y. */
+const HALF_EM = (u) => u / 2;
+const deepestOf = (name, re, label, extend) => {
+  const m = fnBody(name).match(re);
+  law(`phone ${name}: the deepest card element ${label} is parseable (per-card content clearance)`, !!m);
+  if (!m) return NaN;
+  const y = Number(m[1]);
+  return y + extend;
+};
+const s1Deep = deepestOf("MStepMeet", /<DotRow y=\{(\d+)\} label=\{`l1 =/, "the l1 DotRow", HALF_EM(16));
+const s2Deep = deepestOf("MStepDof", /<Lbl x=\{195\} y=\{(\d+)\} size=\{16\} fill=\{AMBER\}/, "the oneArc Lbl", HALF_EM(16));
+const s3Deep = deepestOf("MStepFk", /<Lbl x=\{195\} y=\{(\d+)\} size=\{16\} fill="var\(--ink-2\)">\{L\.oneAnswer\}/, "the oneAnswer Lbl", HALF_EM(16));
+const s4Deep = deepestOf("MStepChain", /<Chip x=\{183\} y=\{(\d+)\} label=\{L\.chainDone\}/, "the chainDone Chip", 24 / 2);
+const s6Deep = deepestOf("MStepWhy", /<Chip x=\{175\} y=\{(\d+)\} label=\{L\.verdict\}/, "the verdict Chip", 26 / 2);
+for (const [name, deep, h] of [["MStepMeet", s1Deep, panelHOf("MStepMeet")], ["MStepDof", s2Deep, panelHOf("MStepDof")], ["MStepFk", s3Deep, panelHOf("MStepFk")], ["MStepChain", s4Deep, panelHOf("MStepChain")], ["MStepWhy", s6Deep, panelHOf("MStepWhy")]]) {
+  const bottom = CARD_TOP + h;
+  const air = bottom - deep;
+  law(`phone ${name}: the deepest card element sits >= ${CONTENT_AIR} px inside the card's bottom border (y ${CARD_TOP} + h ${h}); air ${air} px`,
+    Number.isFinite(air) && air >= CONTENT_AIR);
+}
+/* (c) the verdict pair: the chip's measured width is runtime truth, so
+   the width is PINNED with w={…} (>= the widest locale's text pill) and
+   the check must keep >= PAIR_AIR px from the chip's right rim, both
+   locales, one geometry (ORDERS 15:03: the EN rim touched the check).
+   Check geometry: circle r 11 scaled by size/18 (marks.tsx). */
+const PAIR_AIR = 4;
+const CARD_RIGHT = 374;
+const CARD_INNER = 16;
+const verdictChipM = fnBody("MStepWhy").match(/<Chip x=\{(\d+)\} y=\{\d+\} label=\{L\.verdict\} color=\{GREEN\} fontSize=\{16\} h=\{26\}(?: w=\{(\d+)\})? \/>/);
+law("phone s6: the verdict Chip pins its width with w={…} (one geometry, no runtime surprise)", !!verdictChipM && verdictChipM[2] != null);
+const vChipX = verdictChipM ? Number(verdictChipM[1]) : NaN;
+const vChipW = verdictChipM ? Number(verdictChipM[2]) : NaN;
+const vCheckM = fnBody("MStepWhy").match(/<Check x=\{(\d+)\} y=\{596\} size=\{(\d+)\} color=\{GREEN\} \/>/);
+law("phone s6: the verdict Check is parseable with its size", !!vCheckM);
+const vCheckX = vCheckM ? Number(vCheckM[1]) : NaN;
+const vCheckR = vCheckM ? (11 * Number(vCheckM[2])) / 18 : NaN;
+const pairGap = vCheckX - vCheckR - (vChipX + vChipW / 2);
+law(`phone s6: the check's left rim (x ${vCheckX} − r ${vCheckR.toFixed(2)}) keeps >= ${PAIR_AIR} px from the chip's right rim (x ${vChipX} + w/2 ${vChipW / 2}); gap ${pairGap.toFixed(2)} px`,
+  Number.isFinite(pairGap) && pairGap >= PAIR_AIR);
+const vRightRim = vCheckX + vCheckR;
+law(`phone s6: the check's right rim (${vRightRim.toFixed(2)}) stays >= ${CARD_INNER} px inside the card's right edge (${CARD_RIGHT})`,
+  Number.isFinite(vRightRim) && CARD_RIGHT - vRightRim >= CARD_INNER);
+const vLeftRim = vChipX - vChipW / 2;
+law(`phone s6: the chip's left rim (${vLeftRim.toFixed(2)}) stays >= ${CARD_INNER} px inside the card's left edge (${CARD_TOP * 0 + 16})`,
+  Number.isFinite(vLeftRim) && vLeftRim - 16 >= CARD_INNER);
 
 /* ---------- the verdict ---------- */
 const fails = failures();

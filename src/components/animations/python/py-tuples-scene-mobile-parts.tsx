@@ -2,7 +2,15 @@
 /* py-tuples MOBILE scene — PARTS module (the ≤400-line split, ORDERS 12:07).
    The shared mobile primitives plus the later steps live here; the mobile
    scene file imports them back. Same 390×680 truth, same clocks, zero
-   copied data. One importer: py-tuples-scene-mobile.tsx. */
+   copied data. One importer: py-tuples-scene-mobile.tsx.
+
+   D15-line (FINISH-LINE 20, w1i round 9): s3 runs the pack→unpack pair
+   (the bar moves to the unpack row on the 3.45 s beat — the desktop
+   clock) with the point + x/y/z tables; s4 runs the swap line + the
+   a/b table; s5 runs the dict-key line + the distances table. The fake
+   MCode bands retire; the s3 column/slots/chips art and the s4 tag
+   boxes above the slots retire with them (each disclosed in VIEWED,
+   never a shrink — the panel + the settled tables carry the state). */
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -15,6 +23,7 @@ import {
 import { CodeTspan } from "../scene-text";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 import type { PyTuplesLabels } from "./py-tuples-labels";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";
@@ -55,15 +64,8 @@ export function MCard({ children }: { children: React.ReactNode }) {
   );
 }
 
-/* a code row band: full width, LTR island under data-dw-code (Q3.5) */
-export function MCode({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.3 }}>
-      <rect x={16} y={118} width={358} height={48} rx={10} fill="var(--panel)" />
-      <g data-dw-code="true">{children}</g>
-    </motion.g>
-  );
-}
+/* Python's repr quotes str items with single quotes (the desktop q pair) */
+const q = (v: string) => `'${v.slice(1, -1)}'`;
 
 /* glowing value dot, origin-centered (rides flights) */
 export function MDot({ label, color }: { label: string; color: string }) {
@@ -114,55 +116,29 @@ export function MStrip({ x, y, items, w = 76, gap = 8, h = 52, glazed = false, c
 const PACK = [{ y: 200, val: "10", name: "x" }, { y: 252, val: "20", name: "y" }, { y: 304, val: "30", name: "z" }];
 
 export function StepPack({ labels: L }: { labels: PyTuplesLabels }) {
+  /* the unpack line runs once the names pull their copies (3.45 s —
+     the desktop clock); the bar moves to the unpack row on the beat */
+  const [unpacked, setUnpacked] = React.useState(false);
+  React.useEffect(() => {
+    const id = setTimeout(() => setUnpacked(true), 3450);
+    return () => clearTimeout(id);
+  }, []);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s3Hint} />
-      {/* both directions labeled */}
-      <Fade delay={0.5} dy={-8}><Chip x={85} y={132} label={L.packing} color={AMBER} fontSize={16} h={28} /></Fade>
-      <Fade delay={2.25} dy={-8}><Chip x={295} y={132} label={L.unpacking} color={GREEN} fontSize={16} h={28} /></Fade>
-      {/* the packed tuple glows once all three values land */}
-      <Fade delay={2.15}><Aura x={150} y={252} r={78} color={ACC} pulse={false} /></Fade>
-      {/* the tuple column: parenthesis walls + empty cells */}
-      <Fade delay={0.35}><TupleColumn x={150} ys={PACK.map((r) => r.y)} w={96} h={44} /></Fade>
-      {/* packing: the values slide ONTO the cells (the chip names the direction) */}
-      {PACK.map((r, i) => (
-        <Flight key={`dot-${r.y}`} xs={[40, 150]} ys={[r.y, r.y]} times={[0, 1]} delay={1.1 + i * 0.25} dur={0.75}><MDot label={r.val} color={CYAN} /></Flight>
-      ))}
-      {PACK.map((r, i) => (
-        <Stamp key={`val-${r.y}`} x={150} y={r.y + 0.5} delay={1.85 + i * 0.25} from={1.5}>
-          <Lbl x={150} y={r.y + 0.5} size={16} weight={700} fill={STAGE}>{r.val}</Lbl></Stamp>
-      ))}
-      {/* unpacking: the arrows REVERSE — names pull value copies off */}
-      <Fade delay={2.3}>
-        {PACK.map((r, i) => (
-          <g key={r.y}>
-            <motion.path d={`M 254 ${r.y} L 284 ${r.y}`} fill="none" stroke={GREEN} strokeWidth={1.8}
-              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 2.4 + i * 0.15, duration: 0.3, ease: "linear" }} />
-            <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.62 + i * 0.15, duration: 0.12 }}>
-              {arrowHead(288, r.y, 0, GREEN)}
-            </motion.g>
-          </g>
-        ))}
-      </Fade>
-      {PACK.map((r, i) => (
-        <Fade key={`slot-${r.y}`} delay={2.3 + i * 0.12} dy={12}><MSlot x={336} y={r.y} name={r.name} /></Fade>
-      ))}
-      {PACK.map((r, i) => (
-        <Flight key={`pull-${r.y}`} xs={[150, 336]} ys={[r.y, r.y]} times={[0, 1]} delay={2.8 + i * 0.15} dur={0.6}>
-          <MDot label={r.val} color={GREEN} /></Flight>
-      ))}
-      {PACK.map((r, i) => (
-        <Stamp key={`sv-${r.y}`} x={336} y={r.y + 14} delay={3.4 + i * 0.15} from={1.5}>
-          <Lbl x={336} y={r.y + 14} size={16} weight={800} fill={STAGE}>{r.val}</Lbl></Stamp>
-      ))}
-      {/* the two one-line truths + verdict */}
-      <Fade delay={2.05}><g data-dw-code="true">
-        <Lbl x={100} y={384} size={16} fill={INK2}><tspan fill={VIOLET}>point</tspan><tspan> = </tspan><tspan fill={CYAN}>10, 20, 30</tspan></Lbl>
-      </g></Fade>
-      <Fade delay={3.45}><g data-dw-code="true">
-        <Lbl x={295} y={384} size={16} fill={INK2}><tspan fill={VIOLET}>x, y, z</tspan><tspan> = </tspan><tspan fill={CYAN}>point</tspan></Lbl>
-      </g></Fade>
-      <Stamp x={195} y={384} delay={3.85}><Check x={195} y={384} size={17} color={GREEN} /></Stamp>
+      {/* D15-line: the pack→unpack pair runs (bar on the running row) +
+          the point table beside the x/y/z table — the settled state is
+          machine-readable AND visible at rest. The column/slots/chips
+          art retires — the panel rows + the fresh x/y/z rows carry the
+          pack/unpack story (disclosed, never a shrink) */}
+      <PyCodePanel x={16} y={104} w={358} lineNumbers={false} size={16} active={unpacked ? 1 : 0} lines={[
+        [["point", VIOLET], [" = ", INK2], ["10, 20, 30", CYAN]],
+        [["x, y, z", VIOLET], [" = ", INK2], ["point", CYAN]],
+      ]} />
+      <PyVarsTable x={16} y={170} w={170} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+        rows={[{ name: "point", value: "(10, 20, 30)", fresh: !unpacked }]} />
+      <PyVarsTable x={198} y={170} w={176} rowH={20} size={16} titleSize={16} title={L.varsTitle}
+        rows={PACK.map((r) => ({ name: r.name, value: r.val, fresh: unpacked }))} />
       <MCard>
         <g data-dw-code="true">
           <Lbl x={36} y={478} size={16} anchor="start" fill={STAGE}><tspan fill={VIOLET} fontWeight={700}>point</tspan><tspan fill={INK2}> = (</tspan>
@@ -186,44 +162,45 @@ export function StepSwap({ labels: L, stepT }: { labels: PyTuplesLabels; stepT: 
   const dotOp = Math.min(clamp01((u - 0.05) * 14), clamp01((0.96 - u) * 14));
   /* the X-crossing: both dots airborne on one beat, paths mirrored */
   const x5 = q2(110 + 170 * u);
-  const y5 = q2(242 - 30 * Math.sin(Math.PI * u));
+  const y5 = q2(250 - 26 * Math.sin(Math.PI * u));
   const x9 = q2(280 - 170 * u);
-  const y9 = q2(242 + 30 * Math.sin(Math.PI * u));
+  const y9 = q2(250 + 26 * Math.sin(Math.PI * u));
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s4Hint} />
-      {/* the one line */}
-      <MCode>
-        <Lbl x={195} y={146} size={16} fill={STAGE}><tspan fill={VIOLET} fontWeight={700}>a</tspan><tspan fill={INK2}>, </tspan>
-          <tspan fill={CYAN} fontWeight={700}>b</tspan><tspan fill={INK2}> = </tspan><tspan fill={CYAN} fontWeight={700}>b</tspan>
-          <tspan fill={INK2}>, </tspan><tspan fill={VIOLET} fontWeight={700}>a</tspan></Lbl>
-      </MCode>
+      {/* D15-line: the swap line runs (the bar ON it) + the a/b table —
+          the fake MCode band retires; the name tags ride INSIDE the
+          slot boxes now (the above-box tag rows retired with the band) */}
+      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0}
+        lines={[[["a", VIOLET], [", ", INK2], ["b", CYAN], [" = ", INK2], ["b", CYAN], [", ", INK2], ["a", VIOLET]]]} />
+      <PyVarsTable x={16} y={150} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+        rows={[
+          { name: "a", value: u >= 0.97 ? "9" : "5", fresh: u >= 0.97 },
+          { name: "b", value: u >= 0.97 ? "5" : "9", fresh: u >= 0.97 },
+        ]} />
       {/* the two slots (tags never move — only the values trade) */}
       <Fade delay={0.35} dy={14}>
-        <rect x={45} y={206} width={130} height={72} rx={10} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
-        <rect x={75} y={170} width={70} height={28} rx={8} fill="var(--panel)" stroke={CYAN} strokeWidth={1.4} />
-        <Lbl x={110} y={184} size={16} weight={700} fill={CYAN}>a</Lbl>
+        <rect x={45} y={222} width={130} height={56} rx={10} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
+        <Lbl x={110} y={236} size={16} weight={700} fill={CYAN}>a</Lbl>
       </Fade>
       <Fade delay={0.6} dy={14}>
-        <rect x={215} y={206} width={130} height={72} rx={10} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <rect x={245} y={170} width={70} height={28} rx={8} fill="var(--panel)" stroke={AMBER} strokeWidth={1.4} />
-        <Lbl x={280} y={184} size={16} weight={700} fill={AMBER}>b</Lbl>
+        <rect x={215} y={222} width={130} height={56} rx={10} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
+        <Lbl x={280} y={236} size={16} weight={700} fill={AMBER}>b</Lbl>
       </Fade>
-      {/* the swap arrows draw as the dots fly (pathLength on stepT) */}
-      <motion.path d="M 110 206 C 150 170 240 170 280 206" fill="none" stroke={VIOLET} strokeWidth={2.2} pathLength={draw} opacity={draw > 0 ? 1 : 0} />
-      <g opacity={clamp01((draw - 0.9) / 0.1)}>{arrowHead(280, 206, 49, VIOLET)}</g>
-      <motion.path d="M 280 278 C 240 314 150 314 110 278" fill="none" stroke={VIOLET} strokeWidth={2.2} pathLength={draw} opacity={draw > 0 ? 1 : 0} />
-      <g opacity={clamp01((draw - 0.9) / 0.1)}>{arrowHead(110, 278, 229, VIOLET)}</g>
+      {/* the swap arrows draw as the dots fly (straight X through the
+          slot band — the arcs rode the retired tag rows) */}
+      <motion.path d="M 110 250 L 280 250" fill="none" stroke={VIOLET} strokeWidth={2.2} pathLength={draw} opacity={draw > 0 ? 1 : 0} />
+      <g opacity={clamp01((draw - 0.9) / 0.1)}>{arrowHead(280, 250, 0, VIOLET)}</g>
       {/* two dots launch together and CROSS mid-air (X, one beat) */}
       <g opacity={dotOp} transform={`translate(${x5} ${y5})`}><MDot label="5" color={CYAN} /></g>
       <g opacity={dotOp} transform={`translate(${x9} ${y9})`}><MDot label="9" color={AMBER} /></g>
       {/* the boxes trade values (deterministic stepT gate) */}
-      <SwapValue x={110} y={246} u={u} out="5" outColor={CYAN} inc="9" inColor={AMBER} size={18} />
-      <SwapValue x={280} y={246} u={u} out="9" outColor={AMBER} inc="5" inColor={CYAN} size={18} />
+      <SwapValue x={110} y={262} u={u} out="5" outColor={CYAN} inc="9" inColor={AMBER} size={18} />
+      <SwapValue x={280} y={262} u={u} out="9" outColor={AMBER} inc="5" inColor={CYAN} size={18} />
       {u >= 0.97 ? (
         <motion.g key="verdict" initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.25, ease: CURVE.standard }}
-          style={{ transformOrigin: "195px 242px" }}>
-          <Check x={195} y={242} size={17} color={GREEN} />
+          style={{ transformOrigin: "195px 250px" }}>
+          <Check x={195} y={250} size={17} color={GREEN} />
         </motion.g>
       ) : null}
       <MCard>
@@ -243,43 +220,44 @@ export function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s5Hint} />
-      {/* the dict literal — Arabic city keys stay isolated LTR islands (Q3.5) */}
-      <MCode>
-        <Lbl x={195} y={146} size={16} fill={STAGE}>
-          <tspan fill={VIOLET}>distances</tspan><tspan fill={INK2}>{" = {"}</tspan><tspan fill={CYAN}>(</tspan>
-          <CodeTspan text={PY_TUPLES_SCENE_T1} fill={GREEN} />, <CodeTspan text={PY_TUPLES_SCENE_T2} fill={GREEN} />
-          <tspan fill={CYAN}>)</tspan><tspan fill={INK2}>: </tspan><tspan fill={CYAN}>79</tspan><tspan fill={INK2}>{"}"}</tspan>
-        </Lbl>
-      </MCode>
+      {/* D15-line: the dict-key line runs (the bar ON it) + the distances
+          table — the fake MCode band retires (disclosed, never a shrink) */}
+      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0}
+        lines={[
+          <text key="key-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>distances</tspan><tspan fill={INK2}>{" = {"}</tspan><tspan fill={CYAN}>(</tspan>
+            <CodeTspan text={PY_TUPLES_SCENE_T1} fill={GREEN} />, <CodeTspan text={PY_TUPLES_SCENE_T2} fill={GREEN} />
+            <tspan fill={CYAN}>)</tspan><tspan fill={INK2}>: </tspan><tspan fill={CYAN}>79</tspan><tspan fill={INK2}>{"}"}</tspan>
+          </text>,
+        ]} />
+      <PyVarsTable x={16} y={150} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+        rows={[{ name: "distances", value: `{(${q(PY_TUPLES_SCENE_T4)}, ${q(PY_TUPLES_SCENE_T5)}): 79}`, fresh: true }]} />
       {/* the hash gate + the wax stamp that fires as the tuple crosses */}
       <Fade delay={0.5}>
-        <rect x={150} y={196} width={90} height={56} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <Lbl x={195} y={228} size={16} weight={800} fill={AMBER}>hash()</Lbl>
+        <rect x={150} y={224} width={90} height={48} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
+        <Lbl x={195} y={252} size={16} weight={800} fill={AMBER}>hash()</Lbl>
       </Fade>
-      <motion.rect x={150} y={196} width={90} height={56} rx={12} fill="none" stroke={AMBER} strokeWidth={3}
+      <motion.rect x={150} y={224} width={90} height={48} rx={12} fill="none" stroke={AMBER} strokeWidth={3}
         initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1, 0] }} transition={{ delay: 1.5, duration: 0.55, times: [0, 0.2, 0.45, 0.75, 1] }} />
-      <Stamp x={195} y={196} delay={1.6} from={1.6}><WaxSeal x={195} y={196} r={13} color={AMBER} /></Stamp>
-      {/* the tuple chip flies through the gate and docks into the drawer */}
-      {/* D14-py vt fix: NO hold — the strip fades over its last 15 % so the
-          docked pill (Stamp 2.5 s) takes over as a discrete swap; holding
-          painted the strip under the pill forever (stable 0.85–0.95 overlap). */}
-      <Flight xs={[100, 195, 240, 288]} ys={[224, 224, 262, 306]} times={[0, 0.45, 0.7, 1]} delay={0.9} dur={1.6}>
+      <Stamp x={195} y={224} delay={1.6} from={1.6}><WaxSeal x={195} y={224} r={13} color={AMBER} /></Stamp>
+      <Fade delay={0.4}><Lbl x={80} y={240} size={16} weight={700} fill={GREEN}>{L.frozen} ✓</Lbl></Fade>
+      {/* the tuple chip flies through the gate (the drawer dock rides the
+          fold below — the before frame had it at the fold edge already) */}
+      <Flight xs={[100, 195, 240, 288]} ys={[248, 248, 262, 300]} times={[0, 0.45, 0.7, 1]} delay={0.9} dur={1.6}>
         <MStrip x={0} y={0} items={PY_TUPLES_SCENE_T3} w={60} gap={6} h={44} />
       </Flight>
-      <Fade delay={0.4}><Lbl x={95} y={258} size={16} weight={700} fill={GREEN}>{L.frozen} ✓</Lbl></Fade>
-      {/* the dict drawer receives the key */}
+      {/* the dict drawer receives the key (below the at-rest fold) */}
       <Fade delay={0.6} dx={24}><rect x={202} y={280} width={174} height={64} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} /></Fade>
       <Stamp x={289} y={304} delay={2.5} from={1.4}><rect x={206} y={292} width={166} height={24} rx={8} fill={VIOLET} />
         <g data-dw-code="true"><Lbl x={289} y={304} size={16} weight={700} fill="var(--card)">
           (<CodeTspan text={PY_TUPLES_SCENE_T4} />, <CodeTspan text={PY_TUPLES_SCENE_T5} />)</Lbl></g>
       </Stamp>
       <Stamp x={289} y={332} delay={2.75} from={1.4}><Lbl x={289} y={332} size={18} weight={800} fill={GREEN}>79 km</Lbl></Stamp>
-      <Stamp x={289} y={266} delay={2.95}><Check x={289} y={266} size={16} color={GREEN} /></Stamp>
       {/* the list chip tries the gate — REJECTED (Cross + bounce) */}
-      <Flight xs={[60, 118, 118, 96, 60]} ys={[300, 272, 272, 296, 330]} times={[0, 0.3, 0.5, 0.72, 1]} delay={2.85} dur={1.15} hold>
+      <Flight xs={[60, 118, 118, 96, 60]} ys={[300, 262, 262, 286, 330]} times={[0, 0.3, 0.5, 0.72, 1]} delay={2.85} dur={1.15} hold>
         <Chip x={0} y={0} label="list" color={DANGER} fontSize={16} h={28} />
       </Flight>
-      <Stamp x={118} y={242} delay={3.6}><Cross x={118} y={242} size={17} color={DANGER} /></Stamp>
+      <Stamp x={118} y={268} delay={3.6}><Cross x={118} y={268} size={17} color={DANGER} /></Stamp>
       <Fade delay={3.8}><Lbl x={60} y={368} size={16} weight={700} fill={DANGER}>unhashable</Lbl></Fade>
       <MCard>
         <Lbl x={36} y={478} size={16} weight={700} anchor="start" fill={GREEN}>{L.dictKeyChip}</Lbl>

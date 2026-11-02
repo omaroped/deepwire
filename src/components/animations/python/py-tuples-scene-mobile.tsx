@@ -14,17 +14,25 @@
    islands (Q3.5); code rows space tokens at ≈ 0.52 × fontSize ×
    glyphs (≥ 10 u clearance). One importer: py-tuples-scene.tsx
    (the SSR-safe useNarrowViewport(640) D4l flip).
+
+   D15-line (FINISH-LINE 20, w1i round 9): every step RUNS its line
+   and carries its variables — the SHARED PyCodePanel (bar on the
+   running statement) + PyVarsTable (size 16) replace the fake
+   MCode bands — disclosed, never a shrink. s1: bar on
+   `t = (10, 20, 30)` + the t table. s2: the desktop's read +
+   rejected-write pair — TWO panels (the write keeps its danger
+   edge), bars on BOTH rows (the law's set equality), the 10 stamp
+   rides inside the read panel below the row (the desktop idiom) +
+   the t table. Steps 3–5 in py-tuples-scene-mobile-parts.tsx.
    ============================================================ */
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Check, Cross, Aura } from "../shared";
-import { CodeTspan } from "../scene-text";
+import { Scene, Lbl, Chip, Check, Cross } from "../shared";
 import type { PyTuplesLabels } from "./py-tuples-labels";
-import { PY_TUPLES_SCENE_T1, PY_TUPLES_SCENE_T2, PY_TUPLES_SCENE_T3, PY_TUPLES_SCENE_T4, PY_TUPLES_SCENE_T5,
-  PY_TUPLES_SCENE_T6, PY_TUPLES_SCENE_T7 } from "./py-tuples-scene-texts";
-import { TupleColumn, WaxSeal, TupleCell, Fade, Flight, Stamp, SwapValue, arrowHead } from "./py-tuples-kit";
+import { WaxSeal, TupleCell, Fade, Flight, Stamp, arrowHead } from "./py-tuples-kit";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
-import { Hint, MCard, MCode, MStrip, StepPack, StepSwap, StepKey } from "./py-tuples-scene-mobile-parts";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
+import { Hint, MCard, MStrip, StepPack, StepSwap, StepKey } from "./py-tuples-scene-mobile-parts";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";
@@ -34,9 +42,6 @@ const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 const INK2 = "var(--ink-2)";
 const STAGE = "var(--stage-ink)";
-
-const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
-const q2 = (v: number) => Math.round(v * 100) / 100;
 
 /* greedy wrap at 40 chars — lines stay ≤ 333 px inside the 358 px stage */
 const wrapLines = (s: string): string[] => {
@@ -71,22 +76,24 @@ function StepFreeze({ labels: L }: { labels: PyTuplesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s1Hint} />
-      <MCode>
-        <Lbl x={195} y={146} size={16} fill={STAGE}><tspan fill={VIOLET} fontWeight={700}>t</tspan><tspan fill={INK2}> = (</tspan>
-          <tspan fill={CYAN} fontWeight={600}>10, 20, 30</tspan><tspan fill={INK2}>)</tspan></Lbl>
-      </MCode>
+      {/* D15-line: the freeze line runs (the bar ON it) + the t table —
+          the fake MCode band retires (disclosed, never a shrink) */}
+      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0}
+        lines={[[["t", VIOLET], [" = (", INK2], ["10, 20, 30", CYAN], [")", INK2]]]} />
+      <PyVarsTable x={16} y={150} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+        rows={[{ name: "t", value: "(10, 20, 30)" }]} />
       {/* the seal band wraps the row (draws itself); clasp + wax seal shut it */}
-      <motion.rect x={44} y={198} width={302} height={88} rx={14} fill="var(--card)" stroke={CYAN} strokeWidth={2.6}
+      <motion.rect x={44} y={218} width={302} height={72} rx={14} fill="var(--card)" stroke={CYAN} strokeWidth={2.6}
         initial={{ pathLength: 0, fillOpacity: 0 }} animate={{ pathLength: 1, fillOpacity: 1 }}
         transition={{ pathLength: { delay: 0.35, duration: 0.7, ease: "linear" }, fillOpacity: { delay: 0.6, duration: 0.4 } }} />
       {["10", "20", "30"].map((v, i) => (
         <Fade key={v} delay={0.25 + i * 0.25} dy={14}>
-          <TupleCell x={111 + i * 84} y={240} value={v} w={76} h={52} size={16} />
+          <TupleCell x={111 + i * 84} y={254} value={v} w={76} h={52} size={16} />
         </Fade>
       ))}
-      <Fade delay={1.2}><rect x={322} y={184} width={26} height={28} rx={6} fill="var(--panel)" stroke={CYAN} strokeWidth={1.6} /></Fade>
-      <Stamp x={335} y={198} delay={1.35} from={1.6}><WaxSeal x={335} y={198} r={13} color={AMBER} /></Stamp>
-      <Stamp x={335} y={198} delay={1.55}><Check x={335} y={198} size={16} color={GREEN} /></Stamp>
+      <Fade delay={1.2}><rect x={322} y={204} width={26} height={28} rx={6} fill="var(--panel)" stroke={CYAN} strokeWidth={1.6} /></Fade>
+      <Stamp x={335} y={218} delay={1.35} from={1.6}><WaxSeal x={335} y={218} r={13} color={AMBER} /></Stamp>
+      <Stamp x={335} y={218} delay={1.55}><Check x={335} y={218} size={16} color={GREEN} /></Stamp>
       {/* the mutation attempt — the chip BOUNCES off the sealed band */}
       <Flight xs={[225, 225, 237, 231]} ys={[396, 302, 316, 310]} times={[0, 0.42, 0.68, 1]} delay={1.9} dur={1.15} hold>
         <Chip x={0} y={0} label="t[0] = 99" color={DANGER} fontSize={16} h={28} />
@@ -108,42 +115,37 @@ function StepRead({ labels: L }: { labels: PyTuplesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s2Hint} />
-      {/* the read: t[0] → (tokens spaced at ≈ 0.52 × 16 × glyphs) */}
-      <MCode>
-        <Lbl x={133} y={146} size={16} weight={700} fill={VIOLET}>t</Lbl>
-        <Lbl x={161} y={146} size={16} weight={600} fill={CYAN}>[0]</Lbl>
-        <Lbl x={205} y={146} size={16} fill="var(--ink-3)">→</Lbl>
-        <Stamp x={241} y={146} delay={1.35} from={1.4}><Lbl x={241} y={146} size={16} weight={800} fill={GREEN}>10</Lbl></Stamp>
-      </MCode>
+      {/* D15-line: the read AND the rejected write run — TWO panels, the
+          bar ON each row (the law's read+write set), the write keeps its
+          danger edge; the 10 stamp rides inside the read panel below the
+          row (the desktop idiom); the fake MCode band retires */}
+      <PyCodePanel x={16} y={110} w={178} lineNumbers={false} size={16} active={0}
+        lines={[[["t", VIOLET], ["[0]", CYAN], [" → ", "var(--ink-3)"]]]} />
+      <PyCodePanel x={206} y={110} w={168} lineNumbers={false} size={16} active={0} stroke={DANGER}
+        lines={[[["t", VIOLET], ["[0]", CYAN], [" = ", INK2], ["99", DANGER]]]} />
+      <Stamp x={140} y={139} delay={1.35} from={1.4}><Lbl x={140} y={139} size={16} weight={800} fill={GREEN}>10</Lbl></Stamp>
+      <PyVarsTable x={16} y={150} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+        rows={[{ name: "t", value: "(10, 20, 30)" }]} />
       {/* the frozen strip + index rail — the group SHAKES on the write attempt */}
       <Fade delay={0.3} dy={12}>
         <motion.g animate={{ x: [0, -3, 3, -3, 3, 0] }}
           transition={{ delay: 2.05, duration: 0.66, times: [0, 0.18, 0.36, 0.54, 0.72, 1], ease: "linear" }}>
-          <MStrip x={195} y={310} items={["10", "20", "30"]} glazed />
+          <MStrip x={195} y={248} items={["10", "20", "30"]} glazed />
           {["0", "1", "2"].map((n, i) => (
-            <Stamp key={n} x={111 + i * 84} y={364} delay={0.55 + i * 0.25}><Lbl x={111 + i * 84} y={364} size={16} weight={700} fill={CYAN}>{n}</Lbl></Stamp>
+            <Stamp key={n} x={111 + i * 84} y={302} delay={0.55 + i * 0.25}><Lbl x={111 + i * 84} y={302} size={16} weight={700} fill={CYAN}>{n}</Lbl></Stamp>
           ))}
         </motion.g>
       </Fade>
       {/* the read arrow draws down into cell 0; the cell flashes green */}
-      <motion.path d="M 155 172 C 150 220 118 240 113 278" fill="none" stroke={GREEN} strokeWidth={2}
+      <motion.path d="M 100 142 C 96 180 102 208 109 224" fill="none" stroke={GREEN} strokeWidth={2}
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.75, duration: 0.5, ease: "linear" }} />
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.15 }}>{arrowHead(113, 281, 98, GREEN)}</motion.g>
-      <motion.rect x={73} y={284} width={76} height={52} rx={8} fill="none" stroke={GREEN} strokeWidth={2.4}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.15 }}>{arrowHead(111, 227, 95, GREEN)}</motion.g>
+      <motion.rect x={73} y={222} width={76} height={52} rx={8} fill="none" stroke={GREEN} strokeWidth={2.4}
         initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1, 0] }} transition={{ delay: 1.3, duration: 0.9, times: [0, 0.25, 0.45, 0.75, 1] }} />
-      {/* the write attempt: danger row (narrow, right) — shock ring + Cross */}
-      <Fade delay={1.9} dy={12}>
-        <rect x={214} y={176} width={160} height={48} rx={10} fill="var(--panel)" stroke={DANGER} strokeWidth={1.4} />
-        <g data-dw-code="true">
-          <Lbl x={256} y={204} size={16} weight={700} fill={VIOLET}>t</Lbl>
-          <Lbl x={284} y={204} size={16} weight={600} fill={CYAN}>[0]</Lbl>
-          <Lbl x={316} y={204} size={16} fill={INK2}>=</Lbl>
-          <Lbl x={344} y={204} size={16} weight={800} fill={DANGER}>99</Lbl>
-        </g>
-      </Fade>
-      <motion.circle cx={111} cy={310} r={20} fill="none" stroke={DANGER} strokeWidth={2}
+      {/* the write attempt: shock ring + Cross over cell 0 */}
+      <motion.circle cx={111} cy={248} r={20} fill="none" stroke={DANGER} strokeWidth={2}
         initial={{ opacity: 0.7, r: 20 }} animate={{ opacity: 0, r: 48 }} transition={{ delay: 2.15, duration: 0.6, ease: "linear" }} />
-      <Stamp x={111} y={266} delay={2.4}><Cross x={111} y={266} size={17} color={DANGER} /></Stamp>
+      <Stamp x={111} y={204} delay={2.4}><Cross x={111} y={204} size={17} color={DANGER} /></Stamp>
       <MCard>
         <Lbl x={195} y={478} size={16} weight={700} fill={ACC}>{L.readByIndex}</Lbl>
         <g data-dw-code="true"><Lbl x={195} y={516} size={16} fill={STAGE}><tspan fill={VIOLET} fontWeight={700}>t</tspan>

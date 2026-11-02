@@ -1,0 +1,48 @@
+# law-green-r8 — rb-kinematics-s6-hint-air.test.mjs GREEN (ORDERS 21:40)
+# THE FIX (en labels only): s5Hint "position needs three numbers, orientation
+# three more — six suffice" -> "position needs three numbers — orientation
+# three more — six suffice". The old first segment was EXACTLY 52 chars (the
+# Hint wrap's <= 52 branch kept it whole) -> the comma becomes the component's
+# own " — " separator: same words, three short lines. AR untouched.
+# GREEN 8/8 — EN minAir 63–75 px (RED was 0 / −9.5 / 0.5 / −12), AR 61–73 px
+# byte-stable vs law-red-r8.txt; tail pin suffice/تمامًا true every cell;
+# landed counter ٦/6 + chips x·y·z·R·P·Y all lit + verdict chip drawn every cell.
+# NOTE (disclosed): the fix build's orphaned `bun run build` (a 570 s tool cap
+# kill mid-law) had skipped the build script's cp steps — standalone shipped
+# stale chunks (229 vs 293) and 0 font files, every page 404'd its hydration
+# JS and the dialog never opened (2 law runs died on the [role=dialog] wait).
+# The two cp steps were re-run by hand (chunks 293, media 12) before this GREEN
+# run — environment repair, not code.
+# Run: PLAYWRIGHT_BROWSERS_PATH=$PWD/.pw-browsers bun tests/ci/rb-kinematics-s6-hint-air.test.mjs
+
+… reusing the current standalone build
+ok   ar 390 plain: lines=2 minAir=73px tail(تمامًا)=true clipR=365 svgW=340 landed(counter true chips true verdict true stepper 6/6)
+       w-air L73 R73 "الموضع يحتاج ثلاثة أرقام والاتجاه ثلاثة"
+       w-air L110.5 R110.5 "ست درجات تكفي تمامًا"
+ok   ar 390 focused: lines=2 minAir=67.5px tail(تمامًا)=true clipR=374 svgW=370 landed(counter true chips true verdict true stepper 6/6)
+       w-air L67.5 R79.5 "الموضع يحتاج ثلاثة أرقام والاتجاه ثلاثة"
+       w-air L108.5 R120.5 "ست درجات تكفي تمامًا"
+ok   ar 360 plain: lines=2 minAir=65px tail(تمامًا)=true clipR=335 svgW=310 landed(counter true chips true verdict true stepper 6/6)
+       w-air L65 R65 "الموضع يحتاج ثلاثة أرقام والاتجاه ثلاثة"
+       w-air L100 R100 "ست درجات تكفي تمامًا"
+ok   ar 360 focused: lines=2 minAir=61px tail(تمامًا)=true clipR=344 svgW=340 landed(counter true chips true verdict true stepper 6/6)
+       w-air L61 R73 "الموضع يحتاج ثلاثة أرقام والاتجاه ثلاثة"
+       w-air L98.5 R110.5 "ست درجات تكفي تمامًا"
+ok   en 390 plain: lines=3 minAir=75px tail(suffice)=true clipR=365 svgW=340 landed(counter true chips true verdict true stepper 6/6)
+       w-air L75 R75 "position needs three numbers"
+       w-air L98.5 R98.5 "orientation three more"
+       w-air L138 R138 "six suffice"
+ok   en 390 focused: lines=3 minAir=71px tail(suffice)=true clipR=374 svgW=370 landed(counter true chips true verdict true stepper 6/6)
+       w-air L83 R71 "position needs three numbers"
+       w-air L108.5 R96.5 "orientation three more"
+       w-air L150.5 R138.5 "six suffice"
+ok   en 360 plain: lines=3 minAir=69px tail(suffice)=true clipR=335 svgW=310 landed(counter true chips true verdict true stepper 6/6)
+       w-air L69 R69 "position needs three numbers"
+       w-air L90 R90 "orientation three more"
+       w-air L126.5 R126.5 "six suffice"
+ok   en 360 focused: lines=3 minAir=63px tail(suffice)=true clipR=344 svgW=340 landed(counter true chips true verdict true stepper 6/6)
+       w-air L75 R63 "position needs three numbers"
+       w-air L98.5 R86.5 "orientation three more"
+       w-air L138 R126 "six suffice"
+
+rb-kinematics-s6-hint-air: ALL GREEN

@@ -124,7 +124,13 @@ export const RB_KINEMATICS_SCENE_LABELS: Record<"ar" | "en", RbKinematicsLabels>
     reachRing: "the workspace",
     insideReach: "inside: everything reachable",
     beyond: "beyond: impossible however hard you try",
-    s5Hint: "position needs three numbers, orientation three more — six suffice",
+    /* FL63-r8 (ORDERS 21:40): the old first segment was EXACTLY 52 chars, so
+       the phone Hint wrap's <= 52 branch kept it as ONE 390.0 u centered line
+       — 0 px of stage air plain, tail sliced by the .dw-stage-frame clipper
+       focused (rb-kinematics-s6-hint-air law, born RED law-red-r8.txt). The
+       comma becomes the component's own " — " separator: same words, three
+       short lines, every cell now holds >= 4 px on both edges. AR untouched. */
+    s5Hint: "position needs three numbers — orientation three more — six suffice",
     dofFromTo: "3 → 6",
     verdict: "six joints give position and orientation",
   },

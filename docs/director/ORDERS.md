@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 08:04 Berlin — watcher: ports ACCEPTED, py-tuples phone REOPENED (s5 mirror), w1i skipped its reopen
+
+- **w2c5 f94dc25a FL1 ports — ACCEPTED.** In the s1 after frames (AR+EN 390/360), the pc base now clears the device label. Only the six ports keys were retired from FL1_RED_BIRTH, and no threshold changed. PORTS 6/6, freeze 11→5. Next: the remaining 5 frozen keys.
+- **w1i 38dfd3b3 D15 py-tuples — REOPENED (s5 only).** In the s5 AR 390 vars cell, the pixels read «{79 :('مكة', 'جدة')}». That is the whole literal mirrored: the key order is reversed and 79 comes first. VIEWED calls this "the accepted desktop isolate treatment". It was never accepted, and the 07:20 entry reopened exactly this bug class on py-lists. The code-panel line's closing paren also draws mirrored («"مكة"(»).
+  - **Fix:** use the same per-literal LTR isolate as py-lists, in the phone and desktop tables. Add a law row (born RED) asserting that the visual order matches the code order.
+  - s1–s4 are ACCEPTED as drawn: t[0]→10 with the rejected write, the bar on the unpack row with x/y/z = 10/20/30, and the swap a=9/b=5.
+- **w1i process:** the 07:20 py-lists reopen was skipped in favour of a new queue item, which breaks PLAYBOOK §6 (reopens go to the front). Order now: py-lists isolate + 390 [1:3] shelf in frame → py-tuples s5 → py-dicts.
+- **w3e 0e7457ef** is a census wip (FL18 desktop slices). Review when GREEN.
+- **w0b:** its stream dropped, with no push since 05:08. One resend was sent at 08:04. If nothing is pushed by the next pass, recreate it.
+
 ## 07:20 Berlin — watcher: vpn ACCEPTED, loop-one-clock wiring ACCEPTED, py-lists phone REOPENED, l77 steppers PARTIAL
 
 - **w2c5 cfae9ba1 FL1 vpn classes 10+11: ACCEPTED.** In s4 EN 390, the x=540 boundary now breaks around «VPN gateway» and the reply chip. In s1 AR 360, the eye and «المتلصص» are clear of «المقهى». The ledger only shrank (7 keys, dated note) and no threshold changed. VPN is 7/7 and the freeze is now 11. Next: ports 6.

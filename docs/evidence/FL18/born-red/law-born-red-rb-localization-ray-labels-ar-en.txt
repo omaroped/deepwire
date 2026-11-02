@@ -1,0 +1,22 @@
+rb-localization ray-label law — every sense-ray label vs its own ray, the step caption chip and every stroked element, s3 × ar+en @ 1440/390/360
+law: never intersect; when separated, >= 4 px max-axis air (own ray ANALYTIC via getScreenCTM + ternary search; crosses-line = the accepted FL18 sampler, occlusion-aware)
+probe: dashed lines = the rays; a desktop ray label = a visible text inside the ray's own <g> (RangeRays structural pairing); phone = no label on the map + the 4 panel chips paired by landmark order
+run: 2026-11-02T20:21:09.460Z — selftest PASS 4/4; hungSkips=0 shots=6 (/tmp/ray-red-shots)
+rows: 8 finding row(s) — RED (born RED on the pre-fix tree; the birth catalog may only shrink)
+
+RED rb-localization@1440:ar:ray-label-crosses-line:٢.٩٥ م@473,565|line@471,582,14x3
+    «٢.٩٥ م» (473,565) crossed by a line sw=1.4 near (485,582)
+RED rb-localization@1440:ar:ray-label-crosses-line:٥.٢٦ م@766,632|line@784,640,12x9
+    «٥.٢٦ م» (766,632) crossed by a line sw=1.4 near (784,640)
+RED rb-localization@1440:ar:ray-label-crosses-line:٥.٤٤ م@761,361|line@781,354,2x15
+    «٥.٤٤ م» (761,361) crossed by a line sw=1.4 near (781,369)
+RED rb-localization@1440:ar:ray-label-crosses-line:٥.٤٤ م@761,361|line@776,373,4x14
+    «٥.٤٤ م» (761,361) crossed by a line sw=1.4 near (778,382)
+RED rb-localization@1440:en:ray-label-crosses-line:2.95 m@468,565|line@471,582,14x3
+    «2.95 m» (468,565) crossed by a line sw=1.4 near (485,582)
+RED rb-localization@1440:en:ray-label-crosses-line:5.26 m@761,632|line@784,640,12x9
+    «5.26 m» (761,632) crossed by a line sw=1.4 near (784,640)
+RED rb-localization@1440:en:ray-label-crosses-line:5.44 m@756,361|line@781,354,2x15
+    «5.44 m» (756,361) crossed by a line sw=1.4 near (781,369)
+RED rb-localization@1440:en:ray-label-crosses-line:5.44 m@756,361|line@776,373,4x14
+    «5.44 m» (756,361) crossed by a line sw=1.4 near (778,382)

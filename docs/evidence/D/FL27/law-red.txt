@@ -49,3 +49,9 @@ birth rows (missing §8 fields per py concept×step): py-conditions AR[s1 mis;s4
 ✗ py-variables: §8 fields complete on every EN step (R1-R6) — got "s1:mis,s4:stage,s5:mis", want ""
 ✓ py-ss8-line27: python concepts enumerated (fail-closed floor)
 py-ss8-line27 (FINISH-LINE §3 line 27, python): 8 FAILURES — missing §8 fields per concept×step:
+
+=== law-red py-libraries-s1-stage — born RED 08:29Z 2026-11-02 — ORDERS 09:17 (s1 stage must draw lone coder + 3-card staircase + high shelf) ===
+✓ the mobile composition file exists
+✗ the compact steps file exists (the 390x230 s1 redraw) — got false, want true
+✗ law rows below need both files (fail-closed: rows not evaluable) — got false, want true
+--- exit: 1 (RED as born)

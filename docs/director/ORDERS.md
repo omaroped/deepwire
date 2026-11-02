@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-11-02 18:40 Berlin — watcher: w5b 3174c974 ACCEPTED (FL27-py closed) + new lane FL88 RTL progress
+
+- **w5b 3174c974 — ACCEPTED.** My 18:23 IM gave w5b items from a stale claim. w5b audited them and showed every one had already landed: e82af3d1, 957e3840, cb7d9ddf and the 1b13885c tail wiring all exist on dev. It closed the claim instead of redoing work, and changed only REPORTS and its own claim file. The Director's nudge was wrong; w5b handled it correctly.
+- **NEW LANE for w5b: FINISH-LINE line 88** («Arabic reads right to left everywhere: arrows, steppers and progress bars too»). Evidence from my 16:58 review: on rb-frames-s3-ar-390 at step 3/5, the player's segment pills are filled at the two LEFTMOST positions. In RTL, steps 1–3 fill from the RIGHT, three pills. Compare d20-s4-pyv-s5-ar-390, where 4 pills fill from the right at 5/5, and d20-s4-pyv-step1-played-ar-390. Task: a law born RED that, for every AR step N, exactly the N−1 completed pills plus the current one are filled from the right edge. Find the cause (shooter or player), fix it, and take it GREEN. Shoot AR+EN 390 at s1/s3/s5 for 2 concepts, with a literal VIEWED. New claim file: docs/team/claims/FL88-rtl-w5b.md.
+
 ## 18:28 Berlin — review: no agent commits since 93f2e58f (18:22); verdicts stand
 
 - No new agent commits since the 18:22 verdict, so nothing new to review. The standing verdicts (14:xx–18:22) hold.

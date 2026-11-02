@@ -1,0 +1,127 @@
+fl88-rtl-pills — BORN log, 2026-11-02, tip c5ba73cb+ (post-claim wip), ORDERS 18:40 lane
+Run: PLAYWRIGHT_BROWSERS_PATH=$HOME/.deepwire/pw-browsers bun tests/ci/fl88-rtl-pills.test.mjs
+Server: the standalone production build of the tip (ensureStandaloneServer; BUILD_ID 18:59Z) — CI-parity surface, NOT the dev server.
+Disclosed sandbox constraint: this 3GB box cannot sustain 24 hydrated dev-server loads, so the birth ran against the standalone (the same surface CI will build); the law's own header records the model.
+Result: 120 assertions, 0 failures, exit 0 — BORN GREEN over already-correct chrome (the rtl-progress-stepper L77 precedent). The 18:40 premise ("rb-frames-s3-ar-390 fills the two LEFTMOST pills") does not reproduce: both shipped versions of that file draw the two filled pills at the two RIGHTMOST positions (9x crops in this folder) and the live tip draws AR right-anchored / EN left-anchored on both concepts, paused AND played.
+
+✓ rb-frames ar s1 paused: A dir=rtl
+✓ rb-frames ar s1 paused: C exactly 0 full pill(s)
+✓ rb-frames ar s1 paused: C the rest empty
+✓ rb-frames ar s1 paused: B rightmost track is step 1
+✓ rb-frames ar s1 paused: D every fill hugs its locale edge (≤1.5px)
+✓ rb-frames ar s1 paused: E filled block is the locale-start block (no crossing)
+✓ rb-frames ar s2 paused: A dir=rtl
+✓ rb-frames ar s2 paused: C exactly 1 full pill(s)
+✓ rb-frames ar s2 paused: C the rest empty
+✓ rb-frames ar s2 paused: D every fill hugs its locale edge (≤1.5px)
+✓ rb-frames ar s2 paused: E filled block is the locale-start block (no crossing)
+✓ rb-frames ar s3 paused: A dir=rtl
+✓ rb-frames ar s3 paused: C exactly 2 full pill(s)
+✓ rb-frames ar s3 paused: C the rest empty
+✓ rb-frames ar s3 paused: D every fill hugs its locale edge (≤1.5px)
+✓ rb-frames ar s3 paused: E filled block is the locale-start block (no crossing)
+✓ rb-frames ar s4 paused: A dir=rtl
+✓ rb-frames ar s4 paused: C exactly 3 full pill(s)
+✓ rb-frames ar s4 paused: C the rest empty
+✓ rb-frames ar s4 paused: D every fill hugs its locale edge (≤1.5px)
+✓ rb-frames ar s4 paused: E filled block is the locale-start block (no crossing)
+✓ rb-frames ar s5 paused: A dir=rtl
+✓ rb-frames ar s5 paused: C exactly 4 full pill(s)
+✓ rb-frames ar s5 paused: C the rest empty
+✓ rb-frames ar s5 paused: D every fill hugs its locale edge (≤1.5px)
+✓ rb-frames ar s5 paused: E filled block is the locale-start block (no crossing)
+✓ rb-frames ar s3 played: F current pill is mid-fill (0.02<frac<0.9)
+✓ rb-frames ar s3 played: F current fill hugs the locale edge (≤1.5px)
+✓ rb-frames ar s3 played: F completed pills still full
+✓ rb-frames ar s3 played: F later pills still empty
+✓ rb-frames en s1 paused: A dir=ltr
+✓ rb-frames en s1 paused: C exactly 0 full pill(s)
+✓ rb-frames en s1 paused: C the rest empty
+✓ rb-frames en s1 paused: B leftmost track is step 1
+✓ rb-frames en s1 paused: D every fill hugs its locale edge (≤1.5px)
+✓ rb-frames en s1 paused: E filled block is the locale-start block (no crossing)
+✓ rb-frames en s2 paused: A dir=ltr
+✓ rb-frames en s2 paused: C exactly 1 full pill(s)
+✓ rb-frames en s2 paused: C the rest empty
+✓ rb-frames en s2 paused: D every fill hugs its locale edge (≤1.5px)
+✓ rb-frames en s2 paused: E filled block is the locale-start block (no crossing)
+✓ rb-frames en s3 paused: A dir=ltr
+✓ rb-frames en s3 paused: C exactly 2 full pill(s)
+✓ rb-frames en s3 paused: C the rest empty
+✓ rb-frames en s3 paused: D every fill hugs its locale edge (≤1.5px)
+✓ rb-frames en s3 paused: E filled block is the locale-start block (no crossing)
+✓ rb-frames en s4 paused: A dir=ltr
+✓ rb-frames en s4 paused: C exactly 3 full pill(s)
+✓ rb-frames en s4 paused: C the rest empty
+✓ rb-frames en s4 paused: D every fill hugs its locale edge (≤1.5px)
+✓ rb-frames en s4 paused: E filled block is the locale-start block (no crossing)
+✓ rb-frames en s5 paused: A dir=ltr
+✓ rb-frames en s5 paused: C exactly 4 full pill(s)
+✓ rb-frames en s5 paused: C the rest empty
+✓ rb-frames en s5 paused: D every fill hugs its locale edge (≤1.5px)
+✓ rb-frames en s5 paused: E filled block is the locale-start block (no crossing)
+✓ rb-frames en s3 played: F current pill is mid-fill (0.02<frac<0.9)
+✓ rb-frames en s3 played: F current fill hugs the locale edge (≤1.5px)
+✓ rb-frames en s3 played: F completed pills still full
+✓ rb-frames en s3 played: F later pills still empty
+✓ py-variables ar s1 paused: A dir=rtl
+✓ py-variables ar s1 paused: C exactly 0 full pill(s)
+✓ py-variables ar s1 paused: C the rest empty
+✓ py-variables ar s1 paused: B rightmost track is step 1
+✓ py-variables ar s1 paused: D every fill hugs its locale edge (≤1.5px)
+✓ py-variables ar s1 paused: E filled block is the locale-start block (no crossing)
+✓ py-variables ar s2 paused: A dir=rtl
+✓ py-variables ar s2 paused: C exactly 1 full pill(s)
+✓ py-variables ar s2 paused: C the rest empty
+✓ py-variables ar s2 paused: D every fill hugs its locale edge (≤1.5px)
+✓ py-variables ar s2 paused: E filled block is the locale-start block (no crossing)
+✓ py-variables ar s3 paused: A dir=rtl
+✓ py-variables ar s3 paused: C exactly 2 full pill(s)
+✓ py-variables ar s3 paused: C the rest empty
+✓ py-variables ar s3 paused: D every fill hugs its locale edge (≤1.5px)
+✓ py-variables ar s3 paused: E filled block is the locale-start block (no crossing)
+✓ py-variables ar s4 paused: A dir=rtl
+✓ py-variables ar s4 paused: C exactly 3 full pill(s)
+✓ py-variables ar s4 paused: C the rest empty
+✓ py-variables ar s4 paused: D every fill hugs its locale edge (≤1.5px)
+✓ py-variables ar s4 paused: E filled block is the locale-start block (no crossing)
+✓ py-variables ar s5 paused: A dir=rtl
+✓ py-variables ar s5 paused: C exactly 4 full pill(s)
+✓ py-variables ar s5 paused: C the rest empty
+✓ py-variables ar s5 paused: D every fill hugs its locale edge (≤1.5px)
+✓ py-variables ar s5 paused: E filled block is the locale-start block (no crossing)
+✓ py-variables ar s3 played: F current pill is mid-fill (0.02<frac<0.9)
+✓ py-variables ar s3 played: F current fill hugs the locale edge (≤1.5px)
+✓ py-variables ar s3 played: F completed pills still full
+✓ py-variables ar s3 played: F later pills still empty
+✓ py-variables en s1 paused: A dir=ltr
+✓ py-variables en s1 paused: C exactly 0 full pill(s)
+✓ py-variables en s1 paused: C the rest empty
+✓ py-variables en s1 paused: B leftmost track is step 1
+✓ py-variables en s1 paused: D every fill hugs its locale edge (≤1.5px)
+✓ py-variables en s1 paused: E filled block is the locale-start block (no crossing)
+✓ py-variables en s2 paused: A dir=ltr
+✓ py-variables en s2 paused: C exactly 1 full pill(s)
+✓ py-variables en s2 paused: C the rest empty
+✓ py-variables en s2 paused: D every fill hugs its locale edge (≤1.5px)
+✓ py-variables en s2 paused: E filled block is the locale-start block (no crossing)
+✓ py-variables en s3 paused: A dir=ltr
+✓ py-variables en s3 paused: C exactly 2 full pill(s)
+✓ py-variables en s3 paused: C the rest empty
+✓ py-variables en s3 paused: D every fill hugs its locale edge (≤1.5px)
+✓ py-variables en s3 paused: E filled block is the locale-start block (no crossing)
+✓ py-variables en s4 paused: A dir=ltr
+✓ py-variables en s4 paused: C exactly 3 full pill(s)
+✓ py-variables en s4 paused: C the rest empty
+✓ py-variables en s4 paused: D every fill hugs its locale edge (≤1.5px)
+✓ py-variables en s4 paused: E filled block is the locale-start block (no crossing)
+✓ py-variables en s5 paused: A dir=ltr
+✓ py-variables en s5 paused: C exactly 4 full pill(s)
+✓ py-variables en s5 paused: C the rest empty
+✓ py-variables en s5 paused: D every fill hugs its locale edge (≤1.5px)
+✓ py-variables en s5 paused: E filled block is the locale-start block (no crossing)
+✓ py-variables en s3 played: F current pill is mid-fill (0.02<frac<0.9)
+✓ py-variables en s3 played: F current fill hugs the locale edge (≤1.5px)
+✓ py-variables en s3 played: F completed pills still full
+✓ py-variables en s3 played: F later pills still empty
+fl88-rtl-pills (FINISH-LINE line 88, player segment pills): 0 FAILURES

@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-11-02T21:56:21.128Z",
+  "base": "http://127.0.0.1:3271 (standalone build of the fixed tree, DW_BASE env)",
+  "note": "6 frames, one per fixed step × width; stage <text> probe returned 0 on these compositions (the lesson stage renders non-svg text nodes), the literal reads live in VIEWED.md",
+  "frames": [
+    {
+      "lang": "ar",
+      "course": "robotics",
+      "concept": "rb-sensors",
+      "step": 2,
+      "width": 390,
+      "file": "fl38-rb-sensors-s2-ar-390.png"
+    },
+    {
+      "lang": "ar",
+      "course": "robotics",
+      "concept": "rb-sensors",
+      "step": 2,
+      "width": 360,
+      "file": "fl38-rb-sensors-s2-ar-360.png"
+    },
+    {
+      "lang": "ar",
+      "course": "robotics",
+      "concept": "rb-pid",
+      "step": 5,
+      "width": 390,
+      "file": "fl38-rb-pid-s5-ar-390.png"
+    },
+    {
+      "lang": "ar",
+      "course": "robotics",
+      "concept": "rb-pid",
+      "step": 5,
+      "width": 360,
+      "file": "fl38-rb-pid-s5-ar-360.png"
+    },
+    {
+      "lang": "ar",
+      "course": "networking",
+      "concept": "vpn",
+      "step": 5,
+      "width": 390,
+      "file": "fl38-vpn-s5-ar-390.png"
+    },
+    {
+      "lang": "ar",
+      "course": "networking",
+      "concept": "vpn",
+      "step": 5,
+      "width": 360,
+      "file": "fl38-vpn-s5-ar-360.png"
+    }
+  ]
+}

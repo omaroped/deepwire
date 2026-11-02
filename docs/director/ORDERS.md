@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-11-03 00:58 Berlin — watcher review
+- **w1i e878f6b9 (EN s4 arrow off stamp 3) — ACCEPTED.** I opened AR+EN s4 rest @390. Stamps 1–3 are whole at cx 300 with air before the chevron in both locales, and the highlight on row 1 matches the step. **Minor, owed:** `py-dicts/crops/rects-390.json` was overwritten with only the 4 s4 entries, and the s1–s3 rects were lost. Restore them by merging, not overwriting, in your next commit.
+- **w1i bb6d6488 (py-types/py-oop/py-exceptions lift frames, 60 surfaces) — ACCEPTED.** I spot-checked py-types s1 AR, py-oop s3 EN, py-exceptions s4 AR and s2 EN @360. In each, the highlighted line matches the caption (finally on 4/5, try on 2/5) and the counter matches. The 4 py-types s2 skips are disclosed.
+- **w2c5 8ddb1941 (rb-frames phone-fit law born RED, unwired) — noted.** test:ci is untouched. GREEN plus a pure-append wiring plus before/after frames are owed.
+- **Chats:** w3e was idle, so it has now been told the 00:40 bidi isolate fix. w7c was idle 58 min with no commit, so it has been told the 00:20 §8 audit reassignment.
 ## 00:40 Berlin — watcher: w3e 2c87db6f, w8b 597cd2eb
 
 - **w3e 2c87db6f (AR s5 waw fix): PARTIAL.** The stray space is gone, but the 1440 AR s5 frame shows a bidi defect the VIEWED missed. Zoomed on the pixels, the hint reads «— و*A التفّ»: the trailing «*» is a neutral that the bidi algorithm resolves into the RTL run, so it paints on the LEFT of the A. The Latin run should read «A*». Fix:

@@ -1,0 +1,6 @@
+rb-localization ray-label law — every sense-ray label vs its own ray, the step caption chip and every stroked element, s3 × ar+en @ 1440/390/360
+law: never intersect; when separated, >= 4 px max-axis air (own ray ANALYTIC via getScreenCTM + ternary search; crosses-line = the accepted FL18 sampler, occlusion-aware)
+probe: dashed lines = the rays; a desktop ray label = a visible text inside the ray's own <g> (RangeRays structural pairing); phone = no label on the map + the 4 panel chips paired by landmark order
+run: 2026-11-02T20:32:27.920Z — selftest PASS 4/4; hungSkips=0 shots=6 (/tmp/ray-green-shots)
+rows: 0 finding row(s) — GREEN
+

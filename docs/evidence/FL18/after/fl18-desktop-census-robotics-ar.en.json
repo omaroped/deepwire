@@ -12,103 +12,123 @@
  "rows": [
   {
    "course": "robotics",
-   "id": "rb-planning",
+   "id": "rb-localization",
    "vw": 1440,
    "lang": "ar",
-   "step": 1,
+   "step": 3,
    "kind": "label-crosses-line",
-   "detail": "«A» (398,681) crossed by a line sw=2.4 near (403,693)",
-   "sig": "A@398,681|line@403,290,633x403"
+   "detail": "«DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.4 near (351,753)",
+   "sig": "DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13"
   },
   {
    "course": "robotics",
-   "id": "rb-planning",
+   "id": "rb-localization",
    "vw": 1440,
    "lang": "ar",
-   "step": 1,
+   "step": 3,
    "kind": "label-crosses-line",
-   "detail": "«B» (1031,278) crossed by a line sw=2.4 near (1031,293)",
-   "sig": "B@1031,278|line@403,290,633x403"
+   "detail": "«١» (437,679) crossed by a line sw=1.4 near (442,688)",
+   "sig": "١@437,679|line@440,525,172x165"
   },
   {
    "course": "robotics",
-   "id": "rb-planning",
+   "id": "rb-localization",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (996,679) crossed by a line sw=1.4 near (997,689)",
+   "sig": "٢@996,679|line@612,525,388x165"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (995,281) crossed by a line sw=1.4 near (997,294)",
+   "sig": "٣@995,281|line@612,292,388x233"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٤» (435,281) crossed by a line sw=1.4 near (444,297)",
+   "sig": "٤@435,281|line@440,292,172x233"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
    "vw": 1440,
    "lang": "ar",
    "step": 4,
    "kind": "label-crosses-line",
-   "detail": "«B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)",
-   "sig": "B@1031,278|polyline@403,290,633x403"
+   "detail": "«DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.0 near (351,753)",
+   "sig": "DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13"
   },
   {
    "course": "robotics",
-   "id": "rb-planning",
-   "vw": 1440,
-   "lang": "ar",
-   "step": 4,
-   "kind": "label-crosses-line",
-   "detail": "«A» (398,681) crossed by a line sw=1.4 near (406,693)",
-   "sig": "A@398,681|line@406,693,8x0"
-  },
-  {
-   "course": "robotics",
-   "id": "rb-planning",
-   "vw": 1440,
-   "lang": "ar",
-   "step": 5,
-   "kind": "label-crosses-line",
-   "detail": "«A» (398,681) crossed by a polyline sw=2.4 near (403,693)",
-   "sig": "A@398,681|polyline@403,290,633x403"
-  },
-  {
-   "course": "robotics",
-   "id": "rb-planning",
-   "vw": 1440,
-   "lang": "ar",
-   "step": 5,
-   "kind": "label-crosses-line",
-   "detail": "«B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)",
-   "sig": "B@1031,278|polyline@403,290,633x403"
-  },
-  {
-   "course": "robotics",
-   "id": "rb-planning",
+   "id": "rb-localization",
    "vw": 1440,
    "lang": "en",
-   "step": 1,
+   "step": 3,
    "kind": "label-crosses-line",
-   "detail": "«A» (398,681) crossed by a line sw=2.4 near (403,693)",
-   "sig": "A@398,681|line@403,290,633x403"
+   "detail": "«DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.4 near (351,753)",
+   "sig": "DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13"
   },
   {
    "course": "robotics",
-   "id": "rb-planning",
+   "id": "rb-localization",
    "vw": 1440,
    "lang": "en",
-   "step": 1,
+   "step": 3,
    "kind": "label-crosses-line",
-   "detail": "«B» (1031,278) crossed by a line sw=2.4 near (1031,293)",
-   "sig": "B@1031,278|line@403,290,633x403"
+   "detail": "«1» (434,679) crossed by a line sw=1.4 near (445,686)",
+   "sig": "1@434,679|line@440,525,172x165"
   },
   {
    "course": "robotics",
-   "id": "rb-planning",
+   "id": "rb-localization",
    "vw": 1440,
    "lang": "en",
-   "step": 4,
+   "step": 3,
    "kind": "label-crosses-line",
-   "detail": "«B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)",
-   "sig": "B@1031,278|polyline@403,290,633x403"
+   "detail": "«2» (995,679) crossed by a line sw=1.4 near (997,689)",
+   "sig": "2@995,679|line@612,525,388x165"
   },
   {
    "course": "robotics",
-   "id": "rb-planning",
+   "id": "rb-localization",
+   "vw": 1440,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«3» (995,281) crossed by a line sw=1.4 near (997,294)",
+   "sig": "3@995,281|line@612,292,388x233"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 1440,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«4» (434,281) crossed by a line sw=1.4 near (444,297)",
+   "sig": "4@434,281|line@440,292,172x233"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
    "vw": 1440,
    "lang": "en",
    "step": 4,
    "kind": "label-crosses-line",
-   "detail": "«A» (398,681) crossed by a line sw=1.4 near (406,693)",
-   "sig": "A@398,681|line@406,693,8x0"
+   "detail": "«DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.0 near (351,753)",
+   "sig": "DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13"
   }
  ]
 }

@@ -529,7 +529,10 @@ const FL18_DESKTOP_RED_BIRTH = {  /* FROZEN from docs/evidence/FL18/law-red.txt 
      (A badge vs the start cell g/h pair) -> 217; the title∩hint class
      (law born RED 70846940, fixed here) moves the rb-planning title Lbl
      below the hint-chip band, which also clears the frame top-centre
-     crosshair tick and retires its 10 title-vs-tick keys -> 207. */
+     crosshair tick and retires its 10 title-vs-tick keys -> 207;
+     the ray-label class (law born RED e72a5e15, fixed here) turns the
+     rb-localization sense-ray range texts into opaque card pills,
+     which retires its 8 ray-label-vs-tick keys -> 199. */
 
   "dhcp@1440:ar:s2:label-crosses-line:التهيئة الآلية للعناوين DHCP@599,232|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@540,288|path@462,223,459x334": 1,
@@ -673,22 +676,14 @@ const FL18_DESKTOP_RED_BIRTH = {  /* FROZEN from docs/evidence/FL18/law-red.txt 
   "rb-kinematics@1440:en:s4:label-crosses-line:y@716,526|line@720,547,0x18": 1,
   "rb-localization@1440:ar:s3:label-crosses-line:DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13": 1,
   "rb-localization@1440:ar:s3:label-crosses-line:١@437,679|line@440,525,172x165": 1,
-  "rb-localization@1440:ar:s3:label-crosses-line:٢.٩٥ م@473,565|line@471,582,14x3": 1,
   "rb-localization@1440:ar:s3:label-crosses-line:٢@996,679|line@612,525,388x165": 1,
   "rb-localization@1440:ar:s3:label-crosses-line:٣@995,281|line@612,292,388x233": 1,
   "rb-localization@1440:ar:s3:label-crosses-line:٤@435,281|line@440,292,172x233": 1,
-  "rb-localization@1440:ar:s3:label-crosses-line:٥.٢٦ م@766,632|line@784,640,12x9": 1,
-  "rb-localization@1440:ar:s3:label-crosses-line:٥.٤٤ م@761,361|line@776,373,4x14": 1,
-  "rb-localization@1440:ar:s3:label-crosses-line:٥.٤٤ م@761,361|line@781,354,2x15": 1,
   "rb-localization@1440:ar:s4:label-crosses-line:DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13": 1,
   "rb-localization@1440:en:s3:label-crosses-line:1@434,679|line@440,525,172x165": 1,
-  "rb-localization@1440:en:s3:label-crosses-line:2.95 m@468,565|line@471,582,14x3": 1,
   "rb-localization@1440:en:s3:label-crosses-line:2@995,679|line@612,525,388x165": 1,
   "rb-localization@1440:en:s3:label-crosses-line:3@995,281|line@612,292,388x233": 1,
   "rb-localization@1440:en:s3:label-crosses-line:4@434,281|line@440,292,172x233": 1,
-  "rb-localization@1440:en:s3:label-crosses-line:5.26 m@761,632|line@784,640,12x9": 1,
-  "rb-localization@1440:en:s3:label-crosses-line:5.44 m@756,361|line@776,373,4x14": 1,
-  "rb-localization@1440:en:s3:label-crosses-line:5.44 m@756,361|line@781,354,2x15": 1,
   "rb-localization@1440:en:s3:label-crosses-line:DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13": 1,
   "rb-localization@1440:en:s4:label-crosses-line:DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13": 1,
   "rb-pid@1440:ar:s2:label-crosses-line:فجوة الخطأ@915,507|line@936,469,0x89": 1,

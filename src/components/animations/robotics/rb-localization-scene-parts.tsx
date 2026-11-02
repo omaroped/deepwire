@@ -12,7 +12,7 @@
    ============================================================ */
 
 import { motion } from "framer-motion";
-import { Lbl } from "../shared";
+import { Lbl, Chip } from "../shared";
 import { covarianceToEllipse, fitView, q2, arDigits, type View, type WorldPt } from "./rb-kit";
 
 /* ---------- palette (the kit's dark tokens) ---------- */
@@ -83,12 +83,21 @@ export function TickCloud({ view, ticks, color = VIOLET, delay = 0 }: {
 }
 
 /* ---------- RangeRays — the true robot ranges each landmark ----------
-   Dashed rays + the MEASURED range in a lane OFF the ray: the label
-   sits at the ray midpoint, offset along the perpendicular side that
-   faces AWAY from the room centre — a lane no ray, wall or sibling
-   label enters (NOTES seed convention). */
+   Dashed rays + the MEASURED range as a CARD PILL in a lane OFF the
+   ray: the chip sits at the ray midpoint, offset along the
+   perpendicular side that faces AWAY from the room centre — a lane no
+   ray, wall or sibling label enters (NOTES seed convention).
+
+   The pill is the ray-label law's FIX (born RED at e72a5e15): the
+   sensed cloud's 200 ticks cross a BARE text's glyph box (8 FL18
+   sites @1440); the opaque var(--card) pill paints AFTER TickCloud
+   (paint-order occlusion) so no stroke reads through the range, and
+   the pill's own footprint keeps the law's >= 4 px air from its own
+   ray at every offset lane: 46 px gives lm1 14.5 / lm2 21.5 /
+   lm3 18.5 / lm4 12.7 px max-axis air (36 px + a 26 u pill + the
+   text+22 width would pinch lm4 to ~2.7). */
 const RAY_LABEL_T = 0.5; /* along-ray fraction for the label anchor */
-const RAY_LABEL_OFF = 36; /* perpendicular offset, px — clears the widest label */
+const RAY_LABEL_OFF = 46; /* perpendicular offset, px — the pill's air lane (law table above) */
 
 export function RangeRays({ view, from, landmarks, ranges, fmt, color = AMBER, delay = 0 }: {
   view: View;
@@ -125,9 +134,7 @@ export function RangeRays({ view, from, landmarks, ranges, fmt, color = AMBER, d
         return (
           <g key={lm.id}>
             <line x1={o.x} y1={o.y} x2={s.x} y2={s.y} stroke={color} strokeWidth={1.4} strokeDasharray="5 5" opacity={0.8} />
-            <Lbl x={q2(mx + px * RAY_LABEL_OFF)} y={q2(my + py * RAY_LABEL_OFF)} size={16} weight={700} fill={color}>
-              {fmt(ranges[i])}
-            </Lbl>
+            <Chip x={q2(mx + px * RAY_LABEL_OFF)} y={q2(my + py * RAY_LABEL_OFF)} label={fmt(ranges[i])} color={color} fontSize={16} h={26} />
           </g>
         );
       })}

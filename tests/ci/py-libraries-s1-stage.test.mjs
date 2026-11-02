@@ -124,6 +124,106 @@ if (existsSync(mobPath) && existsSync(stepsPath)) {
 
   ok("the steps file carries no inline bilingual catalog and no Arabic literals",
     !stepsSrc.includes('"ar"') && !/[^\x00-\x7F]/.test(stepsSrc.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ")));
+
+  /* ============================================================
+     F. the 16:20 rejection rows -- BORN RED (ORDERS 16:20: the
+        top stair card cuts the tag glyphs; the coder label sits
+        on the card's bottom border and the DWG plate clips it;
+        the plate overlaps the coder card and the lowest stair).
+        Four rows:
+
+     F1  tag bbox x every card/panel = empty with >= 4 u air
+     F2  the coder label sits INSIDE its card with >= 4 u air
+         (top/bottom/sides), clear of the plate
+     F3  the plate top (stage.tsx tbY = h - 44) sits >= 4 u below
+         the LOWEST body element
+     F4  the tag is painted AFTER every card rect in source order
+         (z-order: no card can ever cover the tag again)
+
+     Text bands: size-16 middle-baseline Lbl => 18 u line box
+     (half 9). Chip band = y +/- h/2. The tag x-band uses the
+     declared bound TAG_W = 165 u (EN "on giants' shoulders"
+     measures ~148 u at 16, AR is narrower; the re-shot frames
+     re-verify the ink). The plate top derives from the authored
+     h={230} Scene and stage.tsx tbY = h - 44.
+     ============================================================ */
+
+  {
+    const stageSrc = existsSync(join(ROOT, "src/components/animations/stage.tsx"))
+      ? readFileSync(join(ROOT, "src/components/animations/stage.tsx"), "utf8") : "";
+    ok("the plate top constant is stage.tsx tbY = h - 44 (the law's plate anchor)",
+      stageSrc.includes("const tbY = h - 44"));
+    const hScene = (stepsSrc.match(/w=\{390\}\s+h=\{(\d+)\}/) || [])[1];
+    const plateTop = hScene ? Number(hScene) - 44 : null;
+
+    const rectBy = (re) => { const m = body.match(re); return m ? { x: +m[1], y: +m[2], w: +m[3], h: +m[4], i: m.index } : null; };
+    const shelf = rectBy(/<rect\s+x=\{(\d+)\}\s+y=\{(\d+)\}\s+width=\{(\d+)\}\s+height=\{(\d+)\}\s+rx=\{7\}\s+fill="var\(--panel\)"/);
+    const coder = rectBy(/<rect\s+x=\{(\d+)\}\s+y=\{(\d+)\}\s+width=\{(\d+)\}\s+height=\{(\d+)\}\s+rx=\{11\}/);
+    const stairWH = body.match(/x=\{cx\}\s+y=\{cy\}\s+width=\{(\d+)\}\s+height=\{(\d+)\}/);
+    const stairPairs = (() => { const m = body.match(/STAIR_CARDS[^=]*=\s*\[([\s\S]*?)\]\s*;/s); return m ? [...m[1].matchAll(/\[\s*(\d+)\s*,\s*(\d+)\s*\]/g)].map((q) => [Number(q[1]), Number(q[2])]) : []; })();
+    const tagM = body.match(/<Lbl\s+x=\{(\d+)\}\s+y=\{(\d+)\}[^>]*size=\{(\d+(?:\.\d+)?)\}[^>]*anchor="end"[^>]*>\{L\.shouldersTag\}/);
+    const loneM = body.match(/<Lbl\s+x=\{(\d+)\}\s+y=\{(\d+)\}[^>]*>\{L\.loneCard\}/);
+    const chipM = body.match(/<Chip\s+x=\{(\d+)\}\s+y=\{(\d+)\}\s+label=\{L\.reachCap\}[^>]*h=\{(\d+)\}/);
+
+    /* ---- F1: tag bbox vs every card/panel: >= 4 u air ---- */
+    {
+      const TAG_W = 165, HALF = 9;
+      const cards = [];
+      if (shelf) cards.push(["shelf panel", shelf]);
+      if (coder) cards.push(["coder card", coder]);
+      if (stairWH) for (let i = 0; i < stairPairs.length; i++)
+        cards.push([`stair card ${i + 1}`, { x: stairPairs[i][0], y: stairPairs[i][1], w: +stairWH[1], h: +stairWH[2] }]);
+      const tb = tagM ? { l: +tagM[1] - TAG_W, r: +tagM[1], t: +tagM[2] - HALF, b: +tagM[2] + HALF } : null;
+      let worst = null;
+      for (const [nm, c] of cards) {
+        const gx = Math.max(tb.l - (c.x + c.w), c.x - tb.r);
+        const gy = Math.max(tb.t - (c.y + c.h), c.y - tb.b);
+        const air = Math.max(gx, gy);
+        if (!worst || air < worst.air) worst = { nm, air, gx, gy };
+      }
+      ok(`the shouldersTag bbox clears EVERY card/panel by >= 4 u (worst: ${worst ? `${worst.nm} air ${worst.air}u = max(gx ${worst.gx}, gy ${worst.gy})` : "tag/card not evaluable"})`,
+        !!tb && cards.length === 5 && !!worst && worst.air >= 4);
+    }
+
+    /* ---- F2: the coder label seat: inside the card >= 4 u, clear of the plate ---- */
+    {
+      const LONE_W = 90, HALF = 9;
+      const inCard = !!loneM && !!coder && (+loneM[2] - HALF >= coder.y + 4) && (+loneM[2] + HALF <= coder.y + coder.h - 4)
+        && (+loneM[1] - LONE_W / 2 >= coder.x) && (+loneM[1] + LONE_W / 2 <= coder.x + coder.w);
+      const vsPlate = !!loneM && plateTop != null && (+loneM[2] + HALF <= plateTop - 4);
+      ok(`the loneCard label sits INSIDE its card with >= 4 u air and clears the DWG plate (band y ${loneM ? `${+loneM[2] - HALF}..${+loneM[2] + HALF}` : "?"} vs card ${coder ? `${coder.y}..${coder.y + coder.h}` : "?"}, plate top ${plateTop})`,
+        inCard && vsPlate);
+    }
+
+    /* ---- F3: plate top >= 4 u below the LOWEST body element ---- */
+    {
+      const bottoms = [];
+      if (shelf) bottoms.push([`shelf panel bottom ${shelf.y + shelf.h}`, shelf.y + shelf.h]);
+      if (coder) bottoms.push([`coder card bottom ${coder.y + coder.h}`, coder.y + coder.h]);
+      if (stairWH) for (const [cx, cy] of stairPairs) bottoms.push([`stair card bottom ${cy + +stairWH[2]}`, cy + +stairWH[2]]);
+      if (tagM) bottoms.push([`tag band bottom ${+tagM[2] + 9}`, +tagM[2] + 9]);
+      if (loneM) bottoms.push([`lone band bottom ${+loneM[2] + 9}`, +loneM[2] + 9]);
+      if (chipM) bottoms.push([`chip pill bottom ${+chipM[2] + +chipM[3] / 2}`, +chipM[2] + +chipM[3] / 2]);
+      const ysLine = stepsSrc.match(/const ys = lines\.length === 3 \? \[([\d, ]+)\] : lines\.length === 2 \? \[([\d, ]+)\] : \[(\d+)\]/);
+      if (ysLine) {
+        const mx = Math.max(...[ysLine[1], ysLine[2], ysLine[3]].flatMap((v) => v.split(",").map(Number)));
+        bottoms.push([`hint band bottom ${mx + 9}`, mx + 9]);
+      }
+      const low = bottoms.reduce((a, b) => (b[1] > a[1] ? b : a), ["none", -Infinity]);
+      ok(`the DWG plate top (y ${plateTop}) sits >= 4 u below the LOWEST body element (lowest: ${low[0]})`,
+        plateTop != null && bottoms.length >= 7 && plateTop - low[1] >= 4);
+    }
+
+    /* ---- F4: z-order -- the tag paints after EVERY card rect ---- */
+    {
+      const cardIdx = [shelf, coder].filter(Boolean).map((r) => r.i);
+      if (stairWH) cardIdx.push(stairWH.index);
+      const lastCardIdx = cardIdx.length ? Math.max(...cardIdx) : Infinity;
+      ok(`the shouldersTag is painted AFTER every card rect in source order (tag idx ${tagM ? tagM.index : "?"} vs last card idx ${isFinite(lastCardIdx) ? lastCardIdx : "?"})`,
+        !!tagM && isFinite(lastCardIdx) && tagM.index > lastCardIdx);
+    }
+  }
+
 } else {
   ok("law rows below need both files (fail-closed: rows not evaluable)", false);
 }

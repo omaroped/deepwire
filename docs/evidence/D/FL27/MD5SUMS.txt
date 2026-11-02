@@ -41,3 +41,8 @@ d554ad81c755eece7e4b566761a21323  py-variables/py-variables-s5-ar-390-panel-fl27
 c864585542e7902db537c89adcb82619  py-libraries/py-libraries-s1-ar-390-landed-fl27.png
 b693fbab3816c2fbe27259b7d94f3e1f  py-libraries/py-libraries-s1-en-360-landed-fl27.png
 327b1175ddeaea8f5eed7abf9c41f99a  py-libraries/py-libraries-s1-en-390-landed-fl27.png
+# REV 10 (ORDERS 16:20 rejection) -- the fl27 landed set re-shot as fl27r2 after the tag/label/plate fix:
+4120419aec2c4cc463f4e36577523882  py-libraries/py-libraries-s1-ar-390-landed-fl27r2.png
+d419ce2bdd5a2370c31bcd416cdf9ad6  py-libraries/py-libraries-s1-ar-360-landed-fl27r2.png
+ad9996e2a97aec610f4fc51e16568ba1  py-libraries/py-libraries-s1-en-390-landed-fl27r2.png
+1c1c9cb9ee535bf76bdf3cb2f4bce860  py-libraries/py-libraries-s1-en-360-landed-fl27r2.png

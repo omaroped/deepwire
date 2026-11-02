@@ -1,0 +1,24 @@
+=== py-libraries-s1-stage law rows F1-F4 -- GREEN run (same law text, post-fix) ===
+date: 2026-11-01 ~1735Z · tree: dev tip 7e359057 + F rows + steps r2 re-pitch · runner: bun tests/ci/py-libraries-s1-stage.test.mjs · exit 0
+F1 worst air 5u (shelf panel) · F2 lone band 155..173 inside card 122..178, plate top 186 · F3 lowest body = stair bottom 180, plate air 6u · F4 tag painted after every card.
+
+✓ the mobile composition file exists
+✓ the compact steps file exists (the 390x230 s1 redraw)
+✓ the mobile composition imports the compact steps file
+✓ step 0 renders the compact steps scene (the old 680 canvas does not draw s1)
+✓ the compact steps scene renders the 390x230 Scene (the bounded-frame fit)
+✓ the s1 stage draws the LONE CODER card (CoderGlyph + loneCard label)
+✓ the s1 stage draws the 3-CARD STAIRCASE (3 cards authored)
+✓ the staircase ascends toward the high shelf (strictly decreasing y)
+✓ the staircase .map actually draws the cards (no orphan data)
+✓ the s1 stage draws the HIGH SHELF verdict (reachCap chip + Check + route Dot + shouldersTag)
+✓ all 8 literal x coordinates inside 0..390
+✓ all 8 literal y coordinates inside 0..230 (the whole body fits the frame)
+✓ every authored Lbl size >= 16 u (min 16)
+✓ every authored chip fontSize >= 16 u (min 16)
+✓ the steps file carries no inline bilingual catalog and no Arabic literals
+✓ the plate top constant is stage.tsx tbY = h - 44 (the law's plate anchor)
+✓ the shouldersTag bbox clears EVERY card/panel by >= 4 u (worst: shelf panel air 5u = max(gx 5, gy -22))
+✓ the loneCard label sits INSIDE its card with >= 4 u air and clears the DWG plate (band y 155..173 vs card 122..178, plate top 186)
+✓ the DWG plate top (y 186) sits >= 4 u below the LOWEST body element (lowest: stair card bottom 180)
+✓ the shouldersTag is painted AFTER every card rect in source order (tag idx 2279 vs last card idx 1528)

@@ -2,6 +2,24 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 line
 
+## 2026-11-02T2140Z — w5c: FL63-r8 the s6 EN hint cut — law born RED → GREEN, wired, frames, VIEWED
+
+The 21:40 order took the r7 disclosure cell (s6 EN hint 390.0 u = 0 px air
+plain / clipped focused). tests/ci/rb-kinematics-s6-hint-air.test.mjs born RED
+unwired (1bc5697f, law-red-r8.txt): the first EN s5Hint segment is EXACTLY 52
+chars so the Hint wrap kept it as ONE 390.0 u line — en 390 plain 0.0 px,
+focused −9.5 px, en 360 plain 0.5 px, focused −12 px; AR 4/4 green. Fix
+(885701ea): the comma becomes the component's own " — " separator — same
+words, three short lines; AR untouched; desktop untouched (s5Hint is
+phone-s6-only). GREEN 8/8 (law-green-r8.txt): EN minAir 63–75 px, AR 61–73 px,
+tail pin true, landed ٦/6 + chips + verdict every cell. Wired pure append at
+the test:ci tail (it raced twice under this lane; both rebases kept every
+link, mine last). Frames after-s6hint/ 8 opened pixel-by-pixel + MD5SUMS +
+s6hint-digit-probe.txt (٦=U+0666, ٣ ← ٦ pin intact) + literal VIEWED-r8.md.
+Disclosed: the fix build's orphaned bun run build skipped the cp steps
+(stale chunks/0 fonts → 404 hydration → two dead law runs), cp re-run by
+hand before GREEN — environment repair, not code.
+
 ## 2026-11-02T2030Z — w5c: FL63-r7 the s4 EN instruction-line cut — law born RED → GREEN, wired test:ci tail, s4 AR+EN re-shot + literal VIEWED (ORDERS 18:22)
 
 - **The cut, measured (not guessed):** the shipped r6 frame renders "…up to the tool positior" — the final n's right stem sliced at image x 747/748. Root cause: FOCUS mode sizes the stage svg max-width 100vw−20px (370 px @390) while .dw-stage-frame (overflow-hidden, 358 px, right edge 374 CSS) clips it — everything drawn past 377.3 u is cut; the 52-char EN line measures 375.1 u (drawn right 378.9 CSS). Probe chain dump committed (probe-landed-geom-r7.mjs).

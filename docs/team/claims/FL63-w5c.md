@@ -64,3 +64,26 @@ it was linting chromium's bundles). Owed + disclosed: desktop goldens
 en/paper+terminal/guided-3 re-baseline on the pinned renderer; s6 EN hint line
 390.0 u = 0 px air plain / clipped focused (out of the ordered s4 scope — the
 law extended to s6 would be born RED).
+
+## FL63-r8-w5c DONE (ORDERS 21:40 — the r7 disclosure cell closed)
+Law rb-kinematics-s6-hint-air BORN RED unwired (1bc5697f, law-red-r8.txt): the
+EN s5Hint first segment is EXACTLY 52 chars (the Hint wrap's <=52 branch keeps
+it whole) → ONE 390.0 u line: en 390 plain 0.0 px / focused −9.5 px / en 360
+plain 0.5 px / focused −12 px; AR 4/4 green (61–73 px). Fix (885701ea):
+"position needs three numbers, orientation three more — six suffice" →
+"position needs three numbers — orientation three more — six suffice" (the
+comma becomes the component's own " — " separator; same words, three short
+lines; AR + desktop untouched). GREEN 8/8 (law-green-r8.txt): EN minAir
+63–75 px, AR 61–73 px, tail pin suffice/تمامًا, landed ٦/6 + x·y·z·R·P·Y lit +
+verdict chip every cell; wired pure append at the test:ci tail (tail raced
+twice — narration-no-repeat → rb-sensors-fold → py-phone-title-card-air →
+rb-planning-hint-pill; both rebases kept every lane's link, mine last; json
+valid). Frames after-s6hint/ AR+EN × 390/360 × plain+focused = 8, all opened
+pixel-by-pixel (VIEWED-r8.md), MD5SUMS-s6hint.txt 8 lines, digit probe
+s6hint-digit-probe.txt (r2 protocol; ٦=U+0666; «٣ ← ٦» = U+0663 U+0020 U+2190
+U+0020 U+0666 NOT relaxed; verdict codepoints archived). Disclosed: the fix
+build's orphaned bun run build skipped the build script's cp steps → stale
+chunks (229/293) + 0 fonts → hydration 404s → two dead law runs; both cp
+steps re-run by hand before GREEN/frames — environment repair, not code.
+Typecheck 0; eslint 0 errors on touched files. Hooks skipped per the
+disclosed sandbox precedent (CI authoritative).

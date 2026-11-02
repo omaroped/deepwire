@@ -21,3 +21,12 @@ ae57a1509d7826a60850ce423b4b639e  d20-s3-sta-step1-en-390.png
 d3059126ffcb3e97b64c1caf0c10a685  d20-s3-sta-step1-played-ar-390.png
 dd1918957d928b4bd36bd620587c8655  d20-s3-sta-step1-played-en-390.png
 85a62971e5eab34cf771362efb2c5791  clips/d20-s3-take1-ar.webm
+0114ca2a40dccbdb4b7779bc3c1fa563  d20-s4-pyv-step1-ar-390.png
+4fcfb48f93816c75b65c8fa8925b0813  d20-s4-pyv-step1-played-ar-390.png
+dcfc42e8da4278da928291b058023300  d20-s4-pyv-s5-ar-390.png
+02f8c164f9b2d0a6af7822567544c13d  d20-s4-pyv-s5-tapped-ar-390.png
+6cd1753db6d057ae406b741069298fd6  d20-s4-pyv-step1-en-390.png
+cb37a84762aa9119c35cf6fe05cb9641  d20-s4-pyv-step1-played-en-390.png
+b2309f05733d91affc018486779699ef  d20-s4-pyv-s5-en-390.png
+e514b411fd2a0ad9dfe4132d2d9ecd3e  d20-s4-pyv-s5-tapped-en-390.png
+b8ed0b3bd6003d99b29ae5fa5e00c255  clips/d20-s4-take1-ar.webm

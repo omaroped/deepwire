@@ -62,6 +62,15 @@
 > left-anchored EN). No frame re-shot, no PNG touched (md5sum -c clean); the plate
 > fix is w2c5's.
 
+> REV 8 (scene 4 added): the py-variables slice — 8 stills + clips/d20-s4-take1-ar.webm,
+> all banner-free (consent seeded pre-paint; the guard logged 0 bars on every load).
+> Same rig and executablePath workaround as rev 6; the dev server was warm this round —
+> the take paints from its first frame (no blank lead-in to trim), and one ~2 s
+> «جارٍ تجهيز الدرس…» loader blip rides the overlay open inside the take (reproduced on
+> two takes — the overlay lazy-loads the lesson content on every open; DISCLOSED below
+> and flagged). Every string below is quoted from the pixels; DOM-verified fallbacks are
+> named where the small render was ambiguous.
+
 All four PNGs opened personally at full size BEFORE this file was written; every chrome
 string below is quoted from the pixels and cross-checked against the i18n catalog
 (src/lib/i18n/catalog/ar.ts · en.ts) — the ORDERS 22:30 rule: chrome is read from the
@@ -456,5 +465,150 @@ catalog/content string is named and the confidence is stated. Rig: local dev ser
   re-shoot per ORDERS 15:58). The rejection's left-edge read («he whole secret») was
   re-tested at ×10 NEAREST + per-row scans: the leading t is complete — the cut is the
   horizontal bottom clip (y≈848/1688). Measured, not argued.
+- No consent banner on any frame or the clip (consent seeded pre-paint; guard 0 → 0
+  on every load).
+
+## Scene 4 (S4: py-variables) — 390×844 DPR 2, both locales, plus the AR take clip
+
+### d20-s4-pyv-step1-ar-390.png — AR py-variables, deep-linked ?step=1, born-paused 1/5
+
+- Concept header (RTL): «بايثون» olive-green chip at the right, title «المتغيرات», ✳
+  spark, ▯▯ pause control in the dark-red ring, × close at the far left.
+- Tabs row: «جولة مُوجَّهة» (active, pink wash; the damma and shadda as drawn at ×3) /
+  «حلقة متحركة», a globe pill (empty), ⤢ — the same drawn pair the s2/s3 lines carry.
+- Stage: instruction «المتغير: صندوق يحمل اسمًا، وفيه قيمة»; the code chip «x = 5» (x
+  purple, the 5 amber) wrapped in the green running-line bar — the bar ON the running
+  statement (the S4 acceptance); the «المتغيرات» box at the right with one row «x | 5»
+  (the cell 5 green = freshly set); the big white value card below the «x» tag drawn
+  holding «3»; «DWG PY-01 · VARIABLES» plate; corner brackets.
+- Caption: «صندوق يحمل اسمًا» 1/5; paragraph CUT mid-sentence at «…2 ثم 3 ثم 4 ثم 5
+  ويستقر» (nothing drawn below — the card ends there; WESTERN digits 2/3/4/5 in the AR
+  caption — pre-existing digit class, disclosed).
+- Player bar (RTL, left→right): «1x ⌢» speed chip, «1/5» (western digits as drawn), ⟲,
+  ⏮, the big dark-red ▶ (born-paused), ⏭. Five segment pills ALL PALE.
+
+### d20-s4-pyv-step1-played-ar-390.png — AR step 1, played ~6 s then PAUSED
+
+- Same stage pause-frozen; the big value card now holds «5» (the mount count-up settled
+  on the taught value); caption identical (still cut at «ويستقر»).
+- Segments (pixel-measured): the rightmost pill filled from its RIGHT edge — the fill
+  runs 67 of the pill's 121 px ≈ 55% (step 1 mid-fill at pause; the L77 right-anchor
+  law mirrored for RTL), the rest pale.
+- Bar ▶ (paused via the player bar's own button); the header ring keeps ▯▯ as drawn.
+
+### d20-s4-pyv-s5-ar-390.png — AR ?step=5, born-paused 5/5 (the live sandbox)
+
+- Stage: instruction over two drawn lines «انقرا الأزرار لتغيير القيمتين وشاهدوا» /
+  «المجموع يتحدث فورًا» — the SECOND line's bottom is SLICED by the code panel's top
+  edge (glyph bottoms cut mid-glyph; BOTH locales — a 390 CLIP finding, the s3 EN plate
+  slice class; flagged to the Director).
+- Code block: «x = 3» / «y = 100» / «print(x + y)» with the green running-line bar ON
+  the print line; the «المتغيرات» table rows «x | 3» and «y | 100»; the live readout
+  «x+y 103» centered between the stepper pairs (x+y purple, 103 green); the stepper
+  circles with green rings: from the right «−» then «+» (the x pair), from the left
+  «+5» then «−5» (the y pair); «DWG PY-01 · VARIABLES» plate.
+- Caption: «جرِّبوا بأنفسكم» 5/5; paragraph CUT mid-sentence at «…3 مع 100 تعطي 103
+  فورًا في اللوحة، وكل ضغطة زر» (western digits as drawn — pre-existing class).
+- Segments: the FOUR rightmost pills filled, the leftmost pale (steps 1–4 completed —
+  right-anchored ✓); bar ▶ born-paused, «5/5» (western digits as drawn).
+
+### d20-s4-pyv-s5-tapped-ar-390.png — AR s5 after one tap on each x/y stepper
+
+- The rig tapped «+» (the x pair) once and «+5» (the y pair) once: the code block now
+  «x = 4» / «y = 105»; the table rows «x | 4» and «y | 105»; the readout «x+y 109» —
+  4 + 105 = 109: the readout MATCHES the table (the S4 acceptance on pixels).
+- Everything else identical to the born frame (caption, segments, bar ▶ born-paused).
+
+### d20-s4-pyv-step1-en-390.png — EN py-variables, born-paused 1/5 (mirror)
+
+- Header LTR: «Python» olive-green chip left, «Variables», ✳, ▯▯ ring, × far right.
+  Tabs «Guided» (active, pink) / «Loop», empty globe pill, ⤢.
+- Stage: instruction "A variable: a box with a name, holding a / value" (two drawn
+  lines, intact); the code chip «x = 5» in the green running-line bar; the «variables»
+  box with the row «x | 5» (5 green); the big white value card holding «2» (see the
+  disclosures — the born numeral is a mount-phase cycler: AR caught «3», EN caught
+  «2»); «DWG PY-01 · VARIABLES» plate.
+- Caption: «A box with a name» 1/5; the paragraph FITS the card completely (ends
+  «…you call whenever you want to reach the value.» — no cut in EN step1, unlike the
+  AR cut).
+- Bar (LTR): ⏮, ▶ big born-paused, ⏭, ⟲, then «1/5» and «⌢ 1x» at the right; all five
+  segment pills PALE.
+
+### d20-s4-pyv-step1-played-en-390.png — EN step 1, played ~6 s then PAUSED
+
+- Same stage pause-frozen; the big value card now holds «5»; caption identical (fits).
+- Segments (pixel-measured): the leftmost pill filled from its LEFT edge — the fill
+  runs 67 of 121 px ≈ 55% (left-anchored for LTR), the rest pale; bar ▶ (paused via
+  the bar button); the header ring keeps ▯▯ as drawn.
+
+### d20-s4-pyv-s5-en-390.png — EN ?step=5, born-paused 5/5 (the live sandbox, mirror)
+
+- Stage: instruction "Click the steppers to change both values / and watch the sum
+  update instantly" — the SECOND line's bottom SLICED by the code panel's top edge
+  (the AR finding mirrored; both locales).
+- Code block «x = 3» / «y = 100» / «print(x + y)» with the bar ON the print line;
+  «variables» table «x | 3», «y | 100»; readout «x+y 103»; the stepper circles
+  MIRRORED vs AR: from the left «−» then «+» (the x pair), from the right «−5» then
+  «+5» (the y pair); «DWG PY-01 · VARIABLES» plate.
+- Caption: «Try it yourself» 5/5; paragraph CUT mid-sentence at «…a live panel that
+  computes x + y» (as drawn).
+- Segments: the FOUR leftmost pills filled, the rightmost pale (left-anchored ✓); bar
+  ▶ born-paused, 5/5.
+
+### d20-s4-pyv-s5-tapped-en-390.png — EN s5 after one tap on each x/y stepper
+
+- The rig tapped «+» (the x pair, left in EN) once and «+5» (the y pair, right) once:
+  the code block now «x = 4» / «y = 105»; the table «x | 4», «y | 105»; the readout
+  «x+y 109» — matches the table.
+- Everything else identical to the born EN frame.
+
+### clips/d20-s4-take1-ar.webm — the AR scene-4 slice (22.24 s, 390×844, VP8, ~1.0 MB)
+
+- One continuous page session: the lesson article hold (headline «المتغيرات», chip
+  «بايثون · 5 دقائق») → the rig's play press opens the guided player → «الخطوة
+  التالية» tapped 4× (1/5 → 5/5) → one tap on «+» (x 3→4, readout «x+y 104») → one
+  tap on «+5» (y 100→105, readout «x+y 109») → ~5 s hold on the result.
+- Verified by opening EIGHT sampled frames (ffmpeg ss): t=0 the article; t≈3–7 the
+  «جارٍ تجهيز الدرس…» loader blip riding the overlay open (DISCLOSED below);
+  t≈11 the 3/5 «إعادة الإسناد تستبدل» mid-walk (the «x = 7» stage); t≈14 the 5/5
+  sandbox with «x = 4» / «y = 100» and readout «x+y 104» (the caption's literal read
+  is the still's «جرِّبوا بأنفسكم» — the clip sample is low-res); t≈19.5 «y = 105» /
+  «x+y 109» (the +5 tap landed on camera); the take CLOSES holding 5/5 with the
+  tapped values.
+- The take's big bar button draws ⏸ from the overlay open onward (the article play
+  press leaves the playing state; step 5 is terminal and HOLDS — no auto-advance
+  across the hold; the 1/5→5/5 walk was the rig's own «الخطوة التالية» taps). Quoted
+  as drawn.
+- No blank lead-in this round (the dev server was warm; the take paints from its
+  first frame) — no trim; straight VP8 re-encode (realtime deadline), one continuous
+  session.
+
+### Scene-4 disclosures
+
+- The shot-list S4 acceptance, mapped to the pixels: "running code line with the bar
+  on the running statement" ✓ (the green bar ON «x = 5» at step 1 and ON
+  «print(x + y)» at s5, both locales); "live vars table rows x, y update on tap" ✓
+  (both tapped stills); "x+y readout matches the table" ✓ (103 = 3+100 born, 109 =
+  4+105 tapped, both locales); "tap x/y steppers" ✓ (the steppers exist and work at
+  390 — SVG groups labelled «−» «+» «−5» «+5», the rig dispatched clicks by those
+  labels); "hold on the result" ✓ (the take's closing hold).
+- 390-clip findings (born-RED class): (a) the s5 instruction's second line
+  («المجموع يتحدث فورًا» / "and watch the sum update instantly") is SLICED by the
+  code panel's top edge in BOTH locales; (b) captions cut mid-sentence at 390: AR
+  step 1 at «…ويستقر», AR s5 at «…وكل ضغطة زر», EN s5 at «…computes x + y» — while
+  the EN step-1 caption FITS (the mirror image of the s3 pattern, where the EN side
+  was the cut one at step 1).
+- The big value card's numeral at born is NOT step-clock-frozen: the DOM holds all
+  four numerals (2/3/4/5 stacked at the same y — a mount-phase cycler); the born
+  stills caught «3» (AR) and «2» (EN) at the same rig wait, and both played stills
+  settled on «5». The step-driven chrome (code line, table, segments, bar) IS
+  born-paused deterministic (identical across locales). Flagged: the born-paused law
+  has a mount-cycler caveat on this element (content lane).
+- The take's loader blip: a «جارٍ تجهيز الدرس…» spinner rides the overlay open for
+  ~2 s (reproduced on two takes — the overlay lazy-loads the lesson content on every
+  open, even with the route warm). Disclosed in the frame list; flagged as a product
+  finding (the shot list expects the stage to be the shot).
+- Western digits in the AR captions (2/3/4/5; 3/100/103) and the AR bar counters
+  (1/5, 5/5) — pre-existing digit class, not this lane.
 - No consent banner on any frame or the clip (consent seeded pre-paint; guard 0 → 0
   on every load).

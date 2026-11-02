@@ -156,6 +156,31 @@ ok("L3 arDigits(s, ar) maps every Western digit to Arabic-Indic",
 ok("L3 arDigits default call is AR (documented trap: guarded callsites only)",
   arDigits("6") === "٦");
 
+/* ---------- L4 — the labels tree: ONE digit system per locale (R6) ---------- */
+/* Defect it pins (Director 04:40, 7e14d8a9 PARTIAL): the rb-kinematics s6 DOF
+   card drew the counter «٦» (intNum) beside the readout "6 ← 3" — Arabic-Indic
+   and Western digits in ONE card. R6: never mix digit systems in one label.
+   The AR locale tree of rb-kinematics-scene-labels.ts must carry ZERO Western
+   digits; digit-bearing values come from the intNum/arDigits formatters at
+   render, not from hand-typed literals. The exact-string pin is the truth pin
+   for the s6 readout (the w6d dns convention: the pin MOVES with the accepted
+   string, it is never loosened). */
+
+const { RB_KINEMATICS_SCENE_LABELS } = await import(
+  "file://" + path.join(repo, "src/components/animations/robotics/rb-kinematics-scene-labels.ts")
+);
+
+const WESTERN = /[0-9]/;
+const arEntries = Object.entries(RB_KINEMATICS_SCENE_LABELS.ar).filter(([, v]) => typeof v === "string");
+const westernHits = arEntries.filter(([, v]) => WESTERN.test(v)).map(([k, v]) => `${k}: ${JSON.stringify(v)}`);
+if (westernHits.length) console.log(westernHits.map((h) => "  ✗ Western digit in an AR label: " + h).join("\n"));
+ok(`L4 rb-kinematics AR labels: ${arEntries.length} strings, 0 Western digits (one digit system per R6)`,
+  arEntries.length >= 20 && westernHits.length === 0);
+ok("L4 s6 DOF readout truth pin: ar «٣ ← ٦» (source in true reading order, dns RTL-forward convention — Arabic-Indic digits form one RTL run with the arrow, so the render puts ٣ first-read at the right and ← points forward)",
+  RB_KINEMATICS_SCENE_LABELS.ar.dofFromTo === "٣ ← ٦");
+ok("L4 s6 DOF readout truth pin: en \"3 → 6\" stays byte-identical",
+  RB_KINEMATICS_SCENE_LABELS.en.dofFromTo === "3 → 6");
+
 /* ---------- verdict ---------- */
 const f = failures();
 console.log(f === 0 ? "\nAR-DIGITS BOUNDARY LAW: GREEN" : `\nAR-DIGITS BOUNDARY LAW: RED — ${f} failure(s)`);

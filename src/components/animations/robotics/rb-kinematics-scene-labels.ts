@@ -81,7 +81,13 @@ export const RB_KINEMATICS_SCENE_LABELS: Record<"ar" | "en", RbKinematicsLabels>
     insideReach: "داخلها: كل ما يمكن بلوغه",
     beyond: "خارجها: مستحيل مهما جهدت",
     s5Hint: "الموضع يحتاج ثلاثة أرقام والاتجاه ثلاثة — ست درجات تكفي تمامًا",
-    dofFromTo: "6 ← 3",
+    /* R6 one digit system: Arabic-Indic, and the source is the TRUE READING
+       order ("٣" first, the dns questionsValue RTL-forward convention). Arabic-Indic
+       digits + the arrow resolve as ONE RTL run, so the SVG label renders the
+       run REVERSED: ٦ leftmost, ٣ first-read rightmost, ← pointing forward.
+       Do NOT token-reverse this string and do NOT re-Latinize the digits —
+       the ar-digits law L4 pins it exactly (docs/evidence/D/FL63/r2). */
+    dofFromTo: "٣ ← ٦",
     verdict: "ستة مفاصل تمنح موضعًا واتجاهًا معًا",
   },
   en: {

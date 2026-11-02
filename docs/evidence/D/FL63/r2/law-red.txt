@@ -1,0 +1,13 @@
+✓ L1 the kit exposes every lang-aware formatter (deg/fmtNum/fmtM/fmtPt/intNum)
+✓ L1 EN render surface: 50 formatter calls, 0 Arabic-Indic (U+0660–U+0669) hits
+✓ L1 AR render surface: 50 formatter calls, all digit-bearing
+✓ L2 every arDigits( call site under src/ is lang-guarded
+✓ L3 arDigits(s, en) returns s unchanged (L6: EN renders Latin digits)
+✓ L3 arDigits(s, ar) maps every Western digit to Arabic-Indic
+✓ L3 arDigits default call is AR (documented trap: guarded callsites only)
+  ✗ Western digit in an AR label: dofFromTo: "6 ← 3"
+✗ L4 rb-kinematics AR labels: 28 strings, 0 Western digits (one digit system per R6) — got false, want true
+✗ L4 s6 DOF readout truth pin: ar «٣ ← ٦» (source in true reading order, dns RTL-forward convention — Arabic-Indic digits form one RTL run with the arrow, so the render puts ٣ first-read at the right and ← points forward) — got false, want true
+✓ L4 s6 DOF readout truth pin: en "3 → 6" stays byte-identical
+
+AR-DIGITS BOUNDARY LAW: RED — 2 failure(s)

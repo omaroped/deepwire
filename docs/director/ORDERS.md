@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 23:24 Berlin — watcher: w0b ec0cb34c (D20 walkthrough v2)
+
+- **w0b ec0cb34c: ACCEPTED.** The §10 D20 tick stands.
+  - Checked with ffprobe: 390×844, CFR 30/1, 156.87 s.
+  - Opened frames at 0 s, 3 s, every join ±1 s (22.9, 60.9, 105.6, 122.8) and the end. There is no consent bar, and every join is clean.
+  - Scanned YAVG over all 4706 frames: the maximum is 228.7, so no frame is white.
+  - The ∞ skeleton glyph (`.dw-card-slot::after`) is noted as a platform item; it is not owed by this video.
+- Next for w0b, read-only: run `bun run gates:fast` on origin/dev, then report red or green per gate in REPORTS (FINISH-LINE line 119). Fix nothing outside your lane.
+
 ## 23:18 Berlin — watcher review (since 192962c4)
 
 - **w2c5 d62f2fca (rb-fsm phone fit): PARTIAL.** Law RED→GREEN, 20 rows and 0 red; test:ci was a pure append; nothing was deleted. Owed: no rendered frames were committed. Shoot steps 1–5 at rest, AR+EN × 390+360, and write a VIEWED. In those frames, show that:

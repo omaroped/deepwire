@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 23:00 Berlin — watcher review (since 31ca17e6)
+
+- **w5c d1fb9caf (s6 hint frames): ACCEPTED.** 8 PNGs checked: the EN hint «position needs three numbers / orientation three more / six suffice» and the AR hint are whole on three lines at 360 and 390, with no collision with the brackets or pills; the readout 6 / 3→6 and ✓ match the caption. Nit, nothing owed: at 390 the focused stage cuts the z/Y row at its bottom edge.
+- **w2c5 d74d7f04 (rb-fsm-phone-fit law): born RED, noted.** The fix plus the 360/390 AR+EN frames are owed next; wire it into test:ci as a pure append.
+- **w6d 440be01b (ar-latin-census, 33 violations, ALLOW floor 640): born RED, noted.** Translate the glosses («Socket», «Motor», «Port Forwarding» …). Do not grow ALLOW to make it green; that is gate weakening.
+
 ## 22:38 Berlin — watcher review: w3e 7139da40, w5c 885701ea
 
 - **w3e 7139da40 (rb-planning hint∩pill): ACCEPTED.**

@@ -1,11 +1,14 @@
 /* D15-py REOPEN frames — py-lists s4 (the [1:3] shelf) + py-tuples s5
    (the distances dict cell) at the phone surface 390×844 (ORDERS 09:58,
-   ACCEPTED), and py-dicts s1+s4 at the DESKTOP surface 1440×900 (ORDERS
-   18:00 re-shoot: the rejected 390 dicts frames scrolled the stage under
-   the header and cut its top line — and the fixed vars cell only exists
-   on the desktop composition anyway), AR+EN, on the FIXED tree
-   (standalone build via the shared harness — rebuilds when src/ is
-   newer than BUILD_ID, so the served page IS tip).
+   ACCEPTED), py-dicts s1+s4 at the DESKTOP surface 1440×900 (ORDERS
+   18:00 re-shoot, ACCEPTED 19:40), and py-dicts ALL 5 STEPS at the
+   phone surface 390×844 (ORDERS 19:40 "still owed: 390 phone frames …
+   on every step where the vars cell is visible" — at 390 the dicts
+   composition carries the dict state in the stage's own code lane
+   g[data-dw-code] (MCode) + drawer cells on EVERY step — the oracle
+   census itself counts py-dicts@390:{ar,en}:vars = 5), AR+EN, on the
+   FIXED tree (standalone build via the shared harness — rebuilds when
+   src/ is newer than BUILD_ID, so the served page IS tip).
    ?step=N is 1-based (concept-player parseStepParam). entry pins the
    step start (stepT=0); rest pauses then seeks to stepT≈0.99 through
    the DURATION-mapped segmented click (the bar draws EQUAL segments
@@ -16,11 +19,24 @@
    viewport, and — desktop only — a g[data-dw-vars] table must be fully
    in view (r.top ≥ 84) or the shot FAILS loudly; the vars-cell rect is
    saved to crops/rects.json for the 4× pixel crops.
+   390 framing law (19:40): the shot rides the page's OWN phone
+   affordance — the TerminalFrame fullscreen focus toggle (Omar P0:
+   «ملء الشاشة»/Fullscreen, aria-pressed asserted) — because the
+   unfocused stage card is a fixed ~338 px overflow-hidden window that
+   clips the 680 u mobile composition below svg y≈296 (the drawer
+   stack, print rows and note card are unreachable there — the same
+   occlusion class the 18:00 rejection named). Focused, the frame is
+   fixed inset-0 letterboxed with 100% containment and zero clipping:
+   the GUIDED svg (amb-anim excluded) + its FIRST g[data-dw-code] dict
+   lane must sit fully inside the viewport (top ≥ 48 = under the
+   focused titlebar, bottom ≤ vh−4) or the shot FAILS loudly;
+   svg/lane/card rects saved to crops/rects-390.json and the crop pass
+   emits code-4x + body-2x + card-2x PNGs beside them.
    Output docs/evidence/D/D15/<concept>/<concept>-s<step>-<lang>-<w>-<variant>-after.png
    Run: bun scripts/d15-py-390-reopen-shots.mjs
-   Slice: DW_CONCEPT=py-dicts DW_STEPS="1,4" DW_W=1440
+   Slice: DW_CONCEPT=py-dicts DW_STEPS="1,4" DW_W=1440 | DW_W=390
    ============================================================ */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { ensureStandaloneServer, launchChromium } from "../tests/ci/standalone-server.mjs";
 import { getContentRecord } from "../src/content/index.ts";
@@ -31,6 +47,12 @@ const SHOTS = [
   { concept: "py-tuples", step: 5, w: 390 },
   { concept: "py-dicts", step: 1, w: 1440 },
   { concept: "py-dicts", step: 4, w: 1440 },
+  /* ORDERS 19:40 — the owed py-dicts phone frames: every step 1..5 */
+  { concept: "py-dicts", step: 1, w: 390 },
+  { concept: "py-dicts", step: 2, w: 390 },
+  { concept: "py-dicts", step: 3, w: 390 },
+  { concept: "py-dicts", step: 4, w: 390 },
+  { concept: "py-dicts", step: 5, w: 390 },
 ];
 /* DW_CONCEPT=py-dicts DW_STEPS="1,4" DW_W=1440 — shoot a slice without
    re-shooting the settled surfaces */
@@ -47,7 +69,21 @@ const browser = await launchChromium();
 if (!browser) { console.error("✗ chromium unavailable"); await server.stop(); process.exit(1); }
 
 const rects = {}; /* frame name → the first vars cell's viewport rect (crops input) */
+const rects390 = {}; /* frame name → { svg, code, card } viewport rects (390 crop pass input) */
+const pngs390 = []; /* [outDir, name] pairs to crop after the shoot */
 let fail = 0;
+
+/* the GUIDED stage svg picker — the ambient loop svg ALSO matches
+   .dw-stage-svg but carries amb-anim and sits at the doc top; the
+   guided composition never does. Fallbacks: the vars-table carrier,
+   then the tallest. */
+const PICK_SVG = `(() => {
+  const svgs = [...document.querySelectorAll("svg.dw-stage-svg")];
+  if (!svgs.length) return null;
+  return svgs.find((s) => !s.classList.contains("amb-anim"))
+    ?? svgs.find((s) => s.querySelector('g[data-dw-vars="true"]'))
+    ?? svgs.reduce((a, b) => (b.getBoundingClientRect().height > a.getBoundingClientRect().height ? b : a), svgs[0]);
+})()`;
 for (const { concept, step, w } of SHOTS_) {
   const rec = getContentRecord(concept);
   if (!rec) { console.error(`✗ no content record for ${concept}`); process.exit(2); }
@@ -136,17 +172,49 @@ for (const { concept, step, w } of SHOTS_) {
           if (counter !== step) throw new Error(`entry counter ${counter} != step ${step} (drifted)`);
         }
 
+        /* 390 ONLY — enter the page's fullscreen focus mode (the phone
+           affordance): the unfocused stage card clips the 680 u
+           composition at ~296 u, so the drawers/prints/card are
+           unreachable without it. The toggle is aria-labelled; we
+           assert aria-pressed flips. NO scene remount — setFocused
+           only re-classes the frame, one-shots keep running. */
+        if (!desktop) {
+          const f = await page.evaluate(() => {
+            const btn = [...document.querySelectorAll("button")].find((b) => {
+              const l = b.getAttribute("aria-label") || "";
+              return l === "ملء الشاشة" || l === "Fullscreen";
+            });
+            if (!btn) return { ok: false, why: "no focus toggle" };
+            if (btn.getAttribute("aria-pressed") !== "true") btn.click();
+            return { ok: true };
+          });
+          if (!f.ok) throw new Error(f.why);
+          await page.waitForTimeout(800);
+          const pressed = await page.evaluate(() => {
+            const btn = [...document.querySelectorAll("button")].find((b) => {
+              const l = b.getAttribute("aria-label") || "";
+              return l.startsWith("ملء الشاشة") || l.startsWith("Fullscreen") || l.includes("الشاشة") || /fullscreen/i.test(l);
+            });
+            return btn?.getAttribute("aria-pressed");
+          });
+          if (pressed !== "true") throw new Error(`focus toggle not pressed (aria-pressed=${pressed})`);
+        }
+
         /* FRAME THE STAGE IN VIEW (the 18:00 rejection class): pick the
            GUIDED stage svg — the one that carries the vars table (the
            ambient loop svg also matches .dw-stage-svg and sits at the
            document top) — then align it below the sticky header
            (top ≥ 96) and fully inside the viewport — measured,
-           iterated, asserted. */
-        const framed = await page.evaluate(() => {
-          const svgs = [...document.querySelectorAll("svg.dw-stage-svg")];
-          const svg = svgs.find((s) => s.querySelector('g[data-dw-vars="true"]'))
-            ?? svgs.reduce((a, b) => (b.getBoundingClientRect().height > a.getBoundingClientRect().height ? b : a), svgs[0]);
+           iterated, asserted. At 390 the focused frame is fixed
+           inset-0 — nothing to scroll, only containment to assert. */
+        const framed = await page.evaluate((pickSrc) => {
+          const svg = eval(pickSrc);
           if (!svg) return { ok: false, why: "no stage svg" };
+          const focused = document.documentElement.dataset.focus === "1";
+          if (focused) {
+            const r0 = svg.getBoundingClientRect();
+            return { ok: r0.top >= 48 && r0.bottom <= window.innerHeight - 4, top: Math.round(r0.top), bottom: Math.round(r0.bottom), vh: window.innerHeight };
+          }
           const c = svg.closest("section, div") ?? svg;
           /* the lesson scrolls INSIDE the fixed concept-overlay-dialog
              (window.scrollY never moves) — drive that scroller, not
@@ -168,26 +236,57 @@ for (const { concept, step, w } of SHOTS_) {
           }
           const r = svg.getBoundingClientRect();
           return { ok: r.top >= 94 && r.bottom <= vh, top: Math.round(r.top), bottom: Math.round(r.bottom), vh };
-        });
+        }, PICK_SVG);
         if (!framed.ok) throw new Error(`stage not framed in view: ${JSON.stringify(framed)}`);
         await page.waitForTimeout(400);
 
         /* the vars cell MUST be in view on the desktop surface — the
            18:00 rejection was exactly this cell scrolled under the
            header; if it is not fully visible the shot FAILS. */
-        const cell = await page.evaluate(() => {
-          const svgs = [...document.querySelectorAll("svg.dw-stage-svg")];
-          const svg = svgs.find((s) => s.querySelector('g[data-dw-vars="true"]'));
+        const cell = await page.evaluate((pickSrc) => {
+          const svg = eval(pickSrc);
           const g = svg?.querySelector('g[data-dw-vars="true"]');
           if (!g) return null;
           const r = g.getBoundingClientRect();
           return { x: r.x, y: r.y, w: r.width, h: r.height, top: Math.round(r.top), bottom: Math.round(r.bottom) };
-        });
+        }, PICK_SVG);
         if (desktop) {
           if (!cell || !cell.w) throw new Error("no vars cell rendered on the desktop stage");
           if (cell.top < 84 || cell.bottom > 900) throw new Error(`vars cell not fully in view: ${JSON.stringify(cell)}`);
         }
         if (cell && cell.w) rects[name] = { x: cell.x, y: cell.y, w: cell.w, h: cell.h };
+
+        /* 390 (19:40): the dict CODE lane (MCode, first g[data-dw-code])
+           and the MCard readout band must sit fully in view — the phone
+           analog of the 18:00 vars-cell assert. Rects recorded for the
+           crop pass. */
+        if (!desktop) {
+          const lane = await page.evaluate((pickSrc) => {
+            const svg = eval(pickSrc);
+            if (!svg) return null;
+            const sr = svg.getBoundingClientRect();
+            const gs = [...svg.querySelectorAll('g[data-dw-code="true"]')];
+            const rr = (g) => {
+              if (!g) return null;
+              const r = g.getBoundingClientRect();
+              return { x: r.x, y: r.y, w: r.width, h: r.height };
+            };
+            return {
+              svg: { x: sr.x, y: sr.y, w: sr.width, h: sr.height },
+              code: rr(gs[0]),
+              card: rr(gs.length > 1 ? gs[gs.length - 1] : null),
+              vh: window.innerHeight,
+            };
+          }, PICK_SVG);
+          if (!lane || !lane.svg.w) throw new Error("no guided stage svg at 390");
+          if (lane.svg.y < 48 || lane.svg.y + lane.svg.h > lane.vh - 4)
+            throw new Error(`stage svg not fully in view at 390: ${JSON.stringify(lane.svg)} vh=${lane.vh}`);
+          if (!lane.code || !lane.code.w) throw new Error("no dict code lane (g[data-dw-code]) at 390");
+          if (lane.code.y < 94 || lane.code.y + lane.code.h > lane.vh - 4)
+            throw new Error(`dict code lane not fully in view at 390: ${JSON.stringify(lane.code)} vh=${lane.vh}`);
+          rects390[name] = { svg: lane.svg, code: lane.code, card: lane.card };
+          pngs390.push([outDir, name]);
+        }
 
         await page.screenshot({ path: resolve(outDir, name), timeout: 30000 });
         console.log("ok", name, cell ? `vars@${Math.round(cell.x)},${Math.round(cell.y)} ${Math.round(cell.w)}x${Math.round(cell.h)}` : "");
@@ -199,7 +298,63 @@ for (const { concept, step, w } of SHOTS_) {
     }
   }
 }
-writeFileSync(resolve(OUT_ROOT, "py-dicts", "crops", "rects.json"), JSON.stringify(rects, null, 1));
+/* ---- post pass: merge-protect the accepted rects.json, save the 390
+   rects, then emit the pixel crops (canvas drawImage, source in natural
+   pixels, destination scaled). ---- */
+const rectsPath = resolve(OUT_ROOT, "py-dicts", "crops", "rects.json");
+const rectsMerged = existsSync(rectsPath) ? JSON.parse(readFileSync(rectsPath, "utf8")) : {};
+for (const [k, v] of Object.entries(rects)) rectsMerged[k] = v; /* never drop accepted rows */
+writeFileSync(rectsPath, JSON.stringify(rectsMerged, null, 1));
+writeFileSync(resolve(OUT_ROOT, "py-dicts", "crops", "rects-390.json"), JSON.stringify(rects390, null, 1));
+
+async function cropPng(srcAbs, outAbs, sx, sy, sw, sh, scale) {
+  const cctx = await browser.newContext();
+  const cpage = await cctx.newPage();
+  try {
+    const dataUrl = "data:image/png;base64," + readFileSync(srcAbs).toString("base64");
+    const outB64 = await cpage.evaluate(async ({ dataUrl, sx, sy, sw, sh, scale }) => {
+      const img = new Image();
+      await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error("img load")); img.src = dataUrl; });
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(sw * scale)); c.height = Math.max(1, Math.round(sh * scale));
+      const g = c.getContext("2d");
+      g.imageSmoothingEnabled = false;
+      g.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+      return c.toDataURL("image/png");
+    }, { dataUrl, sx, sy, sw, sh, scale });
+    writeFileSync(outAbs, Buffer.from(outB64.split(",")[1], "base64"));
+  } finally { await cctx.close(); }
+}
+
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+let crops = 0;
+for (const [outDir, name] of pngs390) {
+  const R = rects390[name];
+  if (!R || !R.svg) continue;
+  const src = resolve(outDir, name);
+  const stem = name.replace(/\.png$/, "");
+  /* natural pixel geometry (deviceScaleFactor 1 → page px == image px) */
+  const imgW = 390, imgH = 844;
+  const pad = 10;
+  if (R.code) {
+    const sx = clamp(Math.round(R.code.x - pad), 0, imgW), sy = clamp(Math.round(R.code.y - pad), 0, imgH);
+    const sw = clamp(Math.round(R.code.w + pad * 2), 1, imgW - sx), sh = clamp(Math.round(R.code.h + pad * 2), 1, imgH - sy);
+    await cropPng(src, resolve(outDir, "crops", `${stem}-code-4x.png`), sx, sy, sw, sh, 4); crops++;
+  }
+  if (R.svg) {
+    /* the drawer/print band and the MCard readout band, in svg-fraction space */
+    const bx = clamp(Math.round(R.svg.x), 0, imgW);
+    const bw = clamp(Math.round(R.svg.w), 1, imgW - bx);
+    const y1 = R.svg.y + R.svg.h * 0.235, y2 = R.svg.y + R.svg.h * 0.647;
+    const by = clamp(Math.round(y1), 0, imgH), bh = clamp(Math.round(y2 - y1), 1, imgH - by);
+    await cropPng(src, resolve(outDir, "crops", `${stem}-body-2x.png`), bx, by, bw, bh, 2); crops++;
+    const cy = clamp(Math.round(R.svg.y + R.svg.h * 0.647), 0, imgH);
+    const ch = clamp(Math.round(R.svg.y + R.svg.h * 0.985 - cy), 1, imgH - cy);
+    await cropPng(src, resolve(outDir, "crops", `${stem}-card-2x.png`), bx, cy, bw, ch, 2); crops++;
+  }
+}
+console.log(`crops: ${crops} written`);
+
 await browser.close();
 await server.stop();
 console.log(fail === 0 ? "all shots ok" : `${fail} shots FAILED`);

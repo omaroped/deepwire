@@ -93,3 +93,33 @@ link, slider knobs track the signs. B2: ✓ tool position in metres from the bas
 with the axis triads at the joints, y-up. Numbers hand-checked against fk(l = .42/.34/.23):
 pose 1 ⇒ (0.417, 0.811) ≈ (0.42, 0.81) ✓; pose 2 ⇒ (0.625, 0.669) ≈ (0.63, 0.67) ✓.
 Digit systems: stage panel Arabic-Indic in AR / Latin in EN, one system per card.
+
+## s4 — chain: "FK is a chain of rotations" (step 4) — checklist B3 (the ADDED step)
+
+- ar-390-focus: the term LEDGER — «سجل الحدود — المجاميع الجارية (م)» with three term
+  rows drawn "l1·cos q1 ( — , — )", "+ l2·cos(q1+q2) ( — , — )", "+ l3·cos(q1+q2+q3)
+  ( — , — )" dimmed at the opening beat (pre-accumulation), footer «y كذلك بـ sin».
+  Stage: the BASE FRAME triad at joint ١ labelled x (red) / y (green); hint
+  «الحركة الأمامية FK سلسلة دوران / كل مفصل يدير الوصلات التي بعده / نجمع الحدود
+  واحدًا واحدًا حتى موضع الطرف».
+- ar-390 (plain): narration «الحركة الأمامية سلسلة دوران» 4/6 with the WORKED
+  accumulation in the pixels: «عند 38°و54°و−14° تتراكم الحدود في 0.33: x: ثم
+  0.33 − 0.01 = 0.32 ثم 0.32 + 0.05 = 0.37 م؛ وفي y: … 0.26 … 0.60 … 0.82» (bidi
+  orders the RTL fragments visually; logical text in the dump). HAND-CHECKED against
+  fk(l = .42/.34/.23) at (38°, 54°, −14°): x terms 0.331 → 0.331−0.012 = 0.319 →
+  0.319+0.048 = 0.367 ≈ 0.33 / 0.32 / 0.37 ✓; y terms 0.259 / +0.340 → 0.598 /
+  +0.225 → 0.823 ≈ 0.26 / 0.60 / 0.82 ✓. Every running sum true.
+- en-390-focus: "the term ledger — running sums (m)", same three rows "( — , — )"
+  dimmed, "y likewise, with sin"; base triad x/y labelled.
+- en-390 (plain): "FK is a chain of rotations" 4/6: "the final position is a sum of
+  three terms, because each joint turns everything after it: the direction of the
+  second link is the sum of two angles, not its own angle alone. Worked example: at
+  38°, 54° and −14° the" (cut at card edge; full text in dump).
+
+Verdict s4 — B3: ✓ the step EXISTS with exactly the ordered content: three transforms
+multiplying as ledger terms (the accumulated angles q1, q1+q2, q1+q2+q3 ARE "each joint
+turns every link after it"), running sums that update TERM BY TERM (0.33 → 0.32 → 0.37
+x; 0.26 → 0.60 → 0.82 y — all hand-verified), units م/(m), and the link-lighting beat
+rides the same step (the (—,—) → values transition; the law's timing block cited at the
+wrap). Frames caught the pre-lit beat in both langs; the lit state is the s4 loop the
+law drives.

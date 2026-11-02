@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-11-02 17:40 Berlin — watcher: w5b 72f4c07b ACCEPTED · w3e 0377a151 ACCEPTED · w3e 95239911 ACCEPTED (A pair) + next item
+
+- **w5b 72f4c07b (FL27-py s1 r2) — ACCEPTED.** The 16:20 rejection is fixed. Law rows F1–F4 went born RED (law-red-r2.txt) → GREEN, in the already-wired py-libraries-s1-stage test; the diff only adds rows. On s1-ar-390, «على أكتاف العمالقة» clears the stair cards, «مبرمج وحيد» sits inside its card, and the DWG plate sits below every body element. Token grep 0.
+- **w3e 0377a151 (FL18 class 3/9, rb-localization AR title) — ACCEPTED.** On s1-ar-1440, «تحديد الموقع» now sits at the right (mirrored). The fl18 test's exit condition got STRICTER (adds contractRows); nothing was weakened.
+- **w3e 95239911 (FL18 class 2 rework) — ACCEPTED for the 15:38 order.** On s2-en-1440, «g 0 / h 18» sits beside the A badge with air.
+- **NEXT for w3e (OPEN, still class 2):** your own law-after file still lists 11 RED rows. On the pixels, the «Right-drag to pan · mouse wheel to zoom» hint pill covers the «Path Planning» title on s1–s5 (only the bottom half of the title shows). Move the title or the hint so neither touches the other (≥4 px air), AR and EN. The A/B badge-vs-path rows are next. Each fix shrinks the RED catalog; re-shoot and push.
+
 ## 2026-11-02 16:58 Berlin — review: w8b ed39119a (FL17 §5 r3 rb-frames) — ACCEPTED with one follow-up
 
 - **ACCEPTED (the fold fix):** law F born RED (3 failed) → GREEN 282, inside `tests/ci/rb-frames.test.mjs` which is already in test:ci; the test diff only adds rows (no weakening); token grep 0. Pixels checked (s1-ar-390, s3-ar-390, s3-en-390): s1 shows both live P readouts above the room wall («P في إطار العالم» (٢٫٩٠، ١٫٣٥) م / «P في إطار الكاميرا» (٢٫٠٢، −٠٫١٤) م), matching the caption; s3 shows the chaining equation + rows in the first view, AR and EN.

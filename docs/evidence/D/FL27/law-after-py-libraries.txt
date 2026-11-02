@@ -45,3 +45,62 @@
 ✗ py-variables: §8 fields complete on every EN step (R1-R6) — got "s1:mis,s4:stage,s5:mis", want ""
 ✓ py-ss8-line27: python concepts enumerated (fail-closed floor)
 py-ss8-line27 (FINISH-LINE §3 line 27, python): 4 FAILURES — missing §8 fields per concept×step:
+
+
+============================================================
+FL27 ORDERS 09:17/10:30 -- law py-libraries-s1-stage (the s1
+phone stage must DRAW the narration: lone coder card + 3-card
+staircase + high shelf, the whole body inside the bounded frame)
+-- GREEN run, appended 2026-11-02 09:58 UTC at dev tip 04d2295c + fix staged:
+
+  $ bun tests/ci/py-libraries-s1-stage.test.mjs
+  15/15 rows PASS, exit 0 (full output below).
+
+PROBE R2 DISCLOSURE (the born-RED law's own fix, same intent):
+the born STAIR_CARDS probe captured [^\]] between the array
+opener and the FIRST close bracket, so a correct
+[[x,y],[x,y],[x,y]] authoring yielded 0 pairs and the row was
+unsatisfiable -- it could never go green on any source. Fixed
+before first GREEN to a lazy capture of the full array
+(=\s*\[([\s\S]*?)\]\s*;): verified the born probe found 0
+pairs on the real 3-card array while the r2 probe finds all 3
+with strictly decreasing y. Law not yet wired into test:ci;
+wiring stays gated on the full run being green.
+
+THE FIX (w7c pattern, py-variables FL52 precedent): s1 re-authored
+at 390x230 in the new py-libraries-scene-mobile-steps.tsx
+(PyLibrariesMobileStepsScene); the 680 composition routes
+step === 0 to it and its old STAIR/StepShoulders block is deleted
+-- the 680 canvas never draws s1 again. Geometry: hint <= 3 lines
+(y 18..54), high shelf y 64..90 + shouldersTag y 110, lone coder
+card y 138..190 (CoderGlyph + loneCard), STAIR_CARDS exactly 3
+ascending [[150,166],[218,140],[286,112]], route Dot climbing to
+the shelf (332,77), landed Check (364,77) + reachCap chip
+(140,84). Every Lbl size / Chip fontSize 16 u; coords inside
+0..390 x 0..230; labels by reference; steps 2-5 stay on the 680
+composition for their own compact redraws.
+
+------------------------------------------------------------
+$ bun tests/ci/py-libraries-s1-stage.test.mjs   (exit 0)
+  PASS the mobile composition file exists
+  PASS the compact steps file exists (the 390x230 s1 redraw)
+  PASS the mobile composition imports the compact steps file
+  PASS step 0 renders the compact steps scene (the old 680 canvas does not draw s1)
+  PASS the compact steps scene renders the 390x230 Scene (the bounded-frame fit)
+  PASS the s1 stage draws the LONE CODER card (CoderGlyph + loneCard label)
+  PASS the s1 stage draws the 3-CARD STAIRCASE (3 cards authored)
+  PASS the staircase ascends toward the high shelf (strictly decreasing y)
+  PASS the staircase .map actually draws the cards (no orphan data)
+  PASS the s1 stage draws the HIGH SHELF verdict (reachCap chip + Check + route Dot + shouldersTag)
+  PASS all 8 literal x coordinates inside 0..390
+  PASS all 8 literal y coordinates inside 0..230 (the whole body fits the frame)
+  PASS every authored Lbl size >= 16 u (min 16)
+  PASS every authored chip fontSize >= 16 u (min 16)
+  PASS the steps file carries no inline bilingual catalog and no Arabic literals
+  exit code 0
+
+Companion runs on the same working tree:
+  bun tests/ci/py-libraries-scene-phone.test.mjs  exit 0
+  bun tests/ci/a11y-scene-keyboard.test.mjs       exit 0
+  bun tests/ci/py-ss8-line27.test.mjs             exit 0
+============================================================

@@ -16,7 +16,8 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Check, Aura } from "../shared";
 import type { PyLibrariesLabels } from "./py-libraries-labels";
-import { Dot, DrawPath, Stamp, CoderGlyph, StarGlyph, clamp01, routeAt } from "./py-libraries-kit";
+import { Dot, DrawPath, Stamp, StarGlyph } from "./py-libraries-kit";
+import { PyLibrariesMobileStepsScene } from "./py-libraries-scene-mobile-steps";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
 const ACC = "var(--mod-python)";
@@ -91,57 +92,16 @@ function VarsRow({ y, title }: { y: number; title: string }) {
 export function PyLibrariesMobileScene({ step, stepT = 0, labels: L }: {
   step: number; stepT: number; labels: PyLibrariesLabels;
 }) {
-  return (
+  /* FL27: s1 rides the compact 390x230 bounded-fit redraw — the old
+     680 canvas never draws the shoulders step again (the s1-stage law). */
+  return step === 0 ? <PyLibrariesMobileStepsScene labels={L} stepT={stepT} /> : (
     <Scene title={L.title} dwg="DWG PY-15 · LIBRARIES" accentVar={ACC} w={390} h={680}>
       <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
-      {step === 0 ? <StepShoulders labels={L} stepT={stepT} /> : null}
       {step === 1 ? <StepStdlib labels={L} /> : null}
       {step === 2 ? <StepPip labels={L} /> : null}
       {step === 3 ? <StepGiants labels={L} /> : null}
       {step === 4 ? <StepCommunity labels={L} /> : null}
     </Scene>
-  );
-}
-
-/* ---------- step 1: shoulders — the staircase up (stepT-driven) ---------- */
-
-/* the climber's route: coder shoulders → card tops → the high shelf */
-const STAIR: Array<[number, number]> = [[92, 386], [125, 336], [213, 282], [301, 228], [313, 174]];
-
-function StepShoulders({ labels: L, stepT }: { labels: PyLibrariesLabels; stepT: number }) {
-  const u = clamp01(stepT);
-  const [dx, dy] = routeAt(STAIR, u);
-  const landed = u >= 0.97;
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s1Hint} />
-      <Lbl x={374} y={214} size={16} weight={700} anchor="end" fill={ACC}>{L.shouldersTag}</Lbl>
-      {/* the lone coder at the bottom */}
-      <rect x={24} y={384} width={136} height={52} rx={11} fill="var(--card)" stroke={INK3} strokeWidth={1.6} />
-      <g transform="translate(92 402)"><CoderGlyph /></g>
-      <Lbl x={92} y={426} size={16} fill={INK2}>{L.loneCard}</Lbl>
-      {/* the staircase of shoulder-cards draws itself upward */}
-      {[[66, 336], [154, 282], [242, 228]].map(([x, y], i) => (
-        <g key={i}>
-          <motion.rect x={x} y={y} width={118} height={40} rx={9} fill="var(--card)" stroke={INK3} strokeWidth={1.6}
-            initial={{ pathLength: 0, fillOpacity: 0 }} animate={{ pathLength: 1, fillOpacity: 1 }}
-            transition={{ delay: 0.3 + i * 0.25, duration: 0.55, ease: "linear" }} />
-          <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 + i * 0.25, duration: 0.3 }}>
-            <rect x={x + 14} y={y + 12} width={56} height={4.5} rx={2.25} fill={INK3} opacity={0.4} />
-            <rect x={x + 14} y={y + 23} width={84} height={4.5} rx={2.25} fill={INK3} opacity={0.4} />
-          </motion.g>
-        </g>
-      ))}
-      {/* the high shelf (destination), the climber dot, the landing verdict */}
-      {landed ? <Aura x={313} y={172} r={34} color={ACC} pulse={false} /> : null}
-      <rect x={252} y={150} width={122} height={42} rx={9} fill="var(--panel)" stroke={ACC} strokeWidth={1.8} />
-      <g transform={`translate(${dx} ${dy})`}><Dot /></g>
-      {landed ? <Check x={352} y={171} size={16} color={GREEN} /> : null}
-      <g opacity={landed ? 1 : 0}><Chip x={195} y={130} label={L.reachCap} color={ACC} fontSize={16} h={26} /></g>
-      <MCard>
-        {wrapLines(L.zeroCap).slice(0, 4).map((ln, i) => <Lbl key={i} x={195} y={492 + i * 34} size={16} fill={INK2}>{ln}</Lbl>)}
-      </MCard>
-    </motion.g>
   );
 }
 

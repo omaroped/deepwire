@@ -77,7 +77,11 @@ if (existsSync(mobPath) && existsSync(stepsPath)) {
   ok("the s1 stage draws the LONE CODER card (CoderGlyph + loneCard label)",
     body.includes("CoderGlyph") && body.includes("L.loneCard"));
   {
-    const m = body.match(/STAIR_CARDS[^=]*=\s*\[([^\]]*)\]/s);
+    /* probe r2 (FL27 GREEN-time fix, disclosed): the born probe captured
+       [^\]* between the opener and the FIRST close bracket, so a correct
+       [[x,y],[x,y],[x,y]] array yielded 0 pairs and the row could never
+       go green — lazy capture to the closing ]; instead, same intent. */
+    const m = body.match(/STAIR_CARDS[^=]*=\s*\[([\s\S]*?)\]\s*;/s);
     const pairs = m ? [...m[1].matchAll(/\[\s*(\d+)\s*,\s*(\d+)\s*\]/g)].map((p) => [Number(p[1]), Number(p[2])]) : [];
     ok(`the s1 stage draws the 3-CARD STAIRCASE (${pairs.length} cards authored)`, pairs.length === 3);
     ok("the staircase ascends toward the high shelf (strictly decreasing y)",

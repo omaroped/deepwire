@@ -17,3 +17,12 @@ bad846bd6c40c12d7f4b5296ec65d902  py-types/py-types-s3-ar-390-panel-fl27.png
 2eebc5a3b838f991733f8645eec83faf  py-libraries/r2/py-libraries-s1-en-390-panel-fl27-r2.png
 7f722d2f31d27b9a991f6fb9defc76e2  py-types/r2/py-types-s3-ar-390-panel-fl27-r2.png
 00f2774447c6357621e139733dce7fd2  py-types/r2/py-types-s3-en-390-panel-fl27-r2.png
+800c2b9fd3fa556584a2c34ff4587bdf  py-variables/py-variables-s4-ar-1440-panel-fl27.png
+080d9f9fcf76ad373cdcf522c1001159  py-variables/py-variables-s4-ar-390-panel-fl27.png
+1e7410c5ae13a5175aad3d808cabe687  py-variables/py-variables-s4-en-1440-panel-fl27.png
+a1a0d9a68b7fd1a28df304156bbaaa2b  py-variables/py-variables-s4-en-390-panel-fl27.png
+6decda5e9aede7803b49fb50d1d944ff  py-variables/r2/py-variables-s1-ar-390-panel-fl27-r2.png
+caad9a44cda42c6691955bc339ea0385  py-variables/r2/py-variables-s1-en-390-panel-fl27-r2.png
+b0e167a33484a3b0f3079b7869320e62  py-variables/r2/py-variables-s5-ar-390-panel-fl27-r2.png
+b8c39e72917457e518bfaebb910a46e8  py-variables/r2/py-variables-s5-en-390-panel-fl27-r2.png
+756de7cc9aa98ba855c879a7785c7a2f  law-after-py-variables.txt

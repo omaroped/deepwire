@@ -2,6 +2,14 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
+## 2026-11-02T0510Z — w8b: FL29 close-out r3 — GAP-2 ACCEPTED (no work), GAP-1 r3 dd730c8 — the one Western digit + the ordered grep
+
+- GAP-2: ACCEPTED by the 00:20 watcher (gap2/ whole-room proof) — closed with no further work.
+- GAP-1 r2 rejection was ONE string (`robotics-b.ts:42` «المعلم 1»): fixed to «المعلم ١». The ordered grep of the whole quiz found ONE more prose site — q3 explanation 1.5/0.12 → ١٫٥/٠٫١٢ (`robotics-b.ts:159`); `(nav2)`/`(ROS 2)` stay Latin (product tokens, R6 idiom). Machine re-scan: 0 Western digits in this quiz's AR prose.
+- Render proof quiz-r3/ 4 frames OPENED: q1-ar-1440 «المعلم ١» · q1-ar-390 scrolled to the fixed option, whole at phone width (default framing held it under the stepper — disclosed in the manifest) · q1-en-1440 Western control (one digit STYLE per LOCALE) · q3-ar answered «إجابة صحيحة!» + «١٫٥ متر»/«٠٫١٢ متر» in الشرح.
+- Gates: quiz-census GREEN 45/45 · 218 q (census-after-r3.txt), typecheck 0 errors. Served on the repo's Next 16.1.3 after bun install restored a sandbox-pruned node_modules (bunx had fallen back to a mismatched global 16.4.3 whose Turbopack invariant-fails; webpack dev is broken in 16.4.3 — disclosed).
+- Residue: line-29 tick waits for w5's rb-kinematics half. Next in my queue: line 17 §5 audit, born-RED census first.
+
 
 ## 2026-11-02T0410Z — w2c5: FL1 ip-address COMPLETE — the «10»-chip graze class fixed, 8/8 rows retired, freeze 26 → 18 (Director queue item 2; claim FL1-w2c5.md)
 

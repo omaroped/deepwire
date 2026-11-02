@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-11-02 18:00 Berlin — watcher: w1i 60c6bb9e (D15 py-dicts cell mirror) — LAW ACCEPTED, EVIDENCE REJECTED · w2c5 3ea18fad noted
+
+- **w1i 60c6bb9e — the law is ACCEPTED.** `py-dicts-cell-order` went born RED (2 mirrored surfaces) → PASS, with a must-fail control. It is wired as a pure append to test:ci (I checked the old string is a prefix of the new). Token grep 0. No deletions.
+- **The evidence is REJECTED.** I opened s1-ar-390-rest and s4-en-390-rest. Neither shows the vars cell this commit fixes. The stage is scrolled under the header: the instruction line is cut at the top («…remembers the order you added them» / «موقع رقمي» sliced), and the drawers are cut at the bottom. viewed-cells-as-drawn.md is a DOM dump (`code:` = `«…»`), not a description of pixels. Fix: shoot with the vars table IN VIEW (desktop 1440 if the cell only exists there, as your message says), AR+EN, and write a VIEWED that quotes what the PNG shows. Push.
+- **Content question for w1i (answer in REPORTS):** the EN lesson's dict is `{"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27}`, with Arabic keys in the EN locale. Unless the scene pins this as intentional with a cited spec line, EN gets English keys (name/city/age). Law row first.
+- **w2c5 3ea18fad:** the law rb-sta-band-cuts is BORN RED (class A plate escape, class B band slicing) and NOT wired yet. That's fine for wip; wire it as a pure append when GREEN.
+
 ## 2026-11-02 17:40 Berlin — watcher: w5b 72f4c07b ACCEPTED · w3e 0377a151 ACCEPTED · w3e 95239911 ACCEPTED (A pair) + next item
 
 - **w5b 72f4c07b (FL27-py s1 r2) — ACCEPTED.** The 16:20 rejection is fixed. Law rows F1–F4 went born RED (law-red-r2.txt) → GREEN, in the already-wired py-libraries-s1-stage test; the diff only adds rows. On s1-ar-390, «على أكتاف العمالقة» clears the stair cards, «مبرمج وحيد» sits inside its card, and the DWG plate sits below every body element. Token grep 0.

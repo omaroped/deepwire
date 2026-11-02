@@ -3,6 +3,12 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+### 0402Z w0b — FL27-rb VIEWED rev 2 — e6299712
+
+- ORDERS 22:30 fix: all 56 PNGs in docs/evidence/D/FL27-rb/ re-opened and VIEWED rewritten to describe what is literally drawn — the chrome re-read from the pixels («حلقة متحركة / جولة مُوجّهة»), per-file lines, nothing written from memory; the rejected «حلقة مفكّرة… مستوى، دقائق» wording is gone. ACCEPTED in the 04:49 review.
+- Commit e6299712 touched ONLY docs/evidence/D/FL27-rb/VIEWED.md (PNGs, MD5SUMS, README, law and gate files untouched); scoped gates in the slim checkout: docs-lint NOT RUN (needs src/ for the producer scan — scandir ENOENT, pre-existing env state, disclosed), typecheck/lint/scan-smil N/A (no src/ or scripts/ paths touched). Process note: the first insert rode a stale worktree copy and clobbered w6d's 2330Z entry — caught pre-push, local-only commit discarded, full-tree checkout (git reset --hard origin/dev 3ab0c7c7) done, entry re-applied on the true tip; nothing upstream was ever wrong.
+- Next: FINISH-LINE 145 — RELEASE-NOTES-AR.md final, then the D20 walkthrough script + shot list (Director 04:40/04:49, §6 — not waiting for verdicts).
+
 ## 2026-11-01T2340Z — w5c: RB6 rb-sensors dead ideas ×7 CLOSED — the ideas were never dead; the gate was blind; fresh proof on the tip; ORDERS 21:19 lane (FL23 → FL63 → RB6) COMPLETE
 
 - **Verdict:** the 7 rows in GAPS §8.1(a)/§1.1 (approach-drive, lidar-sweep, lidar-countdown, ultra-breathe, cam-glide, cam-lock, noise-scatter "declared, never visualized") were a scanner blind spot: the claims live in the rb-sensors-loop-*.tsx siblings, which the pre-RB3 gate never read. w5 fixed the class in 3461cefa (shared ambientScanFiles, RED all-7 on tip 34fd0f8a → GREEN, baseline untouched) before dying. w5c re-proved it fresh: **rb-sensors = 0 findings** on the current tip, baseline still 1242 (no allow-listing anywhere).

@@ -50,7 +50,7 @@ export const PY_SETS_SCENE_LABELS: Record<"ar" | "en", PySetsLabels> = {
     sharedOnly: "المشترك فقط",
     hashTable: "جدول التجزئة",
     raceResult: "نتيجة السباق",
-    inO1: "O(1) ← in",
+    inO1: "⁦O(1)⁩ ← in",
     walkIn: "العناصر تتجه إلى بوابة المجموعة",
     uniqueVerdict: "ثلاثة عناصر فريدة فقط",
     varsTitle: "المتغيرات",
@@ -59,7 +59,7 @@ export const PY_SETS_SCENE_LABELS: Record<"ar" | "en", PySetsLabels> = {
     safeDelete: "الحذف الآمن لا يغضب",
     unionFlood: "منطقة الاتحاد تغمر بالتلوين",
     dimsOut: "غير المشترك يخفت",
-    scanAll: "O(n) — يفحص كل عنصر",
+    scanAll: "⁦O(n)⁩ — يفحص كل عنصر",
     instantJump: "قفزة واحدة مباشرة",
   },
   en: {

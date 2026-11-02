@@ -35,7 +35,7 @@ export const TCP_UDP_SCENE_LABELS: Record<"ar" | "en", TcpUdpLabels> = {
     server: "الخادم",
     established: "الاتصال ESTABLISHED ✓",
     timeoutSilence: "… صمت … لا إعادة إرسال قبل انتهاء المهلة",
-    timeoutHint: "المهلة (Timeout) هي ثمن الموثوقية: انتظار قبل التكرار",
+    timeoutHint: "المهلة هي ثمن الموثوقية: انتظار قبل التكرار",
     lostNoRetry: "ضاعت — ولا إعادة إرسال",
     udpHint: "UDP يرسل باستمرار دون انتظار إشعارات الاستلام (ACK)",
     useCaseHint: "القاعدة: الكمال يختار TCP، والآنية تختار UDP",

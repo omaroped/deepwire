@@ -57,7 +57,7 @@ export const PORTS_SCENE_LABELS: Record<"ar" | "en", PortsLabels> = {
     memorized: "أرقام ثابتة يحفظها كل مهندس شبكات عن ظهر قلب",
     client: "العميل",
     server: "الخادم",
-    socket: "المقبس (Socket)",
+    socket: "المقبس",
     socketHint: "زوج IP + منفذ لكل طرف من المحادثة",
     socketFormula: "المقبس = IP + منفذ",
     sourceDest: "هذان هما عنوانا الرسالة الحقيقيان.",

@@ -1,0 +1,9 @@
+✓ selftest: a parenthetical English gloss is a violation («المُشفِّر (Encoder)»)
+✓ selftest: an untranslatable acronym passes
+✓ selftest: an isolated code expression is one token and passes
+✓ selftest: a MAC string is one token and passes
+✓ selftest: Arabic prose with no Latin passes clean
+✓ selftest: a parenthetical English gloss in a stage label is a violation («المقبس (Socket)»)
+✓ selftest: the frozen whitelist floor holds (may only grow)
+✓ selftest: the on-stage labels corpus is fully mounted (45 trees)
+ar-latin-census: 226 AR narrations + 1249 AR on-stage label strings across every concept, 0 Latin words outside the 660-token whitelist (code ∪ units ∪ glossary acronyms) — PASS

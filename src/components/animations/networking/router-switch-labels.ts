@@ -52,7 +52,7 @@ export const ROUTER_SWITCH_SCENE_LABELS: Record<"ar" | "en", RouterSwitchLabels>
     directBlocked: "لا طريق مباشر",
     gatewayChip: "البوابة الافتراضية",
     routingTable: "جدول التوجيه",
-    routeRow1: "LAN ← 192.168.1.0/24",
+    routeRow1: "⁦LAN ← 192.168.1.0/24⁩",
     routeRow2: "WAN ← 0.0.0.0/0",
     nextHop: "الخطوة التالية",
     teamHint: "المبدِّل يُبلِّغ داخل الحي — والموجِّه يفتح الباب نحو العالم",

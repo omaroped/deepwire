@@ -55,7 +55,7 @@ export const DHCP_SCENE_LABELS: Record<"ar" | "en", DhcpLabels> = {
     srcField: "المصدر",
     dstField: "الوجهة",
     offerHint: "من عمق الشبكة يجيء العرض — باقة كاملة سطرًا سطرًا",
-    offerBundle: "باقة العرض (Offer)",
+    offerBundle: "باقة العرض",
     bundleAddress: "العنوان: \u2066192.168.1.50\u2069",
     bundleMask: "القناع: \u2066255.255.255.0\u2069",
     bundleGateway: "البوابة: \u2066192.168.1.1\u2069",

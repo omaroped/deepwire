@@ -61,7 +61,7 @@ export const MAC_ADDRESS_SCENE_LABELS: Record<"ar" | "en", MacLabels> = {
     ouiLabel: "OUI · معرِّف المنظمة",
     serialLabel: "رقم البطاقة الفريد",
     ouiChip: "Google ← 3C:5A:B4",
-    serialChip: "9F:1E:02 ← رقم تسلسلي",
+    serialChip: "⁦9F:1E:02⁩ ← رقم تسلسلي",
     makerNoteTitle: "نصف ونصف",
     makerNoteLines: [
       "النصف الأول يمنحه IEEE للشركة المصنعة،",

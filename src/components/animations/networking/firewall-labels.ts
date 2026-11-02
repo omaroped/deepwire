@@ -48,8 +48,8 @@ export const FIREWALL_SCENE_LABELS: Record<"ar" | "en", FirewallLabels> = {
     firewall: "جدار الحماية",
     singleGate: "بوابة واحدة",
     rulesHint: "القواعد تُفحص بالترتيب — وأول تطابق يحسم",
-    ruleDeny23: "1 · DENY port 23",
-    ruleAllow443: "2 · ALLOW port 443",
+    ruleDeny23: "⁦1 · DENY port 23⁩",
+    ruleAllow443: "⁦2 · ALLOW port 443⁩",
     /* D16 (ORDERS 02:16): the third row was a bare «…» — a rules table
        must show REAL policy. The default-deny tail is the real-world
        semantics (the iptables default policy): first match wins, and
@@ -67,7 +67,7 @@ export const FIREWALL_SCENE_LABELS: Record<"ar" | "en", FirewallLabels> = {
     judgedAlone: "كل حزمة تُحكم عليها وحدها",
     statefulHint: "جدول الاتصالات يتذكّر — فالرد المطابق يعبر فورًا",
     connTable: "جدول الاتصالات",
-    connRow: "93.184.216.34 ← :443 · conn 1",
+    connRow: "⁦93.184.216.34 ← :443 · conn 1⁩",
     connMatched: "الرقم طابق الدفتر",
     fakeReply: "رد مزعوم",
     stoppedAtThreshold: "أُوقفت عند العتبة",

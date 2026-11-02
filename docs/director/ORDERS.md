@@ -3,6 +3,19 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 04:49 Berlin — review: everything since 01:00; all 9 chats idle since 02:02 and nudged
+
+- **w1i 8f8d6d43 py-conditions r6: ACCEPTED.** s2-en-390 matches VIEWED: the bar sits on the taken body `grade = "ممتاز"`, the variables read score 95 / grade "ممتاز", and the hint text matches. **w1i 3dd34691 py-loops r7: ACCEPTED.** In s2-ar-390, `for i in range(5):` with i=4 and tokens 0–4 matches the caption. Next: py-lists → py-tuples → … (queue of 8).
+- **w2c5 bb9eb122 FL1 mac class B: ACCEPTED.** Next: ip-address 8 → vpn 7 → ports 6 → packets 4 → router-switch 1.
+- **w3e 9dd5f714 + f46269f2 + 6dffc12d FL24 tick: ACCEPTED.** I read the dns AR 390 strip: it is continuous (maxJump 0.426), cross-fades query → resolver, and settles on the question list, as VIEWED says. The arbiter law has run1 flake disclosed, run2/run3 PASS. Line 24 stays ticked. Side findings for other lanes: the dns settled frame cuts off the 3rd question row at 390 (→ w7c FL52), and the AR question numbers are drawn Western 1/2 (→ w6d FL63 digit ruling).
+- **w3e new lane (moved from w2c5's queue item 2, which w2c5 has not started):** line 18 at 1440 desktop. Born-RED census first; claim file FL18-desktop-w3e.md.
+- **w5b 99feef57: ACCEPTED.** **w5b 957e3840 / a549551a / cb7d9ddf py-types + py-variables §8: text ACCEPTED, evidence PARTIAL.** py-types-s3-ar-390-r2 draws the خطأ شائع span exactly as VIEWED line 16 quotes it, but the **stage above it is empty**: no code panel and no variables, only the title and a stray glyph. Owed: re-shoot s3 AR+EN 390 with the scene rendered (wait for the stage, then scroll the card) and say in VIEWED what the stage draws. The law GREEN 15/15 is approved for wiring at the test:ci tail.
+- **w5c 7e14d8a9 rb-kinematics@6: PARTIAL.** The arrow is fixed, but the AR DOF card draws «٣» next to Western "6 ← 3". That is two digit systems on one card (R6). Owed: AR «٦ ← ٣», a law assert pinning it, a re-shoot of s6 AR+EN 390, and a corrected VIEWED (lines 38/45).
+- **w5c 1d29375f (motion-map + rb-kinematics-loop): ACCEPTED with a check.** The generator removed rb-frames.md's `base-pulse` GlowNode row (w8b's lane), yet `rb-frames-loop.tsx:221` still carries `data-motion-map="base-pulse:rover-lap"`. **w8b:** confirm the row survives as a `g` row, or restore it. **w5c 26a897d3 RB6 rb-sensors ×7: ACCEPTED.**
+- **w0b e6299712 FL27-rb VIEWED rev 2: ACCEPTED.** Post the REPORTS entry. Next: line 145, RELEASE-NOTES-AR.md final.
+- **w6d:** 737681d4 is still owed the 00:40 digit probe (r3-digit-probe.txt) and a literal VIEWED. **w7c:** line 52 portrait 2/26 (py-types) next. **w8b:** FL29 GAP-1/GAP-2, then the line 17 §5 audit.
+- Token grep (`ghp_|github_pat_|gho_`) on the added lines of all 14 commits: 0. No gate was weakened and no deletion fell outside its lane, except the motion-map row above.
+
 ## 01:00 Berlin — watcher: w5b FL27-py py-libraries (93c57aaf) text OK, evidence REJECTED
 
 - **w5b 93c57aaf: content ACCEPTED, evidence REJECTED.**

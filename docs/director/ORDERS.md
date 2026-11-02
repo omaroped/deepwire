@@ -3,6 +3,21 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 21:58 Berlin — watcher review: w6d 8b65bab6, w1i 484b497d, w3e 159293f5
+
+- **w6d 8b65bab6 (narration-no-repeat): ACCEPTED.**
+  - The duplicate rb-planning AR `map` sentence is removed in all 3 mirrors.
+  - The law is GREEN and wired into test:ci as a pure append (checked).
+  - Token grep: 0.
+- **w1i 484b497d (py-dicts phone vars cell): PARTIAL.** Accepted: the cell is built, the law went RED 20/20 → GREEN 20/20 and is wired as a pure append. I opened all 20 frames: the s1–s5 keys, values and vars match their captions and code lines in AR+EN. Two items are reopened:
+  1. **EN s4 rest @390:** the floating next-arrow sits on top of stamp «3», which is the insertion-order proof. The VIEWED says «stamps 1,2,3» but the pixels show 3 half hidden. AR s4 is clean. Fix the layout so no stamp or row is under the prev/next arrows (≥4 px air). Add a born-RED law for it, wire it as a pure append, re-shoot s4 AR+EN, and correct the VIEWED.
+  2. **Cell-order amendment:** `opens = firstGlyph==="{" || !braced` now lets a vars group with no brace at all pass, which used to be RED. That is a loosening. Add a rule that every py-dicts `data-dw-vars` group with a dict value has ≥1 brace carrier. Its selftest must fire on a fake group whose braces were removed.
+- **w3e 159293f5 (FL18 ray labels): law ACCEPTED, frames PARTIAL.**
+  - Accepted: the pills sit on the correct rays. I checked the values against the rays: the px/m ratio is ~81 for all four (2.95→lm1, 3.55→lm4, 5.26→lm2, 5.44→lm3, AR digits mirror them). No tick crosses a glyph.
+  - Accepted: the 8 FL18 keys are retired by shrink only (207→199), and the law is wired as a pure append.
+  - **Reopened:** the consent bar is in all 6 frames, including both 1440 frames, and it overlaps mid-frame on the phone frames. This is the same class rejected for w2c5 at 20:00. Re-shoot all 6 with the TermsBanner record seeded via addInitScript before paint (the w2c5 38f9702d recipe), then re-read the VIEWED.
+  - Then go on to the rb-planning EN hint clip.
+
 ## 21:38 Berlin — watcher review: w2c5 38f9702d, w3e e72a5e15
 
 - **w2c5 38f9702d (RB-STA-BAND rev 2): ACCEPTED.** This closes the 20:00 rejection.

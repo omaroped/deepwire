@@ -231,3 +231,99 @@ BOTH phone widths; the tree animation below the fold is the disclosed
 d18 scroll pattern (same class the Director accepted for rb-ik r2's
 non-critical steps). Next-worst after this: rb-slam / rb-planning / the
 D13 six (D-queue OPEN), worst-first by the same probe.
+
+---
+
+## r4 — the equation's third factor (Director ORDERS 16:58), walked 2026-11-02 ~16:2x–17:0xZ, tip 19e11eb+this slice
+
+rb-frames r3 (ed39119a) ACCEPTED; one follow-up ordered before rb-slam: the
+s3 equation has THREE factors (T_world_base · T_base_camera · T_camera_ball)
+but the worked rows showed two factors + the product — **T_camera_ball had no
+row** — and the equation was broken at a middle dot, leaving «T_world_base ·»
+alone on line 1. Ordered: add the row with its real value from the scene code,
+break the equation AT «=», law row born RED (rows = factors + 1) → GREEN,
+re-shoot s3 ×4, literal VIEWED, push.
+
+**Law row born RED (group F4, tests/ci/rb-frames.test.mjs, run at bun):**
+`283 assertions, 1 FAILED` — F4 asserts the tree step renders ONE worked row
+per chain hop in tree order (factors + product = 3 + 1 = 4) AND that the
+two-line equation breaks at «=» (the full factor chain + «=» on line 1, the
+product alone on line 2). Got 3 rows [T_world_base, T_base_camera,
+T_world_ball], eq break at «=»: false. Raw log: law-rb-frames-rows-red.txt.
+F2's message text de-quantified ("the worked rows"); its assertion unchanged.
+
+**Fix (mobile-only — the worked rows are MStepTree panel content; the desktop
+StepTree renders the tree only and StepTransform's equation is one unbroken
+line, nothing to break there):**
+- rb-frames-mobile-panels.tsx MStepTree: the equation now splits
+  `L.chainEq.split(" = ")` — line 1 «T_world_base · T_base_camera ·
+  T_camera_ball =» (y 82), line 2 «T_world_ball» (y 104). The FOUR worked
+  rows in tree order at y 128/154/180/206 (26 u lanes): T_world_base,
+  T_base_camera, **T_camera_ball (VIOLET — the camera-frame read, the same
+  colour the pInCam rows wear)**, T_world_ball (CYAN, the product). The new
+  row's value is the LIVE chain prop: `camBall={chain.cameraBall}` passed
+  from rb-frames-scene.tsx — chainFrom's cameraBall is expressIn of P_WORLD
+  in the FULL-precision composed worldCam, published q2; its translation IS
+  the pInCam read (the poses module's own words). Rows block bottom ≈210 u,
+  clear of the tree's world pill (top 226 u); fold law F2 still measures
+  maxY 206 ≤ 255. chainEq carries no Arabic, so Lbl's textDir keeps the
+  line LTR in BOTH locales — the trailing «=» stays at the line's right
+  edge on the AR pixels too (verified below).
+- Comment blocks updated (the step header now says rows = factors + 1,
+  ORDERS 16:58; the lane comment's bound 196 → 206 u).
+
+**The real value, cross-checked TRUE from the scene code:** at the tree step
+the chain is parked at B (2.45, 0.85) m, PAN_REST 12° → composed camera
+(2.60, 0.99) m (the narration's own numbers), and T_camera_ball's
+translation = expressIn(P_WORLD in worldCam) = **(0.42, 0.21) m** — exactly
+the reading the s3 narration quotes ("the ball reads (0.42, 0.21) m in the
+camera's own axes") and the same rest value the s1 violet row settles at.
+Hand-composed closure re-verified: (2.45, 0.85, 12.33°)·(0.18, 0.10, 12°)·
+(0.42, 0.21, −24.33°) → (2.90, 1.35) = P_WORLD ✓ (the chain closes ON the
+ball; group A's fold law covers it in CI).
+
+**The pixels (4 new PNGs overwriting the s3 set in spec-rb-frames/, 390×844
++ 360×844 DPR2, deep-linked ?step=3, terms seeded; every frame opened):**
+- rb-frames-s3-en-390.png — equation «T_world_base · T_base_camera ·
+  T_camera_ball =» / «T_world_ball» (two centered amber lines), then FOUR
+  rows: "T_world_base (2.45, 0.85) m" (the drive parked at B), "T_base_camera
+  (0.18, 0.10) m", "T_camera_ball (0.42, 0.21) m" (violet), "T_world_ball
+  (2.90, 1.35) m" (cyan); the amber «world» pill tops into the cut below.
+  Nothing clips at 390.
+- rb-frames-s3-ar-390.png — same break at «=» (Latin tokens LTR, «=» at the
+  line's right edge), rows with Arabic-Indic digits + ٫ and the م unit:
+  «(٢٫٤٥، ٠٫٨٥) م» / «(٠٫١٨، ٠٫١٠) م» / «(٠٫٤٢، ٠٫٢١) م» violet /
+  «(٢٫٩٠، ١٫٣٥) م» cyan, «العالم» pill below.
+- rb-frames-s3-{en,ar}-360.png — the same equation + four rows, and the
+  fold rising to ≈302 u puts the FULL world pill + the «R · t» chip on the
+  first view (the tree's body in the disclosed scroll region).
+
+**Gates on this slice:** tsc EXIT 0; rb-kit / rb-kit-only / rb-d13 /
+rb-loop-shell / rb-ik-plots / rb-ik-loop EXIT 0; rb-frames `283 assertions
+green` (law-rb-frames-rows-green.txt); rb-label-crossing (rebuild after the
+src touch) + d18-phone + d18-fit: rb-label-crossing EXIT 0 (static ratchet; browser phase env-skipped,
+standing precedent — the standalone was rebuilt over this slice) and
+d18-fit EXIT 0. d18-phone CRASHED in its own browser plumbing: the
+machine caches chromium_headless_shell-1200 while the playwright
+driver wants 1234, the law logs «browser phase skipped, environment
+not code», then its skip path dereferences the null browser (pre-
+existing script bug, line 202) — environmental, NOT this slice (the
+static + standalone-server phases passed; d18-phone was not in the
+r2/r3 gate lists either; disclosed, not fixed — the law script is
+not mine to edit in this lane).. bunx eslint NOT run — it
+crashed in a node dep (string.prototype.repeat) on this machine in r2;
+environmental, standing disclosure.
+
+**Shoot disclosure (OOM precedent, as in r2/r3):** the four frames were
+shot as FOUR single-frame shooter runs (DW_LANGS × DW_WIDTH chunks) — the
+OOM reaper killed full runs in earlier rounds. The shooter rewrites
+MD5SUMS.txt per run, so it was regenerated over the full 8-PNG set after
+the chunking; the four s1 hashes are byte-identical to r3's (s1 untouched
+by this slice), the four s3 hashes are new.
+
+**Verdict:** the s3 equation now shows all THREE factors and breaks at
+«=»; the worked rows = factors + 1 (4 rows) with T_camera_ball's real
+scene value (0.42, 0.21) m live from chain.cameraBall; law F4 born RED →
+GREEN; s3 re-shot ×4 at both phone widths. rb-frames stays GREEN on the
+pixels. Next in my census scope: rb-slam (Director's named next), worst-
+first by the same probe.

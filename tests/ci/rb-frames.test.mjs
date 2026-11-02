@@ -1012,7 +1012,7 @@ const foldF1 = foldOf("MStepFrames", "s1HintShort");
 const foldF2 = foldOf("MStepTree", "s3HintShort");
 law(`F1 s1 (frames step): the two live P readouts + footer authored on the FIRST view (max y ${foldF1.maxY} ≤ ${FOLD_U}, no below-fold Panel=${foldF1.panel}, short hint=${foldF1.hint}) — born RED: Panel rows y 492/540, probe vis=false`,
   !foldF1.panel && foldF1.maxY > 0 && foldF1.maxY <= FOLD_U && foldF1.hint);
-law(`F2 s3 (tree step): the chaining equation + three worked rows authored on the FIRST view (max y ${foldF2.maxY} ≤ ${FOLD_U}, no below-fold Panel=${foldF2.panel}, short hint=${foldF2.hint}) — born RED: equation y 466/486, rows 508/540/572`,
+law(`F2 s3 (tree step): the chaining equation + the worked rows authored on the FIRST view (max y ${foldF2.maxY} ≤ ${FOLD_U}, no below-fold Panel=${foldF2.panel}, short hint=${foldF2.hint}) — born RED: equation y 466/486, rows 508/540/572`,
   !foldF2.panel && foldF2.maxY > 0 && foldF2.maxY <= FOLD_U && foldF2.hint);
 const shortHintOk = (loc) =>
   ["s1HintShort", "s3HintShort"].every((k) => {
@@ -1021,6 +1021,27 @@ const shortHintOk = (loc) =>
   });
 law(`F3 the fold-step hints are ONE-liners (≤ 52 u, no ': '/' — ' splits) in ar+en — born RED: keys absent`,
   shortHintOk("ar") && shortHintOk("en"));
+
+/* Director ORDERS 16:58 (rb-frames r4 follow-up, before rb-slam): the
+   s3 equation has THREE factors (T_world_base · T_base_camera ·
+   T_camera_ball) but the worked rows showed two factors + the product —
+   T_camera_ball had NO row. Law: the tree step renders ONE worked row
+   per chain hop in tree order — the factors + the product = 3 + 1 = 4
+   rows, T_camera_ball reading the LIVE chain (its translation IS the
+   pInCam read, the violet hop's t) — and the two-line equation breaks
+   AT «=» (the full factor chain + «=» on line 1, the product alone on
+   line 2), never at a middle dot leaving a lone factor on line 1.
+   Born RED: 3 rows, split at " · ". */
+const treeBody4 = stepBody("MStepTree");
+const treeRows = [...treeBody4.matchAll(/<Row y=\{\d+\} label="([^"]+)"/g)].map((m) => m[1]);
+const TREE_FACTORS = ["T_world_base", "T_base_camera", "T_camera_ball"];
+const eqAtEquals = treeBody4.includes('L.chainEq.split(" = ")[0] + " ="') &&
+  treeBody4.includes('L.chainEq.split(" = ")[1]');
+law(`F4 s3 worked rows = the chain's factors + the product (${treeRows.length} rows [${treeRows.join(", ")}]; equation breaks at «=»: ${eqAtEquals}) — born RED: two factors + the product, split at the middle dot`,
+  treeRows.length === TREE_FACTORS.length + 1 &&
+  TREE_FACTORS.every((f, i) => treeRows[i] === f) &&
+  treeRows[TREE_FACTORS.length] === "T_world_ball" &&
+  eqAtEquals);
 
 /* ---------- the verdict ---------- */
 const fails = failures();

@@ -112,13 +112,15 @@ export function MStepTransform({ labels: L, base, cam, ball, pan }: {
    The tree compacted onto the phone band (world→base→camera→ball
    pills, one R·t chip per branch, the query pulse walking ball→world);
    the panel carries the chaining equation and its worked numbers —
-   the base pose, the live mount and the product, all live from the
-   SAME chain the lesson drives: the product IS the ball's place. */
+   ONE row per chain hop: the base pose, the live mount, the
+   ball-in-camera read and the product, all live from the SAME chain
+   the lesson drives: the product IS the ball's place (ORDERS 16:58:
+   rows = factors + 1). */
 
 const MTREE_X = 140;
 /* the animated tree rides BELOW the first view (the disclosed d18
    scroll region): fold law F keeps the §5-critical chaining equation
-   + worked rows on the 240 css stage window (≤ 196 u); the tree's
+   + worked rows on the 240 css stage window (≤ 206 u); the tree's
    world pill tops at 226 u, its body under the ≈275 u (390) fold */
 const MTREE_YS = [244, 308, 372, 436];
 const MTREE_QUERY_Y = 476;
@@ -127,7 +129,9 @@ const MTREE_NOTE_Y = 500;
    the desktop diagrams' LITF timing, re-based on the phone rows */
 const MLITF = [0.91, 0.577, 0.244, 0.02];
 
-export function MStepTree({ labels: L, base, cam, ball }: { labels: RbFramesLabels; base: SE2; cam: SE2; ball: SE2 }) {
+export function MStepTree({ labels: L, base, cam, camBall, ball }: {
+  labels: RbFramesLabels; base: SE2; cam: SE2; camBall: SE2; ball: SE2;
+}) {
   const names = [L.nWorld, L.nBase, L.nCamera, L.nBall];
   const colors = [AMBER, ACC, VIOLET, CYAN];
   return (
@@ -156,17 +160,21 @@ export function MStepTree({ labels: L, base, cam, ball }: { labels: RbFramesLabe
       ))}
 
       {/* the §5-critical chaining statement pulled ONTO the first view
-          (fold law F, Director IM 15:22): the equation (two centered
-          lines, split at the middle dot, ≤ 112 u) + the three worked
-          rows (≤ 196 u) live-update from the SAME chain the tree below
-          animates — the product's translation IS P. All inside the
-          240 css stage window at 390 and 360; the room's ball aura
-          (y 209..257) and sight lines (y ≥ 233) stay clear below. */}
-      <Lbl x={195} y={88} size={16} weight={700} fill={ACC}>{L.chainEq.split(" · ")[0] + " ·"}</Lbl>
-      <Lbl x={195} y={112} size={16} weight={700} fill={ACC}>{L.chainEq.split(" · ").slice(1).join(" · ")}</Lbl>
-      <Row y={140} label="T_world_base" value={fmtPt(base, L.lang, L.unitM)} />
-      <Row y={168} label="T_base_camera" value={fmtPt(cam, L.lang, L.unitM)} />
-      <Row y={196} label="T_world_ball" value={fmtPt(ball, L.lang, L.unitM)} valueColor={CYAN} />
+          (fold law F, Director IM 15:22 + ORDERS 16:58): the equation
+          (two centered lines broken AT «=» — the full factor chain +
+          «=» on line 1, the product alone on line 2; ≤ 104 u) + the
+          FOUR worked rows (one per chain hop in tree order, ≤ 206 u)
+          live-update from the SAME chain the tree below animates —
+          the product's translation IS P, and T_camera_ball's
+          translation IS the pInCam read (the violet hop's t). All
+          inside the 240 css stage window at 390 and 360; the tree's
+          world pill (top 226 u) stays clear below. */}
+      <Lbl x={195} y={82} size={16} weight={700} fill={ACC}>{L.chainEq.split(" = ")[0] + " ="}</Lbl>
+      <Lbl x={195} y={104} size={16} weight={700} fill={ACC}>{L.chainEq.split(" = ")[1]}</Lbl>
+      <Row y={128} label="T_world_base" value={fmtPt(base, L.lang, L.unitM)} />
+      <Row y={154} label="T_base_camera" value={fmtPt(cam, L.lang, L.unitM)} />
+      <Row y={180} label="T_camera_ball" value={fmtPt(camBall, L.lang, L.unitM)} valueColor={VIOLET} />
+      <Row y={206} label="T_world_ball" value={fmtPt(ball, L.lang, L.unitM)} valueColor={CYAN} />
       {/* the note + the animated tree ride the disclosed scroll region */}
       <NoteLines text={L.chainNote} y={MTREE_NOTE_Y} />
     </motion.g>

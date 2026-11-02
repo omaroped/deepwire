@@ -217,7 +217,7 @@ export function RbFramesScene({ step, stepT = 0, labels }: GuidedSceneProps<RbFr
     switch (s) {
       case 0: return <MStepFrames labels={L} pCam={pCam} />;
       case 1: return <MStepTransform labels={L} base={base} cam={cam} ball={ball} pan={pan} />;
-      case 2: return <MStepTree labels={L} base={base} cam={chain.baseCamera} ball={ball} />;
+      case 2: return <MStepTree labels={L} base={base} cam={chain.baseCamera} camBall={chain.cameraBall} ball={ball} />;
       case 3: return <MStepRotate labels={L} base={base} cam={cam} pan={pan} pCam={pCam} />;
       case 4: return <MStepEverywhere labels={L} />;
       default: return null;

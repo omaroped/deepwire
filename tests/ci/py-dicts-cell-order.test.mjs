@@ -51,6 +51,24 @@
    the Arabic VALUES (سارة، الرياض، 27) stay in BOTH locales (the
    accepted lists/tuples class). The AR truth row guards the mirror
    from over-rotating (AR must keep الاسم).
+   BRACE-CARRIER RULE (Director ORDERS 23:24 item 5, selftest):
+   every FRAGMENT SET — a vars group whose rows continue one dict
+   value (rows ending with the insertion comma or opening with `{`)
+   — must carry at least ONE brace carrier. A group whose every row
+   is a brace-less fragment ({‑less continuations) would otherwise
+   ride entirely outside the {‑first rule (each fragment passes as
+   "not braced") and outside the topmost rule when its texts never
+   reach the Arabic-cluster filters (an EN-fragment group: one
+   Arabic cluster per row). Complete SINGLE values are outside the
+   rule on purpose: the s2/s3 fresh lookup results ("الرياض",
+   "—") are strings — bracing them would print false Python (a
+   set literal). The probe tracks, per vars group, whether ANY text
+   (raw content, before the Arabic filters) carries { or } and
+   whether the group is a fragment set (any row ending `,` or
+   starting `{`), and emits a group FAIL row for a brace-less
+   fragment set. The selftest control CONTROL-BRACE (a fake group
+   of brace-less fragment rows) MUST be flagged — the check is not
+   vacuous, and the loosening can never return silently.
    Run: bun tests/ci/py-dicts-cell-order.test.mjs
    ============================================================ */
 import { writeFileSync, mkdtempSync, rmSync } from "node:fs";
@@ -107,7 +125,15 @@ const control = `<div data-scene="CONTROL"><svg xmlns="http://www.w3.org/2000/sv
   <text x="344" y="23" font-size="16" text-anchor="end" dominant-baseline="middle" fill="#111" style="direction:rtl;unicode-bidi:isolate;white-space:pre">{${PY_DICTS_SCENE_T1}: ${PY_DICTS_SCENE_T2}}</text></g>
 </svg></div>`;
 
-const html = `<!doctype html><meta charset="utf-8"><style>body{margin:0;display:flex;flex-wrap:wrap}div{margin:2px}</style>${control}${sections.join("\n")}`;
+const control2 = `<div data-scene="CONTROL-BRACE"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 92" width="360" height="92">
+  <rect width="360" height="92" fill="#fff"/>
+  <g data-dw-vars="true"><rect x="0" y="0" width="360" height="92" fill="#eee"/>
+  <text x="16" y="16" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#111">user fragments</text>
+  <text x="16" y="44" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#111">${PY_DICTS_SCENE_T2.replace(/[{}]/g, "")}: Sara,</text>
+  <text x="16" y="72" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#111">city: Riyadh,</text></g>
+</svg></div>`;
+
+const html = `<!doctype html><meta charset="utf-8"><style>body{margin:0;display:flex;flex-wrap:wrap}div{margin:2px}</style>${control}${control2}${sections.join("\n")}`;
 
 const dir = mkdtempSync(join(tmpdir(), "dw-dictorder-"));
 const file = join(dir, "fixture.html");
@@ -135,9 +161,20 @@ const probe = () => {
       .map((t) => ({ t, r: visible(t) }))
       .filter((x) => x.r && x.t.textContent.trim() !== "");
     let groupFirstBrace = null;
+    /* the brace-carrier rule: EVERY vars group must carry at least
+       one text with { or } — tracked on the RAW content, before the
+       Arabic-cluster filters (an EN-fragment group never reaches
+       them) */
+    let groupSawText = false;
+    let groupAnyBraced = false;
+    let groupFragmentSet = false;
     for (const { t, r } of texts) {
       const raw = t.textContent;
       const n = raw.length;
+      groupSawText = true;
+      if (BRACE.test(raw)) groupAnyBraced = true;
+      const trimmed = raw.trim();
+      if (trimmed.endsWith(",") || trimmed.startsWith("{")) groupFragmentSet = true;
       if (![...raw].some((ch) => AR.test(ch))) continue;
       const x = [];
       for (let i = 0; i < n; i++) {
@@ -180,6 +217,16 @@ const probe = () => {
         cells.push({ scene, kind, gkey, text: "(group order)", itemOrder: "", firstGlyph: "", braced: true, opens: false, inOrder: true });
       }
     }
+    if (kind === "vars" && groupSawText && groupFragmentSet && !groupAnyBraced) {
+      /* the brace-carrier rule: a FRAGMENT SET (rows continuing one
+         dict value — comma-ended or brace-opened rows) with NO brace
+         carrier would ride outside both the {‑first rule (each
+         fragment passes as not braced) and the topmost rule (its
+         texts may never reach the Arabic-cluster filters). Complete
+         single values (the s2/s3 fresh strings) are not fragment
+         sets and stay outside — bracing them would be false Python. */
+      cells.push({ scene, kind, gkey, text: "(group brace carrier)", itemOrder: "", firstGlyph: "", braced: false, opens: false, inOrder: true });
+    }
   }
   return cells;
 };
@@ -221,9 +268,16 @@ try {
   expect("the MUST-FAIL control (the pre-fix plain-string dict cell) is flagged",
     !!ctl && !(ctl.opens && ctl.inOrder), JSON.stringify(ctl));
 
+  /* the BRACE-CARRIER selftest MUST fire — the loosening can never
+     return silently (ORDERS 23:24 item 5) */
+  const ctlBrace = cells.filter((c) => c.scene === "CONTROL-BRACE");
+  expect("the brace-carrier selftest (a fake vars group of ALL brace-less fragments) is flagged",
+    ctlBrace.some((c) => c.text === "(group brace carrier)" && !c.opens),
+    JSON.stringify(ctlBrace));
+
   /* every REAL dict cell reads { first, in code order; every dict code
      line keeps its key/value clusters in code order */
-  const real = cells.filter((c) => c.scene !== "CONTROL");
+  const real = cells.filter((c) => c.scene !== "CONTROL" && c.scene !== "CONTROL-BRACE");
   const varCells = real.filter((c) => c.kind === "vars");
   expect(`the fixture yielded real dict surfaces (${real.length} over ${tables} tables; ${varCells.length} value cells)`,
     real.length >= 6 && varCells.length >= 2);
@@ -232,6 +286,12 @@ try {
     console.log(`  ✗ ${b.scene} [${b.kind}]: "${b.text}" items ${b.itemOrder} first ${JSON.stringify(b.firstGlyph)}`);
   expect("every dict cell/line reads in code order — AR+EN, both compositions",
     real.length > 0 && bad.length === 0, `${bad.length} mirrored surfaces`);
+  /* the BRACE-CARRIER rule over the REAL scenes: every vars group
+     carries at least one brace carrier (ORDERS 23:24 item 5) */
+  const braceless = real.filter((c) => c.kind === "vars" && c.text === "(group brace carrier)");
+  for (const b of braceless.slice(0, 8)) console.log(`  ✗ ${b.scene}: a vars group with NO brace carrier`);
+  expect("every real vars FRAGMENT SET carries at least one brace carrier",
+    real.length > 0 && braceless.length === 0, `${braceless.length} brace-less fragment sets`);
   await ctx.close();
 } finally {
   await browser.close().catch(() => {});

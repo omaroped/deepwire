@@ -161,3 +161,51 @@ Verdict s6 — the DOF card carries ONE digit system per locale (Arabic-Indic AR
 EN), 3+3=6 arithmetic true, position/orientation pairing drawn. Matches the accepted
 FL63-r2 frames (docs/evidence/D/FL63/r2/after/, same build): re-shot here so the audit
 folder is self-contained.
+
+## loop — ?mode=loop: one joint at a time — checklist B4
+
+- loop-ar-390 + loop-en-390 (the loop needs no focus shot — the stage IS the whole
+  card): the ELBOW beat on film — joint ② carries the AMBER highlight ring, joints ①/③
+  frozen, the caption strip under the stage reads «يلفّ المرفق وحده — والطرف يقوس حول
+  المرفق» / "the elbow alone — the tip arcs about the elbow", the tip cursor (blue dot
+  + arrow) rides the dotted reach ring, the faint dashed ARC about the elbow is the
+  moving joint's own trace, chip "DOF 3", «نطاق الوصول»/"workspace". The narration
+  states the spec VERBATIM: «ذراع بثلاثة مفاصل يلفّ مفصلًا واحدًا في كل مرة — الكتف
+  يمسح نطاق الوصول، ثم المرفق يقوس، ثم الرسغ يدير — وقوس المفصل المتحرك يتبوّ أثناء
+  دورانه» / "A three-joint arm moves one joint at a time — the shoulder sweeps the
+  workspace, then the elbow folds, then the wrist turns — the moving joint's arc grows
+  as it sweeps". «مباشر ∞»/"live ∞".
+
+Verdict loop — B4: ✓ ONE joint at a time (the law pins it harder than the frame can:
+"the three sweep supports are pairwise disjoint (one joint at a time, globally)" +
+"exactly 6 of the 12 intervals move a joint (sweep-out + return per beat)" +
+"ELBOW_REST/WRIST_REST == the frozen beat pivot fk(…)"), moving joint HIGHLIGHTED
+(amber ring + its caption window, law: "each caption window sits inside its beat and
+holds ≥ 2.5 s at full contrast"), arc GROWING (the dashed trace + "the sweeps actually
+reach their peaks (max Q1 == Q1_PEAK …)"). The §5 complaint "today all three joints
+move at once and nothing reads" is retired. The loop runs on ONE DUR clock: loop-one-
+clock 45 concepts, 0 off-clock rows — "rb-kinematics: one period (24) covers 10 clock
+site(s) across 3 file(s) — one clock" (FL23, kept green at this tip).
+
+---
+
+# AUDIT VERDICT — rb-kinematics §5 (FINISH-LINE line 17, w5c lane)
+
+| §5 order | Pixels + law | Verdict |
+|---|---|---|
+| angle convention R4: angles relative to the previous link, arcs on the joints | arcs drawn AT the joints mid-grow (s2 frames); the §8 text states it verbatim («كل زاوية تُقاس عن الوصلة التي قبلها عكس عقارب الساعة») — s3; law: B2C == q1 / B3C == q1+q2 per sample (the counter-rotating badges ARE the relative convention) | TRUE |
+| readout matches the drawing (q1 = +60° ⇒ link rises 60° right) | +42° row ⇒ link 1 rises RIGHT in all 4 s3 frames; θ3 −38° droops, slider knob left; law: sample.tipPx IS jointsPx[3]; REST_Q tool = (0.42, 0.81) recomputed | TRUE |
+| tool position in metres from the base frame + little axis triad | «(٠.٤٢، ٠.٨١) م» + «من الإطار الأساسي، بالمتر»; green-y/red-x triads at joints ١ and ٣ (s3), labelled x/y base triad (s4); law: L_PX == LINKS_M · PX_PER_M (86.1/69.7/47.15) | TRUE |
+| the added step "FK is a chain of rotations" | s4 EXISTS: term ledger l1·cos q1 / +l2·cos(q1+q2) / +l3·cos(q1+q2+q3), running sums 0.33→0.32→0.37 x and 0.26→0.60→0.82 y all hand-checked; law: CHAIN term numbers are 1, 2, 3 | TRUE |
+| loop: one joint at a time, highlighted, arc growing | elbow beat on film (amber ②, caption «يلفّ المرفق وحده», dashed arc); law: pairwise-disjoint sweeps, frozen pivots == fk, peaks reached; ONE DUR clock (loop-one-clock 0 rows) | TRUE |
+| geometry, units, numbers true (line-17 frame) | every number in every frame hand-checked vs fk: (0.42, 0.81), (0.63, 0.67), sums 0.99, distances 0.92/1.13, running sums; SI m/° everywhere, U+2212 minus pinned; law: 196 assertions green exit 0 at tip fce0868f | TRUE |
+
+NO §5 row is broken for rb-kinematics. Owed debts observed (NOT §5, owners named): the
+§8 narration digits are Latin in AR while stages draw Arabic-Indic — D17/FL27-rb lane
+(w5b), per-label-consistent (R6's letter holds); the "DOF" chip stays Latin — D17 note
+(the kit's own accepted state). The rb-kinematics half of line 17 is COMPLETE on this
+evidence; the tick itself is the Director's.
+
+Laws at tip fce0868f: rb-kinematics 196 green (law-rb-kinematics.txt) · loop-one-clock
+45 concepts 0 rows (law-loop-one-clock.txt) · ar-digits GREEN incl. FL63-r2 L4
+(law-ar-digits.txt).

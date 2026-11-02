@@ -1,0 +1,20 @@
+### ar (2026-11-02T05:49:58.558Z)
+svg: 3
+svg: 2
+svg: 1
+svg: نطاق الوصول
+svg: DOF 3
+svg: يلفّ الكتف وحده — والطرف يمسح النطاق كلّه
+svg: يلفّ المرفق وحده — والطرف يقوس حول المرفق
+svg: يلفّ الرسغ وحده — والطرف يدور حول الرسغ
+
+### en (2026-11-02T05:50:08.407Z)
+svg: 3
+svg: 2
+svg: 1
+svg: workspace
+svg: DOF 3
+svg: the shoulder alone — the tip sweeps the whole ring
+svg: the elbow alone — the tip arcs about the elbow
+svg: the wrist alone — the tip turns about the wrist
+

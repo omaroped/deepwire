@@ -37,4 +37,4 @@ stays w5c's (ORDERS 21:31 lineage).
 - Law: tests/ci/rb-kinematics.test.mjs (196 assertions) re-run at the wrap; per-scene
   verdicts cite the assertion names + the pixels.
 
-Status: s1-s6 DONE (wip pushed); next loop (B4) then law wrap + REPORTS.
+Status: COMPLETE — 6 scenes + loop + law wrap; every §5 row TRUE; debts disclosed to their owners.

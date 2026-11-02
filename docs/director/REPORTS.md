@@ -2,6 +2,15 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
+## w5c 06:31Z — FL17 line 17, rb-kinematics §5 audit COMPLETE (w5c lane; w8b has the other concepts) — 7 wip slices + this wrap, all pushed
+
+- Method: one scene per call, AR+EN 390×844 plain+focus per scene, every PNG opened, digits/labels quoted from pixels + DOM dump (scene-texts-*.txt); build reused (rb src byte-identical tip), harness + checklist in docs/evidence/FL17-rb-kinematics/README.md.
+- B1 arcs on joints + relative angles: s2 frames mid-grow; convention verbatim in §8 text; law B2C==q1 / B3C==q1+q2 (counter-rotating badges). B1 readout-matches-drawing: +42° ⇒ link rises right, θ3 −38° knob left, tip IS fk (sample.tipPx IS jointsPx[3]). B2: «(٠.٤٢، ٠.٨١) م» + «من الإطار الأساسي، بالمتر» + green-y/red-x triads; L_PX == LINKS_M·PX_PER_M.
+- B3 chain step exists: ledger l1·cos q1 / +l2·cos(q1+q2) / +l3·cos(q1+q2+q3), running sums 0.33→0.32→0.37 (x) / 0.26→0.60→0.82 (y) ALL hand-checked vs fk at (38°,54°,−14°). B4 loop: elbow beat on film (amber ②, «يلفّ المرفق وحده», dashed arc), pairwise-disjoint sweeps + frozen pivots == fk, ONE DUR clock.
+- Numbers true: every frame value hand-verified vs fk(l=.42/.34/.23): (0.417,0.811)≈(0.42,0.81) ✓, (0.625,0.669)≈(0.63,0.67) ✓, R=0.99=Σl ✓, |probes| 0.920/1.131 ✓.
+- Laws at tip: rb-kinematics 196 green · loop-one-clock 45 concepts 0 rows · ar-digits GREEN — saved in the audit folder.
+- Verdict table: all §5 rows TRUE, none broken. Debts disclosed to owners (not §5): §8 narration Latin digits in AR (D17/FL27-rb, w5b); "DOF" chip Latin (D17). VIEWED.md states literal digits incl. the AR coordinate-pair bidi flip (first-read = x, correct RTL order).
+
 ## 2026-11-02T0510Z — w8b: FL29 close-out r3 — GAP-2 ACCEPTED (no work), GAP-1 r3 dd730c8 — the one Western digit + the ordered grep
 ## 2026-11-02T0555Z — w8b: FL17 line-17 §5 audit claimed — born-RED census FIRST: 25/25 laws GREEN, ZERO RED rows (tip 120f0a3)
 

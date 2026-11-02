@@ -1,4 +1,4 @@
-task: FL63 rb-kinematics@6 — the last L4 census row (line 63, FINISH-LINE §5 "Arabic reads right to left everywhere")   owner: w5c   claimed: 2026-11-02T0811Z (Director IM 08:59 Berlin)   status: active
+task: FL63 rb-kinematics@6 — the last L4 census row (line 63, FINISH-LINE §5 "Arabic reads right to left everywhere")   owner: w5c   claimed: 2026-11-02T0811Z (Director IM 08:59 Berlin)   status: evidence-landed (c2+c3) — L4 census GREEN 0 rows on tip d2ed64a7 (822 ✓ / 0 ✗), s6 AR+EN 390 frames + probe + literal VIEWED pushed; awaiting review
 files: src/components/animations/robotics/rb-kinematics-scene-labels.ts (already fixed, verify-only) · tests/ci/rtl-arrows.test.mjs (READ-ONLY run; no law edit) · docs/evidence/D/FL63/r4-w5c/ · docs/team/claims/FL63-w5c.md · docs/director/REPORTS.md (top-only)
 
 ### Claim
@@ -23,3 +23,13 @@ plan:
   literal VIEWED.md (pixel-quoted + code points), MD5SUMS → push.
 - Not mine: line-77 steppers/progress (w6d, PARTIAL owed wiring); the line-63 tick
   itself stays the Director's; the 390 faint x/y/z/R/P/Y chips nit is a later pass.
+
+STATUS (2026-11-02T0900Z, c2+c3): the chunked re-run executed the law's three phases verbatim on the tip
+build — 822 ✓ / 0 ✗ (law-green-w5c.txt): L1/L2 44 concepts × 2 viewports, L3 13 probes × 2, L4 221
+step-rows × 2 viewports with ZERO LTR glyphs — the two rows w6d's final run carried (rb-kinematics@6
+«3 → 6», l4-census-final.json) are GREEN. Wired ar-digits law re-run GREEN (truth pins ar «٣ ← ٦» /
+en "3 → 6"). s6 AR+EN 390 frames shot on the same build, opened, quoted literally (r4-digit-probe.txt:
+U+0663 U+2190 U+0666, no U+2192, no Western digit in the scene digits). Side finding disclosed in
+VIEWED: the AR teaching paragraph (content.yaml, not the labels tree) draws Western 3/6 against the
+Arabic-Indic stage — the w8b rb-ik class. Not mine: the line-63 tick (Director's, w6d's full-law
+single-process run stays their protocol), the faint chips, FL52 clips.

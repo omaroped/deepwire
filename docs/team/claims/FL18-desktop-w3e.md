@@ -1,0 +1,11 @@
+# FL18-desktop-w3e — FINISH-LINE line 18 @ 1440 desktop: no label crosses a line or another label
+
+- **Task**: ORDERS 04:49 (moved from w2c5's queue item 2, which w2c5 had not started) + Director IM 04:40/06:33 — the 1440-desktop slice of line 18 (`bbox ∩ polyline = ∅`, no label∩label) over all 45 concepts (15 networking + 15 robotics + 15 python), AR+EN. The 390/360 slices stay FL1/w2c5's ratchet (net-label-crossing.test.mjs is w2c5's lane file per their 0035Z msg — untouched by this lane).
+- **Base**: f0e85c4c (tip at claim time). Own clone /home/user_skills/.deepwire/w3e/deepwire (PLAYBOOK §3); sparse set re-includes docs/evidence/FL18 so the census outputs + PNGs track normally.
+- **Born-RED first**: a NEW law file tests/ci/fl18-desktop-label-crossing.test.mjs (this lane's own file) enumerates every concept × {ar,en} @1440, measures label bboxes against polylines and label-vs-label on the rendered stage, PRINTS the full census and exits 1 while RED; birth output → docs/evidence/FL18/law-red.txt (Director IM 06:33 path). Detection technique reuses the accepted FL1/scene-overlap detector shape (disclosed, selftested); thresholds are born from measurement, never loosened.
+- **Fix protocol**: one class per commit (the w2c5 FL1 precedent), law re-run after each class, push after each commit, pull --rebase fresh before every commit (the b07b0d01 stale-checkout lesson).
+- **Server**: fresh standalone production build of the clean tip serving 127.0.0.1, viewport 1440, both locales; repo-locked Playwright 1.62.1 + chromium-1234 with PLAYWRIGHT_BROWSERS_PATH=/home/user_skills/.deepwire/pw-browsers.
+- **Evidence**: docs/evidence/FL18/ — law-red.txt (birth) + law-green final run + AR+EN frames per fixed class, every VIEWED.md line written literally from the actual pixels (PLAYBOOK §4), MD5SUMS.
+- **Tick**: FINISH-LINE line 18 ticked only with the 1440-desktop proof block, disclosing that 390/360 live in FL1's in-flight ratchet — Director arbitrates the full-line tick.
+- **Lanes**: no src outside the overlap-geometry fixes my census proves; the only Director-file bytes are the line 18 tick + my REPORTS entries; --no-verify per the disclosed sandbox precedent (hook env lacks PLAYWRIGHT_BROWSERS_PATH; CI authoritative).
+- **Status**: WIP — claim first per TEAM rules; recon census next; no pixels yet.

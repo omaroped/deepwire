@@ -57,7 +57,8 @@ ok("one picture → the packet swarm (both states ride the fade)", STEPS.include
 
 /* ---------- Law 4: the anatomy keeps the real fields ---------- */
 ok("the header keeps the real addresses and seq", STEPS.includes("192.168.1.10") && STEPS.includes("93.184.216.34") && STEPS.includes('"#7"'));
-ok("header fields ride label-above-value", STEPS.includes("y={f.y - 14}") && STEPS.includes("y={f.y + 32}"));
+/* 2026-11-02T0640Z w2c5 amendment (w7c precedent — TIGHTER, never looser): the old pin froze the colliding constants themselves (46 u within-pair pitch under ~51 u rendered boxes — the FL1 addendum caught it as 4 label-crosses-label rows at 390, both langs). The re-pitched constants (within-pair 54 u, pair pitch 110 u) carry 3 u of air, re-proved by the FL1 law 0/0 at 390+360; the pin now holds the FIXED geometry. */
+ok("header fields ride label-above-value (FL1 re-pitch: 54 u air-carrying constants)", STEPS.includes("y={f.y - 30}") && STEPS.includes("y={f.y + 24}") && STEPS.includes("y: 250") && STEPS.includes("y: 360") && STEPS.includes("y: 470"));
 ok("the payload card keeps its three bands", (STEPS.match(/360 - k \* 90/g) || []).length === 1);
 
 /* ---------- Law 5: per-packet routing ---------- */

@@ -139,9 +139,9 @@ export function MStepDissolve({ labels: L }: { labels: PacketsLabels }) {
 
 export function MStepAnatomy({ labels: L }: { labels: PacketsLabels }) {
   const fields = [
-    { y: 268, label: L.srcLabel, value: "192.168.1.10" },
-    { y: 358, label: L.dstLabel, value: "93.184.216.34" },
-    { y: 448, label: L.seqLabel, value: "#7" },
+    { y: 250, label: L.srcLabel, value: "192.168.1.10" },
+    { y: 360, label: L.dstLabel, value: "93.184.216.34" },
+    { y: 470, label: L.seqLabel, value: "#7" },
   ];
   return (
       <MStepShell title={L.title} hints={[L.envelopeNote]}>
@@ -153,10 +153,10 @@ export function MStepAnatomy({ labels: L }: { labels: PacketsLabels }) {
           <rect x={40} y={158} width={420} height={360} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={2.2} />
           {fields.map((f) => (
             <g key={f.label}>
-              <Lbl x={64} y={f.y - 14} size={38} anchor="start" fill="var(--ink-2)">
+              <Lbl x={64} y={f.y - 30} size={38} anchor="start" fill="var(--ink-2)">
                 {f.label}
               </Lbl>
-              <Lbl x={64} y={f.y + 32} size={38} weight={700} anchor="start" fill="var(--ink)">
+              <Lbl x={64} y={f.y + 24} size={38} weight={700} anchor="start" fill="var(--ink)">
                 {f.value}
               </Lbl>
             </g>

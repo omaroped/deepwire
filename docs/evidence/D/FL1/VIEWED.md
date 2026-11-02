@@ -652,3 +652,15 @@ Captions: s1 "One device, many services" (AR «جهاز واحد، خدمات ك
 - ar@390 before/after: before — the same graze on «جهازكم»'s tops; after — the pc rides higher with clear air above the label; the (unlabeled) cloud, the three wires, the 192.168.1.10 chip, «العنوان IP واحد للجميع» and the three colour dots unchanged.
 - 360 pair (ar+en after): the graze never fired at 360 (empty birth catalog) — frames document the lifted pc renders whole there too; no regression (law 360 EXIT 0).
 - Law re-run: ports 390 EXIT 0 (0 rows) + 360 EXIT 0 (0 rows), twice (post-fix and post-ledger); ratchet "no new sites / only shrank" ✓ every run; ports-scene PASS + ports-loop PASS; typecheck EXIT 0; lint 0 errors. FL1_RED_BIRTH 11 → 5 keys still red (packets 4, router-switch 1 remain).
+## Addendum s1–s4 (w2c5) — class 13 FIXED: packets s2 header fields rode a 46 u pitch under ~51 u rendered boxes — 4 rows → 0 (ONE class: the label/value stack rhythm, BOTH langs from the shared file); PACKETS COMPLETE 4/4
+
+Fix (MStepAnatomy only, packets-scene-mobile-steps.tsx — the single shared file, AR labels keyed): each field's label sat 46 u above its value while a 38 u label's rendered box is ~51 u (baseline−30..+21, the mac class-8 measurement) — «192.168.1.10» ∩ «الوجهة/Destination» and «93.184.216.34» ∩ «الترتيب/Sequence» by 3 px at 390. Re-pitch: within-pair 46 → 54 u (label offset f.y−14 → f.y−30, value f.y+32 → f.y+24) AND pair pitch 90 → 110 u (f.y 268/358/448 → 250/360/470) — 3 u air per pair, pair3 value bottom 515 keeps 3 u to the card's 518; BOTH moves together are what fits the card. The label could not simply move down (the value would hit the next label).
+
+Scene-law amendment (disclosed, TIGHTER — the w7c precedent): packets-scene.test.mjs's Law 4 pinned the COLLIDING constants themselves (`y={f.y - 14}` + `y={f.y + 32}` — the 46 u pitch is intrinsic to them), so the fixed tree was RED on that pin by construction. The pin now holds the re-pitched constants (f.y−30 / f.y+24 AND the 250/360/470 rhythm) — a stricter contract over geometry the FL1 law re-proves 0/0; the FL1 scanner untouched.
+
+Captions: s2 "Anatomy of a packet" (AR «تشريح الحزمة»); the stage truth: the real header fields 192.168.1.10 → 93.184.216.34 → #7 label-above-value, the payload's three amber bands.
+
+- en@390 before/after: before — "Source" sits on "192.168.1.10", "Destination" on "93.184.216.34" (law: 66×3 px); after — clear air between every label and its value, the three-field stack re-centred in the card, payload bands and caption unchanged.
+- ar@390 before/after: before — the same ride on «الوجهة»/«الترتيب» (33×3 px); after — air, AR labels whole.
+- 360 pair (ar+en after): the rows never fired at 360 (empty birth catalog) — frames document the re-pitched stack renders whole there; law 360 EXIT 0.
+- Law re-run: packets 390 EXIT 0 (0 rows, twice — post-fix and post-ledger on the 1-key freeze) + 360 EXIT 0 (0 rows); ratchet "no new sites / only shrank" ✓ every run; packets-scene PASS (amended pin) + packets-loop PASS; typecheck EXIT 0; lint 0 errors. FL1_RED_BIRTH 5 → 1 key still red (router-switch 1 remains).

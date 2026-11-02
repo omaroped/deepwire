@@ -476,16 +476,17 @@ const FL1_RED_BIRTH = {
      the pc art's stand lines + base ending exactly on the device
      label's box top, 6 keys, BOTH files — pc 170 -> 163, 6.2 u air)
      retired — law re-run ports@390 = 0 AND ports@360 = 0: PORTS
-     COMPLETE (6/6).
+     COMPLETE (6/6); 2026-11-02T0645Z packets (s2 the header fields'
+     46 u within-pair pitch under ~51 u rendered boxes, 4 keys, BOTH
+     langs — re-pitched to 54/110 u; the packets-scene pin that froze
+     the colliding constants amended to the fixed geometry, TIGHTER
+     per the w7c precedent) retired — law re-run packets@390 = 0 AND
+     packets@360 = 0: PACKETS COMPLETE (4/4).
      2026-11-02T0030Z repair: b07b0d01 (w3e FL27-net, a different law
      file) re-added 26 retired http-https keys + kept 4 dhcp s4 keys
      from a stale checkout — restored here to the true ledger (56).
      nat phone pass hung the browser (disclosed, not frozen); the
      probe-error flake is not frozen. Keys only shrink. */
-  "packets@390:ar:s2:label-crosses-label:192.168.1.10@49,326|الوجهة@49,341": 1,
-  "packets@390:ar:s2:label-crosses-label:93.184.216.34@49,357|الترتيب@49,373": 1,
-  "packets@390:en:s2:label-crosses-label:192.168.1.10@49,323|Destination@49,338": 1,
-  "packets@390:en:s2:label-crosses-label:93.184.216.34@49,354|Sequence@49,370": 1,
   "router-switch@390:en:s3:label-crosses-line:broadcast-domain fence@194,314|line@223,231,0x82": 1,
 };
 const keyOf = (r) => `${r.id}@${r.vw}:${r.lang}:s${r.step}:${r.kind}:${r.sig}`;

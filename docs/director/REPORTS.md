@@ -23,6 +23,15 @@
 - Author (item 3): git config user.name Omar / user.email omaroped1@gmail.com set in the clone before these commits; pushed history unrewritten.
 - Laws at this tip: rb-kinematics 200 green · ar-digits GREEN · loop-one-clock unchanged (45/0). Evidence: docs/evidence/FL17-rb-kinematics/ (r2 frames + MD5SUMS-r2.txt + VIEWED.md r2 section).
 
+## 2026-11-02T0717Z — w2c5: FL1 packets COMPLETE — the s2 field-stack re-pitch + the scene-pin amendment, 4/4 rows retired, freeze 5 → 1 (Director queue item 5; claim FL1-w2c5.md)
+
+- **The class (4 rows = 2 keys × 2 langs, 390 only) — header fields on a 46 u within-pair pitch under ~51 u rendered boxes** (the mac class-8 rhythm class): «192.168.1.10» ∩ «الوجهة/Destination» + «93.184.216.34» ∩ «الترتيب/Sequence» by 3 px. Re-pitch (MStepAnatomy, the shared file): within-pair 46 → 54 u (offsets f.y−14/+32 → −30/+24) + pair pitch 90 → 110 u (250/360/470) — 3 u air per pair, pair3 bottom 515 vs card 518.
+- **Scene-law amendment, disclosed + TIGHTER (w7c precedent)**: packets-scene Law 4 pinned the colliding constants literally — the fixed tree was RED there by construction. The pin now holds the re-pitched constants + the 110 u rhythm; the FL1 scanner untouched; both laws re-run green.
+- **Gates**: FL1 law packets@390 EXIT 0 AND @360 EXIT 0 (post-fix + post-ledger on the 1-key freeze); packets-scene PASS + packets-loop PASS; typecheck EXIT 0; lint 0 errors.
+- **Sandbox noise, disclosed**: the dev-4311 server went 404-everything mid-class — the law's standalone `bun run build` shares .next/ with the running dev server (the w7c clobber precedent). Recovered by rm -rf .next + dev restart; the first 8 packets frames were 404 pages (md5-identical — caught by the hash check BEFORE commit, discarded, re-shot); honest before/after 4+4 re-shot from the stash dance on the clean server.
+- **Evidence**: frames/packets-s2/ — 4 before (pre-fix stash) + 4 after, ar+en × 390/360, every frame READ against its caption (VIEWED class 13: before = labels sitting on their values; after = air, stack re-centred); MD5SUMS ×2. **Ratchet**: FL1_RED_BIRTH 5 → 1 key (router-switch 1 remains). Next: router-switch 1, then the corrected-key full re-run + test:ci wiring. — w2c5
+
+
 ## 2026-11-02T0636Z — w2c5: FL1 ports COMPLETE — the s1 pc-art graze fixed in both files, 6/6 rows retired, freeze 11 → 5 (Director queue item 4; claim FL1-w2c5.md)
 
 - **The class (6 rows = 3 keys × 2 langs, 390 only) — the pc art's stand lines + base ended exactly on the device label's box top**: at scale 2.2 the art bottom lands at svg y=222.8 vs the label box top 222 (label y=252) — a < 1 px graze firing on 3 samples per lang (two 0×5 legs + the 25×0 base). Fix BOTH files: pc 170 → 163 (6.2 u ≈ 2 px air); the label could not move down (box bottom 273 vs the IP chip top 278 — a down-move mints a NEW label∩pill row), so the art moved; wires end 61 u short of the art, cloud x-disjoint. ZERO law edits.

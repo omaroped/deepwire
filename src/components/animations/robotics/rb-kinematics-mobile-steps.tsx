@@ -124,8 +124,16 @@ export function MStepFk({ labels: L, stepT }: { labels: RbKinematicsLabels; step
       {/* angles in: the chip points at the base joint */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.4 }}>
         <Chip x={108} y={190} label={L.anglesIn} color={CYAN} fontSize={16} h={26} />
-        <line x1={148} y1={205} x2={186} y2={250} stroke={CYAN} strokeWidth={2} />
-        <path d="M 186 250 L 175.5 244.5 L 182.3 238.7 Z" fill={CYAN} />
+        {/* FL17-r2 (ORDERS 06:58 item 2): the arrow used to end at (186, 250) —
+            INSIDE the base joint's number badge (badge centre (178.66, 245.74),
+            circle r 14 at REST; the tip sat 7.9 px from the centre) and hid the
+            digit. The tip now stops 2 px short of the badge rim: worst-case
+            17.9 px from the badge centre across the WHOLE REST→TARGET sweep
+            (the pause at stepT 0 included). rb-kinematics.test.mjs section N
+            re-derives the badge from the mobile MVIEW constants + the kit
+            geometry and holds both tips >= 16 px — born RED, green after this. */}
+        <line x1={148} y1={205} x2={169.29} y2={230.21} stroke={CYAN} strokeWidth={2} />
+        <path d="M 169.29 230.21 L 160.4 224.63 L 165.28 220.51 Z" fill={CYAN} />
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.5 }}>
         {/* the planned tip trajectory draws itself (world metres → MVIEW) */}

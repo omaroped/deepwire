@@ -539,6 +539,55 @@ law("loop ARIA labels: non-empty ar and en strings present",
 law("each label tree knows its own language (the formatters depend on it)",
   RB_KINEMATICS_SCENE_LABELS.ar.lang === "ar" && RB_KINEMATICS_SCENE_LABELS.en.lang === "en");
 
+/* ============================================================
+   N. PHONE S3 — the «الزوايا تدخل» chip arrow vs the base joint's
+      number badge (FL17-r2, ORDERS 06:58 item 2: the arrow tip
+      ended ON the badge and hid its digit). The law: the arrow
+      stops at the badge rim — tip keeps >= 16 px (the 14 px
+      badge circle + 2 px air) from the badge centre at EVERY
+      pose of the REST->TARGET sweep, the deep-link pause
+      (stepT 0 = REST) included. The badge centre is re-derived
+      here from the MOBILE module's own constants + the kit's
+      ArmGlyph badge geometry, never from a hand number.
+   ============================================================ */
+const mobileStepsSrc = readFileSync(join(HERE, "../../src/components/animations/robotics/rb-kinematics-mobile-steps.tsx"), "utf8");
+const mobileSceneSrc = readFileSync(join(HERE, "../../src/components/animations/robotics/rb-kinematics-scene-mobile.tsx"), "utf8");
+const arrowLineM = mobileStepsSrc.match(
+  /<Chip x=\{108\} y=\{190\} label=\{L\.anglesIn\}[\s\S]*?<line x1=\{148\} y1=\{205\} x2=\{([\d.]+)\} y2=\{([\d.]+)\}/
+);
+law("phone s3: the anglesIn chip (x 108 y 190) is followed by the arrow line (x1 148 y1 205) with a numeric tip", !!arrowLineM);
+const arrowHeadM = arrowLineM ? mobileStepsSrc.slice(arrowLineM.index).match(/<path d="M ([\d.]+) ([\d.]+)/) : null;
+law("phone s3: the arrowhead path sits right after the line and its M point is the tip", !!arrowHeadM);
+const mAreaY = Number(mobileSceneSrc.match(/const M_AREA_Y = (\d+)/)[1]);
+const mAreaH = Number(mobileSceneSrc.match(/const M_AREA_H = (\d+)/)[1]);
+const mMargin = Number(mobileSceneSrc.match(/const MARGIN = ([\d.]+)/)[1]);
+const mPad = Number(mobileSceneSrc.match(/fitView\(M_BOUNDS, 390, M_AREA_H, (\d+)\)/)[1]);
+const mFit = fitView(
+  { minX: -REACH.outer - mMargin, minY: -REACH.outer - mMargin, maxX: REACH.outer + mMargin, maxY: REACH.outer + mMargin },
+  390, mAreaH, mPad,
+);
+/* ArmGlyph badge geometry (rb-kit): joint circle r = max(6.5, w*0.62)
+   with w = max(7, 0.14*l*px); the badge circle (r 14) rides at dist
+   r+18 on the UP-half perpendicular to link 1, pol() carries the y-flip */
+const mW0 = Math.max(7, 0.14 * LINKS[0] * mFit.pxPerM);
+const mBadgeDist = Math.max(6.5, mW0 * 0.62) + 18;
+const BADGE_RIM_PX = 16; /* the 14 px badge circle + 2 px of air */
+const s3TipWorst = (tipX, tipY) => {
+  let worst = Infinity;
+  for (let i = 0; i <= 24; i++) {
+    const abs0 = fk(poseAt(i / 24), LINKS).abs[0];
+    const dir = abs0 < Math.PI / 2 ? abs0 + Math.PI / 2 : abs0 - Math.PI / 2;
+    const bx = mFit.origin.x + mBadgeDist * Math.cos(dir); /* world (0,0) is the MVIEW origin */
+    const by = mFit.origin.y + mAreaY - mBadgeDist * Math.sin(dir);
+    worst = Math.min(worst, Math.hypot(tipX - bx, tipY - by));
+  }
+  return worst;
+};
+const s3LineWorst = s3TipWorst(Number(arrowLineM[1]), Number(arrowLineM[2]));
+const s3HeadWorst = s3TipWorst(Number(arrowHeadM[1]), Number(arrowHeadM[2]));
+law(`phone s3: the arrow LINE tip keeps >= ${BADGE_RIM_PX} px from the badge centre across the whole REST->TARGET sweep (worst ${s3LineWorst.toFixed(1)} px)`, s3LineWorst >= BADGE_RIM_PX);
+law(`phone s3: the arrowHEAD tip keeps >= ${BADGE_RIM_PX} px from the badge centre across the whole sweep (worst ${s3HeadWorst.toFixed(1)} px)`, s3HeadWorst >= BADGE_RIM_PX);
+
 /* ---------- the verdict ---------- */
 const fails = failures();
 console.log(fails === 0 ? `${total} assertions green` : `${total} assertions, ${fails} FAILED`);

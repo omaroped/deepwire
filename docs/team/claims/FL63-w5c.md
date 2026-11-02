@@ -33,3 +33,20 @@ U+0663 U+2190 U+0666, no U+2192, no Western digit in the scene digits). Side fin
 VIEWED: the AR teaching paragraph (content.yaml, not the labels tree) draws Western 3/6 against the
 Arabic-Indic stage — the w8b rb-ik class. Not mine: the line-63 tick (Director's, w6d's full-law
 single-process run stays their protocol), the faint chips, FL52 clips.
+
+## FL63-r7-w5c claim (ORDERS 18:22 — 48a57942 REJECTED, s4 EN line cut)
+Born-RED law tests/ci/rb-kinematics-s4-hint-air.test.mjs: every s4 instruction
+line (the phone Hint band, svg texts y 40..100) must clear the stage's VISIBLE
+boundary (tightest of svg rect + overflow-clipping ancestors) by >= 4 px on
+BOTH edges, AR+EN x 390+360, plain + focused, landed on step 4 via the r6
+closed-loop recipe; joined line text must still end with the authored
+chainHint tail (wrap may move words, nothing may drop). Root cause measured
+(probe-landed-geom-r7.mjs): focus mode sizes the svg max-width 100vw-20px
+(370 @390) while .dw-stage-frame clips at 358 — the widest EN line (52 chars,
+375.1 u, drawn to 378.9 CSS px) loses its final glyph at 374 ("positior" in
+the shipped frame). RED catalog law-red-r7.txt: en 390 focused -3 px, en 360
+focused -5.5 px; AR green 45-57 px everywhere; EN plain 6-6.5 px. Font-size
+relief is FROZEN by the 12 px scene-text floor at plain 360 (16 u = 12.7 px),
+so the treatment shortens the EN chainHint tail (content-preserving wrap is
+impossible: 3 authored segments x 3-line cap; 4 lines would need a 4th y-slot
+in the drawing band). RED wip pushed before the fix per orders.

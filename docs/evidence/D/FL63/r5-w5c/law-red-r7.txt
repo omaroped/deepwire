@@ -1,0 +1,41 @@
+# law-red-r7 — rb-kinematics-s4-hint-air.test.mjs BORN RED (ORDERS 18:22)
+# 2 FAILURES: en 390 focused minAir -3px (clipper .dw-stage-frame right=374 slices
+# the line drawn to 378.9 CSS px — the shipped frame shows "positior"), en 360
+# focused -5.5px. AR 4/4 cells green (>=45px); EN plain cells pass at 6-6.5px.
+# Run: PLAYWRIGHT_BROWSERS_PATH=$PWD/.pw-browsers bun tests/ci/rb-kinematics-s4-hint-air.test.mjs
+
+… reusing the current standalone build
+ok   ar 390 plain: lines=3 minAir=57px tail(الطرف)=true clipR=365 svgW=340 landed(counter 4 fill 98.6% chainDone true)
+       w-air L87 R87 "الحركة الأمامية FK سلسلة دوران"
+       w-air L84 R82 "كل مفصل يدير الوصلات التي بعده"
+       w-air L57 R57 "نجمع الحدود واحدًا واحدًا حتى موضع الطرف"
+ok   ar 390 focused: lines=3 minAir=47.5px tail(الطرف)=true clipR=374 svgW=370 landed(counter 4 fill 98.6% chainDone true)
+       w-air L83 R95 "الحركة الأمامية FK سلسلة دوران"
+       w-air L78.5 R88.5 "كل مفصل يدير الوصلات التي بعده"
+       w-air L47.5 R59.5 "نجمع الحدود واحدًا واحدًا حتى موضع الطرف"
+ok   ar 360 plain: lines=3 minAir=47.5px tail(الطرف)=true clipR=335 svgW=310 landed(counter 4 fill 98.7% chainDone true)
+       w-air L77.5 R77.5 "الحركة الأمامية FK سلسلة دوران"
+       w-air L75 R73 "كل مفصل يدير الوصلات التي بعده"
+       w-air L47.5 R47.5 "نجمع الحدود واحدًا واحدًا حتى موضع الطرف"
+ok   ar 360 focused: lines=3 minAir=45px tail(الطرف)=true clipR=344 svgW=340 landed(counter 4 fill 98.7% chainDone true)
+       w-air L75 R87 "الحركة الأمامية FK سلسلة دوران"
+       w-air L72 R82 "كل مفصل يدير الوصلات التي بعده"
+       w-air L45 R57 "نجمع الحدود واحدًا واحدًا حتى موضع الطرف"
+ok   en 390 plain: lines=3 minAir=6.5px tail(position)=true clipR=365 svgW=340 landed(counter 4 fill 98.8% chainDone true)
+       w-air L31 R31 "forward kinematics FK is a chain of rotations"
+       w-air L66.5 R66.5 "each joint turns every link after it"
+       w-air L6.5 R6.5 "we sum the terms one by one up to the tool position"
+FAIL en 390 focused: lines=3 minAir=-3px tail(position)=true clipR=374 svgW=370 landed(counter 4 fill 98.8% chainDone true)
+       w-air L33 R21 "forward kinematics FK is a chain of rotations"
+       w-air L72.5 R60.5 "each joint turns every link after it"
+       w-air L9 R-3 "we sum the terms one by one up to the tool position"
+ok   en 360 plain: lines=3 minAir=6px tail(position)=true clipR=335 svgW=310 landed(counter 4 fill 98.6% chainDone true)
+       w-air L27.5 R27.5 "forward kinematics FK is a chain of rotations"
+       w-air L60.5 R60.5 "each joint turns every link after it"
+       w-air L6 R6 "we sum the terms one by one up to the tool position"
+FAIL en 360 focused: lines=3 minAir=-5.5px tail(position)=true clipR=344 svgW=340 landed(counter 4 fill 98.6% chainDone true)
+       w-air L31 R19 "forward kinematics FK is a chain of rotations"
+       w-air L66.5 R54.5 "each joint turns every link after it"
+       w-air L6.5 R-5.5 "we sum the terms one by one up to the tool position"
+
+rb-kinematics-s4-hint-air: 2 FAILURES

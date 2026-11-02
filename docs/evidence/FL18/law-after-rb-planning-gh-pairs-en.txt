@@ -1,0 +1,29 @@
+FL18-desktop law-red — FINISH-LINE line 18 @ 1440 desktop (bbox ∩ polyline / label∩label)
+scope: courses=robotics langs=en viewport=1440x900 (the desktop slice; 390/360 stay FL1's ratchet)
+probe: VERBATIM port of tests/ci/rb-label-crossing.test.mjs (w8's FL1-w8 law ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-02T16:15:06.714Z — selftest 4/4 PASS; hungSkips=0 fontsCapped=0 shots=5 (/tmp/fl18-c2-green-en)
+rows: 11 total · 11 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
+
+RED robotics/rb-planning@1440:en:s1:label-crosses-line:Path Planning@648,205|line@720,195,0x13
+    «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-planning@1440:en:s1:label-crosses-line:A@398,681|line@403,290,633x403
+    «A» (398,681) crossed by a line sw=2.4 near (403,693)
+RED robotics/rb-planning@1440:en:s1:label-crosses-line:B@1031,278|line@403,290,633x403
+    «B» (1031,278) crossed by a line sw=2.4 near (1031,293)
+RED robotics/rb-planning@1440:en:s2:label-crosses-line:Path Planning@648,205|line@720,195,0x13
+    «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-planning@1440:en:s3:label-crosses-line:Path Planning@648,205|line@720,195,0x13
+    «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-planning@1440:en:s4:label-crosses-line:Path Planning@648,205|line@720,195,0x13
+    «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-planning@1440:en:s4:label-crosses-line:B@1031,278|polyline@403,290,633x403
+    «B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)
+RED robotics/rb-planning@1440:en:s4:label-crosses-line:A@398,681|line@406,693,8x0
+    «A» (398,681) crossed by a line sw=1.4 near (406,693)
+RED robotics/rb-planning@1440:en:s5:label-crosses-line:Path Planning@648,205|line@720,195,0x13
+    «Path Planning» (648,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-planning@1440:en:s5:label-crosses-line:A@398,681|polyline@403,290,633x403
+    «A» (398,681) crossed by a polyline sw=2.4 near (403,693)
+RED robotics/rb-planning@1440:en:s5:label-crosses-line:B@1031,278|polyline@403,290,633x403
+    «B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)

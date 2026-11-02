@@ -53,6 +53,7 @@ import {
   START,
   GOAL,
   RES,
+  COLS,
 } from "@/lib/planning/scenario";
 import { manhattan } from "@/lib/planning/astar";
 import {
@@ -78,6 +79,12 @@ const HIT_W = GR.hit ? cellToWorld(GR.hit.c, GR.hit.r) : null;
 const TOTAL_M = (N - 1) * RES; /* the path's length in metres */
 
 const pathCenter = (i: number): WorldPt => cellToWorld(R.path[i].c, R.path[i].r);
+
+/* the grid's screen edges — the margin lanes where a badge cell's g/h pair
+   reads from (Director 16:22: keep the pair, place it BESIDE the badge with
+   >= 4 px air — the badge owns the cell centre, the lane owns the beside) */
+const GRID_L = VIEW.toScreen({ x: 0, y: 0 }).x;
+const GRID_R = VIEW.toScreen({ x: COLS * RES, y: 0 }).x;
 
 /* the drawn portion of the path polyline: `upto` whole segments
    + a partial one — a pure function of the player clock */
@@ -169,25 +176,40 @@ function StepExpand({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: num
         <CellRect key={`op${i}`} c={o.cell.c} r={o.cell.r} fill={AMBER} opacity={0.24} />
       ))}
       {/* the g/h labels — ≤ 6, each inside its own cell (lane law).
-          The A/B badge cells are EXCLUDED (desktop only): the badge owns
-          that cell, and at the settled frame the start cell's `g 0 / h 18`
-          pair stacked under the A badge — both pairs crossed it (the s2
-          label∩label class @1440). The badge already carries the mark. */}
-      {few
-        .filter(
-          (l) =>
-            !(l.cell.c === START.c && l.cell.r === START.r) &&
-            !(l.cell.c === GOAL.c && l.cell.r === GOAL.r),
-        )
-        .map((l, i) => {
+          The A/B badge cells keep their pair too (Director 16:22 — the
+          rejected class-2 deletion left the caption's f = g + h with
+          nothing on stage): the badge owns the cell centre, so their pair
+          reads from the MARGIN lane beside the cell — same ±8/+9 offsets,
+          anchor flipped outward, ~17.6 u from the badge ring (the >= 4 px
+          air the open-cell-gh law row gates; the old in-centre stack
+          crossed the badge = the retired s2 label∩label keys). */}
+      {few.map((l, i) => {
         const s = VIEW.toScreen(cellToWorld(l.cell.c, l.cell.r));
+        const isStart = l.cell.c === START.c && l.cell.r === START.r;
+        const isGoal = l.cell.c === GOAL.c && l.cell.r === GOAL.r;
+        const gl = fillTpl(L.ghG, { g: fmtCount(l.g, L.lang) });
+        const hl = fillTpl(L.ghH, { h: fmtCount(l.h, L.lang) });
+        if (isStart || isGoal) {
+          const gx = isStart ? q2(GRID_L - 4) : q2(GRID_R + 4);
+          const anc = isStart ? "end" : "start";
+          return (
+            <g key={`gh${i}`}>
+              <Lbl x={gx} y={q2(s.y - 8)} size={14} weight={700} anchor={anc} fill="var(--ink)">
+                {gl}
+              </Lbl>
+              <Lbl x={gx} y={q2(s.y + 9)} size={14} weight={700} anchor={anc} fill="var(--ink-2)">
+                {hl}
+              </Lbl>
+            </g>
+          );
+        }
         return (
           <g key={`gh${i}`}>
             <Lbl x={s.x} y={q2(s.y - 8)} size={14} weight={700} fill="var(--ink)">
-              {fillTpl(L.ghG, { g: fmtCount(l.g, L.lang) })}
+              {gl}
             </Lbl>
             <Lbl x={s.x} y={q2(s.y + 9)} size={14} weight={700} fill="var(--ink-2)">
-              {fillTpl(L.ghH, { h: fmtCount(l.h, L.lang) })}
+              {hl}
             </Lbl>
           </g>
         );

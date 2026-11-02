@@ -1,0 +1,123 @@
+{
+ "scope": {
+  "courses": [
+   "robotics"
+  ],
+  "langs": [
+   "ar"
+  ],
+  "vw": 1440
+ },
+ "rows": [
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«تخطيط المسار» (657,205) crossed by a line sw=1.5 near (720,205)",
+   "sig": "تخطيط المسار@657,205|line@720,195,0x13"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«A» (398,681) crossed by a line sw=2.4 near (403,693)",
+   "sig": "A@398,681|line@403,290,633x403"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«B» (1031,278) crossed by a line sw=2.4 near (1031,293)",
+   "sig": "B@1031,278|line@403,290,633x403"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«تخطيط المسار» (657,205) crossed by a line sw=1.5 near (720,205)",
+   "sig": "تخطيط المسار@657,205|line@720,195,0x13"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«تخطيط المسار» (657,205) crossed by a line sw=1.5 near (720,205)",
+   "sig": "تخطيط المسار@657,205|line@720,195,0x13"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«تخطيط المسار» (657,205) crossed by a line sw=1.5 near (720,205)",
+   "sig": "تخطيط المسار@657,205|line@720,195,0x13"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)",
+   "sig": "B@1031,278|polyline@403,290,633x403"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«A» (398,681) crossed by a line sw=1.4 near (406,693)",
+   "sig": "A@398,681|line@406,693,8x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«تخطيط المسار» (657,205) crossed by a line sw=1.5 near (720,205)",
+   "sig": "تخطيط المسار@657,205|line@720,195,0x13"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«A» (398,681) crossed by a polyline sw=2.4 near (403,693)",
+   "sig": "A@398,681|polyline@403,290,633x403"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)",
+   "sig": "B@1031,278|polyline@403,290,633x403"
+  }
+ ]
+}

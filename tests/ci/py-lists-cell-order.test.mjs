@@ -67,7 +67,10 @@ for (const lang of ["ar", "en"]) {
     ]) {
       const html = renderToStaticMarkup(React.createElement(Comp, { step, stepT: 1, labels: LL }));
       tables += (html.match(/data-dw-vars="true"/g) || []).length;
-      sections.push(`<div data-scene="${tag}-${lang}">${html}</div>`);
+      /* dir matches the page truth: the AR site renders <html dir="rtl">
+         — the fixture inherits it so the cells are measured in the same
+         directional environment the learner sees (live-probed at 390) */
+      sections.push(`<div data-scene="${tag}-${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}">${html}</div>`);
     }
   }
   for (const [tag, Comp] of [
@@ -76,7 +79,7 @@ for (const lang of ["ar", "en"]) {
   ]) {
     const html = renderToStaticMarkup(React.createElement(Comp, { step: 4, stepT: 1, labels: TL }));
     tables += (html.match(/data-dw-vars="true"/g) || []).length;
-    sections.push(`<div data-scene="${tag}-${lang}">${html}</div>`);
+    sections.push(`<div data-scene="${tag}-${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}">${html}</div>`);
   }
 }
 if (tables < 16) throw new Error(`the SSR carried only ${tables} data-dw-vars tables — the §8 tables are gone`);

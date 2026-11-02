@@ -1,0 +1,4 @@
+✓ the MUST-FAIL control (the pre-fix plain-string cell) is flagged
+✓ the fixture yielded real list cells (16 over 16 tables)
+✓ every list cell reads [ first, in code order — AR+EN, both compositions
+py-lists cell-order: PASS (16 vars tables, every list cell in code order)

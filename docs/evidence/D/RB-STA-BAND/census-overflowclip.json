@@ -1,0 +1,398 @@
+{
+ "counted": 8,
+ "redRows": 0,
+ "rows": [
+  {
+   "key": "rbsta-ar-390-s1",
+   "m": {
+    "vis": {
+     "t": 185,
+     "b": 375.1,
+     "l": 26,
+     "r": 364
+    },
+    "plate": {
+     "t": 327.2,
+     "b": 370.2,
+     "l": 31.6,
+     "r": 145
+    },
+    "fbLines": [
+     {
+      "txt": "التغذية الراجعة",
+      "t": 332.5,
+      "b": 347.5,
+      "l": 54.3,
+      "r": 122.3
+     },
+     {
+      "txt": "السر كله",
+      "t": 349.4,
+      "b": 364.4,
+      "l": 69.8,
+      "r": 106.8
+     }
+    ],
+    "card": {
+     "t": 442,
+     "b": 642
+    },
+    "paras": [
+     {
+      "txt": "الفكرة: ثلاث مراحل على حلقة واحدة ",
+      "lines": 13,
+      "sliced": []
+     },
+     {
+      "txt": "الشرح",
+      "lines": 1,
+      "sliced": []
+     },
+     {
+      "txt": "الدورة في أنقى صورة: عين، فحساب، ف",
+      "lines": 2,
+      "sliced": []
+     }
+    ],
+    "cardScroll": {
+     "oy": "auto",
+     "sh": 446,
+     "ch": 198
+    }
+   }
+  },
+  {
+   "key": "rbsta-ar-390-s3",
+   "m": {
+    "vis": {
+     "t": 185,
+     "b": 375.1,
+     "l": 26,
+     "r": 364
+    },
+    "plate": null,
+    "fbLines": [],
+    "card": {
+     "t": 442,
+     "b": 642
+    },
+    "paras": [
+     {
+      "txt": "الفكرة: المكنسة الحقيقية تغلق الحل",
+      "lines": 12,
+      "sliced": []
+     },
+     {
+      "txt": "الشرح",
+      "lines": 1,
+      "sliced": []
+     },
+     {
+      "txt": "الحلقة تُغلق: نبض استشعار، ففرق خط",
+      "lines": 2,
+      "sliced": []
+     }
+    ],
+    "cardScroll": {
+     "oy": "auto",
+     "sh": 497,
+     "ch": 198
+    }
+   }
+  },
+  {
+   "key": "rbsta-en-390-s1",
+   "m": {
+    "vis": {
+     "t": 185,
+     "b": 375.1,
+     "l": 26,
+     "r": 364
+    },
+    "plate": {
+     "t": 327.2,
+     "b": 370.2,
+     "l": 31.6,
+     "r": 145
+    },
+    "fbLines": [
+     {
+      "txt": "feedback",
+      "t": 332.5,
+      "b": 347.5,
+      "l": 62.3,
+      "r": 114.3
+     },
+     {
+      "txt": "the whole secret",
+      "t": 349.4,
+      "b": 364.4,
+      "l": 40.3,
+      "r": 136.3
+     }
+    ],
+    "card": {
+     "t": 442,
+     "b": 642
+    },
+    "paras": [
+     {
+      "txt": "The idea: three phases on one ring",
+      "lines": 17,
+      "sliced": []
+     },
+     {
+      "txt": "Narration",
+      "lines": 1,
+      "sliced": []
+     },
+     {
+      "txt": "the cycle in its purest form: an e",
+      "lines": 3,
+      "sliced": []
+     }
+    ],
+    "cardScroll": {
+     "oy": "auto",
+     "sh": 499,
+     "ch": 198
+    }
+   }
+  },
+  {
+   "key": "rbsta-en-390-s3",
+   "m": {
+    "vis": {
+     "t": 185,
+     "b": 375.1,
+     "l": 26,
+     "r": 364
+    },
+    "plate": null,
+    "fbLines": [],
+    "card": {
+     "t": 442,
+     "b": 642
+    },
+    "paras": [
+     {
+      "txt": "The idea: the real vacuum closes t",
+      "lines": 16,
+      "sliced": []
+     },
+     {
+      "txt": "Narration",
+      "lines": 1,
+      "sliced": []
+     },
+     {
+      "txt": "closing the loop: a sensing pulse,",
+      "lines": 2,
+      "sliced": []
+     }
+    ],
+    "cardScroll": {
+     "oy": "auto",
+     "sh": 502,
+     "ch": 198
+    }
+   }
+  },
+  {
+   "key": "rbsta-ar-360-s1",
+   "m": {
+    "vis": {
+     "t": 185,
+     "b": 358.3,
+     "l": 26,
+     "r": 334
+    },
+    "plate": {
+     "t": 314.6,
+     "b": 353.8,
+     "l": 31.1,
+     "r": 134.4
+    },
+    "fbLines": [
+     {
+      "txt": "التغذية الراجعة",
+      "t": 319.3,
+      "b": 333.3,
+      "l": 49.3,
+      "r": 116.3
+     },
+     {
+      "txt": "السر كله",
+      "t": 334.7,
+      "b": 348.7,
+      "l": 65.3,
+      "r": 100.3
+     }
+    ],
+    "card": {
+     "t": 386,
+     "b": 538
+    },
+    "paras": [
+     {
+      "txt": "الفكرة: ثلاث مراحل على حلقة واحدة ",
+      "lines": 14,
+      "sliced": []
+     },
+     {
+      "txt": "الشرح",
+      "lines": 1,
+      "sliced": []
+     },
+     {
+      "txt": "الدورة في أنقى صورة: عين، فحساب، ف",
+      "lines": 2,
+      "sliced": []
+     }
+    ],
+    "cardScroll": {
+     "oy": "auto",
+     "sh": 413,
+     "ch": 150
+    }
+   }
+  },
+  {
+   "key": "rbsta-ar-360-s3",
+   "m": {
+    "vis": {
+     "t": 185,
+     "b": 358.3,
+     "l": 26,
+     "r": 334
+    },
+    "plate": null,
+    "fbLines": [],
+    "card": {
+     "t": 386,
+     "b": 538
+    },
+    "paras": [
+     {
+      "txt": "الفكرة: المكنسة الحقيقية تغلق الحل",
+      "lines": 13,
+      "sliced": []
+     },
+     {
+      "txt": "الشرح",
+      "lines": 1,
+      "sliced": []
+     },
+     {
+      "txt": "الحلقة تُغلق: نبض استشعار، ففرق خط",
+      "lines": 2,
+      "sliced": []
+     }
+    ],
+    "cardScroll": {
+     "oy": "auto",
+     "sh": 464,
+     "ch": 150
+    }
+   }
+  },
+  {
+   "key": "rbsta-en-360-s1",
+   "m": {
+    "vis": {
+     "t": 185,
+     "b": 358.3,
+     "l": 26,
+     "r": 334
+    },
+    "plate": {
+     "t": 314.6,
+     "b": 353.8,
+     "l": 31.1,
+     "r": 134.4
+    },
+    "fbLines": [
+     {
+      "txt": "feedback",
+      "t": 319.3,
+      "b": 333.3,
+      "l": 58.8,
+      "r": 107.8
+     },
+     {
+      "txt": "the whole secret",
+      "t": 334.7,
+      "b": 348.7,
+      "l": 39.8,
+      "r": 125.8
+     }
+    ],
+    "card": {
+     "t": 386,
+     "b": 538
+    },
+    "paras": [
+     {
+      "txt": "The idea: three phases on one ring",
+      "lines": 19,
+      "sliced": []
+     },
+     {
+      "txt": "Narration",
+      "lines": 1,
+      "sliced": []
+     },
+     {
+      "txt": "the cycle in its purest form: an e",
+      "lines": 3,
+      "sliced": []
+     }
+    ],
+    "cardScroll": {
+     "oy": "auto",
+     "sh": 442,
+     "ch": 150
+    }
+   }
+  },
+  {
+   "key": "rbsta-en-360-s3",
+   "m": {
+    "vis": {
+     "t": 185,
+     "b": 358.3,
+     "l": 26,
+     "r": 334
+    },
+    "plate": null,
+    "fbLines": [],
+    "card": {
+     "t": 386,
+     "b": 538
+    },
+    "paras": [
+     {
+      "txt": "The idea: the real vacuum closes t",
+      "lines": 17,
+      "sliced": []
+     },
+     {
+      "txt": "Narration",
+      "lines": 1,
+      "sliced": []
+     },
+     {
+      "txt": "closing the loop: a sensing pulse,",
+      "lines": 3,
+      "sliced": []
+     }
+    ],
+    "cardScroll": {
+     "oy": "auto",
+     "sh": 466,
+     "ch": 150
+    }
+   }
+  }
+ ]
+}

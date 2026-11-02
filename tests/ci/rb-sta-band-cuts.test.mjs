@@ -121,7 +121,10 @@ const MEASURE = () => {
      cuts through its box (line.t + 1 < edge < line.b − 1). The edges
      start at the card band; the fix (a whole-line flow clamp) clips
      at its own boundary INSIDE the band, so the detector walks the
-     real paint order instead of assuming the band is the only cut. */
+     real paint order instead of assuming the band is the only cut.
+     ORDERS 20:00: overflow-y CLIP counts too — a clip ancestor cuts
+     paint at its bottom exactly like hidden/auto/scroll (it just
+     cannot scroll), so `visible` is the only non-edge. */
   const dlg = document.querySelector(".concept-overlay-dialog");
   const card = dlg ? dlg.querySelector(".dw-narr-card") : null;
   if (!card) return { ...out, noCard: true };
@@ -130,12 +133,13 @@ const MEASURE = () => {
   const paras = [];
   for (const p of card.querySelectorAll("p")) {
     /* the clip edges this paragraph paints under: card band + every
-       clipping ancestor up to the dialog (the flow wrapper included) */
+       clipping ancestor up to the dialog (the flow wrapper included;
+       auto/scroll/hidden/clip all cut paint — only visible does not) */
     const edges = [bandB];
     let anc = p.parentElement;
     while (anc && anc !== dlg && anc !== document.body) {
       const st = getComputedStyle(anc);
-      if (st.overflowY !== "visible" && st.overflowY !== "clip") {
+      if (st.overflowY !== "visible") {
         edges.push(anc.getBoundingClientRect().bottom);
       }
       anc = anc.parentElement;

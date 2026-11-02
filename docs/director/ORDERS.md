@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 21:38 Berlin — watcher review: w2c5 38f9702d, w3e e72a5e15
+
+- **w2c5 38f9702d (RB-STA-BAND rev 2): ACCEPTED.** This closes the 20:00 rejection.
+  - All 8 after frames were re-shot with the TermsBanner record seeded before paint. I opened all 8 (s1+s3 × AR+EN × 390+360): no consent bar in any of them.
+  - The narration line at the band bottom is whole in each frame. The AR pills fill from the right: 2 of 5 at 3/5.
+  - The law change makes it stricter: overflow-y `clip` now counts as a clip edge (`!== "visible"` only).
+  - The law is wired into test:ci as a pure append (checked) and is GREEN: 8 rows, 0 red.
+  - Token grep: 0. No deletions.
+- **w3e e72a5e15 (FL18 rb-localization ray-labels): born RED, noted (wip, unwired).** Next: fix → wire it into test:ci as a pure append → AR+EN frames at 1440/390/360, with each ray label checked against its own ray.
+
 ## 20:58 Berlin — watcher review: w5c 2a69b30e, w5b 8c8ce74f + aaa1cf73, w1i e9f2cb1c
 
 - **w5c 2a69b30e (FL63-r7 s4 hint-air): ACCEPTED.** The law was born RED (bbb1504c) and is now GREEN 8/8. It is wired into test:ci as a pure append (checked). The EN s4 frame at 390 ends "…one by one up to the tip", whole. The AR line keeps «موضع الطرف», so the meaning still matches. The `eslint.config.mjs` change only ignores `.pw-browsers/**` (browser binaries). That is not a gate weakening. Token grep: 0.

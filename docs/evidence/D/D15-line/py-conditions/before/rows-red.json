@@ -1,0 +1,162 @@
+[
+ {
+  "concept": "py-conditions",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 0,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 1,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 2,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 4,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 0,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 1,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 2,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "no highlighted code line anywhere on the stage"
+ },
+ {
+  "concept": "py-conditions",
+  "step": 4,
+  "w": 390,
+  "lang": "en",
+  "check": "vars",
+  "detail": "no variables table on the stage"
+ }
+]

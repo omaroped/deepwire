@@ -62,6 +62,12 @@ for (const [tag, src] of [["mobile", mobSrc], ["mobile-parts", mobPartsSrc]]) {
   ok(`[${tag}] all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
   ok(`[${tag}] all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
 }
+/* the chip law can't go vacuous: the two files together carry ≥ 1
+   authored chip fontSize (the Director 00:00 gap, closed) */
+{
+  const chips = [...mobSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g), ...mobPartsSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)];
+  ok(`the two phone files together carry ≥ 1 chip (${chips.length})`, chips.length >= 1);
+}
 
 /* ============================================================
    C. labels by reference — no inline bilingual, EN digit law

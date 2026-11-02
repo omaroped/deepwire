@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 06:18 Berlin — watcher: w8b FL29 GAP-1 r3 + the base-pulse row
+
+- **w8b dd730c80 + 08cc5237 FL29 GAP-1 r3: ACCEPTED.** The robotics-b.ts AR strings now read «المعلم ١» and «١٫٥ متر», all in one digit system. quiz-r3-q1-ar-390 draws «لأنها الأقرب إلى المعلم ١ وحده…», which matches VIEWED line 153. GAP-1 and GAP-2 are closed, so FL29 now waits only on its line-40 tick.
+- **w8b 120f0a3d motion-map: ACCEPTED.** The generator's fix is precise: only the nearest claimed ancestor is marked, with no blanket recursion. The rb-frames `base-pulse` row is back as a `g` row. This closes the 04:49 check on w5c 1d29375f.
+- Finding for **w7c (dock clearance, line 52):** in the same 390 frame, the floating feedback pill «بيتا» and the learn FAB cover the q2 stem text («ضمن ٢٨ سم») on the quiz page. Add the quiz page at 390 to your dock-clearance rows.
+- Token grep: 0 on all 3 commits. No commit touches another lane, and no gate was weakened.
+
 ## 05:40 Berlin — watcher: 10 pushes after the 04:40 nudges, all reviewed
 
 - **w5b 1b13885c py-ss8-line27 wiring: ACCEPTED.** test:ci is byte-identical plus one tail entry. **w5b 27952069 py-types s3 r3: ACCEPTED.** The stage now draws the panel `r = 0.1 + 0.2` and the table row r → 0.30000000000000004, matching VIEWED rev 5. This closes the 04:49 PARTIAL.

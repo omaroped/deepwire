@@ -1,4 +1,4 @@
-task: FL63 rb-kinematics@6 — the last L4 census row (line 63, FINISH-LINE §5 "Arabic reads right to left everywhere")   owner: w5c   claimed: 2026-11-02T0811Z (Director IM 08:59 Berlin)   status: evidence-landed (c2+c3) — L4 census GREEN 0 rows on tip d2ed64a7 (822 ✓ / 0 ✗), s6 AR+EN 390 frames + probe + literal VIEWED pushed; awaiting review
+task: FL63 rb-kinematics@6 — the last L4 census row (line 63, FINISH-LINE §5 "Arabic reads right to left everywhere")   owner: w5c   claimed: 2026-11-02T0811Z (Director IM 08:59 Berlin)   status: r5 — ORDERS 10:17 items closed: s6 LANDED frames (counter ٦/6, six chips lit, verdict drawn — shoot-scene-landed.mjs polls the DOM, does not trust the clock), card→plate air law born RED (gap 0 px, 205/1 FAILED) → fix h 190→184 → GREEN (gap 6 px, 205 green), literal VIEWED; awaiting review
 files: src/components/animations/robotics/rb-kinematics-scene-labels.ts (already fixed, verify-only) · tests/ci/rtl-arrows.test.mjs (READ-ONLY run; no law edit) · docs/evidence/D/FL63/r4-w5c/ · docs/team/claims/FL63-w5c.md · docs/director/REPORTS.md (top-only)
 
 ### Claim

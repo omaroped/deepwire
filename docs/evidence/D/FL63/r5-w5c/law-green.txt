@@ -1,0 +1,206 @@
+✓ the lesson arm is [0.42, 0.34, 0.23] m (old proportions, Σ 0.99)
+✓ DEG is the single deg↔rad boundary: 180/π
+✓ REACH = reachAnnulus(LINKS): inner 0 (3-link), outer Σ = 0.99 m
+✓ REST_Q (shoulder 42°): q1 inside the floor-mount limit [0, π]
+✓ TARGET_Q (shoulder 22°): q1 inside the floor-mount limit [0, π]
+✓ CHAIN_Q (shoulder 38°): q1 inside the floor-mount limit [0, π]
+✓ SWAY0_Q (the sway at t=0): q1 inside the floor-mount limit [0, π]
+✓ ANCHORS[0] (0 meet): q1 inside the floor-mount limit [0, π]
+✓ ANCHORS[1] (1 dof): q1 inside the floor-mount limit [0, π]
+✓ ANCHORS[2] (2 fk): q1 inside the floor-mount limit [0, π]
+✓ ANCHORS[3] (3 chain): q1 inside the floor-mount limit [0, π]
+✓ ANCHORS[4] (4 workspace): q1 inside the floor-mount limit [0, π]
+✓ ANCHORS[5] (5 why): q1 inside the floor-mount limit [0, π]
+✓ poseAt(t=0.0000): q1 inside the floor-mount limit [0, π]
+✓ sway(t=0.0000): q1 inside the floor-mount limit [0, π]
+✓ poseAt(t=0.0833): q1 inside the floor-mount limit [0, π]
+✓ sway(t=0.0833): q1 inside the floor-mount limit [0, π]
+✓ poseAt(t=0.1667): q1 inside the floor-mount limit [0, π]
+✓ sway(t=0.1667): q1 inside the floor-mount limit [0, π]
+✓ poseAt(t=0.2500): q1 inside the floor-mount limit [0, π]
+✓ sway(t=0.2500): q1 inside the floor-mount limit [0, π]
+✓ poseAt(t=0.3333): q1 inside the floor-mount limit [0, π]
+✓ sway(t=0.3333): q1 inside the floor-mount limit [0, π]
+✓ poseAt(t=0.4167): q1 inside the floor-mount limit [0, π]
+✓ sway(t=0.4167): q1 inside the floor-mount limit [0, π]
+✓ poseAt(t=0.5000): q1 inside the floor-mount limit [0, π]
+✓ sway(t=0.5000): q1 inside the floor-mount limit [0, π]
+✓ poseAt(t=0.5833): q1 inside the floor-mount limit [0, π]
+✓ sway(t=0.5833): q1 inside the floor-mount limit [0, π]
+✓ poseAt(t=0.6667): q1 inside the floor-mount limit [0, π]
+✓ sway(t=0.6667): q1 inside the floor-mount limit [0, π]
+✓ poseAt(t=0.7500): q1 inside the floor-mount limit [0, π]
+✓ sway(t=0.7500): q1 inside the floor-mount limit [0, π]
+✓ poseAt(t=0.8333): q1 inside the floor-mount limit [0, π]
+✓ sway(t=0.8333): q1 inside the floor-mount limit [0, π]
+✓ poseAt(t=0.9167): q1 inside the floor-mount limit [0, π]
+✓ sway(t=0.9167): q1 inside the floor-mount limit [0, π]
+✓ poseAt(t=1.0000): q1 inside the floor-mount limit [0, π]
+✓ sway(t=1.0000): q1 inside the floor-mount limit [0, π]
+✓ poseAt(0) lands exactly on REST_Q (the morph anchor)
+✓ poseAt(1) lands exactly on TARGET_Q (the sweep end)
+✓ sweep(0) = 0 (the ramp starts at rest)
+✓ sweep(1) = 1 (the ramp reaches TARGET by stepT 1 — smooth clamps past 1/1.15)
+✓ sweep is monotone non-decreasing over the step (an ease ramp, never backward)
+✓ REST_Q tool = (0.42, 0.81) m from the base frame — the scene readout's fk-truth, recomputed
+✓ TARGET_Q tool = (0.63, 0.67) m — recomputed, never trusted
+✓ TRAJ samples the REST→TARGET tool path at 31 world-metre points
+✓ TRAJ[0] (t=0.000): tool == independent exact fk within the q2 floor (0.005 m/axis)
+✓ TRAJ[2] (t=0.067): tool == independent exact fk within the q2 floor (0.005 m/axis)
+✓ TRAJ[4] (t=0.133): tool == independent exact fk within the q2 floor (0.005 m/axis)
+✓ TRAJ[6] (t=0.200): tool == independent exact fk within the q2 floor (0.005 m/axis)
+✓ TRAJ[8] (t=0.267): tool == independent exact fk within the q2 floor (0.005 m/axis)
+✓ TRAJ[10] (t=0.333): tool == independent exact fk within the q2 floor (0.005 m/axis)
+✓ TRAJ[12] (t=0.400): tool == independent exact fk within the q2 floor (0.005 m/axis)
+✓ TRAJ[14] (t=0.467): tool == independent exact fk within the q2 floor (0.005 m/axis)
+✓ TRAJ[16] (t=0.533): tool == independent exact fk within the q2 floor (0.005 m/axis)
+✓ TRAJ[18] (t=0.600): tool == independent exact fk within the q2 floor (0.005 m/axis)
+✓ TRAJ[20] (t=0.667): tool == independent exact fk within the q2 floor (0.005 m/axis)
+✓ TRAJ[22] (t=0.733): tool == independent exact fk within the q2 floor (0.005 m/axis)
+✓ TRAJ[24] (t=0.800): tool == independent exact fk within the q2 floor (0.005 m/axis)
+✓ TRAJ[26] (t=0.867): tool == independent exact fk within the q2 floor (0.005 m/axis)
+✓ TRAJ[28] (t=0.933): tool == independent exact fk within the q2 floor (0.005 m/axis)
+✓ TRAJ[30] (t=1.000): tool == independent exact fk within the q2 floor (0.005 m/axis)
+✓ TRAJ worst independent-fk gap 0.00483 m at i=12 (≤ 0.005 hydration floor)
+✓ VIEW is the derived fitView of the reach bounds (D2b): scale + x origin exact
+✓ VIEW origin = the fitted origin translated below the header band (+152 px)
+✓ VIEW.toScreen == the y-flip affine (origin + x·pxPerM, origin − y·pxPerM) to 0.01 px on 7 probes
+✓ TRAJ through the kit VIEW: worst independent-fk gap 0.6900 px at i=12 (≤ 0.72 px = the 0.005 m floor at 142.34 px/m)
+✓ DOME paints the upper semicircle at 25 samples
+✓ DOME: every point == the exact outer-reach semicircle (worst 0.00500 m at i=4 ≤ 0.005 m/axis)
+✓ DOME[8]: worst radius gap 0.681 px ≤ the 1.01 px hydration floor (√2·0.005 m)
+✓ pointAt(TRAJ, 0) == the first trajectory point
+✓ pointAt(TRAJ, 1) == the last trajectory point
+✓ pointAt is the segment lerp (mid-segment continuity holds on all 30 segments)
+✓ CHAIN carries three terms (one per joint)
+✓ CHAIN term numbers are 1, 2, 3
+✓ CHAIN[1].sum == fk(CHAIN_Q).joints[1] exactly (the running sum IS the joint)
+✓ CHAIN[1].sum == hand cumulative Σ l·cos/sin(q1+…+q1) within the q2 floor
+✓ CHAIN[1].d == hand increment l1·(cos, sin)(q1+…+q1) within the two-rounding floor (0.0075 m)
+✓ CHAIN[1] rotates FROM the previous link's direction (0 at the base)
+✓ CHAIN[1].to == hand absolute direction q1+…+q1 within the q2 floor
+✓ CHAIN[2].sum == fk(CHAIN_Q).joints[2] exactly (the running sum IS the joint)
+✓ CHAIN[2].sum == hand cumulative Σ l·cos/sin(q1+…+q2) within the q2 floor
+✓ CHAIN[2].d == hand increment l2·(cos, sin)(q1+…+q2) within the two-rounding floor (0.0075 m)
+✓ CHAIN[2] rotates FROM the previous link's direction (term 1's to)
+✓ CHAIN[2].to == hand absolute direction q1+…+q2 within the q2 floor
+✓ CHAIN[3].sum == fk(CHAIN_Q).joints[3] exactly (the running sum IS the joint)
+✓ CHAIN[3].sum == hand cumulative Σ l·cos/sin(q1+…+q3) within the q2 floor
+✓ CHAIN[3].d == hand increment l3·(cos, sin)(q1+…+q3) within the two-rounding floor (0.0075 m)
+✓ CHAIN[3] rotates FROM the previous link's direction (term 2's to)
+✓ CHAIN[3].to == hand absolute direction q1+…+q3 within the q2 floor
+✓ DUR = 24 s (three 8 s beats, inside the 20–40 s rhythm)
+✓ the loop tsx declares the SAME DUR (the manifest greps it — lockstep law)
+✓ 13 keyTimes (hold · sweep-out · return · hold ×3 + the wrap)
+✓ KT_LIST spans [0,1]: starts at 0, ends at 1
+✓ KT_LIST strictly increasing, all inside [0,1]
+✓ KT string == KT_LIST at SMIL's 4-decimal keyTimes
+✓ the beat boundaries (0.3333/0.6667) sit ON keyTimes
+✓ Q1 wrap: first == last (seamless L4)
+✓ Q2 wrap: first == last
+✓ Q3 wrap: first == last
+✓ interval 0 [0, 0.04]: at most ONE joint moves (hold)
+✓ interval 1 [0.04, 0.24]: at most ONE joint moves (joint 1)
+✓ interval 2 [0.24, 0.31]: at most ONE joint moves (joint 1)
+✓ interval 3 [0.31, 0.3333]: at most ONE joint moves (hold)
+✓ interval 4 [0.3333, 0.3733]: at most ONE joint moves (hold)
+✓ interval 5 [0.3733, 0.5733]: at most ONE joint moves (joint 2)
+✓ interval 6 [0.5733, 0.6433]: at most ONE joint moves (joint 2)
+✓ interval 7 [0.6433, 0.6667]: at most ONE joint moves (hold)
+✓ interval 8 [0.6667, 0.7067]: at most ONE joint moves (hold)
+✓ interval 9 [0.7067, 0.9067]: at most ONE joint moves (joint 3)
+✓ interval 10 [0.9067, 0.9767]: at most ONE joint moves (joint 3)
+✓ interval 11 [0.9767, 1]: at most ONE joint moves (hold)
+✓ the three sweep supports are pairwise disjoint (one joint at a time, globally)
+✓ exactly 6 of the 12 intervals move a joint (sweep-out + return per beat)
+✓ joint 1's sweep stays inside its own beat window [0,0.3333]
+✓ joint 2's sweep stays inside its own beat window [0.3333,0.6667]
+✓ joint 3's sweep stays inside its own beat window [0.6667,1]
+✓ BEATS are the exact thirds
+✓ each caption window sits inside its beat and holds ≥ 2.5 s at full contrast after the 3 % fades (L3)
+✓ q1 sweep stays inside [0, 180]° (the floor-mount law in degrees)
+✓ q2/q3 sweeps stay inside [−180, 180]°
+✓ every published degree is a finite number
+✓ rest/peak constants == the §5 beat plan (15→165 · 0→95 · 0→75)
+✓ the sweeps actually reach their peaks (max Q1 == Q1_PEAK, max Q2 == Q2_PEAK, max Q3 == Q3_PEAK)
+✓ J1/J2/J3 carry exactly one value per keyTime
+✓ J1 == f2(−q1) per keyTime (screen rotate = −q: the y-down sign law)
+✓ J2 == f2(−q2) per keyTime
+✓ J3 == f2(−q3) per keyTime
+✓ B2C == q1 per sample (badge 2's counter-rotation; tol 0.01)
+✓ B3C == q1+q2 per sample (badge 3's counter-rotation = the absolute link-2 direction; tol 0.01)
+✓ B2C string == f2(Q1) per field
+✓ B3C string == f2(Q1+Q2) per field
+✓ one published sample per keyTime
+✓ sample.q == the keyed degrees in radians (6-dec published)
+✓ sample.abs == the running sum of q (the absolute link directions, q2 floor)
+✓ sample.beat == the beat at its keyTime
+✓ sample.tipPx IS jointsPx[3] (the drawn TCP)
+✓ sample t=0.0000: all 4 joints re-derive from fk(q, LINKS_M) → (BX + x·PX_PER_M, BY − y·PX_PER_M) within 0.05 px (worst 0.0000)
+✓ sample t=0.0400: all 4 joints re-derive from fk(q, LINKS_M) → (BX + x·PX_PER_M, BY − y·PX_PER_M) within 0.05 px (worst 0.0000)
+✓ sample t=0.2400: all 4 joints re-derive from fk(q, LINKS_M) → (BX + x·PX_PER_M, BY − y·PX_PER_M) within 0.05 px (worst 0.0000)
+✓ sample t=0.3100: all 4 joints re-derive from fk(q, LINKS_M) → (BX + x·PX_PER_M, BY − y·PX_PER_M) within 0.05 px (worst 0.0000)
+✓ sample t=0.3333: all 4 joints re-derive from fk(q, LINKS_M) → (BX + x·PX_PER_M, BY − y·PX_PER_M) within 0.05 px (worst 0.0000)
+✓ sample t=0.3733: all 4 joints re-derive from fk(q, LINKS_M) → (BX + x·PX_PER_M, BY − y·PX_PER_M) within 0.05 px (worst 0.0000)
+✓ sample t=0.5733: all 4 joints re-derive from fk(q, LINKS_M) → (BX + x·PX_PER_M, BY − y·PX_PER_M) within 0.05 px (worst 0.0000)
+✓ sample t=0.6433: all 4 joints re-derive from fk(q, LINKS_M) → (BX + x·PX_PER_M, BY − y·PX_PER_M) within 0.05 px (worst 0.0000)
+✓ sample t=0.6667: all 4 joints re-derive from fk(q, LINKS_M) → (BX + x·PX_PER_M, BY − y·PX_PER_M) within 0.05 px (worst 0.0000)
+✓ sample t=0.7067: all 4 joints re-derive from fk(q, LINKS_M) → (BX + x·PX_PER_M, BY − y·PX_PER_M) within 0.05 px (worst 0.0000)
+✓ sample t=0.9067: all 4 joints re-derive from fk(q, LINKS_M) → (BX + x·PX_PER_M, BY − y·PX_PER_M) within 0.05 px (worst 0.0000)
+✓ sample t=0.9767: all 4 joints re-derive from fk(q, LINKS_M) → (BX + x·PX_PER_M, BY − y·PX_PER_M) within 0.05 px (worst 0.0000)
+✓ sample t=1.0000: all 4 joints re-derive from fk(q, LINKS_M) → (BX + x·PX_PER_M, BY − y·PX_PER_M) within 0.05 px (worst 0.0000)
+✓ re-derivation worst axis over all 13 samples: 0.0000 px (the published pixels are fk, nothing hand-placed)
+✓ drawn chain over the J strings lands on the published joints at t=0.0000 (worst 0.884 px ≤ 1.04 = the q2 hydration floor at 205 px/m)
+✓ drawn chain over the J strings lands on the published joints at t=0.0400 (worst 0.884 px ≤ 1.04 = the q2 hydration floor at 205 px/m)
+✓ drawn chain over the J strings lands on the published joints at t=0.2400 (worst 0.884 px ≤ 1.04 = the q2 hydration floor at 205 px/m)
+✓ drawn chain over the J strings lands on the published joints at t=0.3100 (worst 0.884 px ≤ 1.04 = the q2 hydration floor at 205 px/m)
+✓ drawn chain over the J strings lands on the published joints at t=0.3333 (worst 0.884 px ≤ 1.04 = the q2 hydration floor at 205 px/m)
+✓ drawn chain over the J strings lands on the published joints at t=0.3733 (worst 0.884 px ≤ 1.04 = the q2 hydration floor at 205 px/m)
+✓ drawn chain over the J strings lands on the published joints at t=0.5733 (worst 0.887 px ≤ 1.04 = the q2 hydration floor at 205 px/m)
+✓ drawn chain over the J strings lands on the published joints at t=0.6433 (worst 0.884 px ≤ 1.04 = the q2 hydration floor at 205 px/m)
+✓ drawn chain over the J strings lands on the published joints at t=0.6667 (worst 0.884 px ≤ 1.04 = the q2 hydration floor at 205 px/m)
+✓ drawn chain over the J strings lands on the published joints at t=0.7067 (worst 0.884 px ≤ 1.04 = the q2 hydration floor at 205 px/m)
+✓ drawn chain over the J strings lands on the published joints at t=0.9067 (worst 0.884 px ≤ 1.04 = the q2 hydration floor at 205 px/m)
+✓ drawn chain over the J strings lands on the published joints at t=0.9767 (worst 0.884 px ≤ 1.04 = the q2 hydration floor at 205 px/m)
+✓ drawn chain over the J strings lands on the published joints at t=1.0000 (worst 0.884 px ≤ 1.04 = the q2 hydration floor at 205 px/m)
+✓ drawn-chain worst axis over all 13 samples: 0.887 px at t=0.5733 (≤ 1.04 px floor)
+✓ LINKS_M == the guided scene's LINKS (ONE arm across both scenes)
+✓ L_PX == LINKS_M · PX_PER_M per axis (86.1 / 69.7 / 47.15)
+✓ REACH_PX == Σ L_PX (the TRUE outer reach on stage, 202.95 px)
+✓ ELBOW_REST == the frozen beat-2 pivot fk([15°,0,0]).joints[1] → px
+✓ WRIST_REST == the frozen beat-3 pivot fk([15°,0,0]).joints[2] → px
+✓ RING_D is the upper semicircle at the TRUE reach about the base (SVG sweep 1)
+✓ RAIL1 is the tip's beat-1 rail: radius REACH_PX about the base, 15°→165° (SVG sweep 0)
+✓ RAIL2 is the beat-2 rail: the (l2+l3) chain about the FROZEN elbow, 15°→110°
+✓ RAIL3 is the beat-3 rail: the l3 chain about the FROZEN wrist, 15°→90°
+✓ ARC_R = [20, 17, 14] px (the per-joint arc radii)
+✓ ARC1_D spans local 0 → q1 peak on r=20 (the arc drawn in the BASE frame)
+✓ ARC2_D spans local 0 → q2 peak on r=17 (drawn in link 1's frame)
+✓ ARC3_D spans local 0 → q3 peak on r=14 (drawn in link 2's frame)
+✓ DASH1 reveals r·|q1| per keyTime (the visible arc IS the current angle)
+✓ DASH2 reveals r·|q2| per keyTime
+✓ DASH3 reveals r·|q3| per keyTime
+✓ no dash field exceeds its gap (the reveal never wraps)
+✓ TRAIL1 dash == REACH_PX·(q1−15) (the trail's leading edge IS the tip on the ring)
+✓ TRAIL2 dash == (l2+l3)·px·q2 about the frozen elbow
+✓ TRAIL3 dash == l3·px·q3 about the frozen wrist
+✓ scene labels: no ASCII hyphen-minus before a digit in ANY string literal (U+2212 law)
+✓ loop texts: no ASCII hyphen-minus before a digit in ANY string literal
+✓ scene labels carry zero minus glyphs of any kind (negatives render via the formatter)
+✓ the negative sweep readout renders U+2212, never an ASCII hyphen: deg(REST_Q[2]) == −38°
+✓ the negative readout in Arabic: deg(REST_Q[2], ar) == −٣٨° (U+2212 + Arabic-Indic digits)
+✓ fmtNum(−0.42) renders U+2212 and no ASCII hyphen (en + ar)
+✓ scene labels: ar and en trees mirror key-for-key
+✓ loop texts: ar and en trees mirror key-for-key
+✓ loop ARIA labels: non-empty ar and en strings present
+✓ each label tree knows its own language (the formatters depend on it)
+✓ phone s3: the anglesIn chip (x 108 y 190) is followed by the arrow line (x1 148 y1 205) with a numeric tip
+✓ phone s3: the arrowhead path sits right after the line and its M point is the tip
+✓ phone s3: the arrow LINE tip keeps >= 16 px from the badge centre across the whole REST->TARGET sweep (worst 18.0 px)
+✓ phone s3: the arrowHEAD tip keeps >= 16 px from the badge centre across the whole sweep (worst 18.0 px)
+✓ phone: the shared Panel rect is authored at one fixed top y with height h
+✓ phone: the rb-kinematics Scene declares its phone height on the 390 branch
+✓ stage: the plate box top is derived as the scene height minus 44 (BlueprintFrame rule)
+✓ phone s6: MStepWhy carries its own Panel h prop (per-step card heights are the authored pattern)
+✓ phone s6: the DOF card bottom (y 446 + h 184 = 630) keeps >= 4 px of air above the plate top (y 636); drawn gap 6 px
+205 assertions green

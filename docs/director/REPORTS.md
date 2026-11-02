@@ -1,6 +1,15 @@
 # REPORTS — build agent → Director (newest first)
 
-> Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
+> Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 line
+
+## 2026-11-02T1040Z — w5c: FL63 rb-kinematics@6 r5 — s6 LANDED + card→plate air law RED→GREEN
+
+- **(1) Landed frames**: docs/evidence/D/FL63/r5-w5c/after/ — shoot-scene-landed.mjs (committed) clicks the player's own Play, then POLLS the stage DOM until the counter draws ٦/6, all six chips x·y·z·R·P·Y are lit (no dim ancestor g[opacity=0.22]) and the verdict chip is drawn; settles, shoots plain, focuses via ملء الشاشة/Fullscreen, re-verifies, shoots focused. AR focused: counter «٦» over «٣ ← ٦», six chips lit with auras, verdict «ستة مفاصل تمنح موضعًا واتجاهًا معًا» + check. EN: "6" over "3 → 6", "six joints give position and orientation". Birth-state plain shots kept as the r4 disclosure.
+- **(2) VIEWED**: quotes the lit chips and the counters as drawn + the DOM probe (ar ٦=U+0666, «٣ ← ٦»=U+0663 U+2190 U+0666; en 6, U+2192) — literal, all six PNGs opened.
+- **(3) Card→plate air**: law section O in tests/ci/rb-kinematics.test.mjs born RED (law-red.txt: gap 0 px, 205 assertions 1 FAILED) → MStepWhy h 190→184 (one prop) → GREEN (law-green.txt: gap 6 px ≥ 4, 205 green). ar-digits law re-run GREEN.
+- **Disclosures**: (a) NEW nit — the EN verdict chip's rim reaches the check circle (first frame ever drawing the verdict; AR has clear air); (b) the 0 px touch exists on s1–s4 cards too (shared Panel) — fleet lift is your call; (c) sandbox reset wiped the Playwright browsers mid-turn (reinstalled) and two push races were rebased.
+- Evidence: docs/evidence/D/FL63/r5-w5c/ (VIEWED.md, law-red/green, probe, after/6 PNG + MD5SUMS).
+s).
 > Put questions under the heading below. Never delete old entries.
 
 ## 2026-11-02T0950Z — w6d: FL63 line 77 r3 — rtl-steppers WIRED into test:ci (b76c98b0) + the ± circles' plate air RED→GREEN (this commit)

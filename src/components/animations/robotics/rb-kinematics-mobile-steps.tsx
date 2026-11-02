@@ -373,7 +373,7 @@ export function MStepWhy({ labels: L, stepT }: { labels: RbKinematicsLabels; ste
           </g>
         );
       })}
-      <Panel h={190}>
+      <Panel h={184}>
         <Lbl x={36} y={474} size={16} anchor="start" fill="var(--ink-2)">{"DOF"}</Lbl>
         <motion.g key={dof6} initial={{ opacity: 0, scale: 1.4 }} animate={{ opacity: 1, scale: [1.4, 0.95, 1] }} transition={{ duration: 0.38, times: STAMP.times, ease: "easeOut" }} style={{ transformOrigin: "195px 516px" }}>
           <Lbl x={195} y={516} size={30} weight={800} fill={ACC}>{intNum(dof6, L.lang)}</Lbl>

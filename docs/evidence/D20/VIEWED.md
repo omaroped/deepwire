@@ -93,6 +93,67 @@
 > whole s1 segment (the accepted s1 take predates the banner-free seeding rule); short
 > white lead-in flashes at the file start and after each join (each take opens blank);
 > the two standing s5 findings stay flagged per orders.
+>
+> REV 11 (ORDERS 20:28 — the walkthrough v2 cut): df03e7c4 was PARTIAL — the consent
+> bar rode the home page at t=3 s and the joins showed white lead-ins. Fixes, exactly as
+> ordered: (1) s1 RE-SHOT — clips/d20-s1-take2-ar.webm (Playwright chromium-1200 via the
+> executablePath workaround, 390×844 DPR 2, /ar home → Ctrl+K palette → typed شبكات →
+> live results, ≈23.9 s at the rig's 25 fps, md5 8409aeac…), consent deepwire-terms-v1
+> seeded via addInitScript BEFORE first paint — guard data-terms-bar=0 on home, palette
+> open and typed (three probes); the old take1 file is kept on disk for the record.
+> (2) WHITE TRIM AT EVERY JOIN — per-frame YAVG measured with ffmpeg signalstats on all
+> five sources: NOT ONE frame exceeds 245 anywhere (limited-range video: pure white
+> decodes to Y≈235, so the literal ">245" rule fires zero frames — disclosed); the
+> flashes the order targets are (a) pure-white lead-ins (YAVG flat 234–236) at the head
+> of s1new 0.00–0.92, s2 0.00–0.76, s5 0.00–0.88, and (b) flat unpainted loader canvases
+> (YAVG 216.5–219, zero inter-frame motion) at the head of s3 0.00–4.32 and s4
+> 0.00–3.64, each followed by a «جارٍ تجهيز الدرس…» loader fade that is itself not
+> content. Trimmed to the first CONTENT frame: s1new 0.92, s2 0.76, s3 5.90, s4 4.96
+> (first-frame YDIF jumps measured at s3 4.32/5.8 and s4 3.64/4.84; the deeper 5.90/4.96
+> cut skips the loader fade, not just the flat canvas), s5 0.88. (3) RE-CUT AT CFR 30 —
+> per-take trim + fps=30 to a lossless-ish x264 crf16 intermediate (frame-exact trims
+> need re-encode; disclosed), then concat + fps=30 + libvpx VP8 800k realtime deadline,
+> 390×844, no audio — clips/d20-walkthrough-ar.webm REPLACED: 14,232,495 bytes, md5
+> 5ea0ae96… (MD5SUMS re-verified 41/41 OK), 156.87 s @ 30.00 fps (VP8 r_frame_rate
+> 30/1), segment lengths 22.93/37.93/44.70/17.27/34.03. RELEASE-NOTES-AR.md untouched
+> (accepted at 20:28). (4) THE WATCH, on the shipped webm: YAVG windows at head, all
+> four joins and the tail show ZERO frames >245 and ZERO flat-235 runs; frames opened
+> literally at 0.02, 3.0, 21.93/22.93/23.93 (join 1), 59.87/60.87/61.87 (join 2),
+> 104.57/105.57/106.57 (join 3), 121.83/122.83/123.83 (join 4), 156.5 and 156.83 (end):
+> t=0.02 header chrome painting (content, no banner); t=3.0 the AR home hero with NO
+> consent bar — the ordered defect is gone (terminal typing «IP عنوان», stat pill 229,
+> «ابدأ التعلمَ ↓»); every join lands content→content: search overlay whole → dns
+> lesson first paint → dns 5/5 cache step → RBT-07 stage 1/5 «الحلقة التي يُنشِئ عليها
+> كل شيء» directly → RBT-07 4/5 hertz table → PY-01 stage 1/5 «صندوق يحمل اسمًا»
+> directly → PY-01 5/5 x=4/y=105 → the py-variables reading view → the course grid to
+> the last frame. New cut table (v2):
+>
+> | # | v2 timeline | source (trim head) | content at the join |
+> |---|-------------|--------------------|---------------------|
+> | open | 0.000 | s1 take2 (−0.92 s white) | header paint → home hero |
+> | join 1 | 22.93 | s1 → s2 (−0.76 s white) | search overlay whole → dns first paint |
+> | join 2 | 60.87 | s2 → s3 (−5.90 s canvas+loader) | dns 5/5 cache → RBT-07 stage 1/5 |
+> | join 3 | 105.57 | s3 → s4 (−4.96 s canvas+loader) | RBT-07 4/5 → PY-01 stage 1/5 |
+> | join 4 | 122.83 | s4 → s5 (−0.88 s white) | PY-01 5/5 → py-variables reading view |
+> | end | 156.87 | s5 close | course grid, content to the last frame |
+>
+> STRAY GLYPH REPORT (ordered at 20:28: "report what it is. Do not edit content without
+> a cause."): the glyph rides the s5 segment's OPENING frames, not the committed t≈110
+> (at 110 the v1 file showed the s4 loader canvas); in the v1 cut it sat at ≈133.5, in
+> v2 at ≈123.9. WHAT IT IS: a bold double-ring «∞» drawn ON TOP of the article text
+> immediately after «ليست» in «علامة الإسناد = في بايثون ليست مساواة رياضية بل أمر
+> تنفيذ…», overlapping the start of «مساواة». CAUSE FOUND: it is the empty card-slot
+> skeleton placeholder — src/app/globals.css ≈914 `.dw-card-slot::after { content: "∞";
+> position: absolute; inset: 0; place-items: center; opacity: 0.3 }` (the 42 px variant
+> `.concept-backdrop::after` sits at ≈762) — while the lesson card slot is still empty,
+> its centered ∞ placeholder lands on the overview paragraph. The DOM string is CLEAN —
+> codepoints probed live at this HEAD: …U+0633 U+062A U+0020 U+0645… (ت, space, م — no
+> isolate, no mark), font "DW Plex Arabic"; it is a render/overlay artifact of the
+> skeleton, not a content defect. NOT fixed here (no code changed in this lane; the
+> card-slot skeleton belongs to the platform owner) — flagged with the two standing s5
+> findings. Same class of ghost, faint and brief: the skeleton ∞ shows for ≈1 s at the
+> first paint of the s2 segment (join 1) and inside the s3/s4 loader fades that were
+> trimmed out of v2.
 
 All four PNGs opened personally at full size BEFORE this file was written; every chrome
 string below is quoted from the pixels and cross-checked against the i18n catalog
@@ -867,3 +928,50 @@ trim, no re-encode of picture content beyond the single CFR conform.
 5. Numbers re-verified at this HEAD for RELEASE-NOTES-AR.md (same commit): 45 concepts
    (courses/ tree, 15/15/15) and 218 quiz questions (ALL_QUIZ_BANKS, 45 banks) — both
    match the notes' claims.
+
+## The walkthrough cut v2 (ORDERS 20:28) — s1 re-take + white joins trimmed
+
+File: `clips/d20-walkthrough-ar.webm` (replaced in place) — 14,232,495 bytes, VP8,
+390×844, CFR 30.00 (r_frame_rate 30/1), 156.87 s, no audio, md5 5ea0ae96dfd41f59d0dcb7e
+fa2bf573e; built from s1 take2 (NEW, banner-free, consent seeded pre-paint) + the four
+accepted takes s2–s5, every head trimmed past white/loader to first content (see REV 11
+for the YAVG/YDIF measurements and the trim table). Encoder chain disclosed: per-take
+x264 crf16 intermediates (frame-exact trims) → concat + fps=30 → libvpx VP8 800k
+realtime. The literal order rule "cut any frame above 245 (YAVG)" fires on ZERO frames
+— the decoded whites are Y≈235 (limited range); the trim removes every flat-blank
+lead-in (white 234–236 and loader canvases 216.5–219) so the intent is met: no blank or
+loading frame survives at the file start or any join. Sources probed, not modified:
+take1/take2 and s2–s5 takes keep their committed bytes (MD5SUMS 41/41 OK).
+
+### v2 watch (the ordered probes, all opened literally)
+
+- 0.02 s — header chrome on cream, DW badge + icon buttons; NOT blank, no banner.
+- 3.0 s — AR home hero whole («تقنية تُرى، لا تُقرأُ فحسب», stat pill 229, CTA
+  «ابدأ التعلمَ ↓», terminal typing «IP عنوان»): NO consent bar — the 20:28 defect is
+  gone; the s1 take2 guard read data-terms-bar=0 at home, palette-open, palette-typed.
+- Join 1 (22.93): 21.93 the search overlay whole (typed «شبكات», module/concepts/terms
+  rows, footer bar) → 22.93 the dns lesson first paint (title + breadcrumb, card slot
+  still skeleton) → 23.93 the dns reading view full («دفتر عناوين الإنترنت»).
+- Join 2 (60.87): 59.87 dns 5/5 «الذاكرة المؤقتة» (example.com · 93.184.216.34, TTL
+  3600s) → 60.87 RBT-07 stage 1/5 «الحلقة التي يُنشِئ عليها كل شيء» DIRECTLY (no white,
+  no loader) → 61.87 the stage playing (انظر/فكّر/تحرّك).
+- Join 3 (105.57): 104.57 RBT-07 4/5 «ساعة الحلقة» (5 Hz / 50 Hz / 8 kHz) → 105.57
+  PY-01 stage 1/5 «صندوق يحمل اسمًا» DIRECTLY → 106.57 settled.
+- Join 4 (122.83): 121.83 PY-01 5/5 (x=4, y=105, print(x+y), x+y 109) → 122.83 the
+  py-variables lesson top painting → 123.83 the reading view (the ∞ overlay artifact on
+  «ليست» — pre-existing, reported in REV 11, flagged NOT fixed).
+- End: 156.5 and the last frame 156.83 — the course grid cards (نظام أسماء النطاقات
+  DNS, المنافذ, IEEE OUI) — the accepted s5 closing arc, content to the last frame.
+- YAVG guard on the shipped file: head/joins/tail windows (2 s each) — 0 frames >245,
+  0 flat-235 white runs anywhere.
+
+### Findings after v2 — flagged, NOT fixed here
+
+1. The ∞ skeleton overlay on the s5 reading view (full report in REV 11): cause found
+   (`.dw-card-slot::after` content:"∞"), render-level, DOM text clean; platform owner's
+   lane. The director's "t≈110 s" matches the v1 timeline's ≈133.5 / v2's ≈123.9 (at
+   v1's literal 110 the file showed the s4 loader).
+2. The two standing s5 findings stay flagged for the product owner (instruction line
+   sliced by the code panel; the ~2 s «جارٍ تجهيز الدرس…» loader blip — the same loader
+   class trimmed out of the s3/s4 joins here).
+3. The s5 close still rides home (the accepted take's own arc) — unchanged.

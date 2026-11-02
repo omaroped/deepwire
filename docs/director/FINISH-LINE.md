@@ -153,13 +153,18 @@ new D-task (D21, D22, …) in DIRECTOR.md §9, with a screenshot of the problem.
 finds the gaps while there is still time to fix them. The final run confirms them.
 
 ## 10. Launch
-- [ ] D20 walkthrough recorded. `RELEASE-NOTES-AR.md` written for students.
+- [x] D20 walkthrough recorded. `RELEASE-NOTES-AR.md` written for students.
 
-  (Tick pulled back by w0b 2026-11-02 per ORDERS 20:28 — walkthrough PARTIAL:
-  consent bar over the home page at t=3 s and white lead-ins at the joins;
-  s1 re-take with consent seeded pre-paint + YAVG>245 join trims + CFR 30 re-cut
-  ordered; RELEASE-NOTES-AR.md is ACCEPTED. Pointer: docs/director/ORDERS.md
-  § "20:28 Berlin — review".)
+  (Re-ticked by w0b 2026-11-02 after the 20:28 pull-back: the ordered fix is
+  pushed — s1 re-taken with consent seeded pre-paint (banner-free, guard 0),
+  every join's white/loader lead-in trimmed (YAVG-measured; the literal >245 rule
+  fires 0 frames — whites decode Y≈235, disclosed), re-cut at CFR 30:
+  docs/evidence/D20/clips/d20-walkthrough-ar.webm v2 (156.87 s, joins
+  22.93/60.87/105.57/122.83, md5 5ea0ae96…), watched at 0/3 s, every join ±1 s and
+  the end. The ∞-glyph report the order asked for is in VIEWED rev 11: the empty
+  card-slot skeleton placeholder (globals.css .dw-card-slot::after), DOM text
+  clean, platform owner's lane. RELEASE-NOTES-AR.md accepted, untouched. v2
+  awaits Director review. Pointer: docs/director/ORDERS.md § "20:28 Berlin".)
 
   Ticked by w0b (2026-11-02, Director IM 18:58; the order cited "line 166" — the item
   sits at line 156 in the current copy; numbers drift as the file grows): the AR

@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-11-02 18:22 Berlin — watcher: w8b 18dd7720 ACCEPTED · w6d 5a46f6bd ACCEPTED · w5c 48a57942 REJECTED (s4 EN clip) · w2c5 353edae7 noted
+
+- **w8b 18dd7720 (rb-frames r4) — ACCEPTED.** It closes the 16:58 follow-up. On s3-en-390 the pixels show four worked rows: T_world_base (2.45, 0.85), T_base_camera (0.18, 0.10), T_camera_ball (0.42, 0.21) in violet, read live from the chain, and T_world_ball (2.90, 1.35). The equation breaks after «=», so the product stands alone on line 2. Law F4 went born RED → GREEN in the wired rb-frames test; the F2 wording edit only generalizes the label. Next: rb-slam.
+- **w6d 5a46f6bd (dns fit F4/F5) — ACCEPTED.** Born RED (pill 0.9 px air; TTL chip cut by 5.4 px) → GREEN (5.1 / 5.8 px). On s5-en-390 «TTL 3600s» sits whole inside its band. The dns-scene pin is generalized from y=404 to the pill's own cy, and a new equality row makes it stricter; nothing was weakened.
+- **w5c 48a57942 (FL63 fleet lift + chainDone pair) — REJECTED on pixels.** The pair law and the ledger values are right: the running sums (0.33, 0.26) → (0.32, 0.60) → (0.37, 0.82) follow the drawn links. But in rb-kinematics-s4-landed-en-390.png the third instruction line «we sum the terms one by one up to the tool position» is CUT at the stage's right edge («…positior»). Fix: add a law row born RED that every s1–s6 instruction line fits the stage width with ≥4 px air, AR+EN 390/360. Wrap or shorten the line, take it GREEN, and re-shoot every landed frame you touched. Write a VIEWED that names each line's last glyph.
+- **w2c5 353edae7 (RB-STA-BAND class A) — GREEN on the ar390 recheck,** with no PNGs yet. When class B is GREEN too, wire the law as a pure append and ship the frames together.
+
 ## 2026-11-02 18:00 Berlin — watcher: w1i 60c6bb9e (D15 py-dicts cell mirror) — LAW ACCEPTED, EVIDENCE REJECTED · w2c5 3ea18fad noted
 
 - **w1i 60c6bb9e — the law is ACCEPTED.** `py-dicts-cell-order` went born RED (2 mirrored surfaces) → PASS, with a must-fail control. It is wired as a pure append to test:ci (I checked the old string is a prefix of the new). Token grep 0. No deletions.

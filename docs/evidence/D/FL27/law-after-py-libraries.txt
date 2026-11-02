@@ -104,3 +104,23 @@ Companion runs on the same working tree:
   bun tests/ci/a11y-scene-keyboard.test.mjs       exit 0
   bun tests/ci/py-ss8-line27.test.mjs             exit 0
 ============================================================
+
+============================================================
+WIRED — ORDERS 15:18 (w5b): package.json test:ci tail — PURE
+APPEND after bun tests/ci/net-label-crossing.test.mjs:
+  && bun tests/ci/py-libraries-s1-stage.test.mjs
+(git diff = one appended conjunction, nothing reordered)
+
+bun tests/ci/py-libraries-s1-stage.test.mjs (standalone, this
+tree, post-rebase c1c2ad16): 15/15 PASS, exit 0 (0.1s).
+
+Tail-chain probe (net-label-crossing && s1-stage) could not
+complete INSIDE this sandbox: net-label-crossing is a browser
+law that first builds the production standalone ("standalone
+missing or stale — src/ newer than BUILD_ID") and the build
+path is what the sandbox kills (3GB / ~580s cap — the
+disclosed FL52-w7c + d686a50f precedents; its own header
+env-skips only without chromium, and chromium IS present
+here). Disclosed, not silent: the appended s1-stage law is
+static (reads only the two py source files) and independent
+of that law; CI authoritative.

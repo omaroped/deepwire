@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2026-11-02T21:19:59.034Z",
+  "base": "http://127.0.0.1:3100",
+  "concept": "rb-sensors",
+  "frames": [
+    {
+      "lang": "ar",
+      "step": 1,
+      "file": "rb-sensors-s1-ar-360.png",
+      "stageTexts": []
+    },
+    {
+      "lang": "ar",
+      "step": 2,
+      "file": "rb-sensors-s2-ar-360.png",
+      "stageTexts": []
+    },
+    {
+      "lang": "ar",
+      "step": 3,
+      "file": "rb-sensors-s3-ar-360.png",
+      "stageTexts": []
+    },
+    {
+      "lang": "ar",
+      "step": 4,
+      "file": "rb-sensors-s4-ar-360.png",
+      "stageTexts": []
+    },
+    {
+      "lang": "ar",
+      "step": 5,
+      "file": "rb-sensors-s5-ar-360.png",
+      "stageTexts": []
+    },
+    {
+      "lang": "en",
+      "step": 1,
+      "file": "rb-sensors-s1-en-360.png",
+      "stageTexts": []
+    },
+    {
+      "lang": "en",
+      "step": 2,
+      "file": "rb-sensors-s2-en-360.png",
+      "stageTexts": []
+    },
+    {
+      "lang": "en",
+      "step": 3,
+      "file": "rb-sensors-s3-en-360.png",
+      "stageTexts": []
+    },
+    {
+      "lang": "en",
+      "step": 4,
+      "file": "rb-sensors-s4-en-360.png",
+      "stageTexts": []
+    },
+    {
+      "lang": "en",
+      "step": 5,
+      "file": "rb-sensors-s5-en-360.png",
+      "stageTexts": []
+    }
+  ]
+}

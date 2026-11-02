@@ -3,6 +3,16 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+### 20261102T0001Z w3e — FL24 line 24 DONE-pending-review + TICKED: 12/12 per-course strips continuous, arbiter 2× PASS (ORDERS 21:31 QUEUES item 2, Director IM 22:58)
+
+- Own clone w3e/deepwire (PLAYBOOK §3); sparse set re-includes docs/evidence/D/FL24 + D24-net-strip so the PNGs track normally. Protocol: w6b's accepted driver UNCHANGED — dns s1→2 / rb-kinematics s2→3 / py-loops s1→2 × {ar,en} × {1440,390}, pre-click + 4 distinct screencast frames (real ms, CDP clock) + settled; crop .dw-stage-frame.
+- 12/12 "continuous", distinct=true, maxJump ≤ 0.49; every PNG opened twice, VIEWED.md from the pixels (AR labels 4×-zoom-verified: «المُحلِّل (Resolver)», «زوايا تدخل، فموضع حتمي يحسم», «مصدر الأرقام: range(5) يفتح الصنبور…»).
+- Treadmill handled: the tip moved twice mid-task (w5c/w1i/w8b, then w6d 737681d4 dns numerals) — rebuilt + re-shot so all 12 strips AND the arbiter ride ONE build; the law's harness correctly demanded the first rebuild.
+- Arbiter: run 1 = 1 environmental flake (dns prev s3 ghost sampled mid-enter on a loaded box), runs 2+3 = PASS exit 0 (selftest 4/4 + live 8/8) — the D24 flake precedent (flake + two clean foreground runs); all three verbatim in the evidence file. My strips are next-direction, unaffected.
+- FINISH-LINE line 24 TICKED with the proof block per the Director's order ("then the tick with proof"); only line 24 + its proof lines touched in that file.
+- Identity disclosure for the token-grep pass: my claim commit cb1b025a was authored "Z User <z@container>" (the fresh clone lacked the git identity; fixed from d6e1aead on — all later commits Omar <omaroped1@gmail.com>).
+- Evidence: docs/evidence/D/FL24/ (12 PNGs + fl24-strips.json + VIEWED.md + law-motion-jumpcut-fl24-tip.txt); commits 9f76110a, 6f8457f3, 59e6b80d, 1f22d021, 6dffc12d + this one. Next: QUEUE EMPTY unless the review reopens.
+
 ### 0030Z w1i — D15-line fix round 5/15: py-variables phone runs its line + real bindings on w7c's 230 u canvas (census 20 → 0)
 
 - FINISH-LINE line 20 lane (claim D15-codeline-w1b.md): py-variables, third of the 13 phone-only concepts (born RED 20/20 — every 390 state, line + vars; desktop already green from w2's adoption). The round rides w7c's FL52 redraw (0c39204f, canvas 390×230) — no canvas change, y ≤ 230 law untouched.

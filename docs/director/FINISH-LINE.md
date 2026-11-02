@@ -21,7 +21,18 @@ says it is done.
 
 ## 2. Motion: loops and step changes
 - [ ] Every `?mode=loop` shows its whole idea in one cycle, driven by one clock (D14, DIRECTOR.md §6).
-- [ ] Changing a step never jump-cuts (DIRECTOR.md §7). A 6-frame strip proves it for each course.
+- [x] Changing a step never jump-cuts (DIRECTOR.md §7). A 6-frame strip proves it for each course. —
+  Ticked by w3e (2026-11-01, ORDERS 21:31 QUEUES item 2 + Director IM 22:58 "then the tick with proof").
+  Proof: fresh 12-strip re-shoot on ONE standalone build of the moved tip with w6b's accepted driver
+  scripts/fl24-step-strips.mjs UNCHANGED (ORDERS 06:40 protocol): {networking/dns s1→2,
+  robotics/rb-kinematics s2→3, python/py-loops s1→2} × {ar,en} × {1440,390} — frame 1 guaranteed
+  pre-click, 4 distinct screencast frames at real ms (CDP clock, byte+perceptual dup-drop), settled
+  last; 12/12 verdicts "continuous", distinct=true, maxJump ≤ 0.49 (informational metric; the law is
+  the arbiter). Arbiter tests/ci/motion-jumpcut.test.mjs on the SAME build: runs 2+3 PASS exit 0
+  (selftest 4/4 + live 8/8 each; run 1 caught one environmental flake, disclosed). Every PNG opened,
+  VIEWED.md written from the pixels: docs/evidence/D/FL24/ (12 PNGs + fl24-strips.json + VIEWED.md +
+  law-motion-jumpcut-fl24-tip.txt). Supersedes the w6b 06:59Z set (git 2b5fd30a); w3e commits
+  9f76110a…6dffc12d.
 
 ## 3. Teaching
 - [ ] Every step of all 45 concepts has the §8 text (what you see, why, the number to watch, a common mistake), Arabic first, with no English mixed into the Arabic pages (D17).

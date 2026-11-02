@@ -1,4 +1,11 @@
 # VIEWED — FL27-py evidence (w5b)
+## REV 3 — py-types r2 scrolled frames (span in frame) + content dot fix
+
+- **py-types-s3-ar-390-panel-fl27-r2.png** — dw-narr-card scrolled so the new span is fully in frame. The pixels draw, literally: «…يعطي 0.30000000000000004. والمقارنة 0.1 + 0.2 == 0.3 تعطي False. **خطأ شائع: يظن مبتدئٌ أن 0.1 + 0.2 يساوي 0.3 تمامًا، والصحيح أن القيمة المخزنة تقريبية، فالمقارنة 0.1 + 0.2 == 0.3 تعطي False.** في الواقع: لهذا تنصح وثائق بايثون بوحدة decimal في الحسابات المالية التي تحتاج دقة عشرية تامة.» — isolated tokens 0.1 + 0.2 / 0.3 / 0.1 + 0.2 == 0.3 / False all rendered as separate runs; the card's top line is partially clipped by the scroll (honest state); the mistake sentence itself is complete.
+- **py-types-s3-en-390-panel-fl27-r2.png** — same scrolled framing, pixels draw: "…0.30000000000000004, and the comparison 0.1 + 0.2 == 0.3 gives False. **Common mistake: Beginners assume 0.1 + 0.2 equals 0.3 exactly — in truth the stored value is approximate, so the comparison 0.1 + 0.2 == 0.3 gives False.** In real life: this is why Python's documentation points financial code that needs exact decimal…" — complete sentence in frame.
+- **Content dot fix in the same commit:** the r2 capture exposed a doubled period I had introduced in 957e3840 («تعطي False.. في الواقع» / "gives False.. In real life") — the insertion's closing dot met the anchor's leading dot. Fixed in content.yaml + hand-mirror + generated (one dot removed each); the committed r2 frames above are from the FIXED content. Laws unchanged: py-ss8-line27 2 failures (py-variables only), teaching-text 5 foreign rows.
+- Harness: same /tmp/w5b-scroll-shots.mjs (viewport 390×844, needle span ~40 px from the dw-narr-card top, full viewport, no element crop). MD5SUMS.txt appended (2 lines).
+
 ## REV 2 — py-libraries corrections (watcher 01:00) + r2 scrolled frames
 
 - **Corrections of the rev-1 rows (I misquoted the pixels):** the s1-ar-390 chrome chip is drawn **«بايثون»** (not «بافلون»); the s1-ar-1440 stage caption is drawn **«نادرًا ما تبدؤون من الصفر — المكتبة شيفرة كتبها آخرون واختبرها ملايين»**. Rev-1 wrote both from memory — PLAYBOOK §4 violation, fixed here.

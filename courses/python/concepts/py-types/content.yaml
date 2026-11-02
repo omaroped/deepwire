@@ -78,7 +78,7 @@ steps:
       duration: 11
     - id: float
       title: عشري بدقة 64 بت
-      narration: "الفكرة: العدد العشري ⁦float⁩ يُخزَّن في 64 بت وفق معيار ⁦IEEE 754⁩، فهو دقيق جدًا لكنه تقريبي. على المسرح القرصان ⁦0.1⁩ و⁦0.2⁩ يتدحرجان إلى «آلة الجمع العشرية» فتظهر النتيجة ⁦0.30000000000000004⁩ رقمًا رقمًا، ويُعلَّم ذيلها بعبارة «ذيل غير متوقع». مثال بالأرقام: ⁦0.1 + 0.2⁩ يعطي ⁦0.30000000000000004⁩، والمقارنة ⁦0.1 + 0.2 == 0.3⁩ تعطي ⁦False⁩. خطأ شائع: يظن مبتدئٌ أن ⁦0.1 + 0.2⁩ يساوي ⁦0.3⁩ تمامًا، والصحيح أن القيمة المخزنة تقريبية، فالمقارنة ⁦0.1 + 0.2 == 0.3⁩ تعطي ⁦False⁩.. في الواقع: لهذا تنصح وثائق بايثون بوحدة ⁦decimal⁩ في الحسابات المالية التي تحتاج دقة عشرية تامة."
+      narration: "الفكرة: العدد العشري ⁦float⁩ يُخزَّن في 64 بت وفق معيار ⁦IEEE 754⁩، فهو دقيق جدًا لكنه تقريبي. على المسرح القرصان ⁦0.1⁩ و⁦0.2⁩ يتدحرجان إلى «آلة الجمع العشرية» فتظهر النتيجة ⁦0.30000000000000004⁩ رقمًا رقمًا، ويُعلَّم ذيلها بعبارة «ذيل غير متوقع». مثال بالأرقام: ⁦0.1 + 0.2⁩ يعطي ⁦0.30000000000000004⁩، والمقارنة ⁦0.1 + 0.2 == 0.3⁩ تعطي ⁦False⁩. خطأ شائع: يظن مبتدئٌ أن ⁦0.1 + 0.2⁩ يساوي ⁦0.3⁩ تمامًا، والصحيح أن القيمة المخزنة تقريبية، فالمقارنة ⁦0.1 + 0.2 == 0.3⁩ تعطي ⁦False⁩. في الواقع: لهذا تنصح وثائق بايثون بوحدة ⁦decimal⁩ في الحسابات المالية التي تحتاج دقة عشرية تامة."
       duration: 12
     - id: str
       title: نص يونيكود محكم
@@ -99,7 +99,7 @@ steps:
       duration: 11
     - id: float
       title: A 64-bit decimal
-      narration: "The idea: The float is stored in 64 bits under the IEEE 754 standard, so it is very precise yet approximate. On stage the discs 0.1 and 0.2 roll into \"the decimal adding machine\" and the result 0.30000000000000004 types out digit by digit, its tail marked \"an unexpected tail\". Worked example: 0.1 + 0.2 gives 0.30000000000000004, and the comparison 0.1 + 0.2 == 0.3 gives False. Common mistake: Beginners assume 0.1 + 0.2 equals 0.3 exactly — in truth the stored value is approximate, so the comparison 0.1 + 0.2 == 0.3 gives False.. In real life: this is why Python's documentation points financial code that needs exact decimal arithmetic to the decimal module."
+      narration: "The idea: The float is stored in 64 bits under the IEEE 754 standard, so it is very precise yet approximate. On stage the discs 0.1 and 0.2 roll into \"the decimal adding machine\" and the result 0.30000000000000004 types out digit by digit, its tail marked \"an unexpected tail\". Worked example: 0.1 + 0.2 gives 0.30000000000000004, and the comparison 0.1 + 0.2 == 0.3 gives False. Common mistake: Beginners assume 0.1 + 0.2 equals 0.3 exactly — in truth the stored value is approximate, so the comparison 0.1 + 0.2 == 0.3 gives False. In real life: this is why Python's documentation points financial code that needs exact decimal arithmetic to the decimal module."
       duration: 12
     - id: str
       title: A sealed Unicode text

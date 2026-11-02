@@ -60,11 +60,15 @@ export function MStepInsideOut({ labels: L }: { labels: RbSensorsLabels }) {
           <Room walls={CORRIDOR} view={VIEW} />
           {/* the four world/body fields at once, each colour-keyed to
               the panel legend (names live in the panel at phone scale) */}
-          <Cone pose={pose} d={ultraAt(pose)} />
-          <Triad pose={pose} faint />
-          <MobileRobotGlyph pose={pose} view={VIEW} rays={{ walls: CORRIDOR, ...LIDAR_FAN }} fov={CAM_FOV_DEG} />
-          <Triad pose={pose} />
-          <Beacon label={numIn(lang, String(LANDMARK_ID))} />
+          <g data-dw-sensors-field>
+            <Cone pose={pose} d={ultraAt(pose)} />
+            <Triad pose={pose} faint />
+            <g data-dw-sensors-rover>
+              <MobileRobotGlyph pose={pose} view={VIEW} rays={{ walls: CORRIDOR, ...LIDAR_FAN }} fov={CAM_FOV_DEG} />
+            </g>
+            <Triad pose={pose} />
+            <Beacon label={numIn(lang, String(LANDMARK_ID))} />
+          </g>
           <Chip x={rover.x + 56} y={rover.y + 112} label={L.nameRover} color={ACC} fontSize={38} h={52} />
         </MCorridor>
         <MWheelCard lang={lang} revs={enc0.revs} ticks={enc0.ticks} title={L.wheelTitle} unit={L.ticksWord} />
@@ -100,8 +104,12 @@ export function MStepEncoder({ labels: L, stepT }: MStepProps) {
           <g opacity={0.45}>
             <Room walls={CORRIDOR} view={VIEW} />
           </g>
-          <polyline points={pathPts(t)} fill="none" stroke={ACC} strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" opacity={0.35} />
-          <MobileRobotGlyph pose={pose} view={VIEW} />
+          <g data-dw-sensors-field>
+            <polyline points={pathPts(t)} fill="none" stroke={ACC} strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" opacity={0.35} />
+          </g>
+          <g data-dw-sensors-rover>
+            <MobileRobotGlyph pose={pose} view={VIEW} />
+          </g>
         </MCorridor>
         <MWheelCard lang={lang} revs={enc.revs} ticks={enc.ticks} title={L.wheelTitle} unit={L.ticksWord} />
       </MStage>
@@ -142,9 +150,13 @@ export function MStepImu({ labels: L, stepT }: MStepProps) {
               straight line with a rotating triad would be false geometry */}
           <polyline points={pathPts(t)} fill="none" stroke="var(--ink-3)" strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" opacity={0.7} />
           {/* the world triad stays fixed at the start; the body triad rides */}
-          <Triad pose={START} faint />
-          <MobileRobotGlyph pose={pose} view={VIEW} />
-          <Triad pose={pose} />
+          <g data-dw-sensors-field>
+            <Triad pose={START} faint />
+            <Triad pose={pose} />
+          </g>
+          <g data-dw-sensors-rover>
+            <MobileRobotGlyph pose={pose} view={VIEW} />
+          </g>
         </MCorridor>
         <MTriadCard lang={lang} th={th} title={L.nameImu} />
       </MStage>
@@ -181,10 +193,14 @@ export function MStepCamera({ labels: L, stepT }: MStepProps) {
         <Chip x={480} y={60} label={L.chipOut} color={ACC} fontSize={38} h={52} />
         <MCorridor>
           <Room walls={CORRIDOR} view={VIEW} />
-          <Cone pose={pose} d={ultra} />
-          <MobileRobotGlyph pose={pose} view={VIEW} fov={CAM_FOV_DEG} />
-          {seen ? <Aura x={lm.x} y={lm.y} r={40} color={AMBER} pulse peak={0.5} /> : null}
-          <Beacon label={numIn(lang, String(LANDMARK_ID))} />
+          <g data-dw-sensors-field>
+            <Cone pose={pose} d={ultra} />
+            {seen ? <Aura x={lm.x} y={lm.y} r={40} color={AMBER} pulse peak={0.5} /> : null}
+            <Beacon label={numIn(lang, String(LANDMARK_ID))} />
+          </g>
+          <g data-dw-sensors-rover>
+            <MobileRobotGlyph pose={pose} view={VIEW} fov={CAM_FOV_DEG} />
+          </g>
         </MCorridor>
         <MCamCard lang={lang} seen={seen} title={L.nameCam} />
       </MStage>
@@ -224,7 +240,11 @@ export function MStepLidar({ labels: L, stepT }: MStepProps) {
         <Chip x={480} y={60} label={L.chipOut} color={ACC} fontSize={38} h={52} />
         <MCorridor>
           <Room walls={CORRIDOR} view={VIEW} />
-          <MobileRobotGlyph pose={pose} view={VIEW} rays={{ walls: CORRIDOR, ...LIDAR_FAN }} />
+          <g data-dw-sensors-field>
+            <g data-dw-sensors-rover>
+              <MobileRobotGlyph pose={pose} view={VIEW} rays={{ walls: CORRIDOR, ...LIDAR_FAN }} />
+            </g>
+          </g>
         </MCorridor>
         <MScatterCard lang={lang} dots={dots} title={L.nameLidar} />
       </MStage>

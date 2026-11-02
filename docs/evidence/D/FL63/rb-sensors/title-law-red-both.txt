@@ -1,0 +1,24 @@
+# rb-sensors-card-title-fit red — 2026-11-02T23:11:13.669Z
+contract: every zoom-card title renders fully inside its card, >= 4 css px air all sides — AR+EN x 390+360 x steps 1..5
+slices: RSTF_VW=* RSTF_LOC=* RSTF_STEPS=*
+ROW COUNT: 20 rows, 20 red
+rbsensors-title-ar-390-s1: "عجلة المُشفِّر" air T-0.3 < 4 (card l262.6 r358.4)
+rbsensors-title-ar-390-s2: "عجلة المُشفِّر" air T-0.3 < 4 (card l262.6 r358.4)
+rbsensors-title-ar-390-s3: "IMU" air T2.2 < 4 (card l262.6 r358.4)
+rbsensors-title-ar-390-s4: "الكاميرا" air T2.9 < 4 (card l262.6 r358.4)
+rbsensors-title-ar-390-s5: "الليدار" air T2.9 < 4 (card l262.6 r358.4)
+rbsensors-title-en-390-s1: "the encoder wheel" air L-10.1 R-10.1 T2.9 < 4 (card l262.6 r358.4)
+rbsensors-title-en-390-s2: "the encoder wheel" air L-10.1 R-10.1 T2.9 < 4 (card l262.6 r358.4)
+rbsensors-title-en-390-s3: "IMU" air T2.2 < 4 (card l262.6 r358.4)
+rbsensors-title-en-390-s4: "camera" air T2.9 < 4 (card l262.6 r358.4)
+rbsensors-title-en-390-s5: "lidar" air T2.9 < 4 (card l262.6 r358.4)
+rbsensors-title-ar-360-s1: "عجلة المُشفِّر" air T-0.3 < 4 (card l241.6 r328.9)
+rbsensors-title-ar-360-s2: "عجلة المُشفِّر" air T-0.3 < 4 (card l241.6 r328.9)
+rbsensors-title-ar-360-s3: "IMU" air T2.8 < 4 (card l241.6 r328.9)
+rbsensors-title-ar-360-s4: "الكاميرا" air T3.4 < 4 (card l241.6 r328.9)
+rbsensors-title-ar-360-s5: "الليدار" air T3.4 < 4 (card l241.6 r328.9)
+rbsensors-title-en-360-s1: "the encoder wheel" air L-9.3 R-9.6 T3.4 < 4 (card l241.6 r328.9)
+rbsensors-title-en-360-s2: "the encoder wheel" air L-9.3 R-9.6 T3.4 < 4 (card l241.6 r328.9)
+rbsensors-title-en-360-s3: "IMU" air T2.8 < 4 (card l241.6 r328.9)
+rbsensors-title-en-360-s4: "camera" air T3.4 < 4 (card l241.6 r328.9)
+rbsensors-title-en-360-s5: "lidar" air T3.4 < 4 (card l241.6 r328.9)

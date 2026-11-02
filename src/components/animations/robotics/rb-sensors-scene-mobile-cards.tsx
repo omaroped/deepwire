@@ -29,7 +29,7 @@ const CARD_CX = CARD.x + CARD.w / 2;
 
 function MCard({ children }: { children: ReactNode }) {
   return (
-    <g>
+    <g data-dw-mcard>
       <rect x={CARD.x} y={CARD.y} width={CARD.w} height={CARD.h} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
       {children}
     </g>
@@ -44,9 +44,11 @@ export function MWheelCard({ lang, revs, ticks, title, unit }: { lang: "ar" | "e
   const cy = 296;
   return (
     <MCard>
-      <Lbl x={cx} y={158} size={38} weight={700}>
-        {title}
-      </Lbl>
+      <g data-dw-mcard-title>
+        <Lbl x={cx} y={158} size={38} weight={700}>
+          {title}
+        </Lbl>
+      </g>
       {/* the wheel drawing itself is kit-owned per LAW §8 (was inline ticks) */}
       <ZoomWheel cx={cx} cy={cy} r={80} angleDeg={revs * 360} />
       <Lbl x={cx} y={438} size={44} weight={800} fill={ACC}>
@@ -79,9 +81,11 @@ export function MTriadCard({ lang, th, title }: { lang: "ar" | "en"; th: number;
   };
   return (
     <MCard>
-      <Lbl x={CARD_CX} y={156} size={38} weight={700} fill={VIOLET}>
-        {title}
-      </Lbl>
+      <g data-dw-mcard-title>
+        <Lbl x={CARD_CX} y={156} size={38} weight={700} fill={VIOLET}>
+          {title}
+        </Lbl>
+      </g>
       {zoom(248, 0, true)}
       {zoom(368, th, false)}
       <Lbl x={CARD_CX} y={466} size={40} weight={800} fill={VIOLET}>
@@ -105,9 +109,11 @@ export function MCamCard({ lang, seen, title }: { lang: "ar" | "en"; seen: boole
   };
   return (
     <MCard>
-      <Lbl x={CARD_CX} y={158} size={38} weight={700} fill={AMBER}>
-        {title}
-      </Lbl>
+      <g data-dw-mcard-title>
+        <Lbl x={CARD_CX} y={158} size={38} weight={700} fill={AMBER}>
+          {title}
+        </Lbl>
+      </g>
       {sector(752, ((CAM_FOV_DEG / 2) * Math.PI) / 180, AMBER)}
       {sector(872, ((ULTRA_FOV_DEG / 2) * Math.PI) / 180, GREEN)}
       <Lbl x={752} y={322} size={44} fill="var(--ink-2)">
@@ -161,9 +167,11 @@ export function MScatterCard({ lang, dots, title }: { lang: "ar" | "en"; dots: n
   const xOf = (k: number) => q2(X0 + (k / (SAMPLES.length - 1)) * (X1 - X0));
   return (
     <MCard>
-      <Lbl x={CARD_CX} y={158} size={38} weight={700} fill={CYAN}>
-        {title}
-      </Lbl>
+      <g data-dw-mcard-title>
+        <Lbl x={CARD_CX} y={158} size={38} weight={700} fill={CYAN}>
+          {title}
+        </Lbl>
+      </g>
       <rect x={X0 - 8} y={Y0 - 8} width={X1 - X0 + 16} height={Y1 - Y0 + 16} rx={10} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.4} />
       <line x1={X0} y1={yOf(trueV)} x2={X1} y2={yOf(trueV)} stroke={GREEN} strokeWidth={3} strokeDasharray="9 7" />
       {dots > 0 ? <line x1={X0} y1={yOf(STATS.mean)} x2={X1} y2={yOf(STATS.mean)} stroke={AMBER} strokeWidth={3} /> : null}

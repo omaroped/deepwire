@@ -90,6 +90,18 @@ export async function launchChromium() {
   try {
     return await chromium.launch({ timeout: 30_000 });
   } catch (e) {
+    /* environment fallback (the shooter scripts' DW_CHROME convention):
+       the default driver/browser pair may not exist in a sandbox — retry
+       ONCE with the explicit executable before declaring the browser
+       phase unavailable. Never changes a verdict: still fail-closed. */
+    const exe = process.env.DW_CHROME;
+    if (exe) {
+      try {
+        return await chromium.launch({ timeout: 30_000, executablePath: exe });
+      } catch (e2) {
+        console.log(`⊘ DW_CHROME launch failed too (${String(e2).split("\n")[0].slice(0, 140)})`);
+      }
+    }
     console.log(`⊘ chromium not launchable here (${String(e).split("\n")[0].slice(0, 140)}) — browser phase skipped, environment not code`);
     return null;
   }

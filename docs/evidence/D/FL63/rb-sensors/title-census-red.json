@@ -1,0 +1,506 @@
+{
+ "counted": 20,
+ "redRows": 20,
+ "rows": [
+  {
+   "key": "rbsensors-title-ar-390-s1",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 293.8,
+       "b": 433.3,
+       "l": 262.6,
+       "r": 358.4
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "عجلة المُشفِّر",
+        "airL": 12.5,
+        "airR": 13.1,
+        "airT": -0.3,
+        "airB": 118.5
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-ar-390-s2",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 293.8,
+       "b": 433.3,
+       "l": 262.6,
+       "r": 358.4
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "عجلة المُشفِّر",
+        "airL": 12.5,
+        "airR": 13.1,
+        "airT": -0.3,
+        "airB": 118.5
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-ar-390-s3",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 293.8,
+       "b": 433.3,
+       "l": 262.6,
+       "r": 358.4
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "IMU",
+        "airL": 34.9,
+        "airR": 34.9,
+        "airT": 2.2,
+        "airB": 119.2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-ar-390-s4",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 293.8,
+       "b": 433.3,
+       "l": 262.6,
+       "r": 358.4
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "الكاميرا",
+        "airL": 29.9,
+        "airR": 29.9,
+        "airT": 2.9,
+        "airB": 118.5
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-ar-390-s5",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 293.8,
+       "b": 433.3,
+       "l": 262.6,
+       "r": 358.4
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "الليدار",
+        "airL": 31.3,
+        "airR": 32.3,
+        "airT": 2.9,
+        "airB": 118.5
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-en-390-s1",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 290.6,
+       "b": 430.1,
+       "l": 262.6,
+       "r": 358.4
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "the encoder wheel",
+        "airL": -10.1,
+        "airR": -10.1,
+        "airT": 2.9,
+        "airB": 118.5
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-en-390-s2",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 290.6,
+       "b": 430.1,
+       "l": 262.6,
+       "r": 358.4
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "the encoder wheel",
+        "airL": -10.1,
+        "airR": -10.1,
+        "airT": 2.9,
+        "airB": 118.5
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-en-390-s3",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 290.6,
+       "b": 430.1,
+       "l": 262.6,
+       "r": 358.4
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "IMU",
+        "airL": 34.9,
+        "airR": 34.9,
+        "airT": 2.2,
+        "airB": 119.2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-en-390-s4",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 290.6,
+       "b": 430.1,
+       "l": 262.6,
+       "r": 358.4
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "camera",
+        "airL": 24.5,
+        "airR": 24.1,
+        "airT": 2.9,
+        "airB": 118.5
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-en-390-s5",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 290.6,
+       "b": 430.1,
+       "l": 262.6,
+       "r": 358.4
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "lidar",
+        "airL": 33.4,
+        "airR": 32.8,
+        "airT": 2.9,
+        "airB": 118.5
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-ar-360-s1",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 315.7,
+       "b": 442.7,
+       "l": 241.6,
+       "r": 328.9
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "عجلة المُشفِّر",
+        "airL": 11.2,
+        "airR": 12.2,
+        "airT": -0.3,
+        "airB": 108.7
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-ar-360-s2",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 315.7,
+       "b": 442.7,
+       "l": 241.6,
+       "r": 328.9
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "عجلة المُشفِّر",
+        "airL": 11.2,
+        "airR": 12.2,
+        "airT": -0.3,
+        "airB": 108.7
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-ar-360-s3",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 315.7,
+       "b": 442.7,
+       "l": 241.6,
+       "r": 328.9
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "IMU",
+        "airL": 31.8,
+        "airR": 31.8,
+        "airT": 2.8,
+        "airB": 109.3
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-ar-360-s4",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 315.7,
+       "b": 442.7,
+       "l": 241.6,
+       "r": 328.9
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "الكاميرا",
+        "airL": 27.2,
+        "airR": 27.1,
+        "airT": 3.4,
+        "airB": 108.7
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-ar-360-s5",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 315.7,
+       "b": 442.7,
+       "l": 241.6,
+       "r": 328.9
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "الليدار",
+        "airL": 28.4,
+        "airR": 29.3,
+        "airT": 3.4,
+        "airB": 108.7
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-en-360-s1",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 325.5,
+       "b": 452.5,
+       "l": 241.6,
+       "r": 328.9
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "the encoder wheel",
+        "airL": -9.3,
+        "airR": -9.6,
+        "airT": 3.4,
+        "airB": 108.7
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-en-360-s2",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 325.5,
+       "b": 452.5,
+       "l": 241.6,
+       "r": 328.9
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "the encoder wheel",
+        "airL": -9.3,
+        "airR": -9.6,
+        "airT": 3.4,
+        "airB": 108.7
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-en-360-s3",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 325.5,
+       "b": 452.5,
+       "l": 241.6,
+       "r": 328.9
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "IMU",
+        "airL": 31.8,
+        "airR": 31.8,
+        "airT": 2.8,
+        "airB": 109.3
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-en-360-s4",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 325.5,
+       "b": 452.5,
+       "l": 241.6,
+       "r": 328.9
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "camera",
+        "airL": 22.3,
+        "airR": 22.2,
+        "airT": 3.4,
+        "airB": 108.7
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "rbsensors-title-en-360-s5",
+   "m": {
+    "cards": [
+     {
+      "card": {
+       "t": 325.5,
+       "b": 452.5,
+       "l": 241.6,
+       "r": 328.9
+      },
+      "nTitles": 1,
+      "titles": [
+       {
+        "s": "lidar",
+        "airL": 30.4,
+        "airR": 30.3,
+        "airT": 3.4,
+        "airB": 108.7
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

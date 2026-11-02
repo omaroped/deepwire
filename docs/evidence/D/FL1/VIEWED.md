@@ -664,3 +664,14 @@ Captions: s2 "Anatomy of a packet" (AR «تشريح الحزمة»); the stage t
 - ar@390 before/after: before — the same ride on «الوجهة»/«الترتيب» (33×3 px); after — air, AR labels whole.
 - 360 pair (ar+en after): the rows never fired at 360 (empty birth catalog) — frames document the re-pitched stack renders whole there; law 360 EXIT 0.
 - Law re-run: packets 390 EXIT 0 (0 rows, twice — post-fix and post-ledger on the 1-key freeze) + 360 EXIT 0 (0 rows); ratchet "no new sites / only shrank" ✓ every run; packets-scene PASS (amended pin) + packets-loop PASS; typecheck EXIT 0; lint 0 errors. FL1_RED_BIRTH 5 → 1 key still red (router-switch 1 remains).
+## Addendum s1–s4 (w2c5) — class 14 FIXED: router-switch s3 the fence's last dash ended 0.9 px from the fence chip's label — 1 row → 0 (ONE class, EN only); ROUTER-SWITCH COMPLETE 1/1 — THE S1–S4 ADDENDUM CORPUS IS 0/0
+
+Fix (MStepFlood only, EN file — the only language with a row): the fence's upper dashed segment ran 130..364 and the fence chip's EN label box tops at ≈369 (the EN label pokes 1 u above the pill top 368, the vpn s4 sliver geometry) — the last dash's ink (≤ 366.5) sat 0.9 px from the box, inside the law's 0.75 px grace + rounding (law row: sw=3.0 near (223,313)). Upper end 364 → 360 (ink ≤ 362.5, 6.5 u of air); the full 130..470 extent and the pill parting are unchanged; lower segment 426..470 untouched; AR label is shorter (no AR row) — AR file untouched.
+
+Scene-law amendment (disclosed, TIGHTER — the w7c precedent, third use): router-switch-scene Law 5 pinned the exact string `y2={364}`; the pin now holds `y2={360}` with the 130..470 extent still asserted — a stricter contract over geometry the FL1 law re-proves 0/0.
+
+Captions: s3 stage copy — chip «رسالة بث/"a broadcast message"», fence tag «سياج نطاق البث/"broadcast-domain fence"», hint «البث يخرج من كل المنافذ في آن واحد — ولا يتوقف إلا عند الموجِّه / broadcast leaves every port at once — and stops only at the router»; the stage truth: the switch floods all five ports, only the router's fence stops the broadcast.
+
+- en@390 before/after: before — the dashed amber fence's last dash touches the top edge of the «broadcast-domain fence» pill; after — visible air between the dashes and the pill; the switch star, the five dashed flood arrows, the ✗ and «broadcasts don't cross» caption chip unchanged.
+- en@360 before/after + ar@390/ar@360 (after + before): no rows at these cells (EN-only birth row) — frames document the shortened segment renders whole at 360 and the AR mirror is untouched; law re-runs 0/0 at both widths, both langs.
+- Law re-run: router-switch 390 EXIT 0 (0 rows) + 360 EXIT 0 (0 rows); ratchet "no new sites / only shrank" ✓; router-switch-scene PASS (amended pin); typecheck EXIT 0. **FL1_RED_BIRTH 1 → 0 keys — the s1-s4 phone-corpus addendum corpus is 0/0; the corrected-key full re-run + test:ci wiring follow.**

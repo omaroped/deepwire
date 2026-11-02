@@ -66,13 +66,17 @@ ok("every row keeps the → port form", (STEPS.match(/\{`→ \$\{r\.port\}`\}/g)
 /* ---------- Law 5: the flood and the fence ---------- */
 ok("the broadcast chip rides the switch", STEPS.includes("{L.broadcastMsg}"));
 ok("the flood leaves all five ports", (STEPS.match(/key={`f-\$\{i\}`}/g) || []).length === 1);
-/* Law 5 pin moved WITH the Law 11 fix (disclosed): the fence parts around
-   the fence pill in two segments (the dns-s4 "stroke must break" class) —
-   130..364 + 426..470; the full 130..470 extent at x=560 is preserved and
+/* Law 5 pin moved WITH the Law 11 fix (disclosed), then amended again
+   2026-11-02T0720Z (w2c5, TIGHTER — the w7c precedent): the FL1 addendum
+   caught the upper segment's last dash 0.9 px from the fence chip's label
+   box (1 label-crosses-line row, EN s3 @390) — the upper end 364 -> 360
+   (6.5 u of air); the full 130..470 extent at x=560 is still preserved.
+   The original move: the fence parts around the fence pill in two
+   segments (the dns-s4 "stroke must break" class) — 426..470 below and
    now pinned on BOTH segments. The one-segment literal cannot return. */
 ok(
-  "the fence starts at the router (vertical at x 560, two segments 130..364 + 426..470 around the fence pill)",
-  STEPS.includes('x1={560} y1={130} x2={560} y2={364}') && STEPS.includes('x1={560} y1={426} x2={560} y2={470}'),
+  "the fence starts at the router (vertical at x 560, two segments 130..360 + 426..470 around the fence pill)",
+  STEPS.includes('x1={560} y1={130} x2={560} y2={360}') && STEPS.includes('x1={560} y1={426} x2={560} y2={470}'),
 );
 ok("the fence-stops cross rides the fence", STEPS.includes('Cross x={560} y={165} size={38}'));
 

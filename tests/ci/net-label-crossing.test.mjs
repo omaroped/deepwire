@@ -481,13 +481,16 @@ const FL1_RED_BIRTH = {
      langs — re-pitched to 54/110 u; the packets-scene pin that froze
      the colliding constants amended to the fixed geometry, TIGHTER
      per the w7c precedent) retired — law re-run packets@390 = 0 AND
-     packets@360 = 0: PACKETS COMPLETE (4/4).
+     packets@360 = 0: PACKETS COMPLETE (4/4); 2026-11-02T0725Z
+     router-switch (s3 EN the fence's upper segment ending 0.9 px from
+     the chip label's box — 364 -> 360, the scene pin amended TIGHTER,
+     1 key) retired — law re-run rs@390 = 0 AND rs@360 = 0:
+     ROUTER-SWITCH COMPLETE (1/1) — THE S1-S4 ADDENDUM CORPUS IS 0/0.
      2026-11-02T0030Z repair: b07b0d01 (w3e FL27-net, a different law
      file) re-added 26 retired http-https keys + kept 4 dhcp s4 keys
      from a stale checkout — restored here to the true ledger (56).
      nat phone pass hung the browser (disclosed, not frozen); the
      probe-error flake is not frozen. Keys only shrink. */
-  "router-switch@390:en:s3:label-crosses-line:broadcast-domain fence@194,314|line@223,231,0x82": 1,
 };
 const keyOf = (r) => `${r.id}@${r.vw}:${r.lang}:s${r.step}:${r.kind}:${r.sig}`;
 const frozen = new Map(Object.entries(FL1_RED_BIRTH));

@@ -205,13 +205,16 @@ export function MStepFlood({ labels: L }: { labels: RouterSwitchLabels }) {
         {/* the fence at the router — TWO segments (Law 11, ORDERS 00:40:
             the stroke must break, not run behind the pill — the dns-s4
             class): the fence pill (680,395, band 368..422) sits IN the
-            fence's line, so the dashes part around it — 130..364 above
-            (ink ≤ 366.5 vs pill top 368) and 426..470 below (ink ≥
-            423.5 vs pill bottom 422), the full 130..470 extent kept.
+            fence's line, so the dashes part around it — 130..360 above
+            and 426..470 below (ink ≥ 423.5 vs pill bottom 422), the full
+            130..470 extent kept. FL1: the upper end 364 → 360 — the last
+            dash's ink (≤ 362.5) sat 0.9 px from the chip label's box top
+            (≈ 369; the EN label pokes 1 u above the pill top), inside the
+            law's 0.75 px grace + margin — 6.5 u of air now.
             The band 368..422 also stays inside the 360 visible band
             (the d18 one-screen narration overlay covers stage-y ≥ ~450
             at 360 — measured), so the tag is visible at BOTH widths. */}
-        <line x1={560} y1={130} x2={560} y2={364} stroke={AMBER} strokeWidth={3} strokeDasharray="10 7" />
+        <line x1={560} y1={130} x2={560} y2={360} stroke={AMBER} strokeWidth={3} strokeDasharray="10 7" />
         <Device x={680} y={300} kind="router" color={AMBER} scale={1.2} />
         {/* the fence's lower segment — the dashes resume under the pill */}
         <line x1={560} y1={426} x2={560} y2={470} stroke={AMBER} strokeWidth={3} strokeDasharray="10 7" />

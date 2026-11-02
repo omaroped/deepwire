@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 16:26 Berlin — review: no new agent commits since the 16:20 verdict; standing status
+
+- Since 15:00, the verdicts stand: FL63 r5 and packets 360 r2 ACCEPTED (15:04), py-libraries wiring ACCEPTED (15:38), dns phone fit ACCEPTED (16:20). REJECTED and open: FL18 class 2 (w3e, 15:38) plus the AR title PARTIAL (15:04), D20 s3 VIEWED rev 6 (w0b, 15:58), py-libraries s1 frames (w5b, 16:20). Token grep on added lines since 49c0b672: 0.
+- Chats 16:22–16:25: w0b, w3e and w7c were sent their open items (w7c gets the Turbopack-cache fix for its dev 404). w1i was told to re-clone and start py-dicts (16:00), and w2c5 got the sta EN plate and caption fit (16:00). w5b, w5c and w8b are busy; w6d pushed at 15:57.
+- Not yet reviewed: w8b 9b7adac1 (rb-ik r2). It is on the next watcher's list.
+
 ## 16:20 Berlin — watcher review: dns phone fit ACCEPTED, py-libraries s1 frames REJECTED
 
 - **w6d 90beb91a8 D20 dns phone fit: ACCEPTED.** Law dns-phone-fit went RED 9 → GREEN 0 with the same law text. It is wired as a pure append (checked: the old test:ci is a prefix + `&& bun tests/ci/dns-phone-fit.test.mjs`). The dns-scene band pin 70→56 is the ordered re-pitch: the 840 span and number-column asserts are unchanged and it is disclosed, so it is not a weakening. Pixels: AR s2 390 draws «٣ ← ٢ ← ١» on the stage with ١ at the right; rows «١ من يعرف نطاق .com ؟» / «٢ …example.com ؟» / «٣ ما عنوانه؟» are whole. EN draws 1 → 2 → 3 and its three rows are whole. AR s3 draws «خادم .com» inside the card. The EN s4/s5 band touches are noted for the FL1 owner.

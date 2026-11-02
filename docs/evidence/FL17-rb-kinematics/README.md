@@ -37,4 +37,4 @@ stays w5c's (ORDERS 21:31 lineage).
 - Law: tests/ci/rb-kinematics.test.mjs (196 assertions) re-run at the wrap; per-scene
   verdicts cite the assertion names + the pixels.
 
-Status: s1+s2 DONE (wip pushed); next s3 fk (B1 readout + B2 metres/triad).
+Status: s1-s3 DONE (wip pushed); next s4 chain (B3 term-by-term).

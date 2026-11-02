@@ -64,3 +64,32 @@ mid-beat climbing to ٣/3 — the narration's 1→2→3). The three authored ang
 42/52/−38° are stated in the narration for THIS pose; their drawn-vs-fk match is the
 law's geometry block (cited at the wrap) and the relative-angle convention gets its
 readout-matches-drawing check at s3.
+
+## s3 — fk: angles in, position out (step 3) — checklist B1 readout-matches-drawing + B2
+
+- ar-390-focus: the R4 money shot. Panel «موضع الطرف x , y» + chip «الموضع يخرج»; three
+  θ rows drawn "θ1 | slider | ٤٢°", "θ2 | ٥٢°", "θ3 | −٣٨°" — Arabic-Indic digits + °,
+  ONE digit system, θ names Latin (R6 technical terms); θ3's slider knob sits at the
+  LEFT (negative) end. Result row «(٠.٤٢، ٠.٨١) م» amber + «من الإطار الأساسي،
+  بالمتر» + «زوايا واحدة، وجواب واحد لا يتغير». Stage: little axis TRIADS at joints ١
+  and ٣ (green y UP, red x RIGHT — R4 y-up), chip «الزوايا تدخل» pointing at joint ١.
+- en-390-focus: "tool position x , y" / "position comes out", rows "θ1 42° / θ2 52° /
+  θ3 −38°" (θ3 knob left), "(0.42, 0.81) m", "from the base frame, in metres", "one
+  set of angles, one certain answer"; chip "angles go in" at joint 1; byte-same triads.
+- ar-390 (plain) + en-390 (plain): narration «الزوايا في، الموضع خارج» 3/6 states the
+  convention VERBATIM: «كل زاوية تُقاس عن الوصلة التي قبلها عكس عقارب الساعة، والمحور
+  y إلى الأعلى» / "each angle is measured from the link before it, counter-clockwise,
+  with y up" — B1's relative-angle rule in the teaching text. Second pose in the
+  pixels: «تنتقل الزوايا من 42°و52°و−38° إلى 22°و36°و18°، فينتقل المقبض من
+  (0.42، 0.81) م إلى (0.63، 0.67) م» (the AR pixel shows the pair visually
+  bidi-flipped "(0.67، 0.63)" — first-read rightmost is x = 0.63, correct RTL reading
+  order; DOM logical strings are (0.42, 0.81) → (0.63, 0.67) both langs, x first).
+  The «خطأ شائع» teaches the trap: 18° is relative, real tilt 22 + 36 + 18 = 76° —
+  arithmetic true.
+
+Verdict s3 — B1 readout-matches-drawing: ✓ the drawn link 1 rises to the RIGHT at the
++42° row (q1 positive ⇒ rises right, exactly the §5 test), θ3 negative droops the last
+link, slider knobs track the signs. B2: ✓ tool position in metres from the base frame
+with the axis triads at the joints, y-up. Numbers hand-checked against fk(l = .42/.34/.23):
+pose 1 ⇒ (0.417, 0.811) ≈ (0.42, 0.81) ✓; pose 2 ⇒ (0.625, 0.669) ≈ (0.63, 0.67) ✓.
+Digit systems: stage panel Arabic-Indic in AR / Latin in EN, one system per card.

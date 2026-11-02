@@ -46,6 +46,22 @@
 > frame and the clip re-encoded VP8 — disclosed per §10; the trimmed clip is one
 > continuous page session, 50.68 s.
 
+> REV 7 (ORDERS 15:58 rejection): rev 6's step1-en plate line was REJECTED — "fits
+> tight" was wrong. Full-res re-read (×10 NEAREST zooms + per-row pixel scans): the
+> plate is too short for its two lines and line 2 "the whole secret" is SLICED
+> MID-GLYPH by a horizontal clip at the plate's bottom edge (glyph bottoms cut at
+> y≈848/1688; the beige stage resumes below the cut). The rejection's left-edge read
+> («he whole secret») did NOT reproduce at full resolution — the leading t is complete
+> (crossbar whole; first dark pixel x77 against the plate edge x64; a cut face would
+> read as a constant vertical edge, measured face is glyph-shaped) — quoted as
+> measured, not as expected, and flagged back. The plate region is pixel-identical
+> between step1-en and step1-played-en (the slice rides BOTH frames; the pair's only
+> other stage difference is the think-box pulse phase, x346–x430 / y547–y634). All 8
+> s3 stills re-opened against every rev-6 line: the other lines stand (the AR plate
+> fits clean; the played pills measure 58/121 px ≈ 48% fill — right-anchored AR,
+> left-anchored EN). No frame re-shot, no PNG touched (md5sum -c clean); the plate
+> fix is w2c5's.
+
 All four PNGs opened personally at full size BEFORE this file was written; every chrome
 string below is quoted from the pixels and cross-checked against the i18n catalog
 (src/lib/i18n/catalog/ar.ts · en.ts) — the ORDERS 22:30 rule: chrome is read from the
@@ -355,7 +371,10 @@ catalog/content string is named and the confidence is stated. Rig: local dev ser
 - Stage: «See — Think — Act» over two drawn lines + «DWG RBT-07 · SEE THINK ACT»; the
   cycle: eye «see» cyan, think box «think» violet, motor «act» green; the dashed return
   bow to the eye; feedback plate bottom-left: "feedback" / "the whole secret" — the
-  second line fits tight against the plate's bottom edge as drawn.
+  plate is too short for its two lines: line 1 fits, line 2 is SLICED MID-GLYPH by a
+  horizontal clip at the plate's bottom edge (glyph bottoms cut — a 390 CLIP finding,
+  the plate fix is w2c5's); the visible line 2 spans x77–x276 against the plate's
+  x64–x288 (the leading and trailing t COMPLETE at ×10 — see the REV 7 note).
 - Caption: «The loop everything is built on» 1/5; the paragraph is CUT mid-sentence at
   «…purest form: a» (as drawn).
 - Bar (LTR): ⏮, ▶ big born-paused, ⏭, ⟲, then «1/5» and «⌢ 1x» at the right; all five
@@ -363,7 +382,9 @@ catalog/content string is named and the confidence is stated. Rig: local dev ser
 
 ### d20-s3-sta-step1-played-en-390.png — EN step 1, played ~6 s then PAUSED
 
-- Same stage pause-frozen; caption identical.
+- Same stage pause-frozen; caption identical; the feedback-plate slice identical too
+  (the plate region is pixel-identical between the two EN step1 frames — the clip
+  rides both).
 - Segments: the leftmost pill partially filled from its LEFT edge (step 1 mid-fill at
   pause — left-anchored for LTR), the rest pale; bar ▶ (paused via the bar button);
   the header ring keeps ▯▯ as drawn.
@@ -430,5 +451,10 @@ catalog/content string is named and the confidence is stated. Rig: local dev ser
   the AR captions FIT both steps (unlike dns, where the AR side was the cut one).
 - The take closes at 4/5 (steps ~11–12 s); the master take will budget the full 1→5
   walk per the shot list.
+- EN step1 feedback plate (REV 7): line 2 "the whole secret" is sliced at the plate's
+  bottom edge in BOTH step1-en frames (born + played; w2c5 owns the plate fix — no
+  re-shoot per ORDERS 15:58). The rejection's left-edge read («he whole secret») was
+  re-tested at ×10 NEAREST + per-row scans: the leading t is complete — the cut is the
+  horizontal bottom clip (y≈848/1688). Measured, not argued.
 - No consent banner on any frame or the clip (consent seeded pre-paint; guard 0 → 0
   on every load).

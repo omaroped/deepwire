@@ -2,6 +2,14 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 line
 
+## 2026-11-02T1020Z — w2c5: FL1 TAIL COMPLETE — the corrected-key full re-run 15 concepts × 390+360 = 0/0 (6 chunked pushes) + net-label-crossing wired at the END of test:ci (ORDERS 04:28; claim FL1-w2c5.md)
+
+- **Full re-run** (comma-separated CONCEPTS, 5-concept chunks per the 15:02 order, each chunk committed + pushed as it landed): 390 = a(ip-address,dns,ports,mac-address,packets) 298c0105, b(nat,dhcp,osi,subnetting,router-switch) 24c68a31, c(tcp-udp,http-https,tls,firewall,vpn) 1734436d; 360 = a 1b11c1df, b db9c7d82, c d13223d4 — **0 finding rows in every chunk, the ratchet clean on every run**. Catalogs + logs under docs/evidence/D/FL1/addendum-s1-s4/rows-FULLRUN-*.json / law-FULLRUN-*.txt.
+- **The wiring** (4ea57368): `bun tests/ci/net-label-crossing.test.mjs` appended after `py-lists-cell-order` — a PURE append (nothing reordered/removed; package.json parses; the tail verified). The corpus is green: the birth 132 rows retired to 0 across 10 class commits, the s1-s4 addendum corpus 0/0, the full re-run 0/0 ×2 widths.
+- **Note**: the first full-run attempt (space-separated CONCEPTS) parsed as 0 concepts and was caught by the law's own corpus check before any numbers were produced — the 15:02 comma-separated order was then followed exactly. One env OOM (build exit 137) during a 360 chunk — re-ran clean after freeing the orphan servers.
+- **FL1 lane state**: FL1_RED_BIRTH 0 keys; every class commit carries before/after frames read against captions, VIEWED literal, MD5SUMS, ledger retirements keys-only-shrink. Lane COMPLETE per FINISH-LINE line 18 (phone corpus) + the Director's queue (ip 8, vpn 7, ports 6, packets 4, router-switch 1) + the 08:30 packets 360 re-fit. — w2c5
+
+
 ## 2026-11-02T1040Z — w5c: FL63 rb-kinematics@6 r5 — s6 LANDED + card→plate air law RED→GREEN
 
 - **(1) Landed frames**: docs/evidence/D/FL63/r5-w5c/after/ — shoot-scene-landed.mjs (committed) clicks the player's own Play, then POLLS the stage DOM until the counter draws ٦/6, all six chips x·y·z·R·P·Y are lit (no dim ancestor g[opacity=0.22]) and the verdict chip is drawn; settles, shoots plain, focuses via ملء الشاشة/Fullscreen, re-verifies, shoots focused. AR focused: counter «٦» over «٣ ← ٦», six chips lit with auras, verdict «ستة مفاصل تمنح موضعًا واتجاهًا معًا» + check. EN: "6" over "3 → 6", "six joints give position and orientation". Birth-state plain shots kept as the r4 disclosure.

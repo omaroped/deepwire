@@ -1,0 +1,14 @@
+rb-planning hint∩pill law — the per-step hint Lbl vs the CameraStage pan/zoom pill, s1–s5 × ar+en @ 1440x900
+law: never intersect; when separated, >= 4 px max-axis air (the gh-pairs convention)
+probe: stage svg text == the step's hint string vs the first button carrying the pill text (HintChip, top-2 centred, delay 700 ms < settle 2400 ms)
+run: 2026-11-02T21:07:24.580Z — selftest PASS 3/3; hungSkips=0 shots=10 (/tmp/hintpill-red-shots)
+rows: 4 finding row(s) — RED (born RED on the pre-fix tree; the birth catalog may only shrink)
+
+RED rb-planning@1440:en:s1:hint-pill-intersect:the map is fully known — why not walk straight?@843,210|pill@596,196,249x26
+    step hint «the map is fully known — why not walk straight?» (843,210) 343x20 INTERSECTS the pan/zoom pill (596,196) 249x26 by 2×12 px — the pill paints over the hint's tail words
+RED rb-planning@1440:en:s2:hint-pill-intersect:the frontier floods the grid — f = g + h picks next@842,210|pill@596,196,249x26
+    step hint «the frontier floods the grid — f = g + h picks next» (842,210) 344x20 INTERSECTS the pan/zoom pill (596,196) 249x26 by 2×12 px — the pill paints over the hint's tail words
+RED rb-planning@1440:en:s4:hint-pill-air:the robot drives the A* path, one cell at a time@848,210|pill@596,196,249x26
+    step hint «the robot drives the A* path, one cell at a time» keeps only 3.2 px air from the pan/zoom pill — the pair needs >= 4 px (max-axis air)
+RED rb-planning@1440:en:s5:hint-pill-intersect:the straight line slams into wall B — A* went around@829,210|pill@596,196,249x26
+    step hint «the straight line slams into wall B — A* went around» (829,210) 371x20 INTERSECTS the pan/zoom pill (596,196) 249x26 by 16×12 px — the pill paints over the hint's tail words

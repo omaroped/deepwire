@@ -14,6 +14,13 @@
 > height with the footer at the bottom edge; the EN key-terms list shows a fifth row (NIC)
 > below NAT and the next row's cut top edge at the fold.
 
+> REV 4 (scene 2 added): the dns slice — 8 stills + clips/d20-s2-take1-ar.webm, all
+> banner-free (consent seeded pre-paint per ORDERS 09:17; the rig's guard logged 0 bars
+> on every load). Interactions were hydration-gated and the played stills are PAUSE-FROZEN
+> mid-step (~6 s / ~8.5 s after pressing the player's own Play) — the guided loop
+> auto-advances while playing, so stepT is not frame-locked. Every string below is quoted
+> from the pixels; DOM-verified fallbacks are named where the small render was ambiguous.
+
 All four PNGs opened personally at full size BEFORE this file was written; every chrome
 string below is quoted from the pixels and cross-checked against the i18n catalog
 (src/lib/i18n/catalog/ar.ts · en.ts) — the ORDERS 22:30 rule: chrome is read from the
@@ -143,3 +150,120 @@ catalog/content string is named and the confidence is stated. Rig: local dev ser
 - Frames are dev-server captures; the master take will be shot on the standalone
   build per the shot list (dev overlay absence verified on these frames — none of
   the four PNGs shows a dev indicator).
+
+## Scene 2 (S2: dns) — 390×844 DPR 2, both locales, plus the AR take clip
+
+### d20-s2-dns-step1-ar-390.png — AR dns, deep-linked player, born-paused 1/5
+
+- Concept header (RTL): «الشبكات» blue chip at the right, title «نظام أسماء الن…» (drawn
+  with the trailing ellipsis as drawn), ✳ spark glyph, the pause control ▯▯ inside a dark-red
+  ring, × close at the far left.
+- Tabs row: «حلقة متحركة» (active, pink wash) / «جولة مُوجّهة», a globe pill (empty), ⤢ expand.
+- Stage card: «نظام أسماء النطاقات DNS» + «DWG NET-02 · DNS RESOLUTION»; two address pills
+  «example.com» ? «93.184.216.34» (western digits as drawn), «المتصفح» laptop icon and
+  «الخادم» server-stack icon joined by a dashed line.
+- Caption card: «من الاسم إلى العنوان» + 1/5; paragraph begins «الفكرة: المتصفح يعرف الاسم
+  والخادم يعرف الرقم، والشبكة لا تفهم إلا الأرقام…» and fills the card (western digits in
+  the drawn IP).
+- Player bar (RTL, left→right as drawn): «1x ⌢» speed chip, «1/5», ⟲ restart, ⏮, the big
+  dark-red ▶ (born-paused), ⏭. Five segment pills above the bar are ALL PALE (no fill at
+  stepT=0 — consistent with the L77 right-anchored fill law: nothing completed yet).
+
+### d20-s2-dns-r3-ar-390.png — AR dns ?step=3, born-paused 3/5
+
+- Stage: «المحلِّل (Resolver)» teal stack top, dashed amber arrow down to «الخادم الجذري»
+  olive stack with the «؟ .com» chip; purple «إحالة إلى خادم ‎.com.» and BELOW IT a second
+  drawn line cut by the stage card's bottom edge (a «..» sliver as drawn) — 390 CLIP finding.
+- Caption: «الجذر يُحيل ولا يجيب» 3/5; paragraph ends «السؤال رقم 1 من الثالثة — «من يعرف
+  نطاق .com؟» —» cut mid-sentence at the caption card's bottom (western digit 1 in the
+  drawn caption — pre-existing digit class, disclosed).
+- Segments: the TWO RIGHTMOST pills filled dark (steps 1–2 completed; the fill runs
+  right→left — the L77 right-anchor law, mirrored for RTL). Bar shows ▶ (born-paused), 3/5.
+
+### d20-s2-dns-r2-played-ar-390.png — AR step 2, played then PAUSED (~6 s in)
+
+- Stage: «المتصفح» + «المحلِّل (Resolver)» with the dashed link; purple badge «استعلام
+  تِكراري» riding a dashed arrow that curves toward the right edge.
+- The numbered chain panel: row «١ — من يعرف نطاق ‎.com ؟», row «٢ — من يعرف example.com ؟»
+  (arabic-indic chips ١ ٢ on each row's LEFT end as drawn); the THIRD row's top edge only is
+  visible before the stage card's bottom edge cuts it — 390 CLIP finding (DOM-verified third
+  row: «٣ ما عنوانه؟», arabic-indic ✓). The caption says «ثلاث بطاقات مرقمة 1 و2 و3» — three
+  cards promised, 2.5 drawn at 390.
+- Caption: «سلسلة الاستعلام» 2/5 — the drawn caption carries WESTERN digits («…مرقمة 1 و2
+  و3…»), pre-existing digit class, disclosed; the STAGE chips are arabic-indic.
+- Segments: the two rightmost pills filled (right-anchored ✓); bar ▶ (paused via the
+  pause control — the pause was pressed and the icon reverted to ▶).
+
+### d20-s2-dns-r3-played-ar-390.png — AR step 3, played then PAUSED (~8.5 s in)
+
+- Same referral stage as the born frame (pause-frozen); caption cut at «…«من يعرف نطاق
+  .com؟» —».
+- Segments: THREE rightmost pills filled plus a small pink remainder sliver at the current
+  segment's left end (mid-fill at pause; low confidence at this render size).
+
+### d20-s2-dns-step1-en-390.png — EN dns, born-paused 1/5 (mirror)
+
+- Header LTR: «Networking» blue chip left, «The Domain N…» (truncated with the drawn
+  ellipsis), ✳, ▯▯ pause control in the red ring, × far right. Tabs «Guided» (active) /
+  «Loop», empty globe pill, ⤢.
+- Stage: «The Domain Name System (DNS)» + «DWG NET-02 · DNS RESOLUTION»; pills
+  «example.com» ? «93.184.216.34»; «Browser» / «Server» icons + dashed line.
+- Caption: «From name to address» 1/5; paragraph cut mid-sentence at «…with a» (as drawn).
+- Bar (LTR): ⏮, ▶ (big, born-paused), ⏭, ⟲, then «1/5» and «⌢ 1x» at the right. All five
+  segment pills PALE.
+
+### d20-s2-dns-r2-played-en-390.png — EN step 2, played then PAUSED (~6 s in)
+
+- Stage: «Browser» + «Resolver», purple «Recursive query» badge on a dashed arrow curving
+  right; numbered rows: «1 — Who knows the .com domain?» (the drawn render shows «. com»
+  spacing — low confidence at this size; DOM-verified string quoted) and «2 — Who knows
+  example.com?»; the third row's top sliver is cut by the stage card's bottom edge (DOM
+  verified: «3 What is its address?») — the AR clip finding mirrored.
+- Caption: «The query chain» 2/5, paragraph cut at «…Worked» (as drawn).
+- Segments: leftmost pill filled, the SECOND pill's fill partially grown from its LEFT edge
+  (the L77 law mirrored left-anchored for LTR); bar ▶ (paused).
+
+### d20-s2-dns-r3-en-390.png — EN ?step=3, born-paused 3/5
+
+- Stage: «Resolver» teal stack, dashed amber arrow to «Root server» olive stack with
+  «.com ?» chip; purple «Referral to the . com server» (spacing as drawn); the dashed arrow
+  continues to a small card clipped by the stage card's bottom edge (sliver as drawn).
+- Caption: «The root refers, never answers» 3/5 — the EN paragraph FITS the card completely
+  (ends «…referral to the .com server.»), unlike the AR cut.
+- Segments: the TWO LEFTMOST pills filled (left-anchored ✓); bar ▶ born-paused, 3/5.
+
+### d20-s2-dns-r3-played-en-390.png — EN step 3, played then PAUSED (~8.5 s in)
+
+- Same stage paused; caption identical to the born frame.
+- Segments: THREE leftmost pills filled (step 3's fill grown at pause), the rest pale.
+
+### clips/d20-s2-take1-ar.webm — the AR scene-2 slice (38.68 s, 390×844, VP8, 1.4 MB)
+
+- One continuous page session: the lesson article view holding born-paused (the player sits
+  below the fold) → the first next-tap scrolls the player into view → steps played with the
+  loop AUTO-ADVANCING through 2→5 (cache step «الذاكرة المؤقتة», TTL 3600s drawn, 5/5).
+- The step-1 play press MISSED (the play button was not yet matched pre-hydration — the rig
+  logged play:false there; disclosed): the take holds step 1 paused, then plays 2–4 and the
+  loop finishes at 5/5. The master take will script the full 1→5 walk per the shot list.
+- Verified by opening SIX sampled frames (ffmpeg ss): t=2 article hold; t=16/t=18 the 2/5
+  «سلسلة الاستعلام» numbered rows; t=20 the 3/5 referral; t=28/t=29.5 the 5/5 cache stage
+  («الجواب المرجعي» / «الذاكرة المؤقتة», «TTL 3600s» pill).
+- Flagged, not scripted: the speed chip draws «1x» in the 2/5 frames and «1.25x»/«1.5x» in
+  the 5/5 frames — the speed changed during the take; the rig pressed no speed control.
+
+### Scene-2 disclosures
+
+- The shot-list acceptance expected a «٣ ← ٢ ← ١» single-line readout in dns r3 — NOT FOUND
+  on any drawn frame (8 stills + 6 clip samples + DOM text sweeps): the chain draws as three
+  STACKED numbered rows (chips ١ ٢ ٣ — arabic-indic ✓, on the row's left) in step 2, and
+  step 3 draws the referral prose. Flagging to the Director: either the law targets the
+  desktop layout or a later frame state, or the readout is owed.
+- 390-clip findings (born-RED class, both locales): (a) r2 — the third numbered row
+  («٣ ما عنوانه؟» / «3 What is its address?») clipped by the stage card's bottom edge while
+  the caption promises three cards; (b) r3 — the referral's second line / referral-target
+  card clipped at the stage card's bottom edge; (c) AR captions cut mid-sentence at 390
+  (steps 1 and 3; EN r2 also cut at «Worked»; EN r3 fits).
+- Western digits in the AR r2 caption («1 و2 و3») and the AR step-3 caption («رقم 1») —
+  pre-existing digit class, not this lane; the stage chips are arabic-indic ١ ٢ ٣.
+- No consent banner on any frame or the clip (consent seeded pre-paint per ORDERS 09:17;
+  guard 0 → 0 on every load).

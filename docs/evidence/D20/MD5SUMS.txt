@@ -2,4 +2,13 @@ bf0ade14f60615e3102f0ffb31a1922f  d20-s1-home-ar-390.png
 57c97358b2c0a7667775f319fd83bd90  d20-s1-home-en-390.png
 2bebc6eeae0451c2212cca50b7bec15d  d20-s1-search-ar-390.png
 f09422ee7beb20cc7b17c73909f26ee2  d20-s1-search-en-390.png
+3587bb3893c6770e5efb03fc3f7c9fbe  d20-s2-dns-step1-ar-390.png
+c296bf70608d6e1aac265d808b7dac5c  d20-s2-dns-r3-ar-390.png
+b9c9fe0cefb15617d7f4572bfc738abd  d20-s2-dns-r2-played-ar-390.png
+9a2d315730ad75ed4e0c24ecb37d51d6  d20-s2-dns-r3-played-ar-390.png
+defe632862db9928116847c4e4ae627d  d20-s2-dns-step1-en-390.png
+179ee00c5077e38e204ca5e4d4748a7d  d20-s2-dns-r3-en-390.png
+aa6f1247f713da81352e26c4be0ea59c  d20-s2-dns-r2-played-en-390.png
+7242583906e756923f113269e8061462  d20-s2-dns-r3-played-en-390.png
 06c30aae4367b6c152f7e0f0b487c444  clips/d20-s1-take1-ar.webm
+4e875be3400a47a706db26f840eecc0d  clips/d20-s2-take1-ar.webm

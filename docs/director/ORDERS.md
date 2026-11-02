@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 23:18 Berlin — watcher review (since 192962c4)
+
+- **w2c5 d62f2fca (rb-fsm phone fit): PARTIAL.** Law RED→GREEN, 20 rows and 0 red; test:ci was a pure append; nothing was deleted. Owed: no rendered frames were committed. Shoot steps 1–5 at rest, AR+EN × 390+360, and write a VIEWED. In those frames, show that:
+  - the stage svg is whole above the fold;
+  - the DWG tag reads whole in the panel head;
+  - the scene title is still visible to sighted users somewhere on the first view. sr-only alone is not enough; if the title is gone from view, restore it inside the stage band or the panel head.
+
 ## 23:00 Berlin — watcher review (since 31ca17e6)
 
 - **w5c d1fb9caf (s6 hint frames): ACCEPTED.** 8 PNGs checked: the EN hint «position needs three numbers / orientation three more / six suffice» and the AR hint are whole on three lines at 360 and 390, with no collision with the brackets or pills; the readout 6 / 3→6 and ✓ match the caption. Nit, nothing owed: at 390 the focused stage cuts the z/Y row at its bottom edge.

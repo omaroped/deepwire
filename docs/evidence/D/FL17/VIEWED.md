@@ -327,3 +327,94 @@ scene value (0.42, 0.21) m live from chain.cameraBall; law F4 born RED →
 GREEN; s3 re-shot ×4 at both phone widths. rb-frames stays GREEN on the
 pixels. Next in my census scope: rb-slam (Director's named next), worst-
 first by the same probe.
+
+---
+
+## rb-slam — the next-worst (Director ORDERS 18:22), walked 2026-11-02 ~18:2x–19:5xZ, tip d945c38+this slice
+
+Why next-worst: the r3 probe re-run over rb-slam (20 served frames, 5 steps ×
+{ar,en} × {390,360}, spec-rb-slam-probe/, MD5SUMS over the set — every
+frame opened) measures the D18 stage frame at its FIXED 240 css window; the
+rb-slam mobile step block inside it is the MSlamStage section (title header +
+the 960×540 stage svg at ≈338 css (390) / ≈308 (360) → ≈190/173 css tall) +
+the HTML MPanel stacked below (≈439 css total) — every step's panel lives
+below the first view (the accepted D18 scroll region). The §5-critical
+VISUALS of s1–s4 (unknown grid + rover, live scan fan, drifted-vs-true
+trails, the pose graph + the drifted outline) are ON their stages. The
+RESULT step (s5) is the WORST class: §5 requires BOTH "the clean map plus
+the robot's pose" AND "Summarize localization vs mapping vs SLAM in a
+3-column mini table", and the mini table existed ONLY inside the below-fold
+MPanel — 0 % on the first view in ALL FOUR surfaces, while the narration
+card directly below promises "Three problems, one table" / «ثلاث مشكلات في
+جدول واحد». (Desktop draws the same table in-svg under the room,
+rb-slam-scene-steps.tsx TABLE_Y 450; the phone map has no wall-free slot —
+the FL1-w8 scans already moved the coverage chip off the map for exactly
+that reason — and in-svg text at the phone scale renders under the 12 px
+law.)
+
+**Law born RED (tests/ci/rb-slam-fold.test.mjs, run at bun):** S5-F1 the s5
+mini-table strip must be authored ABOVE the stage svg (first view, panel
+below the map intact) — F2 all three §5 columns — F3 the table BODY (the
+mobile table's own cells) — F4 phone-compact (text-[12px], py-1, no taller
+cells) — F5 the MPanel still renders below the map (nothing deleted). Born
+RED: `4 FAILED` (F1–F4; the strip did not exist), raw log
+law-rb-slam-fold-red.txt. One law-text amendment with the fix commit: F3's
+asserted body keys are the MOBILE table's accepted strings
+(poseQ/mapQ/bothAtOnce), not the desktop's longer locLine/mapLine/slamLine
+— the strip moves the mobile table verbatim; the RED run failed F3 on the
+missing strip either way (disclosed).
+
+**Fix (rb-frames r3 pattern, s5 only):** MStepEverywhere renders the compact
+3-column strip (data-dw-s5-table, grid-cols-3, text-[12px], py-1, logical
+border-e dividers — RTL flips verified on the AR pixels) ABOVE <MStage>:
+«localization / the pose?» (cyan) · «mapping / the map?» (violet) · «SLAM /
+both at once, step by step» (ACC bold) — AR «تحديد الموقع / الموضع؟» ·
+«الرسم / الخريطة؟» · «SLAM / الاثنان معًا، خطوة بخطوة», columns flowing
+right-to-left. The duplicate table REMOVED from the MPanel (moved verbatim,
+not copied — the panel keeps hint + coverage + real-world pills + footer as
+the disclosed scroll region). GREEN: `rb-slam-fold: green` (5/5,
+law-rb-slam-fold-green.txt). Wired into test:ci as a PURE APPEND at the
+chain tail (after py-dicts-cell-order — nothing reordered).
+
+**The pixels (4 PNGs, spec-rb-slam/, 390×844 + 360×844 DPR2, deep-linked
+?step=5, terms seeded, MD5SUMS beside them — every frame opened):**
+- rb-slam-s5-en-390.png — title (2 lines) + the FULL strip (three columns,
+  dividers) + the map's top band; the narration "Three problems, one table"
+  now matches the pixels above it. Map's lower band = the disclosed scroll
+  region (unchanged class).
+- rb-slam-s5-ar-390.png — same strip RTL: «تحديد الموقع» rightmost → «SLAM»
+  leftmost, dividers flip (border-e), one-line title, map top band below.
+- rb-slam-s5-en-360.png — the strip fully on the first view UNDER the
+  3-line title (the 240 css window: title ≈100 css + strip ≈55 css + the
+  map's top ≈85 css); previously the table was ≈0 % here.
+- rb-slam-s5-ar-360.png — 2-line title + the full RTL strip + the map top.
+
+**Trade disclosed (the 240 css window is fixed):** the strip costs the map
+its bottom band on the first view — the map shows its top ≈55 % (390) /
+≈50 % (360 EN, whose 3-line title already cut the map pre-fix) and the full
+sheet remains one scroll away (the D18 disclosed region; every other
+rb-slam step's panel lives in the same region at 0 %). Net §5: the table
+0 % → 100 % on all four surfaces; the map stays the scroll region's head
+with the strip now leading the Result step.
+
+**Gates:** tsc EXIT 0; rb-slam / rb-slam-pull / rb-d13 / rb-loop-shell /
+rb-label-crossing (standalone rebuilt over this slice; browser phase
+env-skipped, standing precedent) EXIT 0; rb-slam-fold green. d18-phone
+stands disclosed-environmental from r4 (driver/binary mismatch + its own
+skip-path null-deref — untouched, not this slice's law). bunx eslint
+standing env-crash (r2 precedent).
+
+**Shoot disclosure (OOM precedent):** the dev server was OOM-reaped twice
+mid-shoot (the label-crossing standalone rebuild ran concurrently); the
+four frames landed as four single-frame shooter runs across two server
+sessions (390 pair, then the 360 pair after a restart + warm). MD5SUMS
+regenerated over the 4-PNG set; the shooter's run json (known-defective
+stage-texts probe) dropped from the evidence dir. The RED-wip push is
+d945c38 (law + 20 probe frames + shooter), rebased once over the 18:58
+watcher race.
+
+**Verdict:** rb-slam's worst §5 class (the Result table below the fold at
+390/360, AR+EN) → law S5 born RED → GREEN with the compact strip above the
+map, wired at the test:ci tail; s5 re-shot ×4, every frame opened. Next in
+my census scope: rb-planning / the D13 six (D-queue OPEN), worst-first by
+the same probe.

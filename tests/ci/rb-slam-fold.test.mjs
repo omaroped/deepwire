@@ -64,9 +64,13 @@ const strip = stripAt >= 0 ? s5Body.slice(stripAt, stageAt) : "";
 ok("S5-F2 the strip renders all three §5 columns (colLoc + colMap + colSlam labels) — the §5 'Summarize localization vs mapping vs SLAM' table",
   ["L.colLoc", "L.colMap", "L.colSlam"].every((k) => strip.includes(k)));
 
-/* row 3 — the strip is the §5 summary lines too (loc/map/slam one-liners) */
-ok("S5-F3 the strip carries the three §5 summary lines (locLine + mapLine + slamLine) — a table, not just headers",
-  ["L.locLine", "L.mapLine", "L.slamLine"].every((k) => strip.includes(k)));
+/* row 3 — the strip is the §5 table BODY too, not just headers: the
+   mobile table's own cells (poseQ / mapQ / bothAtOnce), moved verbatim
+   from the MPanel (the desktop table's locLine/mapLine/slamLine are the
+   desktop's longer phrasing — the mobile strip carries the mobile
+   table's accepted strings) */
+ok("S5-F3 the strip carries the three §5 body cells (poseQ + mapQ + bothAtOnce) — a table, not just headers",
+  ["L.poseQ", "L.mapQ", "L.bothAtOnce"].every((k) => strip.includes(k)));
 
 /* row 4 — phone-compact: 12 px cells, no tall padding (the strip must fit
    the ≈48 css (390) / ≈100 css (360) left under the fixed 240 css window

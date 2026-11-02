@@ -267,6 +267,29 @@ export function MStepEverywhere({ labels: L }: MStepProps) {
   const home = VIEW.toScreen(GRAPH_NODES_RELAXED[0]);
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+      {/* the §5 mini table pulled ONTO the first view (fold law S5, Director
+          ORDERS 18:22): the compact 3-column strip rides ABOVE the map — the
+          240 css stage window now shows the title + this strip + the map's
+          top band; the map's full sheet and the hint/coverage panel stay the
+          disclosed D18 scroll region. The desktop draws the same table
+          in-svg under the room (rb-slam-scene-steps.tsx TABLE_Y 450); the
+          phone map has no wall-free slot for it (the FL1-w8 scans) and
+          in-svg text at the phone scale renders under the 12 px law. The
+          SAME table the MPanel carried — moved verbatim, not duplicated. */}
+      <div dir="auto" data-dw-s5-table className="mb-1 grid grid-cols-3 overflow-hidden rounded-lg border border-[var(--hairline)] bg-[var(--card)] text-center">
+        <div className="border-e border-[var(--hairline)] px-1 py-1">
+          <div className="text-[12px] font-bold" style={{ color: CYAN }}>{L.colLoc}</div>
+          <div className="text-[12px] leading-tight text-[var(--ink-2)]">{L.poseQ}</div>
+        </div>
+        <div className="border-e border-[var(--hairline)] px-1 py-1">
+          <div className="text-[12px] font-bold" style={{ color: VIOLET }}>{L.colMap}</div>
+          <div className="text-[12px] leading-tight text-[var(--ink-2)]">{L.mapQ}</div>
+        </div>
+        <div className="px-1 py-1">
+          <div className="text-[12px] font-bold" style={{ color: ACC }}>{L.colSlam}</div>
+          <div className="text-[12px] font-bold leading-tight" style={{ color: ACC }}>{L.bothAtOnce}</div>
+        </div>
+      </div>
       <MStage ariaLabel={L.title}>
         <StageBg />
         {/* the finished map + the true room + the rover home (relaxed = true) */}
@@ -284,27 +307,8 @@ export function MStepEverywhere({ labels: L }: MStepProps) {
       <MPanel>
         <MHint text={L.s5Hint} />
         <MRow label={L.coverage} value={`${numIn(L.lang, String(Math.round(mapCoverage(GRID_STAGES[10]) * 100)))}%`} color={ACC} />
-        {/* the 3-column mini table: one line each, SLAM carries both */}
-        <div dir="auto" className="mb-3 grid grid-cols-3 overflow-hidden rounded-lg border border-[var(--hairline)] text-center">
-          <div dir="auto" className="border-b border-[var(--hairline)] bg-[var(--panel)] px-1 py-1.5 text-[12px] text-[var(--ink-3)]">
-            {L.colLoc}
-          </div>
-          <div dir="auto" className="border-b border-l border-[var(--hairline)] bg-[var(--panel)] px-1 py-1.5 text-[12px] text-[var(--ink-3)]">
-            {L.colMap}
-          </div>
-          <div dir="auto" className="border-b border-l border-[var(--hairline)] bg-[var(--panel)] px-1 py-1.5 text-[12px] font-bold" style={{ color: ACC }}>
-            {L.colSlam}
-          </div>
-          <div dir="auto" className="px-1 py-2 text-[12.5px] text-[var(--ink-2)]">
-            {L.poseQ}
-          </div>
-          <div dir="auto" className="border-l border-[var(--hairline)] px-1 py-2 text-[12.5px] text-[var(--ink-2)]">
-            {L.mapQ}
-          </div>
-          <div dir="auto" className="border-l border-[var(--hairline)] px-1 py-2 text-[12.5px] font-bold" style={{ color: ACC }}>
-            {L.bothAtOnce}
-          </div>
-        </div>
+        {/* the §5 mini table lives ABOVE the map now (fold law S5, ORDERS
+            18:22) — the panel keeps the hint, coverage, real-world pills */}
         <p dir="auto" className="mb-1.5 text-[12px] text-[var(--ink-3)]">
           {L.realWorld}
         </p>

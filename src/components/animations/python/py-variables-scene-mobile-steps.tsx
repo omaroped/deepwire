@@ -300,12 +300,23 @@ export function StepBind({ labels: L, stepT }: { labels: PyVariablesLabels; step
       <g transform={`translate(${ride[0]} ${ride[1]})`} opacity={rideOp}>
         <Chip x={0} y={0} label="b = a" color={CYAN} fontSize={16} h={28} />
       </g>
-      {/* both arrows landed — the alias verdict stamps below the card */}
-      {stepT >= 0.96 ? (
-        <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.25 }} style={{ transformOrigin: "125px 172px" }}>
-          <Check x={125} y={172} size={18} color={GREEN} />
-        </motion.g>
-      ) : null}
+      {/* both arrows landed — the alias verdict stamps below the card.
+          A PURE stepT stamp (the step's own idiom — the arrows and
+          arrowheads above are stepT math too): opacity and scale are
+          functions of stepT, no framer entrance. ORDERS 23:24 item 2 —
+          the framer pop mounted by a paused seek never ran its 0.25 s
+          entrance (stuck at the initial opacity 0), so the seek-rest
+          state — the state every rest frame and the 22:18 360 frame
+          captures — showed NO ✓; the live playing behaviour is
+          unchanged (0.02 stepT ≈ 0.22 s fade at this step's duration). */}
+      {stepT >= 0.96 ? (() => {
+        const v = clamp01((stepT - 0.96) / 0.02);
+        return (
+          <g transform={`translate(125 172) scale(${0.6 + 0.4 * v})`} opacity={v}>
+            <Check x={0} y={0} size={18} color={GREEN} />
+          </g>
+        );
+      })() : null}
     </motion.g>
   );
 }

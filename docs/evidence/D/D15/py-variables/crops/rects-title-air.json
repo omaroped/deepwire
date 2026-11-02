@@ -1,6 +1,7 @@
 {
  "py-variables-s3-ar-390-title-air-after.png": {
   "gap": 4.6,
+  "check": "on",
   "card": {
    "x": 38.95869445800781,
    "y": 227.5869598388672,
@@ -11,6 +12,7 @@
  },
  "py-variables-s3-ar-360-title-air-after.png": {
   "gap": 4.8,
+  "check": "on",
   "card": {
    "x": 37.724185943603516,
    "y": 223.74185180664062,
@@ -21,6 +23,7 @@
  },
  "py-variables-s3-en-390-title-air-after.png": {
   "gap": 4.6,
+  "check": "on",
   "card": {
    "x": 38.95869445800781,
    "y": 227.5869598388672,
@@ -31,6 +34,7 @@
  },
  "py-variables-s3-en-360-title-air-after.png": {
   "gap": 4.8,
+  "check": "on",
   "card": {
    "x": 37.724185943603516,
    "y": 223.74185180664062,

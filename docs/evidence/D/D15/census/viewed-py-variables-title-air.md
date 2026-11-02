@@ -67,3 +67,47 @@ both widths in both locales.**
 - This commit also dedupes the `test:ci` key in package.json that
   484b497d's rebase resolution accidentally doubled (bun warned; both
   copies carried the identical value, json valid — now single).
+
+## AMENDMENT — ORDERS 23:24 item 2: the ✓ is ON in all 4 (re-shot)
+
+> The report: "AR s3 at 360 is missing the ✓." Confirmed on the 22:18
+> frame: the alias verdict stamp — the green check below the `7` box at
+> viewBox (145,168) — was absent, while the same stamp WAS on the 390
+> frame.
+
+**Cause (measured, not guessed):** s3's verdict is a TIME-based framer
+one-shot — `delay 3.3 s + 0.25 s pop` from step mount, NOT stepT-gated —
+and the old shooter paused ~2.75 s after load, BEFORE the pop; the
+player's pause freezes the pending entrance, so the stamp never
+appeared. The 390 frame caught it only because its cold load pushed the
+pause past 3.55 s — a race, exactly as flagged.
+
+**Capture fix (scripts/d15-pyv-title-air-shots.mjs):** the shooter now
+POLLS for the verdict — the tick path at viewBox (145,168) with
+EFFECTIVE opacity ≥ 0.99 (the pop completed) — and only then pauses,
+asserts, and shoots. The probe's effOp walk coalesces `getAttribute`
+nulls (Number(null) === 0 had zeroed every product through Check's own
+opacity-free `dw-elev` wrapper — the poll reported a false 0 until
+fixed; the full ancestor-chain dump — path → g.dw-elev → motion.g
+opacity "1" → root "1" → svg — is what pinned it). No seek is needed:
+pausing AFTER the pop captures the settled mid-step state.
+
+**Scene hardening riding the same order:** StepBind's (s4) verdict —
+the only stepT-gated framer pop left in the step file — became a PURE
+stepT stamp (opacity/scale = clamp01((stepT−0.96)/0.02), the step's own
+arrow idiom), so s4's seek-rest state shows its ✓ with no animation
+clock. Live playing behaviour unchanged. StepReassign's beat is
+untouched (time-based, as authored).
+
+**Re-shot frames (all 4 opened, ✓ ON in each):**
+
+- **s3 AR 390** — ✓ below the `7` box; hint both lines whole, gap 4.6 px.
+- **s3 AR 360** — ✓ ON (was the flagged frame); gap 4.8 px; the 4× crop
+  `crops/py-variables-s3-ar-360-title-air-after-4x.png` opened.
+- **s3 EN 390** — ✓ ON; gap 4.6 px.
+- **s3 EN 360** — ✓ ON; gap 4.8 px; 4× crop opened.
+
+`crops/rects-title-air.json` now records `check: "on"` per frame.
+
+**Failed frames: NONE — 4/4 opened, the ✓ present at both widths in
+both locales, the title-air floor still green.**

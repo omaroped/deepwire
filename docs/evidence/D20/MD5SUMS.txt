@@ -10,6 +10,12 @@ defe632862db9928116847c4e4ae627d  d20-s2-dns-step1-en-390.png
 179ee00c5077e38e204ca5e4d4748a7d  d20-s2-dns-r3-en-390.png
 aa6f1247f713da81352e26c4be0ea59c  d20-s2-dns-r2-played-en-390.png
 7242583906e756923f113269e8061462  d20-s2-dns-r3-played-en-390.png
+811db60ccb814964b47d5b3051132eb2  d20-s5-quiz-q1-ar-390.png
+b45dc3e67cb435311b71aae69c2d4e67  d20-s5-quiz-q1-en-390.png
+6b18e56a6df025480641520cd006b0dd  d20-s5-quiz-wrong-ar-390.png
+806ad40820ccccef7e044b8da0b72192  d20-s5-quiz-wrong-en-390.png
+1f455d6a84ff1f9348d5c412c77caf34  d20-s5-quiz-correct-ar-390.png
+d79cd0a17535ef81d546b5e74f86005d  d20-s5-quiz-correct-en-390.png
 06c30aae4367b6c152f7e0f0b487c444  clips/d20-s1-take1-ar.webm
 4e875be3400a47a706db26f840eecc0d  clips/d20-s2-take1-ar.webm
 cb8ecf893f3837196a48cf0366440438  d20-s3-sta-r3-ar-390.png
@@ -30,3 +36,4 @@ cb37a84762aa9119c35cf6fe05cb9641  d20-s4-pyv-step1-played-en-390.png
 b2309f05733d91affc018486779699ef  d20-s4-pyv-s5-en-390.png
 e514b411fd2a0ad9dfe4132d2d9ecd3e  d20-s4-pyv-s5-tapped-en-390.png
 b8ed0b3bd6003d99b29ae5fa5e00c255  clips/d20-s4-take1-ar.webm
+50c39b7c13f336b53450f06a1788d157  clips/d20-s5-take1-ar.webm

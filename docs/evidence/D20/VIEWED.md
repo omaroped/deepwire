@@ -71,6 +71,14 @@
 > and flagged). Every string below is quoted from the pixels; DOM-verified fallbacks are
 > named where the small render was ambiguous.
 
+> REV 9 (scene 5 added): the py-variables QUIZ slice — 6 stills + clips/d20-s5-take1-ar.webm,
+> all banner-free (consent seeded pre-paint; the guard logged html[data-terms]=0 and
+> 0 [data-terms-bar] nodes on every load, stills and clip). English in this rev per
+> orders. Every string below is quoted from the pixels; the rig's DOM logs name
+> button states (disabled/enabled) where the render is small. The two standing scene-4
+> findings (the s5 instruction line sliced by the code panel; the ~2 s loader blip) stay
+> FLAGGED for the product owner — untouched here per orders (no code changed in this rev).
+
 All four PNGs opened personally at full size BEFORE this file was written; every chrome
 string below is quoted from the pixels and cross-checked against the i18n catalog
 (src/lib/i18n/catalog/ar.ts · en.ts) — the ORDERS 22:30 rule: chrome is read from the
@@ -612,3 +620,163 @@ catalog/content string is named and the confidence is stated. Rig: local dev ser
   (1/5, 5/5) — pre-existing digit class, not this lane.
 - No consent banner on any frame or the clip (consent seeded pre-paint; guard 0 → 0
   on every load).
+
+## Scene 5 (S5: the py-variables quiz) — 390×844 DPR 2, both locales, plus the AR take clip
+
+The rig opened /{locale}/python/py-variables (the overlay bootstraps open over the
+article), tapped the narration panel's next-step button 4× (1/5 → 5/5), scrolled to the
+quiz, then: tapped a WRONG option on q1 by label → the card's «تحقَّق من الإجابة» /
+"Check answer" button → inline feedback; then tapped the CORRECT option on q2 by label →
+check → accepted. The quiz options draw SHUFFLED at first attempt (deterministic per
+attempt); the orders below are the drawn ones. The two mcq questions carry their
+per-card check button; the panel's submit-all button stayed disabled throughout (2 of 4
+answered — matching q3 and ordering q4 untouched by the shot list).
+
+## d20-s5-quiz-q1-ar-390.png — AR q1 born (player advanced to 5/5, quiz scrolled to)
+
+- Overlay header: ✕, the «00» pager pill, «المتغيرات» with the spark icon, chip
+  «بايثون». Above the quiz the deep-dive tail rides in: numbered chips 2 and 3
+  (Western digits), row 2 naming «import this», «data2» و«temp_x»; row 3 naming
+  «Reference Counting» و«C»; row 1's tail line is cut by the fixed header.
+- «اختبر فهمك» heading with the award icon. The q1 card: counter «1/4» (left), prompt
+  «ماذا يفعل السطر x = 7 بعد أن كان x = 5؟» whole. Options in the DRAWN order:
+  «يجمع 7 إلى 5» / «يسبب خطأ» / «يستبدل القيمة 5 بالقيمة 7» / «ينشئ متغيرًا جديدًا»
+  (4th cut by the fixed bottom sheet — only its top edge shows).
+- The floating dock rides OVER the third option: the mortarboard FAB covers its left
+  rim and the «بيتا» + feedback pills cover its right — the option's radio circle is
+  hidden and the text partially covered (dock-clearance class; disclosed below).
+- The card's check button («اختر إجابة للمتابعة», disabled per the rig log) sits
+  beneath the fixed player chrome — not in frame at this scroll position.
+- Player chrome: five segment pills with FOUR filled anchored RIGHT and the LEFTMOST
+  pale (the s4-disclosed born-paused pattern mirrored RTL); bar ▶ born-paused, «5/5»,
+  «1x».
+
+## d20-s5-quiz-q1-en-390.png — EN q1 born (mirror)
+
+- Header chip «Python», title «Variables»; deep-dive rows 2/3 whole and crisp: row 2
+  "Typing import this reveals the Zen of Python, which recommends obvious names:
+  \"explicit is better than implicit\" — and shuns vague ones like data2 and temp_x.";
+  row 3 "Old values fading away isn't a flaw: Python's reference counting
+  automatically frees objects with no names left on them — which is why you never
+  free memory manually as in C."
+- "Test your understanding" heading. The q1 card: prompt "What does the line x = 7 do
+  after x = 5?" whole (wraps to two lines), counter «1/4» (right). Options in the
+  DRAWN order: "Adds 7 to 5" / "Raises an error" / "Replaces 5 with 7" / "Creates a
+  new variable" (4th cut to a sliver by the bottom sheet).
+- The dock rides OVER the third option: the feedback + BETA pills cover its left (the
+  text reads «places 5 with 7» — "Re" is under the pills) and the FAB covers its
+  right rim. The disabled button "Pick an answer to continue" (rig log) sits beneath
+  the player chrome — not in frame.
+- Segments: FOUR leftmost pills filled, rightmost pale (left-anchored ✓); bar ▶
+  born-paused, 5/5, 1x.
+
+## d20-s5-quiz-wrong-ar-390.png — AR q1 after tapping «يجمع 7 إلى 5» then «تحقَّق من الإجابة»
+
+- The q1 prompt and counter ride beneath the fixed header (not in frame). The selected
+  wrong option «يجمع 7 إلى 5» draws in the danger tint with the red rim; the correct
+  option «يستبدل القيمة 5 بالقيمة 7» is revealed with the green rim, green tint and a
+  check circle; «يسبب خطأ» and «ينشئ متغيرًا جديدًا» stay plain. All four radios
+  disabled (checked state, rig log).
+- Wrong banner whole: «✕ ليست الإجابة الصحيحة — حاول مرة أخرى». Why box whole:
+  «لماذا هذا الخيار خطأ» + «الإسناد عملية استبدال لا حساب: لا يُجمع شيء، فالقيمة
+  القديمة 5 تُنسى ويشير الاسم x إلى 7.» Explanation box whole: «التوضيح» + «الإسناد
+  يستبدل لا يعدِّل: القيمة القديمة 5 تُنسى، والاسم x يشير الآن إلى 7.» — the accent
+  side-bars fall on the RIGHT (RTL mirror of the EN border-s).
+- The q2 card rides in below: its prompt line «فِي بايثون، ماذا يحدث عند كتابة
+  b = a؟» (the kasra under ف is drawn — ×2 zoom-verified) and first option «تُنسخ
+  القيمة إلى صندوق جديد», cut by the bottom sheet; the q2 counter «2/4» rides at the
+  card's top edge with its glyph tops clipped by the card boundary; the dock (FAB +
+  «بيتا» + feedback pills) rides over the band between the q2 prompt and its first
+  option.
+
+## d20-s5-quiz-wrong-en-390.png — EN q1 wrong (mirror)
+
+- "Adds 7 to 5" selected in the danger tint; "Replaces 5 with 7" revealed green-rimmed
+  with the check circle; "Raises an error" / "Creates a new variable" plain; q1 prompt
+  beneath the fixed header.
+- Wrong banner whole: "✕ Not quite — try again". Why box whole: "Why this answer is
+  wrong" + "Assignment is replacement, not arithmetic — nothing gets added; the old 5
+  is simply forgotten and x now points to 7." Explanation box whole: "Explanation" +
+  "Assignment replaces rather than modifies: the old 5 is forgotten and x now points
+  to 7."
+- The q2 card top is veiled by the dock: between the pills its prompt reads
+  "…n, what happens when you" (the head under the feedback/BETA pills, the tail under
+  the FAB), then cut by the bottom sheet.
+
+## d20-s5-quiz-correct-ar-390.png — AR q2 after tapping «يرتبط الاسمان بالكائن نفسه في الذاكرة» then check
+
+- The q2 prompt rides beneath the fixed header. Options: «تُنسخ القيمة إلى صندوق
+  جديد» / «تتغير قيمة a» / the selected-correct «يرتبط الاسمان بالكائن نفسه في
+  الذاكرة» green tint + rim + check circle / «يُحذف الاسم a».
+- Green banner whole: «✓ إجابة صحيحة!». Explanation box whole: «التوضيح» +
+  «متغيرات بايثون ملصقات لا صناديق: b = a يلصق اسمًا ثانٍ على الكائن نفسه — وهذا
+  يفسر مشاركة التعديلات لاحقًا مع القوائم.»
+- Below: the q3 card «طابقوا كل مثال بوصفه الصحيح:» with counter «3/4» and its first
+  matching row «x = 5», cut by the bottom sheet; the dock rides over the q3 card.
+
+## d20-s5-quiz-correct-en-390.png — EN q2 correct (mirror)
+
+- "The value is copied into a new box" / "The value of a changes" / the
+  selected-correct "Both names bind to the same object in memory" (green, wraps to
+  two lines) with the check circle / "The name a is deleted".
+- Green banner whole: "✓ Correct!". Explanation box whole: "Explanation" + "Python
+  variables are tags, not boxes: b = a sticks a second name onto the same object —
+  which explains shared mutations with lists later."
+- The q2 prompt ghosts FAINTLY behind the translucent header — a «What do…» sliver of
+  its first line under the header's bottom edge; the rest is veiled.
+- Below: the q3 card "Match each example to its correct …n:" (the tail under the BETA
+  pill) with counter «3/4», first row "x = 5" cut by the sheet; the dock over it.
+
+## clips/d20-s5-take1-ar.webm — the AR scene-5 slice (34.92 s, 390×844, VP8, ~1.5 MB)
+
+- One continuous session, paints from its first frame (the warm server): t≈1 the
+  lesson article (headline «المتغيرات», chip «بايثون · 5 دقائق») → the overlay opens
+  over it and the ~2 s «جارٍ تجهيز الدرس…» loader blip rides the open (sampled t≈5.2:
+  the spinner + «جارٍ تجهيز الدرس…» under the title — the STANDING disclosed finding,
+  reproduced on the shipped take) → the rig's 4 next-step taps (sampled t≈8 at 2/5
+  «الإسناد بعملية =» with the stage's «x = 5 · name = \"DeepWire\"» line, t≈9 at 3/5
+  «إعادة الإسناد تستبدل», 5/5 from t≈13) → scroll to «اختبر فهمك» → tap «يجمع 7 إلى
+  5» + «تحقَّق من الإجابة» → the 4 s HOLD on the inline why (sampled t≈15: the full
+  feedback frame — banner, why box, explanation, the correct option revealed green) →
+  tap «يرتبط الاسمان بالكائن نفسه في الذاكرة» + check → green «إجابة صحيحة!» (t≈19) →
+  the wheel scrolls home to the courses grid (scrollTop 1600) and the take CLOSES
+  holding the grid (sampled t≈31.5: course cards «نظام أسماء النطاقات DNS» و
+  «المنافذ» with their loop mini-stages and «مباشر» chips).
+- Verified by opening sampled frames (ffmpeg ss at t≈1/3.2/5.2/8/12.5/15/19/26/31.5);
+  quoted as drawn. No trim; straight VP8 re-encode (realtime deadline).
+- DISCARDED takes (unledgered, disclosed): take 1's closing hold caught the app's own
+  error screen — «حدث خطأ غير متوقع» / "Something broke on our side. Your progress is
+  safe on your device." + the «إعادة المحاولة · Retry» pill + a «5 Issues» dev badge —
+  which appeared AFTER the home grid painted; the dev server was then found DEAD
+  (silently OOM-killed mid-hold; a clean /ar probe afterwards held 12 s+ with zero
+  console errors), so the crash rides the server death, not the page — disclosed, not
+  a product claim. Takes 2–3's closing holds rode the home hero (the grid scroll
+  no-op'd / under-scrolled); take 4 wheel-scrolled to the grid.
+
+### Scene-5 disclosures
+
+- Shot-list S5 acceptance mapped to the pixels: "deliberately tap a wrong answer" ✓
+  (the rig taps by label; the danger tint proves the selection); "wrong answer shows
+  an inline explanation (why it is wrong)" ✓ (the why box whole, both locales);
+  "tap the correct one" ✓ (q2's correct option accepted); "correct answer accepted" ✓
+  (green banner + check circle, both locales); "final frame returns to the courses" ✓
+  (the take's closing hold on the grid cards).
+- DOCK OVER CONTENT (flagged for the owner — the dock-clearance class already flagged
+  on the robotics quiz page, w7c's lane per ORDERS line 152; now evidenced on
+  py-variables' quiz too): the mortarboard FAB + the «بيتا»/feedback pills ride OVER
+  q1's third option in BOTH born stills (EN reads «places 5 with 7», "Re" hidden) and
+  over the q2/q3 card tops in the feedback stills. Not fixed here — not my lane.
+- FIXED-CHROME vs CONTENT at the frozen scroll positions (frozen-scroll facts, not
+  scroll-state pins): the fixed header covers the q1/q2 prompt rows in all four
+  feedback stills (EN's q2 prompt ghosts through the translucent header as a faint
+  «What do…» sliver); the fixed player chrome covers each card's check button in the
+  born stills (states logged by the rig instead). The states stay unambiguous — the
+  options and feedback identify the question.
+- The two STANDING scene-4 findings remain flagged for the product owner, untouched
+  per orders: (a) the s5 instruction's second line is sliced by the code panel's top
+  edge in both locales; (b) the ~2 s «جارٍ تجهيز الدرس…» loader blip rides the
+  overlay open — reproduced on THIS take (sampled t≈5.2).
+- Western digits in the AR surface (deep-dive chips 2/3, counters «1/4» «2/4» «3/4»
+  «5/5», «1x») — the pre-existing digit class, not this lane.
+- No consent banner on any frame or the clip (consent seeded pre-paint; guard 0 on
+  every load).

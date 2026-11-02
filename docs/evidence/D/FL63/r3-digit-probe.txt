@@ -1,0 +1,45 @@
+FL63 w6d — r3 DIGIT PROBE (ORDERS 00:40 step 1) — 2026-11-02T04:07:22.824Z
+url(ar): http://127.0.0.1:36921/ar/networking/dns?step=2
+viewport: 390x844 @2x (the r2/r3 frame geometry), terms seeded, born-paused deep link
+frame under review: docs/evidence/D/FL63/r2/dns-s2-390-ar.png md5 92d056f13f711223d9eb6f3661e6c42f
+
+AR stage: svg <text> nodes whose trimmed content is a single digit — count: 3, contents: ["١","٢","٣"]
+AR stage row-badge[0]:
+  text: ١
+  codePoints: ["U+0661 '١'"]
+  fontFamily: plexSans, "plexSans Fallback", plexArabic, "plexArabic Fallback", sans-serif
+  fontFeatureSettings: normal
+  fontVariantNumeric: normal
+  dir: ltr
+AR stage row-badge[1]:
+  text: ٢
+  codePoints: ["U+0662 '٢'"]
+  fontFamily: plexSans, "plexSans Fallback", plexArabic, "plexArabic Fallback", sans-serif
+  fontFeatureSettings: normal
+  fontVariantNumeric: normal
+  dir: ltr
+AR stage row-badge[2]:
+  text: ٣
+  codePoints: ["U+0663 '٣'"]
+  fontFamily: plexSans, "plexSans Fallback", plexArabic, "plexArabic Fallback", sans-serif
+  fontFeatureSettings: normal
+  fontVariantNumeric: normal
+  dir: ltr
+
+AR panel value (.dw-scene-cap row carrying ← or Arabic-Indic digits):
+  text: ١ ← ٢ ← ٣
+  codePoints: ["U+0661 '١'","U+0020 ' '","U+2190 '←'","U+0020 ' '","U+0662 '٢'","U+0020 ' '","U+2190 '←'","U+0020 ' '","U+0663 '٣'"]
+  fontFamily: jetbrainsMono, "jetbrainsMono Fallback", plexArabic, "plexArabic Fallback", ui-monospace, monospace
+  fontFeatureSettings: normal
+  fontVariantNumeric: normal
+  dir: ltr
+
+AR document.fonts loaded families: ["tajawal [normal]","plexArabic [normal]","plexArabic [normal]","plexArabicBody [normal]","plexSans [normal]","plexSans [normal]","jetbrainsMono [normal]","jetbrainsMono [normal]","DW Plex Arabic [normal]","DW Plex Arabic [normal]"]
+
+EN panel value (contrast — must stay Western 0x0030..):
+  text: 1 → 2 → 3
+  codePoints: ["U+0031 '1'","U+0020 ' '","U+2192 '→'","U+0020 ' '","U+0032 '2'","U+0020 ' '","U+2192 '→'","U+0020 ' '","U+0033 '3'"]
+  fontFamily: jetbrainsMono, "jetbrainsMono Fallback", plexArabic, "plexArabic Fallback", ui-monospace, monospace
+  fontFeatureSettings: normal
+  fontVariantNumeric: normal
+  dir: ltr

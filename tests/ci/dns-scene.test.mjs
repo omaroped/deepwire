@@ -234,12 +234,14 @@ ok("no w3 scratch scripts on dev", !scripts.includes("tmp-w3"));
   const DNSL = (await import(new URL("../../src/components/animations/networking/dns-labels.ts", import.meta.url).href)).DNS_SCENE_LABELS;
   /* FL63 (w6d): the mapping strings' truth moved here with the labels
      tree — EN keeps the source→result order, AR reads RTL-forward.
-     FL63 r3 (w6d, ORDERS 23:45): the AR prose numerals are Arabic-Indic
-     (the R6 idiom, w8b GAP-3 acceptance) — the readout now matches the
-     stage's ١/٢/٣ row badges. Same truth, one digit system, no threshold
-     moved. */
-  ok("labels: the s2 questions readout keeps 1 → 2 → 3 (EN) and ٣ ← ٢ ← ١ (AR, Arabic-Indic)",
-    DNSL.en.questionsValue === "1 → 2 → 3" && DNSL.ar.questionsValue === "٣ ← ٢ ← ١");
+     FL63 r3 (w6d, ORDERS 00:40): the AR prose numerals are Arabic-Indic
+     (the R6 idiom, w8b GAP-3 acceptance) — and the chain is authored
+     READ-FIRST («١ ← ٢ ← ٣»): the AN bidi class renders logical-first
+     RIGHTMOST in the panel's dir:ltr span, so this logical order draws
+     ٣ ← ٢ ← ١ — ١ rightmost = the RTL reading start, the accepted r2
+     geometry. Same truth, one digit system, no threshold moved. */
+  ok("labels: the s2 questions readout keeps 1 → 2 → 3 (EN) and the Arabic-Indic read-first chain ١ ← ٢ ← ٣ (AR)",
+    DNSL.en.questionsValue === "1 → 2 → 3" && DNSL.ar.questionsValue === "١ ← ٢ ← ٣");
   ok("labels: the A record keeps the real mapping both ways (EN source→address, AR address←source)",
     DNSL.en.recordValue === "example.com → 93.184.216.34" && DNSL.ar.recordValue === "93.184.216.34 ← example.com");
   const s4 = SCENE.slice(SCENE.indexOf("function StepAuth"), SCENE.indexOf("function StepCache"));

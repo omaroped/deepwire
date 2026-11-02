@@ -62,10 +62,14 @@ export const DNS_SCENE_LABELS: Record<"ar" | "en", DNSLabels> = {
     authHint: "الخادم المرجعي هو المالك الرسمي للسجل — إجابته نهائية",
     cache: "الذاكرة المؤقتة (Cache)",
     cacheHint: "الاستعلام الثاني عن الاسم نفسه يُجاب فورًا من الذاكرة قبل انتهاء مدة TTL",
-    /* FL63 r3 (w6d, ORDERS 23:45): Arabic-Indic prose numerals per the R6
-       idiom (the nat arNum / w8b GAP-3 acceptance) — the panel readout
-       matches the stage's ١/٢/٣ row badges. RTL-forward: ٣ ← ٢ ← ١. */
-    questionsValue: "٣ ← ٢ ← ١",
+    /* FL63 r3 (w6d, ORDERS 00:40): Arabic-Indic prose numerals per the R6
+       idiom. BIDI AUTHORING RULE (the r3-digit-probe finding): in the
+       panel's dir:ltr value span an all-AN digit chain renders
+       logical-first RIGHTMOST — so the string is authored read-first:
+       «١ ← ٢ ← ٣» renders as ٣ ← ٢ ← ١ (١ rightmost = the RTL reading
+       start, arrows pointing the reading direction), the geometry the
+       accepted Western r2 frame drew. The source reads item ← next. */
+    questionsValue: "١ ← ٢ ← ٣",
     recordValue: "93.184.216.34 ← example.com",
   },
   en: {

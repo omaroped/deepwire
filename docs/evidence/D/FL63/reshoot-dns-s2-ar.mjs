@@ -31,7 +31,7 @@ await page.waitForSelector('[role="dialog"]', { timeout: 15000 });
 await page.waitForTimeout(6000);
 /* needle = the Arabic-Indic panel readout (٢ ← ١, logical substring of
    ٣ ← ٢ ← ١) — falls back to the stage svg text like round 2. */
-const needle = "٢ ← ١";
+const needle = "١ ← ٢"; /* the read-first logical chain (renders ٣ ← ٢ ← ١) */
 const found = await page.evaluate((needle) => {
   let el = null;
   const cap = document.querySelector(".dw-scene-cap");

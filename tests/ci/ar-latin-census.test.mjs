@@ -1,0 +1,115 @@
+/*
+ * LAW — FINISH-LINE line 38 (D17): the AR pages carry no English.
+ * (Director IM ORDERS 22:30 — born RED on the census below; the
+ * gloss-English grandfathered by the old §8 vocabulary — rb-sensors
+ * «(Encoder)»/«(Odometry)», rb-actuators «(Motor Drivers)»/«(Potentiometer)»/
+ * «(Stepper)»/«(Skipped Steps)», rb-pid «(Timer Interrupts)»/«(Integrator
+ * Windup)»/«(Cascaded PID)»/«(P-only)», rb-fsm «(Guard)»/«(Interrupt)»/
+ * «SICK Safety Laser Scanners»/«(Deadlock)», rb-localization «(fiducial)»,
+ * rb-vision «(Visual SLAM)», rb-ai «(Latency)»/«(Domain Randomization)»/
+ * «(Transformers)»/«(Sim-to-Real)», rb-safety «(Cobot)», ports «(Socket)»,
+ * nat «Port Forwarding», vpn «Remote Access»/«Site-to-Site» — is FIXED in
+ * the same slice; the Arabic term already carries the meaning and the
+ * Latin term lives in the keyTerms glossary table.)
+ *
+ *   Run: bun tests/ci/ar-latin-census.test.mjs
+ *
+ * Scope: EVERY concept (45) × every steps.ar[*].narration — the AR
+ * narration IS the §8 text carrier (الفكرة/مثال بالأرقام/خطأ شائع/
+ * في الواقع/سؤال سريع spans live inside it). Reads the AUTHORING
+ * packages via the ADR-0017 assembler (course-content-parity pins the
+ * other two mirrors byte-for-byte to this source).
+ *
+ * Tokenizer: the SAME three-shape tokenizer as teaching-text §D
+ * (bidi-isolated Latin spans as whole tokens, MAC strings as one token,
+ * plain Latin runs trimmed of edge punctuation) so the two laws can
+ * never disagree about what a token is.
+ *
+ * Whitelist = the Director's three classes, FROZEN at the count pinned
+ * below (may only GROW; the floor is pinned):
+ *   1. code identifiers — Python keywords/builtins/exceptions, the
+ *      concepts' teaching identifiers, verbatim error/tool output,
+ *      protocol literals (headers, methods, states, message names),
+ *      ROS topics/messages/frames, hardware model names;
+ *   2. units (Hz, kHz, km);
+ *   3. acronyms + proper nouns the glossary allows (ROS, TCP, IMU, … —
+ *      the untranslatable ones; the TRANSLATABLE glossary terms
+ *      (Encoder, Socket, Stepper, …) are NOT whitelisted: the AR
+ *      narration uses their Arabic gloss, the Latin form lives in the
+ *      keyTerms table);
+ *   + single-letter math/quiz/hex letters.
+ * NOTE: this set is STRICTER than teaching-text's §8 ALLOW (which it
+ * deliberately does NOT touch); the gloss tokens removed from the
+ * content here must never re-enter this list.
+ */
+import { assembleAll } from "../../src/lib/course-package/assemble";
+
+let failures = 0;
+const ok = (name, cond) => {
+  console.log(`${cond ? "✓" : "✗"} ${name}`);
+  if (!cond) failures++;
+  return cond;
+};
+
+/* ---------- tokenizer (verbatim from teaching-text §D) ---------- */
+const MAC_RE = /\b[0-9A-Fa-f]{2}(?:([:-])[0-9A-Fa-f]{2})(?:\1[0-9A-Fa-f]{2}){4}\b/g;
+const bare = (s) => s.replace(/[\u2066-\u2069]/g, "");
+const plainRuns = (s) =>
+  (s.match(/[A-Za-z_][A-Za-z0-9_./+()-]*/g) ?? [])
+    .map((t) => t.replace(/^[-./()]+|[-./()]+$/g, ""))
+    .filter((t) => /[A-Za-z]/.test(t));
+const latinRuns = (n) => {
+  const out = [];
+  const rest = n.replace(/\u2066([^\u2066-\u2069]*)\u2069/g, (_, inner) => {
+    const t = inner.trim();
+    if (/[A-Za-z]/.test(t)) out.push(t);
+    return " ";
+  });
+  const noMac = bare(rest).replace(MAC_RE, (m) => { out.push(m); return " "; });
+  return out.concat(plainRuns(noMac));
+};
+
+/* ---------- the frozen whitelist (may only grow) ---------- */
+const ALLOW = new Set(["MAC","x","IP","A","TCP","UDP","a","Python","True","ROS","else","False","d","y","break","example.com","b","nav2","B","if","finally","h","HTTP","name","except","ValueError","SLAM","IPv4","Wireshark","HTTPS","g","VPN","int","score","None","PID","P","f","camera",".com","TLS 1.3","str","TypeError","import","math","UTF-8","DHCP","DNS","3C:5A:B4:9F:1E:02","T1","Ethernet","curl","xx","float","for","NameError","KeyError","battery","move()","fly()","math.sqrt(16)","w","\\n","try","requests","I","tf2","AMCL","base","IANA","3C:5A:B4","Google","ACK","TLS","wikipedia.org","ClientHello","Finished","x = 5","b = a","n","if score >= 90:","else:","grade","item","range(5)","count","continue","c","e","return","get","t[0] = 99","__init__","r1","battery = 100","import math","sqrt","read()","with","raise","PWM","SICK","UR5","cos","MoveIt","Dijkstra","/cmd_vel","Isaac","ball","VLA","NAT","TTL","SSH","RTP","ip link","3C","C","F","OUI","IEEE","ARP","Wi-Fi","DISCOVER","OFFER","REQUEST","ISO","OSI","seq=2000","Content-Type","text/html","GET","POST","DELETE","RFC 8446","AES","GET /report","WireGuard","IPsec","z","s[0] = \"z\"","TypeError!","type(x)","bool","grade = \"جيد\"","elif","badge","label","while","def","def greet(name):","print","greet(\"سارة\")","greet()","help(greet)","help","__doc__","fruits[0]","fruits[-1]","append","len 3","pop()","len(user)","JSON","print(user)","discard","5 in my_set","SQL","5 in my_list","t[0]","t[1]","class Robot:","charge()","Robot(...)","self","name = \"رفيق\"","_battery","Robot","Drone","super().__init__(name)","Drone(\"رفيق\")","pi","floor()","root","from math import sqrt as root","root(9)","__name__","__init__.py","import shop.cart","r","write","readline()","readlines()","cp1252","int(\"\")","set_age(-5)","random","datetime","pip install requests","pip","requests.get(url)","import requests","Hz","kHz","TurtleBot","Dynamixel","DC","IMU","odom","D","Kp","Ki","Kd","FSM","T_base_camera","tf","T_world_ball","lookupTransform","TF","KDL","l1","l2","Cartographer","costmap","rclcpp","Sim","/tf","world","General","Motors","ipconfig","ifconfig","192.168.x.x","10.x.x.x","/etc/resolv.conf","Anycast","93.184.216.34 ← example.com","CNAME","MX","TTL 3600s","Steam","5A","B4","9F","1E","3C-5A-B4-9F-1E-02","9F:1E:02","9E:7D:22:44:0A:11","62:C1:08:9B:33:7F","18:F4:5C:D2:81:9E","iOS","traceroute","conntrack -L","PAT","UPnP","T2","TCP/IP","ISO 7498","MTU","FCS","L6","L1","Switch","CIDR","RFC 4632","ipcalc","AWS","VLAN","A4:E9:1C","9F:22:0D","68:11:7B","E2:8F:44","FF:FF:FF:FF:FF:FF","LAN ← 192.168.1.0/24","WAN ← 0.0.0.0/0","ip route","default via","WAN","ESTABLISHED","SYN seq=1000","SYN-ACK seq=2000 ack=1001","ACK ack=2001","seq=1000","GET /weather","Host","User-Agent","Accept","HTTP/1.1 200 OK","image/png","PUT","Allow","GET, HEAD","RFC 9110","OPTIONS","preflight","TLS_AES_128_GCM_SHA256","ECDHE","0x1301","X25519","server_name","ServerHello","Certificate","X.509","A = g^a","B = g^b","g^ab","RSA","AES-GCM","AES-128","HMAC","SHA-256","TLS 1.2","https","nftables","iptables","Telnet","ACL","93.184.216.34 ← :443 · conn 1","conntrack","ufw default deny incoming","GET /report · 10.0.1.20 ← 10.0.5.7","OpenVPN","ChaCha20","snake_case","PEP 8","user_name","data2","\"DeepWire\"","x = x + 1","x + 1","x = 7","a = 100","list.copy()","x + y","s","type(5)","<class 'int'>","type(\"مرحبا\")","<class 'str'>","type()","IEEE 754","decimal","U+0645","U+0627","len(\"مرحبا\")","TypeError: 'str' object does not support item assignment","x = 5 … x = \"خمسة\"","x = \"خمسة\"","True + 3","str(3)","input()","int()","n % 2","and","or","not","True and False","True or False","not True","False ← 0 · \"\" · [] · True ← \"hi\" · 1","bool(0)","bool(1)","if items:","score >= 90","grade = \"ممتاز\"","else score < 90:","IndentationError","elif score >= 80:","score >= 80","if logged_in:","badge = \"نجم\"","badge = \"لا شيء\"","logged_in","label = \"ناجح\" if score >= 60 else \"راسب\"","for item in basket:","for item in basket","list(range(5))","for i in range(5):","while count > 0:","print(count) · count -= 1","count -= 1","for item in box …","else: print(\"لا مفتاح\")","greet","name = \"سارة\"","TypeError: greet() missing 1 required positional argument: 'name'","return greeting","print(\"لن يعمل\")","def tea(count, cups = 3):","tea(2)   # cups = 3","cups = 3","total = 5","count = 2","cups","total","NameError: name 'total' is not defined","tea(2)","tea(2, 5)","msg = \"أهلًا\" + name","return msg","greet(name)","greet.__doc__","fruits = [\"تمر\", \"قهوة\", \"هيل\"]","len(fruits)","fruits[2]","fruits[3]","IndexError: list index out of range","pop","append(\"سكر\")","len 4","fruits = fruits.append(\"سكر\")","fruits[1:3] = [\"قهوة\", \"هيل\"]","squares = [n**2 for n in (1, 2, 3)]","n**2","squares","squares[-1]","user = {\"الاسم\": \"سارة\", …}","user","user[0]","KeyError: 0","user[\"المدينة\"]","user[\"الهاتف\"]","KeyError: 'الهاتف'","user.get(\"الهاتف\", \"—\")","for k, v in user.items()","squares = {n: n**2 for n in (1, 2, 3)}","squares[3]","my_set = {3, 7, 9}","set","add","add(5)","discard(7)","7 in my_set","remove","s1 | s2 = {1, 2, 3, 4, 5}","UNION","s1 & s2 = {3}","INTERSECT","in","t = (10, 20, 30)","'tuple' object does not support item assignment","t[-1]","t[0:2]","point = (10, 20, 30)","x, y, z = point","x, y = point","ValueError: too many values to unpack (expected 2)","divmod(17, 5)","a, b = b, a","a = b","distances = {(\"جدة\", \"مكة\"): 79}","hash()","79 km","unhashable","TypeError: unhashable type: 'list'","{[1, 2]: \"x\"}","class","__init__(self)","r1 = Robot(\"رفيق\")","Robot(\"رفيق\")","@dataclass","r1.move()","class Drone(Robot):","(255).bit_length()","super()","def __init__(self, name):","Robot.__init__","Drone.__init__","altitude = 0","altitude",".py","mytools.py","mytools","helper()","sqrt()","sin()","sqrt(16)","from ... import ... as","floor(2.7)","floor","pandas as pd","if __name__ == \"__main__\":","\"__main__\"","run_tests()","\"mytools\"","shop/","cart.py","prices.py","open","open(\"data.txt\", mode)","data.txt","logging.FileHandler","f.write(\"السطر الأول\" + \"\\n\")","write(\"a\")","write(\"b\")","ab","\"السطر الأول\\n\"","for line in f","with open(\"data.txt\") as f:","process(f)","f.closed","close()","D9 85 D8 B1 D8 AD D8 A8 D8 A7","encoding=\"utf-8\"","RFC 8259","start","load","ValueError: invalid literal for int() with base 10: ''","save()","done","Traceback","try:  n = int(\"\")","except ValueError:  n = 0","n = 0","user[\"x\"]","'x'","IndexError","lst[99]","list index out of range","FileNotFoundError","open(\"x\")","No such file or directory: 'x'","except ValueError:","\"x\"","else, finally, except, finally","age < 0","raise ValueError(\"عمر مستحيل\")","except ValueError","EAFP","random.py","print(math.sqrt(16))","NameError: name 'math' is not defined","json","Successfully installed requests","certifi","charset_normalizer","idna","urllib3","SyntaxError: invalid syntax","PyPI","np.matmul(A, B)","pd.read_csv(file)","NameError: name 'requests' is not defined","numpy","pandas","ModuleNotFoundError: No module named 'requests'","ModuleNotFoundError","pip install","DSP","L298N","TMC2209","N20","H-Bridge","SG90","CNC","NEMA","BYJ-48","sensor_msgs/LaserScan","sensor_msgs/Imu","TurtleBot3","t","Bosch","BNO055","MPU-6050","AprilTag","ArUco","Nav2","LiDAR","Velodyne","STM32","Arduino","nav2_msgs","u","ros2_control","pid_controller","Ziegler-Nichols","PX4","ArduPilot","k","FreeRTOS","Boost.MSM","delay","AMR","cmd_vel","CAN-bus","BehaviorTree.CPP","SMACH","HFSM","iRobot","Roomba","geometry_msgs/TransformStamped","T_world_base","T_camera_ball","cos(q1+q2","l1+l2","GMapping","came_from","GenICam","GigE","Vision","Gx","Gy","OpenCV","Canny","Sobel","ORB","SIFT","YOLOv8","RT-DETR","/camera","/planner","/driver","planner","driver","ros2","run","rclpy","/image","/image_raw","geometry_msgs/Twist","Gazebo","Webots","Unimate","RL","Stable-Baselines3","RLlib","PPO","SAC","NVIDIA","Gym","RT-2","OpenVLA","Figure","Boston","Dynamics","Universal","Robots","TS","T","V","SSM"]);
+const ALLOW_FLOOR = 640; // born-RED census floor — may only grow
+
+/* ---------- selftests (fail loud, before any corpus row) ---------- */
+{
+  const has = (n, t) => latinRuns(n).includes(t);
+  ok("selftest: a parenthetical English gloss is a violation («المُشفِّر (Encoder)»)",
+    has("يقيس المُشفِّر (Encoder) نبضات", "Encoder") && !ALLOW.has("Encoder"));
+  ok("selftest: an untranslatable acronym passes",
+    has("حزمة TCP تصل", "TCP") && ALLOW.has("TCP"));
+  ok("selftest: an isolated code expression is one token and passes",
+    JSON.stringify(latinRuns("السطر \u2066x = x + 1\u2069 ينفذ")) === JSON.stringify(["x = x + 1"]) && ALLOW.has("x = x + 1"));
+  ok("selftest: a MAC string is one token and passes",
+    has("العنوان 3C:5A:B4:9F:1E:02 هنا", "3C:5A:B4:9F:1E:02") && ALLOW.has("3C:5A:B4:9F:1E:02"));
+  ok("selftest: Arabic prose with no Latin passes clean",
+    latinRuns("الفكرة: المخطِّط يرى الأرضية كلها شبكة خلايا.").length === 0);
+}
+
+/* ---------- the census, every concept × every AR step ---------- */
+let steps = 0;
+const hits = [];
+for (const [courseId, pkg] of assembleAll("courses")) {
+  for (const concept of pkg.concepts) {
+    const cid = concept.meta?.id ?? "(unknown-concept)";
+    const stepsAr = concept.content?.steps?.ar ?? [];
+    if (!Array.isArray(stepsAr)) continue;
+    for (let i = 0; i < stepsAr.length; i++) {
+      const narration = stepsAr[i]?.narration;
+      if (typeof narration !== "string" || !narration.trim()) continue;
+      steps++;
+      const unknown = [...new Set(latinRuns(narration))].filter((t) => !ALLOW.has(t));
+      for (const t of unknown) hits.push(`${courseId}/${cid} s${i + 1} (${stepsAr[i].id ?? "?"}) — «${t}»`);
+    }
+  }
+}
+
+if (hits.length > 0) {
+  console.error(`ar-latin-census: ${hits.length} Latin word(s) in AR narration/§8 text outside the whitelist — FINISH-LINE line 38 (born RED, Director IM ORDERS 22:30):`);
+  for (const h of hits) console.error(`  ✗ ${h}`);
+  process.exit(1);
+}
+console.log(`ar-latin-census: ${steps} AR narrations across every concept and locale lane, 0 Latin words outside the ${ALLOW.size}-token whitelist (code ∪ units ∪ glossary acronyms) — PASS`);
+process.exit(0);

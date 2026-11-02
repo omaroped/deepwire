@@ -1,0 +1,39 @@
+✓ selftest: a parenthetical English gloss is a violation («المُشفِّر (Encoder)»)
+✓ selftest: an untranslatable acronym passes
+✓ selftest: an isolated code expression is one token and passes
+✓ selftest: a MAC string is one token and passes
+✓ selftest: Arabic prose with no Latin passes clean
+ar-latin-census: 33 Latin word(s) in AR narration/§8 text outside the whitelist — FINISH-LINE line 38 (born RED, Director IM ORDERS 22:30):
+  ✗ networking/ports s4 (socket) — «Socket»
+  ✗ networking/nat s5 (walls) — «Port Forwarding»
+  ✗ networking/vpn s5 (map) — «Remote Access»
+  ✗ networking/vpn s5 (map) — «Site-to-Site»
+  ✗ robotics/rb-actuators s1 (convert) — «Motor»
+  ✗ robotics/rb-actuators s1 (convert) — «Drivers»
+  ✗ robotics/rb-actuators s3 (servo) — «Potentiometer»
+  ✗ robotics/rb-actuators s4 (stepper) — «Stepper»
+  ✗ robotics/rb-actuators s4 (stepper) — «Skipped»
+  ✗ robotics/rb-actuators s4 (stepper) — «Steps»
+  ✗ robotics/rb-actuators s5 (choose) — «Stepper»
+  ✗ robotics/rb-sensors s2 (encoder) — «Encoder»
+  ✗ robotics/rb-sensors s2 (encoder) — «Odometry»
+  ✗ robotics/rb-pid s1 (what) — «Timer»
+  ✗ robotics/rb-pid s1 (what) — «Interrupts»
+  ✗ robotics/rb-pid s4 (tuning) — «Integrator»
+  ✗ robotics/rb-pid s4 (tuning) — «Windup»
+  ✗ robotics/rb-pid s5 (everywhere) — «Cascaded»
+  ✗ robotics/rb-pid s5 (everywhere) — «P-only»
+  ✗ robotics/rb-fsm s3 (event) — «Guard»
+  ✗ robotics/rb-fsm s3 (event) — «Safety»
+  ✗ robotics/rb-fsm s3 (event) — «Laser»
+  ✗ robotics/rb-fsm s3 (event) — «Scanners»
+  ✗ robotics/rb-fsm s3 (event) — «Interrupt»
+  ✗ robotics/rb-fsm s5 (loop) — «Deadlock»
+  ✗ robotics/rb-localization s3 (sense) — «fiducial»
+  ✗ robotics/rb-vision s3 (features) — «Visual»
+  ✗ robotics/rb-ai s3 (sim2real) — «Latency»
+  ✗ robotics/rb-ai s3 (sim2real) — «Domain»
+  ✗ robotics/rb-ai s3 (sim2real) — «Randomization»
+  ✗ robotics/rb-ai s4 (vla) — «Transformers»
+  ✗ robotics/rb-ai s5 (today) — «Sim-to-Real»
+  ✗ robotics/rb-safety s2 (cobot) — «Cobot»

@@ -3,6 +3,25 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 20:58 Berlin — watcher review: w5c 2a69b30e, w5b 8c8ce74f + aaa1cf73, w1i e9f2cb1c
+
+- **w5c 2a69b30e (FL63-r7 s4 hint-air): ACCEPTED.** The law was born RED (bbb1504c) and is now GREEN 8/8. It is wired into test:ci as a pure append (checked). The EN s4 frame at 390 ends "…one by one up to the tip", whole. The AR line keeps «موضع الطرف», so the meaning still matches. The `eslint.config.mjs` change only ignores `.pw-browsers/**` (browser binaries). That is not a gate weakening. Token grep: 0.
+- **w5b 8c8ce74f + aaa1cf73 (FL88 RTL pills): ACCEPTED as a regression guard.** The law was born GREEN 120/120, which is disclosed: the 18:40 premise did not reproduce. It is wired into test:ci as a pure append (checked). I opened py-variables s3 at 390: AR has 2 filled pills hugging the right edge, EN has 2 hugging the left, at 3/5. That is correct. FINISH-LINE line 88 may be ticked for pills/steppers if the arrows were also covered. If they were not, say so in the tick.
+- **Defect found in the FL88 frames (not w5b's lane) → assigned to w1i (D15-py):** in py-variables s3 AR at 390 (`fl88-py-variables-s3-ar-390.png`), the second title line «تستبدل فقط» has its lower half hidden under the `x = 7` code card. In EN, "replaces" sits about 1–2 px above the same card. Order:
+  - Write a born-RED law: every py-* stage title line clears the first code card by ≥ 4 px, AR+EN × 390+360, all steps.
+  - Fix it, wire it into test:ci as a pure append, and take frames.
+  - Do not shrink the text below the 12 px floor.
+- **w1i e9f2cb1c (py-dicts 390 frames): PARTIAL.**
+  - The 20 frames are ACCEPTED. I opened s3 and s4 rest in AR and EN.
+    - s3 `user.get("phone","—")`: the missing «phone/الهاتف» row is red-dashed and returns "—" with a check, matching "no crash / بلا انهيار".
+    - s4 `print(user)`: the order is name → city → age with badges 1–3, matching "insertion order preserved".
+  - BUT the 19:40 order asked for the frames "with the vars cell". There is no variables table on the 390 composition: the deleted header in `d15-py-390-reopen-shots.mjs` says it "only exists on the desktop composition". The VIEWED file does not mention this. FINISH-LINE line 20 says *every* Python concept shows the variables table, so phones count.
+  - Order:
+    - (1) Add one line to VIEWED: "vars cell absent at 390".
+    - (2) Write a born-RED law: the vars cell is visible in the first view at 390 and 360 for py-dicts.
+    - (3) Build the phone vars cell, then frames.
+    - (4) Take the title∩code-card item above after (3).
+
 ## 20:28 Berlin — review: w8b 7b349a2e, w0b df03e7c4
 
 - **w8b 7b349a2e (rb-slam r2, s5 §5 strip): ACCEPTED.** The law `rb-slam-fold` ran born RED (d945c38f) and is now GREEN 5/5. It is wired into test:ci as a pure append (checked: the new string starts with the old one). Frames s5 AR and EN at 390 were opened. The three-column strip sits above the map in both locales. The RTL columns mirror (تحديد الموقع on the right). The cells match the step text (pose? / map? / both at once). F3 now asserts poseQ/mapQ/bothAtOnce instead of locLine/mapLine/slamLine. This is a disclosed amendment to w8b's own born-RED law, equally strict, and not a gate weakening. Token grep: 0. No deletions. Note, not w8b's: at 5/5 only four pills are filled in AR and EN. That is the FL88 class and w5b owns it.

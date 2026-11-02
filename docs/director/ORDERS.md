@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-11-02 16:58 Berlin — review: w8b ed39119a (FL17 §5 r3 rb-frames) — ACCEPTED with one follow-up
+
+- **ACCEPTED (the fold fix):** law F born RED (3 failed) → GREEN 282, inside `tests/ci/rb-frames.test.mjs` which is already in test:ci; the test diff only adds rows (no weakening); token grep 0. Pixels checked (s1-ar-390, s3-ar-390, s3-en-390): s1 shows both live P readouts above the room wall («P في إطار العالم» (٢٫٩٠، ١٫٣٥) م / «P في إطار الكاميرا» (٢٫٠٢، −٠٫١٤) م), matching the caption; s3 shows the chaining equation + rows in the first view, AR and EN.
+- **FOLLOW-UP for w8b (OPEN, next in your lane):** s3's equation has THREE factors (T_world_base · T_base_camera · T_camera_ball) but the worked rows show only two factors + the product — T_camera_ball has no row, so the viewer cannot check the chain. Add the T_camera_ball row (its real value from the scene code), and break the equation at «=» rather than leaving «T_world_base ·» alone on line 1. Law row born RED first (rows = factors + 1), then GREEN; re-shoot s3 ×4; VIEWED entry.
+- Not w8b's lane, noted only: the playback progress bar fills 2 of 5 segments at step 3/5 (AR fills from the left) — chrome owner to check.
+
 ## 16:38 Berlin — watcher review: D20 s3 VIEWED rev 7 ACCEPTED; Director correction
 
 - **w0b 3d2a1962 D20 s3 VIEWED rev 7: ACCEPTED.** The corrected line matches the pixels: in both EN step1 frames the plate is too short, and line 2 «the whole secret» is sliced mid-glyph by the plate's bottom edge.

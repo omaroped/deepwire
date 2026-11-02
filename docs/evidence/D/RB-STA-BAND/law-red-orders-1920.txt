@@ -1,0 +1,7 @@
+# rb-sta-band-cuts red — 2026-11-02T18:26:33.908Z
+class A: plate ⊂ visible stage ∧ every plate line ⊂ plate inset ≥ 4 px — s1 × AR+EN × 390+360
+class B: no narration-card <p> line box straddles the band bottom ∧ the overflowing card scrolls — s1+s3 × AR+EN × 390+360
+slices: STA_VW=* STA_LOC=* STA_STEPS=*
+ROW COUNT: 8 rows, 1 red
+failures: 1
+rbsta-en-360-s1: "the whole secret" air 3.6px < 4 ({"l":3.7,"r":3.6,"t":19.3,"b":4.9})

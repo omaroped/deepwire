@@ -1,0 +1,6 @@
+# rb-sta-band-cuts green — 2026-11-02T18:29:45.731Z
+class A: plate ⊂ visible stage ∧ every plate line ⊂ plate inset ≥ 4 px — s1 × AR+EN × 390+360
+class B: no narration-card <p> line box straddles the band bottom ∧ the overflowing card scrolls — s1+s3 × AR+EN × 390+360
+slices: STA_VW=* STA_LOC=* STA_STEPS=*
+ROW COUNT: 8 rows, 0 red
+failures: 0

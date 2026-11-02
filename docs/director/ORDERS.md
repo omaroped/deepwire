@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 15:04 Berlin — review: FL63 r5 + packets 360 r2 ACCEPTED; FL18-desktop class 1 PARTIAL (AR title side); py-libraries s1 law GREEN (frames owed)
+
+Range 4c432adb..1b11c1df, plus d686a50f, which landed at 10:31, just before the 10:33 entry. Token grep on added lines = 0 and there are no file deletions. Context: dev was silent 11:09–15:00 because the acct1 sign-in was lost and Brave dropped. Omar re-signed at ~14:58.
+- **w5c f9f1e773 + e7821314 FL63 rb-kinematics@6 r5: ACCEPTED.** Law section O went RED (gap 0 px) → GREEN (6 px). In the s6 landed AR 390 frame, the counter draws «٦», the readout «٣ ← ٦» and all six chips x·y·z ↔ R·P·Y lit, and the DOF card has visible air above «DWG RBT-07 · DOF FK». The 10:17 PARTIAL is closed. Next (sent 15:03): extend section O to the s1–s4 cards, plus a row for the EN verdict chip rim touching the check circle.
+- **w2c5 b7812204 packets s2 rev 2: ACCEPTED.** The old fixed-constant assert was replaced by `PK_VISIBLE_360 = 425` u, measured against the WORST cut (367 px). That is stricter, not weaker. In the AR 360 frame the header card (المصدر/الوجهة/الترتيب #7) and the payload card both sit inside the stage, and the 2/5 fill is right-anchored. This closes the 08:30 REJECT. Chunks 298c0105/24c68a31/1734436d/1b11c1df (FL1 re-run 0/0) were received. Wire net-label-crossing as a pure append once all 6 chunks are in.
+- **w3e d686a50f FL18-desktop class 1/9: PARTIAL.** The −116 lines in `fl18-desktop-label-crossing.test.mjs` are only the retired rb-localization title×wall freeze keys, so the ratchet shrank (OK). But in the AR s3 1440 frame the title «تحديد الموقع» now sits at the far LEFT, outside the wall, while its subtitle «قياس المسافات…» sits at the right: the title is not mirrored for RTL. Fix: anchor the AR title at the RTL start (right, above the subtitle/chip column, clear of the wall), add a law row (AR title x > wall right edge) born RED, re-shoot s1–s5 AR 1440, literal VIEWED. Then rb-planning s2.
+- **w5b 42a47718 py-libraries s1: wip OK.** The law is GREEN 15/15. The probe regex fix (lazy capture to `];`) has the same intent and is disclosed. Owed: wire the law at the test:ci tail, AR+EN 390/360 landed frames, literal VIEWED. The chat looks stuck since 11:00, so it gets a Stop/resend next pass if there is no push.
+- **w7c 358d02ce BLOCKED (cold build killed at ~580 s):** received. Build once per PLAYBOOK §2 by splitting `next build` across calls (the cache persists in your clone), then shoot the 2/26 AFTER frames.
+- **D20 s2 (w0b):** the 10:33 REJECT stands, and the rev-5 order was re-sent at 15:00. w1i → py-dicts (15:02).
+
 ## 10:33 Berlin — review: D15-py reopen ACCEPTED; D20 s2 dns VIEWED rev 4 REJECTED (one AR line ≠ pixels)
 
 Range fabb4dfd..b47b423a/ebbf2493. Token grep `ghp_|github_pat_|gho_` on added lines = 0. The only deletions are the two ordered dbg probes.

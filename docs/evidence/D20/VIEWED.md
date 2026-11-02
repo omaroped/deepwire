@@ -21,6 +21,19 @@
 > auto-advances while playing, so stepT is not frame-locked. Every string below is quoted
 > from the pixels; DOM-verified fallbacks are named where the small render was ambiguous.
 
+> REV 5 (ORDERS 15:00 rejection): rev 4's step1-ar tab line was REJECTED — the pink
+> active tab is «جولة مُوجّهة», not «حلقة متحركة» (the pair was swapped; corrected
+> below). All 8 s2 stills were then re-opened at full size against every rev-4 line,
+> with the tabs row and all four played-state segment strips cropped and upscaled ×2
+> for a literal read. Three more segment lines corrected the same way: r2-played-ar —
+> the second-from-right pill is only PART filled (~half, growing from its RIGHT edge),
+> not "filled"; r3-played-ar — the current middle pill is mostly filled from its RIGHT
+> edge with a small PALE remainder at its LEFT end (rev 4 mislabeled the remainder
+> "pink"); r3-played-en — the third pill's fill grown from its LEFT edge with only a
+> small pale remainder at its right end, not "filled". The r2-played-en and r3-born
+> segment lines and every other rev-4 claim re-verified against the pixels unchanged.
+> No frames re-shot and no PNG touched — md5sum -c clean (the 390 clips are w6d's now).
+
 All four PNGs opened personally at full size BEFORE this file was written; every chrome
 string below is quoted from the pixels and cross-checked against the i18n catalog
 (src/lib/i18n/catalog/ar.ts · en.ts) — the ORDERS 22:30 rule: chrome is read from the
@@ -158,7 +171,7 @@ catalog/content string is named and the confidence is stated. Rig: local dev ser
 - Concept header (RTL): «الشبكات» blue chip at the right, title «نظام أسماء الن…» (drawn
   with the trailing ellipsis as drawn), ✳ spark glyph, the pause control ▯▯ inside a dark-red
   ring, × close at the far left.
-- Tabs row: «حلقة متحركة» (active, pink wash) / «جولة مُوجّهة», a globe pill (empty), ⤢ expand.
+- Tabs row: «جولة مُوجّهة» (active, pink wash) / «حلقة متحركة», a globe pill (empty), ⤢ expand.
 - Stage card: «نظام أسماء النطاقات DNS» + «DWG NET-02 · DNS RESOLUTION»; two address pills
   «example.com» ? «93.184.216.34» (western digits as drawn), «المتصفح» laptop icon and
   «الخادم» server-stack icon joined by a dashed line.
@@ -191,15 +204,18 @@ catalog/content string is named and the confidence is stated. Rig: local dev ser
   cards promised, 2.5 drawn at 390.
 - Caption: «سلسلة الاستعلام» 2/5 — the drawn caption carries WESTERN digits («…مرقمة 1 و2
   و3…»), pre-existing digit class, disclosed; the STAGE chips are arabic-indic.
-- Segments: the two rightmost pills filled (right-anchored ✓); bar ▶ (paused via the
-  pause control — the pause was pressed and the icon reverted to ▶).
+- Segments (REV 5 correction, ×2 crop read): the rightmost pill filled; the
+  second-from-right pill ~half filled growing from its RIGHT edge (step 2 mid-fill at
+  pause — the L77 right-anchor law mirrored for RTL), the rest pale; bar ▶ (paused via
+  the pause control — the pause was pressed and the icon reverted to ▶).
 
 ### d20-s2-dns-r3-played-ar-390.png — AR step 3, played then PAUSED (~8.5 s in)
 
 - Same referral stage as the born frame (pause-frozen); caption cut at «…«من يعرف نطاق
   .com؟» —».
-- Segments: THREE rightmost pills filled plus a small pink remainder sliver at the current
-  segment's left end (mid-fill at pause; low confidence at this render size).
+- Segments (REV 5 correction, ×2 crop read): the TWO rightmost pills filled; the current
+  middle pill mostly filled from its RIGHT edge with a small PALE remainder at its left
+  end (step 3 near-complete at pause — the L77 right-anchor law mirrored for RTL).
 
 ### d20-s2-dns-step1-en-390.png — EN dns, born-paused 1/5 (mirror)
 
@@ -235,7 +251,9 @@ catalog/content string is named and the confidence is stated. Rig: local dev ser
 ### d20-s2-dns-r3-played-en-390.png — EN step 3, played then PAUSED (~8.5 s in)
 
 - Same stage paused; caption identical to the born frame.
-- Segments: THREE leftmost pills filled (step 3's fill grown at pause), the rest pale.
+- Segments (REV 5 correction, ×2 crop read): the TWO leftmost pills filled; the third
+  pill's fill grown from its LEFT edge with only a small pale remainder at its right end
+  (step 3 near-complete at pause — left-anchored for LTR), the rest pale.
 
 ### clips/d20-s2-take1-ar.webm — the AR scene-2 slice (38.68 s, 390×844, VP8, 1.4 MB)
 

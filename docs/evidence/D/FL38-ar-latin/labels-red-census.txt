@@ -1,0 +1,83 @@
+# ar-latin-census EXTENDED to the AR on-stage label strings (*-labels.ts) — BORN RED census
+# ORDERS 23:40: extend the law to the on-stage labels, born RED first, push, then translate.
+# law: bun tests/ci/ar-latin-census.test.mjs — exit 1, 69 rows, 8/8 selftests, 45 label trees mounted
+# tokenizer + whitelist UNCHANGED (640 tokens); lang discriminators skipped; rb-localization barrel deduped
+
+✓ selftest: a parenthetical English gloss is a violation («المُشفِّر (Encoder)»)
+✓ selftest: an untranslatable acronym passes
+✓ selftest: an isolated code expression is one token and passes
+✓ selftest: a MAC string is one token and passes
+✓ selftest: Arabic prose with no Latin passes clean
+✓ selftest: a parenthetical English gloss in a stage label is a violation («المقبس (Socket)»)
+✓ selftest: the frozen whitelist floor holds (may only grow)
+✓ selftest: the on-stage labels corpus is fully mounted (45 trees)
+ar-latin-census: 69 Latin word(s) in AR narration/§8/stage-label text outside the whitelist — FINISH-LINE line 38 (born RED, Director IM ORDERS 22:30; labels scope ORDERS 23:40):
+  ✗ robotics/rb-actuators-scene-labels.ts — «N» → «N»
+  ✗ robotics/rb-actuators-scene-labels.ts — «S» → «S»
+  ✗ robotics/rb-actuators-scene-labels.ts — «duty {d}٪ ← ω {w} rad/s» → «duty»
+  ✗ robotics/rb-actuators-scene-labels.ts — «duty {d}٪ ← ω {w} rad/s» → «rad/s»
+  ✗ robotics/rb-actuators-scene-labels.ts — «رقم واحد يقود العجلة ويرسمه المعاين: أوسع duty، دوران أسرع» → «duty»
+  ✗ robotics/rb-actuators-scene-labels.ts — «خطوة واحدة: {s}° ×{m}» → «m»
+  ✗ robotics/rb-frames-scene-labels.ts — «R · t» → «R»
+  ✗ robotics/rb-kinematics-scene-labels.ts — «الحركة الأمامية FK سلسلة دوران: كل مفصل يدير الوصلات التي بعده — نجمع الحدود واحدًا واحدًا» → «FK»
+  ✗ robotics/rb-kinematics-scene-labels.ts — «y كذلك بـ sin» → «sin»
+  ✗ robotics/rb-sensors-scene-labels.ts — «s = v · t» → «v»
+  ✗ python/py-files-labels.ts — «ثلاث درجات للقراءة: read() الكل، readline() سطر، readlines() قائمة» → «read»
+  ✗ python/py-files-labels.ts — «ثلاث درجات للقراءة: read() الكل، readline() سطر، readlines() قائمة» → «readline»
+  ✗ python/py-files-labels.ts — «ثلاث درجات للقراءة: read() الكل، readline() سطر، readlines() قائمة» → «readlines»
+  ✗ python/py-files-labels.ts — «الترميز يحفظ العربية: بلا encoding يظهر النص مشوهًا» → «encoding»
+  ✗ python/py-files-labels.ts — «read()» → «read»
+  ✗ python/py-files-labels.ts — «readline()» → «readline»
+  ✗ python/py-files-labels.ts — «readlines()» → «readlines»
+  ✗ python/py-functions-labels.ts — «سطر يوثق الآلة: docstring أول ما يقرأه الإنسان والمحرر» → «docstring»
+  ✗ python/py-functions-labels.ts — «docstring» → «docstring»
+  ✗ python/py-loops-labels.ts — «مصنع الأرقام: range(5) يفتح الصنبور — 0، 1، 2، 3، 4 ثم يُغلق» → «range(5»
+  ✗ python/py-loops-labels.ts — «range(5)» → «range(5»
+  ✗ python/py-loops-labels.ts — «range(5) يولّد من 0 إلى 4 فقط — خمسة أرقام» → «range(5»
+  ✗ python/py-modules-labels.ts — «from … import … as: الاسم وحده يُسحب ويُلقَّب» → «from»
+  ✗ python/py-modules-labels.ts — «from … import … as: الاسم وحده يُسحب ويُلقَّب» → «as»
+  ✗ python/py-modules-labels.ts — «حارس __main__: الملف يعرف هل شُغِّل مباشرة أم استُورد» → «__main__»
+  ✗ python/py-modules-labels.ts — «حارس __main__» → «__main__»
+  ✗ python/py-modules-labels.ts — «shop/» → «shop»
+  ✗ python/py-oop-labels.ts — «super() ينادي الأب: بادئة الابن تنفّذ بادئة الأب أولًا» → «super»
+  ✗ python/py-oop-labels.ts — «class Drone(Robot):» → «Drone(Robot»
+  ✗ python/py-oop-labels.ts — «super()» → «super»
+  ✗ python/py-sets-labels.ts — «O(1) ← in» → «O(1»
+  ✗ python/py-sets-labels.ts — «O(n) — يفحص كل عنصر» → «O(n»
+  ✗ networking/dhcp-labels.ts — «باقة العرض (Offer)» → «Offer»
+  ✗ networking/dhcp-labels.ts — «⁦DNS: 8.8.8.8 · 1.1.1.1⁩» → «DNS: 8.8.8.8 · 1.1.1.1»
+  ✗ networking/dns-labels.ts — «المحلِّل (Resolver)» → «Resolver»
+  ✗ networking/dns-labels.ts — «من يعرف نطاق .com ؟» → «com»
+  ✗ networking/dns-labels.ts — «خادم .com» → «com»
+  ✗ networking/dns-labels.ts — «إحالة إلى خادم .com» → «com»
+  ✗ networking/dns-labels.ts — «الذاكرة المؤقتة (Cache)» → «Cache»
+  ✗ networking/firewall-labels.ts — «1 · DENY port 23» → «DENY»
+  ✗ networking/firewall-labels.ts — «1 · DENY port 23» → «port»
+  ✗ networking/firewall-labels.ts — «2 · ALLOW port 443» → «ALLOW»
+  ✗ networking/firewall-labels.ts — «2 · ALLOW port 443» → «port»
+  ✗ networking/firewall-labels.ts — «93.184.216.34 ← :443 · conn 1» → «conn»
+  ✗ networking/http-https-labels.ts — «GET /weather» → «weather»
+  ✗ networking/http-https-labels.ts — «User-Agent: Firefox» → «Firefox»
+  ✗ networking/http-https-labels.ts — «Accept-Language: ar» → «Accept-Language»
+  ✗ networking/http-https-labels.ts — «Accept-Language: ar» → «ar»
+  ✗ networking/http-https-labels.ts — «HTTP/1.1 200 OK» → «HTTP/1.1»
+  ✗ networking/http-https-labels.ts — «HTTP/1.1 200 OK» → «OK»
+  ✗ networking/http-https-labels.ts — «المورد: ⁦/articles/7⁩» → «/articles/7»
+  ✗ networking/http-https-labels.ts — «⁦2xx⁩ نجاح» → «2xx»
+  ✗ networking/http-https-labels.ts — «⁦3xx⁩ إعادة توجيه» → «3xx»
+  ✗ networking/http-https-labels.ts — «⁦4xx⁩ خطأ من طرفكم» → «4xx»
+  ✗ networking/http-https-labels.ts — «⁦5xx⁩ خطأ من الخادم» → «5xx»
+  ✗ networking/http-https-labels.ts — «⁦HTTPS:⁩ الحوار نفسه، مغلقًا» → «HTTPS:»
+  ✗ networking/mac-address-labels.ts — «9F:1E:02 ← رقم تسلسلي» → «E»
+  ✗ networking/osi-labels.ts — «التغليف (Encapsulation)» → «Encapsulation»
+  ✗ networking/osi-labels.ts — «التعرية (Decapsulation)» → «Decapsulation»
+  ✗ networking/packets-labels.ts — «الرأس (Header)» → «Header»
+  ✗ networking/packets-labels.ts — «الحمولة (Payload)» → «Payload»
+  ✗ networking/ports-labels.ts — «المقبس (Socket)» → «Socket»
+  ✗ networking/router-switch-labels.ts — «LAN ← 192.168.1.0/24» → «LAN»
+  ✗ networking/tcp-udp-labels.ts — «المهلة (Timeout) هي ثمن الموثوقية: انتظار قبل التكرار» → «Timeout»
+  ✗ networking/tls-labels.ts — «جولة واحدة · ⁦1-RTT⁩» → «1-RTT»
+  ✗ networking/vpn-labels.ts — «GET /report · 10.0.1.20 ← 10.0.5.7» → «report»
+  ✗ networking/vpn-labels.ts — «Remote Access» → «Remote»
+  ✗ networking/vpn-labels.ts — «Remote Access» → «Access»
+  ✗ networking/vpn-labels.ts — «Site-to-Site» → «Site-to-Site»

@@ -20,6 +20,18 @@
  * packages via the ADR-0017 assembler (course-content-parity pins the
  * other two mirrors byte-for-byte to this source).
  *
+ * Scope 2 (Director IM ORDERS 23:40): the AR ON-STAGE label strings —
+ * every labels tree mounted on the concept stage, i.e. every
+ * *-labels.ts under src/components/animations/<lane>/ (robotics,
+ * python, networking). The playground and proto-archetype label files
+ * are different surfaces, NOT on-stage, and stay out of scope. Each
+ * exported tree's `ar` branch is walked and every string tokenized by
+ * the SAME frozen tokenizer + whitelist as the narrations — one law,
+ * one vocabulary, the two surfaces can never disagree. `lang` is the
+ * tree's locale discriminator (metadata, not a stage string) and is
+ * skipped; a re-export barrel (rb-localization-labels) resolves to the
+ * same tree object and is deduped.
+ *
  * Tokenizer: the SAME three-shape tokenizer as teaching-text §D
  * (bidi-isolated Latin spans as whole tokens, MAC strings as one token,
  * plain Latin runs trimmed of edge punctuation) so the two laws can
@@ -86,6 +98,10 @@ const ALLOW_FLOOR = 640; // born-RED census floor — may only grow
     has("العنوان 3C:5A:B4:9F:1E:02 هنا", "3C:5A:B4:9F:1E:02") && ALLOW.has("3C:5A:B4:9F:1E:02"));
   ok("selftest: Arabic prose with no Latin passes clean",
     latinRuns("الفكرة: المخطِّط يرى الأرضية كلها شبكة خلايا.").length === 0);
+  ok("selftest: a parenthetical English gloss in a stage label is a violation («المقبس (Socket)»)",
+    has("المقبس (Socket)", "Socket") && !ALLOW.has("Socket"));
+  ok("selftest: the frozen whitelist floor holds (may only grow)",
+    ALLOW.size >= ALLOW_FLOOR);
 }
 
 /* ---------- the census, every concept × every AR step ---------- */
@@ -106,10 +122,64 @@ for (const [courseId, pkg] of assembleAll("courses")) {
   }
 }
 
+/* ---------- the stage-label census (ORDERS 23:40): every
+   *-labels.ts AR branch under src/components/animations ---------- */
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const collectArStrings = (node, out) => {
+  if (typeof node === "string") { out.push(node); return; }
+  if (Array.isArray(node)) { for (const v of node) collectArStrings(v, out); return; }
+  if (node && typeof node === "object")
+    for (const [k, v] of Object.entries(node)) {
+      if (k === "lang") continue; /* locale discriminator — metadata, not a stage string */
+      collectArStrings(v, out);
+    }
+};
+
+const seenTrees = new WeakSet();
+let labelStrings = 0;
+let labelFiles = 0;
+for (const lane of ["robotics", "python", "networking"]) {
+  const dir = join("src/components/animations", lane);
+  const files = readdirSync(dir).filter((f) => f.endsWith("-labels.ts")).sort();
+  labelFiles += files.length;
+  for (const f of files) {
+    const mod = await import(pathToFileURL(join(process.cwd(), dir, f)).href);
+    for (const exported of Object.values(mod)) {
+      const stack = [exported];
+      while (stack.length) {
+        const node = stack.pop();
+        if (Array.isArray(node)) { stack.push(...node); continue; }
+        if (!node || typeof node !== "object") continue;
+        for (const [k, v] of Object.entries(node)) {
+          if (k === "lang") continue; /* locale discriminator — metadata, not a stage string */
+          if (k === "ar") {
+            if (v && typeof v === "object" && seenTrees.has(v)) continue; /* re-export barrel dedupe */
+            const strs = [];
+            if (typeof v === "string") strs.push(v);
+            else if (v && typeof v === "object") { seenTrees.add(v); collectArStrings(v, strs); }
+            for (const s of strs) {
+              labelStrings++;
+              const unknown = [...new Set(latinRuns(s))].filter((t) => !ALLOW.has(t));
+              for (const t of unknown) hits.push(`${lane}/${f} — «${s.slice(0, 90)}» → «${t}»`);
+            }
+          } else if (v && typeof v === "object") {
+            stack.push(v);
+          }
+        }
+      }
+    }
+  }
+}
+ok("selftest: the on-stage labels corpus is fully mounted (45 trees)", labelFiles >= 45);
+if (failures > 0) process.exit(1);
+
 if (hits.length > 0) {
-  console.error(`ar-latin-census: ${hits.length} Latin word(s) in AR narration/§8 text outside the whitelist — FINISH-LINE line 38 (born RED, Director IM ORDERS 22:30):`);
+  console.error(`ar-latin-census: ${hits.length} Latin word(s) in AR narration/§8/stage-label text outside the whitelist — FINISH-LINE line 38 (born RED, Director IM ORDERS 22:30; labels scope ORDERS 23:40):`);
   for (const h of hits) console.error(`  ✗ ${h}`);
   process.exit(1);
 }
-console.log(`ar-latin-census: ${steps} AR narrations across every concept and locale lane, 0 Latin words outside the ${ALLOW.size}-token whitelist (code ∪ units ∪ glossary acronyms) — PASS`);
+console.log(`ar-latin-census: ${steps} AR narrations + ${labelStrings} AR on-stage label strings across every concept, 0 Latin words outside the ${ALLOW.size}-token whitelist (code ∪ units ∪ glossary acronyms) — PASS`);
 process.exit(0);

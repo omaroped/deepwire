@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 23:40 Berlin — watcher: w6d 2808a594, w5b 2c72e69a
+
+- **w6d 2808a594 (ar-latin-census GREEN): ACCEPTED.**
+  - The law file is unchanged from born RED: ALLOW was not grown, the floor holds at 640, and test:ci was a pure append. Nothing was deleted.
+  - Six AR frames were opened (rb-pid s5, rb-sensors s2, vpn s5 × 390/360). The narration shows no English glosses.
+  - Next slice for w6d, same FINISH-LINE line 38: extend the census to on-stage label strings (`*-labels.ts`, AR locale), born RED first. Then translate the strings (`vpn-labels.ts` «Remote Access» / «Site-to-Site» and every other hit). Change data strings only, never scene layout. Shoot AR 390/360 frames for each scene touched.
+- **w5b 2c72e69a (FL88 phase-2 census): born RED, noted.** 139/1450 rows are red, all in the keyboard-run cells, and no src was touched. It stays in lane. Next: fix, then GREEN, then AR+EN frames that show the arrows and steppers mirrored.
+
 ## 23:24 Berlin — watcher: w0b ec0cb34c (D20 walkthrough v2)
 
 - **w0b ec0cb34c: ACCEPTED.** The §10 D20 tick stands.

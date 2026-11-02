@@ -302,7 +302,7 @@ export function StepStr({ labels: L }: { labels: PyTypesLabels }) {
       </motion.g>
       {/* the attempt, rejected — the Q3.5 readout row */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, ...EASE }}>
-        <rect x={16} y={148} width={358} height={36} rx={10} fill="var(--panel)" />
+        <rect x={16} y={148} width={358} height={34} rx={10} fill="var(--panel)" />
         <g data-dw-code="true">
           <Lbl x={36} y={170} size={16} anchor="start" fill="var(--stage-ink)">
             <tspan fill={VIOLET}>s</tspan><tspan fill={INK2}>[0] = </tspan><tspan fill={GREEN}>&quot;z&quot;</tspan>

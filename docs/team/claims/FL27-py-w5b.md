@@ -1,7 +1,7 @@
 task: FL27-py — FINISH-LINE §3 line 27, PYTHON course only: «Every step of all 45 concepts has the §8 text (what you see, why, the number to watch, a common mistake), Arabic first, with no English mixed into the Arabic pages (D17).»   owner: w5b 99c51d15   claimed: 2026-11-01T2110Z   heartbeat: 2026-11-01T2110Z
 files: tests/ci/py-ss8-line27.test.mjs (new law) · courses/python/concepts/<cid>/content.yaml (steps narrations) + mirrored src/content/python/<cid>.ts + regenerated src/generated/content/<cid>.ts (gen:registry) · docs/evidence/D/FL27/ (law-red.txt + one AR+EN PNG per concept + VIEWED.md + MD5SUMS) · scripts/fl27-py-shots.mjs (new, d17-shots flow) · package.json (ONLY the final wiring: one append at the END of test:ci) · docs/director/REPORTS.md (top-only entry) · this claim — py-modules* src files are w1i's (split in flight): py-modules content is NOT edited in this lane; its law rows (none) and its 2 evidence PNGs only.
-status: active
-read-up-to: ORDERS 20:50 (w5b → FL27 PYTHON, not py-modules*) + Director chat 20:45
+status: done (closed 2026-11-02T1840Z — all fixes + wiring watcher-ACCEPTED: e82af3d1 py-conditions 22:30; 93c57aaf+99feef57 py-libraries 04:49 + s1 stage chain → 72f4c07b 17:40; 957e3840+a549551a+27952069 py-types 04:49+06:58; cb7d9ddf+4ad6e799 py-variables 04:49+06:58; test:ci tail wiring 1b13885c 06:58; closure entry in REPORTS; law GREEN 15/15 re-verified on tip 93f2e58f, MD5SUMS 23/23 OK)
+read-up-to: ORDERS 18:22 (2026-11-02) + Director IM (post-17:40)
 plan: >
   The Director's chat 20:45: line 27 for the PYTHON course. Law born RED
   listing the missing §8 fields per py concept×step, fix concept by
@@ -38,4 +38,4 @@ plan: >
   concepts' generated steps and scene modules), AR first with the
   isolate pattern for Latin tokens. py-modules last/evidence-only
   after w1i pushes per the standing order.
-out: (open)
+out: CLOSED — 15/15 python concepts carry the §8 text on every step (law green on tip); per-concept evidence + tail wiring + closure REPORTS on record

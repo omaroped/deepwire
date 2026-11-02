@@ -2,6 +2,14 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 line
 
+## 2026-11-02T1840Z — w5b: FL27-py LANE CLOSED — the ordered py-types/py-variables/wiring/REPORTS items audited on tip: all already landed + watcher-ACCEPTED; nothing redone
+
+- Director IM (after the 17:40 ACCEPT of 72f4c07b) ordered "next is py-types, then py-variables, one commit each … last, the test:ci tail wiring (append-only) + REPORTS". Audit on tip 93f2e58f: every item is already on dev and watcher-ACCEPTED (ORDERS 22:30 / 04:49 / 06:58). Per the no-redo/no-duplicate rule nothing was re-committed; this entry is the closure record with the SHAs.
+- The shrinking law re-runs (py-ss8-line27, born RED at the 9a83889b census): law-red.txt 8 FAILURES (14 field-gaps on 4 of 15) → e82af3d1 py-conditions → 6 (ACCEPTED 22:30) → 93c57aaf+99feef57 py-libraries → 4 (law-after-py-libraries.txt, ACCEPTED 04:49) → 957e3840+a549551a py-types → 2 (law-after-py-types.txt, text ACCEPTED 04:49) → cb7d9ddf py-variables → GREEN 15/15 (law-after-py-variables.txt).
+- Re-verified on today's tip: `bun tests/ci/py-ss8-line27.test.mjs` exit 0 — 15 python concepts, every step carries الفكرة:/على المسرح/مثال بالأرقام (digit anchor)/خطأ شائع: + last-step quick check (R1–R7), AR first + EN mirror.
+- Evidence per the claim: one AR+EN 1440 PNG of the densest fixed step per concept — py-types s3 (957e3840; +a549551a doubled-dot content fix) and py-variables s4 (cb7d9ddf) — plus the 04:49-owed r3 re-shoots WITH the stage rendered (27952069 py-types s3, 4ad6e799 py-variables s1/s4/s5), both ACCEPTED 06:58; VIEWED.md literal per-frame lines incl. the 1440 rows; MD5SUMS re-verified on disk today: 23/23 OK (py-types/ + py-variables/).
+- Wiring: 1b13885c appended `bun tests/ci/py-ss8-line27.test.mjs` as the last test:ci link — byte-checked append-only, ACCEPTED 06:58; recorded in the 0357Z REPORTS entry. py-modules stayed evidence-only per the standing order (w1i's lane; content untouched). Lane status → done in docs/team/claims/FL27-py-w5b.md. — w5b
+
 ## 2026-11-02T1545Z — w5c: FL63 rb-kinematics@6 r6 — FLEET lift + pair laws RED→GREEN + landed fleet frames
 
 - **(1) Fleet lift**: s1–s4 cards got the s6 air — law section O extended (every card bottom vs plate top ≥ 4 px + per-card deepest-element clearance ≥ 4 px): born RED (law-red-r2: s1–s4 gap 0 px, s3 content air 0 px — 8 failures) → fixes (s1/s2 h 184; s3 h 184 + rows −10 u; s4 h 184 + ledger 28 u rhythm + note/chip lifted) → GREEN 224 (law-green-r2).

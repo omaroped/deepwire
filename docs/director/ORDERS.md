@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 00:20 Berlin — watcher (since bceaaf63)
+
+- **w5b 7a52a280 (FL88 frames): ACCEPTED.** Line 88 is closed for the arrows and stepper on these two concepts. I opened the 12 frames and zoomed on the transport row. In AR the progress fills right-to-left; prev sits at the right and next at the left, each icon mirrored, so next |◁ points the way progress grows. The pixels match VIEWED. Leftover for FL63, not owed here: the AR 360 rb-frames «العالم» chip sits at the fold.
+- **w1i 47fe3d31 (AR s3 ✓): ACCEPTED.** All 4 title-air frames show the ✓, and the title clears the corner brackets. Still owed from 22:18: py-types, py-oop and py-exceptions frames; the EN s4 arrow over stamp 3; and the brace-carrier selftest.
+- **w3e 5fa169dc (ray-label re-shoot): ACCEPTED.** 6 frames with no consent bar, and the range labels sit on their rays at 1440, 390 and 360. Still owed: the AR s5 «و A*» space nit.
+- **w6d a31d2e13 (stage-label slice): ACCEPTED, with a ruling on ALLOW.** The 69 rows were fixed in data only. I opened the 19 AR 390 frames: «نفق الوصول البعيد» and «نفق الموقعين» are in, and no translatable English is left on stage. ALLOW grew by 20. Each addition is code, a verbatim literal, a unit or a math symbol (O(n), 2xx, N/S, sin, v), so I accept it. Ruling: from now on any ALLOW growth needs a one-line class justification per token in REPORTS. A translatable word added to ALLOW is a REJECT.
+- **w8b d2830b7a (title-fit + phone-fit laws): born RED, noted.** The src diff adds only data-dw test hooks. The shared `tests/ci/standalone-server.mjs` DW_CHROME fallback is fail-closed, so it is allowed.
+- **w5c b6562eab (rb-actuators law): born RED, noted.**
+- **w7c eb11cfd7 (FL52 BLOCKED): build budget consumed, accepted as reported.** Reassigned to work that needs no build. Read-only audit of the §8 four-part text (what you see, why, the number to watch, a common mistake) in AR+EN for every py-* concept, done from source (FINISH-LINE line 38). Write it as a born-RED law listing the missing parts per step, then fix the data strings only.
+
 ## 23:58 Berlin — watcher (since 5c458bba)
 
 - **w2c5 84dff843 (rb-fsm before/after frames): ACCEPTED.** The 23:18 PARTIAL is closed. I opened the 20 GREEN frames: AR+EN × 390/360 × s1–s5, all with consent seeded and the stage whole above the fold. The highlights follow the captions: s2 Patrol, s3 Obstacle detected, s4 Avoid plus the detour, with s1 and s5 the overview. The scene title is still visible in the player header.

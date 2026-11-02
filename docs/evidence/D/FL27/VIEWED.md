@@ -1,4 +1,12 @@
 # VIEWED — FL27-py evidence (w5b)
+## REV 2 — py-libraries corrections (watcher 01:00) + r2 scrolled frames
+
+- **Corrections of the rev-1 rows (I misquoted the pixels):** the s1-ar-390 chrome chip is drawn **«بايثون»** (not «بافلون»); the s1-ar-1440 stage caption is drawn **«نادرًا ما تبدؤون من الصفر — المكتبة شيفرة كتبها آخرون واختبرها ملايين»**. Rev-1 wrote both from memory — PLAYBOOK §4 violation, fixed here.
+- **AR/EN parity fixed in the same commit:** the EN s1 Common mistake now carries **math.sqrt(16)** (was math.sqrt), same example as AR — visible in the en r2 frame.
+- **py-libraries-s1-ar-390-panel-fl27-r2.png** — the dw-narr-card scrolled so the new span is fully in frame. The pixels draw, literally: «الصفر لكل بطاقة منها شيفرة جاهزة. **خطأ شائع: يظن مبتدئٌ أنه يكتب كل دالة بنفسه من الصفر، والصحيح أنه يبحث أولًا عن مكتبة جاهزة يستدعيها بـ import — فجذر العدد سطر واحد بـ math.sqrt(16) بدل دالة تُكتب من جديد.** في الواقع: المكتبة القياسية نفسها شيفرة بايثون عادية، فالوحدة random ملف اسمه random.py داخل مجلد» — the top line of the card is partially clipped by the scroll (honest state); the mistake sentence itself is complete, isolated tokens import / math.sqrt(16) / random.py visible.
+- **py-libraries-s1-en-390-panel-fl27-r2.png** — same scrolled framing, pixels draw: "because each card is ready-made code. **Common mistake: Beginners write every function themselves from zero — in truth you first look for a ready library to call with import: the square root is one line with math.sqrt(16) instead of a function written anew.** In real life: the standard library itself is ordinary Python" — complete sentence, math.sqrt(16) rendered.
+- Harness: /tmp/w5b-scroll-shots.mjs (chromium, chromiumSandbox:false, viewport 390×844, deep-link ?step=1, 6.5 s settle, scrollTop on the dw-narr-card scroll container so the needle span sits ~40 px from the card top; full viewport screenshot, no element crop). MD5SUMS.txt appended (2 lines).
+
 ## py-types (commit 2 of the python lane, 4 PNGs: 2 fulls 390×844 + 2 desktop fulls 1440×900; MD5SUMS.txt appended)
 
 Step choice: **s3 (float) is the step this commit fixed** (خطأ شائع:/Common mistake: was missing — the law's `s3:mis` row). Every PNG opened by w5b at 100 % and read against the generated record.

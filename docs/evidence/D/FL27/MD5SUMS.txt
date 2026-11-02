@@ -13,3 +13,5 @@ bad846bd6c40c12d7f4b5296ec65d902  py-types/py-types-s3-ar-390-panel-fl27.png
 76da6742fd418a02629d6c3177dd190c  py-types/py-types-s3-en-1440-panel-fl27.png
 2a25cacdfd942a7df1990ef771d9f1f6  py-types/py-types-s3-en-390-panel-fl27.png
 614850937a81ba8426e512538e60ef4d  law-after-py-types.txt
+68ed271148b0e207178e2a30eca77603  py-libraries/r2/py-libraries-s1-ar-390-panel-fl27-r2.png
+2eebc5a3b838f991733f8645eec83faf  py-libraries/r2/py-libraries-s1-en-390-panel-fl27-r2.png

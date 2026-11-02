@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-11-02T05:04:30.534Z",
+  "base": "http://127.0.0.1:3100",
+  "frames": [
+    "quiz-r3-q1-ar-1440.png",
+    "quiz-r3-q1-ar-390.png",
+    "quiz-r3-q1-en-1440.png",
+    "quiz-r3-q3-ar-1440-answered.png"
+  ],
+  "note": "quiz-r3-q1-ar-390.png re-framed to the fixed option (default top framing held options 3-4 under the stepper); all 4 frames opened and read literally"
+}

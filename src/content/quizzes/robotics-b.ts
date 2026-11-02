@@ -39,7 +39,7 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: [
           "لأن مسافاتها المتوقعة إلى المعلمات الأربع تطابق ما قاسه الروبوت فعلًا",
           "لأنها جسيمات قديمة تنتهي صلاحيتها كلما طال الزمن",
-          "لأنها الأقرب إلى المعلم 1 وحده، فرفع الحلّال وزنها",
+          "لأنها الأقرب إلى المعلم ١ وحده، فرفع الحلّال وزنها",
           "لأن الحلّال يخفيها عمدًا لتوفير قوة الحساب",
         ],
         en: [
@@ -156,7 +156,7 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       correctIndex: 0,
       explanation: {
-        ar: "الحركة تنبئ أين تذهب الجسيمات وتنشرها — وبعدها صار الخطأ 1.5 متر — والرصد يزنها بالمسافات فيهبط إلى 0.12 متر. ولا يعوّض أحدهما الآخر: بلا حركة لا فرضيات جديدة تُختبر، وبلا رصد لا يصحّح شيء مهما دقّ العدّ.",
+        ar: "الحركة تنبئ أين تذهب الجسيمات وتنشرها — وبعدها صار الخطأ ١٫٥ متر — والرصد يزنها بالمسافات فيهبط إلى ٠٫١٢ متر. ولا يعوّض أحدهما الآخر: بلا حركة لا فرضيات جديدة تُختبر، وبلا رصد لا يصحّح شيء مهما دقّ العدّ.",
         en: "Motion predicts where particles go and spreads them — error 1.5 metres after it; sensing weighs them by the ranges and the error falls to 0.12 metres. Neither replaces the other: no motion, no new hypotheses; no sensing, no correction.",
       },
     },

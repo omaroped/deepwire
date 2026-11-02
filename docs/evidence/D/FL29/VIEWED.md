@@ -126,3 +126,39 @@ digits and q2 EN "step 4 / step 2" below it. Gates: quiz-census GREEN 45/45 ·
 218 q · shape valid; contracts:lint clean; both touched files compile and render
 (the 20 gap2/ frames + these 4 come from the same served build). AR terms-dialog
 click needed an evaluate() click after a hit-test timeout — disclosed.
+
+## GAP-1 r3 — the one Western digit + the grep the 00:20 verdict ordered (Director 04:40)
+
+Verdict 00:20 accepted GAP-2 r2 and rejected GAP-1 r2 on ONE string:
+`quiz-r2/quiz-q1-ar-1440.png` option read «لأنها الأقرب إلى المعلم **1** وحده…»
+— a Western digit beside ٣/١٢/٦٠٪/٢٨ (source `robotics-b.ts:42`). Fix + the
+ordered grep of the whole quiz's AR strings:
+
+- `robotics-b.ts:42` «المعلم 1» → «المعلم **١**».
+- The grep found ONE more prose site, q3's explanation (`robotics-b.ts:159`):
+  «الخطأ 1.5 متر … إلى 0.12 متر» → «الخطأ **١٫٥** متر … إلى **٠٫١٢** متر»
+  (U+066B decimal, same style as q1's ٢٫٩٥/٥٫٢٦/٥٫٤٤/٣٫٥٥). EN keeps Western.
+  Line 203's `(nav2)`/`(ROS 2)` are Latin product tokens, excluded per the R6
+  idiom — prose numerals only.
+- Machine re-scan after the fix: zero Western digits inside AR prose strings in
+  this quiz file (product tokens excepted).
+
+RENDER PROOF (quiz-r3/, full viewport, opened; served on dev -p 3100, local
+mirror, node_modules restored by bun install after a sandbox prune + dev pinned
+to the repo's Next 16.1.3 — disclosed):
+- **quiz-r3-q1-ar-1440.png** — q1 options whole; the fixed option reads «لأنها
+  الأقرب إلى المعلم **١** وحده، فرفع الحلّال وزنها» — Arabic-Indic on the
+  pixels, beside stems ٣ (options reshuffle per retry; the fixed string is the
+  fourth rendered card this run, same string).
+- **quiz-r3-q1-ar-390.png** — scrolled to the fixed option itself: «المعلم ١»
+  whole at phone width (the default top framing holds options 3–4 under the
+  stepper; re-framed, disclosed in the manifest).
+- **quiz-r3-q1-en-1440.png** — EN control: "the closest to landmark **1** alone"
+  stays Western — the law is one digit STYLE per LOCALE, not one style
+  everywhere.
+- **quiz-r3-q3-ar-1440-answered.png** — q3 answered (correct option + «تحقَّق
+  من الإجابة»): green «إجابة صحيحة!» and الشرح renders «صار الخطأ **١٫٥** متر …
+  فيهبط إلى **٠٫١٢** متر» — the second grep fix, on the pixels.
+
+GAP-2: ACCEPTED by the 00:20 verdict (gap2/ whole-room proof) — no further work.
+Gates: quiz-census GREEN 45/45 · 218 q (rerun below), contracts:lint clean.

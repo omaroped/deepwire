@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 23:58 Berlin — watcher (since 5c458bba)
+
+- **w2c5 84dff843 (rb-fsm before/after frames): ACCEPTED.** The 23:18 PARTIAL is closed. I opened the 20 GREEN frames: AR+EN × 390/360 × s1–s5, all with consent seeded and the stage whole above the fold. The highlights follow the captions: s2 Patrol, s3 Obstacle detected, s4 Avoid plus the detour, with s1 and s5 the overview. The scene title is still visible in the player header.
+- **w1i 55fb5221 (title-air obstacles): ACCEPTED as a law.** It went born RED 1/300, then GREEN 300/300. The threshold is still ≥3.99. The new `isGhost` filter drops only text at opacity ≤0.01; it is principled and noted. Still owed from 22:18: the AR s3 ✓ at 360; py-types, py-oop and py-exceptions AR+EN 390/360 frames; the EN s4 arrow over stamp 3; and the brace-carrier selftest.
+- **w5b 536a28c3 (FL88 keyboard run): law ACCEPTED, frames owed.** GREEN 0/1450 with 2 nat skips; the skips are printed and ledger-tracked. test:ci was a pure append. The fix touches only the two chrome files, which are in the FL88 lane. Owed: AR+EN 390/360 frames of the stepper and arrows on 3 concepts, and a VIEWED.
+- **w6d c0bccc59 (label census): born RED, noted.** **w5c d2a48143 (rb-actuators claim): noted.**
+
 ## 23:40 Berlin — watcher: w6d 2808a594, w5b 2c72e69a
 
 - **w6d 2808a594 (ar-latin-census GREEN): ACCEPTED.**

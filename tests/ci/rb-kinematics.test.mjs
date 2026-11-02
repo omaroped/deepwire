@@ -588,6 +588,40 @@ const s3HeadWorst = s3TipWorst(Number(arrowHeadM[1]), Number(arrowHeadM[2]));
 law(`phone s3: the arrow LINE tip keeps >= ${BADGE_RIM_PX} px from the badge centre across the whole REST->TARGET sweep (worst ${s3LineWorst.toFixed(1)} px)`, s3LineWorst >= BADGE_RIM_PX);
 law(`phone s3: the arrowHEAD tip keeps >= ${BADGE_RIM_PX} px from the badge centre across the whole sweep (worst ${s3HeadWorst.toFixed(1)} px)`, s3HeadWorst >= BADGE_RIM_PX);
 
+
+/* ============================================================
+   O. PHONE S6 — the DOF card clears the DWG plate (ORDERS 10:17
+      item 3: the card's bottom border TOUCHED the «DWG RBT-07 ·
+      DOF FK» strip: 0 px of air). The law: the DOF card's bottom
+      keeps >= PLATE_AIR px above the plate's top edge on the 390
+      phone scene. Every number is derived from source: the shared
+      Panel rect's authored top y and height=h (rb-kinematics-
+      scene-mobile), the MStepWhy Panel h prop, the phone Scene h
+      declared on the 390 branch (rb-kinematics-scene), and the
+      BlueprintFrame plate rule (stage.tsx: the plate's box starts
+      at h minus 44) — never a hand-measured pixel. PLATE_AIR = 4
+      px (the L77 S5 plate-air precedent: GREEN >= 4 px per cell).
+   ============================================================ */
+const stageFrameSrc = readFileSync(join(HERE, "../../src/components/animations/stage.tsx"), "utf8");
+const sceneRootSrc = readFileSync(join(HERE, "../../src/components/animations/robotics/rb-kinematics-scene.tsx"), "utf8");
+const mPanelRect = mobileSceneSrc.match(/<rect x=\{16\} y=\{(\d+)\} width=\{358\} height=\{h\}/);
+law("phone: the shared Panel rect is authored at one fixed top y with height h", !!mPanelRect);
+const mPanelTop = mPanelRect ? Number(mPanelRect[1]) : NaN;
+const mSceneHMatch = sceneRootSrc.match(/dwg="DWG RBT-07 \u00b7 DOF FK" accentVar=\{ACC\} w=\{390\} h=\{(\d+)\}/);
+law("phone: the rb-kinematics Scene declares its phone height on the 390 branch", !!mSceneHMatch);
+const mSceneH = mSceneHMatch ? Number(mSceneHMatch[1]) : NaN;
+const plateRule = stageFrameSrc.match(/const tbY = h - (\d+);/);
+law("stage: the plate box top is derived as the scene height minus 44 (BlueprintFrame rule)", !!plateRule && plateRule[1] === "44");
+const whyBody = mobileStepsSrc.slice(mobileStepsSrc.indexOf("export function MStepWhy"));
+const whyPanelHMatch = whyBody.match(/<Panel h=\{(\d+)\}/);
+law("phone s6: MStepWhy carries its own Panel h prop (per-step card heights are the authored pattern)", !!whyPanelHMatch);
+const whyPanelH = whyPanelHMatch ? Number(whyPanelHMatch[1]) : NaN;
+const PLATE_AIR = 4;
+const s6CardBottom = mPanelTop + whyPanelH;
+const s6PlateGap = mSceneH - 44 - s6CardBottom;
+law(`phone s6: the DOF card bottom (y ${mPanelTop} + h ${whyPanelH} = ${s6CardBottom}) keeps >= ${PLATE_AIR} px of air above the plate top (y ${mSceneH - 44}); drawn gap ${s6PlateGap} px`,
+  Number.isFinite(s6PlateGap) && s6PlateGap >= PLATE_AIR);
+
 /* ---------- the verdict ---------- */
 const fails = failures();
 console.log(fails === 0 ? `${total} assertions green` : `${total} assertions, ${fails} FAILED`);

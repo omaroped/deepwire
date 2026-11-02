@@ -136,7 +136,17 @@ export function RbPlanningScene({ step, stepT = 0, labels }: GuidedSceneProps<Rb
           crosshair tick (scene y 6..18) by ~22 u, which retires the ten
           rb-planning title-vs-tick keys from the FL18-desktop catalog. */}
       <Lbl x={480} y={52} size={20} weight={700}>{L.title}</Lbl>
-      <Lbl x={742} y={30} size={14} fill="var(--ink-2)">{hints[step] ?? L.s1Hint}</Lbl>
+      {/* hint∩pill law FIX (born RED b6cf21ca): the centred hint at (742,30)
+          ran its LEFT edge into the pill's right edge on the long EN hints
+          (s1/s2 by 2 px, s5 by 16 px — the pill painted over the leading
+          «the ») and kept only 3.2 px air on s4. The hint now anchors END at
+          the pill-to-bracket lane: the pill spans scene x 369..591 and the
+          frame's corner brackets start at 928, so x=924 + 13.5 u (the long
+          EN hint s5 measures 318.7 u there) puts the hint at scene
+          605..924 = 16.2 px pill air and 4.5 px bracket air in BOTH locales
+          (AR renders rtl anchor-end the same right edge); the title's band
+          (480,52) and the wall hatches (y 44..52) stay clear. */}
+      <Lbl x={924} y={30} size={13.5} anchor="end" fill="var(--ink-2)">{hints[step] ?? L.s1Hint}</Lbl>
       {step === 0 ? <StepMap labels={L} /> : null}
       {step === 1 ? <StepExpand labels={L} stepT={stepT} /> : null}
       {step === 2 ? <StepPath labels={L} stepT={stepT} /> : null}

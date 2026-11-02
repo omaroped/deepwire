@@ -20,9 +20,11 @@
  *        visible bottom hides a clipped slice either)
  *     2. the ROVER (data-dw-sensors-rover), the ACTIVE SENSOR FIELD
  *        (data-dw-sensors-field) and the ACTIVE READOUT CARD
- *        ([data-dw-mcard]) each render fully inside the frame's visible
- *        band (the first view) — none cut by the fold or the narration
- *        card
+ *        ([data-dw-mcard] — its own <rect> box, never the group bbox:
+ *        the shared wrap hook parks an aria-hidden measure text at
+ *        (-2000,-2000) inside the group) each render fully inside the
+ *        frame's visible band (the first view) — none cut by the fold
+ *        or the narration card
  *     3. the five-sensor legend (data-dw-sensors-legend) exists and its
  *        top edge is on the first view (0 <= top < innerHeight-4)
  *
@@ -86,7 +88,15 @@ const MEASURE = () => {
   out.svgOver = +(sr.bottom - fr.bottom).toFixed(1);
   out.rover = rectOf(q("[data-dw-sensors-rover]"));
   out.field = rectOf(q("[data-dw-sensors-field]"));
-  out.mcard = rectOf(q("[data-dw-mcard]"));
+  /* the readout card = the card's own <rect> box — NOT the <g>'s bbox:
+     the shared wrap hook parks an aria-hidden measure <text> at
+     (-2000,-2000) inside the card group (the MCardTitle wrap), which
+     would explode the group box (probe refined during the birth
+     session BEFORE wiring; on the pre-fix tree the group had no hidden
+     children, so the group box equaled the card rect the birth
+     measured) */
+  const cardRect = q("[data-dw-mcard] > rect");
+  out.mcard = rectOf(cardRect);
   const legend = q("[data-dw-sensors-legend]");
   out.legend = legend ? { top: +legend.getBoundingClientRect().top.toFixed(1), w: +legend.getBoundingClientRect().width.toFixed(1) } : null;
   out.vh = window.innerHeight;

@@ -1,0 +1,4 @@
+# rb-sensors-phone-fit green — 2026-11-02T23:54:57.168Z
+contract: svg fits the bounded frame at rest AND no rest overflow AND rover+field+card fully in the band AND legend on the first view — AR+EN x 390+360 x steps 1..5
+slices: RSPF_VW=* RSPF_LOC=* RSPF_STEPS=*
+ROW COUNT: 20 rows, 0 red

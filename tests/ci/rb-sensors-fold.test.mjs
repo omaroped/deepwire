@@ -2,33 +2,35 @@
    RB-SENSORS PHONE FOLD LAW — the FL63 worst concept (Director
    ORDERS 20:28, w8b), the rb-slam-fold class on the census
    (docs/evidence/D/FL63/census/CENSUS.md, 300 rows, 0 failed).
+   AMENDED (ORDERS 22:28 item 2, w8b): the strip ABOVE the stage
+   svg took the room the 360 first view needed (the bounded
+   .dw-stage-frame window is 184 css at 360 — strip 38 + svg 173
+   = 211 > 184), so the composition was REDESIGNED for the phone,
+   not shrunk: the svg now OWNS the stage band (the accepted
+   rb-fsm-phone-fit shape) and the five-sensor strip rides the
+   caption panel's head — the MPanel portals into the narration
+   card (.dw-narr-card, ON the first view), strip first, then the
+   SCapHead title row (the DWG tag moved here from the stage
+   header). Same five names, same 12 px cells, same marker.
 
    MEASURED (served production build, 390x844 + 360x740 DPR2,
-   ar+en, deep-linked ?step=1..5): the .dw-stage-frame window is
-   ≈ 240 css at 390 / ≈ 184 css at 360; the MSensorsStage section
-   inside it is the title header (≈ 43 css) + the MStage svg
-   (≈ 190/173 css) + the HTML MPanel stacked below — so on ALL
-   20 surfaces (5 steps x ar/en x 390/360) the step's teaching
-   text lives FULLY below the first view, 258–291 px down. The
-   exiled text is §5-critical: the five-sensor legend (encoder /
-   IMU / lidar / ultrasonic / camera — the colour→sensor identity
-   of every drawn field: cone, FOV wedge, rays, triad, wheel
-   ticks) exists ONLY in the s1 panel's swatch lane (and partial
-   per-step swatch rows), and the step narration sits with it.
-   At 390 the stage svg itself FITS the first view (botIn 233.5 ≤
-   240) — only the text is exiled.
+   ar+en, deep-linked ?step=1..5): the old composition hid
+   188–491 css of scroll at rest and cut the map to ~40 css at
+   360 (fit-law-red-both.txt). The exiled text was §5-critical:
+   the five-sensor legend (encoder / IMU / lidar / ultrasonic /
+   camera — the colour→sensor identity of every drawn field) and
+   the step narration.
 
-   LAW: every step renders the five-sensor legend as a COMPACT
-   STRIP ABOVE the stage svg (inside the first view, before the
-   corridor), carrying ALL FIVE §5 sensor names in BOTH locales,
-   moved verbatim from the s1 panel (no duplicate lane below),
-   phone-compact (12 px cells, no taller text/padding) — the
-   rb-slam-fold pattern (its accepted F5 disclosure: the MPanel
-   hint/rows/pills stay stacked below the map, the scroll region
-   intact; at 360 the svg's own 61 px bottom clip is the
-   disclosed tall-composition debt, scene-scale, never a shrink).
-   Born RED: the strip does not exist — the legend is panel-only
-   below the fold on every step.
+   LAW (amended): every step renders the five-sensor legend as a
+   COMPACT STRIP at the head of its caption panel (portalled into
+   the first-view narration card, BEFORE the SCapHead title row
+   and the hint), carrying ALL FIVE §5 sensor names in BOTH
+   locales, moved verbatim from the s1 panel (no duplicate lane),
+   phone-compact (12 px cells, no taller text/padding).
+   Amendment re-proof: the OLD wording (strip before <MStage>) is
+   RED on the fixed tree; the AMENDED wording was born RED on the
+   pre-fix tree (strip authored above the svg) — both logs in
+   docs/evidence/D/FL63/rb-sensors/.
    ============================================================ */
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -55,13 +57,16 @@ const stripOf = (body) => {
   return { at, stage, src: at >= 0 && stage >= 0 ? body.slice(at, stage) : "" };
 };
 
-/* row 1 — the strip exists, ABOVE the stage svg, panel below (first view) */
+/* row 1 (amended, ORDERS 22:28) — the strip is authored at the HEAD of
+   the caption panel (portalled into the first-view narration card):
+   strip FIRST, then the SCapHead title row, then the hint */
 for (const fn of STEPS) {
   const body = bodyOf(fn);
-  const s = stripOf(body);
-  const panelAt = body.indexOf("<MPanel");
-  ok(`SF1 ${fn}: the five-sensor legend strip is authored ABOVE the stage svg (marker before <MStage>, MPanel below stays the disclosed scroll region)`,
-    s.at >= 0 && s.stage >= 0 && panelAt > s.stage && s.at < s.stage);
+  const panel = body.slice(body.indexOf("<MPanel"));
+  const stage = body.indexOf("<MStage");
+  const stripIn = panel.indexOf("<MLegendStrip");
+  ok(`SF1 ${fn}: the five-sensor legend strip is authored at the caption panel's head (strip before SCapHead and hint, inside the portalled first-view narration card)`,
+    stage >= 0 && panel.length > 0 && stripIn >= 0 && stripIn < panel.indexOf("<SCapHead") && stripIn < panel.indexOf("<MHint"));
 }
 
 /* row 2 — the shared strip carries ALL FIVE §5 sensor names (both locales

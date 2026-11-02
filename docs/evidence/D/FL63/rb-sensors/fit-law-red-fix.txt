@@ -1,0 +1,24 @@
+# rb-sensors-phone-fit red — 2026-11-02T23:53:05.043Z
+contract: svg fits the bounded frame at rest AND no rest overflow AND rover+field+card fully in the band AND legend on the first view — AR+EN x 390+360 x steps 1..5
+slices: RSPF_VW=* RSPF_LOC=* RSPF_STEPS=*
+ROW COUNT: 20 rows, 20 red
+rbsensors-fit-ar-390-s1: card -536.4..366.7 x -679.2..358.4 not inside the band 184..424
+rbsensors-fit-ar-390-s2: card -536.4..366.7 x -679.2..358.4 not inside the band 184..424
+rbsensors-fit-ar-390-s3: card -533.2..366.7 x -678.2..358.4 not inside the band 184..424
+rbsensors-fit-ar-390-s4: card -533.2..366.7 x -678.2..358.4 not inside the band 184..424
+rbsensors-fit-ar-390-s5: card -533.2..366.7 x -679.2..358.4 not inside the band 184..424
+rbsensors-fit-en-390-s1: card -533.2..366.7 x -678.2..358.4 not inside the band 184..424
+rbsensors-fit-en-390-s2: card -533.2..366.7 x -678.2..358.4 not inside the band 184..424
+rbsensors-fit-en-390-s3: card -533.2..366.7 x -678.2..358.4 not inside the band 184..424
+rbsensors-fit-en-390-s4: card -533.2..366.7 x -678.2..358.4 not inside the band 184..424
+rbsensors-fit-en-390-s5: card -533.2..366.7 x -678.2..358.4 not inside the band 184..424
+rbsensors-fit-ar-360-s1: card -472.3..350.5 x -616.7..328.9 not inside the band 184..368
+rbsensors-fit-ar-360-s2: card -472.3..350.5 x -616.7..328.9 not inside the band 184..368
+rbsensors-fit-ar-360-s3: card -468.7..350.5 x -615.7..328.9 not inside the band 184..368
+rbsensors-fit-ar-360-s4: card -468.7..350.5 x -615.7..328.9 not inside the band 184..368
+rbsensors-fit-ar-360-s5: card -468.7..350.5 x -616.7..328.9 not inside the band 184..368
+rbsensors-fit-en-360-s1: card -468.7..350.5 x -615.7..328.9 not inside the band 184..368
+rbsensors-fit-en-360-s2: card -468.7..350.5 x -615.7..328.9 not inside the band 184..368
+rbsensors-fit-en-360-s3: card -468.7..350.5 x -615.7..328.9 not inside the band 184..368
+rbsensors-fit-en-360-s4: card -468.7..350.5 x -615.7..328.9 not inside the band 184..368
+rbsensors-fit-en-360-s5: card -468.7..350.5 x -615.7..328.9 not inside the band 184..368

@@ -41,6 +41,24 @@ import {
 import { Beacon, Cone, Triad, pathPts } from "./rb-sensors-scene-mobile-corridor";
 import { MCamCard, MScatterCard, MTriadCard, MWheelCard } from "./rb-sensors-scene-mobile-cards";
 
+/* ---------- the teaching panel's head (FL63, ORDERS 22:28 item 2) ----------
+   The caption-card chrome the stage band no longer carries: the DWG tag
+   moved here from the MSensorsStage header (the svg owns the band — the
+   accepted rb-fsm FCapHead pattern), and the five-sensor legend strip
+   rides ABOVE it (strip first: the colour→field identity is the
+   §5-critical surface and the narration card's own title + narration
+   already fill its first band at 360). */
+export function SCapHead({ labels: L }: { labels: RbSensorsLabels }) {
+  return (
+    <div className="mb-2 flex items-baseline justify-between gap-3">
+      <h3 dir="auto" className="text-[15px] font-bold leading-snug text-[var(--ink)]">
+        {L.title}
+      </h3>
+      <span className="shrink-0 font-mono text-[12px] text-[var(--ink-3)]">DWG RBT-06 · SENSOR SUITE</span>
+    </div>
+  );
+}
+
 /* ---------- s0 — inside out: all five fields, two families ---------- */
 
 export function MStepInsideOut({ labels: L }: { labels: RbSensorsLabels }) {
@@ -50,7 +68,6 @@ export function MStepInsideOut({ labels: L }: { labels: RbSensorsLabels }) {
   const enc0 = encoderAt(0);
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MLegendStrip labels={L} />
       <MStage ariaLabel={L.title}>
         <StageBg />
         {/* the two family chips own the top lane */}
@@ -74,6 +91,8 @@ export function MStepInsideOut({ labels: L }: { labels: RbSensorsLabels }) {
         <MWheelCard lang={lang} revs={enc0.revs} ticks={enc0.ticks} title={L.wheelTitle} unit={L.ticksWord} />
       </MStage>
       <MPanel>
+        <MLegendStrip labels={L} />
+        <SCapHead labels={L} />
         <MHint text={L.s1Hint} />
         <p dir="auto" className="mb-2 text-[12px] text-[var(--ink-3)]">
           {L.inNote}
@@ -94,7 +113,6 @@ export function MStepEncoder({ labels: L, stepT }: MStepProps) {
   const enc = encoderAt(tSec);
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MLegendStrip labels={L} />
       <MStage ariaLabel={L.title}>
         <StageBg />
         <Chip x={480} y={60} label={L.chipIn} color={ACC} fontSize={38} h={52} />
@@ -114,6 +132,8 @@ export function MStepEncoder({ labels: L, stepT }: MStepProps) {
         <MWheelCard lang={lang} revs={enc.revs} ticks={enc.ticks} title={L.wheelTitle} unit={L.ticksWord} />
       </MStage>
       <MPanel>
+        <MLegendStrip labels={L} />
+        <SCapHead labels={L} />
         <MHint text={L.s2Hint} />
         <p dir="ltr" className="mb-1 font-mono text-[12.5px] tracking-tight text-[var(--ink-3)]">
           {`${L.encFormula} · v = ${numIn(lang, V.toFixed(2))} m/s · ω = ${numIn(lang, OMEGA.toFixed(2))} rad/s`}
@@ -140,7 +160,6 @@ export function MStepImu({ labels: L, stepT }: MStepProps) {
   const th = imuAt(tSec);
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MLegendStrip labels={L} />
       <MStage ariaLabel={L.title}>
         <StageBg />
         <Chip x={480} y={60} label={L.chipIn} color={ACC} fontSize={38} h={52} />
@@ -161,6 +180,8 @@ export function MStepImu({ labels: L, stepT }: MStepProps) {
         <MTriadCard lang={lang} th={th} title={L.nameImu} />
       </MStage>
       <MPanel>
+        <MLegendStrip labels={L} />
+        <SCapHead labels={L} />
         <MHint text={L.s3Hint} />
         <div className="mb-1 flex flex-wrap gap-x-4 gap-y-1">
           <MSwatch color={VIOLET} label={L.frameBody} />
@@ -187,7 +208,6 @@ export function MStepCamera({ labels: L, stepT }: MStepProps) {
   const lm = VIEW.toScreen(LANDMARK);
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MLegendStrip labels={L} />
       <MStage ariaLabel={L.title}>
         <StageBg />
         <Chip x={480} y={60} label={L.chipOut} color={ACC} fontSize={38} h={52} />
@@ -205,6 +225,8 @@ export function MStepCamera({ labels: L, stepT }: MStepProps) {
         <MCamCard lang={lang} seen={seen} title={L.nameCam} />
       </MStage>
       <MPanel>
+        <MLegendStrip labels={L} />
+        <SCapHead labels={L} />
         <MHint text={L.s4Hint} />
         <div className="mb-1 flex flex-wrap gap-x-4 gap-y-1">
           <MSwatch color={AMBER} label={L.nameCam} />
@@ -234,7 +256,6 @@ export function MStepLidar({ labels: L, stepT }: MStepProps) {
   const stopped = approach >= 1;
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MLegendStrip labels={L} />
       <MStage ariaLabel={L.title}>
         <StageBg />
         <Chip x={480} y={60} label={L.chipOut} color={ACC} fontSize={38} h={52} />
@@ -249,6 +270,8 @@ export function MStepLidar({ labels: L, stepT }: MStepProps) {
         <MScatterCard lang={lang} dots={dots} title={L.nameLidar} />
       </MStage>
       <MPanel>
+        <MLegendStrip labels={L} />
+        <SCapHead labels={L} />
         <MHint text={L.s5Hint} />
         <MRow
           label={L.trialWord}

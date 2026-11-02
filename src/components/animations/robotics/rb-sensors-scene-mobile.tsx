@@ -62,17 +62,18 @@ export { MStepInsideOut, MStepEncoder, MStepImu, MStepCamera, MStepLidar } from 
 
 /* ---------- the mobile stage wrapper (one importer line) ---------- */
 
-/** Phone chrome for the rb-sensors scene: 16 px title header + DWG tag,
- *  then the active M-step (stage SVG over teaching panel). */
+/** Phone chrome for the rb-sensors scene: the stage svg OWNS the
+ *  first-view band (ORDERS 22:28 item 2 — the visible title header used
+ *  to sit INSIDE the bounded window and, with the legend strip and the
+ *  in-flow panel, pushed the map down to a ~40 css sliver at 360). The
+ *  title is sr-only for a11y and the DWG tag moved into the teaching
+ *  panel head (SCapHead, authored in -mobile-steps beside its 5 MPanel
+ *  uses — the accepted rb-fsm FCapHead pattern): layout, never a text
+ *  shrink — every authored viewBox unit is untouched. */
 export function MSensorsStage({ labels: L, children }: { labels: RbSensorsLabels; children: ReactNode }) {
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)]">
-      <header className="flex items-baseline justify-between gap-3 px-3 pb-2 pt-3">
-        <h3 dir="auto" className="text-[16px] font-bold leading-snug text-[var(--ink)]">
-          {L.title}
-        </h3>
-        <span className="shrink-0 font-mono text-[12px] text-[var(--ink-3)]">DWG RBT-06 · SENSOR SUITE</span>
-      </header>
+      <h3 className="sr-only">{L.title}</h3>
       {children}
     </section>
   );

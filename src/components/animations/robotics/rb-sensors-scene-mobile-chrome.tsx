@@ -3,12 +3,9 @@
 /* split from rb-sensors-scene-mobile.tsx (file-size ratchet) — verbatim move, no behavior change */
 
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
-import { modTextSafe } from "../shared";
 import type { RbSensorsLabels } from "./rb-sensors-scene-labels";
 import { arDigits, fitView, q2, type Bounds, type Segment, type WorldPt } from "./rb-kit";
 import { CORRIDOR, START, V, WALL_X, imuAt, lidarAt, noiseSamples, noiseStats, poseAlong } from "@/lib/sensors/sensors";
-import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 /* ---------- palette (kit tokens only) ---------- */
 
@@ -87,7 +84,14 @@ export const IMU_AMP_DEG = (() => {
 /* q2 every trig-derived world coordinate before the view (hydration law) */
 export const qw = (p: WorldPt): WorldPt => ({ x: q2(p.x), y: q2(p.y) });
 
-/* ---------- mobile chrome (the rb-slam stacked pattern) ---------- */
+/* ---------- mobile chrome (the rb-slam stacked pattern) ----------
+   MStage/StageBg/MPanel/MHint/MRow/MSwatch/MPill are the SHARED
+   rb-mobile-stage implementations (ORDERS 22:28 item 2: MPanel portals
+   the teaching card into the first-view narration card — the accepted
+   rb-fsm shape; the local in-flow copies predated the portal and are
+   gone, byte-identical except the portal). ---------- */
+export { MStage, StageBg, MPanel, MHint, MRow, MSwatch, MPill } from "./rb-mobile-stage";
+
 
 /** animated steps read the 0–1 step clock; s0 is static */
 export interface MStepProps {
@@ -95,79 +99,14 @@ export interface MStepProps {
   stepT?: number;
 }
 
-/** the stage SVG: desktop viewBox, phone render (≈ 0.381 at 390) */
-export function MStage({ ariaLabel, children }: { ariaLabel: string; children: ReactNode }) {
-  return (
-    <svg viewBox={`0 0 ${STAGE_W} ${STAGE_H}`} className="block h-auto w-full" role="img" aria-label={ariaLabel}>
-      {children}
-    </svg>
-  );
-}
-
-/** the stage backdrop: blank sheet + hairline frame */
-export function StageBg() {
-  return (
-    <g>
-      <rect x={0} y={0} width={STAGE_W} height={STAGE_H} fill="var(--panel)" />
-      <rect x={1.5} y={1.5} width={STAGE_W - 3} height={STAGE_H - 3} fill="none" stroke="var(--hairline)" strokeWidth={1.5} />
-    </g>
-  );
-}
-
-/** the teaching panel card, stacked under the stage (HTML, 12–16 px) */
-export function MPanel({ children }: { children: ReactNode }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.35, ...EASE }}
-      className="px-3 pb-3"
-    >
-      <div className="rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-4">{children}</div>
-    </motion.div>
-  );
-}
-
-/** the step hint — body text at 13 px (Law 2 at phone width) */
-export function MHint({ text }: { text: string }) {
-  return (
-    <p dir="auto" className="mb-3 text-[13px] leading-relaxed text-[var(--ink-2)]">
-      {text}
-    </p>
-  );
-}
-
-/** one readout row: 12 px label / 14 px value */
-export function MRow({ label, value, color }: { label: string; value: string; color?: string }) {
-  return (
-    <div className="flex items-baseline justify-between gap-3 border-b border-[var(--hairline)] py-1.5 last:border-b-0">
-      <span dir="auto" className="shrink-0 text-[12px] text-[var(--ink-3)]">
-        {label}
-      </span>
-      <span dir="auto" className="font-mono text-[14px] font-bold" style={{ color: color ?? "var(--ink)" }}>
-        {value}
-      </span>
-    </div>
-  );
-}
-
-/** a colour-keyed legend swatch (sensor names live in the panel lane) */
-export function MSwatch({ color, label }: { color: string; label: string }) {
-  return (
-    <span dir="auto" className="inline-flex items-center gap-1.5 text-[12.5px] text-[var(--ink-2)]">
-      <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: color }} />
-      {label}
-    </span>
-  );
-}
-
 /** the five-sensor legend strip — the colour→sensor identity of every
- * drawn field (cone, FOV wedge, rays, triad, wheel ticks), ON the first
- * view ABOVE the stage svg (FL63, ORDERS 20:28; the s1 panel's swatch
- * lane moved verbatim — the D7 text law keeps sensor NAMES out of the
- * svg, so the strip is the legend's phone home). Phone-compact: 12 px
- * cells, one wrapped row — the ≈240 css (390) / ≈184 css (360) window
- * never grows. */
+ * drawn field (cone, FOV wedge, rays, triad, wheel ticks). FL63
+ * (ORDERS 20:28) authored it above the stage svg; ORDERS 22:28 item 2
+ * REDESIGNED the phone composition (the svg owns the bounded stage
+ * band) and the strip moved verbatim to the caption panel's head —
+ * the panel portals into the first-view narration card. The D7 text
+ * law keeps sensor NAMES out of the svg. Phone-compact: 12 px cells,
+ * one wrapped row at 360 EN. */
 export function MLegendStrip({ labels: L }: { labels: RbSensorsLabels }) {
   const dots: Array<[string, string]> = [
     [ACC, L.nameEnc],
@@ -188,14 +127,3 @@ export function MLegendStrip({ labels: L }: { labels: RbSensorsLabels }) {
   );
 }
 
-/** a token pill in HTML (the Chip, for the panel lane) */
-export function MPill({ label, color }: { label: string; color: string }) {
-  return (
-    <span
-      className="inline-flex items-center rounded-full border px-3 py-1.5 text-[12.5px] font-medium"
-      style={{ borderColor: color, color: modTextSafe(color) }}
-    >
-      {label}
-    </span>
-  );
-}

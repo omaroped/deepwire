@@ -224,8 +224,16 @@ export function RbLocalizationScene({ step, stepT = 0, labels }: GuidedSceneProp
     <Scene title={L.title} dwg="DWG RBT-09 · LOCALIZATION" accentVar={ACC}>
       {/* the top band is the only label lane above the room */}
       {/* y 64: at y30 the title ran 0.6 under the floating top-centre
-          chrome pill (the 1440 chrome findings the regate caught) */}
-      <Lbl x={480} y={64} size={20} weight={700}>{L.title}</Lbl>
+          chrome pill (the 1440 chrome findings the regate caught).
+          x 100 (FL18-desktop): at x=480 the title bbox straddled the room's
+          top wall (sw=5 centreline y52.5 + its 7px hatch ticks) and the
+          moved/sensed tick spills above the wall — 100+ wall/tick rows
+          @1440. x=100 is the plot column's centre (PLOT_BOX x 20..180):
+          left of the wall's x-start (190.6) and clear of every seeded
+          cloud tick in all states (verified against buildGuidedRun +
+          buildRepeatRun, both langs). Desktop branch only — the 390×680
+          mobile composition is untouched. */}
+      <Lbl x={100} y={64} size={20} weight={700}>{L.title}</Lbl>
       <Lbl x={742} y={30} size={14} fill="var(--ink-2)">{hints[step] ?? L.s1Hint}</Lbl>
       {step === 0 ? <StepWhere labels={L} /> : null}
       {step === 1 ? <StepMove labels={L} stepT={stepT} /> : null}

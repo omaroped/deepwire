@@ -2,7 +2,7 @@ FL18-desktop law-red — FINISH-LINE line 18 @ 1440 desktop (bbox ∩ polyline /
 scope: courses=python langs=en viewport=1440x900 (the desktop slice; 390/360 stay FL1's ratchet)
 probe: VERBATIM port of tests/ci/rb-label-crossing.test.mjs (w8's FL1-w8 law ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
 server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
-run: 2026-11-02T06:35:25.857Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=16 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-red)
+run: 2026-11-02T08:28:47.387Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=16 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-red)
 rows: 30 total · 30 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
 
 RED python/py-conditions@1440:en:s2:label-crosses-label:grade@984,389|"ممتاز"@970,403

@@ -63,3 +63,64 @@ assertions green (key-for-key label mirror, no-minus law) · ar-digits-boundary 
 loop-one-clock still 45/45, 0 rows. Full L1–L3 + whole-corpus L4 sweep stays the CI's job
 (the law cannot fit one synchronous turn on this disk; the probe IS the law's own scan
 restricted to this concept, script committed beside the evidence).
+
+---
+
+## r2 — ONE digit system per R6 (Director 04:40 on 7e14d8a9 PARTIAL; docs/evidence/D/FL63/r2/)
+
+Order: "the AR DOF card mixes «٣» with Western \"6 ← 3\". Use one digit system per R6
+(AR: ٦ ← ٣), add a law assert, re-shoot s6 AR+EN 390, fix VIEWED, push."
+
+Fix (cbfb9e6a): ar dofFromTo "6 ← 3" → source "٣ ← ٦" — Arabic-Indic digits, source in the
+TRUE READING order (the dns questionsValue "٣ ← ٢ ← ١" RTL-forward convention). Bidi: the
+Arabic-Indic digits + the arrow resolve as ONE RTL run, so the SVG label (LTR context,
+proven by r1: the Western string rendered un-reversed) renders the run REVERSED — exactly
+the Director's drawn «٦ ← ٣». Law: ar-digits-boundary +L4 born RED 2 rows
+(r2/law-red.txt: the Western-digit class hit on dofFromTo + the exact-string truth pin)
+→ GREEN 0 (r2/law-green.txt); the pin MOVES with the accepted string, never loosened
+(w6d dns convention). EN pin: "3 → 6" byte-identical.
+
+Re-shoot (r2/after/, shoot-s6-r2.mjs, fresh standalone rebuild of cbfb9e6a — BUILD_ID
+regenerated; DISCLOSED: the first shot attempt hit EADDRINUSE — a stale server from the
+previous session still served the PRE-fix build on 3100, the w6d r2 stale-build class —
+killed, restarted from the new build, re-shot): AR+EN 390×844 DPR2, the stage's OWN
+fullscreen affordance as in r1 (the portrait column clips below the third pair; plain
+shots kept as the disclosure record). MD5SUMS-after.txt (4 lines).
+
+Opened by eye at 100 %, all 4 + the r1 EN after (before record — the pre-fix state never
+changed on disk since 7e14d8a9, so r1/after IS the r2 before):
+- after/ar-390 (md5 ad2a97ad…) — focused step 6: title «درجات الحرية والحركة الأمامية»,
+  hint «الموضع يحتاج ثلاثة أرقام والاتجاه ثلاثة — ست درجات تكفي تمامًا», pairs x—R / y—P /
+  z—Y (green left, violet right, dashed connectors), DOF chip "DOF" (Latin — pre-existing
+  D17 debt, untouched), counter «٣» amber Arabic-Indic, and the readout draws **٦ ← ٣**:
+  ٦ LEFTmost, ٣ RIGHTmost = first-read, ← points LEFT toward ٦ = forward in the RTL
+  reading direction. ONE digit system in the card — both counter and readout
+  Arabic-Indic. DWG RBT-07 · DOF FK plate below.
+- after/en-390 (md5 0544a5a9…) — "DOF & Forward Kinematics", counter 3, readout "3 → 6":
+  byte-same composition as r1/after en (checked side by side; the focused-frame hint edge
+  "three mor" wrap is pre-existing and identical in r1 — the plain EN shot shows the full
+  "three more"). EN untouched, as ordered.
+- after/ar-390-plain — the UNfocused shot: stage card clips at the third pair (z—Y
+  half-visible), DOF panel below the fold (not in these pixels), narration «لماذا ستة
+  مفاصل؟» 6/6 carries «مثال بالأرقام: 3 للموضع + 3 للاتجاه = 6، والعداد على المسرح يصعد
+  من 3 إلى 6 كلما أضاء زوج. خطأ شائع: ظن…» — LATIN digits in the §8 teaching text:
+  pre-existing, that is the FL27-rb/D17 teaching-text lane (w5b), NOT this fix; disclosed
+  for its owner. Progress bar 6 segments, the 5 RIGHTMOST filled, leftmost unfilled (6/6,
+  RTL fill). Chips جولة موثّقة / لقطة متحركة, «الروبوت» header.
+- after/en-390-plain — "Robotics · DOF & Forward …" header, same stage clip, "Why six
+  joints?" 6/6, "Worked example: 3 for position + 3 for" cut at the card edge (rest below
+  the fold), progress 5 of 6 filled leftmost unfilled, bottom chrome 6/6 · 1x.
+
+DOM digit probe (the 00:40 ORDERS protocol, r2/r2-digit-probe.txt, 6 lines): AR readout
+textContent "٣ ← ٦" = U+0663 U+0020 U+2190 U+0020 U+0666 (logical order; the SVG renders
+the run reversed as drawn above), font plexSans/plexArabic, font-feature-settings normal,
+font-variant-numeric normal — the Arabic-Indic glyphs are real U+066x code points, no
+font-feature substitution. AR counter U+0663. EN readout "3 → 6" = U+0033 U+0020 U+2192
+U+0020 U+0036, EN counter U+0033. Plate "DWG RBT-07 · DOF FK" Latin both langs (D17 debt,
+unchanged).
+
+Laws after the fix: ar-digits-boundary GREEN incl. the new L4 (r2/law-green.txt) ·
+rb-kinematics law 196 green (re-run post-fix) · rtl-arrows L4 row stays 0 (the string the
+L4 ratchet scans — →-class glyphs in scene text — is unchanged in kind; ← was never in the
+ratchet). Owed: none for this order. Still open elsewhere: the rtl-arrows full-corpus L4
+sweep + dns r2 font question (w6d), the narration Latin digits above (w5b/D17).

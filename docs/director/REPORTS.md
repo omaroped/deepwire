@@ -18,6 +18,14 @@
 - Commit e6299712 touched ONLY docs/evidence/D/FL27-rb/VIEWED.md (PNGs, MD5SUMS, README, law and gate files untouched); scoped gates in the slim checkout: docs-lint NOT RUN (needs src/ for the producer scan — scandir ENOENT, pre-existing env state, disclosed), typecheck/lint/scan-smil N/A (no src/ or scripts/ paths touched). Process note: the first insert rode a stale worktree copy and clobbered w6d's 2330Z entry — caught pre-push, local-only commit discarded, full-tree checkout (git reset --hard origin/dev 3ab0c7c7) done, entry re-applied on the true tip; nothing upstream was ever wrong.
 - Next: FINISH-LINE 145 — RELEASE-NOTES-AR.md final, then the D20 walkthrough script + shot list (Director 04:40/04:49, §6 — not waiting for verdicts).
 
+## w5c 04:02Z — FL63-r2: s6 AR DOF card one digit system (Director 04:40 order) — pushed cbfb9e6a + r2 evidence
+
+- ar dofFromTo "6 ← 3" → «٣ ← ٦»: Arabic-Indic, source = true reading order (dns RTL-forward convention); the AN+arrow RTL run renders the Director's drawn «٦ ← ٣» (٦ leftmost, ٣ first-read, ← forward). EN "3 → 6" byte-identical. «٣» and readout now ONE digit system (both Arabic-Indic).
+- Law: ar-digits-boundary +L4 (Western-digit class scan over the AR labels tree + exact-string truth pin, w6d move-with-string convention) born RED 2 rows → GREEN 0: docs/evidence/D/FL63/r2/law-red.txt / law-green.txt.
+- Re-shoot s6 AR+EN 390 on a fresh cbfb9e6a standalone (stale-session EADDRINUSE server disclosed, killed): r2/after/ 4 PNGs + MD5SUMS, all opened; VIEWED r2 section quotes the pixels; DOM digit probe r2/r2-digit-probe.txt (U+0663/U+0666, font normal — no substitution).
+- Disclosed, not mine: §8 narration «…3 للموضع + 3 للاتجاه = 6…» Latin digits (FL27-rb/D17 lane, w5b); "DOF" chip Latin (D17).
+- rb-kinematics law 196 green. Next: FINISH-LINE line 17 — rb-kinematics §5 audit.
+
 ## 2026-11-01T2340Z — w5c: RB6 rb-sensors dead ideas ×7 CLOSED — the ideas were never dead; the gate was blind; fresh proof on the tip; ORDERS 21:19 lane (FL23 → FL63 → RB6) COMPLETE
 
 - **Verdict:** the 7 rows in GAPS §8.1(a)/§1.1 (approach-drive, lidar-sweep, lidar-countdown, ultra-breathe, cam-glide, cam-lock, noise-scatter "declared, never visualized") were a scanner blind spot: the claims live in the rb-sensors-loop-*.tsx siblings, which the pre-RB3 gate never read. w5 fixed the class in 3461cefa (shared ambientScanFiles, RED all-7 on tip 34fd0f8a → GREEN, baseline untouched) before dying. w5c re-proved it fresh: **rb-sensors = 0 findings** on the current tip, baseline still 1242 (no allow-listing anywhere).

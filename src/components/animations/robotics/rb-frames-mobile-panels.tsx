@@ -48,13 +48,19 @@ function PRow({ y, label, value, color }: { y: number; label: string; value: str
 export function MStepFrames({ labels: L, pCam }: { labels: RbFramesLabels; pCam: WorldPt }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s1Hint} />
-      <Panel>
-        <PRow y={492} label={L.pInWorld} value={fmtPt(P_WORLD, L.lang, L.unitM)} color={AMBER} />
-        <line x1={36} y1={514} x2={354} y2={514} stroke="var(--hairline)" strokeWidth={1} opacity={0.7} />
-        <PRow y={540} label={L.pInCam} value={fmtPt(pCam, L.lang, L.unitM)} color={VIOLET} />
-        <Lbl x={195} y={586} size={16} fill="var(--ink-2)">{L.s0Footer}</Lbl>
-      </Panel>
+      <Hint text={L.s1HintShort} />
+      {/* the §5-critical teaching point pulled ONTO the first view (fold
+          law F, Director IM 15:22): the two live readouts of the SAME
+          frozen point — amber world truth, violet camera readout
+          recomputed every stepT tick — sit ABOVE the room's top wall
+          (wall top ≈152 u; rows ≤ 138 u), fully inside the 240 css
+          stage window at 390 (fold ≈275 u) and 360 (≈302 u). The room,
+          rover and sight lines stay below as the disclosed d18 scroll
+          region; the readouts never leave the pixels. */}
+      <PRow y={84} label={L.pInWorld} value={fmtPt(P_WORLD, L.lang, L.unitM)} color={AMBER} />
+      <line x1={36} y1={98} x2={354} y2={98} stroke="var(--hairline)" strokeWidth={1} opacity={0.7} />
+      <PRow y={112} label={L.pInCam} value={fmtPt(pCam, L.lang, L.unitM)} color={VIOLET} />
+      <Lbl x={195} y={138} size={16} fill="var(--ink-2)">{L.s0Footer}</Lbl>
     </motion.g>
   );
 }
@@ -110,7 +116,13 @@ export function MStepTransform({ labels: L, base, cam, ball, pan }: {
    SAME chain the lesson drives: the product IS the ball's place. */
 
 const MTREE_X = 140;
-const MTREE_YS = [152, 216, 280, 344];
+/* the animated tree rides BELOW the first view (the disclosed d18
+   scroll region): fold law F keeps the §5-critical chaining equation
+   + worked rows on the 240 css stage window (≤ 196 u); the tree's
+   world pill tops at 226 u, its body under the ≈275 u (390) fold */
+const MTREE_YS = [244, 308, 372, 436];
+const MTREE_QUERY_Y = 476;
+const MTREE_NOTE_Y = 500;
 /* pulse arrival fractions per node (world, base, camera, ball) —
    the desktop diagrams' LITF timing, re-based on the phone rows */
 const MLITF = [0.91, 0.577, 0.244, 0.02];
@@ -120,7 +132,7 @@ export function MStepTree({ labels: L, base, cam, ball }: { labels: RbFramesLabe
   const colors = [AMBER, ACC, VIOLET, CYAN];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s3Hint} />
+      <Hint text={L.s3HintShort} />
 
       <TreeChain x={MTREE_X} ys={MTREE_YS} w={150} h={36} names={names} colors={colors} size={16} />
 
@@ -133,9 +145,9 @@ export function MStepTree({ labels: L, base, cam, ball }: { labels: RbFramesLabe
 
       {/* a query pulse walks ball→world, lighting every hop */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.25, duration: 0.4 }}>
-        <Lbl x={MTREE_X} y={384} size={16} fill={CYAN}>{L.query}</Lbl>
+        <Lbl x={MTREE_X} y={MTREE_QUERY_Y} size={16} fill={CYAN}>{L.query}</Lbl>
       </motion.g>
-      <motion.g initial={{ y: 344 }} animate={{ y: [344, 312, 280, 248, 216, 184, 152] }} transition={{ duration: 2.3, delay: 1.5, times: [0, 0.167, 0.333, 0.5, 0.667, 0.833, 1], ease: "linear" }}>
+      <motion.g initial={{ y: 436 }} animate={{ y: [436, 404, 372, 340, 308, 276, 244] }} transition={{ duration: 2.3, delay: 1.5, times: [0, 0.167, 0.333, 0.5, 0.667, 0.833, 1], ease: "linear" }}>
         <motion.circle cx={MTREE_X} r={5} fill={ACC} className="dw-glow-robotics" initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0, 1, 0, 1, 0] }} transition={{ duration: 2.3, delay: 1.5, times: [0, 0.08, 0.333, 0.383, 0.667, 0.717, 1] }} />
       </motion.g>
       {MTREE_YS.map((y, i) => (
@@ -143,19 +155,20 @@ export function MStepTree({ labels: L, base, cam, ball }: { labels: RbFramesLabe
           initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }} transition={{ duration: 2.3, delay: 1.5, times: [0, Math.max(0.001, MLITF[i] - 0.015), MLITF[i], 1] }} />
       ))}
 
-      {/* the chaining equation + its worked numbers — the SAME live
-          chain the stage draws: the product's translation IS P */}
-      <Panel>
-        {/* the equation is wider than the 390 card at 16 u (~431 u) —
-            two centered lines, split at the middle dot; y 466/486 keep
-            20 u pitch and clear the Rows below (508) */}
-        <Lbl x={195} y={466} size={16} weight={700} fill={ACC}>{L.chainEq.split(" · ")[0] + " ·"}</Lbl>
-        <Lbl x={195} y={486} size={16} weight={700} fill={ACC}>{L.chainEq.split(" · ").slice(1).join(" · ")}</Lbl>
-        <Row y={508} label="T_world_base" value={fmtPt(base, L.lang, L.unitM)} />
-        <Row y={540} label="T_base_camera" value={fmtPt(cam, L.lang, L.unitM)} />
-        <Row y={572} label="T_world_ball" value={fmtPt(ball, L.lang, L.unitM)} valueColor={CYAN} />
-        <NoteLines text={L.chainNote} y={602} />
-      </Panel>
+      {/* the §5-critical chaining statement pulled ONTO the first view
+          (fold law F, Director IM 15:22): the equation (two centered
+          lines, split at the middle dot, ≤ 112 u) + the three worked
+          rows (≤ 196 u) live-update from the SAME chain the tree below
+          animates — the product's translation IS P. All inside the
+          240 css stage window at 390 and 360; the room's ball aura
+          (y 209..257) and sight lines (y ≥ 233) stay clear below. */}
+      <Lbl x={195} y={88} size={16} weight={700} fill={ACC}>{L.chainEq.split(" · ")[0] + " ·"}</Lbl>
+      <Lbl x={195} y={112} size={16} weight={700} fill={ACC}>{L.chainEq.split(" · ").slice(1).join(" · ")}</Lbl>
+      <Row y={140} label="T_world_base" value={fmtPt(base, L.lang, L.unitM)} />
+      <Row y={168} label="T_base_camera" value={fmtPt(cam, L.lang, L.unitM)} />
+      <Row y={196} label="T_world_ball" value={fmtPt(ball, L.lang, L.unitM)} valueColor={CYAN} />
+      {/* the note + the animated tree ride the disclosed scroll region */}
+      <NoteLines text={L.chainNote} y={MTREE_NOTE_Y} />
     </motion.g>
   );
 }

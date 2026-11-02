@@ -1,0 +1,283 @@
+✓ DEG is the single deg↔rad boundary: 180/π
+✓ rad(12) == q2(d/DEG) — the hydration law starts at the authoring
+✓ rad(15) == q2(d/DEG) — the hydration law starts at the authoring
+✓ rad(38) == q2(d/DEG) — the hydration law starts at the authoring
+✓ rad(55) == q2(d/DEG) — the hydration law starts at the authoring
+✓ rad(90) == q2(d/DEG) — the hydration law starts at the authoring
+✓ FRAME_COLORS is the ONE frame code (R5): world amber · base robotics · camera violet — the legacy tool pair is PURGED (D8: every frame is a tree node)
+✓ makeView's toScreen IS the documented y-flip affine (origin + x·s, origin − y·s) to the q2 px floor on 4 probes
+✓ makeView round-trips: toWorld(toScreen(p)) == p within 0.01 m on the same probes
+✓ fitView scale is the largest px/m fitting the bounds with the pad (D2b: exact hand arithmetic)
+✓ fitView origin lands the bounds centre at the cell centre (exact hand arithmetic)
+✓ fmtLen renders sub-metre lengths in centimetres (en): the mast run reads 21 cm
+✓ fmtLen in AR: Arabic-Indic digits + the Arabic unit word
+✓ fmtAngle renders U+2212 for negatives, never an ASCII hyphen: fmtAngle(−0.5) == −29°
+✓ the negative readout in AR: U+2212 + Arabic-Indic digits
+✓ T_BASE_CAMERA == (0.18, +0.10, 0) exactly (the front-left mast; mount yaw zero — the PAN is the live yaw)
+✓ MAST_LEN == 0.21 m (the q2'd |t| of the camera mount)
+✓ MAST_LEN == |t(T_BASE_CAMERA)| within the q2 floor (measured 0.21)
+✓ PAN_REST == 12° within the q2 floor (measured 0.21)
+✓ PAN_FROM == 15° within the q2 floor (measured 0.26)
+✓ PAN_TO == 55° within the q2 floor (measured 0.96)
+✓ the pan story orders: REST (12°) < FROM (15°) < TO (55°) — the rotate step sweeps 40° across P's bearing
+✓ HEADING == the drive line's direction atan2(B−A) within the q2 floor (measured 0.22)
+✓ every authored metre is finite (mount, P, path ends, drive, mast)
+✓ compose identity (right): compose(T, I) == T within 1e-9 on 3 authored frames (worst 0.0e+0)
+✓ compose identity (left): compose(I, T) == T within 1e-9 (worst 0.0e+0)
+✓ associativity of the composed chain (base · camera · ball) holds on the q2 grid: worst 0.01000 ≤ 0.01 m/axis (each association path q2-rounds its intermediate once; 1e-9 is unreachable with the hydration law — header note)
+✓ round trip P: expressIn(compose(base, T_BASE_CAMERA), p) → hand inverse → p within 0.01 m (worst 0.00294)
+✓ round trip corner (0, 0): expressIn(compose(base, T_BASE_CAMERA), p) → hand inverse → p within 0.01 m (worst 0.00377)
+✓ round trip corner (3.6, 0): expressIn(compose(base, T_BASE_CAMERA), p) → hand inverse → p within 0.01 m (worst 0.00348)
+✓ round trip corner (3.6, 1.9): expressIn(compose(base, T_BASE_CAMERA), p) → hand inverse → p within 0.01 m (worst 0.00200)
+✓ round trip corner (0, 1.9): expressIn(compose(base, T_BASE_CAMERA), p) → hand inverse → p within 0.01 m (worst 0.00334)
+✓ round trip PATH_A: expressIn(compose(base, T_BASE_CAMERA), p) → hand inverse → p within 0.01 m (worst 0.00418)
+✓ round trip PATH_B: expressIn(compose(base, T_BASE_CAMERA), p) → hand inverse → p within 0.01 m (worst 0.00232)
+✓ round trip room centre: expressIn(compose(base, T_BASE_CAMERA), p) → hand inverse → p within 0.01 m (worst 0.00341)
+✓ round trip mid-room: expressIn(compose(base, T_BASE_CAMERA), p) → hand inverse → p within 0.01 m (worst 0.00463)
+✓ round trip through the PANNED camera (base ∘ baseCamera, step 3 @ t=0.6): hand inverse worst 0.00532 m over the 9 points (≤ 0.01)
+✓ expressW ∘ expressIn == identity on both composed frames (worst 0.01000 m ≤ 0.0121 = the two-q2-rounding floor)
+✓ expressIn ∘ expressW == identity on both composed frames (worst 0.00000 m ≤ 0.0121)
+✓ the loop's expressIn is the poses expressIn verbatim (the mirrored inverse read) on 5 probes
+✓ the room is 3.6 × 1.9 m at the origin (metres, y-up)
+✓ ROOM_WALLS form a closed 4-wall chain: each wall ends where the next begins, back to the first corner
+✓ the hatch law: the room centre is strictly on the LEFT of every wall a→b (hatch ticks land on the RIGHT = outside)
+✓ P_WORLD (2.9, 1.35) sits strictly inside the room (the ONE point never leaves)
+✓ PATH_A and PATH_B sit strictly inside the room
+✓ DRIVE_PATH samples the drive line at 25 world-metre points
+✓ DRIVE_PATH lands exactly on its anchors: [0] == PATH_A, [24] == PATH_B
+✓ every DRIVE_PATH waypoint == the A→B lerp within the q2 floor (worst 0.00000 m)
+✓ every DRIVE_PATH waypoint sits strictly inside the room
+✓ WORLD_BOUNDS == the room + the documented label margins (0.25 m sides, 0.35 m above — the equation band)
+✓ WORLD_BOUNDS contains the room, the whole drive and P (the ONE fit sees the whole lesson)
+✓ chain [step 0 @ t=0]: baseCamera == the bolted mount + the live pan (t == (0.18, 0.10) exactly, th == q2(0 + pan))
+✓ chain [step 0 @ t=0]: worldCam == hand compose(worldBase, T_BASE_CAMERA + pan) within the q2 floor (worst 0.00384)
+✓ chain [step 0 @ t=0]: pInCam == hand inverse of the RAW composed worldCam at P within one q2 rounding (worst 0.00224)
+✓ chain [step 0 @ t=0.35]: baseCamera == the bolted mount + the live pan (t == (0.18, 0.10) exactly, th == q2(0 + pan))
+✓ chain [step 0 @ t=0.35]: worldCam == hand compose(worldBase, T_BASE_CAMERA + pan) within the q2 floor (worst 0.00384)
+✓ chain [step 0 @ t=0.35]: pInCam == hand inverse of the RAW composed worldCam at P within one q2 rounding (worst 0.00445)
+✓ chain [step 0 @ t=1]: baseCamera == the bolted mount + the live pan (t == (0.18, 0.10) exactly, th == q2(0 + pan))
+✓ chain [step 0 @ t=1]: worldCam == hand compose(worldBase, T_BASE_CAMERA + pan) within the q2 floor (worst 0.00384)
+✓ chain [step 0 @ t=1]: pInCam == hand inverse of the RAW composed worldCam at P within one q2 rounding (worst 0.00339)
+✓ chain [step 1 @ t=0.5]: baseCamera == the bolted mount + the live pan (t == (0.18, 0.10) exactly, th == q2(0 + pan))
+✓ chain [step 1 @ t=0.5]: worldCam == hand compose(worldBase, T_BASE_CAMERA + pan) within the q2 floor (worst 0.00384)
+✓ chain [step 1 @ t=0.5]: pInCam == hand inverse of the RAW composed worldCam at P within one q2 rounding (worst 0.00236)
+✓ chain [step 2 @ t=0.4]: baseCamera == the bolted mount + the live pan (t == (0.18, 0.10) exactly, th == q2(0 + pan))
+✓ chain [step 2 @ t=0.4]: worldCam == hand compose(worldBase, T_BASE_CAMERA + pan) within the q2 floor (worst 0.00384)
+✓ chain [step 2 @ t=0.4]: pInCam == hand inverse of the RAW composed worldCam at P within one q2 rounding (worst 0.00339)
+✓ chain [step 3 @ t=0]: baseCamera == the bolted mount + the live pan (t == (0.18, 0.10) exactly, th == q2(0 + pan))
+✓ chain [step 3 @ t=0]: worldCam == hand compose(worldBase, T_BASE_CAMERA + pan) within the q2 floor (worst 0.00384)
+✓ chain [step 3 @ t=0]: pInCam == hand inverse of the RAW composed worldCam at P within one q2 rounding (worst 0.00467)
+✓ chain [step 3 @ t=0.4]: baseCamera == the bolted mount + the live pan (t == (0.18, 0.10) exactly, th == q2(0 + pan))
+✓ chain [step 3 @ t=0.4]: worldCam == hand compose(worldBase, T_BASE_CAMERA + pan) within the q2 floor (worst 0.00384)
+✓ chain [step 3 @ t=0.4]: pInCam == hand inverse of the RAW composed worldCam at P within one q2 rounding (worst 0.00309)
+✓ chain [step 3 @ t=0.75]: baseCamera == the bolted mount + the live pan (t == (0.18, 0.10) exactly, th == q2(0 + pan))
+✓ chain [step 3 @ t=0.75]: worldCam == hand compose(worldBase, T_BASE_CAMERA + pan) within the q2 floor (worst 0.00384)
+✓ chain [step 3 @ t=0.75]: pInCam == hand inverse of the RAW composed worldCam at P within one q2 rounding (worst 0.00455)
+✓ chain [step 3 @ t=1]: baseCamera == the bolted mount + the live pan (t == (0.18, 0.10) exactly, th == q2(0 + pan))
+✓ chain [step 3 @ t=1]: worldCam == hand compose(worldBase, T_BASE_CAMERA + pan) within the q2 floor (worst 0.00384)
+✓ chain [step 3 @ t=1]: pInCam == hand inverse of the RAW composed worldCam at P within one q2 rounding (worst 0.00449)
+✓ CHAIN recomposition worst axis over all 9 samples: cam 0.00384, pInCam 0.00467 (≤ 0.005 / 0.0051 — the drawn chain IS the algebra)
+✓ pInWorld(step, stepT) == P_WORLD EXACTLY at every sampled moment (the world readout never moves — that is the lesson)
+✓ pInBase == hand inverse of the PUBLISHED worldBase within one q2 rounding (worst 0.00489 ≤ 0.0051)
+✓ pan 0 ⇒ baseCamera IS T_BASE_CAMERA exactly (at rest the mount yaw is the whole story)
+✓ pan 0 ⇒ worldCam == compose(worldBase, T_BASE_CAMERA) recomputed within the q2 floor
+✓ ball chain [step 0 @ t=0]: cameraBall's translation IS the published "P in camera" readout (bit-exact — one source)
+✓ ball chain [step 0 @ t=0]: cameraBall yaw == −worldCam yaw EXACTLY (the ball frame stays world-aligned)
+✓ ball chain [step 0 @ t=0.35]: cameraBall's translation IS the published "P in camera" readout (bit-exact — one source)
+✓ ball chain [step 0 @ t=0.35]: cameraBall yaw == −worldCam yaw EXACTLY (the ball frame stays world-aligned)
+✓ ball chain [step 0 @ t=1]: cameraBall's translation IS the published "P in camera" readout (bit-exact — one source)
+✓ ball chain [step 0 @ t=1]: cameraBall yaw == −worldCam yaw EXACTLY (the ball frame stays world-aligned)
+✓ ball chain [step 1 @ t=0.5]: cameraBall's translation IS the published "P in camera" readout (bit-exact — one source)
+✓ ball chain [step 1 @ t=0.5]: cameraBall yaw == −worldCam yaw EXACTLY (the ball frame stays world-aligned)
+✓ ball chain [step 2 @ t=0.4]: cameraBall's translation IS the published "P in camera" readout (bit-exact — one source)
+✓ ball chain [step 2 @ t=0.4]: cameraBall yaw == −worldCam yaw EXACTLY (the ball frame stays world-aligned)
+✓ ball chain [step 3 @ t=0]: cameraBall's translation IS the published "P in camera" readout (bit-exact — one source)
+✓ ball chain [step 3 @ t=0]: cameraBall yaw == −worldCam yaw EXACTLY (the ball frame stays world-aligned)
+✓ ball chain [step 3 @ t=0.4]: cameraBall's translation IS the published "P in camera" readout (bit-exact — one source)
+✓ ball chain [step 3 @ t=0.4]: cameraBall yaw == −worldCam yaw EXACTLY (the ball frame stays world-aligned)
+✓ ball chain [step 3 @ t=0.75]: cameraBall's translation IS the published "P in camera" readout (bit-exact — one source)
+✓ ball chain [step 3 @ t=0.75]: cameraBall yaw == −worldCam yaw EXACTLY (the ball frame stays world-aligned)
+✓ ball chain [step 3 @ t=1]: cameraBall's translation IS the published "P in camera" readout (bit-exact — one source)
+✓ ball chain [step 3 @ t=1]: cameraBall yaw == −worldCam yaw EXACTLY (the ball frame stays world-aligned)
+✓ BALL chain fold: hand compose(worldBase · baseCamera · cameraBall) == the published worldBall within the two-q2 floor (worst 0.00470 ≤ 0.0121)
+✓ BALL chain closes ON the ball: worldBall's translation IS P within the two-q2 floor (worst 0.00000 ≤ 0.0121) — the composed T_world_ball maps P to ITSELF (measured 0 at writing time)
+✓ BALL chain, read back: expressIn(worldBall, P) is the ball's own origin within the two-q2 floor (worst 0.00000 ≤ 0.0121; measured 0 at writing time)
+✓ BALL chain yaw: worldBall.th == 0 EXACTLY at every sample (cameraBall's unwind cancels the composed camera yaw — the ball frame is world-aligned)
+✓ every baseAt heading over the full step×stepT grid is finite and == HEADING (the base TRANSLATES along the line; the rotation story belongs to the pan)
+✓ every pan angle over the step×stepT grid is finite and inside [0, 2π]
+✓ the pan plan: steps ≠ 3 hold PAN_REST; the rotate step sweeps PAN_FROM → PAN_TO monotonically (the 40° beat)
+✓ ONE-PLANT identity: the loop samples' P IS the poses module's P_WORLD — the same re-exported OBJECT, not a copy (LOOP_P === P_WORLD)
+✓ ONE-PLANT value: the ONE P == (2.90, 1.35) m (the scene's ball IS the loop's star)
+✓ ONE-PLANT source: the samples module declares NO local P — no `const P_WORLD` anywhere in it (it re-exports the poses module's)
+✓ ONE-PLANT takeovers: every riding-chip value == the POSES module's expressIn(base at the takeover keyTime, THE shared P_WORLD) bit-exact (same code, same inputs)
+✓ ONE-PLANT star: P_PX maps THE shared P_WORLD within 0.05 px (the star sits where the scene's ball stands)
+✓ DUR = 24 s (three 8 s beats, inside the 20–40 s rhythm)
+✓ the loop tsx declares the SAME DUR (the manifest greps it — lockstep law)
+✓ 17 keyTimes (uniform i/16 — the ≥ 9 stops law)
+✓ KT_LIST spans [0,1]: starts at 0, ends at 1, strictly increasing
+✓ KT string == KT_LIST at SMIL's 4-decimal keyTimes
+✓ one published sample per keyTime in EVERY pose array (X_M/Y_M/TH_RAD/ROVER_PX/CAM_PX/BASE_POSE/P_IN_BASE)
+✓ POS/ROT/CROT carry exactly one field per keyTime
+✓ CHIP_TAKEOVER is the four quarter-cycle windows
+✓ the takeover keyTimes land ON the clock: KT_LIST[CHIP_KEYS[k]] == CHIP_TAKEOVER[k][0]
+✓ each caption window sits inside its documented 8 s beat and holds ≥ 2.5 s at full contrast after the 3 % fades (L3)
+✓ the position seam is EXACT: X_M[0] == X_M[last] && Y_M[0] == Y_M[last] (q2-exact closure)
+✓ the position seam is exact on the 2-dec px grid: POS first field == POS last field
+✓ TH_RAD starts at the north tangent +π/2 (measured 1.570796, floor 1e-3)
+✓ the seam is EXACTLY ONE FULL +2π turn, CCW (y-up): SEAM_TURN = 6.283188, |Δ − 2π| = 2.7e-6 ≤ 1e-3 (the 6-dec unwrap drift)
+✓ SEAM_TURN == f6(TH_RAD[last] − TH_RAD[0]) (the published seam)
+✓ TH_RAD is strictly increasing (one direction of turn all lap — the SMIL rotate never meets a ±180° wrap)
+✓ ROT is published UNWRAPPED −90.00° → −450.00° (the loop header's seam convention)
+✓ the rotation seam at the strings' 0.01° precision: ROT[0] == ROT[last] + 360.00 (the scan-smil rotational-periodicity clause)
+✓ POS == the brief's mapping per keyTime: f2(BX + X_M·95) + " " + f2(BY − Y_M·95)
+✓ ROVER_PX == the mapped pose within 0.05 px on all 17 samples (worst 0.0000 px)
+✓ CAM_PX t=0.0000: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0000)
+✓ CAM_PX t=0.0625: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0040)
+✓ CAM_PX t=0.1250: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0025)
+✓ CAM_PX t=0.1875: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0033)
+✓ CAM_PX t=0.2500: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0000)
+✓ CAM_PX t=0.3125: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0032)
+✓ CAM_PX t=0.3750: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0048)
+✓ CAM_PX t=0.4375: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0034)
+✓ CAM_PX t=0.5000: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0000)
+✓ CAM_PX t=0.5625: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0040)
+✓ CAM_PX t=0.6250: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0025)
+✓ CAM_PX t=0.6875: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0033)
+✓ CAM_PX t=0.7500: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0000)
+✓ CAM_PX t=0.8125: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0032)
+✓ CAM_PX t=0.8750: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0048)
+✓ CAM_PX t=0.9375: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0035)
+✓ CAM_PX t=1.0000: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst 0.0000)
+✓ CAM_PX worst axis over all 17 samples: 0.0048 px (the drawn camera is the world compose, nothing hand-placed)
+✓ ROT == f2(−th_deg) per keyTime (screen rotate = −th: the y-down sign law)
+✓ CROT == f2(+th_deg) per keyTime (the counter-rotation string)
+✓ CROT[i] == −ROT[i] within 0.01 (R(−th)·R(+th) = I — the riding chip stays level while it rides)
+✓ CAM_LOCAL == the mount in local px (17.1, −9.5)
+✓ P_IN_BASE == hand expressIn(base_i, P) within one q2 rounding on all 17 keyTimes (worst 0.00495 ≤ 0.0051)
+✓ P_IN_BASE_CHIP == P_IN_BASE at the takeover indices (honest keyed truths, never decorations)
+✓ riding-chip takeover 0 (t=0.00): == hand expressIn(base at the takeover keyTime, P) within 0.0051 m (worst 0.000000)
+✓ riding-chip takeover 1 (t=0.25): == hand expressIn(base at the takeover keyTime, P) within 0.0051 m (worst 0.000000)
+✓ riding-chip takeover 2 (t=0.50): == hand expressIn(base at the takeover keyTime, P) within 0.0051 m (worst 0.000003)
+✓ riding-chip takeover 3 (t=0.75): == hand expressIn(base at the takeover keyTime, P) within 0.0051 m (worst 0.000002)
+✓ the contrast is REAL: the riding chip's reading moves 0.807 m across the four takeovers (≥ 0.1 m reads at 95 px/m) while the world chip's never moves
+✓ the loop tsx has exactly ONE constant chip and it reads P_WORLD (the world chip never takes over)
+✓ the riding chip's takeovers read the keyed P_IN_BASE_CHIP truth (never literals)
+✓ the loop's P (2.9, 1.35) sits strictly inside the room
+✓ P_PX == the loop's P mapped within 0.05 px (the star never moves because P never moves)
+✓ PATH_SPAN_PX == q2(2·LAP.a·PX_PER_M) == 285 px (the documented fill metric)
+✓ the fill law: the lap fills 59.4 % of the 480 px stage (≥ 55 %)
+✓ the PUBLISHED lap vertices span the same metric: (max−min X_M)·PX_PER_M = 285.00 px (≤ 0.05 px from 285)
+✓ the loop teaches the SAME room as the guided scene (one world, two scenes)
+✓ CAM_MOUNT == T_BASE_CAMERA's translation exactly (one bolt across both scenes)
+✓ every published lap vertex stays strictly inside the room (the rover never leaves)
+✓ ROOM_PX == the room mapped (342 × 180.5 px; the 27.5 px top band)
+✓ LAP_RX/LAP_RY == q2(a·95)/q2(b·95) (142.5 / 39.9)
+✓ LAP_D == the exact screen ellipse through the published vertices (two half-arcs, sweep 1)
+✓ ROVER_PX[8] is the lap's left vertex (t = 0.5) mapped within 0.05 px
+✓ START_PX IS ROVER_PX[0] (the beat-3 closure ring reads the seam vertex)
+✓ scene labels: no ASCII hyphen-minus before a digit in ANY string literal (U+2212 law)
+✓ loop texts: no ASCII hyphen-minus before a digit in ANY string literal
+✓ scene labels carry zero minus glyphs of any kind (negatives render via the formatters)
+✓ loop texts carry zero minus glyphs of any kind
+✓ scene labels: ar and en trees mirror key-for-key
+✓ loop texts: ar and en trees mirror key-for-key
+✓ each label tree knows its own language (the formatters depend on it)
+✓ loop ARIA labels: non-empty ar and en strings present
+✓ the chaining equation is language-neutral Latin math (ar == en)
+✓ the chaining equation IS the tree's chain: its Latin T-tokens are the StepTree's node names, world→base→camera→ball (D8 alignment law)
+✓ R · t is language-neutral (ar == en)
+✓ scene unit word: ar reads the Arabic meem (U+0645), en reads m (coordinates stay in metres, R4)
+✓ loop unit word: ar U+0645 / en m
+✓ every Latin T-token in the rb-frames sources names ONLY tree frames (world→base→camera→ball): 0 offenders
+✓ every AxisTriad identity in the rb-frames sources is a tree node: 0 offenders
+✓ the legacy tool frame appears NOWHERE in the rb-frames sources (no token, no identifier, no word, no «الأداة»): 0 offenders
+✓ the chaining equation IS the tree's chain: T_world_ball = T_world_base · T_base_camera · T_camera_ball
+✓ MVIEW is fitView(WORLD_BOUNDS, 390, 328, 12) shifted into the band — the phone twin of the kit VIEW (D2b)
+✓ the 390 ARENA (room rect − 2.5 px wall half-stroke − 4 px clearance) is the derived rect (measured at writing time)
+✓ the rover chassis bbox at the drive ends is the rotated 0.40×0.30 m rect (measured at writing time)
+✓ ar world @A: bbox inside the ARENA (clearance 2.8 px)
+✓ ar world @A: bbox never intersects the rover chassis
+✓ ar world @A: bbox clear of the base→P sight line
+✓ ar world @A: bbox clear of the camera→P sight line
+✓ ar base @A: bbox inside the ARENA (clearance 3.4 px)
+✓ ar base @A: bbox never intersects the rover chassis
+✓ ar base @A: bbox clear of the base→P sight line
+✓ ar base @A: bbox clear of the camera→P sight line
+✓ ar camera @A: bbox inside the ARENA (clearance 19.9 px)
+✓ ar camera @A: bbox never intersects the rover chassis
+✓ ar camera @A: bbox clear of the base→P sight line
+✓ ar camera @A: bbox clear of the camera→P sight line
+✓ ar P @A: bbox inside the ARENA (clearance 20.6 px)
+✓ ar P @A: bbox never intersects the rover chassis
+✓ ar P @A: bbox clear of the base→P sight line
+✓ ar P @A: bbox clear of the camera→P sight line
+✓ ar world @B: bbox inside the ARENA (clearance 2.8 px)
+✓ ar world @B: bbox never intersects the rover chassis
+✓ ar world @B: bbox clear of the base→P sight line
+✓ ar world @B: bbox clear of the camera→P sight line
+✓ ar base @B: bbox inside the ARENA (clearance 34.6 px)
+✓ ar base @B: bbox never intersects the rover chassis
+✓ ar base @B: bbox clear of the base→P sight line
+✓ ar base @B: bbox clear of the camera→P sight line
+✓ ar camera @B: bbox inside the ARENA (clearance 13.3 px)
+✓ ar camera @B: bbox never intersects the rover chassis
+✓ ar camera @B: bbox clear of the base→P sight line
+✓ ar camera @B: bbox clear of the camera→P sight line
+✓ ar P @B: bbox inside the ARENA (clearance 20.6 px)
+✓ ar P @B: bbox never intersects the rover chassis
+✓ ar P @B: bbox clear of the base→P sight line
+✓ ar P @B: bbox clear of the camera→P sight line
+✓ ar s4 rotLabel: bbox inside the ARENA (clearance 32.0 px)
+✓ ar s4 rotLabel: bbox never intersects the rover chassis
+✓ ar s4 rotLabel: bbox clear of the base→P sight line
+✓ ar s4 rotLabel: bbox clear of the camera→P sight line
+✓ ar s4 ballStatic: bbox inside the ARENA (clearance 3.8 px)
+✓ ar s4 ballStatic: bbox never intersects the rover chassis
+✓ ar s4 ballStatic: bbox clear of the base→P sight line
+✓ ar s4 ballStatic: bbox clear of the camera→P sight line
+✓ en world @A: bbox inside the ARENA (clearance 2.8 px)
+✓ en world @A: bbox never intersects the rover chassis
+✓ en world @A: bbox clear of the base→P sight line
+✓ en world @A: bbox clear of the camera→P sight line
+✓ en base @A: bbox inside the ARENA (clearance 3.4 px)
+✓ en base @A: bbox never intersects the rover chassis
+✓ en base @A: bbox clear of the base→P sight line
+✓ en base @A: bbox clear of the camera→P sight line
+✓ en camera @A: bbox inside the ARENA (clearance 19.9 px)
+✓ en camera @A: bbox never intersects the rover chassis
+✓ en camera @A: bbox clear of the base→P sight line
+✓ en camera @A: bbox clear of the camera→P sight line
+✓ en P @A: bbox inside the ARENA (clearance 20.6 px)
+✓ en P @A: bbox never intersects the rover chassis
+✓ en P @A: bbox clear of the base→P sight line
+✓ en P @A: bbox clear of the camera→P sight line
+✓ en world @B: bbox inside the ARENA (clearance 2.8 px)
+✓ en world @B: bbox never intersects the rover chassis
+✓ en world @B: bbox clear of the base→P sight line
+✓ en world @B: bbox clear of the camera→P sight line
+✓ en base @B: bbox inside the ARENA (clearance 34.6 px)
+✓ en base @B: bbox never intersects the rover chassis
+✓ en base @B: bbox clear of the base→P sight line
+✓ en base @B: bbox clear of the camera→P sight line
+✓ en camera @B: bbox inside the ARENA (clearance 18.1 px)
+✓ en camera @B: bbox never intersects the rover chassis
+✓ en camera @B: bbox clear of the base→P sight line
+✓ en camera @B: bbox clear of the camera→P sight line
+✓ en P @B: bbox inside the ARENA (clearance 20.6 px)
+✓ en P @B: bbox never intersects the rover chassis
+✓ en P @B: bbox clear of the base→P sight line
+✓ en P @B: bbox clear of the camera→P sight line
+✓ en s4 rotLabel: bbox inside the ARENA (clearance 32.0 px)
+✓ en s4 rotLabel: bbox never intersects the rover chassis
+✓ en s4 rotLabel: bbox clear of the base→P sight line
+✓ en s4 rotLabel: bbox clear of the camera→P sight line
+✓ en s4 ballStatic: bbox inside the ARENA (clearance 3.8 px)
+✓ en s4 ballStatic: bbox never intersects the rover chassis
+✓ en s4 ballStatic: bbox clear of the base→P sight line
+✓ en s4 ballStatic: bbox clear of the camera→P sight line
+✓ worst lane clearance into the ARENA across both langs and all checked boxes: 2.8 px (≥ 0 = inside)
+✓ every (x, y) m pair in the rb-frames prose/labels is a module-computed value (9 valid pairs): 0 drifters
+✗ F1 s1 (frames step): the two live P readouts + footer authored on the FIRST view (max y 586 ≤ 255, no below-fold Panel=true) — born RED: Panel rows y 492/540, probe vis=false — got false, want true
+✗ F2 s3 (tree step): the chaining equation + three worked rows authored on the FIRST view (max y 602 ≤ 255, no below-fold Panel=true) — born RED: equation y 466/486, rows 508/540/572 — got false, want true
+✗ F3 the fold-step hints are ONE-liners (≤ 52 u, no ': '/' — ' splits) in ar+en — born RED: keys absent — got false, want true
+282 assertions, 3 FAILED

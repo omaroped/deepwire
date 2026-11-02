@@ -979,6 +979,49 @@ for (const rel of proseSrcs) {
 law(`every (x, y) m pair in the rb-frames prose/labels is a module-computed value (${VALID_PAIRS.size} valid pairs): ${drift.length} drifters`,
   drift.length === 0);
 
+
+/* ============================================================
+   F. PHONE FOLD LAW (Director IM 15:22 — the rb-frames born-RED
+   row of the FL17 §5 walk, next-worst concept after rb-ik).
+   MEASURED at 390×844 / 360×844 DPR2 (frame probe, evidence
+   docs/evidence/D/FL17/spec-rb-frames/): the d18 stage frame
+   shows a 240 css window; the 390×680 stage svg renders at
+   ≈0.872 css/u (390) and ≈0.795 css/u (360) → the FIRST VIEW
+   ends at ≈275 u (390) / ≈302 u (360). Born RED (measured on
+   tip 9b7adac+): the s1 two live P readouts sat in the Panel
+   card at y 492/540 (footer 586) and the s3 chaining equation
+   + worked rows at y 466..602 — ALL below the fold at BOTH
+   widths (probe vis=false, both locales). Law: the §5-critical
+   rows must be authored ≤ FOLD_U u and must NOT live in the
+   below-fold Panel card; their short hints must wrap to ONE
+   line in BOTH locales. Shrink-only: the bound never rises.
+   ============================================================ */
+const FOLD_U = 255; /* ≈275 u measured 390 fold − 20 u safety; 360 folds lower */
+const panelsFoldSrc = readFileSync(join(HERE, "../..", "src/components/animations/robotics/rb-frames-mobile-panels.tsx"), "utf8");
+const stepBody = (name) => {
+  const start = panelsFoldSrc.indexOf(`export function ${name}`);
+  const next = panelsFoldSrc.indexOf("export function", start + 10);
+  return panelsFoldSrc.slice(start, next > start ? next : undefined);
+};
+const foldOf = (name, hintKey) => {
+  const b = stepBody(name);
+  const ys = [...b.matchAll(/y=\{(\d+)\}/g)].map((m) => +m[1]);
+  return { panel: b.includes("<Panel"), maxY: ys.length ? Math.max(...ys) : -1, hint: b.includes(hintKey) };
+};
+const foldF1 = foldOf("MStepFrames", "s1HintShort");
+const foldF2 = foldOf("MStepTree", "s3HintShort");
+law(`F1 s1 (frames step): the two live P readouts + footer authored on the FIRST view (max y ${foldF1.maxY} ≤ ${FOLD_U}, no below-fold Panel=${foldF1.panel}, short hint=${foldF1.hint}) — born RED: Panel rows y 492/540, probe vis=false`,
+  !foldF1.panel && foldF1.maxY > 0 && foldF1.maxY <= FOLD_U && foldF1.hint);
+law(`F2 s3 (tree step): the chaining equation + three worked rows authored on the FIRST view (max y ${foldF2.maxY} ≤ ${FOLD_U}, no below-fold Panel=${foldF2.panel}, short hint=${foldF2.hint}) — born RED: equation y 466/486, rows 508/540/572`,
+  !foldF2.panel && foldF2.maxY > 0 && foldF2.maxY <= FOLD_U && foldF2.hint);
+const shortHintOk = (loc) =>
+  ["s1HintShort", "s3HintShort"].every((k) => {
+    const s = RB_FRAMES_SCENE_LABELS[loc][k] ?? "";
+    return s.length > 0 && s.length <= 52 && !/: | — /.test(s);
+  });
+law(`F3 the fold-step hints are ONE-liners (≤ 52 u, no ': '/' — ' splits) in ar+en — born RED: keys absent`,
+  shortHintOk("ar") && shortHintOk("en"));
+
 /* ---------- the verdict ---------- */
 const fails = failures();
 console.log(fails === 0 ? `${total} assertions green` : `${total} assertions, ${fails} FAILED`);

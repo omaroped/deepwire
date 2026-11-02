@@ -1,0 +1,8 @@
+65987d9b3435f56f11102a7e671b5a8b  docs/evidence/D/FL17/spec-rb-frames/rb-frames-s1-ar-360.png
+6d288b93b76db1440124bf780330bd6f  docs/evidence/D/FL17/spec-rb-frames/rb-frames-s1-ar-390.png
+7cbd1cf97f4a086c37c4e82e4a54cd02  docs/evidence/D/FL17/spec-rb-frames/rb-frames-s1-en-360.png
+178a07312286392e7be1ac8fe5285af4  docs/evidence/D/FL17/spec-rb-frames/rb-frames-s1-en-390.png
+85866bcb7e0b171481baf8bf5a95fd60  docs/evidence/D/FL17/spec-rb-frames/rb-frames-s3-ar-360.png
+669bca28ac86934b77ec0112254a4c37  docs/evidence/D/FL17/spec-rb-frames/rb-frames-s3-ar-390.png
+3d8d7cfa0dc26df63182456c1087ae09  docs/evidence/D/FL17/spec-rb-frames/rb-frames-s3-en-360.png
+3a33991c82128303b0cc70088ef0f08b  docs/evidence/D/FL17/spec-rb-frames/rb-frames-s3-en-390.png

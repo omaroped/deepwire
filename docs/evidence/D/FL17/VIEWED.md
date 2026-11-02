@@ -147,3 +147,87 @@ env-skipped, standing precedent). `bunx eslint` crashed in a node dep
 cover the slice. The OOM reaper killed two full shooter runs mid-set (the
 10 frames were completed in chunks — DW_LANGS/DW_STEPS); MD5SUMS + the index
 json were regenerated over the full set for that reason.
+
+---
+
+## rb-frames — the NEXT-WORST (Director IM 15:22), walked 2026-11-02 ~14:2x–15:0xZ, tip 9b7adac+this slice
+
+Why next-worst: rb-kinematics is w5c's line-17 lane and rb-localization's
+remaining rows are w0b's FL27-rb class (both excluded); rb-frames is the
+next §5 concept in DIRECTOR.md order inside my census scope, and its TWO
+§5-critical steps were frozen in exactly the born-RED class the Director
+just paid down for rb-ik: the §5 content lived in the Panel card at
+y 446..636, below the d18 stage frame's first view at phone widths.
+
+**Measured fold (frame probe, screen-space):** the `.dw-stage-frame` shows
+a 240 css window; the 390×680 stage svg renders ≈0.872 css/u at 390 and
+≈0.795 at 360 → the FIRST VIEW ends at ≈275 u (390) / ≈302 u (360). On the
+born-RED build the probe returned vis=false at BOTH widths for:
+- s1 (?step=1, MStepFrames) — the two live P readouts at y 492/540
+  (footer 586): «P في إطار العالم» / «P في إطار الكاميرا» — §5 "a point P
+  expressed in two frames, with both coordinates shown and updating as
+  the robot moves" was NOT on the 390/360 pixels;
+- s3 (?step=3, MStepTree) — the chaining equation y 466/486 + the three
+  worked rows 508/540/572 + the note 602: §5 "Animate transform chaining
+  (T_world_tool = T_world_base · T_base_tool)" was NOT on the pixels.
+
+**Law row born RED (tests/ci/rb-frames.test.mjs group F, run at bun):**
+`282 assertions, 3 FAILED` — F1 (s1 rows authored ≤ 255 u, no below-fold
+Panel — got max y 586, Panel=true), F2 (s3 equation+rows — got max y 602,
+Panel=true), F3 (one-line short hints in ar+en — keys absent). Raw log:
+law-rb-frames-fold-red.txt.
+
+**Fix (rb-ik r2 pattern; MVIEW/MStage/lane geometry untouched — law E's
+390 bbox model stays true):** MStepFrames now renders the two live P rows
+at y 84/112 + footer 138, ABOVE the room's top wall (≈152 u), one-line
+hint; MStepTree renders the equation at 88/112 + the three worked rows at
+140/168/196, one-line hint; the animated tree re-based to ys 244..436 with
+its query pulse + note (the disclosed d18 scroll region — the tree's
+world pill still tops into the first view). New labels s1HintShort/
+s3HintShort (ar+en, rb-frames' own labels file). Law F tightened to pin
+the short-hint references inside the step bodies, then:
+`282 assertions green` (law-rb-frames-fold-green.txt). tsc EXIT 0;
+rb-kit / rb-d13 / rb-loop-shell / rb-ik-plots / rb-ik-loop EXIT 0.
+
+**The pixels (8 PNGs, spec-rb-frames/, 390×844 + 360×844 DPR2, deep-linked
+?step=1|3, terms seeded, MD5SUMS.txt beside them — every frame opened):**
+- rb-frames-s1-ar-390.png — «نقطة واحدة ثابتة وقراءتان حيّتان» one line,
+  then BOTH live rows on the pixels: «● P في إطار العالم (٢٫٩٠، ١٫٣٥) م»
+  (amber) / «● P في إطار الكاميرا (٢٫٠٢، −٠٫١٤) م» (violet, true minus,
+  drawn under the page's RTL order — the same live pair the EN control
+  shows, digits ٢٫٠٢ / −٠٫١٤ zoom-verified on the crop),
+  footer «نقطة واحدة وثلاثة أجوبة — أرقام توضيحية», the room's top wall +
+  P ball + sight line below on the same view. Arabic-Indic with ٫.
+- rb-frames-s1-en-390.png — Western control: "P in world (2.90, 1.35) m" /
+  "P in camera (2.02, −0.14) m" (the camera row recomputes live per
+  stepT — the two captures legitimately differ), footer "one point,
+  three answers (schematic)".
+- rb-frames-s1-{ar,en}-360.png — the SAME live pairs (deterministic
+  seeds; AR digits ٢٫٩٠/١٫٣٥ and ٢٫٠٢/−٠٫١٤ zoom-verified again); 360 folds lower
+  (≈302 u) so the rover + mast + both sight lines join the first view.
+- rb-frames-s3-ar-390.png — «الشجرة تجيب بمضاعفة التحويلات» one line, the
+  equation «T_world_base · / T_base_camera · T_camera_ball = T_world_ball»,
+  the three worked rows «T_world_base (٠٫٨٥، ٠٫٥٠) م / T_base_camera
+  (٠٫١٨، ٠٫١٠) م / T_world_ball (٢٫٩٠، ١٫٣٥) م» (cyan), the «العالم» pill
+  + «R · t» chip peeking at the cut.
+- rb-frames-s3-en-390.png — Western control: T_world_base (2.45, 0.85) m
+  (the drive tween mid-flight at capture = PATH_B — live, TRUE),
+  T_base_camera (0.18, 0.10) m (= T_BASE_CAMERA), T_world_ball (2.90,
+  1.35) m (= P_WORLD, cyan); "world" pill + R·t chip below.
+- rb-frames-s3-{ar,en}-360.png — equation + rows + the FULL world pill +
+  R·t chip on the first view (the tree's head visible, its body in the
+  disclosed scroll region).
+
+**Numbers cross-checked TRUE:** T_world_ball = P_WORLD (2.90, 1.35) ✓;
+T_base_camera = the poses module's (0.18, 0.10) ✓; T_world_base rides the
+authored drive A(0.85, 0.50)→B(2.45, 0.85) ✓ (both endpoints captured
+across the set); P in camera is the live inverse transform each stepT
+tick (law group A unit-tests its behaviour; hand-check ≈(2.0, −0.2..−1.4
+with pan tween) consistent). Units: metres with 2 decimals, ° with true
+U+2212, arDigits on AR — per-locale per R6.
+
+**Verdict:** rb-frames' two born-RED §5 rows → GREEN on the pixels at
+BOTH phone widths; the tree animation below the fold is the disclosed
+d18 scroll pattern (same class the Director accepted for rb-ik r2's
+non-critical steps). Next-worst after this: rb-slam / rb-planning / the
+D13 six (D-queue OPEN), worst-first by the same probe.

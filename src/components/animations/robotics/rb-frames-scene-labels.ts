@@ -18,6 +18,9 @@ export interface RbFramesLabels {
   s3Hint: string;
   s4Hint: string;
   s5Hint: string;
+  /* the fold-step one-liners (fold law F): ≤ 52 u, no ': '/' — ' splits */
+  s1HintShort: string;
+  s3HintShort: string;
   /* step 1 — one ball, the tree's frames (frame names + schematic footer) */
   nWorld: string;
   nBase: string;
@@ -70,6 +73,8 @@ export const RB_FRAMES_SCENE_LABELS: Record<"ar" | "en", RbFramesLabels> = {
     s3Hint: "سؤال «أين الكرة؟» يُجاب بالمشي على الشجرة وجمع التحويلات",
     s4Hint: "أدرنا الكاميرا في مكانها: الكرة لم تتحرك، لكن أرقامها في إطارها قفزت",
     s5Hint: "ذراع تلتقط، مركبة تتفادى، كاميرا ترصد — كلها أسئلة بين أطر",
+    s1HintShort: "نقطة واحدة ثابتة وقراءتان حيّتان",
+    s3HintShort: "الشجرة تجيب بمضاعفة التحويلات",
     nWorld: "العالم",
     nBase: "القاعدة",
     nCamera: "الكاميرا",
@@ -100,8 +105,10 @@ export const RB_FRAMES_SCENE_LABELS: Record<"ar" | "en", RbFramesLabels> = {
     unitM: "m",
     title: "Coordinate Frames",
     s1Hint: "one ball that never moves — its numbers differ in every frame",
+    s1HintShort: "one frozen point, two live readouts",
     s2Hint: "between two frames lives one transform: a translation + a rotation",
     s3Hint: "where is the ball? walk the tree, collecting transforms as you go",
+    s3HintShort: "the tree multiplies the transforms",
     s4Hint: "rotate the camera in place: the ball never moves, its numbers leap",
     s5Hint: "an arm picks, a rover dodges, a camera spots — frames everywhere",
     nWorld: "world",

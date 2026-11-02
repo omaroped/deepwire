@@ -42,6 +42,13 @@ const SHOTS = process.env.HINTPILL_SHOTS || mkdtempSync(join(tmpdir(), "dw-hintp
 mkdirSync(OUT_DIR, { recursive: true });
 mkdirSync(SHOTS, { recursive: true });
 
+/* Consent seeded BEFORE first paint (house pattern, as rb-fsm-phone-fit and
+   the ray-labels law ship it): the pre-paint bootstrapScript reads the same
+   deepwire-terms-v1 key and sets html[data-terms-accepted] before the first
+   frame, so the terms bar never paints on the law's frames. */
+const TERMS = { version: "beta-1", hash: "p1aceh0lder-d0tn0t-5h1p-bef0re-c0unse1", acceptedAt: "2026-10-30T00:00:00.000Z" };
+const SEED = `try { localStorage.setItem("deepwire-terms-v1", ${JSON.stringify(JSON.stringify(TERMS))}); } catch {}`;
+
 const PAGES = [
   {
     lang: "ar",
@@ -51,7 +58,7 @@ const PAGES = [
       2: "الحدّ الأمامي يغمر الشبكة: f = g + h يختار",
       3: "البنفسجي هو جواب A*: أقل عدد خطوات يصل الهدف",
       4: "الروبوت يجري على مسار A* خطوة خطوة",
-      5: "الخط المستقيم يصطدم بالجدار — و A* التفّ حوله",
+      5: "الخط المستقيم يصطدم بالجدار — وA* التفّ حوله",
     },
   },
   {
@@ -190,6 +197,7 @@ let selftest = null;
 if (serverUp.up && browser) {
   for (const cfgBase of PAGES) {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce", deviceScaleFactor: 1 });
+    await ctx.addInitScript(SEED);
     const page = await ctx.newPage();
     for (const n of STEPS) {
       const cfg = { lang: cfgBase.lang, pill: cfgBase.pill, hint: cfgBase.hints[n] };

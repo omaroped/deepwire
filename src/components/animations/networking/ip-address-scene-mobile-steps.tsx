@@ -178,8 +178,9 @@ export function MStepBinary({ labels: L }: { labels: SceneLabels }) {
             </motion.g>
           );
         })}
-        {/* the lit weights sum to the octet value */}
-        <text x={480} y={452} className="svg-lbl" fontSize={44} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+        {/* the lit weights sum to the octet value — data-dw-ip-sum is a
+            measurement marker only (the FL63-IP sum-fit law), no behaviour */}
+        <text data-dw-ip-sum x={480} y={452} className="svg-lbl" fontSize={44} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
           8 + 2 = 10
         </text>
       </MStage>

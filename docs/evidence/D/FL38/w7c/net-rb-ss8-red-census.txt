@@ -1,0 +1,61 @@
+net-rb-ss8-source — BORN RED census (w7c, Director ORDERS 01:18)
+tree: dev tip eb17578 (eb17578 lineage); UTC 2026-11-03T01:13:09Z; command: bun tests/ci/net-rb-ss8-source.test.mjs; exit code 1 (RED as designed)
+selftest 11/11 fire-proof PASS; 30 concepts (15 networking + 15 robotics), 151 AR+EN step-pairs read from src/content source; 14 rows, EVERY row = P2 'see' (على المسرح / on stage)
+--- full output ---
+✓ selftest: complete AR+EN narration stays clean
+✓ selftest: AR why fires
+✓ selftest: AR see fires
+✓ selftest: AR number fires
+✓ selftest: AR number-no-digit fires
+✓ selftest: AR mistake fires
+✓ selftest: EN why fires
+✓ selftest: EN see fires
+✓ selftest: EN number fires
+✓ selftest: EN number-no-digit fires
+✓ selftest: EN mistake fires
+✓ networking/dhcp: AR and EN step counts match
+✓ networking/dns: AR and EN step counts match
+✓ networking/firewall: AR and EN step counts match
+✓ networking/http-https: AR and EN step counts match
+✓ networking/ip-address: AR and EN step counts match
+✓ networking/mac-address: AR and EN step counts match
+✓ networking/nat: AR and EN step counts match
+✓ networking/osi: AR and EN step counts match
+✓ networking/packets: AR and EN step counts match
+✓ networking/ports: AR and EN step counts match
+✓ networking/router-switch: AR and EN step counts match
+✓ networking/subnetting: AR and EN step counts match
+✓ networking/tcp-udp: AR and EN step counts match
+✓ networking/tls: AR and EN step counts match
+✓ networking/vpn: AR and EN step counts match
+✓ robotics/rb-actuators: AR and EN step counts match
+✓ robotics/rb-ai: AR and EN step counts match
+✓ robotics/rb-frames: AR and EN step counts match
+✓ robotics/rb-fsm: AR and EN step counts match
+✓ robotics/rb-ik: AR and EN step counts match
+✓ robotics/rb-kinematics: AR and EN step counts match
+✓ robotics/rb-localization: AR and EN step counts match
+✓ robotics/rb-pid: AR and EN step counts match
+✓ robotics/rb-planning: AR and EN step counts match
+✓ robotics/rb-ros: AR and EN step counts match
+✓ robotics/rb-safety: AR and EN step counts match
+✓ robotics/rb-see-think-act: AR and EN step counts match
+✓ robotics/rb-sensors: AR and EN step counts match
+✓ robotics/rb-slam: AR and EN step counts match
+✓ robotics/rb-vision: AR and EN step counts match
+✓ net-rb-ss8-source: net+rb concepts enumerated (fail-closed floor)
+net-rb-ss8-source (FINISH-LINE §3 line 38 — the §8 text FROM SOURCE, networking + robotics): 14 FAILURES — missing §8 parts per track×concept×locale×step:
+  ✗ networking/dns AR: s5:see
+  ✗ networking/dns EN: s5:see
+  ✗ networking/ip-address AR: s4:see, s5:see
+  ✗ networking/ip-address EN: s4:see, s5:see
+  ✗ networking/router-switch AR: s5:see
+  ✗ networking/router-switch EN: s5:see
+  ✗ networking/subnetting AR: s3:see
+  ✗ networking/subnetting EN: s3:see
+  ✗ networking/tcp-udp AR: s3:see
+  ✗ networking/tcp-udp EN: s1:see, s3:see
+  ✗ networking/vpn AR: s4:see
+  ✗ networking/vpn EN: s4:see
+  ✗ robotics/rb-kinematics AR: s1:see, s2:see, s3:see, s4:see, s5:see
+  ✗ robotics/rb-kinematics EN: s1:see, s2:see, s3:see, s4:see, s5:see, s6:see

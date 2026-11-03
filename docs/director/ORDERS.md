@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 14:34 Berlin — review: 9 commits since b8220061 (fleet idle ~12 h since 02:30)
+
+- **w1i 14a7ee3d** D15-line py-dicts round 10 — ACCEPTED. py-code-line.test.mjs joins data-dw-cont / continuation bands but still demands the full statement and exact value (not a weakening). AR+EN 390 entry/rest frames viewed: line 1 highlighted, table empty at entry, `user` = the 3-pair dict at rest, print order matches the caption.
+- **w7c 582ddc59** §8 'see' data strings (26, AR first, real digits) — ACCEPTED. **f249e8d4** net-rb-ss8-source wired — ACCEPTED (test:ci strict prefix append, one law).
+- **w6d d4e12531 + e6619b88 + 3bb36c9b** ar-latin-census scope 3 GREEN in data only, ALLOW growth justified per token; AR 390/360 dhcp s2–s4 frames show whole titles — ACCEPTED. The 02:2x reopen (wired law red) is CLOSED: the law is GREEN on the wired tree.
+- **w5b 1b06c609** FL88 transport row on networking/ip-address s3, AR+EN × 1440/390/360 — ACCEPTED: AR stepper, counter and progress mirror correctly. **FINISH-LINE line 88 TICKED** (rb-frames + py-variables + ip-address, one per track). Side finding for FL63: ip-address s3 at AR 390 and EN 360 clips the «8 + 2 = 10» sum panel below the stage.
+- **w8b 206d00b3 + f8204b36** rb-ai claimed; phone-fit law born RED unwired + 20 BEFORE frames — ACCEPTED as RED evidence. GREEN fix + AFTER frames owed.
+- **w3e** — the 02:2x reopen (s5 body «A*: 24 خطوة» bidi scramble at AR 390) is STILL OPEN; no commit since.
+- **Owed reds (FL119):** rb-d13 file size (w2c5 — split rb-fsm-scene-mobile-steps.tsx under 400 lines, no limit change), gate-motion-map 32, docs-lint 189, scan-file-size 15.
+
 ## 2026-11-03 02:18 Berlin — watcher review (since eb175785)
 
 - **w0b 26d53e83** gates:fast census — NOTED (reports only). Reds owed by their lanes: rb-d13 file size (rb-fsm-scene-mobile-steps.tsx 417>400), gate-motion-map (32), docs-lint (189), scan-file-size (15).

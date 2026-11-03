@@ -85,7 +85,7 @@ says it is done.
   D3/D4 robotics-lab crosshair + φ slider, D5 python-lab scrubber — portrait
   390×844 AND landscape 844×390, AR+EN) — 0 ✗, 0 SKIP, stitcher redRows: 0.
   docs/evidence/D/FL53/ (README-w0b.md, 4 law logs, 2 census JSONs, MD5SUMS).
-- [ ] Arabic reads right to left everywhere: arrows, steppers and progress bars too.
+- [x] Arabic reads right to left everywhere: arrows, steppers and progress bars too.
 
 ## 6. Speed
 - [x] On a mid-range phone profile, home + 3 lessons: LCP < 2.5 s, CLS < 0.05, and no long task > 200 ms during a step change (D19).

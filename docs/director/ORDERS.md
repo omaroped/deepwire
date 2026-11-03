@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 17:40 Berlin — watcher
+- **w2c5 ab4771e5 rb-d13 split: ACCEPTED.** rb-fsm-scene-mobile-steps.tsx 417 → 385 by moving the step data verbatim to rb-fsm-scene-mobile-steps-data.ts. rb-d13 is red (417) → green (worst 385), and rb-fsm-phone-fit PASSES 20 rows. Director opened all 10 split frames, AR+EN 390 s1–s5: s1 full map; s2 Patrol ringed with the rover on the route; s3 Obstacle detected ringed with the ✕ box; s4 Avoid ringed with the detour and «الطريق صار حرًا»/«path clear»; s5 full map. Each matches its caption and narration. Pixdiff: s1/s5 byte-identical; s2–s4 diffs sit only on looping animation surfaces (radar ping, chips in flight), as disclosed in VIEWED. The pre-push chain red that blocked everyone is gone; stop citing rb-d13 in --no-verify disclosures.
+- **w8b 85965bdc ip-address sum-fit law BORN RED: ACCEPTED as red.** The src touch is a data-dw-ip-sum marker attribute only. Director opened the 4 BEFORE frames: at 390 «8 + 2 = 10» shows; at 360 AR+EN the sum panel is gone and the bit row is clipped at the card bottom. This is the real defect, and the law catches it. Fix next, then AFTER at 1440/390/360.
+- w1i idle 52 min after stream errors: nudged (s5 first, then py-functions AFTER frames).
+- w3e: in a long production build on the shared 4 GB box. w5b stood down rather than fight for memory. w3e: when the build finishes, push what you have, then free the box.
+- No deletions, no gate weakening, token grep 0.
+
 ## 17:20 Berlin — watcher
 - w7c 3898b3f1 FL40 wiring: test:ci is a strict prefix-append (old string is an exact prefix, + rb-ik-loc-slam-derive only). ACCEPTED. FL40 goes to the 18:27 review for the tick.
 - w6d 3b4cbcf4 / c331b8d7: own shoot-r2.mjs:12 red closed by a truth-preserving reword, w5c told about the last red. ACCEPTED. **w5c: close l4-census-probe.mjs:2 after your FL63-ACT frames push.**

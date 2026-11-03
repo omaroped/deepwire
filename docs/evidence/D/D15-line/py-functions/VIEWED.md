@@ -143,3 +143,40 @@ across runs; the re-shoot (this tree, 4fd472f2) is the committed evidence set.
   commit and the 360 re-shoot re-adds them (merge-protected); rects.json
   (the 1440 vars rects, 20 rows — s1/s5 vars:null n/a) rides here one
   commit late, disclosed.
+
+## 360 ×740 (the narrower phone, focused mode, AR+EN × s1..s5, entry + rest)
+
+- 20 frames opened and read literally (2 crops opened at 4×: s2-ar vars,
+  s4-en vars — crisp; the rest verified via the full frames). This is the
+  390 composition at the narrower card (the accepted py-sets 360 idiom):
+  same focus protocol asserted, same shooter framing law, the vars cell
+  rects shrink to 312 wide (s2 312x54, s3 312x35→54, s4 312x92) and every
+  glyph stays legible at 4×. The ‹ › arrow gutters stay clear on all 20
+  frames (the fix holds at 360 — s3's machine and s4's scope boxes keep
+  their insets).
+- s1: the bar on `def greet(name):`, the machine + the `name` pill between
+  the gutters, «غرفة علم تُشَغَّل»/"defined, not executed" MCard, NO vars
+  lane — n/a (s1-ar/en entry+rest, 4 frames).
+- s2: `greet("سارة")` island; the variables table (312x54) row
+  `name | "سارة"` whole at 4×; the green arrow into the funnel; the purple
+  local-frame box; MCard. Oracle `[["name","سارة"]]` (s2-ar/en entry+rest,
+  4 frames).
+- s3: the 2-row panel (bar on `return greeting`; `print("إن يعدل")` lit →
+  dimmed at rest); the variables box GROWS 312x35 title-only → 312x54 with
+  `result | 'أهلًا سارة'`; the ribbon docked at the call card + ✓ +
+  النتيجة/the result caption; MCard. Oracle `[["result","أهلًا سارة"]]`
+  (s3-ar/en entry+rest, 4 frames).
+- s4: both bands (def idle, tea(2) barred); the variables table (312x92)
+  `count 2 / cups 3 / total 5` bar-on-total; the inset scope boxes with the
+  count=2-✗ / cups=3-✓ / total-dimmed drawn rows straddling as designed,
+  borders behind chips, legible; «فراغ بلا وسيطة»/"a gap with no argument";
+  MCard قيمة افتراضية / default value (the entry wall-clock artifact as
+  disclosed — entry shows the grown table) (s4-ar/en entry+rest, 4 frames).
+- s5: the 4-row panel bar on the docstring row + the help() lens on that
+  row; help(greet) card + ✓; «نسى التوثيق»/"docstring"; MCard; NO vars
+  lane — n/a (s5-ar/en entry+rest, 4 frames).
+- FINAL STATE: after/MD5SUMS.txt 60 rows (all three widths),
+  crops/MD5SUMS.txt 66 rows (64 crops + rects.json + rects-390.json — the
+  360 rows re-merged into rects-390.json by the merge-protected shooter),
+  md5sum -c clean both; the oracle states above are exactly what
+  PY_CODE_LINE_ONLY=py-functions verified green (28147585).

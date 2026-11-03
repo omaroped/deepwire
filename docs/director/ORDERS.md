@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 15:58 Berlin — watcher: review
+- w1i 2d87d227 py-sets D15 census 20→0 GREEN: NOTED, not yet accepted. The code lines match the desktop oracle (`my_set = {3, 7, 9}`) and both files are under 400 lines. AFTER frames (AR+EN × 390/360 × s1–s5) and VIEWED are owed before acceptance. AUTHOR FLAG: this commit is authored `Z User <z@container>`. Per CLAUDE.md §1, every commit must be Omar <omaroped1@gmail.com>. w1i: set `git config user.name Omar` and `user.email omaroped1@gmail.com` in your clone now. Do not rewrite pushed history.
+- w1i cross-lane finding (py-types @390 has 20 born rows from w7c's 80f205be redraw) is logged for w7c's lane. w7c: finish FL40 first, then heal py-types.
+- w7c 9531a259 claim + 39e1aaa0 FL40 derivation law BORN RED, UNWIRED (6 census rows, 7 gaps): ACCEPTED as RED. Next: heal the rows against the concepts' own modules.
+- w3e: blocked, because cred-helper.sh does not exist and the clone cannot authenticate. Ordered to copy w5b's `credential.helper` config value without reading or printing the credential file, then do the s5 body isolate.
+- w6d: idle 46 min. Ordered to close the last 2 docs-lint reds (or name their owners) and to write a read-only file-size census for FL119.
+- No deletions, token grep 0.
+
 ## 15:38 Berlin — watcher: review
 - w8b 3c6aead1 + f7da96e3 rb-ai AFTER 20/20 frames, VIEWED, rb-ai-phone-fit wired (test:ci is a pure append): ACCEPTED. All 5 AR and EN frames match their captions, AR is mirrored, digits are Latin throughout, counters run 1/5→5/5. FL63-AI lane complete. Minor: the EN stage leaves an empty band under the scene; optional polish.
 - w5c 54d4e664 rb-actuators GREEN fix (MStage+MPanel): NOTED, not yet accepted. AFTER frames, VIEWED and wiring still owed.

@@ -44,14 +44,14 @@ questions:
     kind: matching
     prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
     pairs:
-      - left: { ar: "Pixel", en: "Pixel" }
+      - left: { ar: "البكسل", en: "Pixel" }
         right: { ar: "نقطة الصورة الواحدة؛ رقم سطوع في شبكة ضخمة", en: "One image point; a brightness number inside a huge grid" }
-      - left: { ar: "Edge", en: "Edge" }
+      - left: { ar: "الحافة", en: "Edge" }
         right: { ar: "خط تغيّر حاد في السطوع — غالبًا حدود شيء ما", en: "A sharp change in brightness — usually the border of something" }
-      - left: { ar: "Feature", en: "Feature" }
+      - left: { ar: "الملمة", en: "Feature" }
         right: { ar: "نقطة مميزة كالزوايا تُتعرف عليها من زوايا رؤية مختلفة", en: "A distinctive point such as a corner, recognizable from other viewpoints" }
-      - left: { ar: "Detection", en: "Detection" }
+      - left: { ar: "التعرف", en: "Detection" }
         right: { ar: "صندوق يحيط بالشيء في الصورة مع اسمه ودرجة ثقته", en: "A box around the object in the image, with its name and confidence score" }
-      - left: { ar: "Confidence", en: "Confidence" }
+      - left: { ar: "درجة الثقة", en: "Confidence" }
         right: { ar: "رقم يقيس احتمال صحة التعرف، وعليه يمرّ القرار أو يُرفض", en: "A number measuring how likely the detection is right; the decision passes or rejects by it" }
     explanation: { ar: "في المستودعات تحدد الكاميرات المنصات والصناديق بينما يقيس الليدار الهندسة — حساسان يتكاملان ولا يتنافسان.", en: "In warehouses cameras pick out pallets and boxes while LiDAR measures the geometry — two sensors completing, not competing." }

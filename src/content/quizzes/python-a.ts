@@ -418,7 +418,7 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
           { term: "if", def: "الفحص الأول في السلسلة" },
           { term: "elif", def: "فحص إضافي يُقرأ إن فشل ما قبله" },
           { term: "else", def: "البديل حين تفشل الفحوص كلها" },
-          { term: "Indentation", def: "ما يحدد حدود كل كتلة — قانون نحوي" },
+          { term: "المسافة البادئة", def: "ما يحدد حدود كل كتلة — قانون نحوي" },
         ],
         en: [
           { term: "if", def: "The chain's first check" },
@@ -614,7 +614,7 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
         en: "In def greet(name): — what is name?",
       },
       options: {
-        ar: ["معامل (Parameter) في التعريف", "وسيطة (Argument) مُمرَّرة", "متغير شامل (Global)", "قيمة إرجاع"],
+        ar: ["معامل في التعريف", "وسيطة مُمرَّرة", "متغير شامل", "قيمة إرجاع"],
         en: ["A parameter in the definition", "A passed argument", "A global variable", "A return value"],
       },
       wrongWhy: {
@@ -744,9 +744,9 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
       pairs: {
         ar: [
           { term: "def", def: "يفتتح تعريف الدالة" },
-          { term: "Parameter", def: "اسم المدخل في سطر التعريف" },
-          { term: "Argument", def: "القيمة الفعلية عند الاستدعاء" },
-          { term: "Docstring", def: "أول نص في الجسم يوثّق الدالة وتقرؤه help()" },
+          { term: "المعامل", def: "اسم المدخل في سطر التعريف" },
+          { term: "الوسيطة", def: "القيمة الفعلية عند الاستدعاء" },
+          { term: "سلسلة التوثيق", def: "أول نص في الجسم يوثّق الدالة وتقرؤه help()" },
         ],
         en: [
           { term: "def", def: "Opens the function definition" },
@@ -756,7 +756,7 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
         ],
       },
       explanation: {
-        ar: "أركان الدالة: def يبني، والمعامل يستقبل، والوسيطة تُرسل، و docstring يوثّق — و return يبقى صاحب الكلمة الأخيرة.",
+        ar: "أركان الدالة: def يبني، والمعامل يستقبل، والوسيطة تُرسل، وسلسلة التوثيق توثّق — و return يبقى صاحب الكلمة الأخيرة.",
         en: "The function's pillars: def builds, the parameter receives, the argument is sent, and the docstring documents — while return keeps the final word.",
       },
     },
@@ -983,7 +983,7 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       correctIndex: 0,
       explanation: {
-        ar: "المفتاح يجب أن يكون قابلًا للتجزئة: الصف (Tuple) ثابت فيصلح، أما القائمة والمجموعة والقاموس فقابلة للتغيير وتُرفض.",
+        ar: "المفتاح يجب أن يكون قابلًا للتجزئة: الصف ثابت فيصلح، أما القائمة والمجموعة والقاموس فقابلة للتغيير وتُرفض.",
         en: "A key must be hashable: the tuple is immutable so it qualifies, while lists, sets and dicts are mutable and get rejected.",
       },
     },
@@ -1056,8 +1056,8 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       pairs: {
         ar: [
-          { term: "المفتاح (Key)", def: "التسمية الفريدة التي تقود إلى قيمة" },
-          { term: "قابل للتجزئة (Hashable)", def: "شرط المفتاح: مستقر يمكن حساب تجزئته" },
+          { term: "المفتاح", def: "التسمية الفريدة التي تقود إلى قيمة" },
+          { term: "قابل للتجزئة", def: "شرط المفتاح: مستقر يمكن حساب تجزئته" },
           { term: "get()", def: "جلب بقيمة افتراضية بدل الخطأ" },
           { term: "items()", def: "أزواج المفتاح والقيمة بترتيب الإدراج" },
         ],

@@ -63,8 +63,8 @@ export const ROBOTICS_A_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       options: {
         ar: [
-          "حلقة مفتوحة (Open-Loop)",
-          "حلقة مغلقة (Closed-Loop)",
+          "حلقة مفتوحة",
+          "حلقة مغلقة",
           "حلقة احتمالية",
           "حلقة كمومية",
         ],
@@ -176,11 +176,11 @@ export const ROBOTICS_A_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       pairs: {
         ar: [
-          { term: "Sensor", def: "عضو الإحساس: كاميرا أو ليدار أو مقياس دوران" },
-          { term: "Actuator", def: "عضو الحركة: محرك ينفّذ قرار الحاسوب" },
-          { term: "Feedback", def: "قياس نتيجة الفعل وإعادتها لتصحيح الخطوة التالية" },
-          { term: "Control Frequency", def: "عدد دورات الحلقة المكتملة في الثانية" },
-          { term: "Closed-Loop", def: "منظومة تصحّح نفسها بالتغذية الراجعة" },
+          { term: "الحسّاس", def: "عضو الإحساس: كاميرا أو ليدار أو مقياس دوران" },
+          { term: "المشغِّل", def: "عضو الحركة: محرك ينفّذ قرار الحاسوب" },
+          { term: "التغذية الراجعة", def: "قياس نتيجة الفعل وإعادتها لتصحيح الخطوة التالية" },
+          { term: "تردد التحكم", def: "عدد دورات الحلقة المكتملة في الثانية" },
+          { term: "الحلقة المغلقة", def: "منظومة تصحّح نفسها بالتغذية الراجعة" },
         ],
         en: [
           { term: "Sensor", def: "The organ of sensing: camera, lidar or wheel encoder" },

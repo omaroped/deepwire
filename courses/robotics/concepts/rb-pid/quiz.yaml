@@ -43,15 +43,15 @@ questions:
     kind: matching
     prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
     pairs:
-      - left: { ar: "Setpoint", en: "Setpoint" }
+      - left: { ar: "القيمة المطلوبة", en: "Setpoint" }
         right: { ar: "الهدف الذي يريد النظام الوصول إليه والبقاء عنده", en: "The target value the system should reach and hold" }
-      - left: { ar: "Error", en: "Error" }
+      - left: { ar: "الخطأ", en: "Error" }
         right: { ar: "الفريق اللحظي بين القيمة المطلوبة والقيمة المقيسة", en: "The instantaneous gap between setpoint and measurement" }
-      - left: { ar: "Overshoot", en: "Overshoot" }
+      - left: { ar: "التجاوز", en: "Overshoot" }
         right: { ar: "أن يعتدي النظام الهدف ثم يعود إليه — بصمة P قوي أو D ضعيف", en: "Passing the target then swinging back — a strong-P or weak-D signature" }
-      - left: { ar: "Steady-state error", en: "Steady-state error" }
+      - left: { ar: "خطأ الحالة المستقرة", en: "Steady-state error" }
         right: { ar: "فرق صغير يبقى للأبد ما لم يمحوه حد التكامل I", en: "A small residual gap that lasts forever unless the I term wipes it" }
-      - left: { ar: "Tuning", en: "Tuning" }
+      - left: { ar: "الضبط", en: "Tuning" }
         right: { ar: "اختيار معاملات P وI وD لكل روبوت حسب كتلته ومحركاته", en: "Choosing P, I and D gains for each robot's mass and motors" }
     explanation: { ar: "ثلاثة مصححات في وقت واحد: P يدفع بقوة الخطأ الحالي، وI يراكم ماضي الأخطاء الصغيرة، وD يتوقع مصير الخطأ ويكبح مبكرًا.", en: "Three correctors at once: P pushes by the current error, I accumulates the past of small errors, D predicts where the error is heading and brakes early." }
   - id: rb-pid-q6

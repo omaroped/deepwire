@@ -44,15 +44,15 @@ questions:
     kind: matching
     prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
     pairs:
-      - left: { ar: "Degree of freedom", en: "Degree of freedom" }
+      - left: { ar: "درجة الحرية", en: "Degree of freedom" }
         right: { ar: "حركة مستقلة واحدة؛ عدد المفاصل المستقلة = عدد الدرجات", en: "One independent motion; the count of independent joints equals the count of degrees" }
-      - left: { ar: "Joint", en: "Joint" }
+      - left: { ar: "المفصل", en: "Joint" }
         right: { ar: "نقطة الدوران بين وصلتين — هنا تولد الحركة", en: "The pivot between two links — where motion is born" }
-      - left: { ar: "Link", en: "Link" }
+      - left: { ar: "الوصلة", en: "Link" }
         right: { ar: "العمود الصلب بين مفصلين؛ يطول فاتسع النطاق ولا يضيف حركة", en: "The stiff rod between two joints; longer means a wider workspace, never more motion" }
-      - left: { ar: "Forward kinematics", en: "Forward kinematics" }
+      - left: { ar: "الحركة الأمامية", en: "Forward kinematics" }
         right: { ar: "من زوايا المفاصل إلى موضع الطرف: إدخال مضمون وجواب وحيد", en: "From joint angles to tip position: a guaranteed input, a single answer" }
-      - left: { ar: "Workspace", en: "Workspace" }
+      - left: { ar: "نطاق الوصول", en: "Workspace" }
         right: { ar: "كل النقاط التي يبلغها الطرف بكل تركيبات الزوايا — وما وراءها مستحيل", en: "Every point the tip can reach across all angle combinations — beyond it, impossible" }
     explanation: { ar: "أغمضوا أعينكم وحرّكوا ذراعكم: أعصابكم ترسل الزوايا ودماغكم يحسب الموضع — الحركة الأمامية تعمل داخل كل واحد منكم بلا ورقة وقلم.", en: "Close your eyes and move your arm: nerves send the angles and the brain computes the position — forward kinematics runs inside you with no pen and paper." }
   - id: rb-kinematics-q6

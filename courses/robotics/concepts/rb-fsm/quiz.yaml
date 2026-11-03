@@ -44,14 +44,14 @@ questions:
     kind: matching
     prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
     pairs:
-      - left: { ar: "State", en: "State" }
+      - left: { ar: "الحالة", en: "State" }
         right: { ar: "وضع واحد مسمّى يعيشه الروبوت الآن، له سلوكه وخروجه المسموح", en: "One named mode the robot occupies now, with its own behavior and permitted exits" }
-      - left: { ar: "Event", en: "Event" }
+      - left: { ar: "الحدث", en: "Event" }
         right: { ar: "ما يقلب الحالة: قراءة حساس، أو مؤقّت انتهى، أو أمر خارجي", en: "What flips the state: a sensor reading, an expired timer, or an external command" }
-      - left: { ar: "Transition", en: "Transition" }
+      - left: { ar: "الانتقال", en: "Transition" }
         right: { ar: "القفزة من حالة إلى أخرى عند وقوع حدث — السهم المسموح", en: "The jump from one state to another when an event fires — the permitted arrow" }
       - left: { ar: "FSM", en: "FSM" }
         right: { ar: "الخريطة الكاملة: حالات محدودة وانتقالات معروفة، وواحدة نشطة في كل لحظة", en: "The complete map: finitely many states with known transitions, exactly one active at any moment" }
-      - left: { ar: "Determinism", en: "Determinism" }
+      - left: { ar: "الحتمية", en: "Determinism" }
         right: { ar: "من الحالة نفسها والحدث نفسه ينتج الانتقال نفسه دائمًا", en: "The same state plus the same event always yields the same transition" }
     explanation: { ar: "أول معمارية سلوك حقيقية — بروكس المتطفلة — بُنيت من شبكات آلات حالة صغيرة، والصناعة اليوم تتجه إلى أشجار السلوك الأكثر تفاعلية ونمطية.", en: "The first real behavior architecture — Brooks' subsumption — was built from networks of small state machines, and today's industry leans toward more reactive, modular behavior trees." }

@@ -8,7 +8,7 @@ concept: nat
 questions:
   - id: nat-q1
     kind: mcq
-    prompt: { ar: "أي العناوين الآتية عنوان خاص (Private) لا يُوجَّه عبر الإنترنت؟", en: "Which of these is a Private address never routed across the internet?" }
+    prompt: { ar: "أي العناوين الآتية عنوان خاص لا يُوجَّه عبر الإنترنت؟", en: "Which of these is a Private address never routed across the internet?" }
     options:
       - { ar: "172.16.4.9", en: "172.16.4.9" }
       - { ar: "8.8.8.8", en: "8.8.8.8", why: { ar: "8.8.8.8 عنوان DNS عام قابل للتوجيه عبر الإنترنت.", en: "8.8.8.8 is a public DNS address routable across the internet." } }
@@ -58,15 +58,15 @@ questions:
     kind: matching
     prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
     pairs:
-      - left: { ar: "Private IP", en: "Private IP" }
+      - left: { ar: "العنوان الخاص", en: "Private IP" }
         right: { ar: "عنوان داخلي من مدى RFC 1918 لا يراه الإنترنت", en: "An internal RFC 1918 address the internet never sees" }
-      - left: { ar: "Public IP", en: "Public IP" }
+      - left: { ar: "العنوان العام", en: "Public IP" }
         right: { ar: "عنوان فريد عالميًا يراه العالم الخارجي", en: "A globally unique address the outside world sees" }
       - left: { ar: "PAT", en: "PAT" }
         right: { ar: "تمييز الأجهزة المتشاركة بالعنوان نفسه بأرقام منافذ مختلفة", en: "Telling devices sharing one address apart by different port numbers" }
-      - left: { ar: "Translation Table", en: "Translation Table" }
+      - left: { ar: "جدول الترجمة", en: "Translation Table" }
         right: { ar: "سجل البوابة الذي يقابل كل منفذ خارجي بجهاز داخلي", en: "The gateway's ledger pairing every external port with an internal device" }
-      - left: { ar: "Port Forwarding", en: "Port Forwarding" }
+      - left: { ar: "التمرير الثابت", en: "Port Forwarding" }
         right: { ar: "قاعدة استقبال توجِّه حزمًا واردة إلى جهاز محدد", en: "A reception rule steering inbound packets to a chosen device" }
     explanation:
       ar: "مصطلحات NAT تصف الأدوار: هويّتان للعنوان (خاص وعام)، وتقنية المشاركة PAT بمنفذ فريد لكل محادثة، وجدول الترجمة الذي يقودها، وباب استقبال اختياري (التمرير الثابت)."

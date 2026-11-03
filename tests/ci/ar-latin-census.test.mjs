@@ -108,7 +108,71 @@ const ALLOW = new Set(["MAC","x","IP","A","TCP","UDP","a","Python","True","ROS",
      LRI…PDI wrap) tokenizes verbatim as "A*" (isolate content = the
      whole token), while the bare "A" was already pinned — the star is
      the algorithm's own; class: untranslatable algorithm name. */
-  "O(1)","O(n)","__main__","DNS: 8.8.8.8 · 1.1.1.1","1 · DENY port 23","2 · ALLOW port 443","User-Agent: Firefox","Accept-Language: ar","/articles/7","2xx","3xx","4xx","5xx","1-RTT","N","S","R","m","sin","v","A*"]);
+  "O(1)","O(n)","__main__","DNS: 8.8.8.8 · 1.1.1.1","1 · DENY port 23","2 · ALLOW port 443","User-Agent: Firefox","Accept-Language: ar","/articles/7","2xx","3xx","4xx","5xx","1-RTT","N","S","R","m","sin","v","A*",
+  /* TITLE+QUIZ GROWTH (ORDERS 00:20 — one justification line per token):
+     UNITS: "ms"/"rad/s" — SI time / angular-rate units in the servo-PWM
+     prose (Hz/kHz class); the µs forms ride the pinned "s" run.
+     PROTOCOL LITERALS: "src"/"dst" — verbatim NAT translation-table header
+     fields; "SYN"/"SYN-ACK" — TCP handshake message names (ACK class);
+     "DORA" — the DHCP four-message dance's own name (narrations spell
+     DISCOVER/OFFER/REQUEST/ACK); "com" — the .com TLD (the tokenizer's
+     edge-dot trim yields it from ".com"; example.com pinned);
+     "weather" — the /weather target of the demo request GET /weather
+     (GET /report family); "x.x" — the masked-range shorthand
+     192.168.x.x / 169.254.x.x (192.168.x.x / 10.x.x.x pinned).
+     STANDARDS/ACRONYMS (the Arabic gloss carries the prose): "RFC" — bare
+     standards references RFC 1918/8446 (RFC 8446/4632/9110/8259 pinned);
+     "RTT" — round-trip time (1-RTT pinned; 0-RTT context); "IPv6" —
+     address version (IPv4 pinned); "VLSM" — variable-length subnet masks
+     (gloss الأقنعة متغيرة الطول); "APIPA" — link-local self-address
+     acronym (prose keeps العنوان الذاتي APIPA); "FK"/"IK" — forward/
+     inverse kinematics problem acronyms used by the rb-ik plot labels;
+     "OOP" — paradigm acronym closing the py-oop summary.
+     PROPER NOUN: "Cloudflare" — the public resolver named in the nat
+     option why (Google family).
+     PYTHON CODE — verbatim; the quiz text is NOT bidi-isolated so these
+     tokenize in bare trimmed form (the isolated-span forms are the
+     already-pinned entries): "super" (builtin; super().__init__(name)
+     pinned) — rides the py-oop s5 title «super() ينادي الأب» too;
+     "from"/"as" (statement keywords; bare-keyword class if/else/def
+     pinned) — «from ... import ... as» rides the py-modules s3 title
+     verbatim; "range"/"range(3"/"range(4" (the builtin factory;
+     range(5) pinned; un-isolated text trims the closing paren);
+     "len"/"len(nums)"; "nums"/"nums[0]"/"nums[-1]"/"nums[1:3]" (the
+     teaching list; t[0]/t[-1] family); "insert"/"insert(0";
+     "fruits"/"fruits.append"/"fruits.insert(0" (the teaching list
+     identifier + its method calls; append()/fruits[0] pinned); "items"
+     (dict method; user.items() pinned); "split" (str method);
+     "read"/"readline" (file methods, trimmed of ()); "move"/"r1.move"
+     (the teaching method call, trimmed; move() pinned);
+     "self.name"/"self.battery" (attribute assignments); "user.get"
+     (safe-get call; user.get("الهاتف", "—") pinned); "email" (the demo
+     dict's key literal); "abc" (int("abc") invalid literal);
+     "str(2"/"sqrt(2" (call literals, trimmed); "greet(name"
+     (def greet(name): trimmed); "tea"/"tea(cups"/"tea(5" (the
+     default-arguments teaching function; tea(2)/tea(2, 5) pinned);
+     "True3" (the py-types truthiness distractor literal); "N/A" (the
+     dict.get default demo value); "rw" (file-mode literal);
+     "utf-8" (canonical lowercase encoding name; UTF-8/cp1252 pinned);
+     "encoding" (the open() kwarg name); "requirements.txt" (pip
+     manifest); "calc"/"calc.py"/"report.py" (module-split file names;
+     mytools.py pinned); "install" (pip subcommand); "python" (the
+     interpreter/package name lowercase; Python pinned); "SyntaxError"
+     (exception name; SyntaxError: invalid syntax pinned); "end" (the
+     hypothetical block terminator the py-conditions lesson names);
+     "O(1"/"O(n"/"O(log" (complexity notation trimmed of the closing
+     paren; O(1)/O(n) pinned); "__file__" (dunder; __name__ pinned);
+     "math.sqrt" (the prefixed call the from-import lesson teaches with).
+     TEACHING IDENTIFIERS: "duty" — the PWM duty-ratio symbol in
+     ω = duty × 12 (Kp/Ki family; the Arabic term واجب التشغيل carries
+     the prose); "dt" — the control time-step symbol; "q1"/"q1+q2"/
+     "l3"/"cos(q1+q2+q3)"/"R(q1"/"R(q2"/"R(q3" — rb-kinematics joint
+     angles, link lengths and rotation products (l1/l2/cos(q1+q2
+     pinned); "T_world_camera" — TF frame name (T_world_ball pinned);
+     "X"/"Y" — the TF-tree query placeholder letters («أين X بالنسبة
+     إلى Y؟»; single-letter class); "g+h" — the A* cost expression
+     f = g + h (f and h pinned). */
+  "ms","rad/s","src","dst","SYN","SYN-ACK","DORA","com","weather","x.x","RFC","RTT","IPv6","VLSM","APIPA","FK","IK","OOP","Cloudflare","super","from","as","range","range(3","range(4","len","len(nums","nums","nums[0]","nums[-1]","nums[1:3]","insert","insert(0","fruits","fruits.append","fruits.insert(0","items","split","read","readline","move","r1.move","self.name","self.battery","user.get","email","abc","str(2","sqrt(2","greet(name","tea","tea(cups","tea(5","True3","N/A","rw","utf-8","encoding","requirements.txt","calc","calc.py","report.py","install","python","SyntaxError","end","O(1","O(log","O(n","__file__","math.sqrt","duty","dt","q1","q1+q2","l3","cos(q1+q2+q3","R(q1","R(q2","R(q3","T_world_camera","X","Y","g+h"]);
 const ALLOW_FLOOR = 640; // born-RED census floor — may only grow
 
 /* ---------- selftests (fail loud, before any corpus row) ---------- */

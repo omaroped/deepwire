@@ -123,7 +123,7 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
       conceptId: "rb-localization",
       type: "mcq",
       prompt: {
-        ar: "ما دور كلٍّ من قياس المسافة (Odometry) والرصد في دورة ترشيح الجسيمات؟",
+        ar: "ما دور كلٍّ من قياس المسافة والرصد في دورة ترشيح الجسيمات؟",
         en: "What role do odometry and sensing each play in the particle-filter cycle?",
       },
       options: {
@@ -197,9 +197,9 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       pairs: {
         ar: [
-          { term: "قياس المسافة (Odometry)", def: "عدّ دورات العجلات لتحريك التقدير خطوة بخطوة — يقيس ولا يصحّح" },
-          { term: "المعلم (Landmark)", def: "ميزة ثابتة معروفة تُقاس مسافاتها فتصحّح الاعتقاد" },
-          { term: "إعادة الاشتقاق (Resampling)", def: "نسخ الجسيمات الثقيلة وحذف الخاففة فتتقلص السحابة" },
+          { term: "قياس المسافة", def: "عدّ دورات العجلات لتحريك التقدير خطوة بخطوة — يقيس ولا يصحّح" },
+          { term: "المعلم", def: "ميزة ثابتة معروفة تُقاس مسافاتها فتصحّح الاعتقاد" },
+          { term: "إعادة الاشتقاق", def: "نسخ الجسيمات الثقيلة وحذف الخاففة فتتقلص السحابة" },
           { term: "حزمة (AMCL)", def: "التموضع التكيفي بأسلوب مونتي كارلو داخل (nav2) بنظام (ROS 2)" },
         ],
         en: [

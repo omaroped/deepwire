@@ -2,7 +2,7 @@ concept: rb-ik
 questions:
   - id: rb-ik-q1
     kind: mcq
-    prompt: { ar: "ما السؤال الذي تجيب عنه الحركة العكسية (IK)؟", en: "What question does inverse kinematics (IK) answer?" }
+    prompt: { ar: "ما السؤال الذي تجيب عنه الحركة العكسية؟", en: "What question does inverse kinematics (IK) answer?" }
     options:
       - { ar: "الزوايا معلومة — فأين موضع الطرف؟", en: "The angles are known — where is the tip?", why: { ar: "هذه هي المسألة الأمامية FK بالاتجاه المعاكس: من الزوايا إلى الموضع، والمطلوب هنا عكسه تمامًا", en: "That is the forward FK question run the other way — from angles to position; IK asks the exact opposite" } }
       - { ar: "الهدف معلوم على الطاولة — فما الزوايا التي توصل اليد إليه؟", en: "The target is known on the table — which angles bring the hand there?" }
@@ -43,14 +43,14 @@ questions:
     kind: matching
     prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
     pairs:
-      - left: { ar: "Inverse kinematics", en: "Inverse kinematics" }
+      - left: { ar: "الحركة العكسية", en: "Inverse kinematics" }
         right: { ar: "من موضع الهدف إلى زوايا المفاصل — عكس الحركة الأمامية تمامًا", en: "From the target's position to the joint angles — the exact reverse of forward kinematics" }
-      - left: { ar: "Elbow-up / elbow-down", en: "Elbow-up / elbow-down" }
+      - left: { ar: "المرفق للأعلى/للأسفل", en: "Elbow-up / elbow-down" }
         right: { ar: "الحلّان المتكافئان لهدف واحد في ذراع بمفصلين: انحناء وأمراه", en: "The two equal answers to one target on a two-joint arm: a bend and its mirror" }
-      - left: { ar: "Singularity", en: "Singularity" }
+      - left: { ar: "نقطة التفرد", en: "Singularity" }
         right: { ar: "وضع تبسط فيه الذراع حتى تفقد المفاصل استقلالها ويصبح التحكم هشًا", en: "A pose where the arm straightens until the joints lose independence and control turns fragile" }
-      - left: { ar: "Unreachable target", en: "Unreachable target" }
+      - left: { ar: "هدف خارج النطاق", en: "Unreachable target" }
         right: { ar: "نقطة أبعد من أقصى امتداد الذراع؛ لا يوجد لها أي تركيب زوايا", en: "A point beyond the arm's maximum reach; no combination of angles exists for it" }
-      - left: { ar: "Solver", en: "Solver" }
+      - left: { ar: "الحلّال", en: "Solver" }
         right: { ar: "الخوارزمية التي تفحص النطاق وتجمع الحلول وتختار الأنسب", en: "The algorithm that checks the workspace, gathers solutions and picks the fittest" }
     explanation: { ar: "في الألعاب الرقمية تمشي الشخصيات بحلّالَي حركة عكسية يعملان خلف الكواليس — وذراع بمفصلين هي أداة العمل القياسية هناك.", en: "In video games characters walk on IK solvers working backstage — and the two-bone arm is the standard workhorse there." }

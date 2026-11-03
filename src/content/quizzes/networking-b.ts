@@ -215,7 +215,7 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
       conceptId: "router-switch",
       type: "mcq",
       prompt: {
-        ar: "ماذا يحدث لرسالة البث (Broadcast) عند كل من المبدِّل والموجِّه؟",
+        ar: "ماذا يحدث لرسالة البث عند كل من المبدِّل والموجِّه؟",
         en: "What happens to a broadcast at the switch and the router respectively?",
       },
       options: {
@@ -262,7 +262,7 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       options: {
         ar: [
-          "إلى البوابة الافتراضية (Default Gateway)",
+          "إلى البوابة الافتراضية",
           "إلى الخادم مباشرة عبر المبدِّل",
           "إلى كل الأجهزة كرسالة بث",
           "إلى أقرب موجِّه في الإنترنت",
@@ -521,10 +521,10 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       pairs: {
         ar: [
-          { term: "الطريقة (Method)", def: "فعل الطلب مثل GET وPOST" },
+          { term: "طريقة الطلب", def: "فعل الطلب مثل GET وPOST" },
           { term: "رمز الحالة", def: "رقم من ثلاث خانات يلخص النتيجة مثل 200" },
-          { term: "الترويسة (Header)", def: "مفتاح وقيمة يصفان الطلب أو الرد" },
-          { term: "عديم الحالة (Stateless)", def: "كل طلب مستقل لا يتذكر ما قبله" },
+          { term: "الترويسة", def: "مفتاح وقيمة يصفان الطلب أو الرد" },
+          { term: "عديم الحالة", def: "كل طلب مستقل لا يتذكر ما قبله" },
           { term: "TLS", def: "طبقة التشفير التي تحوّل HTTP إلى HTTPS" },
         ],
         en: [
@@ -699,7 +699,7 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       pairs: {
         ar: [
-          { term: "المصافحة (Handshake)", def: "تبادل الرسائل الافتتاحي لاتفاق الخوارزميات والمفاتيح" },
+          { term: "المصافحة", def: "تبادل الرسائل الافتتاحي لاتفاق الخوارزميات والمفاتيح" },
           { term: "الشهادة (Certificate)", def: "وثيقة موقَّعة تربط النطاق بمفتاحه العام" },
           { term: "ECDHE", def: "تبادل مفاتيح إيمائي دون إرسال المفتاح عبر الأسلاك" },
           { term: "التشفير المتماثل", def: "تشفير الجلسة السريع بمفتاح واحد بعد المصافحة" },
@@ -769,7 +769,7 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
       conceptId: "firewall",
       type: "mcq",
       prompt: {
-        ar: "ماذا تعني سياسة المنع الافتراضي (Default Deny)؟",
+        ar: "ماذا تعني سياسة المنع الافتراضي؟",
         en: "What does the Default Deny policy mean?",
       },
       options: {
@@ -887,11 +887,11 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       pairs: {
         ar: [
-          { term: "القاعدة (Rule)", def: "تعليمة سماح أو منع تطابق المصدر والوجهة والمنفذ" },
-          { term: "عديم الحالة (Stateless)", def: "تصفية تحكم على كل حزمة بمعزل عن سابقاتها" },
-          { term: "ذو حالة (Stateful)", def: "تصفية تتذكر الاتصالات فتسمح بردها" },
-          { term: "المنع الافتراضي (Default Deny)", def: "حظر كل ما لم تنص قاعدة على السماح به" },
-          { term: "الفحص العميق (DPI)", def: "قراءة محتوى الحزمة للتفريق بين التطبيقات" },
+          { term: "القاعدة", def: "تعليمة سماح أو منع تطابق المصدر والوجهة والمنفذ" },
+          { term: "عديم الحالة", def: "تصفية تحكم على كل حزمة بمعزل عن سابقاتها" },
+          { term: "ذو حالة", def: "تصفية تتذكر الاتصالات فتسمح بردها" },
+          { term: "المنع الافتراضي", def: "حظر كل ما لم تنص قاعدة على السماح به" },
+          { term: "الفحص العميق", def: "قراءة محتوى الحزمة للتفريق بين التطبيقات" },
         ],
         en: [
           { term: "Rule", def: "An allow/deny instruction matching source, destination, and port" },
@@ -915,7 +915,7 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
       conceptId: "vpn",
       type: "mcq",
       prompt: {
-        ar: "ما الذي تعنيه التغليف (Encapsulation) في الشبكات الافتراضية الخاصة؟",
+        ar: "ما الذي تعنيه التغليف في الشبكات الافتراضية الخاصة؟",
         en: "What does Encapsulation mean in VPNs?",
       },
       options: {
@@ -962,8 +962,8 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       options: {
         ar: [
-          "نفق بين المواقع (Site-to-Site)",
-          "نفق الوصول البعيد (Remote Access)",
+          "نفق بين المواقع",
+          "نفق الوصول البعيد",
           "رسالة بث إلى كل الأجهزة",
           "لا يمكن ربط موقعين إلا بكابل",
         ],
@@ -1075,8 +1075,8 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       pairs: {
         ar: [
-          { term: "النفق (Tunnel)", def: "ممر مشفَّر تعبره الحزم عبر شبكة عامة" },
-          { term: "التغليف (Encapsulation)", def: "لفّ الحزمة الأصلية بترويسات خارجية جديدة" },
+          { term: "النفق", def: "ممر مشفَّر تعبره الحزم عبر شبكة عامة" },
+          { term: "التغليف", def: "لفّ الحزمة الأصلية بترويسات خارجية جديدة" },
           { term: "IPsec", def: "حزمة معايير كلاسيكية لتأمين الأنفاق في طبقة IP" },
           { term: "WireGuard", def: "بروتوكول أنفاق حديث بسيط دخل نواة لينكس عام 2020" },
           { term: "بوابة VPN", def: "الطرف الذي ينهي النفق ويمرر الحزم داخليًا" },

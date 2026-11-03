@@ -64,17 +64,17 @@ questions:
     kind: matching
     prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
     pairs:
-      - left: { ar: "Proprioceptive", en: "Proprioceptive" }
+      - left: { ar: "داخلي الحسّ", en: "Proprioceptive" }
         right: { ar: "حواس تقيس الروبوت نفسه: نقرات العجلة وزاوية الاتجاه", en: "Senses measuring the rover itself: wheel ticks and heading angle" }
-      - left: { ar: "Exteroceptive", en: "Exteroceptive" }
+      - left: { ar: "خارجي الحسّ", en: "Exteroceptive" }
         right: { ar: "حواس تقيس العالم من حول الروبوت: المسافة والصورة والمحيط", en: "Senses measuring the world around the rover: distance, image, surroundings" }
-      - left: { ar: "Encoder", en: "Encoder" }
+      - left: { ar: "المُشفِّر", en: "Encoder" }
         right: { ar: "عدّاد نقرات على العجلة: 12 نقرة للفة واللفة ≈ 0.377 م", en: "A tick counter on the wheel: 12 ticks per revolution, one revolution ≈ 0.377 m" }
       - left: { ar: "IMU", en: "IMU" }
         right: { ar: "يقرأ الاتجاه والتسارع: هنا تمايل بين −8° و+8° كل ثانية", en: "Reads orientation and acceleration: here a sway between −8° and +8° every second" }
-      - left: { ar: "Ultrasonic cone", en: "Ultrasonic cone" }
+      - left: { ar: "مخروط الألتراسونيك", en: "Ultrasonic cone" }
         right: { ar: "شعاع صوتي 20° بمدى 0.60 م يقرأ أقرب عقبة بالسنتيمتر الخشن", en: "A 20° sound cone with a 0.60 m reach reading the nearest obstacle in coarse centimetres" }
-      - left: { ar: "FOV", en: "FOV" }
+      - left: { ar: "مجال الرؤية", en: "FOV" }
         right: { ar: "زاوية ما تراه الكاميرا — 60° هنا: ما يخرج من المخروط لا يُعدّ", en: "The angle the camera sees — 60° here: whatever leaves the wedge goes uncounted" }
     explanation: { ar: "المصطلحات الستة قصة الممر: عائلتان تقسمان الحواس، وعدّاد داخلي، وميزان اتجاه، ومخروط صوتي قصير، ومخروط بصري واسع — كل واحد يجيب عن سؤال مختلف عن الجدار نفسه.", en: "The six terms are the corridor's story: two families splitting the senses, an internal counter, a heading balance, a short sound cone, and a wide visual wedge — each answering a different question about the very same wall." }
   - id: rb-sensors-q8

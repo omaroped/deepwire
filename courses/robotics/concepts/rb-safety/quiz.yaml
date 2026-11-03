@@ -2,7 +2,7 @@ concept: rb-safety
 questions:
   - id: rb-safety-q1
     kind: mcq
-    prompt: { ar: "ما الروبوت التعاوني (Cobot)؟", en: "What is a collaborative robot (cobot)?" }
+    prompt: { ar: "ما الروبوت التعاوني؟", en: "What is a collaborative robot (cobot)?" }
     options:
       - { ar: "ذراع أسرع وأقوى من الإنسان تعمل خلف سياج زجاجي", en: "An arm faster and stronger than any human, working behind a glass fence", why: { ar: "هذه وصفة العزل القديمة، بينما الروبوت التعاوني وُلد لمهام يتقاسم فيها الإنسان والروبوت المكان نفسه، وتأمينه بحدود القوة المقننة لا بالسرعة ولا بالسياج.", en: "That is the old isolation recipe; the cobot was born for tasks where human and robot share the same place, kept safe by rated force limits rather than by speed or a fence." } }
       - { ar: "ذراع بحدود قوة مقننة في مفاصلها تتوقف لحظة لمسها أي شيء غير متوقع، تعمل بلا سياج إلى جانب العامل", en: "An arm with force limits rated into its joints that stops the instant it touches anything unexpected, working fenceless beside the operator" }
@@ -43,14 +43,14 @@ questions:
     kind: matching
     prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
     pairs:
-      - left: { ar: "Cobot", en: "Cobot" }
+      - left: { ar: "روبوت تعاوني", en: "Cobot" }
         right: { ar: "ذراع محدودة القوة تعمل بلا سياج في مساحة العمل نفسها مع البشر", en: "A force-limited arm working fenceless in the same workspace as humans" }
-      - left: { ar: "Force limiting", en: "Force limiting" }
+      - left: { ar: "حدود القوة", en: "Force limiting" }
         right: { ar: "أقصى قوة وضغط مسموح بهما عند التلامس، مقننة بالمعايير", en: "The maximum force and pressure allowed on contact, rated by the standards" }
-      - left: { ar: "Fencing", en: "Fencing" }
+      - left: { ar: "السياج", en: "Fencing" }
         right: { ar: "حاجز مادي وأقفال تُبقي البشر خارج منطقة الذراع الصناعية", en: "A physical barrier and locks keeping humans out of the industrial arm's zone" }
-      - left: { ar: "Speed-and-separation monitoring", en: "Speed-and-separation monitoring" }
+      - left: { ar: "مراقبة السرعة والمسافة", en: "Speed-and-separation monitoring" }
         right: { ar: "الروبوت يبطئ أو يقف كلما اقترب الإنسان من نطاقه", en: "The robot slows or stops whenever a human nears its range" }
-      - left: { ar: "Application safety", en: "Application safety" }
+      - left: { ar: "سلامة التطبيق", en: "Application safety" }
         right: { ar: "السلامة تُشهد للمهمة الكاملة في مكانها، لا للروبوت في الكتالوج", en: "Safety is certified for the whole task in its place, not for the robot in a catalog" }
     explanation: { ar: "قوانين أسيموف الثلاثة أدب جميل لا هندسة — والأخلاق سؤال مستمر: من المسؤول حين تخطئ الآلة؟", en: "Asimov's Three Laws are beautiful literature, not engineering — and ethics keeps its standing question: who is responsible when the machine errs?" }

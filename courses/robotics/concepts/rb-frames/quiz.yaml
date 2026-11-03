@@ -43,17 +43,17 @@ questions:
     kind: matching
     prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
     pairs:
-      - left: { ar: "Frame", en: "Frame" }
+      - left: { ar: "الإطار المرجعي", en: "Frame" }
         right: { ar: "منظومة محاور تُقاس بها المواضع؛ كل قياس لا معنى له خارج إطار", en: "An axis system positions are measured in; every measurement is meaningless outside a frame" }
-      - left: { ar: "Transform", en: "Transform" }
+      - left: { ar: "التحويل", en: "Transform" }
         right: { ar: "العلاقة بين إطارين: إزاحة تُترجم ودوران يُدير", en: "The relationship between two frames: a translation plus a rotation" }
-      - left: { ar: "World frame", en: "World frame" }
+      - left: { ar: "الإطار العالمي", en: "World frame" }
         right: { ar: "الإطار الثابت الكهرماني الذي اتفق عليه الجميع — مثله أرض الغرفة", en: "The fixed amber frame everyone agrees on — like the floor of the room" }
-      - left: { ar: "Base frame", en: "Base frame" }
+      - left: { ar: "إطار القاعدة", en: "Base frame" }
         right: { ar: "الإطار بلون مادة الروبوتات المركّب على جسمه يتحرك معه أينما ذهب", en: "The frame in the robotics accent, mounted on the robot's body, moving with it wherever it goes" }
-      - left: { ar: "Camera frame", en: "Camera frame" }
+      - left: { ar: "إطار الكاميرا", en: "Camera frame" }
         right: { ar: "المنظومة البنفسجية على عين الكاميرا؛ تدور معها فتتبدل أرقام ما تراه", en: "The violet rig on the camera's eye; it turns with the camera, so its numbers change" }
-      - left: { ar: "TF tree", en: "TF tree" }
+      - left: { ar: "شجرة التحويلات", en: "TF tree" }
         right: { ar: "الشجرة التي تحفظ كل الأطر والتحويلات، ويُجاب عن «أين X بالنسبة إلى Y؟» بالمشي عليها", en: "The tree storing all frames and transforms; where is X relative to Y? is answered by walking it" }
     explanation: { ar: "النقطة واحدة أما أرقامها فتتبدل مع كل إطار لون: كهرماني واقف، ولون المادة مسافر، وبنفسجي يدور مع العين، وسماوي لا يتحرك — ومن يفهم شجرة التحويلات يفهم كيف يرى الروبوت.", en: "One point, while its numbers change with every coloured frame: amber standing, the accent travelling, violet turning with the eye, cyan never moving — and whoever understands the transform tree understands how a robot sees." }
   - id: rb-frames-q6

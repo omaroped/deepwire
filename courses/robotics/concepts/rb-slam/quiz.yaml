@@ -56,15 +56,15 @@ questions:
     pairs:
       - left: { ar: "SLAM", en: "SLAM" }
         right: { ar: "بناء الخريطة وتحديد الموقع فيها في آنٍ واحد، دون خريطة سابقة", en: "Building the map and locating the robot in it simultaneously, with no prior map" }
-      - left: { ar: "Occupancy grid", en: "Occupancy grid" }
+      - left: { ar: "شبكة الإشغال", en: "Occupancy grid" }
         right: { ar: "شبكة مربعات 10 سم: كل خلية مجهولة أو حرة أو مشغولة بجدار", en: "A grid of 10 cm squares: every cell unknown, free, or occupied by a wall" }
-      - left: { ar: "Pose graph", en: "Pose graph" }
+      - left: { ar: "مخطط الوضعيات", en: "Pose graph" }
         right: { ar: "عُقد لمواقف الروبوت تتصل بأضلاع قياسات؛ الاسترخاء يوازنها كلها معًا", en: "Nodes for the robot's poses joined by measurement edges; relaxation balances them together" }
-      - left: { ar: "Scan matching", en: "Scan matching" }
+      - left: { ar: "مطابقة المسح", en: "Scan matching" }
         right: { ar: "مقارنة مسحة جديدة بمسحات سابقة فيُضاف قيد قوي يثبّت العُقد", en: "Comparing a new scan with earlier scans, adding a strong constraint that pins the nodes" }
-      - left: { ar: "Drift", en: "Drift" }
+      - left: { ar: "الانحراف", en: "Drift" }
         right: { ar: "خطأ عدّادات العجلات يتراكم حتى ينحني الأثر المعتقد عن الحقيقة", en: "Wheel-counter error that compounds until the believed trail bends away from truth" }
-      - left: { ar: "Loop closure", en: "Loop closure" }
+      - left: { ar: "إغلاق الحلقة", en: "Loop closure" }
         right: { ar: "التعرف على مكان سبق زيارته عند العودة فيُشدّ المخطط كلّه", en: "Recognizing a previously visited place on the return, tightening the whole graph" }
     explanation: { ar: "المصطلحات الستة قصة واحدة: شبكة تُملأ، عدّادات تنحرف، مسح يتعرّف، ومخطط يُشدّ — يوم كامل من عمل روبوت داخل مبنى.", en: "The six terms are one story: a grid that fills, counters that stray, a scan that recognizes, and a graph that snaps tight — a full working day for an indoor robot." }
   - id: rb-slam-q7

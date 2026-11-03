@@ -11,7 +11,7 @@ export const ipAddressQuiz: QuizQuestion[] = [
     conceptId: "ip-address",
     type: "mcq",
     prompt: {
-      ar: "ما القيمة القصوى الممكنة لثُمانية (Octet) واحدة في عنوان IPv4؟",
+      ar: "ما القيمة القصوى الممكنة لثُمانية واحدة في عنوان IPv4؟",
       en: "What is the maximum possible value of one octet in an IPv4 address?",
     },
     options: {
@@ -119,7 +119,7 @@ export const ipAddressQuiz: QuizQuestion[] = [
     conceptId: "ip-address",
     type: "mcq",
     prompt: {
-      ar: "أي مما يلي عنوان خاص (Private) لا يُوجَّه عبر الإنترنت العام؟",
+      ar: "أي مما يلي عنوان خاص لا يُوجَّه عبر الإنترنت العام؟",
       en: "Which of these is a private address never routed across the public internet?",
     },
     options: {
@@ -154,7 +154,7 @@ export const dnsQuiz: QuizQuestion[] = [
     conceptId: "dns",
     type: "mcq",
     prompt: {
-      ar: "ماذا يفعل الخادم الجذري (Root Server) حين يصله استعلام عن example.com؟",
+      ar: "ماذا يفعل الخادم الجذري حين يصله استعلام عن example.com؟",
       en: "What does the Root Server do when queried about example.com?",
     },
     options: {
@@ -341,7 +341,7 @@ export const tcpUdpQuiz: QuizQuestion[] = [
     conceptId: "tcp-udp",
     type: "mcq",
     prompt: {
-      ar: "ماذا يفعل TCP بعد انتهاء مهلة الانتظار (Timeout) دون إشعار استلام؟",
+      ar: "ماذا يفعل TCP بعد انتهاء مهلة الانتظار دون إشعار استلام؟",
       en: "What does TCP do after the timeout expires without an ACK?",
     },
     options: {

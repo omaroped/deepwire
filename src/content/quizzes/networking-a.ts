@@ -13,7 +13,7 @@ const portsQuiz: QuizQuestion[] = [
     conceptId: "ports",
     type: "mcq",
     prompt: {
-      ar: "ما القيمة القصوى الممكنة لرقم منفذ (Port)؟",
+      ar: "ما القيمة القصوى الممكنة لرقم منفذ؟",
       en: "What is the maximum possible value of a port number?",
     },
     options: {
@@ -77,7 +77,7 @@ const portsQuiz: QuizQuestion[] = [
     conceptId: "ports",
     type: "mcq",
     prompt: {
-      ar: "لماذا يفتح متصفحكم منفذًا مؤقتًا (Ephemeral) عند طلب صفحة ويب؟",
+      ar: "لماذا يفتح متصفحكم منفذًا مؤقتًا عند طلب صفحة ويب؟",
       en: "Why does your browser open an ephemeral port when requesting a web page?",
     },
     options: {
@@ -296,10 +296,10 @@ const macAddressQuiz: QuizQuestion[] = [
     },
     pairs: {
       ar: [
-        { term: "MAC Address", def: "هوية فيزيائية من 48 بتًا لبطاقة الشبكة" },
+        { term: "العنوان الفيزيائي", def: "هوية فيزيائية من 48 بتًا لبطاقة الشبكة" },
         { term: "OUI", def: "الأزواج الثلاثة الأولى تمنحها IEEE للمصنع" },
         { term: "ARP", def: "يطابق عنوان IP بعنوان MAC داخل الشبكة المحلية" },
-        { term: "IP Address", def: "هوية منطقية تتغير مع كل شبكة جديدة" },
+        { term: "عنوان IP", def: "هوية منطقية تتغير مع كل شبكة جديدة" },
       ],
       en: [
         { term: "MAC Address", def: "A 48-bit physical identity for the network card" },
@@ -325,7 +325,7 @@ const packetsQuiz: QuizQuestion[] = [
       en: "Which part of a packet does a router read to decide its path?",
     },
     options: {
-      ar: ["الرأس (Header)", "الحمولة (Payload)", "البايت الأخير فقط", "جدول التوجيه داخل الحزمة"],
+      ar: ["الرأس", "الحمولة", "البايت الأخير فقط", "جدول التوجيه داخل الحزمة"],
       en: ["The Header", "The Payload", "Only the last byte", "The routing table inside the packet"],
     },
     wrongWhy: {
@@ -471,8 +471,8 @@ const packetsQuiz: QuizQuestion[] = [
     },
     pairs: {
       ar: [
-        { term: "Header", def: "معلومات التوجيه في مقدمة الحزمة" },
-        { term: "Payload", def: "البيانات الفعلية التي تسافر للتطبيق" },
+        { term: "الرأس", def: "معلومات التوجيه في مقدمة الحزمة" },
+        { term: "الحمولة", def: "البيانات الفعلية التي تسافر للتطبيق" },
         { term: "MTU", def: "أكبر حمولة لحزمة واحدة، نحو 1500 بايت في الإيثرنت" },
         { term: "TTL", def: "عداد يُتلف الحزمة عند الصفر كي لا تتيه" },
       ],
@@ -496,7 +496,7 @@ const natQuiz: QuizQuestion[] = [
     conceptId: "nat",
     type: "mcq",
     prompt: {
-      ar: "أي العناوين الآتية عنوان خاص (Private) لا يُوجَّه عبر الإنترنت؟",
+      ar: "أي العناوين الآتية عنوان خاص لا يُوجَّه عبر الإنترنت؟",
       en: "Which of these is a Private address never routed across the internet?",
     },
     options: {
@@ -616,10 +616,10 @@ correctIndex: 0,
     },
     pairs: {
       ar: [
-        { term: "Private IP", def: "عنوان داخلي من مدى RFC 1918 لا يراه الإنترنت" },
-        { term: "Public IP", def: "عنوان فريد عالميًا يراه العالم الخارجي" },
+        { term: "العنوان الخاص", def: "عنوان داخلي من مدى RFC 1918 لا يراه الإنترنت" },
+        { term: "العنوان العام", def: "عنوان فريد عالميًا يراه العالم الخارجي" },
         { term: "PAT", def: "تمييز الأجهزة المتشاركة بأرقام منافذ مختلفة" },
-        { term: "Port Forwarding", def: "قاعدة استقبال توجِّه حزمًا واردة إلى جهاز محدد" },
+        { term: "التمرير الثابت", def: "قاعدة استقبال توجِّه حزمًا واردة إلى جهاز محدد" },
       ],
       en: [
         { term: "Private IP", def: "An internal RFC 1918 address the internet never sees" },
@@ -716,7 +716,7 @@ const dhcpQuiz: QuizQuestion[] = [
     },
     correctIndex: 0,
     explanation: {
-      ar: "المدى 169.254.x.x هو العنوان الذاتي (APIPA): يظهر حين لا يجيبه خادم DHCP — لافتة يقرؤها فنيو الدعم فورًا قبل أي فحص آخر.",
+      ar: "المدى 169.254.x.x هو العنوان الذاتي APIPA: يظهر حين لا يجيبه خادم DHCP — لافتة يقرؤها فنيو الدعم فورًا قبل أي فحص آخر.",
       en: "The 169.254.x.x range is the self-assigned (APIPA) address: it appears when no DHCP server answers — a sign support techs read before any other test.",
     },
   },
@@ -762,9 +762,9 @@ const dhcpQuiz: QuizQuestion[] = [
     },
     items: {
       ar: [
-        "Discover — نداء بث عام بحثًا عن خادم",
-        "Offer — عرض عنوان وإعدادات وإيجار",
-        "Request — طلب العنوان المعروض",
+        "الاكتشاف — نداء بث عام بحثًا عن خادم",
+        "العرض — عرض عنوان وإعدادات وإيجار",
+        "الطلب — طلب العنوان المعروض",
         "ACK — إقرار نهائي وتثبيت الإيجار",
       ],
       en: [
@@ -789,10 +789,10 @@ const dhcpQuiz: QuizQuestion[] = [
     },
     pairs: {
       ar: [
-        { term: "Discover", def: "نداء عام في الشبكة بحثًا عن خادم DHCP" },
-        { term: "Lease", def: "مدة احتفاظ الجهاز بالعنوان قبل التجديد" },
-        { term: "Broadcast", def: "رسالة تصل كل أجهزة الشبكة المحلية" },
-        { term: "Gateway", def: "بوابة الموجِّه التي تعبرها الحزم خارج الشبكة" },
+        { term: "الاكتشاف", def: "نداء عام في الشبكة بحثًا عن خادم DHCP" },
+        { term: "الإيجار", def: "مدة احتفاظ الجهاز بالعنوان قبل التجديد" },
+        { term: "البث العام", def: "رسالة تصل كل أجهزة الشبكة المحلية" },
+        { term: "البوابة", def: "بوابة الموجِّه التي تعبرها الحزم خارج الشبكة" },
       ],
       en: [
         { term: "Discover", def: "A network-wide call searching for a DHCP server" },
@@ -879,7 +879,7 @@ const osiQuiz: QuizQuestion[] = [
     },
     correctIndex: 0,
     explanation: {
-      ar: "هذا هو التغليف (Encapsulation): كل طبقة تضيف ترويستها حول معطيات الطبقة الأعلى، فتتسمك الحزمة في نزولها وتُنزع الأغلفة طابقًا طابقًا عند المستقبل.",
+      ar: "هذا هو التغليف: كل طبقة تضيف ترويستها حول معطيات الطبقة الأعلى، فتتسمك الحزمة في نزولها وتُنزع الأغلفة طابقًا طابقًا عند المستقبل.",
       en: "This is Encapsulation: each layer adds its own header around the layer above's data; the packet thickens on the way down and sheds wrappers floor by floor at the receiver.",
     },
   },
@@ -925,13 +925,13 @@ const osiQuiz: QuizQuestion[] = [
     },
     items: {
       ar: [
-        "التطبيق (Application)",
-        "العرض (Presentation)",
-        "الجلسة (Session)",
-        "النقل (Transport)",
-        "الشبكة (Network)",
-        "ربط البيانات (Data Link)",
-        "الفيزيائي (Physical)",
+        "التطبيق",
+        "العرض",
+        "الجلسة",
+        "النقل",
+        "الشبكة",
+        "ربط البيانات",
+        "الفيزيائي",
       ],
       en: [
         "Application",
@@ -958,10 +958,10 @@ const osiQuiz: QuizQuestion[] = [
     },
     pairs: {
       ar: [
-        { term: "التطبيق (Application)", def: "البرامج التي تلمسونها: متصفح وبريد" },
-        { term: "النقل (Transport)", def: "مقاطع مرقّمة مع TCP و UDP" },
-        { term: "الشبكة (Network)", def: "عناوين IP والتوجيه بين الشبكات" },
-        { term: "ربط البيانات (Data Link)", def: "إطارات محلية بعناوين MAC" },
+        { term: "التطبيق", def: "البرامج التي تلمسونها: متصفح وبريد" },
+        { term: "النقل", def: "مقاطع مرقّمة مع TCP و UDP" },
+        { term: "الشبكة", def: "عناوين IP والتوجيه بين الشبكات" },
+        { term: "ربط البيانات", def: "إطارات محلية بعناوين MAC" },
       ],
       en: [
         { term: "Application", def: "Programs you touch: browser and email" },

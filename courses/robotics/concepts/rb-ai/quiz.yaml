@@ -44,14 +44,14 @@ questions:
     kind: matching
     prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
     pairs:
-      - left: { ar: "Policy", en: "Policy" }
+      - left: { ar: "السياسة", en: "Policy" }
         right: { ar: "قاعدة الحركة التي تشكلها الشبكة بنفسها من التجربة والمكافأة", en: "The motion rule the network shapes itself from experience and reward" }
-      - left: { ar: "Reward", en: "Reward" }
+      - left: { ar: "المكافأة", en: "Reward" }
         right: { ar: "إشارة النجاح التي توجّه التعلم: تقربت؟ نقطة. اصطدمت؟ خسارة", en: "The success signal steering learning: closer? a point. crashed? a loss" }
-      - left: { ar: "Sim-to-real", en: "Sim-to-real" }
+      - left: { ar: "من المحاكاة إلى الواقع", en: "Sim-to-real" }
         right: { ar: "بناء المهارة في عالم مزيف ثم نقلها إلى الروبوت الحقيقي", en: "Building the skill in a fake world, then moving it onto the real robot" }
       - left: { ar: "VLA", en: "VLA" }
         right: { ar: "نموذج واحد يحوّل الصورة والأمر اللغوي إلى حركة مباشرة", en: "One model mapping an image and a language command straight to motion" }
-      - left: { ar: "Foundation model", en: "Foundation model" }
+      - left: { ar: "النموذج الأساسي", en: "Foundation model" }
         right: { ar: "نموذج ضخم دُرّب على بيانات هائلة ثم يُكيَّف لمهام كثيرة", en: "A huge model trained on vast data, then adapted to many tasks" }
     explanation: { ar: "تحديات الذكاء المجسّد في المؤتمرات الكبرى تدور اليوم حول النماذج الأساسية بدل خوارزمية مخصصة لكل مهمة — والروبوت الذي يفعل كل شيء ما يزال قادمًا.", en: "Embodied-AI challenges at the major conferences now center on foundation models instead of a bespoke algorithm per task — and the robot that does everything is still on its way." }

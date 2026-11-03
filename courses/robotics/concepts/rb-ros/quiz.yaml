@@ -2,7 +2,7 @@ concept: rb-ros
 questions:
   - id: rb-ros-q1
     kind: mcq
-    prompt: { ar: "ما «الموضوع» (Topic) في ROS 2؟", en: "What is a «topic» in ROS 2?" }
+    prompt: { ar: "ما «الموضوع» في ROS 2؟", en: "What is a «topic» in ROS 2?" }
     options:
       - { ar: "برنامج صغير مستقل يفعل شيئًا واحدًا", en: "A small independent program doing one thing", why: { ar: "هذا وصف العقدة لا الموضوع؛ عقدة الكاميرا نفسها هي من تنشر صورها على الموضوع الذي تسمعه العقد المهتمة.", en: "That describes a node, not the topic; the camera node itself is what publishes its images on the topic that interested nodes listen to." } }
       - { ar: "سلك مسمّى تنشر عليه عقدة الرسائل وتستمع إليه العقد المهتمة", en: "A named wire on which a node publishes messages and interested nodes listen" }
@@ -43,14 +43,14 @@ questions:
     kind: matching
     prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
     pairs:
-      - left: { ar: "Node", en: "Node" }
+      - left: { ar: "العقدة", en: "Node" }
         right: { ar: "برنامج صغير مستقل يفعل شيئًا واحدًا جيدًا: يقرأ حساسًا، يخطط، يقود", en: "A small independent program doing one thing well: reading a sensor, planning, driving" }
-      - left: { ar: "Topic", en: "Topic" }
+      - left: { ar: "الموضوع", en: "Topic" }
         right: { ar: "سلك مسمّى تنشر عليه عقدة الرسائل وتستمع إليه العقد المهتمة", en: "A named wire on which a node publishes messages and interested nodes listen" }
-      - left: { ar: "Message", en: "Message" }
+      - left: { ar: "الرسالة", en: "Message" }
         right: { ar: "حزمة البيانات التي تجري في الأسلاك: صورة، أمر سرعة، موقع", en: "The packet of data racing through the wires: an image, a speed command, a pose" }
-      - left: { ar: "Middleware", en: "Middleware" }
+      - left: { ar: "الطبقة الوسيطة", en: "Middleware" }
         right: { ar: "ليس نظام تشغيل للمحركات، بل منسّق كلام بين البرامج فوق لينكس", en: "Not an operating system for motors — a conversation coordinator over Linux" }
-      - left: { ar: "Simulator", en: "Simulator" }
+      - left: { ar: "المحاكي", en: "Simulator" }
         right: { ar: "روبوت مزيف كامل يجري الكود نفسه بلا حديد", en: "A complete fake robot running the same code without hardware" }
     explanation: { ar: "ROS 2 المعيار الفعلي في الصناعة، وأشهر عقبة أمام المبتدئين ليست الفكرة بل التثبيت: يفترض أوبونتو وإعدادًا تقنيًا قبل أول سطر.", en: "ROS 2 is the industry's de-facto standard, and the loudest beginner obstacle is not the idea but the install: it assumes Ubuntu and technical setup before the first line." }

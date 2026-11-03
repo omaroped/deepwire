@@ -43,7 +43,7 @@ questions:
     kind: matching
     prompt: { ar: "طابقوا كل مصطلح بدوره في تخطيط المسار:", en: "Match each term to its role in path planning:" }
     pairs:
-      - left: { ar: "Occupancy grid", en: "Occupancy grid" }
+      - left: { ar: "شبكة الإشغال", en: "Occupancy grid" }
         right: { ar: "خريطة خلايا تُعلّم فيها المحجور من السالك — 12 عمودًا في 8 صفوف بواقع 0.5 متر في غرفتنا", en: "A cell map marking blocked from walkable — 12 columns by 8 rows of 0.5 metres in our room" }
       - left: { ar: "g", en: "g" }
         right: { ar: "التكلفة المقطوعة: كم خطوة مشيت من خلية البداية حتى هذه الخلية", en: "The cost so far: how many steps walked from the start cell to this one" }

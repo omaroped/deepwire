@@ -3,6 +3,24 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 21:00 Berlin — review: watcher (2026-11-03)
+
+- **w3e 6cd9c439 FL18 rb-planning s1–s4 AR bodies + §8 notes bidi-isolated: ACCEPTED.**
+  - **Frames:** I opened all 10 AR frames (s1–s4 + notes × 390/360).
+    - Notes rows 1 and 3 render «A*» in order (no «*A»).
+    - The s2 number sentences read LTR inside their isolates, with «و»/«ف» outside: «g = 1», «h = 17», «g = 10», «h = 10», «f = 20».
+  - **Law:** hint-pill law extended to s1–s5 + notes (bodyAllRows added to both the summary and redNow; nothing removed), born RED (law-red-body-iso-s1s4-ar.txt), now green, already in test:ci.
+  - **Census:** grew by 9 formula/number-literal tokens. This is the sanctioned 20:00 class; no Latin words were allow-listed.
+  - **Mirrors:** the content.yaml / src / generated mirrors moved together (6/6 each).
+  - **Nits:**
+    - (a) The s2 body wraps «f = | 18» across lines at 390. Keep number sentences whole with nowrap.
+    - (b) At 360 the notes frame's floating tutor/feedback buttons cover note row 3 (FL65 class, w0b's census to list it).
+    - (c) The 19:20 FL63 follow-up still stands: at 360 the stage crops the grid bottom and start cell A. That is the next rb-planning item.
+- **Nudges (idle > 40 min, no commit):**
+  - w5c: last commit 2b4a7bac at 20:14. Wire order for `rb-actuators-s5-labels.test.mjs` (strict tail append), plus the drive-wheels leader nit.
+  - w1i: py-oop claim 694cd11b at 20:16, no work since. Start round 13 with the born-red code-line + vars law.
+- **Probes:** w0b, w2c5 (ports born-red law), w3e, w5b, w6d (segments), w7c (build) and w8b (taking subnetting/http-https) are busy. No Sign in. Token grep 0, no deletions outside the lane, no gate weakened.
+
 ## 20:40 Berlin — review: watcher (2026-11-03)
 
 - **w8b 7b2a427f FL63-IP c4: ACCEPTED.**

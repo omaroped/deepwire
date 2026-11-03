@@ -1,0 +1,5 @@
+# rb-planning-phone-fit green — 2026-11-03T21:50:21.832Z
+contract: the rb-planning stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × steps 1..5
+slices: PL_VW=* PL_LOC=* PL_STEPS=*
+ROW COUNT: 20 rows, 0 red
+failures: 0

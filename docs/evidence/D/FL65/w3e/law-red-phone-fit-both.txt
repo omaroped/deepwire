@@ -1,0 +1,25 @@
+# rb-planning-phone-fit red — 2026-11-03T21:34:29.188Z
+contract: the rb-planning stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × steps 1..5
+slices: PL_VW=* PL_LOC=* PL_STEPS=*
+ROW COUNT: 20 rows, 20 red
+failures: 20
+rbpl-ar-390-s1: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+rbpl-ar-390-s2: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+rbpl-ar-390-s3: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+rbpl-ar-390-s4: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+rbpl-ar-390-s5: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+rbpl-en-390-s1: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+rbpl-en-390-s2: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+rbpl-en-390-s3: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+rbpl-en-390-s4: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+rbpl-en-390-s5: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+rbpl-ar-360-s1: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+rbpl-ar-360-s2: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+rbpl-ar-360-s3: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+rbpl-ar-360-s4: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+rbpl-ar-360-s5: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+rbpl-en-360-s1: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+rbpl-en-360-s2: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+rbpl-en-360-s3: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+rbpl-en-360-s4: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+rbpl-en-360-s5: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)

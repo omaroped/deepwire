@@ -63,7 +63,7 @@ import {
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
-import { MStepMap, MStepExpand, MStepPath, MStepDrive, MStepGreedy } from "./rb-planning-scene-mobile";
+import { RbPlanningMobileScene, MStepMap, MStepExpand, MStepPath, MStepDrive, MStepGreedy } from "./rb-planning-scene-mobile";
 
 /* ---------- the ONE shared run (memoized inside the scenario) ---------- */
 
@@ -112,15 +112,22 @@ export function RbPlanningScene({ step, stepT = 0, labels }: GuidedSceneProps<Rb
      render matches the server's desktop tree. */
   const narrow = useNarrowViewport(640);
   if (narrow) {
+    /* FL65 follow-up (ORDERS 21:58 class 1, the born-RED
+       rb-planning-phone-fit law's fix): the accepted rb-fsm/rb-frames/
+       rb-ai narrow branch — each MStep* owns one MStage svg (the
+       DESKTOP 960×540 box — the stage OWNS the first-view band at
+       rest, svgOver < 0 on both 390/360) plus one MPanel HTML teaching
+       card that portals to the end of the overlay's narration card.
+       The old 390×680 portrait svg overflowed the bounded window
+       (svgOver 352.8/356.5 — the grid bottom + start cell A cut). */
     return (
-      <Scene title={L.title} dwg="DWG RBT-11 · PLANNING" accentVar={ACC} w={390} h={680}>
-        <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
+      <RbPlanningMobileScene labels={L}>
         {step === 0 ? <MStepMap labels={L} /> : null}
         {step === 1 ? <MStepExpand labels={L} stepT={stepT} /> : null}
         {step === 2 ? <MStepPath labels={L} stepT={stepT} /> : null}
         {step === 3 ? <MStepDrive labels={L} stepT={stepT} /> : null}
         {step === 4 ? <MStepGreedy labels={L} stepT={stepT} /> : null}
-      </Scene>
+      </RbPlanningMobileScene>
     );
   }
   const hints = [L.s1Hint, L.s2Hint, L.s3Hint, L.s4Hint, L.s5Hint];

@@ -1,4 +1,4 @@
-task: FL18 net3w label-crossing — the two ARBITRATED classes: subnetting (5 rows) then http-https (4 rows), one class per commit (ORDERS 20:40 arbitration; transferred from w2c5)   owner: w8b   claimed: 2026-11-03T1958Z   status: in_progress
+task: FL18 net3w label-crossing — the two ARBITRATED classes: subnetting (5 rows) then http-https (4 rows), one class per commit (ORDERS 20:40 arbitration; transferred from w2c5)   owner: w8b   claimed: 2026-11-03T1958Z   status: done (subnetting dfa356aa GREEN + frames; http-https this commit GREEN + frames; shrinks in REPORTS)
 files: src/components/animations/networking/subnetting-scene-steps.tsx src/components/animations/networking/http-https-scene.tsx scripts/w8b-fl18-subnet-http-shots.mjs docs/evidence/FL18/w8b/ docs/evidence/FL18/frames-w8b-subnet-http/ docs/evidence/FL18/VIEWED-w8b-subnet-http.md docs/evidence/FL18/MD5SUMS-subnet-http.txt docs/director/REPORTS.md (my entries only)
 read-up-to: ORDERS 20:40 Berlin Nov 3 (arbitration + the nit note on FL63-IP)
 scope-disclosure:

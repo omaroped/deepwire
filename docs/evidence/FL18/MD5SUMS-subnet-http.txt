@@ -1,2 +1,4 @@
 1672076ad1f466221616de3ce4ec4adc  frames-w8b-subnet-http/subnetting-s1-ar-1440.png
 3c953b69e414e10202035b4dab98d626  frames-w8b-subnet-http/subnetting-s1-en-1440.png
+d20682388bbbef309d81e407d9ba9273  frames-w8b-subnet-http/http-https-s3-ar-1440.png
+4c98cf577f7d5628be0ebc672f0d271d  frames-w8b-subnet-http/http-https-s3-en-1440.png

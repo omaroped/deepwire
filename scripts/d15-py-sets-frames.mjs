@@ -27,8 +27,8 @@ import { resolve } from "node:path";
 import { ensureStandaloneServer, launchChromium } from "../tests/ci/standalone-server.mjs";
 import { getContentRecord } from "../src/content/index.ts";
 
-const OUT = resolve("docs/evidence/D/D15-line/py-sets");
-const CONCEPT = "py-sets";
+const OUT = resolve(process.env.DW_OUT || "docs/evidence/D/D15-line/py-sets");
+const CONCEPT = process.env.DW_CONCEPT || "py-sets";
 const SHOTS = [
   { step: 1, w: 1440 }, { step: 2, w: 1440 }, { step: 3, w: 1440 }, { step: 4, w: 1440 }, { step: 5, w: 1440 },
   { step: 1, w: 390 }, { step: 2, w: 390 }, { step: 3, w: 390 }, { step: 4, w: 390 }, { step: 5, w: 390 },
@@ -38,6 +38,11 @@ const SHOTS = [
 ];
 const WS = process.env.DW_STEPS ? process.env.DW_STEPS.split(",").map(Number) : null;
 const WW = process.env.DW_W ? Number(process.env.DW_W) : null;
+/* which steps carry a §8 variables table (1-based). Steps outside this
+   list have NO variable state (the census n/a rule) — the shooter then
+   REQUIRES the vars cell to be ABSENT (a table on such a step would be
+   the census's "no variable state but a table renders" red). */
+const VAR_STEPS = (process.env.DW_VAR_STEPS || "1,2,3,4,5").split(",").map(Number);
 const SHOTS_ = SHOTS.filter((s) => (!WS || WS.includes(s.step)) && (!WW || s.w === WW));
 
 const server = await ensureStandaloneServer();
@@ -229,20 +234,28 @@ for (const { step, w } of SHOTS_) {
           if (!lane.code || !lane.code.w) throw new Error("no code lane (g[data-dw-code]) at 390 — FINISH-LINE 20");
           if (lane.code.y < 48 || lane.code.y + lane.code.h > lane.vh - 4)
             throw new Error(`code lane not fully in view at 390: ${JSON.stringify(lane.code)}`);
-          if (!lane.vars || !lane.vars.w) throw new Error("no vars cell (g[data-dw-vars]) at 390 — FINISH-LINE 20");
-          if (lane.vars.y < 48 || lane.vars.y + lane.vars.h > lane.vh - 4)
-            throw new Error(`vars cell not fully in view at 390: ${JSON.stringify(lane.vars)}`);
+          if (VAR_STEPS.includes(step)) {
+            if (!lane.vars || !lane.vars.w) throw new Error("no vars cell (g[data-dw-vars]) at 390 — FINISH-LINE 20");
+            if (lane.vars.y < 48 || lane.vars.y + lane.vars.h > lane.vh - 4)
+              throw new Error(`vars cell not fully in view at 390: ${JSON.stringify(lane.vars)}`);
+          } else if (lane.vars && lane.vars.w) {
+            throw new Error(`step ${step} has no variable state but a vars cell renders at 390 (the census n/a rule)`);
+          }
           rects390[name] = { svg: lane.svg, code: lane.code, vars: lane.vars, vw: w, vh: w === 360 ? 740 : 844 };
           pngs390.push(name);
         } else {
-          if (!lane.vars || !lane.vars.w) throw new Error("no vars cell rendered on the desktop stage");
-          if (lane.vars.top < 84 || lane.vars.bottom > 900)
-            throw new Error(`vars cell not fully in view at 1440: ${JSON.stringify(lane.vars)}`);
-          rects[name] = { x: lane.vars.x, y: lane.vars.y, w: lane.vars.w, h: lane.vars.h };
+          if (VAR_STEPS.includes(step)) {
+            if (!lane.vars || !lane.vars.w) throw new Error("no vars cell rendered on the desktop stage");
+            if (lane.vars.top < 84 || lane.vars.bottom > 900)
+              throw new Error(`vars cell not fully in view at 1440: ${JSON.stringify(lane.vars)}`);
+          } else if (lane.vars && lane.vars.w) {
+            throw new Error(`step ${step} has no variable state but a vars cell renders at 1440 (the census n/a rule)`);
+          }
+          rects[name] = { x: lane.vars?.x, y: lane.vars?.y, w: lane.vars?.w, h: lane.vars?.h };
         }
 
         await page.screenshot({ path: resolve(afterDir, name), timeout: 30000 });
-        console.log("ok", name, lane.vars ? `vars@${Math.round(lane.vars.x)},${Math.round(lane.vars.y)} ${Math.round(lane.vars.w)}x${Math.round(lane.vars.h)}` : "");
+        console.log("ok", name, lane.vars?.w ? `vars@${Math.round(lane.vars.x)},${Math.round(lane.vars.y)} ${Math.round(lane.vars.w)}x${Math.round(lane.vars.h)}` : "(no vars cell — the step's n/a state)");
       } catch (e) {
         fail++;
         console.log("FAIL", name, String(e).slice(0, 200));

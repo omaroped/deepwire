@@ -255,28 +255,32 @@ export function StepRace({ labels: L, stepT }: { labels: PySetsLabels; stepT: nu
       <circle cx={jumped ? 238 : 155} cy={312} r={8} fill={GREEN} opacity={dotOp} className="dw-glow-python" />
       <rect x={252} y={290} width={48} height={36} rx={9} fill={GREEN} opacity={flashOp} />
       <g opacity={trueOp}><Chip x={332} y={312} label="True" color={GREEN} fontSize={16} h={26} /></g>
-      {/* bottom track: the list — five cells scanned one by one */}
+      {/* bottom track: the list — five cells scanned one by one. The
+          track sits BELOW the player's prev/next arrow band (the circles
+          occupy x ≤ 64 / x ≥ 326 at svg y ≈ 348..392 — the 16:27
+          rejection: the ‹ arrow covered the «list» tag and grazed the
+          chip); everything here is inside the arrow-free band. */}
       <Fade delay={0.35}>
-        <rect x={16} y={348} width={358} height={104} rx={14} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} />
-        <Lbl x={32} y={368} size={16} weight={700} anchor="start" fill={DANGER}>list</Lbl>
-        <Chip x={92} y={392} label="5 in my_list" color={DANGER} fontSize={16} h={26} />
-        <line x1={30} y1={428} x2={350} y2={428} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 5" opacity={0.6} />
+        <rect x={16} y={396} width={358} height={104} rx={14} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} />
+        <Lbl x={32} y={416} size={16} weight={700} anchor="start" fill={DANGER}>list</Lbl>
+        <Chip x={92} y={438} label="5 in my_list" color={DANGER} fontSize={16} h={26} />
+        <line x1={30} y1={476} x2={350} y2={476} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 5" opacity={0.6} />
         {CELL_VALS.map((v, i) => (
-          <RaceCell key={i} x={cells[i]} y={406} v={v} passed={scanX >= cells[i] - 6} found={i === 4 && found} />
+          <RaceCell key={i} x={cells[i]} y={454} v={v} passed={scanX >= cells[i] - 6} found={i === 4 && found} />
         ))}
       </Fade>
-      <circle cx={scanX} cy={428} r={7} fill={DANGER} opacity={scanOp} />
+      <circle cx={scanX} cy={476} r={7} fill={DANGER} opacity={scanOp} />
       {/* the verdicts ride inline rows below (the desktop s5 pattern) */}
       <g opacity={setVerdict}>
-        <Check x={34} y={474} size={18} color={GREEN} />
-        <Chip x={104} y={474} label={L.inO1} color={GREEN} fontSize={16} h={28} />
-        <Lbl x={230} y={474} size={16} anchor="start" fill={INK2}>{L.instantJump}</Lbl>
+        <Check x={34} y={520} size={18} color={GREEN} />
+        <Chip x={104} y={520} label={L.inO1} color={GREEN} fontSize={16} h={28} />
+        <Lbl x={230} y={520} size={16} anchor="start" fill={INK2}>{L.instantJump}</Lbl>
       </g>
       <g opacity={listVerdict}>
-        <Cross x={34} y={510} size={18} color={DANGER} />
-        <Chip x={150} y={510} label={L.scanAll} color={DANGER} fontSize={16} h={28} />
+        <Cross x={34} y={556} size={18} color={DANGER} />
+        <Chip x={150} y={556} label={L.scanAll} color={DANGER} fontSize={16} h={28} />
       </g>
-      <Lbl x={195} y={548} size={16} weight={700} fill={GREEN}>{L.raceResult}: {L.hashTable}</Lbl>
+      <Lbl x={195} y={592} size={16} weight={700} fill={GREEN}>{L.raceResult}: {L.hashTable}</Lbl>
     </motion.g>
   );
 }

@@ -80,15 +80,27 @@ verified, 5 s one-shot wait, focus toggle asserted at 390, svg/lane/vars contain
   gate), the scanner dot at the line's start, the verdicts still hidden, نتيجة السباق /
   the race result visible. REST: bar ROW 2 `in_list = 5 in my_list`; table `in_set True` +
   `in_list True`; the dot landed BETWEEN the hash gate and the 5 slot (the desktop idiom —
-  never on the slot's glyph; the FIRST shoot had it landing ON the «5» and occluding it —
-  fixed: gate 166..222, dot lands 238, slot 252..300, True chip 332); the list track's
-  «list» tag now clears the 5-in-my_list chip (3 px, matching the set track's proven
-  geometry — the first shoot had them at 1 px, the chip grazing the label); ✗ Cross visible
-  left of the O(n) chip (the first shoot had the chip centered over its own Cross — chip
-  center 104 → 150); the scanner rides the dashed line (30..350) not the track edge
-  (first shoot started the dot at x 16, half-clipped); ✓ in → O(1) + قفزة واحدة مباشرة /
-  one direct jump; نتيجة السباق: جدول التجزئة / the race result: the hash table. No card on
+  never on the slot's glyph; an earlier cut had it landing ON the «5» and occluding it —
+  fixed: gate 166..222, dot lands 238, slot 252..300); ✗ Cross visible left of the O(n)
+  chip (an earlier cut had the chip centered over its own Cross — chip center 104 → 150);
+  the scanner rides the dashed line (30..350) not the track edge; ✓ in → O(1) + قفزة واحدة
+  مباشرة / one direct jump; نتيجة السباق: جدول التجزئة / the race result: the hash table.
+  No card on
   s5 (the desktop pattern — the verdicts ride inline rows below the tracks).
+  THE ARROW-BAND FIX (the 16:27 rejection — the s5 lines above were REWRITTEN after the
+  re-shoot; the earlier claim that the «list» tag "now clears" was about the CHIP graze and
+  missed the real offender): the player's prev/next arrows (‹ ›) overlay the stage at
+  svg y ≈ 348..392, x ≤ 64 / x ≥ 326 — the rejected shoot's list track (348..452, full
+  width) put its «list» tag at (32,368) UNDER the ‹ arrow (EN read «st», AR hid it) and the
+  arrow grazed the track border and the «5 in my_list» chip. FIXED by moving the list track
+  BELOW the arrow band: track y 396..500 («list» tag (32,416), chip (92,438), cells
+  454..498, scanner line 476 — everything inside the arrow-free band), the verdict rows
+  follow at 520/556/592. The final s5 frames (re-shot AR+EN × 390+360, entry+rest, 8
+  frames + their 16 crops) read: the ‹ › circles sit in their own clear band between the
+  set and list tracks, touching nothing; «list» reads WHOLE in both locales; the chip, the
+  cells and the track borders are clear of both arrows; the bar/table states byte-identical
+  to the oracle (row 2 barred at rest, in_set/in_list True). The set track (268..340) was
+  already above the band.
 
 ### phone 360 (the watcher's acceptance column, ORDERS 15:58 — 360×740, the same focus-mode protocol)
 

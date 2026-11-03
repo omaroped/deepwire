@@ -1,0 +1,5 @@
+# rb-frames-phone-fit green — 2026-11-03T00:29:47.661Z
+contract: the rb-frames stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × steps 1..5
+slices: FRM_VW=* FRM_LOC=* FRM_STEPS=*
+ROW COUNT: 20 rows, 0 red
+failures: 0

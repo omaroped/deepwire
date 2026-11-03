@@ -778,9 +778,15 @@ lawEq("the chaining equation IS the tree's chain: T_world_ball = T_world_base ·
   RB_FRAMES_SCENE_LABELS.en.chainEq, "T_world_base · T_base_camera · T_camera_ball = T_world_ball");
 
 /* ============================================================
-   E. PHONE 390 GEOMETRY + PROSE-NUMBER LAWS (ORDERS 08:30 / 08:48)
+   E. PHONE STAGE GEOMETRY + PROSE-NUMBER LAWS (ORDERS 08:30 / 08:48;
+   RE-PINNED for the FL63 phone-fit redo, Director IM 00:26 — the
+   390×680 portrait composition was born 20/20 RED on the
+   rb-frames-phone-fit law and is REBUILT on the accepted rb-fsm
+   pattern: the stage is now a 960×540 box rendered full-width on
+   MVIEW = fitView(WORLD_BOUNDS, 960, 540, 28), the teaching panel
+   is HTML OUTSIDE the bounded window).
 
-   The 390 mobile layout is authored geometry, not a scaled desktop:
+   The phone stage is authored geometry, not a scaled desktop:
    the frame-name lanes and the s4 captions are pure lane helpers
    (mStageLanes / mRotateNote / mRotLabel in rb-frames-scene-mobile)
    off DERIVED screen points. This group recomputes their EXACT boxes
@@ -795,9 +801,10 @@ lawEq("the chaining equation IS the tree's chain: T_world_ball = T_world_base ·
        drive end (segment-vs-box clip).
    Text boxes use the documented width model: Arabic 0.52 u/char,
    space 0.30 u/char, other 0.58 u/char at the authored font size,
-   ×1.05 for weight ≥ 600 (conservative for the shipped families —
-   it measured the ORIGINAL defects: the s4 EN caption box reached
-   x 385 past the 355.7 wall, the old camera lane hit the chassis).
+   ×1.05 for weight ≥ 600 (conservative for the shipped families).
+   The authored sizes are the module's M_TXT_U / M_CAP_U (40/38 u —
+   ≥ 12 css px rendered at the 360 scale ≈ 0.325) — layout, never a
+   text shrink.
    And the PROSE-NUMBER law: every (x, y) m pair in the rb-frames
    prose/labels sources must be a 2-dp value the poses module
    actually computes (ORDERS 08:19: a hand-typed number must never
@@ -805,17 +812,19 @@ lawEq("the chaining equation IS the tree's chain: T_world_ball = T_world_base ·
    ============================================================ */
 
 const {
-  MVIEW, mStageLanes, mRotateNote, mRotLabel,
+  MVIEW, mStageLanes, mRotateNote, mRotLabel, M_TXT_U, M_CAP_U,
 } = await import("../../src/components/animations/robotics/rb-frames-scene-mobile.tsx");
 
+/* --- E0. the authored text floor (the 12 px law at the 360 scale) --- */
+law(`the phone stage's authored text sizes clear 12 css px at the 360 render scale (M_TXT_U ${M_TXT_U} / M_CAP_U ${M_CAP_U} ≥ 38)`,
+  M_TXT_U >= 38 && M_CAP_U >= 38);
+
 /* --- E1. the MVIEW derivation (D2b: fitView arithmetic, no hand placement) --- */
-const M_AREA_Y = 100;
-const M_AREA_H = 328; /* the phone band: y 100..428 of the 390×680 composition */
-const mfitRe = fitView(WORLD_BOUNDS, 390, M_AREA_H, 12);
-law("MVIEW is fitView(WORLD_BOUNDS, 390, 328, 12) shifted into the band — the phone twin of the kit VIEW (D2b)",
+const mfitRe = fitView(WORLD_BOUNDS, 960, 540, 28);
+law("MVIEW is fitView(WORLD_BOUNDS, 960, 540, 28) — the phone twin of the kit VIEW on the WHOLE phone box (D2b; the chrome moved to HTML)",
   MVIEW.pxPerM === mfitRe.pxPerM
-  && MVIEW.toScreen({ x: 0, y: 0 }).x === q2(mfitRe.origin.x + 0 * mfitRe.pxPerM)
-  && Math.abs(MVIEW.toScreen({ x: 0, y: 0 }).y - (mfitRe.origin.y + M_AREA_Y)) <= 0.01);
+  && MVIEW.toScreen({ x: 0, y: 0 }).x === mfitRe.toScreen({ x: 0, y: 0 }).x
+  && MVIEW.toScreen({ x: 0, y: 0 }).y === mfitRe.toScreen({ x: 0, y: 0 }).y);
 
 /* --- E2. the arena's inner rect (the room through MVIEW, minus half
    the 5 px wall stroke, minus the 4 px clearance) --- */
@@ -827,11 +836,11 @@ const ARENA = {
   x1: Math.max(roomA.x, roomB.x) - 6.5,
   y1: Math.max(roomA.y, roomB.y) - 6.5,
 };
-lawEq("the 390 ARENA (room rect − 2.5 px wall half-stroke − 4 px clearance) is the derived rect (measured at writing time)",
+lawEq("the phone ARENA (room rect − 2.5 px wall half-stroke − 4 px clearance) is the derived rect (measured at writing time)",
   JSON.stringify({
     x0: f2(ARENA.x0), y0: f2(ARENA.y0), x1: f2(ARENA.x1), y1: f2(ARENA.y1),
   }),
-  JSON.stringify({ x0: "40.81", y0: "190.16", x1: "349.18", y1: "346.77" }));
+  JSON.stringify({ x0: "138.02", y0: "102.26", x1: "821.98", y1: "457.10" }));
 
 /* --- E3. the rover chassis bbox model (0.40 × 0.30 m through MVIEW) --- */
 const roverBox = (base) => {
@@ -849,8 +858,8 @@ const roverBBox = roverBox(baseB);
 lawEq("the rover chassis bbox at the drive ends is the rotated 0.40×0.30 m rect (measured at writing time)",
   JSON.stringify([roverABox, roverBBox].map((b) => ({ x0: f2(b.x0), x1: f2(b.x1), y0: f2(b.y0), y1: f2(b.y1) }))),
   JSON.stringify([
-    { x0: "89.84", x1: "130.54", y0: "291.68", y1: "325.60" },
-    { x0: "232.67", x1: "273.37", y0: "260.43", y1: "294.35" },
+    { x0: "251.96", x1: "340.20", y0: "330.01", y1: "403.59" },
+    { x0: "561.72", x1: "649.96", y0: "262.25", y1: "335.83" },
   ]));
 
 /* --- E4. the bbox model (the documented width estimate) --- */
@@ -902,10 +911,10 @@ for (const lang of ["ar", "en"]) {
     const lanes = mStageLanes(baseS, camS, pS, wS);
     const rb = name === "A" ? roverABox : roverBBox;
     const items = [
-      ["world", lanes.world, lab.nWorld, 13.5, true, "middle"],
-      ["base", lanes.base, lab.nBase, 13.5, true, "middle"],
-      ["camera", lanes.cam, lab.nCamera, 13.5, true, "middle"],
-      ["P", lanes.p, lab.pName, 14, true, "middle"],
+      ["world", lanes.world, lab.nWorld, M_TXT_U, true, "middle"],
+      ["base", lanes.base, lab.nBase, M_TXT_U, true, "middle"],
+      ["camera", lanes.cam, lab.nCamera, M_TXT_U, true, "middle"],
+      ["P", lanes.p, lab.pName, M_TXT_U, true, "middle"],
     ];
     for (const [k, c, s, sz, bd, an] of items) {
       const b = textBox(c, s, sz, bd, an);
@@ -925,8 +934,8 @@ for (const lang of ["ar", "en"]) {
   const camS = MVIEW.toScreen(cam);
   const pS = MVIEW.toScreen(P_WORLD);
   const rotS = `${lab.rotLabel} ${lang === "ar" ? "٥٥°" : "55°"}`;
-  const rotB = textBox(mRotLabel(camS), rotS, 13.5, true, "middle");
-  const noteB = textBox(mRotateNote(pS), lab.ballStatic, 13.5, false, "end");
+  const rotB = textBox(mRotLabel(camS), rotS, M_CAP_U, true, "middle");
+  const noteB = textBox(mRotateNote(pS), lab.ballStatic, M_CAP_U, false, "end");
   for (const [k, b] of [["rotLabel", rotB], ["ballStatic", noteB]]) {
     const m = Math.min(b.x0 - ARENA.x0, ARENA.x1 - b.x1, b.y0 - ARENA.y0, ARENA.y1 - b.y1);
     worstLaneClear = Math.min(worstLaneClear, m);
@@ -981,67 +990,59 @@ law(`every (x, y) m pair in the rb-frames prose/labels is a module-computed valu
 
 
 /* ============================================================
-   F. PHONE FOLD LAW (Director IM 15:22 — the rb-frames born-RED
-   row of the FL17 §5 walk, next-worst concept after rb-ik).
-   MEASURED at 390×844 / 360×844 DPR2 (frame probe, evidence
-   docs/evidence/D/FL17/spec-rb-frames/): the d18 stage frame
-   shows a 240 css window; the 390×680 stage svg renders at
-   ≈0.872 css/u (390) and ≈0.795 css/u (360) → the FIRST VIEW
-   ends at ≈275 u (390) / ≈302 u (360). Born RED (measured on
-   tip 9b7adac+): the s1 two live P readouts sat in the Panel
-   card at y 492/540 (footer 586) and the s3 chaining equation
-   + worked rows at y 466..602 — ALL below the fold at BOTH
-   widths (probe vis=false, both locales). Law: the §5-critical
-   rows must be authored ≤ FOLD_U u and must NOT live in the
-   below-fold Panel card; their short hints must wrap to ONE
-   line in BOTH locales. Shrink-only: the bound never rises.
+   F. PHONE TEACHING-SURFACE LAW (born Director IM 15:22 as the
+   fold law; RE-PINNED for the FL63 phone-fit redo, Director IM
+   00:26): the phone composition is the accepted rb-fsm pattern —
+   each MStep* owns one MStage svg (960×540, the stage OWNS the
+   first-view band) plus one MPanel HTML teaching card that
+   PORTALS to the end of the overlay's narration card (OUTSIDE
+   the bounded .dw-stage-frame window — the rb-frames-phone-fit
+   law's no-rest-overflow clause). This group pins the STRUCTURE
+   (source-level, the modules are the one source):
+     F0  every MStep body renders MStage + MPanel and the old
+         in-svg <Panel card appears NOWHERE;
+     F1  s1's two live P readouts ride the panel (MRow), never a
+         below-fold svg row;
+     F2  s3's chaining equation breaks AT «=» (the factor chain
+         + «=» on line 1, the product alone on line 2) and its
+         worked rows are MRow HTML — factors + product in tree
+         order (ORDERS 16:58);
+     F3  every step's teaching hint rides the panel's MHint at
+         13 px with the step's FULL hint key.
+   No literal y={n} content rows exist in any MStep body (the
+   stage geometry is derived through MVIEW/MStageFrames and the
+   named constants — never hand-placed fold-adjacent literals).
    ============================================================ */
-const FOLD_U = 255; /* ≈275 u measured 390 fold − 20 u safety; 360 folds lower */
 const panelsFoldSrc = readFileSync(join(HERE, "../..", "src/components/animations/robotics/rb-frames-mobile-panels.tsx"), "utf8");
 const stepBody = (name) => {
   const start = panelsFoldSrc.indexOf(`export function ${name}`);
   const next = panelsFoldSrc.indexOf("export function", start + 10);
   return panelsFoldSrc.slice(start, next > start ? next : undefined);
 };
-const foldOf = (name, hintKey) => {
-  const b = stepBody(name);
-  const ys = [...b.matchAll(/y=\{(\d+)\}/g)].map((m) => +m[1]);
-  return { panel: b.includes("<Panel"), maxY: ys.length ? Math.max(...ys) : -1, hint: b.includes(hintKey) };
-};
-const foldF1 = foldOf("MStepFrames", "s1HintShort");
-const foldF2 = foldOf("MStepTree", "s3HintShort");
-law(`F1 s1 (frames step): the two live P readouts + footer authored on the FIRST view (max y ${foldF1.maxY} ≤ ${FOLD_U}, no below-fold Panel=${foldF1.panel}, short hint=${foldF1.hint}) — born RED: Panel rows y 492/540, probe vis=false`,
-  !foldF1.panel && foldF1.maxY > 0 && foldF1.maxY <= FOLD_U && foldF1.hint);
-law(`F2 s3 (tree step): the chaining equation + the worked rows authored on the FIRST view (max y ${foldF2.maxY} ≤ ${FOLD_U}, no below-fold Panel=${foldF2.panel}, short hint=${foldF2.hint}) — born RED: equation y 466/486, rows 508/540/572`,
-  !foldF2.panel && foldF2.maxY > 0 && foldF2.maxY <= FOLD_U && foldF2.hint);
-const shortHintOk = (loc) =>
-  ["s1HintShort", "s3HintShort"].every((k) => {
-    const s = RB_FRAMES_SCENE_LABELS[loc][k] ?? "";
-    return s.length > 0 && s.length <= 52 && !/: | — /.test(s);
-  });
-law(`F3 the fold-step hints are ONE-liners (≤ 52 u, no ': '/' — ' splits) in ar+en — born RED: keys absent`,
-  shortHintOk("ar") && shortHintOk("en"));
-
-/* Director ORDERS 16:58 (rb-frames r4 follow-up, before rb-slam): the
-   s3 equation has THREE factors (T_world_base · T_base_camera ·
-   T_camera_ball) but the worked rows showed two factors + the product —
-   T_camera_ball had NO row. Law: the tree step renders ONE worked row
-   per chain hop in tree order — the factors + the product = 3 + 1 = 4
-   rows, T_camera_ball reading the LIVE chain (its translation IS the
-   pInCam read, the violet hop's t) — and the two-line equation breaks
-   AT «=» (the full factor chain + «=» on line 1, the product alone on
-   line 2), never at a middle dot leaving a lone factor on line 1.
-   Born RED: 3 rows, split at " · ". */
-const treeBody4 = stepBody("MStepTree");
-const treeRows = [...treeBody4.matchAll(/<Row y=\{\d+\} label="([^"]+)"/g)].map((m) => m[1]);
+const FSTEPS = ["MStepFrames", "MStepTransform", "MStepTree", "MStepRotate", "MStepEverywhere"];
+const bodies = Object.fromEntries(FSTEPS.map((n) => [n, stepBody(n)]));
+const noLiteralY = (b) => !/ y=\{\d+\}/.test(b);
+law("F0 every MStep body is the accepted pattern (MStage svg + MPanel card, NO in-svg Panel card, no literal y={n} rows)",
+  FSTEPS.every((n) => {
+    const b = bodies[n];
+    return b.includes("<MStage") && b.includes("<MPanel") && !b.includes("<Panel") && noLiteralY(b);
+  }));
+const f1 = bodies.MStepFrames;
+law("F1 s1: the two live P readouts ride the panel as MRows (the §5-critical rows at full size, outside the bounded window)",
+  f1.includes('label={L.pInWorld}') && f1.includes('label={L.pInCam}'));
+const treeB = bodies.MStepTree;
+const treeRows = [...treeB.matchAll(/<MRow label="(T_[a-z_]+)"/g)].map((m) => m[1]);
 const TREE_FACTORS = ["T_world_base", "T_base_camera", "T_camera_ball"];
-const eqAtEquals = treeBody4.includes('L.chainEq.split(" = ")[0] + " ="') &&
-  treeBody4.includes('L.chainEq.split(" = ")[1]');
-law(`F4 s3 worked rows = the chain's factors + the product (${treeRows.length} rows [${treeRows.join(", ")}]; equation breaks at «=»: ${eqAtEquals}) — born RED: two factors + the product, split at the middle dot`,
+const eqAtEquals = treeB.includes('L.chainEq.split(" = ")[0] + " ="') &&
+  treeB.includes('L.chainEq.split(" = ")[1]');
+law(`F2 s3: the equation breaks AT «=» and the worked rows = the chain's factors + the product (${treeRows.length} rows [${treeRows.join(", ")}]) — ORDERS 16:58, now on the panel surface`,
   treeRows.length === TREE_FACTORS.length + 1 &&
   TREE_FACTORS.every((f, i) => treeRows[i] === f) &&
   treeRows[TREE_FACTORS.length] === "T_world_ball" &&
   eqAtEquals);
+const HINT_KEYS = { MStepFrames: "s1Hint", MStepTransform: "s2Hint", MStepTree: "s3Hint", MStepRotate: "s4Hint", MStepEverywhere: "s5Hint" };
+law("F3 every step's teaching hint rides the panel's MHint with its FULL hint key (13 px HTML, wraps naturally)",
+  FSTEPS.every((n) => bodies[n].includes(`<MHint text={L.${HINT_KEYS[n]}}`)));
 
 /* ---------- the verdict ---------- */
 const fails = failures();

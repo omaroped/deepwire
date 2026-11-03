@@ -1,43 +1,46 @@
 "use client";
 
 /* ============================================================
-   Rb-frames scene — MOBILE composition (D8 phone, 390).
-   Below 640 px the 960×540 stage fell under the 12 px law.
-   This composition is authored AT the phone width (viewBox
-   390×680, rendered ≈ 358 px): the stage band on top
-   (y 100..428), the step's readout panel stacked UNDER it
-   (y 446..636) — the accepted D5 stacked pattern
-   (rb-kinematics-scene-mobile). Body text 14 u (≈ 12.9 px
-   rendered), readout values 16 u (≈ 13.3 px), the scene
-   title 18 u (≈ 16.5 px) — nothing authored under 13.5 u.
-   Same room, same rover, same truth, zero copied drawing:
-   the stage is the ONE rb-kit Room + MobileRobotGlyph plus
-   the frames kit's RotTriad/BallGlyph/CamGlyph/MountDot (all
-   view-parametric, rendered here on MVIEW — a fitView
-   derivation of the SAME WORLD_BOUNDS as the desktop VIEW,
-   fitted to the phone band, D2b: no hand-placed origin); the
-   poses come from rb-frames-poses; the arcs map through
-   arcPathM, the phone twin of the kit's arcPathW (that helper
-   is pinned to the kit's module VIEW). The two live P
-   readouts — the teaching point — live in the panel under
-   the stage (frames + rotate steps), the chaining equation
-   and its worked numbers in the tree step's panel, and the
-   rotate step shows the camera row flipping while the world
-   row holds. One importer: rb-frames-scene.tsx
-   (useNarrowViewport(640), the SSR-safe D4l pattern).
-   File-size ratchet (W6-P6.1 barrel pattern): the five
-   MStep* step panels live verbatim in
-   rb-frames-mobile-panels.tsx (imported back through the
-   barrel re-export below); THIS module keeps the phone
-   MVIEW, arcPathM/arcEndM and the shared phone furniture
-   (Hint / NoteLines / Panel / Row) plus the persistent MStage.
+   Rb-frames scene — MOBILE composition (FL63 phone-fit redo,
+   Director IM 00:26). The old 390×680 portrait svg (stage band
+   y 100..428 + panels y 446..636) rendered ~624 css px tall
+   inside the ~240/184 px bounded .dw-stage-frame window — the
+   rb-frames-phone-fit law was born 20/20 RED on it (svgOver
+   352.8 @390 / 356.5 @360; w5b's FL88 frame caught s3's
+   «العالم» chip sitting at the AR 360 fold). REBUILT on the
+   ACCEPTED rb-fsm phone pattern (84dff843):
+
+   - the stage keeps a 960×540 viewBox rendered full-width
+     (≈ 338 px at 390 → scale ≈ 0.352, ≈ 312 px at 360 →
+     ≈ 0.325): in-svg text is authored ≥ 38 u so it renders
+     ≥ 12 css px at BOTH widths (12/0.325 = 36.9 → 38);
+   - the teaching panel is a real HTML card (MPanel, the shared
+     rb-mobile-stage primitive) that PORTALS to the end of the
+     overlay's narration card — outside the bounded window, so
+     the stage svg OWNS the first view and nothing inside the
+     frame scrolls (the law's no-rest-overflow clause);
+   - the title is sr-only (MFramesStage h3) and the DWG tag
+     lives in the panel head (FCapHead in -mobile-panels — the
+     accepted rb-fsm FCapHead pattern).
+
+   The stage is the SAME room/rover/frames truth as the desktop:
+   MVIEW = fitView(WORLD_BOUNDS, 960, 540, 28) — the SAME
+   WORLD_BOUNDS as the kit VIEW, fitted to the WHOLE phone box
+   (D2b: fitView arithmetic, no hand-placed origins; the phone
+   box needs no header-band reserve — the title/panel chrome
+   moved to HTML). Every world glyph routes through it; the
+   lanes are small px offsets off DERIVED points, pinned by law
+   E of rb-frames.test.mjs at the new scale. Layout, never a
+   text shrink: every authored unit above is ≥ 38 u.
+   One importer: rb-frames-scene.tsx (useNarrowViewport(640)).
+   File-size ratchet: the five MStep* compositions live in
+   rb-frames-mobile-panels.tsx (re-exported below).
    ============================================================ */
 
 import React from "react";
-import { motion } from "framer-motion";
 import { Aura, Lbl } from "../shared";
-import { SCENE_EASE as EASE } from "../motion";
-import { fitView, makeView, q2, Room, MobileRobotGlyph, type WorldPt } from "./rb-kit";
+import type { ReactNode } from "react";
+import { fitView, Room, MobileRobotGlyph, type WorldPt } from "./rb-kit";
 import {
   ACC, AMBER, CYAN, VIOLET,
   BallGlyph, CamGlyph, RotTriad,
@@ -48,23 +51,25 @@ import {
 } from "./rb-frames-poses";
 import type { RbFramesLabels } from "./rb-frames-scene-labels";
 
-/* ---------- the phone band view (D2b: fitView, no hand placement) ---------- */
+/* ---------- the phone stage view (D2b: fitView, no hand placement) ---------- */
 
-const M_AREA_Y = 100; /* the stage band of the 390×680 composition … */
-const M_AREA_H = 328; /* … 428 − 100: below the hint, above the panel */
-const _mfit = fitView(WORLD_BOUNDS, 390, M_AREA_H, 12);
-/** the mobile twin of the kit VIEW — the SAME WORLD_BOUNDS as the
- *  desktop VIEW, fitted to the phone band (fitView arithmetic, not
- *  hand placement); every world glyph on the phone maps through it */
-export const MVIEW = makeView({ x: _mfit.origin.x, y: _mfit.origin.y + M_AREA_Y }, _mfit.pxPerM);
+/** the phone twin of the kit VIEW — the SAME WORLD_BOUNDS fitted to
+ *  the WHOLE 960×540 phone box (no header-band reserve: the chrome
+ *  lives in HTML). Law E1 recomputes exactly this. */
+export const MVIEW = fitView(WORLD_BOUNDS, 960, 540, 28);
+
+/* law-facing authored text sizes: ≥ 38 u renders ≥ 12 css px at the
+   360 scale (≈ 0.325); stage labels and captions both ride 38 u */
+export const M_TXT_U = 38;
+export const M_CAP_U = 38;
 
 /** the phone twin of arcPathW (rb-frames-kit): that helper is pinned
- *  to the kit's module VIEW, the phone band maps through MVIEW */
+ *  to the kit's module VIEW, the phone box maps through MVIEW */
 export function arcPathM(c: WorldPt, rM: number, a0: number, a1: number): string {
   const p = (a: number) => MVIEW.toScreen({ x: c.x + rM * Math.cos(a), y: c.y + rM * Math.sin(a) });
   const p0 = p(a0);
   const p1 = p(a1);
-  const r = q2(rM * MVIEW.pxPerM);
+  const r = (rM * MVIEW.pxPerM).toFixed(2);
   const sweepFlag = a1 > a0 ? 0 : 1; /* the screen sweep inverts with y */
   return `M ${p0.x} ${p0.y} A ${r} ${r} 0 0 ${sweepFlag} ${p1.x} ${p1.y}`;
 }
@@ -77,16 +82,16 @@ export function arcEndM(c: WorldPt, rM: number, a1: number): [number, number, nu
 }
 
 /* ---------- the stage label lanes (pure — ONE source with the CI law) ----------
-   The frame-name lanes are small px offsets off DERIVED points (D2b,
-   never hand-placed absolute px). They are pinned by the CI 390 bbox
-   law (ORDERS 08:30, group E of rb-frames.test.mjs): at the 390 layout,
-   in ar and en, every frame-label and s4 caption bbox lies inside the
-   room's inner rect (≥ 4 px clearance past the 5 px wall stroke) and
-   never intersects the rover chassis bbox across the whole swept drive
-   A→B — nor either sight line. Lanes sit on the FREE side of each
-   glyph: world up-right of its corner triad, base below-right of the
-   rover centre, camera right of the rover's front edge (the old
-   left-side lane touched the chassis), P up-right of the ball. */
+   Small px offsets off DERIVED points (D2b, never hand-placed absolute
+   px), pinned by law E of rb-frames.test.mjs at the 960×540 phone scale
+   (both locales, both drive ends): every frame-label + s4 caption bbox
+   stays inside the room's inner rect, clear of the rover chassis bbox
+   across the swept drive A→B and of both sight lines. Lanes sit on the
+   FREE side of each glyph: world inside the room's lower-left corner
+   (the drive hugs the south wall — the corner's inner side is the
+   free zone), base below the rover's tail, camera below-right of the
+   mast head (off the chassis and both sight lines), P up-right of
+   the ball. */
 
 export interface ScreenPt {
   x: number;
@@ -95,92 +100,37 @@ export interface ScreenPt {
 
 export function mStageLanes(baseS: ScreenPt, camS: ScreenPt, pS: ScreenPt, wS: ScreenPt) {
   return {
-    world: { x: wS.x + 46, y: wS.y - 16 },
-    base: { x: baseS.x + 24, y: baseS.y + 28 },
-    cam: { x: camS.x + 40, y: camS.y + 24 },
-    p: { x: pS.x + 16, y: pS.y - 15 },
+    world: { x: wS.x + 74, y: wS.y - 34 },
+    base: { x: baseS.x + 76, y: baseS.y + 60 },
+    cam: { x: camS.x + 102, y: camS.y + 40 },
+    p: { x: pS.x + 26, y: pS.y - 26 },
   } as const;
 }
 
-/** the s4 frozen-truth note: its RIGHT (reading-start) edge hangs left
- *  of the ball's aura, one 13.5 u line inside the room's upper band —
- *  clear of both sight lines, the pan arc and the rover (CI law E). */
+/** the s4 frozen-truth note: its RIGHT (reading-start) edge hangs
+ *  right of the ball's aura, one 38 u line ABOVE P — clear of both
+ *  sight lines (they end AT P), the pan rail and the rover (law E). */
 export function mRotateNote(pS: ScreenPt) {
-  return { x: pS.x - 36, y: pS.y - 32 } as const;
+  return { x: pS.x + 120, y: pS.y - 68 } as const;
 }
 
-/** the s4 pan readout, up-left of the camera, off the yaw arc */
+/** the s4 pan readout, up-left of the camera, off the yaw rail */
 export function mRotLabel(camS: ScreenPt) {
-  return { x: camS.x - 60, y: camS.y - 36 } as const;
+  return { x: camS.x - 170, y: camS.y - 56 } as const;
 }
 
-/* ---------- shared phone furniture ---------- */
+/* ---------- the phone chrome (one importer line) ---------- */
 
-/* greedy wrap at 52 chars after the authored separators — every
-   line stays ≥ 13.5 u; the five authored hints yield ≤ 3 lines */
-const wrapLines = (s: string): string[] => {
-  if (s.length <= 52) return [s];
-  const out: string[] = [];
-  let cur = "";
-  for (const w of s.split(" ")) {
-    const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 52 && cur) {
-      out.push(cur);
-      cur = w;
-    } else {
-      cur = cand;
-    }
-  }
-  if (cur) out.push(cur);
-  return out;
-};
-
-/* the hint lane above the stage band (≤ 3 lines, y 48..90) */
-export function Hint({ text }: { text: string }) {
-  const lines = text.split(/: | — /).flatMap(wrapLines).slice(0, 3);
-  const ys = lines.length >= 3 ? [48, 69, 90] : lines.length === 2 ? [54, 76] : [58];
+/** Phone chrome for the rb-frames scene: the stage svg OWNS the
+ *  first-view band (rb-frames-phone-fit); the title is sr-only for
+ *  a11y and the DWG tag moved into the teaching panel head (FCapHead,
+ *  authored in -mobile-panels — the accepted rb-fsm pattern). */
+export function MFramesStage({ labels: L, children }: { labels: RbFramesLabels; children: ReactNode }) {
   return (
-    <>
-      {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={ys[i]} size={16} fill="var(--ink-2)">{ln}</Lbl>
-      ))}
-    </>
-  );
-}
-
-/* a centred note inside a panel: ≤ 2 wrapped lines from y down */
-export function NoteLines({ text, y, size = 16, color = "var(--ink-2)" }: {
-  text: string; y: number; size?: number; color?: string;
-}) {
-  const lines = text.split(/: | — /).flatMap(wrapLines).slice(0, 2);
-  return (
-    <>
-      {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={y + i * 20} size={size} fill={color}>{ln}</Lbl>
-      ))}
-    </>
-  );
-}
-
-/* the stacked card: y 446..636 — always clear of the DWG block (642) */
-export function Panel({ children, h = 190 }: { children: React.ReactNode; h?: number }) {
-  return (
-    <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-      <rect x={16} y={446} width={358} height={h} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+    <section className="w-full overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)]">
+      <h3 className="sr-only">{L.title}</h3>
       {children}
-    </motion.g>
-  );
-}
-
-/* a readout row: label left, value right (the D4 Readout grammar) */
-export function Row({ y, label, value, valueColor = "var(--ink)", labelColor = "var(--ink-2)" }: {
-  y: number; label: string; value: string; valueColor?: string; labelColor?: string;
-}) {
-  return (
-    <g>
-      <Lbl x={36} y={y} size={16} anchor="start" fill={labelColor}>{label}</Lbl>
-      <Lbl x={354} y={y} size={16} weight={700} anchor="end" fill={valueColor}>{value}</Lbl>
-    </g>
+    </section>
   );
 }
 
@@ -188,13 +138,11 @@ export function Row({ y, label, value, valueColor = "var(--ink)", labelColor = "
    The desktop stage's twin on MVIEW: room + sight lines + the rb-kit
    rover over its planned drive, the mast mount, the tree's frame
    triads in the shared colour code, the ball that never moves and the
-   frame-name labels. The two live P readout chips are NOT here —
-   on the phone they are the panel under the stage (the teaching point
-   reads at full size, never over the drawing). Lanes are small px
-   offsets off DERIVED points, checked against the swept sight lines at
-   both drive ends so no label crosses a line. */
+   frame-name labels. The live P readouts are NOT here — on the phone
+   they are HTML rows in the teaching panel (the teaching point reads
+   at full size, never over the drawing). */
 
-export function MStage({ labels: L, base, cam }: {
+export function MStageFrames({ labels: L, base, cam }: {
   labels: RbFramesLabels; base: SE2; cam: SE2;
 }) {
   const baseS = MVIEW.toScreen(base);
@@ -216,32 +164,28 @@ export function MStage({ labels: L, base, cam }: {
       {/* the rover: the shared rb-kit robot over its planned drive */}
       <MobileRobotGlyph pose={base} view={MVIEW} trail={DRIVE_PATH} />
 
-      {/* the rigid mount: the mast run, base → camera */}
+      {/* the rigid mount: the mast run, base → camera; the camera body
+          rides 2.2× so it reads at the phone scale (glyph, not text) */}
       <line x1={baseS.x} y1={baseS.y} x2={camS.x} y2={camS.y} stroke={ACC} strokeWidth={1.5} opacity={0.8} />
-      <CamGlyph p={camS} th={cam.th} />
+      <g transform={`translate(${camS.x} ${camS.y}) scale(2.2) translate(${-camS.x} ${-camS.y})`}>
+        <CamGlyph p={camS} th={cam.th} />
+      </g>
 
       {/* the tree's frame triads — the one shared colour code (R5);
           the ball node is the cyan point itself */}
-      <RotTriad p={wS} th={0} identity="world" len={18} labels labelSize={16} />
-      <RotTriad p={baseS} th={base.th} identity="base" len={20} />
-      <RotTriad p={camS} th={cam.th} identity="camera" len={15} />
+      <RotTriad p={wS} th={0} identity="world" len={36} labels labelSize={M_TXT_U} />
+      <RotTriad p={baseS} th={base.th} identity="base" len={40} />
+      <RotTriad p={camS} th={cam.th} identity="camera" len={22} />
 
       {/* the one point — it never moves */}
-      <motion.g
-        initial={{ opacity: 0, scale: 0.6 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.1, ...EASE }}
-        style={{ transformOrigin: `${pS.x}px ${pS.y}px` }}
-      >
-        <Aura x={pS.x} y={pS.y} r={24} color={CYAN} pulse={false} />
-        <BallGlyph x={pS.x} y={pS.y} r={9} />
-      </motion.g>
+      <Aura x={pS.x} y={pS.y} r={44} color={CYAN} pulse={false} />
+      <BallGlyph x={pS.x} y={pS.y} r={14} />
 
-      {/* the frame-name labels, one lane each */}
-      <Lbl x={lanes.world.x} y={lanes.world.y} size={16} weight={700} fill={AMBER}>{L.nWorld}</Lbl>
-      <Lbl x={lanes.base.x} y={lanes.base.y} size={16} weight={700} fill={ACC}>{L.nBase}</Lbl>
-      <Lbl x={lanes.cam.x} y={lanes.cam.y} size={16} weight={700} fill={VIOLET}>{L.nCamera}</Lbl>
-      <Lbl x={lanes.p.x} y={lanes.p.y} size={16} weight={800} fill={CYAN}>{L.pName}</Lbl>
+      {/* the frame-name labels, one lane each (40 u — ≥ 12 px rendered) */}
+      <Lbl x={lanes.world.x} y={lanes.world.y} size={M_TXT_U} weight={700} fill={AMBER}>{L.nWorld}</Lbl>
+      <Lbl x={lanes.base.x} y={lanes.base.y} size={M_TXT_U} weight={700} fill={ACC}>{L.nBase}</Lbl>
+      <Lbl x={lanes.cam.x} y={lanes.cam.y} size={M_TXT_U} weight={700} fill={VIOLET}>{L.nCamera}</Lbl>
+      <Lbl x={lanes.p.x} y={lanes.p.y} size={M_TXT_U} weight={800} fill={CYAN}>{L.pName}</Lbl>
     </g>
   );
 }

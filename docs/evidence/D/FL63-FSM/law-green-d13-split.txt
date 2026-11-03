@@ -1,0 +1,96 @@
+✓ six-concept file set found in the tree (scenes+kits+loops+labels; 46 files, the sta scene family split into barrel+parts+steps)
+✓ retired glyph "MiniArm" → 0 code occurrences across the 46 six-concept files
+✓ retired glyph "RoverMini" → 0 code occurrences across the 46 six-concept files
+✓ retired glyph "BoxRover" → 0 code occurrences across the 46 six-concept files
+✓ retired glyph "RoverGlyph" → 0 code occurrences across the 46 six-concept files
+✓ retired glyph "VacuumGlyph" → 0 code occurrences across the 46 six-concept files
+✓ retired glyph "CobotGlyph" → 0 code occurrences across the 46 six-concept files
+✓ retired glyph "RoverReal" → 0 code occurrences across the 46 six-concept files
+✓ retired glyph "RoverFake" → 0 code occurrences across the 46 six-concept files
+✓ retired glyph "GridWorld" → 0 code occurrences across the 46 six-concept files
+✓ rb-fsm-scene imports glyphs from "./rb-kit"
+✓ rb-see-think-act-scene imports glyphs from "./rb-kit"
+✓ rb-safety-scene imports glyphs from "./rb-kit"
+✓ rb-ros-scene imports glyphs from "./rb-kit"
+✓ rb-ai-scene imports glyphs from "./rb-kit"
+✓ rb-vision-scene imports its glyphs+numbers from "./rb-vision-kit"
+✓ rb-vision-scene imports its robot FK from "./rb-kit" (§8: one FK repo-wide, visionFk2)
+✓ PIX is the audited 10×7 grid (PIX_COLS × PIX_ROWS cells)
+✓ PIX.length == PIX_COLS·PIX_ROWS
+✓ sobelEdges() is deterministic: two calls deep-equal
+✓ sobelEdges().length == PIX_COLS·PIX_ROWS
+✓ sobelEdges() values sit on the 0..6 display scale (min 0, max 6)
+✓ detectBox() deep-equals the audited rect {x:396, y:188, w:186, h:186}
+✓ independent PIX≥3 cluster bbox = cols 2..6 × rows 1..5 and matches detectBox()
+✓ rb-vision-scene SAMPLES pairs (parsed from source)
+✓ the scene prints each sample as PIX[r·PIX_COLS + c] (computed, not authored)
+✓ the printed sample values ARE the PIX cells (audited 1/0/2)
+✓ rb-fsm-scene: fitView( called exactly once (module-scope view)
+✓ rb-ros-scene: fitView( called exactly once (module-scope view)
+✓ rb-safety-scene: fitView( called exactly twice (arm view + yard view, audited)
+✓ rb-ai-scene: fitView( called exactly twice (one per ArmGlyph panel, audited)
+✓ rb-see-think-act-scene: fitView( live in its kit pair (scene 0 + kit 2, audited)
+✓ rb-fsm-scene passes view={...} to its kit glyphs (the metre view reaches the draw)
+✓ rb-see-think-act-scene passes view={...} to its kit glyphs (the metre view reaches the draw)
+✓ rb-safety-scene passes view={...} to its kit glyphs (the metre view reaches the draw)
+✓ rb-ros-scene passes view={...} to its kit glyphs (the metre view reaches the draw)
+✓ rb-ai-scene passes view={...} to its kit glyphs (the metre view reaches the draw)
+✓ rb-fsm-loop: const DUR parses to a finite number
+✓ rb-fsm-loop: DUR == 12 (pinned exactly as read from the tree)
+✓ rb-see-think-act-loop: const DUR parses to a finite number
+✓ rb-see-think-act-loop: DUR == 9 (pinned exactly as read from the tree)
+✓ rb-safety-loop: const DUR parses to a finite number
+✓ rb-safety-loop: DUR == 12 (pinned exactly as read from the tree)
+✓ rb-ros-loop: const DUR parses to a finite number
+✓ rb-ros-loop: DUR == 12 (pinned exactly as read from the tree)
+✓ rb-vision-loop: const DUR parses to a finite number
+✓ rb-vision-loop: DUR == 12 (pinned exactly as read from the tree)
+✓ rb-ai-loop: const DUR parses to a finite number
+✓ rb-ai-loop: DUR == 12 (pinned exactly as read from the tree)
+✓ src/components/animations/ambient/robotics/rb-ai-loop-texts.ts ≤ 400 lines (39)
+✓ src/components/animations/ambient/robotics/rb-ai-loop.tsx ≤ 400 lines (232)
+✓ src/components/animations/ambient/robotics/rb-fsm-loop-texts.ts ≤ 400 lines (49)
+✓ src/components/animations/ambient/robotics/rb-fsm-loop.tsx ≤ 400 lines (137)
+✓ src/components/animations/ambient/robotics/rb-ros-loop-texts.ts ≤ 400 lines (31)
+✓ src/components/animations/ambient/robotics/rb-ros-loop.tsx ≤ 400 lines (169)
+✓ src/components/animations/ambient/robotics/rb-safety-loop-texts.ts ≤ 400 lines (33)
+✓ src/components/animations/ambient/robotics/rb-safety-loop.tsx ≤ 400 lines (130)
+✓ src/components/animations/ambient/robotics/rb-see-think-act-loop-texts.ts ≤ 400 lines (32)
+✓ src/components/animations/ambient/robotics/rb-see-think-act-loop.tsx ≤ 400 lines (127)
+✓ src/components/animations/ambient/robotics/rb-vision-loop-texts.ts ≤ 400 lines (42)
+✓ src/components/animations/ambient/robotics/rb-vision-loop.tsx ≤ 400 lines (210)
+✓ src/components/animations/robotics/rb-ai-clock.ts ≤ 400 lines (37)
+✓ src/components/animations/robotics/rb-ai-kit.tsx ≤ 400 lines (229)
+✓ src/components/animations/robotics/rb-ai-mobile-panels.tsx ≤ 400 lines (364)
+✓ src/components/animations/robotics/rb-ai-poses.ts ≤ 400 lines (84)
+✓ src/components/animations/robotics/rb-ai-scene-labels.ts ≤ 400 lines (130)
+✓ src/components/animations/robotics/rb-ai-scene-mobile.tsx ≤ 400 lines (68)
+✓ src/components/animations/robotics/rb-ai-scene-timeline.tsx ≤ 400 lines (137)
+✓ src/components/animations/robotics/rb-ai-scene.tsx ≤ 400 lines (338)
+✓ src/components/animations/robotics/rb-fsm-scene-labels.ts ≤ 400 lines (82)
+✓ src/components/animations/robotics/rb-fsm-scene-mobile-steps-data.ts ≤ 400 lines (61)
+✓ src/components/animations/robotics/rb-fsm-scene-mobile-steps.tsx ≤ 400 lines (385)
+✓ src/components/animations/robotics/rb-fsm-scene-mobile.tsx ≤ 400 lines (61)
+✓ src/components/animations/robotics/rb-fsm-scene.tsx ≤ 400 lines (381)
+✓ src/components/animations/robotics/rb-ros-kit.tsx ≤ 400 lines (261)
+✓ src/components/animations/robotics/rb-ros-scene-labels.ts ≤ 400 lines (118)
+✓ src/components/animations/robotics/rb-ros-scene-mobile.tsx ≤ 400 lines (352)
+✓ src/components/animations/robotics/rb-ros-scene-tf.tsx ≤ 400 lines (80)
+✓ src/components/animations/robotics/rb-ros-scene.tsx ≤ 400 lines (350)
+✓ src/components/animations/robotics/rb-safety-kit.tsx ≤ 400 lines (75)
+✓ src/components/animations/robotics/rb-safety-scene-labels.ts ≤ 400 lines (112)
+✓ src/components/animations/robotics/rb-safety-scene-mobile.tsx ≤ 400 lines (302)
+✓ src/components/animations/robotics/rb-safety-scene.tsx ≤ 400 lines (373)
+✓ src/components/animations/robotics/rb-safety-zones.ts ≤ 400 lines (112)
+✓ src/components/animations/robotics/rb-see-think-act-kit.tsx ≤ 400 lines (92)
+✓ src/components/animations/robotics/rb-see-think-act-labels.ts ≤ 400 lines (110)
+✓ src/components/animations/robotics/rb-see-think-act-scene-mobile-steps.tsx ≤ 400 lines (374)
+✓ src/components/animations/robotics/rb-see-think-act-scene-mobile.tsx ≤ 400 lines (62)
+✓ src/components/animations/robotics/rb-see-think-act-scene-parts.tsx ≤ 400 lines (9)
+✓ src/components/animations/robotics/rb-see-think-act-scene-steps.tsx ≤ 400 lines (296)
+✓ src/components/animations/robotics/rb-see-think-act-scene.tsx ≤ 400 lines (156)
+✓ src/components/animations/robotics/rb-vision-kit.tsx ≤ 400 lines (188)
+✓ src/components/animations/robotics/rb-vision-scene-labels.ts ≤ 400 lines (96)
+✓ src/components/animations/robotics/rb-vision-scene-mobile.tsx ≤ 400 lines (277)
+✓ src/components/animations/robotics/rb-vision-scene.tsx ≤ 400 lines (383)
+— file budget: worst 385 lines (src/components/animations/robotics/rb-fsm-scene-mobile-steps.tsx), 46 files ≤ 400 —

@@ -29,9 +29,12 @@
  *     the desktop card pattern) is drawn in the same tree — the sum
  *     is never a bare floating label again.
  *
- *   L-IP-S3 SUM INSIDE ITS CARD: the sum's ink bbox (getBBox, the
- *     tight glyph box — no font-box fuzz) sits inside the card's
- *     bbox with ≥ 2 u air on every side (u-space of the 960×540
+ *   L-IP-S3 SUM INSIDE ITS CARD: the sum's font box (getBBox — for
+ *     digit/operator glyphs with no descenders the ink is strictly
+ *     inside it, so this is the CONSERVATIVE containment) sits inside
+ *     the card's DRAWN RECT (the inner <rect>, never the group union
+ *     — the g's bbox includes the sum's own font box and would be
+ *     circular) with ≥ 2 u air on every side (u-space of the 960×540
  *     authored box).
  *
  *   L-IP-S4 CARD INSIDE THE BAND AT REST: scrollTop === 0 and the
@@ -109,6 +112,14 @@ if (!browser) {
         const b = el.getBBox();
         return { t: +b.y.toFixed(1), b: +(b.y + b.height).toFixed(1), l: +b.x.toFixed(1), r: +(b.x + b.width).toFixed(1) };
       };
+      /* the card's box is the DRAWN RECT (card.querySelector("rect")), never
+         the group union — the g's getBBox includes the sum's own font box
+         and would make the containment assertion circular (measured on the
+         first green run: g.t === sum.t exactly, 257.7). The text's getBBox
+         is the FONT BOX (em ascent/descent — Chrome's svg text bbox is not
+         the tight ink); for digit/operator glyphs with no descenders the
+         ink is strictly inside the font box, so font-box ⊆ rect is the
+         CONSERVATIVE form of "the sum ink sits inside its card". */
       const fr = frame.getBoundingClientRect();
       const svgr = svg ? svg.getBoundingClientRect() : null;
       const fontU = sum ? parseFloat(getComputedStyle(sum).fontSize) : null;
@@ -118,7 +129,7 @@ if (!browser) {
         frame: { t: +fr.top.toFixed(1), b: +fr.bottom.toFixed(1) },
         svg: svgr ? { w: +svgr.width.toFixed(1) } : null,
         sum: sum ? { rect: r(sum), bbox: bbox(sum), fontU } : null,
-        card: card ? { rect: r(card), bbox: bbox(card) } : null,
+        card: card ? { rect: r(card), bbox: bbox(card.querySelector("rect") ?? card) } : null,
       };
     };
 

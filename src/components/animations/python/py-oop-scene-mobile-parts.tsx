@@ -105,9 +105,9 @@ export function StepCard({ labels: L }: { labels: PyOopLabels }) {
         <line x1={26} y1={314} x2={134} y2={314} stroke={VIOLET} strokeWidth={1.2} opacity={0.5} />
         <g data-dw-code="true"><Lbl x={80} y={338} size={16}><tspan fill={VIOLET} fontWeight={600}>battery</tspan><tspan fill={INK2}> = </tspan><tspan fill={CYAN} fontWeight={700}>100</tspan></Lbl></g>
         <line x1={26} y1={352} x2={134} y2={352} stroke={VIOLET} strokeWidth={1.2} opacity={0.5} />
-        <g data-dw-code="true"><Lbl x={68} y={378} size={16} fill={INK3}>_battery</Lbl></g>
+        <g data-dw-code="true"><Lbl x={76} y={378} size={16} fill={INK3}>_battery</Lbl></g>
         <g stroke="var(--danger)" strokeWidth={1.5} fill="none">
-          <rect x={112} y={375} width={11} height={9} rx={2} /><path d="M 114.5 375 v -3.2 a 3.5 3.5 0 0 1 7 0 v 3.2" />
+          <rect x={120} y={375} width={11} height={9} rx={2} /><path d="M 122.5 375 v -3.2 a 3.5 3.5 0 0 1 7 0 v 3.2" />
         </g>
       </Fade>
       {/* the object core */}
@@ -170,17 +170,18 @@ export function StepInherit({ labels: L }: { labels: PyOopLabels }) {
       <PyVarsTable x={16} y={152} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
         { name: "Drone", value: "<class '__main__.Drone'>" },
       ]} />
-      {/* the parent frame + its toolkit */}
-      <motion.rect x={45} y={224} width={300} height={56} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.4} initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
+      {/* the parent frame + its toolkit (tab y220 — 6u clear of the
+          class-object table's bottom 214; frame 234..280) */}
+      <motion.rect x={45} y={234} width={300} height={46} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.4} initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
         transition={{ delay: 0.25, duration: 0.8, ease: "linear", opacity: { delay: 0.25, duration: 0.3 } }} />
-      <motion.g initial={{ opacity: 0, scale: 1.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.55, ...EASE }} style={{ transformOrigin: "195px 223px" }}>
-        <rect x={110} y={210} width={170} height={26} rx={8} fill={ACC} />
-        <g data-dw-code="true"><Lbl x={195} y={223} size={16} weight={800} fill="var(--card)">{L.className}</Lbl></g>
+      <motion.g initial={{ opacity: 0, scale: 1.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.55, ...EASE }} style={{ transformOrigin: "195px 233px" }}>
+        <rect x={110} y={220} width={170} height={26} rx={8} fill={ACC} />
+        <g data-dw-code="true"><Lbl x={195} y={233} size={16} weight={800} fill="var(--card)">{L.className}</Lbl></g>
       </motion.g>
       {KIT.map((c, i) => (
         <Fade key={`p-${c.label}`} delay={0.55 + i * 0.25} y={8}>
           <motion.g initial={{ opacity: 1 }} animate={{ opacity: 0.35 }} transition={{ delay: FLY_D[i], duration: 0.25 }}>
-            <Chip x={c.px} y={252} label={c.label} color={c.color} fontSize={16} h={28} /></motion.g>
+            <Chip x={c.px} y={257} label={c.label} color={c.color} fontSize={16} h={28} /></motion.g>
         </Fade>
       ))}
       {/* the bridge draws itself */}
@@ -207,7 +208,7 @@ export function StepInherit({ labels: L }: { labels: PyOopLabels }) {
       {/* toolkit chips COPY across the bridge, staggered */}
       {KIT.map((c, i) => (
         <g key={`f-${c.label}`}>
-          <motion.g initial={{ opacity: 0, x: c.px, y: 252 }} animate={{ opacity: [0, 1, 1, 0], x: [c.px, 195, c.lx], y: [252, 290, c.ly] }}
+          <motion.g initial={{ opacity: 0, x: c.px, y: 257 }} animate={{ opacity: [0, 1, 1, 0], x: [c.px, 195, c.lx], y: [257, 290, c.ly] }}
             transition={{ delay: FLY_D[i], duration: 0.65, times: [0, 0.38, 0.6, 1], ease: "linear", opacity: { delay: FLY_D[i], duration: 0.65, times: [0, 0.08, 0.88, 1] } }}>
             <Chip x={0} y={0} label={c.label} color={c.color} fontSize={16} h={28} lift />
           </motion.g>

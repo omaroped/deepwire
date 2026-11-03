@@ -34,7 +34,7 @@ import { Scene, Lbl, Chip, Check, Aura } from "../shared";
 import { CodeTspan } from "../scene-text";
 import type { PyOopLabels } from "./py-oop-labels";
 import { PY_OOP_SCENE_X1 } from "./py-oop-scene-texts";
-import { ACC, CYAN, GREEN, AMBER, VIOLET, arrowHead, Pop, Fade, GhostSlot, RobotGlyph } from "./py-oop-kit";
+import { ACC, CYAN, GREEN, AMBER, VIOLET, arrowHead, Pop, Fade, RobotGlyph } from "./py-oop-kit";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 import { Hint, MCard, StepCard, StepInherit, StepSuper } from "./py-oop-scene-mobile-parts";
@@ -73,36 +73,37 @@ function StepBlueprint({ labels: L }: { labels: PyOopLabels }) {
       <PyVarsTable x={16} y={152} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
         { name: "Robot", value: "<class '__main__.Robot'>" },
       ]} />
-      {/* the drafting-paper frame draws itself; the class tab stamps */}
-      <motion.rect x={36} y={224} width={318} height={180} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2.4} initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
+      {/* the drafting-paper frame draws itself; the class tab stamps
+          (tab y220 — 6u clear of the class-object table's bottom 214) */}
+      <motion.rect x={36} y={234} width={318} height={170} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2.4} initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
         transition={{ delay: 0.3, duration: 0.8, ease: "linear", opacity: { delay: 0.3, duration: 0.3 } }} />
-      <motion.g initial={{ opacity: 0, scale: 1.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.7, ...EASE }} style={{ transformOrigin: "195px 224px" }}>
-        <rect x={110} y={210} width={170} height={28} rx={9} fill={ACC} />
-        <g data-dw-code="true"><Lbl x={195} y={224} size={16} weight={800} fill="var(--card)">{L.className}</Lbl></g>
+      <motion.g initial={{ opacity: 0, scale: 1.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.7, ...EASE }} style={{ transformOrigin: "195px 234px" }}>
+        <rect x={110} y={220} width={170} height={28} rx={9} fill={ACC} />
+        <g data-dw-code="true"><Lbl x={195} y={234} size={16} weight={800} fill="var(--card)">{L.className}</Lbl></g>
       </motion.g>
       {/* attributes drawn on paper — names only, no values (no instances) */}
       <Fade delay={1.15}>
-        <Lbl x={120} y={252} size={16} weight={700} fill={VIOLET}>{L.attributes}</Lbl>
-        <g data-dw-code="true"><Lbl x={80} y={276} size={16} weight={600} fill={VIOLET}>name</Lbl></g>
-        <line x1={56} y1={290} x2={184} y2={290} stroke={VIOLET} strokeWidth={1.3} opacity={0.55} />
-        <g data-dw-code="true"><Lbl x={80} y={314} size={16} weight={600} fill={VIOLET}>battery</Lbl></g>
-        <line x1={56} y1={328} x2={184} y2={328} stroke={VIOLET} strokeWidth={1.3} opacity={0.55} />
+        <Lbl x={120} y={260} size={16} weight={700} fill={VIOLET}>{L.attributes}</Lbl>
+        <g data-dw-code="true"><Lbl x={80} y={284} size={16} weight={600} fill={VIOLET}>name</Lbl></g>
+        <line x1={56} y1={298} x2={184} y2={298} stroke={VIOLET} strokeWidth={1.3} opacity={0.55} />
+        <g data-dw-code="true"><Lbl x={80} y={322} size={16} weight={600} fill={VIOLET}>battery</Lbl></g>
+        <line x1={56} y1={336} x2={184} y2={336} stroke={VIOLET} strokeWidth={1.3} opacity={0.55} />
       </Fade>
       {/* methods drawn as boxes */}
       <Fade delay={1.4}>
-        <Lbl x={272} y={252} size={16} weight={700} fill={GREEN}>{L.methods}</Lbl>
-        <rect x={222} y={262} width={100} height={32} rx={9} fill="var(--panel)" stroke={GREEN} strokeWidth={1.8} />
-        <g data-dw-code="true"><Lbl x={272} y={278} size={16} weight={600} fill={GREEN}>move()</Lbl></g>
-        <rect x={222} y={300} width={100} height={32} rx={9} fill="var(--panel)" stroke={GREEN} strokeWidth={1.8} />
-        <g data-dw-code="true"><Lbl x={272} y={316} size={16} weight={600} fill={GREEN}>charge()</Lbl></g>
+        <Lbl x={272} y={260} size={16} weight={700} fill={GREEN}>{L.methods}</Lbl>
+        <rect x={222} y={270} width={100} height={32} rx={9} fill="var(--panel)" stroke={GREEN} strokeWidth={1.8} />
+        <g data-dw-code="true"><Lbl x={272} y={286} size={16} weight={600} fill={GREEN}>move()</Lbl></g>
+        <rect x={222} y={308} width={100} height={32} rx={9} fill="var(--panel)" stroke={GREEN} strokeWidth={1.8} />
+        <g data-dw-code="true"><Lbl x={272} y={324} size={16} weight={600} fill={GREEN}>charge()</Lbl></g>
       </Fade>
-      {/* the constructor slot waits */}
+      {/* the constructor slot waits (66..324 — 2u clear of both arrow zones) */}
       <Fade delay={2.1}>
-        <rect x={66} y={344} width={258} height={36} rx={9} fill={ACC} fillOpacity={0.1} stroke={ACC} strokeWidth={1.6} />
-        <g data-dw-code="true"><Lbl x={195} y={362} size={16} weight={700} fill={ACC}>__init__(self)</Lbl></g>
+        <rect x={66} y={352} width={258} height={36} rx={9} fill={ACC} fillOpacity={0.1} stroke={ACC} strokeWidth={1.6} />
+        <g data-dw-code="true"><Lbl x={195} y={370} size={16} weight={700} fill={ACC}>__init__(self)</Lbl></g>
       </Fade>
       {/* a dust shimmer crossing the idle blueprint */}
-      <motion.rect x={40} y={234} width={56} height={160} fill={ACC} initial={{ opacity: 0, x: 0 }} animate={{ opacity: [0, 0.07, 0.07, 0], x: [0, 254] }}
+      <motion.rect x={40} y={244} width={56} height={150} fill={ACC} initial={{ opacity: 0, x: 0 }} animate={{ opacity: [0, 0.07, 0.07, 0], x: [0, 254] }}
         transition={{ delay: 2.4, duration: 1.2, ease: "linear", opacity: { delay: 2.4, duration: 1.2, times: [0, 0.12, 0.88, 1] } }} />
       <Fade delay={2.7}><Lbl x={195} y={424} size={16} fill="var(--ink-3)">{L.blueprint} · {L.noInstances}</Lbl></Fade>
       <MCard>
@@ -135,49 +136,40 @@ function StepBirth({ labels: L }: { labels: PyOopLabels }) {
         { name: "r1.name", value: NAME_V }, { name: "r1.battery", value: "100", fresh: true },
       ]} />
       {/* the blueprint (left) + the ghost instance that will be born (right),
-          the pair shifted +46 u under the 2-row table */}
-      <motion.rect x={16} y={246} width={170} height={170} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
+          the pair in the arrow-free band 246..344 (the ‹ › circles own
+          x ≤ 64 / x ≥ 326 at y ≈ 348..392 — the py-sets 16:27 lesson);
+          the bindings ride the §8 table (fresh markers) — the in-card
+          field rows retire (they cannot clear the arrow zone at 154 u) */}
+      <motion.rect x={16} y={246} width={170} height={98} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
         transition={{ delay: 0.35, duration: 0.8, ease: "linear", opacity: { delay: 0.35, duration: 0.3 } }} />
       <Fade delay={0.6}>
-        <rect x={26} y={232} width={150} height={26} rx={8} fill={ACC} />
-        <g data-dw-code="true"><Lbl x={101} y={245} size={16} weight={800} fill="var(--card)">{L.className}</Lbl></g>
-        <rect x={30} y={334} width={142} height={38} rx={9} fill={ACC} fillOpacity={0.1} stroke={ACC} strokeWidth={1.6} />
-        <g data-dw-code="true"><Lbl x={101} y={353} size={16} weight={700} fill={ACC}>__init__(self)</Lbl></g>
+        <rect x={26} y={240} width={150} height={26} rx={8} fill={ACC} />
+        <g data-dw-code="true"><Lbl x={101} y={253} size={16} weight={800} fill="var(--card)">{L.className}</Lbl></g>
+        <rect x={30} y={296} width={142} height={36} rx={9} fill={ACC} fillOpacity={0.1} stroke={ACC} strokeWidth={1.6} />
+        <g data-dw-code="true"><Lbl x={101} y={314} size={16} weight={700} fill={ACC}>__init__(self)</Lbl></g>
       </Fade>
       <Fade delay={0.7}>
-        <rect x={204} y={246} width={170} height={170} rx={14} fill="none" stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="6 5" opacity={0.55} />
-        <rect x={229} y={232} width={120} height={26} rx={9} fill="none" stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="5 4" opacity={0.5} />
-        <GhostSlot x={216} y={334} w={146} h={34} /><GhostSlot x={216} y={374} w={146} h={34} />
+        <rect x={204} y={246} width={170} height={98} rx={14} fill="none" stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="6 5" opacity={0.55} />
+        <rect x={229} y={240} width={120} height={26} rx={9} fill="none" stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="5 4" opacity={0.5} />
       </Fade>
       {/* the constructor call chip flies into __init__ */}
-      <motion.g initial={{ opacity: 0, x: 195, y: 126 }} animate={{ opacity: [0, 1, 1, 0], x: [195, 150, 101], y: [126, 240, 353] }}
+      <motion.g initial={{ opacity: 0, x: 195, y: 126 }} animate={{ opacity: [0, 1, 1, 0], x: [195, 150, 101], y: [126, 220, 314] }}
         transition={{ delay: 0.9, duration: 0.75, times: [0, 0.3, 0.55, 1], ease: "linear", opacity: { delay: 0.9, duration: 0.75, times: [0, 0.08, 0.88, 1] } }}>
         <Chip x={0} y={0} label={L.initChip} color={ACC} fontSize={16} h={28} glow lift />
       </motion.g>
-      <motion.rect x={30} y={334} width={142} height={38} rx={9} fill={ACC} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.2, 0] }} transition={{ delay: 1.7, duration: 0.5, times: [0, 0.35, 1] }} />
+      <motion.rect x={30} y={296} width={142} height={36} rx={9} fill={ACC} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.2, 0] }} transition={{ delay: 1.7, duration: 0.5, times: [0, 0.35, 1] }} />
       {/* the stamping arrow blueprint → instance, then the card STAMPS out */}
-      <motion.path d="M 186 334 L 204 324" fill="none" stroke={ACC} strokeWidth={2.4} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.9, duration: 0.4, ease: "linear" }} />
-      <Fade delay={2.2}><g>{arrowHead(204, 324, ANG, ACC)}</g></Fade>
+      <motion.path d="M 186 296 L 204 290" fill="none" stroke={ACC} strokeWidth={2.4} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.9, duration: 0.4, ease: "linear" }} />
+      <Fade delay={2.2}><g>{arrowHead(204, 290, ANG, ACC)}</g></Fade>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0.55] }} transition={{ delay: 2.35, duration: 0.8, times: [0, 0.35, 1] }}>
-        <Aura x={289} y={331} r={60} color={ACC} pulse={false} /></motion.g>
-      <motion.g initial={{ opacity: 0, scale: 1.4, rotate: -5 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ delay: 2.3, duration: 0.45, ease: CURVE.standard }} style={{ transformOrigin: "289px 331px" }}>
-        <rect x={204} y={246} width={170} height={170} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
-        <rect x={229} y={232} width={120} height={26} rx={9} fill={GREEN} />
-        <Lbl x={289} y={245} size={16} weight={800} fill="var(--card)">r1</Lbl>
-        <RobotGlyph x={289} y={294} />
+        <Aura x={289} y={295} r={50} color={ACC} pulse={false} /></motion.g>
+      <motion.g initial={{ opacity: 0, scale: 1.4, rotate: -5 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ delay: 2.3, duration: 0.45, ease: CURVE.standard }} style={{ transformOrigin: "289px 295px" }}>
+        <rect x={204} y={246} width={170} height={98} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
+        <rect x={229} y={240} width={120} height={26} rx={9} fill={GREEN} />
+        <Lbl x={289} y={253} size={16} weight={800} fill="var(--card)">r1</Lbl>
+        <RobotGlyph x={289} y={292} lamp={false} />
       </motion.g>
-      {/* attribute fields fill one-by-one */}
-      <motion.g initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 2.8, ...EASE }} style={{ transformOrigin: "289px 338px" }}>
-        <rect x={212} y={323} width={154} height={30} rx={8} fill="var(--panel)" />
-        <g data-dw-code="true"><Lbl x={289} y={338} size={16}><tspan fill={VIOLET} fontWeight={600}>name</tspan><tspan fill={INK2}> = </tspan><CodeTspan text={PY_OOP_SCENE_X1} fill={GREEN} /></Lbl></g>
-      </motion.g>
-      <motion.rect x={212} y={323} width={154} height={30} rx={8} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.14, 0] }} transition={{ delay: 2.8, duration: 0.5, times: [0, 0.35, 1] }} />
-      <motion.g initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 3.05, ...EASE }} style={{ transformOrigin: "289px 384px" }}>
-        <rect x={212} y={369} width={154} height={30} rx={8} fill="var(--panel)" />
-        <g data-dw-code="true"><Lbl x={289} y={384} size={16}><tspan fill={VIOLET} fontWeight={600}>battery</tspan><tspan fill={INK2}> = </tspan><tspan fill={CYAN} fontWeight={700}>100</tspan></Lbl></g>
-      </motion.g>
-      <motion.rect x={212} y={369} width={154} height={30} rx={8} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.14, 0] }} transition={{ delay: 3.05, duration: 0.5, times: [0, 0.35, 1] }} />
-      <Pop x={352} y={242} delay={3.35}><Check x={352} y={242} size={16} color={GREEN} /></Pop>
+      <Pop x={352} y={296} delay={3.35}><Check x={352} y={296} size={16} color={GREEN} /></Pop>
       <MCard>
         <Lbl x={195} y={478} size={16} weight={700} fill={GREEN}>{L.birth}</Lbl>
         <Check x={330} y={478} size={16} color={GREEN} />

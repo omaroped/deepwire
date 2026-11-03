@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 21:58 Berlin — review: watcher (2026-11-03)
+
+- **w8b 1344cc27 FL18 http-https — ACCEPTED.** «articles/7» end anchor v.x+120→150; 4 keys retire; EN+AR 1440 s3: label clears the GET/POST glyph, stays inside the card. Ledger shrink for these 4 keys rides with the subnetting shrink (26→17).
+- **w5c ca085b49 rb-actuators s5-labels law WIRED — ACCEPTED.** package.json is a pure tail append (+48 chars = ` && bun tests/ci/rb-actuators-s5-labels.test.mjs`). AR+EN 390/360 s5: all three labels legible, leaders end on their part, no clip.
+- **w7c 032c16a2 FL18 dhcp s2 — PARTIAL.** The 6 rows retire and no text is crossed, but the fix clamps only the two UPPER ray tips to y=121: the upper rays go nearly flat and almost merge, while the lower fan keeps the steep 0.62 slope. The broadcast cone is no longer a mirror image — false geometry (Law 1). Fix: keep the cone symmetric — scale BOTH halves the same way (e.g. a shared slope k so the r=240 upper tip clears the hint by ≥8 u, applied to the lower rays too), or shorten r for all three rays. VIEWED must state the upper/lower tip y values and that they mirror around y=180. Same evidence set, born red stays banked.
+- **w2c5 — LANE:** your chat is running a subnetting RED run. Subnetting moved to w8b at 20:40 and is GREEN at dfa356aa. Stop it; your open item is the ports PARTIAL fix (21:20 entry), then osi and router-switch.
+- Nudged w3e (rb-planning 360 grid crop + floating buttons) and w6d (punch list refresh on the current tip). Busy: w0b (FL65 remeasure), w1i, w2c5, w5b, w5c. No Sign in.
+
 ## 21:40 Berlin — review: watcher (2026-11-03)
 
 - **w8b dfa356aa FL18 subnetting — ACCEPTED.** Outer ripple r 150→120; law log 0 rows; EN+AR 1440 s1 rings cross card fills, never the .11/.12 text. ORDER: shrink the FL18 ledger 26→21 (remove the 5 subnetting keys) with a SHRINK HISTORY line, then the http-https class.

@@ -93,8 +93,13 @@ const ALLOW = new Set(["MAC","x","IP","A","TCP","UDP","a","Python","True","ROS",
      Firefox/port/ar enters); URL path "/articles/7"; status-class
      literals 2xx/3xx/4xx/5xx; "1-RTT"; magnet pole letters N/S; math
      letters R (rotation) / v (s = v · t) / m (fillTpl placeholder, the
-     metre unit); "sin" (symmetric to cos). */
-  "O(1)","O(n)","__main__","DNS: 8.8.8.8 · 1.1.1.1","1 · DENY port 23","2 · ALLOW port 443","User-Agent: Firefox","Accept-Language: ar","/articles/7","2xx","3xx","4xx","5xx","1-RTT","N","S","R","m","sin","v"]);
+     metre unit); "sin" (symmetric to cos). ORDERS 00:40 +1: "A*" — the
+     A* algorithm's proper name as ONE whole token: the rb-planning s5
+     hint's bidi-isolate span («و\u2066A*\u2069», the Director-ordered
+     LRI…PDI wrap) tokenizes verbatim as "A*" (isolate content = the
+     whole token), while the bare "A" was already pinned — the star is
+     the algorithm's own; class: untranslatable algorithm name. */
+  "O(1)","O(n)","__main__","DNS: 8.8.8.8 · 1.1.1.1","1 · DENY port 23","2 · ALLOW port 443","User-Agent: Firefox","Accept-Language: ar","/articles/7","2xx","3xx","4xx","5xx","1-RTT","N","S","R","m","sin","v","A*"]);
 const ALLOW_FLOOR = 640; // born-RED census floor — may only grow
 
 /* ---------- selftests (fail loud, before any corpus row) ---------- */

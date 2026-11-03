@@ -1,0 +1,9 @@
+rb-planning hint∩pill law — the per-step hint Lbl vs the CameraStage pan/zoom pill, s1–s5 × ar+en @ 1440x900
+law: never intersect; when separated, >= 4 px max-axis air (the gh-pairs convention)
+probe: stage svg text == the step's hint string vs the first button carrying the pill text (HintChip, top-2 centred, delay 700 ms < settle 2400 ms)
+run: 2026-11-03T00:19:01.383Z — selftest PASS 3/3; hungSkips=0 shots=10 (/tmp/hp-birth/shots)
+rows: 0 hint∩pill finding row(s) — GREEN
+bidi rows: 1 و-isolate row(s) — RED (the UBA flips an un-isolated operand; wrap it و⁦…⁨)
+
+RED rb-planning:ar:s5:bidi-waw-ltr-unisolated:waw@30+token=A*
+    authored AR s5 hint carries the LTR run «A*» directly after و (offset 30) with NO LRI…PDI isolate — the UBA resolves the trailing neutral to the RTL level and the operand renders flipped («*A» class); wrap it و⁦…⁨

@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-11-03T00:30:16.931Z",
+  "hint": "الخط المستقيم يصطدم بالجدار — و⁦A*⁩ التفّ حوله",
+  "cells": [
+    {
+      "tag": "1440",
+      "viewport": "1440x900@1",
+      "hintBox": {
+        "x": 940,
+        "y": 210,
+        "w": 278,
+        "h": 21
+      },
+      "sites": [
+        {
+          "sample": "مخطِّط nav2 العامّ في ROS 2 يشغّل A* أو Dijkstra على خريطة التكل",
+          "at": 38,
+          "run": "Dijkstra"
+        }
+      ],
+      "seeded": true,
+      "bar": false,
+      "nTexts": 17,
+      "chips": [
+        "الجشع: فشل",
+        "الجشع: فشل",
+        "A*: ٢٤ خطوة",
+        "A*: ٢٤ خطوة"
+      ],
+      "shot": "/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-green/fl18-rb-planning-hintpill-s5-ar-1440.png",
+      "fail": 0
+    },
+    {
+      "tag": "390",
+      "viewport": "390x844@2",
+      "hintBox": null,
+      "sites": [
+        {
+          "sample": "مخطِّط nav2 العامّ في ROS 2 يشغّل A* أو Dijkstra",
+          "at": 38,
+          "run": "Dijkstra"
+        },
+        {
+          "sample": "مخطِّط nav2 العامّ في ROS 2 يشغّل A* أو Dijkstra على خريطة التكل",
+          "at": 38,
+          "run": "Dijkstra"
+        }
+      ],
+      "seeded": true,
+      "bar": false,
+      "nTexts": 12,
+      "chips": [
+        "الجشع: فشل",
+        "الجشع: فشل",
+        "A*: ٢٤ خطوة",
+        "A*: ٢٤ خطوة"
+      ],
+      "shot": "/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-green/fl18-rb-planning-hintpill-s5-ar-390.png",
+      "fail": 0
+    },
+    {
+      "tag": "360",
+      "viewport": "360x740@2",
+      "hintBox": null,
+      "sites": [
+        {
+          "sample": "مخطِّط nav2 العامّ في ROS 2 يشغّل A* أو Dijkstra",
+          "at": 38,
+          "run": "Dijkstra"
+        },
+        {
+          "sample": "مخطِّط nav2 العامّ في ROS 2 يشغّل A* أو Dijkstra على خريطة التكل",
+          "at": 38,
+          "run": "Dijkstra"
+        }
+      ],
+      "seeded": true,
+      "bar": false,
+      "nTexts": 12,
+      "chips": [
+        "الجشع: فشل",
+        "الجشع: فشل",
+        "A*: ٢٤ خطوة",
+        "A*: ٢٤ خطوة"
+      ],
+      "shot": "/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-green/fl18-rb-planning-hintpill-s5-ar-360.png",
+      "fail": 0
+    }
+  ],
+  "failed": 0
+}

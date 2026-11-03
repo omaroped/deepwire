@@ -80,7 +80,7 @@ export const RB_PLANNING_SCENE_LABELS: Record<"ar" | "en", RbPlanningLabels> = {
     s2Hint: "الحدّ الأمامي يغمر الشبكة: f = g + h يختار",
     s3Hint: "البنفسجي هو جواب A*: أقل عدد خطوات يصل الهدف",
     s4Hint: "الروبوت يجري على مسار A* خطوة خطوة",
-    s5Hint: "الخط المستقيم يصطدم بالجدار — وA* التفّ حوله",
+    s5Hint: "الخط المستقيم يصطدم بالجدار — و⁦A*⁩ التفّ حوله",
     startMark: "A",
     goalMark: "B",
     startCell: "البداية",

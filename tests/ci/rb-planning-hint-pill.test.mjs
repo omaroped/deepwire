@@ -21,6 +21,20 @@
    overlapping, FIRE at 2 px air, stay SILENT far away (fake-first
    ordering, so the live page state cannot leak into the verdicts).
 
+   The bidi-isolate row (Director ORDERS 00:40, born RED on the
+   2c87db6f tree): an LTR token directly after the clitic و must
+   ride an LRI…PDI isolate — the un-isolated «وA*» renders
+   «*A» because the trailing * is a neutral between L and R and the
+   UBA resolves it to the paragraph (RTL) level, laying it LEFT of
+   the A. wawLtrSites() walks each authored AR hint tracking isolate
+   depth (LRI opens, PDI closes — the strict contract; legacy
+   embeds do not count) and flags every و (+ optional spaces — the
+   old stray-space form counts too) that opens an LTR run outside
+   every isolate. The scan is STATIC and env-independent: the probe
+   above already pins stage text == the authored string (hint-missing
+   fires on any drift), so a labels-tree regression cannot hide
+   behind the law's copy.
+
    Birth catalog: frozen at the RED wip; keys may only shrink
    (the fl18-desktop ratchet pattern). Probe-error env noise is
    never frozen.
@@ -49,6 +63,36 @@ mkdirSync(SHOTS, { recursive: true });
 const TERMS = { version: "beta-1", hash: "p1aceh0lder-d0tn0t-5h1p-bef0re-c0unse1", acceptedAt: "2026-10-30T00:00:00.000Z" };
 const SEED = `try { localStorage.setItem("deepwire-terms-v1", ${JSON.stringify(JSON.stringify(TERMS))}); } catch {}`;
 
+const LRI = "\u2066"; /* LEFT-TO-RIGHT ISOLATE — opens the protected run  */
+const FSI = "\u2068"; /* FIRST-STRONG ISOLATE — isolates too (kept out  */
+                       /* of the data: the ordered contract is LRI…PDI) */
+const PDI = "\u2069"; /* POP DIRECTIONAL ISOLATE — closes any isolate     */
+
+/* wawLtrSites(s): every un-isolated LTR run that و opens. Depth walk:
+   LRI/FSI push, PDI pops (max(0,·) — malformed data can never crash
+   the law); inside an isolate nothing is flagged; a و at depth 0 whose
+   next grapheme (spaces skipped — the old «و A» stray-space form
+   counts too) starts [A-Za-z0-9] opens a run that swallows the
+   word-ish tail [A-Za-z0-9*._\-+/] (the operand with its asterisk). */
+function wawLtrSites(s) {
+  const sites = [];
+  let depth = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === LRI) { depth++; continue; }
+    if (c === PDI) { depth = Math.max(0, depth - 1); continue; }
+    if (c === FSI) { depth++; continue; } /* FSI isolates too — conservatively protected */
+    if (depth > 0 || c !== "\u0648") continue;
+    let j = i + 1;
+    while (s[j] === " ") j++;
+    if (!/[A-Za-z0-9]/.test(s[j] ?? "")) continue;
+    let k = j;
+    while (k < s.length && /[A-Za-z0-9*._\-+/]/.test(s[k])) k++;
+    sites.push({ at: i, run: s.slice(j, k) });
+  }
+  return sites;
+}
+
 const PAGES = [
   {
     lang: "ar",
@@ -58,7 +102,7 @@ const PAGES = [
       2: "الحدّ الأمامي يغمر الشبكة: f = g + h يختار",
       3: "البنفسجي هو جواب A*: أقل عدد خطوات يصل الهدف",
       4: "الروبوت يجري على مسار A* خطوة خطوة",
-      5: "الخط المستقيم يصطدم بالجدار — وA* التفّ حوله",
+      5: "الخط المستقيم يصطدم بالجدار — و⁦A*⁩ التفّ حوله",
     },
   },
   {
@@ -73,6 +117,26 @@ const PAGES = [
     },
   },
 ];
+
+/* ---------- bidi-isolate pre-flight: the authored AR hints ----------
+   Static and env-independent (no browser needed to fail): any و +
+   un-isolated LTR run in the authored strings is a row. */
+const bidiRows = [];
+for (const cfgBase of PAGES) {
+  if (cfgBase.lang !== "ar") continue;
+  for (const n of STEPS) {
+    for (const site of wawLtrSites(cfgBase.hints[n] ?? "")) {
+      bidiRows.push({
+        lang: cfgBase.lang,
+        step: n,
+        kind: "bidi-waw-ltr-unisolated",
+        detail: `authored AR s${n} hint carries the LTR run «${site.run}» directly after و (offset ${site.at}) with NO LRI…PDI isolate — the UBA resolves the trailing neutral to the RTL level and the operand renders flipped («*A» class); wrap it و${LRI}…${PDI}`,
+        sig: `waw@${site.at}+token=${site.run}`,
+      });
+    }
+  }
+}
+for (const r of bidiRows) console.log(`  RED rb-planning s${r.step} ${r.lang} [${r.kind}] ${r.detail}`);
 
 /* bounded(op, label) — verbatim from the fl18-desktop driver. */
 const bounded = (op, label) =>
@@ -284,8 +348,34 @@ if (frozen.size > 0) {
   ok("hint∩pill ratchet: every key's red count only shrank", grown.length === 0);
 }
 
+/* ---------- ratchet 2: the و-isolate birth catalog (shrink-only) ---------- */
+const FL18_WAW_ISO_RED_BIRTH = {
+  /* FROZEN at the pre-fix tree (2c87db6f + the 0987fa3a pull): the s5-ar
+     hint «… — وA* التفّ حوله» carries the bare LTR operand after the
+     clitic و — the served 1440 frame renders «*A» (Director ORDERS
+     00:40). Policy: keys may ONLY shrink (fixes); counts may only
+     fall; the scanner's offsets are authored-string indices, so the
+     key is stable under any rebuild. */
+  "keys": {
+    "rb-planning:ar:s5:bidi-waw-ltr-unisolated:waw@30+token=A*": 1,
+  },
+};
+const wawKeyOf = (r) => `rb-planning:${r.lang}:s${r.step}:${r.kind}:${r.sig}`;
+{
+  const seenNow = new Map();
+  for (const r of bidiRows) seenNow.set(wawKeyOf(r), (seenNow.get(wawKeyOf(r)) || 0) + 1);
+  const unknown = [...seenNow.keys()].filter((k) => !(k in FL18_WAW_ISO_RED_BIRTH.keys));
+  const grown = Object.entries(FL18_WAW_ISO_RED_BIRTH.keys).filter(([k, v]) => (seenNow.get(k) || 0) > v);
+  ok(`و-isolate ratchet: no un-isolated LTR-after-و site outside the born-RED list (${Object.keys(FL18_WAW_ISO_RED_BIRTH.keys).length} key)`, unknown.length === 0);
+  if (unknown.length) for (const k of unknown.slice(0, 8)) console.log(`  NEW ${k}`);
+  ok("و-isolate ratchet: every key's red count only shrank", grown.length === 0);
+}
+
 /* ---------- the law itself ---------- */
 ok("hint∩pill law: the per-step hint box and the pan/zoom pill never intersect and keep >= 4 px air (rb-planning s1–s5, ar+en @1440)", findingRows.length === 0);
+/* the bidi row is env-independent — it gates even when the browser
+   phase is env-skipped (the static layer cannot hide behind an env) */
+ok("bidi law: every LTR token after و in the AR hints rides an LRI…PDI isolate (rb-planning s1–s5 authored strings)", bidiRows.length === 0);
 
 /* ---------- report + catalog output ---------- */
 const lines = [];
@@ -294,20 +384,25 @@ lines.push(`law: never intersect; when separated, >= 4 px max-axis air (the gh-p
 lines.push(`probe: stage svg text == the step's hint string vs the first button carrying the pill text (HintChip, top-2 centred, delay 700 ms < settle 2400 ms)`);
 const selftestVerdict = selftest && !selftest.__hung && selftest.injected && selftest.intersectFires && selftest.airFires && selftest.farSilent ? "PASS 3/3" : "SEE LOG";
 lines.push(`run: ${new Date().toISOString()} — selftest ${selftestVerdict}; hungSkips=${hungSkips} shots=${shots} (${SHOTS})`);
-lines.push(`rows: ${findingRows.length} finding row(s) — ${findingRows.length === 0 ? "GREEN" : `RED (born RED on the pre-fix tree; the birth catalog may only shrink)`}`);
+lines.push(`rows: ${findingRows.length} hint∩pill finding row(s) — ${findingRows.length === 0 ? "GREEN" : `RED (born RED on the pre-fix tree; the birth catalog may only shrink)`}`);
+lines.push(`bidi rows: ${bidiRows.length} و-isolate row(s) — ${bidiRows.length === 0 ? "GREEN (every LTR token after و rides an LRI…PDI isolate)" : "RED (the UBA flips an un-isolated operand; wrap it و\u2066…\u2068)"}`);
 lines.push("");
 for (const r of rows) {
   lines.push(r.kind === "probe-error"
     ? `ENV rb-planning@1440:${r.lang}:s${r.step} [probe-error] ${r.detail}`
     : `RED rb-planning@1440:${r.lang}:s${r.step}:${r.kind}:${r.sig}\n    ${r.detail}`);
 }
-const catPath = join(OUT_DIR, "law-red-rb-planning-hint-pill-ar-en.txt");
+for (const r of bidiRows) {
+  lines.push(`RED rb-planning:${r.lang}:s${r.step}:${r.kind}:${r.sig}\n    ${r.detail}`);
+}
+const catPath = join(OUT_DIR, "law-red-rb-planning-hint-pill-ar-en.txt"); /* name kept: the catalog carries both classes */
 writeFileSync(catPath, lines.join("\n") + "\n");
 console.log(`  catalog → ${catPath}`);
 console.log(`  frames → ${SHOTS} (${shots})`);
 console.log(
-  findingRows.length === 0
-    ? "rb-planning-hint-pill: ✓ hint ∩ pan/zoom pill = ∅ and air >= 4 px on every scanned 1440 frame"
+  findingRows.length === 0 && bidiRows.length === 0
+    ? "rb-planning-hint-pill: ✓ hint ∩ pan/zoom pill = ∅ and air >= 4 px on every scanned 1440 frame; every LTR token after و isolated"
     : "rb-planning-hint-pill: ✗ findings above — fix the scene by class, one class per commit, evidence per the claim"
 );
-process.exit(failures() > 0 || (!serverUp.up || !browser ? 0 : findingRows.length > 0) ? 1 : 0);
+const redNow = findingRows.length > 0 || bidiRows.length > 0;
+process.exit(failures() > 0 || (!serverUp.up || !browser ? 0 : redNow) ? 1 : 0);

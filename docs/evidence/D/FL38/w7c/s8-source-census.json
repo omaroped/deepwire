@@ -1,0 +1,183 @@
+{
+  "audit": "FL38-w7c §8 source audit (FINISH-LINE §3 line 38) — Director ORDERS 00:20",
+  "scope": "every py-* concept, AR+EN, from src/content/python (authored source, not generated)",
+  "fourParts": [
+    "why الفكرة:/The idea:",
+    "what you see على المسرح/on stage",
+    "number to watch مثال بالأرقام:/Worked example: + digit anchor",
+    "common mistake خطأ شائع:/Common mistake:"
+  ],
+  "totals": {
+    "concepts": 15,
+    "narrationsAR": 75,
+    "narrationsEN": 75,
+    "missingRows": 0
+  },
+  "concepts": [
+    {
+      "cid": "py-conditions",
+      "steps": {
+        "ar": 5,
+        "en": 5
+      },
+      "missing": {
+        "ar": [],
+        "en": []
+      }
+    },
+    {
+      "cid": "py-dicts",
+      "steps": {
+        "ar": 5,
+        "en": 5
+      },
+      "missing": {
+        "ar": [],
+        "en": []
+      }
+    },
+    {
+      "cid": "py-exceptions",
+      "steps": {
+        "ar": 5,
+        "en": 5
+      },
+      "missing": {
+        "ar": [],
+        "en": []
+      }
+    },
+    {
+      "cid": "py-files",
+      "steps": {
+        "ar": 5,
+        "en": 5
+      },
+      "missing": {
+        "ar": [],
+        "en": []
+      }
+    },
+    {
+      "cid": "py-functions",
+      "steps": {
+        "ar": 5,
+        "en": 5
+      },
+      "missing": {
+        "ar": [],
+        "en": []
+      }
+    },
+    {
+      "cid": "py-libraries",
+      "steps": {
+        "ar": 5,
+        "en": 5
+      },
+      "missing": {
+        "ar": [],
+        "en": []
+      }
+    },
+    {
+      "cid": "py-lists",
+      "steps": {
+        "ar": 5,
+        "en": 5
+      },
+      "missing": {
+        "ar": [],
+        "en": []
+      }
+    },
+    {
+      "cid": "py-loops",
+      "steps": {
+        "ar": 5,
+        "en": 5
+      },
+      "missing": {
+        "ar": [],
+        "en": []
+      }
+    },
+    {
+      "cid": "py-modules",
+      "steps": {
+        "ar": 5,
+        "en": 5
+      },
+      "missing": {
+        "ar": [],
+        "en": []
+      }
+    },
+    {
+      "cid": "py-oop",
+      "steps": {
+        "ar": 5,
+        "en": 5
+      },
+      "missing": {
+        "ar": [],
+        "en": []
+      }
+    },
+    {
+      "cid": "py-operators",
+      "steps": {
+        "ar": 5,
+        "en": 5
+      },
+      "missing": {
+        "ar": [],
+        "en": []
+      }
+    },
+    {
+      "cid": "py-sets",
+      "steps": {
+        "ar": 5,
+        "en": 5
+      },
+      "missing": {
+        "ar": [],
+        "en": []
+      }
+    },
+    {
+      "cid": "py-tuples",
+      "steps": {
+        "ar": 5,
+        "en": 5
+      },
+      "missing": {
+        "ar": [],
+        "en": []
+      }
+    },
+    {
+      "cid": "py-types",
+      "steps": {
+        "ar": 5,
+        "en": 5
+      },
+      "missing": {
+        "ar": [],
+        "en": []
+      }
+    },
+    {
+      "cid": "py-variables",
+      "steps": {
+        "ar": 5,
+        "en": 5
+      },
+      "missing": {
+        "ar": [],
+        "en": []
+      }
+    }
+  ]
+}

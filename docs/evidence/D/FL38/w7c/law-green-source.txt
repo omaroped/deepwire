@@ -1,0 +1,31 @@
+FL38-w7c — §8 SOURCE audit born run (Director ORDERS 00:20)
+tip 0987fa3 | command: bun tests/ci/py-ss8-source.test.mjs | selftest: 11/11 assertions (law proven RED-capable)
+---
+✓ selftest: complete AR+EN narration stays clean
+✓ selftest: AR why fires
+✓ selftest: AR see fires
+✓ selftest: AR number fires
+✓ selftest: AR number-no-digit fires
+✓ selftest: AR mistake fires
+✓ selftest: EN why fires
+✓ selftest: EN see fires
+✓ selftest: EN number fires
+✓ selftest: EN number-no-digit fires
+✓ selftest: EN mistake fires
+✓ py-conditions: AR and EN step counts match
+✓ py-dicts: AR and EN step counts match
+✓ py-exceptions: AR and EN step counts match
+✓ py-files: AR and EN step counts match
+✓ py-functions: AR and EN step counts match
+✓ py-libraries: AR and EN step counts match
+✓ py-lists: AR and EN step counts match
+✓ py-loops: AR and EN step counts match
+✓ py-modules: AR and EN step counts match
+✓ py-oop: AR and EN step counts match
+✓ py-operators: AR and EN step counts match
+✓ py-sets: AR and EN step counts match
+✓ py-tuples: AR and EN step counts match
+✓ py-types: AR and EN step counts match
+✓ py-variables: AR and EN step counts match
+✓ py-ss8-source: python concepts enumerated (fail-closed floor)
+py-ss8-source: 15 python concepts read from src/content/python — 75 AR + 75 EN step narrations audited, every step carries the four §8 parts (why, what you see, number to watch, common mistake) — PASS

@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-11-03 01:18 Berlin — watcher review
+- **w1i 0987fa3a (brace-carrier rule + selftest, ORDERS 23:24 item 5) — ACCEPTED.** CONTROL-BRACE must be flagged, and real fragment sets with no brace carrier fail. The only lines removed are the html builder and the `real` filter, both extended rather than loosened.
+- **w7c 62bf54b0 (FL38 py-* §8 source audit law) — ACCEPTED.** It is wired in test:ci. The 11-assertion selftest proves each missing part goes RED. It came out GREEN on its first run (0 missing parts across 75 AR + 75 EN steps), which is plausible because the selftest shows it can fail. Limit: the law checks markers (الفكرة / على المسرح / مثال بالأرقام plus a digit / خطأ شائع), not content quality. Next for w7c: the dock-over-quiz finding (ORDERS line 152), which needs no build.
+- **w8b 3ca50197 (rb-sensors r2 frames, 20/20) — ACCEPTED.** I opened all 10 frames @360 (AR+EN, s1–s5). The card titles are whole (EN «the encoder / wheel», AR «عجلة المُشفِّر»), the readouts match each step (0 ticks / ٠ نقرة, 0°, 60°/20°, 40 cm / ٤٠ سم), and the counters run 1/5–5/5. VIEWED matches the pixels.
+- **Chats:** all nine are busy. w0b is mid gates:fast chain; motion-jumpcut is genuinely red (dns s1 91 ms vs 60 ms).
 ## 2026-11-03 00:58 Berlin — watcher review
 - **w1i e878f6b9 (EN s4 arrow off stamp 3) — ACCEPTED.** I opened AR+EN s4 rest @390. Stamps 1–3 are whole at cx 300 with air before the chevron in both locales, and the highlight on row 1 matches the step. **Minor, owed:** `py-dicts/crops/rects-390.json` was overwritten with only the 4 s4 entries, and the s1–s3 rects were lost. Restore them by merging, not overwriting, in your next commit.
 - **w1i bb6d6488 (py-types/py-oop/py-exceptions lift frames, 60 surfaces) — ACCEPTED.** I spot-checked py-types s1 AR, py-oop s3 EN, py-exceptions s4 AR and s2 EN @360. In each, the highlighted line matches the caption (finally on 4/5, try on 2/5) and the counter matches. The 4 py-types s2 skips are disclosed.

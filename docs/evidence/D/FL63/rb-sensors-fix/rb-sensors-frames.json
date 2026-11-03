@@ -1,0 +1,152 @@
+{
+ "concept": "rb-sensors",
+ "viewports": [
+  "390x844",
+  "360x740"
+ ],
+ "dpr": 2,
+ "base": "http://127.0.0.1:3100 (production standalone, BUILD_ID 1793663374)",
+ "note": "stageTexts dropped: the shooter's first-svg probe now meets an overlay icon svg (0 texts every frame) \u2014 the values below come from the two laws' censuses + the literal frame reads",
+ "frames": [
+  {
+   "lang": "ar",
+   "step": 1,
+   "width": 360,
+   "file": "rb-sensors-s1-ar-360.png",
+   "bytes": 129836
+  },
+  {
+   "lang": "ar",
+   "step": 1,
+   "width": 390,
+   "file": "rb-sensors-s1-ar-390.png",
+   "bytes": 165982
+  },
+  {
+   "lang": "en",
+   "step": 1,
+   "width": 360,
+   "file": "rb-sensors-s1-en-360.png",
+   "bytes": 132313
+  },
+  {
+   "lang": "en",
+   "step": 1,
+   "width": 390,
+   "file": "rb-sensors-s1-en-390.png",
+   "bytes": 154080
+  },
+  {
+   "lang": "ar",
+   "step": 2,
+   "width": 360,
+   "file": "rb-sensors-s2-ar-360.png",
+   "bytes": 118893
+  },
+  {
+   "lang": "ar",
+   "step": 2,
+   "width": 390,
+   "file": "rb-sensors-s2-ar-390.png",
+   "bytes": 150218
+  },
+  {
+   "lang": "en",
+   "step": 2,
+   "width": 360,
+   "file": "rb-sensors-s2-en-360.png",
+   "bytes": 110554
+  },
+  {
+   "lang": "en",
+   "step": 2,
+   "width": 390,
+   "file": "rb-sensors-s2-en-390.png",
+   "bytes": 139218
+  },
+  {
+   "lang": "ar",
+   "step": 3,
+   "width": 360,
+   "file": "rb-sensors-s3-ar-360.png",
+   "bytes": 114356
+  },
+  {
+   "lang": "ar",
+   "step": 3,
+   "width": 390,
+   "file": "rb-sensors-s3-ar-390.png",
+   "bytes": 142606
+  },
+  {
+   "lang": "en",
+   "step": 3,
+   "width": 360,
+   "file": "rb-sensors-s3-en-360.png",
+   "bytes": 100176
+  },
+  {
+   "lang": "en",
+   "step": 3,
+   "width": 390,
+   "file": "rb-sensors-s3-en-390.png",
+   "bytes": 129222
+  },
+  {
+   "lang": "ar",
+   "step": 4,
+   "width": 360,
+   "file": "rb-sensors-s4-ar-360.png",
+   "bytes": 121267
+  },
+  {
+   "lang": "ar",
+   "step": 4,
+   "width": 390,
+   "file": "rb-sensors-s4-ar-390.png",
+   "bytes": 149670
+  },
+  {
+   "lang": "en",
+   "step": 4,
+   "width": 360,
+   "file": "rb-sensors-s4-en-360.png",
+   "bytes": 121275
+  },
+  {
+   "lang": "en",
+   "step": 4,
+   "width": 390,
+   "file": "rb-sensors-s4-en-390.png",
+   "bytes": 148992
+  },
+  {
+   "lang": "ar",
+   "step": 5,
+   "width": 360,
+   "file": "rb-sensors-s5-ar-360.png",
+   "bytes": 123288
+  },
+  {
+   "lang": "ar",
+   "step": 5,
+   "width": 390,
+   "file": "rb-sensors-s5-ar-390.png",
+   "bytes": 150239
+  },
+  {
+   "lang": "en",
+   "step": 5,
+   "width": 360,
+   "file": "rb-sensors-s5-en-360.png",
+   "bytes": 110518
+  },
+  {
+   "lang": "en",
+   "step": 5,
+   "width": 390,
+   "file": "rb-sensors-s5-en-390.png",
+   "bytes": 141194
+  }
+ ]
+}

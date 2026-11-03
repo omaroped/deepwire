@@ -209,7 +209,11 @@ export function StepIntersection({ labels: L }: { labels: PySetsLabels }) {
    card) and the «O(n)» complexity verdict lives in the verdict lane,
    never inline next to the shapes. */
 
-const RACE_M = { t0: 0.18, t1: 0.26, sweep0: 0.12, sweep1: 0.92, cells: [46, 116, 186, 256, 326] };
+/* D15 20:00 air fix: the cell row sits ≥2u INSIDE the track on every
+   side — centers 54..334 (cell boxes 24..364 vs the track 16..374:
+   8u left / 10u right air, was ON the border), y 450 (cell bottoms
+   494 vs the track bottom 500: 6u air, was grazing 498/500). */
+const RACE_M = { t0: 0.18, t1: 0.26, sweep0: 0.12, sweep1: 0.92, cells: [54, 124, 194, 264, 334] };
 const CELL_VALS = ["12", "9", "3", "7", "5"];
 
 export function StepRace({ labels: L, stepT }: { labels: PySetsLabels; stepT: number }) {
@@ -263,15 +267,15 @@ export function StepRace({ labels: L, stepT }: { labels: PySetsLabels; stepT: nu
       <Fade delay={0.35}>
         <rect x={16} y={396} width={358} height={104} rx={14} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} data-dw-list-track />
         <Lbl x={32} y={416} size={16} weight={700} anchor="start" fill={DANGER}>list</Lbl>
-        <Chip x={92} y={438} label="5 in my_list" color={DANGER} fontSize={16} h={26} />
-        <line x1={30} y1={476} x2={350} y2={476} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 5" opacity={0.6} />
+        <Chip x={92} y={434} label="5 in my_list" color={DANGER} fontSize={16} h={26} />
+        <line x1={30} y1={472} x2={350} y2={472} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 5" opacity={0.6} />
         {CELL_VALS.map((v, i) => (
           <g key={i} data-dw-race-cell>
-            <RaceCell x={cells[i]} y={454} v={v} passed={scanX >= cells[i] - 6} found={i === 4 && found} />
+            <RaceCell x={cells[i]} y={450} v={v} passed={scanX >= cells[i] - 6} found={i === 4 && found} />
           </g>
         ))}
       </Fade>
-      <circle cx={scanX} cy={476} r={7} fill={DANGER} opacity={scanOp} />
+      <circle cx={scanX} cy={472} r={7} fill={DANGER} opacity={scanOp} />
       {/* the verdicts ride inline rows below (the desktop s5 pattern) */}
       <g opacity={setVerdict} data-dw-verdict-row="set">
         <Check x={34} y={520} size={18} color={GREEN} />
@@ -280,7 +284,10 @@ export function StepRace({ labels: L, stepT }: { labels: PySetsLabels; stepT: nu
       </g>
       <g opacity={listVerdict} data-dw-verdict-row="list">
         <Cross x={34} y={556} size={18} color={DANGER} />
-        <Chip x={150} y={556} label={L.scanAll} color={DANGER} fontSize={16} h={28} />
+        {/* 172 — the measured EN chip («O(n) — scans every element» ≈220u
+            wide) keeps ≥10u air right of the ✕ ring (right edge 45); 150
+            put the chip's left end UNDER the ring (the 18:45 defect) */}
+        <Chip x={172} y={556} label={L.scanAll} color={DANGER} fontSize={16} h={28} />
       </g>
       <Lbl x={195} y={592} size={16} weight={700} fill={GREEN}>{L.raceResult}: {L.hashTable}</Lbl>
     </motion.g>

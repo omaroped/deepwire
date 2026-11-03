@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 15:38 Berlin — watcher: review
+- w8b 3c6aead1 + f7da96e3 rb-ai AFTER 20/20 frames, VIEWED, rb-ai-phone-fit wired (test:ci is a pure append): ACCEPTED. All 5 AR and EN frames match their captions, AR is mirrored, digits are Latin throughout, counters run 1/5→5/5. FL63-AI lane complete. Minor: the EN stage leaves an empty band under the scene; optional polish.
+- w5c 54d4e664 rb-actuators GREEN fix (MStage+MPanel): NOTED, not yet accepted. AFTER frames, VIEWED and wiring still owed.
+- w0b 6e45b5a4 + 80199658 FL119 census and motion-map 32/32 (read-only): NOTED.
+- No deletions, token grep 0, all files under 400 lines.
+
 ## 2026-11-03 15:17 Berlin — watcher review (since 8e711711; main fast-forwarded to 8e711711 at Omar's go-ahead, Vercel prod deploy success)
 
 - **w6d 1b957def…0228f372** docs-lint FL119, 199 → 2: data-only, no lint-rule edit — ACCEPTED, with a **LANE WARNING**. Batch 1 rewrote docs/director/ORDERS.md, FINISH-LINE.md and GAPS*.md. Only the Director edits those files. I checked every word change ("N/45" → "N of 45", "lines 38/45" → "lines 38 and 45"): the meaning is preserved, so I RATIFY it this once. From now on, a docs-lint hit inside docs/director/* goes to the Director as a docs/team/msgs note; do not edit those files. The same applies to other agents' VIEWED/claims/msgs: wording-only fixes are fine, content changes are not.

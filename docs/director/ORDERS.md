@@ -3,6 +3,27 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 21:20 Berlin — review: watcher (2026-11-03)
+
+- **w2c5 79d367cd FL18 ports class (4 rows @1440): PARTIAL, reopened.**
+  - **What passes:**
+    - The ledger shrink is shrink-only (30 → 26, 4 keys removed, nothing loosened).
+    - The born-red and green logs are banked.
+    - In the s1 frames at 1440 (AR+EN, before and after), the label no longer crosses any line.
+  - **Defect (No Unreadable Labels / label must sit on its target):** the device label was moved to (700,330), detached from the pc. It now floats ~100 px right of and below the monitor, directly above the orange dashed arrow into «Game / اللعبة». A learner reads «your device / جهازكم» as the name of the Game route, not of the pc.
+  - **Fix:** put the label against the pc itself, in the clear pocket RIGHT of the monitor at monitor mid-height (roughly x ≈ 640–700, y ≈ 235, start-anchored, same style). That space is empty in both languages, and no fan or arc passes through it. Alternatively, put it directly under the monitor base, above the fan origin, if the law's sampling shows that space clear.
+  - **Then:** re-run the law (the 4 rows stay retired), re-shoot AR+EN s1 1440/390/360, and open every PNG. VIEWED must state the label's distance to the monitor bbox (≤ 24 px) and to the nearest path (≥ 4 px).
+  - Keep the font size the Device drew before (the after-frame label is visibly smaller than the before-frame label; state the size used).
+- **w1i e541ae47 py-oop code-line + vars law shard BORN RED: ACCEPTED (step 1).** 20/20 rows red, birth catalog frozen, not wired yet (correct). Wire only once green.
+- **w6d f5277653 FL121 punch list: ACCEPTED.**
+  - Read-only; 11 red items, each with owner and first error line. Env fixes disclosed; zero repo bytes.
+  - It ran on c5bae5fc (19:00), BEFORE the FL18 law was wired (27b4c94f). On the next refresh, add the fl18-net-3widths row (23 left after ports) and re-check items 3, 5 and 7 against the current dev tip.
+  - Owners act on their own rows; the Director assigns from this list at 22:30.
+- **Watch:**
+  - w0b's last commit was at 18:08 Berlin. Its chat is busy (a census discovery run), but 3 h without a push is long. Bank the census in pieces at the 22:30 wake-up if nothing has landed.
+  - w5b's last commit was at 19:07 Berlin; it is busy with the toolbar ⤢ law harness.
+- **Probes:** all 9 chats busy (w5c is on the 21:00 wire order, w1i is reading the py-oop panels, w7c is on the dns green run). No Sign in. Token grep 0, no deletions outside the lane, no gate weakened.
+
 ## 21:00 Berlin — review: watcher (2026-11-03)
 
 - **w3e 6cd9c439 FL18 rb-planning s1–s4 AR bodies + §8 notes bidi-isolated: ACCEPTED.**

@@ -1,0 +1,73 @@
+rb-planning hint∩pill law — the per-step hint Lbl vs the CameraStage pan/zoom pill, s1–s5 × ar+en @ 1440x900
+law: never intersect; when separated, >= 4 px max-axis air (the gh-pairs convention)
+probe: stage svg text == the step's hint string vs the first button carrying the pill text (HintChip, top-2 centred, delay 700 ms < settle 2400 ms)
+run: 2026-11-03T19:27:21.299Z — selftest SEE LOG; hungSkips=0 shots=10 (/tmp/dw-fl18-birth-shots)
+rows: 0 hint∩pill finding row(s) — GREEN
+bidi rows: 0 و-isolate row(s) — GREEN (every LTR token after و rides an LRI…PDI isolate)
+
+RED rb-planning@1440:ar:s1:stage-missing:stage
+    no rendered 960x540 stage svg on the page (the scene chunk may be lazy)
+RED rb-planning@1440:ar:s2:stage-missing:stage
+    no rendered 960x540 stage svg on the page (the scene chunk may be lazy)
+RED rb-planning@1440:ar:s3:stage-missing:stage
+    no rendered 960x540 stage svg on the page (the scene chunk may be lazy)
+RED rb-planning@1440:ar:s4:stage-missing:stage
+    no rendered 960x540 stage svg on the page (the scene chunk may be lazy)
+RED rb-planning@1440:ar:s5:stage-missing:stage
+    no rendered 960x540 stage svg on the page (the scene chunk may be lazy)
+RED rb-planning@1440:en:s1:stage-missing:stage
+    no rendered 960x540 stage svg on the page (the scene chunk may be lazy)
+RED rb-planning@1440:en:s2:stage-missing:stage
+    no rendered 960x540 stage svg on the page (the scene chunk may be lazy)
+RED rb-planning@1440:en:s3:stage-missing:stage
+    no rendered 960x540 stage svg on the page (the scene chunk may be lazy)
+RED rb-planning@1440:en:s4:stage-missing:stage
+    no rendered 960x540 stage svg on the page (the scene chunk may be lazy)
+RED rb-planning@1440:en:s5:stage-missing:stage
+    no rendered 960x540 stage svg on the page (the scene chunk may be lazy)
+body rows: 0 body-isolate row(s) — GREEN (every LTR run after Arabic in the served s5 body rides an LRI…PDI isolate)
+body-iso rows (s1–s5+§8 notes): 22 row(s) — RED (the UBA reorders the un-isolated run; wrap it ⁦…⁩)
+RED rb-planning:ar:body-iso:s1:body@464+token=0.5
+    the served s1 AR body carries the LTR run «0.5» after Arabic (offset 464, …ية، كل خلية 0.5 م، فالغرفة …) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s1:body@723+token=0.5
+    the served s1 AR body carries the LTR run «0.5» after Arabic (offset 723, …حث، واختيار 0.5 متر هنا قرا…) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s2:body@131+token=f = g + h
+    the served s2 AR body carries the LTR run «f = g + h» after Arabic (offset 131, … أصغر f حيث f = g + h، أي ما مشين…) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s2:body@175+token=h.
+    the served s2 AR body carries the LTR run «h.» after Arabic (offset 175, …قدير ما بقي h. على المسرح …) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s2:body@303+token=h.
+    the served s2 AR body carries the LTR run «h.» after Arabic (offset 303, …رأ قيمتا g وh. مثال بالأرق…) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s2:body@353+token=g = 1
+    the served s2 AR body carries the LTR run «g = 1» after Arabic (offset 353, …تحمل الخلية g = 1 وh = 17 فf …) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s2:body@360+token=h = 17
+    the served s2 AR body carries the LTR run «h = 17» after Arabic (offset 360, …خلية g = 1 وh = 17 فf = 18، وخ…) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s2:body@368+token=f = 18
+    the served s2 AR body carries the LTR run «f = 18» after Arabic (offset 368, … 1 وh = 17 فf = 18، وخلية بعيد…) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s2:body@392+token=g = 10
+    the served s2 AR body carries the LTR run «g = 10» after Arabic (offset 392, …ة بعيدة عند g = 10 وh = 10 فf …) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s2:body@400+token=h = 10
+    the served s2 AR body carries the LTR run «h = 10» after Arabic (offset 400, …عند g = 10 وh = 10 فf = 20؛ وف…) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s2:body@408+token=f = 20
+    the served s2 AR body carries the LTR run «f = 20» after Arabic (offset 408, …10 وh = 10 فf = 20؛ وفي نهاية …) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s2:body@526+token=A*
+    the served s2 AR body carries the LTR run «A*» after Arabic (offset 526, …ائع: ظنّ أن A* تختار أكبر …) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s2:body@643+token=A*
+    the served s2 AR body carries the LTR run «A*» after Arabic (offset 643, …م Dijkstra وA* مخطِّطين عا…) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s2:body@676+token=A*
+    the served s2 AR body carries the LTR run «A*» after Arabic (offset 676, …Dijkstra هي A* حين h = 0.…) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s2:body@683+token=h = 0.
+    the served s2 AR body carries the LTR run «h = 0.» after Arabic (offset 683, …a هي A* حين h = 0.…) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s3:body@403+token=11 + 7 = 18
+    the served s3 AR body carries the LTR run «11 + 7 = 18» after Arabic (offset 403, …قيم الخيالي 11 + 7 = 18 خطوة؛ والفر…) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s3:body@576+token=24.
+    the served s3 AR body carries the LTR run «24.» after Arabic (offset 576, …ل طريق ممكن 24. في الواقع: …) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s3:body@623+token=A*
+    the served s3 AR body carries the LTR run «A*» after Arabic (offset 623, …كل تنفيذ لـ A* تُقرأ من ال…) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s4:body@238+token=12.
+    the served s4 AR body carries the LTR run «12.» after Arabic (offset 238, …ى يستقر عند 12. مثال بالأرق…) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:s4:body@410+token=0.5
+    the served s4 AR body carries the LTR run «0.5» after Arabic (offset 410, … الخلايا في 0.5 م فقط، أما …) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours (bare «A*» renders «*A»); wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:note0@52+token=A*
+    the served §8 AR note row 0 (the «في الواقع» realWorld row) carries the LTR run «A*» after Arabic (offset 52, …خططها العام A* أو Dijkstra…) with NO LRI…PDI isolate; wrap it ⁦…⁩
+RED rb-planning:ar:body-iso:note2@27+token=A*
+    the served §8 AR note row 2 (the «في الواقع» realWorld row) carries the LTR run «A*» after Arabic (offset 27, …ونية تستخدم A* نفسها كي تس…) with NO LRI…PDI isolate; wrap it ⁦…⁩

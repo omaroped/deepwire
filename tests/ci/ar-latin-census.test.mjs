@@ -119,6 +119,19 @@ const ALLOW = new Set(["MAC","x","IP","A","TCP","UDP","a","Python","True","ROS",
      not prose. The four bare ⁦A*⁩ isolates in the same body
      re-tokenize as the already-pinned "A*". */
   "A*: 24",
+  /* BODY-ISOLATE GROWTH II (ORDERS 20:00, +9 tokens): the s1–s5+notes
+     extension's isolate contents tokenize WHOLE (the same
+     isolate-content-is-one-token rule): "f = g + h" — the A*-frontier
+     identity the s2 body teaches (the "x = 5"/"A = g^a" formula class);
+     "g = 1"/"h = 17"/"f = 18"/"g = 10"/"h = 10"/"f = 20" — the s2
+     worked-example number sentences, verbatim data literals (the
+     "SYN seq=1000" class); "h = 0." — the Dijkstra≡A* identity's
+     literal with the sentence period the isolate rides; "h." — the
+     bare estimate letter with its sentence period (the pinned
+     "g"/"f"/"h" letter class). Digit-only spans ("11 + 7 = 18",
+     "24.", "12.", "0.5") carry no Latin word and ride the existing
+     tokenizer unchanged. */
+  "f = g + h","h.","g = 1","h = 17","f = 18","g = 10","h = 10","f = 20","h = 0.",
   /* TITLE+QUIZ GROWTH (ORDERS 00:20 — one justification line per token):
      UNITS: "ms"/"rad/s" — SI time / angular-rate units in the servo-PWM
      prose (Hz/kHz class); the µs forms ride the pinned "s" run.

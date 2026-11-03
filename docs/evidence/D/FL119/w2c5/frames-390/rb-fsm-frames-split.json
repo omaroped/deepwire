@@ -1,0 +1,372 @@
+{
+  "generatedAt": "2026-11-03T17:40:31.917Z",
+  "base": "http://127.0.0.1:35753",
+  "concept": "rb-fsm",
+  "settleMs": 2500,
+  "frames": [
+    {
+      "lang": "ar",
+      "step": 1,
+      "file": "rbfsm-ar-390-s1-split.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "stageTexts": {
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 240
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 375.1,
+            "h": 190.1
+          },
+          "svgOver": -48.9
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 2,
+      "file": "rbfsm-ar-390-s2-split.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "stageTexts": {
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف",
+          "بدء المهمة",
+          "بدء المهمة"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 240
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 375.1,
+            "h": 190.1
+          },
+          "svgOver": -48.9
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 3,
+      "file": "rbfsm-ar-390-s3-split.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "stageTexts": {
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف",
+          "الحساس يرى حاجزًا",
+          "الحساس يرى حاجزًا"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 240
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 375.1,
+            "h": 190.1
+          },
+          "svgOver": -48.9
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 4,
+      "file": "rbfsm-ar-390-s4-split.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "stageTexts": {
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف",
+          "أمر التفادي",
+          "أمر التفادي",
+          "الطريق صار حرًا",
+          "الطريق صار حرًا",
+          "التقاط المسار",
+          "التقاط المسار"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 240
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 375.1,
+            "h": 190.1
+          },
+          "svgOver": -48.9
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 5,
+      "file": "rbfsm-ar-390-s5-split.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "stageTexts": {
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف",
+          "بدء المهمة",
+          "بدء المهمة"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 240
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 375.1,
+            "h": 190.1
+          },
+          "svgOver": -48.9
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 1,
+      "file": "rbfsm-en-390-s1-split.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "stageTexts": {
+        "texts": [
+          "Idle",
+          "Patrol",
+          "Obstacle detected",
+          "Avoid",
+          "Resume"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 240
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 375.1,
+            "h": 190.1
+          },
+          "svgOver": -48.9
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 2,
+      "file": "rbfsm-en-390-s2-split.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "stageTexts": {
+        "texts": [
+          "Idle",
+          "Patrol",
+          "Obstacle detected",
+          "Avoid",
+          "Resume",
+          "mission start",
+          "mission start"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 240
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 375.1,
+            "h": 190.1
+          },
+          "svgOver": -48.9
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 3,
+      "file": "rbfsm-en-390-s3-split.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "stageTexts": {
+        "texts": [
+          "Idle",
+          "Patrol",
+          "Obstacle detected",
+          "Avoid",
+          "Resume",
+          "obstacle seen",
+          "obstacle seen"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 240
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 375.1,
+            "h": 190.1
+          },
+          "svgOver": -48.9
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 4,
+      "file": "rbfsm-en-390-s4-split.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "stageTexts": {
+        "texts": [
+          "Idle",
+          "Patrol",
+          "Obstacle detected",
+          "Avoid",
+          "Resume",
+          "avoid cmd",
+          "avoid cmd",
+          "path clear",
+          "path clear",
+          "route re-acquired",
+          "route re-acquired"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 240
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 375.1,
+            "h": 190.1
+          },
+          "svgOver": -48.9
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 5,
+      "file": "rbfsm-en-390-s5-split.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "stageTexts": {
+        "texts": [
+          "Idle",
+          "Patrol",
+          "Obstacle detected",
+          "Avoid",
+          "Resume",
+          "mission start",
+          "mission start"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 240
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 375.1,
+            "h": 190.1
+          },
+          "svgOver": -48.9
+        }
+      }
+    }
+  ]
+}

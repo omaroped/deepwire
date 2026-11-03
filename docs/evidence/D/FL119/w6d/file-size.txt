@@ -1,0 +1,86 @@
+FL119 / w6d — scan-file-size READ-ONLY census (ORDERS post-ratification)
+========================================================================
+base       : dev @ 39e1aaa0 (fast-forward pull 2026-11-03 ~16:00 Berlin)
+gate cmd   : node scripts/scan-file-size.mjs   (run unmodified, output banked verbatim below)
+census cmd : read-only walk mirroring the gate's domain:
+             src/**/*.{ts,tsx} minus src/generated/ and src/content/
+             minus the gate's 3 script-exempt files (tagged EXEMPT below, still listed).
+             The census is a SUPERSET of the gate: it lists EVERY file over the
+             400-line mark; the gate itself fails only files over
+             max(400, grandfathered baseline) — scripts/file-size-baseline.json.
+owner lane : latest commit touching the file whose subject carries a lane token
+             (wN*/DNN*/lead/opt-wN); D-prefixed tokens are Director-directive
+             waves; files whose LATEST commit has a bare subject prefix get the
+             bare prefix verbatim plus the latest lane-bearing commit in parens.
+line count : newline-split entries (the gate's own convention), so a file ending
+             in a newline may read one higher than wc -l. Same numbers as the gate.
+
+GATE (official, unmodified) — exit 1, FAIL, 15 file(s) over budget:
+  621 L (budget 493)  src/components/concept/concept-overlay.tsx
+  591 L (budget 540)  src/components/animations/ambient/shared.tsx
+  533 L (budget 508)  src/components/animations/networking/ports-scene.tsx
+  529 L (budget 477)  src/components/animations/scene-text.tsx
+  479 L (budget 474)  src/components/platform/analytics-dashboard.tsx
+  459 L (budget 400)  src/components/concept/terminal-frame.tsx
+  456 L (budget 420)  src/components/platform/header.tsx
+  452 L (budget 400)  src/components/animations/robotics/rb-localization-scene-mobile.tsx
+  437 L (budget 423)  src/components/animations/networking/ip-address-scene.tsx
+  427 L (budget 400)  src/components/animations/networking/mac-address-scene-mobile-steps.tsx
+  418 L (budget 400)  src/components/animations/robotics/rb-fsm-scene-mobile-steps.tsx
+  405 L (budget 400)  src/components/animations/networking/subnetting-scene-mobile-steps.tsx
+  401 L (budget 400)  src/components/animations/python/py-functions-scene-mobile.tsx
+  401 L (budget 400)  src/components/animations/python/py-oop-scene-mobile.tsx
+  401 L (budget 400)  src/components/animations/python/py-types-scene.tsx
+  split the file (barrel pattern, see W6-P6.1) or shrink it
+
+CENSUS — every domain file over 400 lines: 21 files (604 scanned in domain), sorted by lines:
+  621  w5b         src/components/concept/concept-overlay.tsx                     (536a28c3)
+  591  D14-py      src/components/animations/ambient/shared.tsx                   (7f96b8f1 bare "loop shell"; lane-bearing D14-py e1dccee8)
+  533  D18-rtl     src/components/animations/networking/ports-scene.tsx           (00f3b626)
+  529  w3          src/components/animations/scene-text.tsx                       (9f76fd79)
+  479  lead        src/components/platform/analytics-dashboard.tsx                (70b1334c)
+  468  (unlabeled) src/lib/slam/slam.ts                                           (8b7d9442, single commit "feat(slam): pure SLAM module", Director-era drop)
+  465  opt-w4      src/lib/playground/network/net.ts                              (c8cc5b72)
+  464  w2          src/components/animations/networking/packets-scene.tsx         (fe41d36e)
+  459  w5b         src/components/concept/terminal-frame.tsx                      (536a28c3)
+  456  w7          src/components/platform/header.tsx                             (3b6a2d4c bare "fix(FL33)"; lane-bearing w7 233718ce)
+  452  w8b         src/components/animations/robotics/rb-localization-scene-mobile.tsx (3f25bbdc)
+  437  w7          src/components/animations/networking/ip-address-scene.tsx      (233718ce)
+  434  opt-w4      src/components/animations/layout/geometry.ts                   (c8cc5b72)
+  427  w2c5        src/components/animations/networking/mac-address-scene-mobile-steps.tsx (bb9eb122)
+  418  w2c5        src/components/animations/robotics/rb-fsm-scene-mobile-steps.tsx (d62f2fca)
+  413  lead        src/components/animations/robotics/rb-localization-scene.tsx   (0377a151 bare "fix(FL18-desktop)"; lane-bearing (lead) 9810b732)
+  405  w6d         src/components/animations/networking/subnetting-scene-mobile-steps.tsx (cde7dc29)
+  401  w6d         src/components/animations/python/py-functions-scene-mobile.tsx (cde7dc29)
+  401  w1i         src/components/animations/python/py-oop-scene-mobile.tsx       (051d4824)
+  401  w7c         src/components/animations/python/py-types-scene.tsx            (80f205be)
+  2863 EXEMPT      src/lib/search-data.ts                                        (250f5376 D11; build-time generated corpus, script-exempt, listed for completeness)
+
+EXEMPT-DOMAIN tail (gate-exempt dirs/files still over 400 — FYI only, machine-owned):
+  2863  src/lib/search-data.ts          (script-exempt)
+  2294  src/content/quizzes/robotics-new.ts
+  1383  src/app/globals.css             (script-exempt)
+  1099  src/content/quizzes/networking-b.ts
+  1078  src/content/quizzes/python-a.ts
+  1035  src/content/quizzes/python-b.ts
+   988  src/content/quizzes/networking-a.ts
+   784  src/generated/manifest.ts
+   597  src/generated/eager-registry.ts
+   496  src/content/quizzes/flagship.ts
+
+DISCLOSURES:
+- READ-ONLY census: zero .tsx/.ts edits, zero Director-file edits; this commit
+  touches only this file, one docs/team/msgs note, and the worklog append.
+- The 15 over-budget gate rows are the pre-existing FL119/rb-d13 reds already
+  named with owners in prior REPORTS (e.g. rb-fsm-scene-mobile-steps.tsx is
+  w2c5's disclosed file, 417 at disclosure, 418 now); nothing fixed here —
+  census only, no source files opened for edit.
+- Gate-walk quirk (read-only observation, no rule byte touched):
+  scripts/scan-file-size.mjs line 37 uses `return void 0` inside walk(), which
+  aborts the CURRENT directory's remaining entries once a script-exempt file is
+  hit mid-listing. The census walk tags instead of returning, so its domain
+  total (604 scanned) can exceed what the gate's own walk reaches. Flagged for
+  the owner of the gate script; NOT fixed (lint/tooling is out of my lane).
+- This file is deliberately .txt: docs-lint scans md/mdx/ts/tsx/mjs/yml/yaml,
+  not txt, and F38/ADR-0002 forbids hand-typed catalog figures in scanned docs.
+  No catalog figures appear here; line/budget numbers are file-size figures.

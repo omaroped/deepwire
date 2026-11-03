@@ -222,7 +222,7 @@ export function StepRace({ labels: L, stepT }: { labels: PySetsLabels; stepT: nu
   const trueOp = clamp01((u - 0.34) / 0.08);
   const setVerdict = clamp01((u - 0.5) / 0.1);
   const su = clamp01((u - sweep0) / (sweep1 - sweep0));
-  const scanX = 16 + su * (cells[4] - 16);
+  const scanX = 30 + su * (cells[4] - 30); /* the sweep rides the dashed line (30..350), not the track edge */
   const scanOp = u > 0.94 ? clamp01((0.99 - u) / 0.05) : 1;
   const found = scanX >= cells[4] - 6;
   const listVerdict = clamp01((u - 0.96) / 0.04);
@@ -239,25 +239,27 @@ export function StepRace({ labels: L, stepT }: { labels: PySetsLabels; stepT: nu
         ...(trueOp > 0 ? [{ name: "in_set", value: "True", fresh: !found }] : []),
         ...(found ? [{ name: "in_list", value: "True", fresh: true }] : []),
       ]} />
-      {/* top track: the set — one teleport through the hash gate */}
+      {/* top track: the set — one teleport through the hash gate. The
+          dot lands BETWEEN the gate and the 5 slot (238 — the desktop
+          idiom: 585 before the 612 box), never ON the slot's glyph. */}
       <Fade delay={0.15}>
         <rect x={16} y={268} width={358} height={72} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={1.8} />
         <Lbl x={32} y={288} size={16} weight={700} anchor="start" fill={GREEN}>set</Lbl>
         <Chip x={86} y={312} label="5 in my_set" color={GREEN} fontSize={16} h={26} />
-        <rect x={170} y={290} width={60} height={36} rx={12} fill="var(--panel)" stroke={AMBER} strokeWidth={1.8} />
-        <Lbl x={200} y={312} size={16} weight={700} fill={AMBER}>hash</Lbl>
-        <rect x={246} y={290} width={48} height={36} rx={9} fill={GREEN} opacity={0.1} stroke={GREEN} strokeWidth={1.6} />
-        <Lbl x={270} y={312} size={17} weight={800} fill={GREEN}>5</Lbl>
+        <rect x={166} y={290} width={56} height={36} rx={12} fill="var(--panel)" stroke={AMBER} strokeWidth={1.8} />
+        <Lbl x={194} y={312} size={16} weight={700} fill={AMBER}>hash</Lbl>
+        <rect x={252} y={290} width={48} height={36} rx={9} fill={GREEN} opacity={0.1} stroke={GREEN} strokeWidth={1.6} />
+        <Lbl x={276} y={312} size={17} weight={800} fill={GREEN}>5</Lbl>
       </Fade>
-      {jumped ? <g opacity={landOp}><Aura x={272} y={312} r={30} color={GREEN} pulse={false} /></g> : null}
-      <circle cx={jumped ? 272 : 155} cy={312} r={8} fill={GREEN} opacity={dotOp} className="dw-glow-python" />
-      <rect x={246} y={290} width={48} height={36} rx={9} fill={GREEN} opacity={flashOp} />
-      <g opacity={trueOp}><Chip x={330} y={312} label="True" color={GREEN} fontSize={16} h={26} /></g>
+      {jumped ? <g opacity={landOp}><Aura x={238} y={312} r={30} color={GREEN} pulse={false} /></g> : null}
+      <circle cx={jumped ? 238 : 155} cy={312} r={8} fill={GREEN} opacity={dotOp} className="dw-glow-python" />
+      <rect x={252} y={290} width={48} height={36} rx={9} fill={GREEN} opacity={flashOp} />
+      <g opacity={trueOp}><Chip x={332} y={312} label="True" color={GREEN} fontSize={16} h={26} /></g>
       {/* bottom track: the list — five cells scanned one by one */}
       <Fade delay={0.35}>
         <rect x={16} y={348} width={358} height={104} rx={14} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} />
         <Lbl x={32} y={368} size={16} weight={700} anchor="start" fill={DANGER}>list</Lbl>
-        <Chip x={92} y={390} label="5 in my_list" color={DANGER} fontSize={16} h={26} />
+        <Chip x={92} y={392} label="5 in my_list" color={DANGER} fontSize={16} h={26} />
         <line x1={30} y1={428} x2={350} y2={428} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 5" opacity={0.6} />
         {CELL_VALS.map((v, i) => (
           <RaceCell key={i} x={cells[i]} y={406} v={v} passed={scanX >= cells[i] - 6} found={i === 4 && found} />
@@ -272,7 +274,7 @@ export function StepRace({ labels: L, stepT }: { labels: PySetsLabels; stepT: nu
       </g>
       <g opacity={listVerdict}>
         <Cross x={34} y={510} size={18} color={DANGER} />
-        <Chip x={104} y={510} label={L.scanAll} color={DANGER} fontSize={16} h={28} />
+        <Chip x={150} y={510} label={L.scanAll} color={DANGER} fontSize={16} h={28} />
       </g>
       <Lbl x={195} y={548} size={16} weight={700} fill={GREEN}>{L.raceResult}: {L.hashTable}</Lbl>
     </motion.g>

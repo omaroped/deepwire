@@ -1,0 +1,120 @@
+# VIEWED — D15-line round 11: py-sets (FL20, ORDERS 14:3x) — the running-line bar plus the variables table
+
+The 20 frozen birth rows were py-sets @390 ar+en × s1..s5 × line/vars: the phone composition
+carried NO highlight bar and NO `g[data-dw-vars]` anywhere (its MCard rows `s1 | s2 = …` were
+not even the oracle statements). The shard on the untouched tip reproduced the frozen catalog
+exactly (law-red.txt, 20 rows, sorted-equal — verified programmatically). Fix = the shared
+PyCodePanel + PyVarsTable at the accepted py-dicts phone idiom; desktop 1440 untouched (already
+green). GREEN: `PY_CODE_LINE_ONLY=py-sets` exit 0 (law-green.txt), regression shards
+py-lists/py-tuples/py-dicts/py-variables = 0 rows.
+
+Evidence: `after/` 40 frames (5 steps × ar+en × 1440+390 × entry+rest, one final re-shoot on
+the fixed tree — the s5 phone micro-fix below landed between the first shoot and this final
+set; every frame below is read from the FINAL set) + `crops/` 40 pixel crops (code-4x +
+vars-4x per 390 frame) + MD5SUMS ×2. Shooter scripts/d15-py-sets-frames.mjs (the
+d15-py-390-reopen protocol verbatim: consent, pause first, duration-mapped seek, N/5 counter
+verified, 5 s one-shot wait, focus toggle asserted at 390, svg/lane/vars containment asserts).
+
+## every frame, read literally
+
+### desktop 1440 (composition unchanged; the panel/table were already the oracle's)
+
+- s1 ar+en entry+rest — the gate ellipse with 3/7/9 seated; the panel row 1
+  `my_set = {3, 7, 9}` BARRED; المتغيرات/variables `my_set {3, 7, 9}`; النسخة الثانية تذوب /
+  the second copy dissolves callout; ثلاثة عناصر فريدة فقط / three unique elements only. The
+  rest frames' segment strip shows step 1 filled (AR rightmost, EN leftmost — the accepted
+  mirror). Nothing crosses.
+- s2 ar+en entry+rest — panel rows `my_set.add(5)` / `my_set.discard(7)`, the bar on ROW 2 at
+  the settled state (the dis flip at 3.6 s wall-clock); table `my_set {9, 3, 5}` (fresh edge)
+  + `len(my_set) 3`; the pool shows 3/9 seated, the 5 stamped glowing, the 7's slot empty; the
+  العضوية/membership note `5 in my_set → True` / `7 in my_set → False`; الحذف الآمن لا يغضب /
+  safe deletion gets angry at no one.
+  DISCLOSED (entry frames only): the entry variant captures the served wall-clock state ~3.6 s
+  after mount, so the dis one-shot has already flipped (bar row 2, table {9, 3, 5}) while the
+  step's own clock sits paused at its start (counter 2/5). In `py-sets-s2-en-1440-entry` the
+  verdict chip is caught MID-POP (semi-transparent, riding its scale-in) — a one-frame
+  transient of the same wall-clock artifact, not a composition truth; the ar entry and both
+  rest frames show the chip settled at its authored spot.
+- s3 ar+en entry+rest — the venn pair with 1/2 cyan, 3 green-glowing, 4/5 violet, the الاتحاد
+  |/union | chip; panel `result = s1 | s2` BARRED; table s1 {1, 2, 3} / s2 {3, 4, 5} /
+  result {1, 2, 3, 4, 5} (fresh). Values read braces-first LTR in BOTH locales.
+- s4 ar+en entry+rest — the lens ignited amber, only 3 lit, the rest dimmed; panel
+  `result = s1 & s2` BARRED; table result {3} (fresh).
+- s5 ar+en entry+rest — the race: set track (chip 5 in my_set, hash gate, the 5 slot), list
+  track (12/9/3/7/5, the scanner dot on the dashed line). ENTRY: the bar on row 1
+  `in_set = 5 in my_set`, the table a bare title chip (المتغيرات/variables, NO rows — the rows
+  GROW with the race: in_set at the true verdict, in_list at the scan's find — the desktop s5
+  idiom), the scanner dot at the line's start, no verdicts. REST: the bar on ROW 2
+  `in_list = 5 in my_list`, the table `in_set True` + `in_list True` (fresh), all five cells
+  passed (5 found green), ✓ in → O(1) + قفزة واحدة مباشرة/one direct jump, ✗
+  O(n) — يفحص كل عنصر/O(n) — scans every element, نتيجة السباق: جدول التجزئة / the race
+  result: the hash table.
+
+### phone 390 (the round's fix — focused frame, the whole 680 u composition)
+
+- s1 ar+en entry+rest — hint ≤ 2 lines; the PyCodePanel with the bar on
+  `my_set = {3, 7, 9}`; المتغيرات/variables `my_set {3, 7, 9}`; the my_set chip, the gate
+  ellipse (3/7/9 seated at rest), النسخة الثانية تذوب / the second copy dissolves, التكرار
+  يذوب / duplicates dissolve; the MCard's ثلاثة عناصر فريدة فقط / three unique elements only
+  + walkIn («العناصر تتجه إلى بوابة المجموعة» / the elements walk toward the set gate —
+  re-homed into the card). ≥ 16 u everywhere; nothing crosses.
+- s2 ar+en entry+rest — panel 2 rows, the bar following the flights (settled: row 2
+  `my_set.discard(7)`); table `my_set {9, 3, 5}` (fresh) + `len(my_set) 3`; pool 3/9 + the 5
+  stamped + the 7's empty slot; الخانة الفارغة تتوهج ثم تُملأ / the empty slot glows green,
+  then fills; the MCard's العضوية/membership rows + «الخانة تفرغ بهدوء» / the slot empties
+  quietly (re-homed into the card) + الحذف الآمن لا يغضب / safe deletion gets angry at no one.
+  The MCard's old len rows retired — the §8 table owns len (values identical).
+  The same wall-clock entry disclosure as desktop (the dis flip already fired in the entry
+  frames; counter 2/5, transport paused).
+- s3 ar+en entry+rest — panel `result = s1 | s2` BARRED (the green check stamp inside the
+  panel's right edge); the 3-row table; the الاتحاد |/union | chip landed between the table
+  and the circles; the venn at r 64 cy 352 — s1/s2 tags inside the top rims, 1/2 left,
+  3 glowing in the lens, 4/5 right; the MCard's كلتا الدائرتين/both circles + منطقة الاتحاد
+  تغمر بالتلوين / the union floods with tint. The old MCard rows `s1 | s2 = …` are GONE (they
+  were never the oracle statement).
+- s4 ar+en entry+rest — panel `result = s1 & s2` BARRED; table result {3}; the التقاطع
+  &/intersection & chip; the amber lens with 3 lit, 1/2/4/5 dimmed; المشترك فقط/shared only +
+  غير المشترك يخفت / everything else dims.
+- s5 ar+en entry+rest — panel 2 rows; ENTRY: bar row 1 `in_set = 5 in my_set`, the table a
+  bare title chip (rows grow with the race), the teleport dot at its start (left of the hash
+  gate), the scanner dot at the line's start, the verdicts still hidden, نتيجة السباق /
+  the race result visible. REST: bar ROW 2 `in_list = 5 in my_list`; table `in_set True` +
+  `in_list True`; the dot landed BETWEEN the hash gate and the 5 slot (the desktop idiom —
+  never on the slot's glyph; the FIRST shoot had it landing ON the «5» and occluding it —
+  fixed: gate 166..222, dot lands 238, slot 252..300, True chip 332); the list track's
+  «list» tag now clears the 5-in-my_list chip (3 px, matching the set track's proven
+  geometry — the first shoot had them at 1 px, the chip grazing the label); ✗ Cross visible
+  left of the O(n) chip (the first shoot had the chip centered over its own Cross — chip
+  center 104 → 150); the scanner rides the dashed line (30..350) not the track edge
+  (first shoot started the dot at x 16, half-clipped); ✓ in → O(1) + قفزة واحدة مباشرة /
+  one direct jump; نتيجة السباق: جدول التجزئة / the race result: the hash table. No card on
+  s5 (the desktop pattern — the verdicts ride inline rows below the tracks).
+
+## the census-relevant reading (the arbiter's own states)
+
+Every REST frame at BOTH widths shows exactly the oracle's state: s1 `my_set = {3, 7, 9}` +
+`[["my_set","{3, 7, 9}"]]`; s2 `my_set.discard(7)` + `[["my_set","{9, 3, 5}"],["len(my_set)","3"]]`;
+s3 `result = s1 | s2` + s1/s2/result rows; s4 `result = s1 & s2` + result {3};
+s5 `in_list = 5 in my_list` + `[["in_set","True"],["in_list","True"]]` — which is what the
+extractor verified: 0 red rows, exit 0 (law-green.txt).
+
+## disclosures
+
+- The s5 phone micro-fix (dot landing / list-tag clearance / Cross clearance / scanner start)
+  landed AFTER the first 40-frame shoot; the committed set is ONE final re-shoot of all 40
+  frames on the fixed tree (the shooter ran without its DW_ slice filter — everything
+  re-shot, one coherent evidence set). The pre-fix s5 rest frames showed the dot occluding
+  the «5», the chip grazing «list», the chip covering its Cross — all four fixed and
+  re-verified on the final pixels above.
+- The entry-variant wall-clock artifact (one-shots run on wall time while the transport is
+  paused): s2's dis flip and s5's race verdicts are already settled in the entry frames;
+  s2-en-1440-entry additionally caught the verdict chip mid-pop. The census (the law) reads
+  the REST state only; the entry frames document the served truth honestly.
+- CROSS-LANE (not this diff): py-types @390 = 20 rows again — 80f205be (w7c's FL52 redraw
+  2/26) re-authored the phone composition to 390×230 with the Q3.5 code band but NO bar and
+  NO vars table (0 PyCodePanel/PyVarsTable refs in the redrawn files); born 11-02 06:16,
+  before my round 10. w7c's own py-variables redraw (1/26) keeps the chrome in its steps
+  file and passes 0 rows — the 230-tall pattern can carry D15. w7c's lane to heal; the
+  oracle is unchanged.
+- The 390 frames ride the page's fullscreen focus toggle (aria-pressed asserted) — the
+  unfocused stage card clips the composition at ~296 u (the accepted py-dicts protocol).

@@ -1,0 +1,443 @@
+{
+  "generatedAt": "2026-11-03T18:38:12.239Z",
+  "base": "http://127.0.0.1:3100",
+  "concept": "ip-address",
+  "width": 1440,
+  "frames": [
+    {
+      "lang": "ar",
+      "step": 1,
+      "file": "ip-address-after-s1-ar-1440.png",
+      "stageTexts": {
+        "texts": [
+          "DWG NET-01 · IP ADDRESS",
+          "عنوان IP — 192.168.1.10",
+          "حاسوبكم",
+          "الموجِّه",
+          "192.168.1.10",
+          "192.168.1.10",
+          "كل جهاز متصل يحمل عنوانًا فريدًا",
+          "بطاقة العنوان",
+          "192.168.1.10",
+          "هوية فريدة لا تتكرر على الشبكة",
+          "192.168.1.10",
+          "هوية فريدة لا تتكرر على الشبكة"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 2,
+      "file": "ip-address-after-s2-ar-1440.png",
+      "stageTexts": {
+        "texts": [
+          "DWG NET-01 · IP ADDRESS",
+          "عنوان IP — 192.168.1.10",
+          "192",
+          "ثُمانية 1",
+          "0–255",
+          "168",
+          "ثُمانية 2",
+          "0–255",
+          "1",
+          "ثُمانية 3",
+          "0–255",
+          "10",
+          "ثُمانية 4",
+          "0–255",
+          "أربع ثُمانيات · كل واحدة من 0 إلى 255"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 3,
+      "file": "ip-address-after-s3-ar-1440.png",
+      "stageTexts": {
+        "texts": [
+          "DWG NET-01 · IP ADDRESS",
+          "عنوان IP — 192.168.1.10",
+          "10",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "8",
+          "2",
+          "8 + 2 = 10",
+          "البِتات المضاءة تجمع لتكوِّن 10"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 4,
+      "file": "ip-address-after-s4-ar-1440.png",
+      "stageTexts": {
+        "texts": [
+          "DWG NET-01 · IP ADDRESS",
+          "عنوان IP — 192.168.1.10",
+          "255.255.255",
+          ".0",
+          "جزء الشبكة",
+          "جزء المضيف",
+          "192.168.1.0",
+          "192.168.1.0",
+          "عنوان الشبكة",
+          "10",
+          "10",
+          "المضيف"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 5,
+      "file": "ip-address-after-s5-ar-1440.png",
+      "stageTexts": {
+        "texts": [
+          "DWG NET-01 · IP ADDRESS",
+          "عنوان IP — 192.168.1.10",
+          "192",
+          "168",
+          "1",
+          "10",
+          "جزء الشبكة",
+          "جزء المضيف",
+          "عنوان الجهاز",
+          "192.168.1.10",
+          "عنوان الشبكة",
+          "192.168.1.0",
+          "انقروا على أي بت وشاهدوا الفرق بين جزء الشبكة وجزء المضيف"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 1,
+      "file": "ip-address-after-s1-en-1440.png",
+      "stageTexts": {
+        "texts": [
+          "DWG NET-01 · IP ADDRESS",
+          "IP Address — 192.168.1.10",
+          "Your device",
+          "Router",
+          "192.168.1.10",
+          "192.168.1.10",
+          "Every connected device carries a unique address",
+          "Address card",
+          "192.168.1.10",
+          "A unique identity, never repeated on the",
+          "network",
+          "192.168.1.10",
+          "A unique identity, never repeated on the network"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 2,
+      "file": "ip-address-after-s2-en-1440.png",
+      "stageTexts": {
+        "texts": [
+          "DWG NET-01 · IP ADDRESS",
+          "IP Address — 192.168.1.10",
+          "192",
+          "Octet 1",
+          "0–255",
+          "168",
+          "Octet 2",
+          "0–255",
+          "1",
+          "Octet 3",
+          "0–255",
+          "10",
+          "Octet 4",
+          "0–255",
+          "Four octets · each ranging 0–255"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 3,
+      "file": "ip-address-after-s3-en-1440.png",
+      "stageTexts": {
+        "texts": [
+          "DWG NET-01 · IP ADDRESS",
+          "IP Address — 192.168.1.10",
+          "10",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "8",
+          "2",
+          "8 + 2 = 10",
+          "Lit bits sum up to 10"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 4,
+      "file": "ip-address-after-s4-en-1440.png",
+      "stageTexts": {
+        "texts": [
+          "DWG NET-01 · IP ADDRESS",
+          "IP Address — 192.168.1.10",
+          "255.255.255",
+          ".0",
+          "Network portion",
+          "Host portion",
+          "192.168.1.0",
+          "192.168.1.0",
+          "Network address",
+          "10",
+          "10",
+          "Host"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 5,
+      "file": "ip-address-after-s5-en-1440.png",
+      "stageTexts": {
+        "texts": [
+          "DWG NET-01 · IP ADDRESS",
+          "IP Address — 192.168.1.10",
+          "192",
+          "168",
+          "1",
+          "10",
+          "Network portion",
+          "Host portion",
+          "Device address",
+          "192.168.1.10",
+          "Network address",
+          "192.168.1.0",
+          "Click any bit and watch the difference between network and host portions"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    }
+  ]
+}

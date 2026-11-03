@@ -25,9 +25,10 @@
  *     marker on the teaching text — no behaviour) exists in the
  *     stage frame's drawn tree.
  *
- *   L-IP-S2 ITS CARD EXISTS: the sum's card ([data-dw-ip-sum-card],
- *     the desktop card pattern) is drawn in the same tree — the sum
- *     is never a bare floating label again.
+ *   L-IP-S2 ITS CARD EXISTS (FAIL-CLOSED): the sum's card
+ *     ([data-dw-ip-sum-card], the desktop card pattern) is drawn in the
+ *     same tree AND carries a drawn <rect> — a cardless marker group
+ *     fails S2, no fallback to the group union (Director 20:20).
  *
  *   L-IP-S3 SUM INSIDE ITS CARD: the sum's font box (getBBox — for
  *     digit/operator glyphs with no descenders the ink is strictly
@@ -129,7 +130,12 @@ if (!browser) {
         frame: { t: +fr.top.toFixed(1), b: +fr.bottom.toFixed(1) },
         svg: svgr ? { w: +svgr.width.toFixed(1) } : null,
         sum: sum ? { rect: r(sum), bbox: bbox(sum), fontU } : null,
-        card: card ? { rect: r(card), bbox: bbox(card.querySelector("rect") ?? card) } : null,
+        /* FAIL-CLOSED (Director 20:20): the card's box is the DRAWN RECT only.
+           If the marker group exists but carries no drawn <rect>, rectDrawn
+           goes false and S2 FAILS — no silent fallback to the group union
+           (the g-bbox is circular with the sum's own font box; a fallback
+           could pass a cardless group). */
+        card: card ? { rect: r(card), rectDrawn: !!card.querySelector("rect"), bbox: card.querySelector("rect") ? bbox(card.querySelector("rect")) : null } : null,
       };
     };
 
@@ -161,10 +167,11 @@ if (!browser) {
           expect(`${cell}: the sum «8 + 2 = 10» is drawn in the stage tree`, sumDrawn, "sum marker missing");
           if (!sumDrawn) redRows.push(`${cell}: the sum node is missing`);
 
-          /* ---- S2 its card exists ---- */
-          const cardExists = !!m.card;
-          expect(`${cell}: the sum's card is drawn (the desktop card pattern)`, cardExists, "card marker missing");
-          if (!cardExists) redRows.push(`${cell}: the sum's card is missing (bare floating label)`);
+          /* ---- S2 its card exists (a DRAWN RECT — fail closed) ---- */
+          const cardExists = !!m.card && m.card.rectDrawn === true;
+          expect(`${cell}: the sum's card is drawn (the desktop card pattern)`, cardExists, !m.card ? "card marker missing" : "card marker present but no drawn rect inside");
+          if (!m.card) redRows.push(`${cell}: the sum's card is missing (bare floating label)`);
+          else if (!cardExists) redRows.push(`${cell}: the card marker carries no drawn <rect>`);
 
           /* ---- S3 the sum sits INSIDE its card (u-space ink boxes) ---- */
           if (sumDrawn && cardExists && m.sum.bbox && m.card.bbox) {
@@ -173,10 +180,10 @@ if (!browser) {
             expect(`${cell}: the sum ink sits inside its card (−${CARD_AIR} u air)`, inside,
               `sum [${s.t},${s.b}]×[${s.l},${s.r}] vs card [${c.t},${c.b}]×[${c.l},${c.r}]`);
             if (!inside) redRows.push(`${cell}: the sum ink escapes its card (sum [${s.t},${s.b}] vs card [${c.t},${c.b}])`);
-          } else if (sumDrawn && cardExists) {
-            failures++;
-            redRows.push(`${cell}: bbox unreadable (getBBox unavailable)`);
-            console.log(`✗ ${cell}: bbox unreadable`);
+          } else if (sumDrawn && cardExists && !m.card.bbox) {
+            failures++; /* unreachable while cardExists gates on rectDrawn — kept fail-closed */
+            redRows.push(`${cell}: card rect bbox unreadable (getBBox unavailable)`);
+            console.log(`✗ ${cell}: card rect bbox unreadable`);
           }
 
           /* ---- S4 the card fits the visible band at rest ---- */

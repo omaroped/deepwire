@@ -1,0 +1,26 @@
+✓ ar-390x844-s3: the sum «8 + 2 = 10» is drawn in the stage tree
+✓ ar-390x844-s3: the sum's card is drawn (the desktop card pattern)
+✓ ar-390x844-s3: the sum ink sits inside its card (−2 u air)
+✓ ar-390x844-s3: the frame is at rest (scrollTop 0)
+✓ ar-390x844-s3: the card fits the visible band (−2 px air)
+✓ ar-390x844-s3: the sum renders ≥ 16 css px
+✓ ar-360x740-s3: the sum «8 + 2 = 10» is drawn in the stage tree
+✓ ar-360x740-s3: the sum's card is drawn (the desktop card pattern)
+✓ ar-360x740-s3: the sum ink sits inside its card (−2 u air)
+✓ ar-360x740-s3: the frame is at rest (scrollTop 0)
+✓ ar-360x740-s3: the card fits the visible band (−2 px air)
+✓ ar-360x740-s3: the sum renders ≥ 16 css px
+✓ en-390x844-s3: the sum «8 + 2 = 10» is drawn in the stage tree
+✓ en-390x844-s3: the sum's card is drawn (the desktop card pattern)
+✓ en-390x844-s3: the sum ink sits inside its card (−2 u air)
+✓ en-390x844-s3: the frame is at rest (scrollTop 0)
+✓ en-390x844-s3: the card fits the visible band (−2 px air)
+✓ en-390x844-s3: the sum renders ≥ 16 css px
+✓ en-360x740-s3: the sum «8 + 2 = 10» is drawn in the stage tree
+✓ en-360x740-s3: the sum's card is drawn (the desktop card pattern)
+✓ en-360x740-s3: the sum ink sits inside its card (−2 u air)
+✓ en-360x740-s3: the frame is at rest (scrollTop 0)
+✓ en-360x740-s3: the card fits the visible band (−2 px air)
+✓ en-360x740-s3: the sum renders ≥ 16 css px
+
+failures: 0 (law-wired.txt written)

@@ -119,7 +119,7 @@ export function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: 
       {/* D15-line: the rebuilt-cabinet lines RUN (bar on line 1) + the
           user table that GROWS pair by pair — the fake MCode band
           retires (py-tuples idiom) */}
-      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0}
+      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0} contFrom={0}
         lines={[<text key="rebuild-1" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>user</tspan><tspan fill={INK2}>{" = {"}</tspan>
           <CodeTspan text={T.T9} fill={GREEN} /><tspan fill={INK2}>{": …,"}</tspan>

@@ -34,9 +34,19 @@
  *   · the highlight bar = the rect inside g[data-dw-code] whose
  *     computed fill resolves var(--mod-python) and whose height is a
  *     ROW BAR (≤ 30 px — excludes the py-lists s5 sweep glow, 38 px);
- *   · the running row = the text in that group whose box the bar covers;
+ *   · the running row = the text in that group whose box the bar covers,
+ *     JOINED with the group's data-dw-cont rows (the WRAPPED-STATEMENT
+ *     idiom, D15-line round 10: PyCodePanel contFrom marks the rows
+ *     that continue the bar's logical line when the statement cannot
+ *     fit one physical row — py-dicts s4 phone's 3-pair dict literal;
+ *     the join is y-ordered and the oracle still demands the FULL
+ *     statement, so a wrong or missing fragment still fails);
  *   · the variables table = g[data-dw-vars] rows paired by y (name =
- *     left text, value = right text; LRI/PDI isolates stripped).
+ *     left text, value = right text; LRI/PDI isolates stripped), a
+ *     row's value JOINED with the single-text bands below it (the
+ *     WRAPPED-VALUE idiom: an empty-name continuation row of the same
+ *     table — the value too long for one physical row; exact-value
+ *     comparison unchanged).
  *
  * BORN RED (this commit, UNWIRED — the d18-landscape precedent: wire
  * only when green): every phone composition shows no highlight bar and
@@ -248,7 +258,21 @@ const extractInPage = () => {
           bestOv = ov; best = e;
         }
       }
-      if (best) lines.push(norm(best.t.textContent));
+      if (!best) continue;
+      /* the WRAPPED-STATEMENT idiom (D15-line round 10, py-dicts s4
+         phone): the scene marks the rows that CONTINUE the bar's
+         logical line with data-dw-cont (PyCodePanel contFrom — the
+         3-pair dict literal cannot fit one 358 u row at size 16).
+         Their text JOINS the bar's row in y order; the oracle still
+         demands the full statement, so a wrong or missing fragment
+         still fails. Groups without the marker read exactly as
+         before (one wrapped statement per panel group). */
+      const conts = [...g.querySelectorAll("[data-dw-cont]")]
+        .map((c) => ({ box: c.getBoundingClientRect(), txt: norm(c.textContent), el: c }))
+        .filter((c) => c.txt.length > 0 && visible(c.el) && c.box.top >= bb.bottom - 6)
+        .sort((a, b) => a.box.top - b.box.top)
+        .map((c) => c.txt);
+      lines.push([norm(best.t.textContent), ...conts].join(" "));
     }
   }
   const tables = [];
@@ -265,12 +289,31 @@ const extractInPage = () => {
       if (g0) { g0.items.push(e); g0.cy = (g0.cy + cy) / 2; }
       else groups.push({ cy, items: [e] });
     }
-    for (const gr of groups) {
-      if (gr.items.length < 2) continue; /* the title line */
+    /* named rows first, then the WRAPPED-VALUE idiom (D15-line round
+       10, py-dicts s4 phone): a single-text band BELOW a named row is
+       that row's value continuing onto the next physical row (one
+       name "user", the 3-pair dict value too long for one 358 u row —
+       the empty-name rows carry no name text, so they read as
+       single-text bands). The band's text JOINS the row's value in y
+       order; the oracle still demands the exact full value, so a
+       wrong fragment still fails. The title (above the first named
+       row) and bands with no named row above them stay excluded, as
+       before. Groups are re-sorted by y — DOM order is top-to-bottom
+       for a table, but the sort makes the join position honest. */
+    const kept = [];
+    for (const gr of [...groups].sort((a, b) => a.cy - b.cy)) {
+      if (gr.items.length < 2) {
+        if (kept.length) {
+          const txt = norm(gr.items.map((e) => e.t.textContent).join(" "));
+          if (txt.length > 0) kept[kept.length - 1][1] = `${kept[kept.length - 1][1]} ${txt}`.trim();
+        }
+        continue; /* the title line — and continuation bands */
+      }
       gr.items.sort((a, b) => (a.box.left + a.box.width / 2) - (b.box.left + b.box.width / 2));
       const name = norm(gr.items[0].t.textContent);
       const value = norm(gr.items[gr.items.length - 1].t.textContent);
-      tables.push([name, value]);
+      const row = [name, value];
+      kept.push(row); tables.push(row);
     }
   }
   /* the caption haystack: all rendered text, the hidden crawler brief

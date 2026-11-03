@@ -1,0 +1,34 @@
+[
+ {
+  "concept": "py-dicts",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "line",
+  "detail": "highlighted [user = {\"الاسم\": …,] ≠ census «user = {\"الاسم\": …, \"المدينة\": …, \"العمر\": … }»"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 3,
+  "w": 390,
+  "lang": "ar",
+  "check": "vars:values",
+  "detail": "table [[\"user\",\"{\\\"الاسم\\\": \\\"سارة\\\",\"]] ≠ census [[\"user\",\"{\\\"الاسم\\\": \\\"سارة\\\", \\\"المدينة\\\": \\\"الرياض\\\", \\\"العمر\\\": 27}\"]]"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "line",
+  "detail": "highlighted [user = {\"name\": …,] ≠ census «user = {\"name\": …, \"city\": …, \"age\": … }»"
+ },
+ {
+  "concept": "py-dicts",
+  "step": 3,
+  "w": 390,
+  "lang": "en",
+  "check": "vars:values",
+  "detail": "table [[\"user\",\"{\\\"name\\\": \\\"سارة\\\",\"]] ≠ census [[\"user\",\"{\\\"name\\\": \\\"سارة\\\", \\\"city\\\": \\\"الرياض\\\", \\\"age\\\": 27}\"]]"
+ }
+]

@@ -84,6 +84,7 @@ export function PyCodePanel({
   lineNumbers = true,
   title,
   stroke,
+  contFrom,
 }: {
   x: number;
   y: number;
@@ -106,6 +107,16 @@ export function PyCodePanel({
       var(--ink-3); a caller may carry a semantic edge (D15
       py-tuples: the danger-red rejected-write panels) */
   stroke?: string;
+  /** D15-line round 10 — the WRAPPED-STATEMENT idiom: the running
+      statement at index `contFrom` does not fit one physical row,
+      so the panel's FOLLOWING rows continue it (py-dicts s4 phone:
+      the 3-pair dict literal cannot fit one 358 u row at size 16).
+      The continuation rows carry data-dw-cont (the py-code-line
+      census joins them onto the bar's logical line — the oracle
+      still demands the FULL statement, so a wrong fragment still
+      fails). ZERO pixel change: an attribute on the row wrapper
+      only. One wrapped statement per panel group. */
+  contFrom?: number;
 }) {
   const h = lines.length * ROW_H + 2 * BAR_PAD_Y + (title ? 24 : 0);
   const rowsY = y + (title ? 24 : 0);
@@ -138,8 +149,9 @@ export function PyCodePanel({
       {lines.map((line, i) => {
         const ry = rowsY + i * ROW_H + ROW_H / 2 + 1;
         const isTokens = Array.isArray(line);
+        const cont = contFrom !== undefined && i > contFrom;
         return (
-          <g key={i}>
+          <g key={i} data-dw-cont={cont ? String(contFrom) : undefined}>
             {lineNumbers ? (
               <Lbl x={x + PAD_X} y={ry} size={size * 0.8} anchor="start" fill="var(--ink-3)">
                 {String(i + 1)}

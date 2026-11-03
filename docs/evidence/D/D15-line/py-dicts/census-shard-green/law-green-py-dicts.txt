@@ -1,0 +1,5 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+D15 code-line census: 0 red rows across 0 concepts (of 1 × 2 × 2 × 5 states)
+shots: /tmp/dw-d15line-shots-0UXtD8
+D15 code-line census: PASS — every py concept, step, viewport and locale shows its running line, its real variables, its caption

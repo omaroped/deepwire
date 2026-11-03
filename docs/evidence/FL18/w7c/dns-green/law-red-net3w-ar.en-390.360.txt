@@ -1,0 +1,7 @@
+FL18 net-3widths law-red — FINISH-LINE line 18, NETWORKING @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: course=networking langs=ar,en viewports=390x844,360x740
+probe: VERBATIM extraction of tests/ci/fl18-desktop-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-03T20:08:34.798Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=0 (/tmp/w7c-shots-dns-green)
+rows: 0 total · 0 geometry finding row(s) — GREEN
+

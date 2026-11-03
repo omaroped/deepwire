@@ -15,3 +15,13 @@ e75c34a215e4e7fc2b4133f3b4156672  frames-360-verify/fl18net3w-nat-s5-ar-360.png
 e95f51afdbf5e3b60ee52ad94ce0023a  frames-360-verify/fl18net3w-nat-s5-en-360.png
 494ced9ffccc469d20a2c66b57ed6cd6  frames-360-verify/fl18net3w-router-switch-s2-ar-360.png
 3834e7aee6d2fb1c063ab5c18f58ae7b  frames-360-verify/fl18net3w-vpn-s4-ar-360.png
+79056fe712ace3bfc8fcdd77fc3fa917  frames-w7c-dns-dhcp/fl18net3w-dns-s2-ar-390.png
+b93e887d6ddc3e7d3e478787c91a44e6  frames-w7c-dns-dhcp/fl18net3w-dns-s2-ar-360.png
+05d0e6e46cf036e08d922096d127661a  frames-w7c-dns-dhcp/fl18net3w-dns-s2-en-390.png
+1cb619cf660c0a6db03e325374cc3553  frames-w7c-dns-dhcp/fl18net3w-dns-s2-en-360.png
+e606dd97803ea68d3e81047c1037a64d  w7c/dns-red/law-red-net3w-en-390.360.txt
+4d71546b37bace45b2e4c6a9e5fce16b  w7c/dns-red/fl18-net3w-census-en-390.360.json
+b40084eb16be9fc16c62b90eac5415a7  w7c/dns-green/law-red-net3w-ar.en-1440.txt
+d216a24d63ad81b17d741103c8abe2b0  w7c/dns-green/law-red-net3w-ar.en-390.360.txt
+7c8a881c0259b9ec8ca85ee59c70490b  w7c/dns-green/fl18-net3w-census-ar.en-1440.json
+dae35ab83251a86735c69444a31959e5  w7c/dns-green/fl18-net3w-census-ar.en-390.360.json

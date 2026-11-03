@@ -86,7 +86,15 @@ export const DNS_SCENE_LABELS: Record<"ar" | "en", DNSLabels> = {
     q2: "Who knows example.com?",
     q3: "What is its address?",
     chainHint: "A whole chain of queries runs behind a single site visit",
-    recursion: "Recursive query",
+    /* FL18 (w7c, ORDERS 19:40 arbitration): "Recursion", not "Recursive
+       query" — the s2 mobile label is a middle-anchored MixedLbl at
+       (780, 84) riding directly under the dotted recursion curve's low
+       tail (x <= 665 u), and the longer string's bbox top-left corner
+       grazed the curve at 390/360 (2 frozen label-crosses-line rows,
+       evidence/FL18/w7c/dns-red). The shorter term pulls both bbox ends
+       clear of the tail; the desktop scene (dns-scene.tsx) lifts this
+       same label above its curve, so the shorter string only helps. */
+    recursion: "Recursion",
     root: "Root server",
     tld: ".com server",
     referral: "Referral to the .com server",

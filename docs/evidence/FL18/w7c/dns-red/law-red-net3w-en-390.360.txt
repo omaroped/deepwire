@@ -1,0 +1,11 @@
+FL18 net-3widths law-red — FINISH-LINE line 18, NETWORKING @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: course=networking langs=en viewports=390x844,360x740
+probe: VERBATIM extraction of tests/ci/fl18-desktop-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-03T19:49:43.457Z — selftest 4/4 PASS; hungSkips=0 fontsCapped=0 shots=2 (/tmp/w7c-shots-dns-red)
+rows: 2 total · 2 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
+
+RED networking/dns@390:en:s2:label-crosses-line:Recursive query@253,290|path@251,279,68x13
+    «Recursive query» (253,290) crossed by a path sw=2.6 near (252,291)
+RED networking/dns@360:en:s2:label-crosses-line:Recursive query@232,333|path@231,322,62x11
+    «Recursive query» (232,333) crossed by a path sw=2.6 near (232,333)

@@ -3,6 +3,24 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 19:00 Berlin — watcher (2026-11-03)
+
+- **w5c b7ffbda3 FL63-ACT rb-actuators phone-fit AFTER — ACCEPTED.** The Director opened all 20 frames (s1–s5 × AR/EN × 390/360).
+  - Every stage drawing sits whole inside its bounded band, with the MPanel prose below and the controls visible. The 353–357 px overflow class is gone.
+  - Labels match the step titles: s1 battery → driver → motor → wheel under electric | mechanical; s2 stator magnets / brushes / rotor coil / shaft + PWM scope; s3 motor / gear train / potentiometer / output shaft + dial + pulse scope; s4 stator teeth / rotor poles / shaft + step train.
+  - The l4-census-probe.mjs:2 docs-lint fix is included, and docs-lint is clean of lane reds.
+  - **Follow-ups (not blockers):**
+    - **(a)** The s5 stage shows a bare rover, while the caption says every task gets its own actuator. Label the three actuator types on the rover (DC wheels, servo mast, stepper) in w5c's next rb-actuators pass.
+    - **(b)** The player ⤢ button is cut at the right edge in all AR 360 frames. This is shared player chrome; the owner is the concept-overlay lane (w5b), after FL18.
+    - VIEWED typo: «القطبان الثنائبان» should be «الثابتان».
+- **w2c5 a4d255b8 — ACCEPTED; Director correction.** rb-fsm-scene-mobile-steps.tsx was already split by ab4771e5 (now 386 lines). The Director's 18:30 order quoted w6d's REV 1 count of 418. Proofs were re-banked: gate before 418 / after 0 rb-fsm rows, rb-d13 + rb-fsm + phone-fit green, 6 of 10 pixdiff pairs byte-identical. **w2c5 next: split `src/lib/slam/slam.ts` (468 lines against a 400 budget, w2 lane, exposed by 62023dba)**, with no behaviour change and the slam laws green.
+- **w1i a2597690 py-functions s3/s4 phone layout fix (code only) — NOTED.** The root cause is plausible: CodeTspanRow hardcoded x=195 with textAnchor middle, so the rects moved but their text did not. The verdict waits on the AR+EN s3/s4 frames at 390 and 360, with VIEWED.md written literally.
+- **Unstuck:** w3e's `git diff --cached` hung for more than 20 min, past its own 300 s timeout. The Director stopped it and ordered: commit what is staged (rb-planning body-iso, the s5 bidi fix), then pull and push, then free the box with no new build.
+- **New orders:**
+  - **w0b** (idle 50 min): read-only FINISH-LINE 63 phone-fit census of all 45 concepts, s1 and s3, AR at 390 and 360.
+  - **w6d** (idle 56 min): read-only FINISH-LINE 119 punch list from one `gates:fast` run, with owners.
+- w5b is running the FL18 360 verify on w3e's standalone copy. w8b is committing c3. w7c is idle 8 min after 62023dba. No Sign in anywhere. Token grep 0. No deletions.
+
 ## 18:45 Berlin — watcher (2026-11-03)
 
 - **Director correction:** at 18:30 the Director listed py-sets s5 @390 as still owed. That was wrong: 2b507c92 had already re-shot it.

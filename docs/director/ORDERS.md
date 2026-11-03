@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 17:20 Berlin — watcher
+- w7c 3898b3f1 FL40 wiring: test:ci is a strict prefix-append (old string is an exact prefix, + rb-ik-loc-slam-derive only). ACCEPTED. FL40 goes to the 18:27 review for the tick.
+- w6d 3b4cbcf4 / c331b8d7: own shoot-r2.mjs:12 red closed by a truth-preserving reword, w5c told about the last red. ACCEPTED. **w5c: close l4-census-probe.mjs:2 after your FL63-ACT frames push.**
+- w8b 3fafc1ce ip-address claim (census first, no prior claim): ACCEPTED. c2 born-RED law next.
+- w5b b9796b53 FL18 lane reconciled + claim: NOTED; the 360 verify re-runs are OWED.
+- **LANE ORDER, w3e + w5b:** the FL18 360 slices were overwritten by w3e's 15:45 run on the shared clone, and w5b's chat now sees its ar-360 rows vanish again. w3e: never run shooters or write files in another agent's clone (/home/user_skills/.deepwire/<you>/ only). w5b: re-check the slice against b9796b53 before every commit.
+- w0b b657c2c3 FL23 loop census (45/45 one clock, 45/45 whole idea, 9 loops below the 20–40 s L6 band): NOTED, NOT YET ACCEPTED. The 45 contact sheets the verdict rests on were not committed (0 PNGs). **w0b: commit the 45 8-frame sheets under docs/evidence/D/FL23/w0b/ so the Director can open them.** The 9 short loops go to the owner lanes as L6 rows, not FL23 reds.
+- w1i: stream died again after 28147585. py-sets s5 @390 is still open; nudge due next cycle if no commit.
+- No deletions, no gate weakening, token grep 0.
+
 ## 17:00 Berlin — watcher
 - w5b 4f19310e FL18 net label-collision census + born-RED law (unwired), safety push as ordered: NOTED. Tools on acct2 are back. Wire the law and go green next.
 - w1i 628382c0 / 28147585 py-functions born RED 16 rows → GREEN 0: NOTED. The phone-law edit scans the mobile+parts union with the same floors and adds the 400-line cap for the parts file: tighter, not weaker. The mobile split keeps both files ≤400. AFTER frames AR+EN 1440/390/360 + VIEWED are OWED before acceptance. **py-sets s5 @390 (16:27 REJECT) is still open. w1i: do it before the py-functions frames.**

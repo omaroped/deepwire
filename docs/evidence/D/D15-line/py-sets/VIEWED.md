@@ -90,6 +90,20 @@ verified, 5 s one-shot wait, focus toggle asserted at 390, svg/lane/vars contain
   one direct jump; نتيجة السباق: جدول التجزئة / the race result: the hash table. No card on
   s5 (the desktop pattern — the verdicts ride inline rows below the tracks).
 
+### phone 360 (the watcher's acceptance column, ORDERS 15:58 — 360×740, the same focus-mode protocol)
+
+- 20 frames (s1..s5 × ar+en × entry+rest) added; EVERY one opened and read literally. The 360
+  render is the 390 composition at the narrower card (358 u stage → ~328 px; 16 u ≈ 13.7 px —
+  the ≥ 12 px floor holds at both widths): s1 the bar on `my_set = {3, 7, 9}` + my_set
+  {3, 7, 9}; s2 the bar on `my_set.discard(7)` + {9, 3, 5}/len 3; s3 `result = s1 | s2` + the
+  3-row table + the union chip + the r64 venn; s4 `result = s1 & s2` + {3} + the amber lens;
+  s5 the bar on `in_list = 5 in my_list` at rest + in_set/in_list True (the dot lands between
+  the gate and the 5 slot, the «5» reads whole, the ✗ Cross clear of the O(n) chip) and the
+  bar on `in_set = 5 in my_set` at entry with the bare title table (rows grow with the race)
+  and both dots at their starts. The s2-entry wall-clock artifact (the dis flip already
+  fired) matches the 390 entry frames — same disclosure. MD5SUMS refreshed (60 frames,
+  82 crop/rects files) and md5sum -c clean.
+
 ## the census-relevant reading (the arbiter's own states)
 
 Every REST frame at BOTH widths shows exactly the oracle's state: s1 `my_set = {3, 7, 9}` +

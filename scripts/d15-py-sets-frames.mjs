@@ -32,6 +32,9 @@ const CONCEPT = "py-sets";
 const SHOTS = [
   { step: 1, w: 1440 }, { step: 2, w: 1440 }, { step: 3, w: 1440 }, { step: 4, w: 1440 }, { step: 5, w: 1440 },
   { step: 1, w: 390 }, { step: 2, w: 390 }, { step: 3, w: 390 }, { step: 4, w: 390 }, { step: 5, w: 390 },
+  /* ORDERS 15:58 watcher — the acceptance column: AR+EN × 360 × s1..s5
+     (360×740, the narrower phone; the same focus-mode protocol) */
+  { step: 1, w: 360 }, { step: 2, w: 360 }, { step: 3, w: 360 }, { step: 4, w: 360 }, { step: 5, w: 360 },
 ];
 const WS = process.env.DW_STEPS ? process.env.DW_STEPS.split(",").map(Number) : null;
 const WW = process.env.DW_W ? Number(process.env.DW_W) : null;
@@ -73,7 +76,7 @@ for (const { step, w } of SHOTS_) {
     for (const variant of ["entry", "rest"]) {
       const name = `${CONCEPT}-s${step}-${lang}-${w}-${variant}-after.png`;
       const ctx = await browser.newContext({
-        viewport: desktop ? { width: 1440, height: 900 } : { width: 390, height: 844 },
+        viewport: desktop ? { width: 1440, height: 900 } : { width: w, height: w === 360 ? 740 : 844 },
         deviceScaleFactor: 1, isMobile: !desktop, hasTouch: !desktop,
       });
       const page = await ctx.newPage();
@@ -229,7 +232,7 @@ for (const { step, w } of SHOTS_) {
           if (!lane.vars || !lane.vars.w) throw new Error("no vars cell (g[data-dw-vars]) at 390 — FINISH-LINE 20");
           if (lane.vars.y < 48 || lane.vars.y + lane.vars.h > lane.vh - 4)
             throw new Error(`vars cell not fully in view at 390: ${JSON.stringify(lane.vars)}`);
-          rects390[name] = { svg: lane.svg, code: lane.code, vars: lane.vars };
+          rects390[name] = { svg: lane.svg, code: lane.code, vars: lane.vars, vw: w, vh: w === 360 ? 740 : 844 };
           pngs390.push(name);
         } else {
           if (!lane.vars || !lane.vars.w) throw new Error("no vars cell rendered on the desktop stage");
@@ -286,7 +289,7 @@ for (const name of pngs390) {
   if (!R?.svg) continue;
   const src = resolve(afterDir, name);
   const stem = name.replace(/\.png$/, "");
-  const imgW = 390, imgH = 844;
+  const imgW = R.vw ?? 390, imgH = R.vh ?? 844;
   const pad = 10;
   if (R.code) {
     const sx = clamp(Math.round(R.code.x - pad), 0, imgW), sy = clamp(Math.round(R.code.y - pad), 0, imgH);

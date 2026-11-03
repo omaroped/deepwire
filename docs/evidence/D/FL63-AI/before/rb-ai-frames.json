@@ -1,0 +1,755 @@
+{
+  "generatedAt": "2026-11-03T01:39:08.849Z",
+  "base": "http://127.0.0.1:3100",
+  "concept": "rb-ai",
+  "frames": [
+    {
+      "lang": "ar",
+      "step": 1,
+      "file": "rb-ai-before-s1-ar-390.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "الذكاء الاصطناعي في الروبوتات",
+          "1961",
+          "كل حركة مكتوبة سلفًا",
+          "أي تغيّر في العالم يوقف الذراع تمامًا",
+          "خط الإنتاج",
+          "الصندوق",
+          "هشّة: أي تغيّر يوقفها",
+          "هشّة: أي تغيّر يوقفها",
+          "الصندوق الرابع جاء في غير مكانه، فأمسكت",
+          "الذراع الهواء"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 593
+          },
+          "clipPx": 353,
+          "svg": {
+            "t": 184,
+            "b": 776.8,
+            "h": 592.8
+          },
+          "svgOver": 352.8
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 2,
+      "file": "rb-ai-before-s2-ar-390.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "الذكاء الاصطناعي في الروبوتات",
+          "آلاف المحاولات داخل المحاكاة",
+          "مكافأة عند التقرب، عقاب عند الفشل",
+          "داخل المحاكاة",
+          "داخل المحاكاة",
+          "محاولات",
+          "3",
+          "سياسة حركة تشكّلها المكافأة، لا يد مبرمج"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 593
+          },
+          "clipPx": 353,
+          "svg": {
+            "t": 184,
+            "b": 776.8,
+            "h": 592.8
+          },
+          "svgOver": 352.8
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 3,
+      "file": "rb-ai-before-s3-ar-390.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "الذكاء الاصطناعي في الروبوتات",
+          "المهارة تُبنى في محاكاة آمنة وسريعة ثم",
+          "تُنقل إلى الحديد",
+          "المحاكاة",
+          "١",
+          "٢",
+          "الحديد",
+          "١",
+          "٢",
+          "المهارة",
+          "المهارة",
+          "إضاءة · ظلال · احتكاك",
+          "تشويش الإضاءة والظلال والاحتكاك في",
+          "المحاكاة يجعل المهارة تصمد على الحديد"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 593
+          },
+          "clipPx": 353,
+          "svg": {
+            "t": 184,
+            "b": 776.8,
+            "h": 592.8
+          },
+          "svgOver": 352.8
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 4,
+      "file": "rb-ai-before-s4-ar-390.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "الذكاء الاصطناعي في الروبوتات",
+          "نموذج واحد يأخذ الصورة والأمر اللغوي",
+          "فيتحرك",
+          "بلا برنامج لكل مهمة",
+          "نموذج واحد",
+          "VLA",
+          "VLA",
+          "صورة",
+          "أحضر الكوب الأزرق",
+          "أحضر الكوب الأزرق",
+          "١",
+          "٢",
+          "حركة",
+          "صورة وأمر بلغة بشرية، فحركة مباشرة",
+          "روبوت واحد ومهام كثيرة"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 593
+          },
+          "clipPx": 353,
+          "svg": {
+            "t": 184,
+            "b": 776.8,
+            "h": 592.8
+          },
+          "svgOver": 352.8
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 5,
+      "file": "rb-ai-before-s5-ar-390.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "الذكاء الاصطناعي في الروبوتات",
+          "النماذج الأساسية تتصدّر التحديات، والروبوت",
+          "الذي يفعل كل شيء قادم",
+          "1961",
+          "السيناريو الثابت",
+          "RL",
+          "التدريب بالمكافأة",
+          "sim2real",
+          "من المزيف إلى الحقيقي",
+          "VLA",
+          "عين ولسان ويد",
+          "اليوم",
+          "اليوم",
+          "النماذج الأساسية تتصدّر التحديات الكبرى",
+          "النماذج الأساسية تتصدّر التحديات الكبرى"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 593
+          },
+          "clipPx": 353,
+          "svg": {
+            "t": 184,
+            "b": 776.8,
+            "h": 592.8
+          },
+          "svgOver": 352.8
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 1,
+      "file": "rb-ai-before-s1-en-390.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "AI in Robotics",
+          "1961",
+          "every motion pre-written",
+          "a changed world stops the arm cold",
+          "the line",
+          "the bin",
+          "brittle: any change stops it",
+          "brittle: any change stops it",
+          "the fourth box left the script, so the arm",
+          "grabbed air"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 593
+          },
+          "clipPx": 353,
+          "svg": {
+            "t": 184,
+            "b": 776.8,
+            "h": 592.8
+          },
+          "svgOver": 352.8
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 2,
+      "file": "rb-ai-before-s2-en-390.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "AI in Robotics",
+          "thousands of simulated attempts",
+          "reward near the goal, loss on failure",
+          "inside simulation",
+          "inside simulation",
+          "attempts",
+          "3",
+          "a motion policy shaped by reward, not",
+          "written by hand"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 593
+          },
+          "clipPx": 353,
+          "svg": {
+            "t": 184,
+            "b": 776.8,
+            "h": 592.8
+          },
+          "svgOver": 352.8
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 3,
+      "file": "rb-ai-before-s3-en-390.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "AI in Robotics",
+          "the skill is built in a safe, fast",
+          "simulation, then moved onto metal",
+          "SIM",
+          "1",
+          "2",
+          "METAL",
+          "1",
+          "2",
+          "the skill",
+          "the skill",
+          "light · shadow · friction",
+          "noise on light, shadow and friction in sim",
+          "the skill survives on metal"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 593
+          },
+          "clipPx": 353,
+          "svg": {
+            "t": 184,
+            "b": 776.8,
+            "h": 592.8
+          },
+          "svgOver": 352.8
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 4,
+      "file": "rb-ai-before-s4-en-390.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "AI in Robotics",
+          "one model takes the image and command and",
+          "moves, no program per task",
+          "one model",
+          "VLA",
+          "VLA",
+          "image",
+          "bring the blue cup",
+          "bring the blue cup",
+          "1",
+          "2",
+          "motion",
+          "image and human command in, motion out",
+          "one robot, many tasks"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 593
+          },
+          "clipPx": 353,
+          "svg": {
+            "t": 184,
+            "b": 776.8,
+            "h": 592.8
+          },
+          "svgOver": 352.8
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 5,
+      "file": "rb-ai-before-s5-en-390.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "AI in Robotics",
+          "foundation models lead research; the",
+          "do-everything robot is coming",
+          "1961",
+          "The fixed script",
+          "RL",
+          "Training by reward",
+          "sim2real",
+          "From fake to real",
+          "VLA",
+          "Eye, tongue, hand",
+          "today",
+          "today",
+          "foundation models lead the big challenges",
+          "foundation models lead the big challenges"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 593
+          },
+          "clipPx": 353,
+          "svg": {
+            "t": 184,
+            "b": 776.8,
+            "h": 592.8
+          },
+          "svgOver": 352.8
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 1,
+      "file": "rb-ai-before-s1-ar-360.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "الذكاء الاصطناعي في الروبوتات",
+          "1961",
+          "كل حركة مكتوبة سلفًا",
+          "أي تغيّر في العالم يوقف الذراع تمامًا",
+          "خط الإنتاج",
+          "الصندوق",
+          "هشّة: أي تغيّر يوقفها",
+          "هشّة: أي تغيّر يوقفها",
+          "الصندوق الرابع جاء في غير مكانه، فأمسكت",
+          "الذراع الهواء"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 541
+          },
+          "clipPx": 357,
+          "svg": {
+            "t": 184,
+            "b": 724.5,
+            "h": 540.5
+          },
+          "svgOver": 356.5
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 2,
+      "file": "rb-ai-before-s2-ar-360.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "الذكاء الاصطناعي في الروبوتات",
+          "آلاف المحاولات داخل المحاكاة",
+          "مكافأة عند التقرب، عقاب عند الفشل",
+          "داخل المحاكاة",
+          "داخل المحاكاة",
+          "محاولات",
+          "3",
+          "سياسة حركة تشكّلها المكافأة، لا يد مبرمج"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 541
+          },
+          "clipPx": 357,
+          "svg": {
+            "t": 184,
+            "b": 724.5,
+            "h": 540.5
+          },
+          "svgOver": 356.5
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 3,
+      "file": "rb-ai-before-s3-ar-360.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "الذكاء الاصطناعي في الروبوتات",
+          "المهارة تُبنى في محاكاة آمنة وسريعة ثم",
+          "تُنقل إلى الحديد",
+          "المحاكاة",
+          "١",
+          "٢",
+          "الحديد",
+          "١",
+          "٢",
+          "المهارة",
+          "المهارة",
+          "إضاءة · ظلال · احتكاك",
+          "تشويش الإضاءة والظلال والاحتكاك في",
+          "المحاكاة يجعل المهارة تصمد على الحديد"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 541
+          },
+          "clipPx": 357,
+          "svg": {
+            "t": 184,
+            "b": 724.5,
+            "h": 540.5
+          },
+          "svgOver": 356.5
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 4,
+      "file": "rb-ai-before-s4-ar-360.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "الذكاء الاصطناعي في الروبوتات",
+          "نموذج واحد يأخذ الصورة والأمر اللغوي",
+          "فيتحرك",
+          "بلا برنامج لكل مهمة",
+          "نموذج واحد",
+          "VLA",
+          "VLA",
+          "صورة",
+          "أحضر الكوب الأزرق",
+          "أحضر الكوب الأزرق",
+          "١",
+          "٢",
+          "حركة",
+          "صورة وأمر بلغة بشرية، فحركة مباشرة",
+          "روبوت واحد ومهام كثيرة"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 541
+          },
+          "clipPx": 357,
+          "svg": {
+            "t": 184,
+            "b": 724.5,
+            "h": 540.5
+          },
+          "svgOver": 356.5
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 5,
+      "file": "rb-ai-before-s5-ar-360.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "الذكاء الاصطناعي في الروبوتات",
+          "النماذج الأساسية تتصدّر التحديات، والروبوت",
+          "الذي يفعل كل شيء قادم",
+          "1961",
+          "السيناريو الثابت",
+          "RL",
+          "التدريب بالمكافأة",
+          "sim2real",
+          "من المزيف إلى الحقيقي",
+          "VLA",
+          "عين ولسان ويد",
+          "اليوم",
+          "اليوم",
+          "النماذج الأساسية تتصدّر التحديات الكبرى",
+          "النماذج الأساسية تتصدّر التحديات الكبرى"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 541
+          },
+          "clipPx": 357,
+          "svg": {
+            "t": 184,
+            "b": 724.5,
+            "h": 540.5
+          },
+          "svgOver": 356.5
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 1,
+      "file": "rb-ai-before-s1-en-360.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "AI in Robotics",
+          "1961",
+          "every motion pre-written",
+          "a changed world stops the arm cold",
+          "the line",
+          "the bin",
+          "brittle: any change stops it",
+          "brittle: any change stops it",
+          "the fourth box left the script, so the arm",
+          "grabbed air"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 541
+          },
+          "clipPx": 357,
+          "svg": {
+            "t": 184,
+            "b": 724.5,
+            "h": 540.5
+          },
+          "svgOver": 356.5
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 2,
+      "file": "rb-ai-before-s2-en-360.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "AI in Robotics",
+          "thousands of simulated attempts",
+          "reward near the goal, loss on failure",
+          "inside simulation",
+          "inside simulation",
+          "attempts",
+          "3",
+          "a motion policy shaped by reward, not",
+          "written by hand"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 541
+          },
+          "clipPx": 357,
+          "svg": {
+            "t": 184,
+            "b": 724.5,
+            "h": 540.5
+          },
+          "svgOver": 356.5
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 3,
+      "file": "rb-ai-before-s3-en-360.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "AI in Robotics",
+          "the skill is built in a safe, fast",
+          "simulation, then moved onto metal",
+          "SIM",
+          "1",
+          "2",
+          "METAL",
+          "1",
+          "2",
+          "the skill",
+          "the skill",
+          "light · shadow · friction",
+          "noise on light, shadow and friction in sim",
+          "the skill survives on metal"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 541
+          },
+          "clipPx": 357,
+          "svg": {
+            "t": 184,
+            "b": 724.5,
+            "h": 540.5
+          },
+          "svgOver": 356.5
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 4,
+      "file": "rb-ai-before-s4-en-360.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "AI in Robotics",
+          "one model takes the image and command and",
+          "moves, no program per task",
+          "one model",
+          "VLA",
+          "VLA",
+          "image",
+          "bring the blue cup",
+          "bring the blue cup",
+          "1",
+          "2",
+          "motion",
+          "image and human command in, motion out",
+          "one robot, many tasks"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 541
+          },
+          "clipPx": 357,
+          "svg": {
+            "t": 184,
+            "b": 724.5,
+            "h": 540.5
+          },
+          "svgOver": 356.5
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 5,
+      "file": "rb-ai-before-s5-en-360.png",
+      "stageTexts": {
+        "texts": [
+          "DWG RBT-13 · ROBOT AI",
+          "AI in Robotics",
+          "foundation models lead research; the",
+          "do-everything robot is coming",
+          "1961",
+          "The fixed script",
+          "RL",
+          "Training by reward",
+          "sim2real",
+          "From fake to real",
+          "VLA",
+          "Eye, tongue, hand",
+          "today",
+          "today",
+          "foundation models lead the big challenges",
+          "foundation models lead the big challenges"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 541
+          },
+          "clipPx": 357,
+          "svg": {
+            "t": 184,
+            "b": 724.5,
+            "h": 540.5
+          },
+          "svgOver": 356.5
+        }
+      }
+    }
+  ]
+}

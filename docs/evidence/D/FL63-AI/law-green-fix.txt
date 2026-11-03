@@ -1,4 +1,4 @@
-# rb-ai-phone-fit green — 2026-11-03T13:46:43.995Z
+# rb-ai-phone-fit green — 2026-11-03T14:21:41.429Z
 contract: the rb-ai stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × steps 1..5
 slices: AI_VW=* AI_LOC=* AI_STEPS=*
 ROW COUNT: 20 rows, 0 red

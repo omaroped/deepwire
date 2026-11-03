@@ -1,0 +1,313 @@
+{
+  "generatedAt": "2026-11-03T14:22:36.132Z",
+  "base": "http://127.0.0.1:3100",
+  "concept": "rb-ai",
+  "frames": [
+    {
+      "lang": "ar",
+      "step": 1,
+      "file": "rb-ai-after-s1-ar-360.png",
+      "stageTexts": {
+        "texts": [
+          "هشّة: أي تغيّر يوقفها",
+          "هشّة: أي تغيّر يوقفها",
+          "خط الإنتاج",
+          "الصندوق"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 184
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 358.3,
+            "h": 173.3
+          },
+          "svgOver": -9.8
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 2,
+      "file": "rb-ai-after-s2-ar-360.png",
+      "stageTexts": {
+        "texts": [
+          "داخل المحاكاة",
+          "الهدف"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 184
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 358.3,
+            "h": 173.3
+          },
+          "svgOver": -9.8
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 3,
+      "file": "rb-ai-after-s3-ar-360.png",
+      "stageTexts": {
+        "texts": [
+          "المحاكاة",
+          "إضاءة",
+          "إضاءة",
+          "ظلال",
+          "ظلال",
+          "احتكاك",
+          "احتكاك",
+          "الحديد",
+          "١",
+          "٢",
+          "المهارة",
+          "المهارة"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 184
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 358.3,
+            "h": 173.3
+          },
+          "svgOver": -9.8
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 4,
+      "file": "rb-ai-after-s4-ar-360.png",
+      "stageTexts": {
+        "texts": [
+          "نموذج واحد",
+          "VLA",
+          "VLA",
+          "صورة",
+          "أحضر الكوب الأزرق",
+          "أحضر الكوب الأزرق",
+          "١",
+          "٢",
+          "حركة"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 184
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 358.3,
+            "h": 173.3
+          },
+          "svgOver": -9.8
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 5,
+      "file": "rb-ai-after-s5-ar-360.png",
+      "stageTexts": {
+        "texts": [
+          "1961",
+          "RL",
+          "sim2real",
+          "VLA",
+          "اليوم",
+          "اليوم"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 184
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 358.3,
+            "h": 173.3
+          },
+          "svgOver": -9.8
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 1,
+      "file": "rb-ai-after-s1-en-360.png",
+      "stageTexts": {
+        "texts": [
+          "brittle: any change stops it",
+          "brittle: any change stops it",
+          "the line",
+          "the bin"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 184
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 358.3,
+            "h": 173.3
+          },
+          "svgOver": -9.8
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 2,
+      "file": "rb-ai-after-s2-en-360.png",
+      "stageTexts": {
+        "texts": [
+          "inside simulation",
+          "the goal"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 184
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 358.3,
+            "h": 173.3
+          },
+          "svgOver": -9.8
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 3,
+      "file": "rb-ai-after-s3-en-360.png",
+      "stageTexts": {
+        "texts": [
+          "SIM",
+          "light",
+          "light",
+          "shadow",
+          "shadow",
+          "friction",
+          "friction",
+          "METAL",
+          "1",
+          "2",
+          "the skill",
+          "the skill"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 184
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 358.3,
+            "h": 173.3
+          },
+          "svgOver": -9.8
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 4,
+      "file": "rb-ai-after-s4-en-360.png",
+      "stageTexts": {
+        "texts": [
+          "one model",
+          "VLA",
+          "VLA",
+          "image",
+          "bring the blue cup",
+          "bring the blue cup",
+          "1",
+          "2",
+          "motion"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 184
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 358.3,
+            "h": 173.3
+          },
+          "svgOver": -9.8
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 5,
+      "file": "rb-ai-after-s5-en-360.png",
+      "stageTexts": {
+        "texts": [
+          "1961",
+          "RL",
+          "sim2real",
+          "VLA",
+          "today",
+          "today"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 184
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 358.3,
+            "h": 173.3
+          },
+          "svgOver": -9.8
+        }
+      }
+    }
+  ]
+}

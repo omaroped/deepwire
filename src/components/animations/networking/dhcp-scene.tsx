@@ -267,8 +267,14 @@ function StepRequest({ labels }: { labels: DhcpLabels }) {
 
       <Device x={200} y={160} kind="phone" color={ACC} scale={1.3} />
       <Device x={760} y={160} kind="server" label="DHCP" color={GREEN} scale={1.3} />
+      {/* FL18 (w7c, ORDERS 19:40 arbitration): the server rail's top used
+          to START inside the device label's box — «DHCP» renders at
+          (760, 217) and the rail began at y=205 u (2 frozen dhcp s4 rows,
+          evidence/FL18/w7c/dhcp-s4-red). The rail now begins at y=232 u,
+          below the label's tight box — the same break/clear idiom as this
+          file's s5 T1 tick; the phone rail (no label) is untouched. */}
       <line x1={200} y1={205} x2={200} y2={420} stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 6" />
-      <line x1={760} y1={205} x2={760} y2={420} stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 6" />
+      <line x1={760} y1={232} x2={760} y2={420} stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 6" />
 
       {/* REQUEST — broadcast, client → server */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.35 }}>

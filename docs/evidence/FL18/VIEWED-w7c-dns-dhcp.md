@@ -83,3 +83,39 @@ AFTER (opened, both):
   rays unchanged.
 - frames-w7c-dns-dhcp/fl18net3w-dhcp-s2-en-1440.png — same: the rays tip
   into the space beside the chip; no glyph under any stroke.
+
+## dhcp s4 class — 2 rows (label-crosses-line, ar+en @1440: the «DHCP» device label vs the x=760 rail that STARTED inside its box) — FIXED, GREEN
+
+Fix: dhcp-scene.tsx only — the server rail's top drops 205 -> 232 u, below
+the label's tight box (the label renders at (760, 217) — the rail used to
+begin at y=205 INSIDE it); the phone rail (no label) untouched. Born-red
+take: w7c/dhcp-s4-red/ (CONCEPTS=dhcp 1440 step 4, selftest 4/4, 2 finding
+rows byte-stable vs the frozen keys). Green take: w7c/dhcp-s4-green/ (0
+rows, ratchet PASS x2, exit 0). dhcp-scene law exit 0; tsc clean.
+
+BEFORE (opened):
+- w7c/dhcp-s4-red/fl18net3w-dhcp-s4-en-1440.png — the REQUEST -> ACK step:
+  the dashed rail at x=1034 visibly begins INSIDE the «DHCP» label's box
+  (its top dashes graze the glyphs' top edge, the census (1008,416) ∩
+  line@1034,418) — the en row.
+- w7c/dhcp-s4-red/fl18net3w-dhcp-s4-ar-1440.png — same frame in ar: the
+  same Latin «DHCP» device label, the same rail start inside its box —
+  the ar row.
+
+AFTER (opened, both):
+- frames-w7c-dns-dhcp/fl18net3w-dhcp-s4-en-1440.png — the rail now starts
+  clearly below «DHCP» (visible air between the glyphs and the first
+  dash); the rail still runs device -> timeline; REQUEST/ACK arrows and
+  chips unchanged.
+- frames-w7c-dns-dhcp/fl18net3w-dhcp-s4-ar-1440.png — same in ar (the
+  label is Latin in both locales): clear air, rail reads as before.
+
+## dhcp full-concept verification (the class pair's no-regression proof)
+
+w7c/dhcp-full-green/ — CONCEPTS=dhcp, all 5 steps x ar+en x 1440/390/360
+(30 pages): **0 finding rows**, ratchet both lines PASS, exit 0. Disclosed
+environment skips (2 of 30, the w5b cold-browser/fonts class, both AR
+mobile pages with NO frozen keys — the four 1440 pages that carry the
+dhcp birth keys were probed in full): "[skip] probe dhcp s1 hung >30s —
+ar@390" and "[skip] fonts dhcp s3 hung >30s — ar@360", each with the
+SIGKILL recovery line.

@@ -180,3 +180,40 @@ across runs; the re-shoot (this tree, 4fd472f2) is the committed evidence set.
   360 rows re-merged into rects-390.json by the merge-protected shooter),
   md5sum -c clean both; the oracle states above are exactly what
   PY_CODE_LINE_ONLY=py-functions verified green (28147585).
+
+## 18:30 order — s3/s4 re-shot @390 after the layout fix (literal, per frame)
+
+The 18:00 rejection (s3/s4 @390) and the 18:30 order named seven defects. Root cause: the
+CodeTspanRow texts were hardcoded mid-stage (x=195) while the rects were re-aimed — fixed in
+a8726177 (+ the s3 label micro-fix found while opening these frames). Every frame re-shot on
+the fixed tree and opened literally:
+
+- s3 EN rest: the dashed dock box now CONTAINS «"أهلًا سارة"» whole, green, centered inside it
+  (the ribbon flies as one group — the box is never empty); the ✓ sits above the box's right
+  end fully inside the stage (was clipped at the edge); «the call» clear of the vars table
+  (table bottom 238, label 244..260, box top 266); the bar rests on `return greeting`, print
+  dimmed; vars `result | 'أهلًا سارة'` fresh; "the result" whole right of the machine (the
+  first shoot's leading-t graze on the machine corner found by these reads and fixed to x=306
+  before this entry was written).
+- s3 AR rest: mirrored truth — «النداء» clear of the table, the box holds «"أهلًا سارة"»
+  whole, ✓ inside at the box's top-right, «النتيجة» whole, machine clear, same vars row.
+- s4 EN rest: «count = 2» INSIDE the violet local box (no border straddle); «cups = 3» chip
+  lands INSIDE the amber gap rect with the ✓ beside it, covering nothing (the 3 whole); NO
+  second outline around the chip (the doubled outline retired — the chip IS the fill); the
+  global box's dashed row holds «count = 2» with the ✕ inside the row (never on the border);
+  «total = 5» dimmed INSIDE the violet box clear of its bottom border; «a gap with no
+  argument» in its own band (table bottom 284, label 289..305, boxes top 310); vars
+  count 2 / cups 3 / total 5 (rowH 20).
+- s4 AR rest: same composition in Arabic — «فجوة بلا وسيط» in its own band, «count = 2» inside
+  the violet box, «cups = 3» + ✓ beside, «count = 2 ✕» inside the global dashed row, «total = 5»
+  dimmed inside, borders behind nothing.
+- s3 EN/AR entry: the dock box empty BY DESIGN pre-flight (the ribbon pops at s≥0.08), vars
+  title-only, «the call»/«النداء» clear, no ✓ yet — the flight's honest start state.
+- s4 EN/AR entry: the scope clocks run on wall clock while the transport is paused (the
+  standing disclosure) — the chip already landed in these entry frames; every drawn row still
+  inside its own rect, nothing occluded.
+- 2 crops opened at 4× (s4-ar vars, s3-en vars): rows crisp, values 2/3/5 and 'أهلًا سارة'
+  whole, fresh bars on total/result.
+
+after/MD5SUMS.txt regenerated over all 60 frames (md5sum -c clean), crops/MD5SUMS.txt 66 rows
+(64 crops + 2 rects, clean).

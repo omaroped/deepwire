@@ -1,5 +1,5 @@
 /* FL63 w5c — the L4 AR text-arrow census, NEEDLE form for ONE concept
-   (rb-kinematics): the full law sweeps 44 concepts × 6 steps × 2 phones
+   (rb-kinematics): the full law sweeps the catalog × 6 steps × 2 phones
    and cannot fit one synchronous turn on this disk, so this probe runs
    the law's EXACT L4 scan (same glyph ratchet, same data-dw-code
    exemption, same dialog text walk) for rb-kinematics over every step ×

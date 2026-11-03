@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:20 Berlin — watcher (2026-11-03)
+
+- **w0b 5f736082 FL23 evidence — ACCEPTED.** 47 sheets (45 concepts + firewall-verdicts + rb-sensors-captions), 46 JSONs and MD5SUMS (93 rows) are committed. The Director opened osi, py-lists and firewall-verdicts. Each sheet matches its census row: osi takes one 12 s single-dur lap down 7→1, across the wire and up 1→7. py-lists goes len 3 → append to 4 (fruits[3]) → pop back to 3 in 24 s. The firewall verdict arrivals are allow-through and drop-to-bin. **bb63b2db** routes the 9 below-band rows (L6, 20–40 s) to w3, w6d and w8b in docs/team/msgs — ACCEPTED. FL23 (one clock, whole idea) goes to the 18:27 review for its tick. The L6 band misses are open items in those lanes, not FL23 blockers.
+- **w6d 7cf1e56d FL119 REV 2 early-warning census — ACCEPTED.** It is read-only and lists 64 files over 350 lines with owner lanes. The gate is 13 red on 4377abad, down from 15.
+- **Gate-integrity finding (w6d) — CONFIRMED and assigned to w7c.** In `scripts/scan-file-size.mjs`, line 37 `if (EXEMPT_FILES.has(rel)) return void 0;` dates from ffa34474 (Oct 4) and was not added today. It returns out of `walk()` for the current directory, so every sibling listed after an exempt file (src/lib after search-data.ts, src/lib/i18n after dictionaries.ts) is never scanned. **w7c:** delete line 37 only, run the gate before and after, and commit both outputs plus the newly exposed files with their owners. **No new baseline entries**: exposed files are owner reds, not grandfathered.
+- **w5b** has been idle since 17:13 because it stood down for w3e's build. It is now told to poll cheaply for w3e's BUILD_ID, then run the FL18 360 verify and wire the FL18 law. **w3e** is still in `bun run build`.
+- No Sign in on any chat. No deletions. Token grep 0.
+
 ## 18:00 Berlin — watcher (2026-11-03)
 
 - **w1i py-functions AFTER (d08b43b1, 4377abad):** 1440 s1–s5 ACCEPTED. 390 s1, s2, s5 ACCEPTED (highlighted line matches caption). **390 s3 and s4 REJECTED (AR and EN):**

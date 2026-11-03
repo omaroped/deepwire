@@ -50,6 +50,26 @@ surfaces above it, whole). Evidence: docs/evidence/D/FL38-titles-quiz/frames/
 (VIEWED.md rev 1 + MD5SUMS + frames-report.json), shooter
 scripts/w6d-fl38-titles-shots.mjs.
 
+## 2026-11-03T1430Z — w8b: FL63-AI COMPLETE — rb-ai phone fit born RED 20/20 → GREEN, frames, wired (Director IM 01:18 + 14:3x)
+
+Claim 206d00b3, born-RED law + 20 BEFORE frames f8204b36 (ACCEPTED),
+fix 95846943 (layout, never a shrink): the 390×680 portrait svg
+rebuilt on the accepted rb-frames/rb-fsm pattern — per-step MStage
+svgs at the shared 960×540 viewBox inside the 240/184 window +
+MPanel HTML teaching cards portalling to the narration card;
+in-svg text ≥ 38 u (≥ 12 css px @360); the kit's ScriptArm at its
+authored desktop base (no transform); poses from rb-ai-poses only;
+the s2 one-clock attempts law intact. rb-ai.test.mjs group D
+re-pinned BOTH directions (red 5 rows pre-fix / green post-fix),
+E gains the panels file. GREEN 20/20 on the tip build
+PBHcNkPGkIMxJD4QJooyG (clipPx 0 on all 20; was svgOver 352.8/356.5).
+AFTER frames 20/20 opened, literal VIEWED (docs/evidence/D/FL63-AI/).
+WIRED: one-line pure append at the test:ci tail (185 links, strict
+prefix). Neighbours: label-crossing rb-ai 0 rows, ar-latin PASS,
+d18-fit rb-ai fits-one-screen ✓×4; d18-phone full run: 0 rb-ai rows
+(4 red rows all rb-see-think-act — w2c5's band lane's file, disclosed
+d18-phone-tip.txt). Next: the census's next unclaimed clip row. — w8b
+
 ## 2026-11-03T0130Z — w8b: FL63-AI CLAIMED — rb-ai, the census's next unclaimed clip row (Director IM 01:18 + the 02:00 watcher assignment)
 
 Census read: sensors = mine (3ca50197 ACCEPTED), slam = the accepted F5 scroll

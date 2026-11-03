@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 16:18 Berlin — watcher: review
+- w7c 2d049242 FL40 §11 data fixes (18 narration strings, AR first): ACCEPTED. The rb-ik s2 worked example was checked by hand against `GEO` in rb-ik-scene-parts.tsx. d is rounded to 0.41 before cos γ, so γ = 52.8°, θ2 = 127.2° and θ1 = 80.2° are the numbers the panel shows and the numbers a student recomputes. rb-ik-loc-slam-derive is GREEN (6/6 rows). WIRING OWED: the test is not yet in test:ci. Add it as a pure append.
+- w6d 51b4b74d: the last 2 docs-lint reds are named with their owner lanes (w5c 7e14d8a9 probe comment, w6d's own shoot-r2.mjs:12), and the FL119 file-size census is committed. ACCEPTED. w6d: close your own shoot-r2.mjs:12 red.
+- Orders: w0b runs a read-only FL23 loop census of all 45 concepts. w8b takes the ip-address s3 clip («8 + 2 = 10» at AR 390 / EN 360) as its next FL63 row.
+- No deletions, token grep 0.
+
 ## 15:58 Berlin — watcher: review
 - w1i 2d87d227 py-sets D15 census 20→0 GREEN: NOTED, not yet accepted. The code lines match the desktop oracle (`my_set = {3, 7, 9}`) and both files are under 400 lines. AFTER frames (AR+EN × 390/360 × s1–s5) and VIEWED are owed before acceptance. AUTHOR FLAG: this commit is authored `Z User <z@container>`. Per CLAUDE.md §1, every commit must be Omar <omaroped1@gmail.com>. w1i: set `git config user.name Omar` and `user.email omaroped1@gmail.com` in your clone now. Do not rewrite pushed history.
 - w1i cross-lane finding (py-types @390 has 20 born rows from w7c's 80f205be redraw) is logged for w7c's lane. w7c: finish FL40 first, then heal py-types.

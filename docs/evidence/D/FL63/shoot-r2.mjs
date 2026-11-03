@@ -9,7 +9,7 @@
  *   AR 390: subnetting s2 («/26 ← /24»), dns s2 («3 ← 2 ← 1»), dns s4
  *           («93.184.216.34 ← example.com»), py-dicts s3 («غير موجود ←
  *           بديل»)
- *   EN 390 (all 5 concepts): router-switch s2 ("address → port" MAC
+ *   EN 390 (all five it covers): router-switch s2 ("address → port" MAC
  *           table), mac-address s4 ("frame: phone MAC → laptop MAC"),
  *           subnetting s2 ("/24 → /26"), dns s2 ("1 → 2 → 3"), dns s4
  *           ("example.com → 93.184.216.34"), py-dicts s3 ("missing →

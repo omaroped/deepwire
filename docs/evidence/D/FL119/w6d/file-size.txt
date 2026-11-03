@@ -84,3 +84,129 @@ DISCLOSURES:
 - This file is deliberately .txt: docs-lint scans md/mdx/ts/tsx/mjs/yml/yaml,
   not txt, and F38/ADR-0002 forbids hand-typed catalog figures in scanned docs.
   No catalog figures appear here; line/budget numbers are file-size figures.
+
+========================================================================
+REV 2 — 2026-11-03 18:01 Berlin — EARLY-WARNING table, threshold 350
+========================================================================
+base        : dev @ 4377abad (fast-forward pull; tree includes w2c5's rb-d13 split)
+order       : ORDERS 18:00 — "every src file over 350 lines named with its owner lane, as an early warning list. Read-only, no src edits."
+owner lane  : same rule as REV 1 — latest commit touching the file whose subject
+              prefix carries a lane token (wN*/DNN*/lead/director/opt-wN); the
+              token is verbatim from git log; D-prefixed = Director-directive wave;
+              files with no lane-bearing commit in history stay (unlabeled).
+line count  : newline-split entries (gate convention), REV 1 note applies.
+
+GATE (official, unmodified) on this tree — exit 1, FAIL, 13 file(s) over budget:
+  file-size ratchet: FAIL — 13 file(s) over budget:
+    621 L (budget 493)  src/components/concept/concept-overlay.tsx
+    591 L (budget 540)  src/components/animations/ambient/shared.tsx
+    533 L (budget 508)  src/components/animations/networking/ports-scene.tsx
+    529 L (budget 477)  src/components/animations/scene-text.tsx
+    479 L (budget 474)  src/components/platform/analytics-dashboard.tsx
+    459 L (budget 400)  src/components/concept/terminal-frame.tsx
+    456 L (budget 420)  src/components/platform/header.tsx
+    452 L (budget 400)  src/components/animations/robotics/rb-localization-scene-mobile.tsx
+    437 L (budget 423)  src/components/animations/networking/ip-address-scene.tsx
+    427 L (budget 400)  src/components/animations/networking/mac-address-scene-mobile-steps.tsx
+    405 L (budget 400)  src/components/animations/networking/subnetting-scene-mobile-steps.tsx
+    401 L (budget 400)  src/components/animations/python/py-oop-scene-mobile.tsx
+    401 L (budget 400)  src/components/animations/python/py-types-scene.tsx
+  split the file (barrel pattern, see W6-P6.1) or shrink it
+
+EARLY-WARNING CENSUS — every domain file over 350 lines: 64 files (606 scanned in domain), sorted by lines:
+  lines  lane         latest   file
+  2863  D11         250f5376  src/lib/search-data.ts
+  621   w5b         536a28c3  src/components/concept/concept-overlay.tsx
+  591   D14-py      7f96b8f1  src/components/animations/ambient/shared.tsx
+  533   D18-rtl     00f3b626  src/components/animations/networking/ports-scene.tsx
+  529   w3          9f76fd79  src/components/animations/scene-text.tsx
+  479   lead        70b1334c  src/components/platform/analytics-dashboard.tsx
+  468   (unlabeled) 8b7d9442  src/lib/slam/slam.ts
+  465   opt-w4      c8cc5b72  src/lib/playground/network/net.ts
+  464   w2          fe41d36e  src/components/animations/networking/packets-scene.tsx
+  459   w5b         536a28c3  src/components/concept/terminal-frame.tsx
+  456   w7          3b6a2d4c  src/components/platform/header.tsx
+  452   w8b         3f25bbdc  src/components/animations/robotics/rb-localization-scene-mobile.tsx
+  437   w7          233718ce  src/components/animations/networking/ip-address-scene.tsx
+  434   opt-w4      c8cc5b72  src/components/animations/layout/geometry.ts
+  427   w2c5        bb9eb122  src/components/animations/networking/mac-address-scene-mobile-steps.tsx
+  413   lead        0377a151  src/components/animations/robotics/rb-localization-scene.tsx
+  405   w6d         cde7dc29  src/components/animations/networking/subnetting-scene-mobile-steps.tsx
+  401   w1i         051d4824  src/components/animations/python/py-oop-scene-mobile.tsx
+  401   w7c         80f205be  src/components/animations/python/py-types-scene.tsx
+  400   w1          de30202f  src/components/animations/networking/mac-address-scene.tsx
+  399   w1i         2b507c92  src/components/animations/python/py-functions-scene-mobile-parts.tsx
+  398   D18         4928d724  src/components/animations/robotics/rb-planning-scene-mobile.tsx
+  397   D15-py      6fe94c75  src/components/animations/python/py-lists-scene.tsx
+  397   D15         227abadb  src/components/animations/python/py-loops-scene.tsx
+  396   w2c5        f94dc25a  src/components/animations/networking/ports-scene-mobile-steps-ar.tsx
+  396   w5c         48a57942  src/components/animations/robotics/rb-kinematics-mobile-steps.tsx
+  394   director    045c9dc9  src/components/animations/networking/http-https-scene-mobile-steps-ar.tsx
+  393   D15-py      2fb63224  src/components/animations/python/py-dicts-scene.tsx
+  390   D15         71f3c01d  src/components/animations/python/py-oop-scene.tsx
+  388   opt-w4      c8cc5b72  src/app/[locale]/proto/phone/portrait-lists.tsx
+  388   D15         6110c6e5  src/components/animations/python/py-functions-scene.tsx
+  387   lead        70b1334c  src/components/platform/journey.tsx
+  386   w2c5        ab4771e5  src/components/animations/robotics/rb-fsm-scene-mobile-steps.tsx
+  385   w1i         47fe3d31  src/components/animations/python/py-variables-scene-mobile-steps.tsx
+  384   w8          b648ce9b  src/components/animations/robotics/rb-vision-scene.tsx
+  382   w4          646cc2ef  src/app/[locale]/page.tsx
+  382   w5          4843042a  src/components/animations/robotics/rb-fsm-scene.tsx
+  380   w2c5        b7812204  src/components/animations/networking/packets-scene-mobile-steps.tsx
+  379   w2c5        12ee4fd9  src/components/animations/robotics/rb-frames-scene.tsx
+  377   w1          5fe641c8  src/components/animations/python/py-files-scene-mobile.tsx
+  375   w2c5        afc0641b  src/components/animations/robotics/rb-see-think-act-scene-mobile-steps.tsx
+  374   (unlabeled) f88a877e  src/components/animations/robotics/rb-safety-scene.tsx
+  373   w2c5        f94dc25a  src/components/animations/networking/ports-scene-mobile-steps.tsx
+  373   D15         4505cb56  src/components/animations/python/py-libraries-scene.tsx
+  371   director    045c9dc9  src/components/animations/networking/http-https-scene-mobile-steps.tsx
+  369   D9          26f1f879  src/components/animations/ambient/robotics/rb-planning-loop-samples.ts
+  369   opt-w4      f0a57e43  src/components/animations/networking/http-https-scene.tsx
+  368   opt-w4      1b9f04c2  src/components/animations/networking/tls-scene.tsx
+  365   D15         1547b4bd  src/components/animations/python/py-conditions-scene.tsx
+  365   D15         5fe641c8  src/components/animations/python/py-files-scene.tsx
+  365   w8b         95846943  src/components/animations/robotics/rb-ai-mobile-panels.tsx
+  364   D15         1852e453  src/components/animations/python/py-operators-scene.tsx
+  364   w6d         e3682def  src/components/animations/python/py-variables-scene.tsx
+  361   D14-net     4988c2b5  src/components/animations/networking/firewall-scene-mobile-steps.tsx
+  360   w2c5        46ceabcd  src/components/animations/networking/router-switch-scene-mobile-steps.tsx
+  358   w7          233718ce  src/components/animations/robotics/rb-ik-scene.tsx
+  357   D18-rtl     d5cee484  src/components/animations/networking/dhcp-scene.tsx
+  357   w1i         051d4824  src/components/animations/python/py-types-scene-mobile-steps.tsx
+  357   w3e         7139da40  src/components/animations/robotics/rb-planning-scene.tsx
+  356   w5c         1d29375f  src/components/animations/ambient/robotics/rb-kinematics-loop.tsx
+  353   w8          7813d948  src/components/animations/robotics/rb-ros-scene-mobile.tsx
+  352   w5b         42a47718  src/components/animations/python/py-libraries-scene-mobile.tsx
+  352   D15         ab591858  src/components/animations/python/py-sets-scene.tsx
+  351   w8          7813d948  src/components/animations/robotics/rb-ros-scene.tsx
+
+EXEMPT-DOMAIN tail (gate-exempt dirs/files still over 350 — FYI only, machine-owned):
+  2863  src/lib/search-data.ts          (script-exempt)
+  2294  src/content/quizzes/robotics-new.ts
+  1383  src/app/globals.css             (script-exempt)
+  1099  src/content/quizzes/networking-b.ts
+  1078  src/content/quizzes/python-a.ts
+  1035  src/content/quizzes/python-b.ts
+   988  src/content/quizzes/networking-a.ts
+   784  src/generated/manifest.ts
+   597  src/generated/eager-registry.ts
+   496  src/content/quizzes/flagship.ts
+
+REV 2 READS (early warnings, nothing edited):
+- w2c5's rb-d13 split VERIFIED in-table: rb-fsm-scene-mobile-steps.tsx 418 -> 386
+  (ab4771e5, with the new -data.ts barrel file <= 350), off the gate FAIL list;
+  gate FAIL count 15 -> 13 since REV 1 (py-functions-scene-mobile.tsx also left it
+  via w1i's -parts split, 401 -> 399). Worst domain file stays concept-overlay.tsx 621 (w5b).
+- Highest NEW risk band 350..400: 45 files sit between 350 and the 400 hard cap —
+  5 of them at 399..400 (mac-address-scene 400 w1, py-functions-scene-mobile-parts 399 w1i,
+  rb-planning-scene-mobile 398 D18, py-lists-scene 397 D15-py, py-loops-scene 397 D15) —
+  one >350-line growth step pushes each over the hard cap the way rb-fsm did.
+- 13 files remain over their grandfathered budgets (gate FAIL, owners in REV 1 + table above);
+  the split wave only re-homed two files — the other 13 budgets are still burning.
+- Owner-lane spread of the 350..400 band: w2c5 8, D15/D15-py 8, w1/w1i 5, opt-w4 3,
+  w5c/w8/w5/w3e/w8b/w6d/w7c/w7/w3/w2/w5b/D14-net/D18-rtl/D18/D9/director/lead/unlabeled = rest;
+  named so each lane can shrink ITS OWN files before the 400 ratchet bites.
+
+READ-ONLY: zero .tsx/.ts edits, zero Director-file edits; this REV appends to this
+evidence file + worklog only. Lint rule and gate script byte untouched. .txt stays
+outside docs-lint's scan set (md/mdx/ts/tsx/mjs/yml/yaml), no catalog figures inside.

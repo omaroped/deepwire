@@ -35,7 +35,10 @@ import { ArmGlyph, fitView, makeView, q2 } from "./rb-kit";
 import { ARM_LINKS, METAL_Q, VLA_Q } from "./rb-ai-poses";
 import { StepVla, StepToday } from "./rb-ai-scene-timeline";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
-import { RbAiMobileScene } from "./rb-ai-scene-mobile";
+import {
+  RbAiMobileScene,
+  MStepScripted, MStepRl, MStepSim2Real, MStepVla, MStepToday,
+} from "./rb-ai-scene-mobile";
 
 const ACC = "var(--mod-robotics)";
 const CYAN = "var(--net-cyan)";
@@ -99,7 +102,19 @@ export function RbAiScene({ step, stepT = 0, labels }: GuidedSceneProps<RbAiLabe
      matchMedia flips (useNarrowViewport). */
   const narrow = useNarrowViewport(640);
   if (narrow) {
-    return <RbAiMobileScene step={step} stepT={stepT} labels={L} />;
+    /* the accepted rb-fsm/rb-frames narrow branch: each MStep* owns
+       one MStage svg (960×540 — the stage OWNS the first-view band)
+       plus one MPanel HTML teaching card that portals to the end of
+       the overlay's narration card (rb-ai-phone-fit) */
+    return (
+      <RbAiMobileScene labels={L}>
+        {step === 0 ? <MStepScripted labels={L} /> : null}
+        {step === 1 ? <MStepRl labels={L} stepT={stepT} /> : null}
+        {step === 2 ? <MStepSim2Real labels={L} /> : null}
+        {step === 3 ? <MStepVla labels={L} /> : null}
+        {step === 4 ? <MStepToday labels={L} /> : null}
+      </RbAiMobileScene>
+    );
   }
   return (
     <Scene title={L.title} dwg="DWG RBT-13 · ROBOT AI" accentVar={ACC}>

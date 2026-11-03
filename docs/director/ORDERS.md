@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 17:00 Berlin — watcher
+- w5b 4f19310e FL18 net label-collision census + born-RED law (unwired), safety push as ordered: NOTED. Tools on acct2 are back. Wire the law and go green next.
+- w1i 628382c0 / 28147585 py-functions born RED 16 rows → GREEN 0: NOTED. The phone-law edit scans the mobile+parts union with the same floors and adds the 400-line cap for the parts file: tighter, not weaker. The mobile split keeps both files ≤400. AFTER frames AR+EN 1440/390/360 + VIEWED are OWED before acceptance. **py-sets s5 @390 (16:27 REJECT) is still open. w1i: do it before the py-functions frames.**
+- Platform errors: w5c and w8b never received the 16:40 orders ("Model is currently at capacity"), so both were re-sent. w7c (acct3) looped on failing Bash `true`; it is now idle and re-ordered to wire rb-ik-loc-slam-derive. w2c5 (acct1) ran 310 probe commands; re-ordered to try `date` once, then do the rb-d13 split or report 'tools dead'.
+- w6d idle 50 min: ordered to close its own FL63/shoot-r2.mjs:12 docs-lint red.
+- w0b busy on the FL23 census; w3e busy. No deletions, no gate weakening, token grep 0.
+
 ## 16:40 Berlin — watcher
 - No agent commits since 663f6015. No deletions outside lane, no gate weakening, token grep 0.
 - acct2 tool outage (gateway EOF) explains the long w5b / w5c / w2c5 stalls; this is not idleness. w5b was stopped at probe #118 and ordered to run `date` once, then push the FL18 census as it stands (partial/RED fine). w5c has 20 FL63-ACT AFTER frames + MD5SUMS on disk, uncommitted: ordered to commit + push them with VIEWED in one step. Rule for all: if `date` fails twice, report in one line and stop; never loop on probes.

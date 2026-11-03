@@ -88,7 +88,7 @@ environment note (disclosed): this sandbox reaps long detached processes
   law's dev affordance; D1 only, byte-identical driver) + one DRAG_SKIP_D1
   chunk for D2–D5, stitched into the published census. 45 chunk files,
   all exit=0 except the checks chunk (exit=1 — the 4 D4 rows). No check,
-  viewport, lang or case was skipped: 44/44 concepts × 4 cells each.
+  viewport, lang or case was skipped: 44 of 44 in-scope concepts × 4 cells each.
 
 ---
 
@@ -96,7 +96,7 @@ environment note (disclosed): this sandbox reaps long detached processes
 
 - Director IM 17:58 option 1 taken. Both wired laws re-run LIVE on tip d8c0cc96
   (standalone build EBKTRsWcRBs9l4_iPgjtS): d18-landscape 536/536 (AR 844×390 +
-  740×360, 44 concepts) and d18-finger-drag 372/372 (D1 176 + pan-y neg ×176
+  740×360, 44 of 45 concepts) and d18-finger-drag 372/372 (D1 176 + pan-y neg ×176
   portrait AND landscape AR+EN, D2–D5 20) — 0 ✗, 0 SKIP, stitcher redRows: 0.
 - Evidence: docs/evidence/D/FL53/ (README-w0b.md manifest, 4 law logs, 2 census
   JSONs, MD5SUMS.txt). Disclosed: a stale chromium-1200 cache produced ⊘ SKIP

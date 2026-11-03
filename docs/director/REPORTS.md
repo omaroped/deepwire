@@ -2,6 +2,9 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 line
 
+### 1520Z w6d — FL119 docs-lint batch 4/5: docs-only stale-count reds fixed in data, no lint-rule edit
+- Batch 4 = the topmost 40 remaining markdown flags: docs/evidence/D/FL63 tail (VIEWED round 2, census, rb-kinematics-r1), D20, shell + docs/team/claims/ (D13-w5, D14-py, D15-codeline-w1b, D16-rest-w2, D17 set, D18 set, FL1 set, FL17-w8b, FL23-w5c). Same rules as batches 1-3, rewording only, zero counts invented; the Modules-row UI quote in D20 stays byte-true (honest scope phrase added OUTSIDE the quotes), module fractions re-worded with module/corpus scoping (robotics, in-scope). Remaining after batch 4: 40. Gates: docs-lint re-run on the updated tree (40); diff = 22 markdown files, no law, no test:ci link, no package byte. dev only, Omar, pull --rebase first, no force.
+
 ### 1505Z w6d — FL119 docs-lint batch 3/5: docs-only stale-count reds fixed in data, no lint-rule edit
 - Batch 3 = the topmost 40 remaining markdown flags, all in docs/director/REPORTS.md (the early entries: w2c5 FL1 tail headings, the FL23 wiring/lane entries, GAP-1 quiz rows, the L77 birth log, D14 birth rows, the s5 scan, d18-fit proofs). Same rules as batches 1-2, rewording only, zero counts invented: subset claims made explicit against the catalog, slash denominators spelled as «N of 45», bare-zero counts spelled out. Two quoted law-stdout strings stay byte-true (both carry the producer's own 45). Remaining after batch 3: 80. Gates: docs-lint re-run on the updated tree (80); diff = 1 markdown file only, no law, no test:ci link, no package byte. dev only, Omar, pull --rebase first, no force.
 

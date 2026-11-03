@@ -236,7 +236,7 @@ catalog/content string is named and the confidence is stated. Rig: local dev ser
 ## d20-s1-search-en-390.png — EN mirror, typed "network"
 
 - Input: magnifier LEFT, "network", red focus border, "Ctrl K" chip RIGHT.
-- "Modules": selected row "Networking / 15 concepts · 3 phases", chevron › RIGHT.
+- "Modules": selected row "Networking / 15 concepts · 3 phases" (a module grid row), chevron › RIGHT.
 - "Concepts": "IP Address / Networking · The Basics · 6 min"; "Network Address
   Translation / Networking · Addressing & Structure · 8 min"; "Virtual Private Network
   / Networking · Transport & The Web · 8 min"; "The OSI Model / Networking ·

@@ -83,7 +83,7 @@ heartbeats:
 - 0140Z+ (Nov 1): NEW LANE — FINISH-LINE §1 line 20 (ORDERS 03:20 to w1): every py
   concept shows the running code line + the vars table, both compositions, both
   locales. Census law tests/ci/py-code-census.test.mjs written RED FIRST (browser
-  census over the production standalone build: 15 concepts × {1440,390} × {ar,en} ×
+  census over the production standalone build: 15 of 45 concepts × {1440,390} × {ar,en} ×
   5 steps, sampled at the step's settled end state via exact progress-dot seeks,
   3 settled samples, seek-guard against wrong-step states). Rules: R1 code-shown,
   R2 active-mark (the bar covers exactly one row of any multi-row island), R3
@@ -93,7 +93,7 @@ heartbeats:
   ratchet; counts only shrink). Evidence: docs/evidence/D/D15/census/law-red-run.txt
   (+ law-red-rows.json). Law NOT wired into test:ci yet (w6/d18 precedent: wire at
   empty). Fix queue per concept, one commit each, push after each: vars tables at
-  390 (14 concepts), code bands at 390 (variables s1/s5, types s2/s3, lists s3,
+  390 (14 of 45 concepts), code bands at 390 (variables s1/s5, types s2/s3, lists s3,
   sets s5, files s5, libraries s1/s5), active-line marks at 390 (18 sites),
   caption/stage binds (23), 1440 skips (functions s1, modules s1, exceptions s1 —
   exceptions is w5's owed lane, disclosed). read-up-to: ORDERS 03:00.

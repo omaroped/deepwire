@@ -60,7 +60,7 @@ chip "DOF" stays Latin per the D17 note).
 
 Laws after the fix: rtl-arrows L4 probe 0 rows (above) · rb-kinematics.test.mjs 196
 assertions green (key-for-key label mirror, no-minus law) · ar-digits-boundary GREEN ·
-loop-one-clock still 45/45, 0 rows. Full L1–L3 + whole-corpus L4 sweep stays the CI's job
+loop-one-clock still 45 of 45, 0 rows. Full L1–L3 + whole-corpus L4 sweep stays the CI's job
 (the law cannot fit one synchronous turn on this disk; the probe IS the law's own scan
 restricted to this concept, script committed beside the evidence).
 

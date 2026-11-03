@@ -1,0 +1,8 @@
+d6e89b461ee88e1503161d9ea15ce7a8  chrome-ar-360-full.png  over 12, fsRight 355 vs cardRight 344 (fsCut 11) @vw 360
+9a4243b29129d49a3661b746fd3f5576  chrome-ar-360-titlebar.png  over 12, fsRight 355 vs cardRight 344 (fsCut 11) @vw 360
+4ab5f52d87127efc99fd09ae5f3833c3  chrome-en-360-full.png  over 0, fsRight 327 vs cardRight 344 (fsCut -17) @vw 360
+16fdc7626de8d65c9ea67a0b014f24ba  chrome-en-360-titlebar.png  over 0, fsRight 327 vs cardRight 344 (fsCut -17) @vw 360
+f9c0a12fddd445a1b9a80b8df6d83b70  chrome-ar-390-full.png  over 0, fsRight 357 vs cardRight 374 (fsCut -17) @vw 390
+448b7b2c69827214ec7d7913c55f6982  chrome-ar-390-titlebar.png  over 0, fsRight 357 vs cardRight 374 (fsCut -17) @vw 390
+868dd8604c8a785bc0ed348e09b98971  chrome-en-390-full.png  over 0, fsRight 357 vs cardRight 374 (fsCut -17) @vw 390
+14559ca8f59bf1b74802110e5e1ab048  chrome-en-390-titlebar.png  over 0, fsRight 357 vs cardRight 374 (fsCut -17) @vw 390

@@ -1,0 +1,19 @@
+{
+ "scope": {
+  "samples": [
+   "rb-actuators",
+   "router-switch",
+   "py-loops"
+  ],
+  "langs": [
+   "ar",
+   "en"
+  ],
+  "vws": [
+   390,
+   360
+  ],
+  "step": 1
+ },
+ "rows": []
+}

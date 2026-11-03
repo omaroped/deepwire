@@ -94,10 +94,16 @@ export function TerminalFrame({ dict, url, mode, onModeChange, children, deck }:
           : "dw-stage-card overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)] shadow-sm"
       }
     >
-      {/* title bar */}
-      <div className="dw-land-titlebar flex items-center gap-3 border-b border-[var(--hairline)] px-4 py-2.5" dir="ltr">
-        {/* traffic dots */}
-        <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+      {/* title bar — CHROME TOOLBAR BOUNDS law (Director 20:00, w5b):
+          the AR mode tabs «جولة مُوجَّهة»/«حلقة متحركة» (80+82 px) pushed
+          the ⤢ toggle 12 px past the card's overflow-hidden edge @360 and
+          crushed the URL pill to a sliver. Below sm the decorative dots
+          yield (aria-hidden, not a tap target — every button keeps its
+          44 px box) and the row gap tightens one step; sm+ is
+          byte-identical. The law: tests/ci/chrome-toolbar-bounds.test.mjs */}
+      <div className="dw-land-titlebar flex items-center gap-3 max-sm:gap-2 border-b border-[var(--hairline)] px-4 py-2.5" dir="ltr">
+        {/* traffic dots — hidden below sm (the AR@360 titlebar overflow fix) */}
+        <div className="flex shrink-0 items-center gap-1.5 max-sm:hidden" aria-hidden="true">
           <span className="h-3 w-3 rounded-full bg-[var(--accent)] opacity-90" />
           <span className="h-3 w-3 rounded-full bg-[var(--net-amber)] opacity-90" />
           <span className="h-3 w-3 rounded-full bg-[var(--net-green)] opacity-90" />

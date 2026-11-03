@@ -1,0 +1,80 @@
+{
+ "scope": {
+  "samples": [
+   "rb-actuators",
+   "router-switch",
+   "py-loops"
+  ],
+  "langs": [
+   "ar",
+   "en"
+  ],
+  "vws": [
+   390,
+   360
+  ],
+  "step": 1
+ },
+ "rows": [
+  {
+   "id": "rb-actuators",
+   "course": "robotics",
+   "vw": 360,
+   "lang": "ar",
+   "kind": "row-overflow",
+   "row": "titlebar",
+   "detail": "titlebar content 338×70 overflows its box 326×70",
+   "sig": "row@12"
+  },
+  {
+   "id": "rb-actuators",
+   "course": "robotics",
+   "vw": 360,
+   "lang": "ar",
+   "kind": "clipped-by-ancestor",
+   "row": "titlebar",
+   "detail": "ملء الشاشة rect (311,118)…(355,162) passes its clipping dw-stage-card box (16,104)…(344,386) — the chrome edge cuts it",
+   "sig": "ملء الشاشة@311,118,44x44"
+  },
+  {
+   "id": "router-switch",
+   "course": "networking",
+   "vw": 360,
+   "lang": "ar",
+   "kind": "row-overflow",
+   "row": "titlebar",
+   "detail": "titlebar content 338×70 overflows its box 326×70",
+   "sig": "row@12"
+  },
+  {
+   "id": "router-switch",
+   "course": "networking",
+   "vw": 360,
+   "lang": "ar",
+   "kind": "clipped-by-ancestor",
+   "row": "titlebar",
+   "detail": "ملء الشاشة rect (311,118)…(355,162) passes its clipping dw-stage-card box (16,104)…(344,386) — the chrome edge cuts it",
+   "sig": "ملء الشاشة@311,118,44x44"
+  },
+  {
+   "id": "py-loops",
+   "course": "python",
+   "vw": 360,
+   "lang": "ar",
+   "kind": "row-overflow",
+   "row": "titlebar",
+   "detail": "titlebar content 338×70 overflows its box 326×70",
+   "sig": "row@12"
+  },
+  {
+   "id": "py-loops",
+   "course": "python",
+   "vw": 360,
+   "lang": "ar",
+   "kind": "clipped-by-ancestor",
+   "row": "titlebar",
+   "detail": "ملء الشاشة rect (311,118)…(355,162) passes its clipping dw-stage-card box (16,104)…(344,386) — the chrome edge cuts it",
+   "sig": "ملء الشاشة@311,118,44x44"
+  }
+ ]
+}

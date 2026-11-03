@@ -109,6 +109,16 @@ const ALLOW = new Set(["MAC","x","IP","A","TCP","UDP","a","Python","True","ROS",
      whole token), while the bare "A" was already pinned — the star is
      the algorithm's own; class: untranslatable algorithm name. */
   "O(1)","O(n)","__main__","DNS: 8.8.8.8 · 1.1.1.1","1 · DENY port 23","2 · ALLOW port 443","User-Agent: Firefox","Accept-Language: ar","/articles/7","2xx","3xx","4xx","5xx","1-RTT","N","S","R","m","sin","v","A*",
+  /* BODY-ISOLATE GROWTH (ORDERS adf1af60 14:3x, +1 token): "A*: 24" —
+     the rb-planning s5 verdict-chip worked example AS ONE WHOLE SPAN:
+     the Director-ordered LRI…PDI wrap of the flipping run («A*: 24»
+     rendered «24 :*A خطوة» on AR 390) makes the isolate content
+     tokenize WHOLE (same rule that pins the hint's "A*"), and the
+     span is the algorithm's name plus its measured step count — a
+     verbatim data literal (the "SYN seq=1000"/"GET /report" class),
+     not prose. The four bare ⁦A*⁩ isolates in the same body
+     re-tokenize as the already-pinned "A*". */
+  "A*: 24",
   /* TITLE+QUIZ GROWTH (ORDERS 00:20 — one justification line per token):
      UNITS: "ms"/"rad/s" — SI time / angular-rate units in the servo-PWM
      prose (Hz/kHz class); the µs forms ride the pinned "s" run.

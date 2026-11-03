@@ -35,13 +35,25 @@
    fires on any drift), so a labels-tree regression cannot hide
    behind the law's copy.
 
-   Birth catalog: frozen at the RED wip; keys may only shrink
-   (the fl18-desktop ratchet pattern). Probe-error env noise is
-   never frozen.
+   The body-isolate row (Director IM ORDERS adf1af60 14:3x, born RED on
+   the 663f6015 tree): the s5 AR BODY narration carries the verdict-chip
+   worked example «A*: 24 خطوة» UN-isolated — on AR 390 the UBA renders
+   it «24 :*A خطوة» (the L→R run A* + colon + EN digits reorders against
+   the Arabic neighbours). bodyLtrSites() walks the SERVED s5 narration
+   (read from the generated registry — the built truth; the parity laws
+   pin record/yaml agreement) with the same isolate-depth discipline and
+   flags every maximal LTR run that (a) follows an Arabic strong char
+   (spaces/guillemets skipped), (b) carries >= 1 bidi-NEUTRAL char
+   between its strong chars — the scrambling class («A*», «A*: 24»);
+   pure-L words (B, nav2, Dijkstra, costmap) and bare digit runs never
+   scramble internally and are NOT gated. Static and env-independent.
+
+   Birth catalogs: frozen at the RED wips; keys may only shrink.
+   Probe-error env noise is never frozen.
 
    Run: bun tests/ci/rb-planning-hint-pill.test.mjs
    ============================================================ */
-import { mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
+import { mkdtempSync, writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { ok, failures } from "./assert.mjs";
@@ -93,6 +105,74 @@ function wawLtrSites(s) {
   return sites;
 }
 
+/* bodyLtrSites(s): every un-isolated LTR run that follows an Arabic
+   strong char and carries >= 1 internal bidi-neutral. Depth walk like
+   wawLtrSites (LRI/FSI push, PDI pops, max(0,·)); runs chain words
+   [A-Za-z0-9]+ over neutrals {* : . , / + = - ( ) ·} and the single
+   spaces BETWEEN chain members (so «A*: 24» is ONE run, and the chain
+   stops before Arabic); a run is flagged only when the nearest
+   non-space, non-guillemet char to its LEFT is Arabic — the
+   RTL-neighbour class. Pure words and bare digits carry no internal
+   neutral → never flag. */
+const BODY_NEUT = new Set(["*", ":", ".", ",", "/", "+", "=", "-", "(", ")", "·"]);
+const ARABIC = /[\u0600-\u06FF]/;
+function bodyLtrSites(s) {
+  const sites = [];
+  let depth = 0;
+  let k = 0;
+  while (k < s.length) {
+    const c = s[k];
+    if (c === LRI || c === FSI) { depth++; k++; continue; }
+    if (c === PDI) { depth = Math.max(0, depth - 1); k++; continue; }
+    if (depth > 0 || !/[A-Za-z0-9]/.test(c)) { k++; continue; }
+    let b = k - 1;
+    while (b >= 0 && (s[b] === " " || s[b] === "«" || s[b] === "»")) b--;
+    const afterArabic = b >= 0 && ARABIC.test(s[b]);
+    let e = k, neutrals = 0;
+    while (e < s.length) {
+      const ch = s[e];
+      if (/[A-Za-z0-9]/.test(ch)) { e++; continue; }
+      if (BODY_NEUT.has(ch)) { neutrals++; e++; continue; }
+      if (ch === " ") {
+        let j = e;
+        while (s[j] === " ") j++;
+        if (j < s.length && (/[A-Za-z0-9]/.test(s[j]) || BODY_NEUT.has(s[j]))) { e = j; continue; }
+      }
+      break;
+    }
+    const run = s.slice(k, e);
+    if (afterArabic && neutrals > 0) sites.push({ at: k, run });
+    k = Math.max(e, k + 1);
+  }
+  return sites;
+}
+
+/* the served s5 AR narration, read from the generated registry (the
+   built truth — fail-closed on drift: a missing anchor/field or a
+   marker mismatch is a row, never a silent pass) */
+function servedS5ArNarration() {
+  try {
+    const src = readFileSync(join(process.cwd(), "src/generated/content/rb-planning.ts"), "utf8");
+    const anchor = src.indexOf('"id": "greedy"');
+    if (anchor < 0) return null;
+    const narAt = src.indexOf('"narration": "', anchor);
+    if (narAt < 0) return null;
+    let i = narAt + '"narration": "'.length;
+    let raw = "";
+    while (i < src.length) {
+      if (src[i] === "\\") { raw += src[i] + src[i + 1]; i += 2; continue; }
+      if (src[i] === '"') break;
+      raw += src[i]; i += 1;
+    }
+    const s = JSON.parse('"' + raw.replace(/\n/g, "\\n") + '"');
+    /* drift guard: the s5-ar body has stable markers and sane length */
+    if (s.length < 400 || !s.includes("الجشع") || !s.includes("خطأ شائع")) return null;
+    return s;
+  } catch {
+    return null;
+  }
+}
+
 const PAGES = [
   {
     lang: "ar",
@@ -137,6 +217,44 @@ for (const cfgBase of PAGES) {
   }
 }
 for (const r of bidiRows) console.log(`  RED rb-planning s${r.step} ${r.lang} [${r.kind}] ${r.detail}`);
+
+/* ---------- body-isolate rows: the s5 AR BODY narration (static) ----------
+   The Director-ordered class: «A*: 24 خطوة» (the verdict-chip worked
+   example) renders «24 :*A خطوة» on AR 390 — plus the four bare «A*»
+   tokens in the same body (بينما/وتبلغه/يشغّل/أما) which render the star
+   LEFT of the A. Every un-isolated LTR-after-Arabic run with an internal
+   neutral in the served s5 narration is a row; the walk selftests first
+   (fake-first, so a broken scanner cannot silently pass the live string). */
+{
+  const demo = (t) => bodyLtrSites(t).map((x) => x.run);
+  const self = [];
+  if (JSON.stringify(demo("بينما A* قرأت")) !== JSON.stringify(["A*"])) self.push("bare A* after Arabic must fire");
+  if (JSON.stringify(demo("و«A*: 24 خطوة»")) !== JSON.stringify(["A*: 24"])) self.push("the worked-example run A*: 24 must fire whole");
+  if (demo("و«\u2066A*: 24\u2069 خطوة»").length !== 0) self.push("an LRI…PDI-wrapped run must NOT fire");
+  if (demo("و\u2068A*\u2069 التفّ").length !== 0) self.push("an FSI…PDI-wrapped run must NOT fire (conservative isolate)");
+  if (demo("يبلغ B أبدًا ويرى nav2 العام وDijkstra على costmap قبل h من 24 خطوة").length !== 0) self.push("pure-L words and bare digits must NOT fire");
+  if (demo("يشغّل A*").length !== 1 || demo("يشغّل \u2066A*\u2069").length !== 0) self.push("the bare form must fire and the wrapped form must not");
+  ok("body-isolate selftest: the scanner fires/holds on the 6 synthetic probes", self.length === 0);
+  if (self.length) for (const m of self) console.log(`  body-isolate SELFTEST FAIL: ${m}`);
+}
+const bodyRows = [];
+const s5Narr = servedS5ArNarration();
+if (!s5Narr) {
+  bodyRows.push({
+    kind: "body-narration-missing",
+    detail: "the s5 AR narration could not be read from src/generated/content/rb-planning.ts (anchor/id/narration/drift-guard failed) — fail-closed",
+    sig: "narration-missing",
+  });
+} else {
+  for (const site of bodyLtrSites(s5Narr)) {
+    bodyRows.push({
+      kind: "body-ltr-unisolated",
+      detail: `the served s5 AR body carries the LTR run «${site.run}» after Arabic (offset ${site.at}, …${s5Narr.slice(Math.max(0, site.at - 12), site.at + site.run.length + 12)}…) with NO LRI…PDI isolate — the UBA reorders it against the Arabic neighbours («A*: 24 خطوة» renders «24 :*A خطوة» on AR 390; bare «A*» renders «*A»); wrap it \u2066…\u2069`,
+      sig: `body@${site.at}+token=${site.run}`,
+    });
+  }
+}
+for (const r of bodyRows) console.log(`  RED rb-planning ar s5 body [${r.kind}] ${r.detail}`);
 
 /* bounded(op, label) — verbatim from the fl18-desktop driver. */
 const bounded = (op, label) =>
@@ -371,11 +489,41 @@ const wawKeyOf = (r) => `rb-planning:${r.lang}:s${r.step}:${r.kind}:${r.sig}`;
   ok("و-isolate ratchet: every key's red count only shrank", grown.length === 0);
 }
 
+/* ---------- ratchet 3: the body-isolate birth catalog (shrink-only) ---------- */
+const FL18_BODY_ISO_RED_BIRTH = {
+  /* FROZEN at the pre-fix tree (663f6015): the served s5 AR body carries
+     the verdict-chip worked example «A*: 24 خطوة» un-isolated (renders
+     «24 :*A خطوة» on AR 390 — Director IM ORDERS adf1af60 14:3x) plus
+     four bare «A*» tokens (بينما/وتبلغه/يشغّل/أما) rendering «*A».
+     Offsets are authored-string indices (stable under rebuild). Policy:
+     keys may ONLY shrink (fixes); counts may only fall. */
+  "keys": {
+    "rb-planning:ar:s5:body-ltr-unisolated:body@92+token=A*": 1,
+    "rb-planning:ar:s5:body-ltr-unisolated:body@178+token=A*: 24": 1,
+    "rb-planning:ar:s5:body-ltr-unisolated:body@302+token=A*": 1,
+    "rb-planning:ar:s5:body-ltr-unisolated:body@435+token=A*": 1,
+    "rb-planning:ar:s5:body-ltr-unisolated:body@670+token=A*": 1,
+  },
+};
+const bodyKeyOf = (r) => `rb-planning:ar:s5:${r.kind}:${r.sig}`;
+{
+  const seenNow = new Map();
+  for (const r of bodyRows) seenNow.set(bodyKeyOf(r), (seenNow.get(bodyKeyOf(r)) || 0) + 1);
+  const unknown = [...seenNow.keys()].filter((k) => !(k in FL18_BODY_ISO_RED_BIRTH.keys));
+  const grown = Object.entries(FL18_BODY_ISO_RED_BIRTH.keys).filter(([k, v]) => (seenNow.get(k) || 0) > v);
+  ok(`body-isolate ratchet: no un-isolated LTR-after-Arabic site in the served s5 body outside the born-RED list (${Object.keys(FL18_BODY_ISO_RED_BIRTH.keys).length} keys)`, unknown.length === 0);
+  if (unknown.length) for (const k of unknown.slice(0, 8)) console.log(`  NEW ${k}`);
+  ok("body-isolate ratchet: every key's red count only shrank", grown.length === 0);
+}
+
 /* ---------- the law itself ---------- */
 ok("hint∩pill law: the per-step hint box and the pan/zoom pill never intersect and keep >= 4 px air (rb-planning s1–s5, ar+en @1440)", findingRows.length === 0);
 /* the bidi row is env-independent — it gates even when the browser
    phase is env-skipped (the static layer cannot hide behind an env) */
 ok("bidi law: every LTR token after و in the AR hints rides an LRI…PDI isolate (rb-planning s1–s5 authored strings)", bidiRows.length === 0);
+/* the body row is env-independent — it gates even when the browser
+   phase is env-skipped (the static layer cannot hide behind an env) */
+ok("bidi law: every LTR run after Arabic in the served s5 AR body rides an LRI…PDI isolate (the «A*: 24 خطوة» worked-example class, ORDERS adf1af60)", bodyRows.length === 0);
 
 /* ---------- report + catalog output ---------- */
 const lines = [];
@@ -395,14 +543,18 @@ for (const r of rows) {
 for (const r of bidiRows) {
   lines.push(`RED rb-planning:${r.lang}:s${r.step}:${r.kind}:${r.sig}\n    ${r.detail}`);
 }
+lines.push(`body rows: ${bodyRows.length} body-isolate row(s) — ${bodyRows.length === 0 ? "GREEN (every LTR run after Arabic in the served s5 body rides an LRI…PDI isolate)" : "RED (the UBA reorders the un-isolated run; wrap it \u2066…\u2069)"}`);
+for (const r of bodyRows) {
+  lines.push(`RED rb-planning:ar:s5:${r.kind}:${r.sig}\n    ${r.detail}`);
+}
 const catPath = join(OUT_DIR, "law-red-rb-planning-hint-pill-ar-en.txt"); /* name kept: the catalog carries both classes */
 writeFileSync(catPath, lines.join("\n") + "\n");
 console.log(`  catalog → ${catPath}`);
 console.log(`  frames → ${SHOTS} (${shots})`);
 console.log(
-  findingRows.length === 0 && bidiRows.length === 0
-    ? "rb-planning-hint-pill: ✓ hint ∩ pan/zoom pill = ∅ and air >= 4 px on every scanned 1440 frame; every LTR token after و isolated"
+  findingRows.length === 0 && bidiRows.length === 0 && bodyRows.length === 0
+    ? "rb-planning-hint-pill: ✓ hint ∩ pan/zoom pill = ∅ and air >= 4 px on every scanned 1440 frame; every LTR token after و isolated; the s5 body runs isolated"
     : "rb-planning-hint-pill: ✗ findings above — fix the scene by class, one class per commit, evidence per the claim"
 );
-const redNow = findingRows.length > 0 || bidiRows.length > 0;
+const redNow = findingRows.length > 0 || bidiRows.length > 0 || bodyRows.length > 0;
 process.exit(failures() > 0 || (!serverUp.up || !browser ? 0 : redNow) ? 1 : 0);

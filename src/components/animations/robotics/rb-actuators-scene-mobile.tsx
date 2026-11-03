@@ -273,10 +273,18 @@ export function MStepChoose({ labels: L, stepT }: { labels: RbActuatorsLabels; s
     if (x >= 284 && x <= 680) ticks.push(x);
   }
   const travelLbl = fillTpl(L.travelChip, { d: fmtLen(travel, L.lang) });
-  /* the three job → motor chips, the comparison one-liners and the
-     verdict are the PANEL's lanes (the desktop leaders into the parts
+  /* the three job → motor pills, the comparison one-liners and the
+     verdict are the PANEL's lanes; the DESKTOP leaders into the parts
      cannot cross a full-width chip column without crossing its text —
-     the panel lists the families colour-keyed instead) */
+     so the families live colour-keyed in BOTH places since the 19:40
+     follow-up: ON the stage as three MCutLabelM part labels (the same
+     idiom the s2/s3/s4 cutaways use — 40 u corpus strings, leader into
+     the free bands: servo → the camera wedge over the empty deck-left
+     sky, stepper → the mast axis past the puck's lower edge, DC → the
+     axle line under the ground, clear of the tick band) so the
+     caption's claim («mixes all three») is visible on the robot
+     itself, and IN the panel as the wrapped pills (same strings, same
+     colours) */
   const jobs = [
     { label: L.jobDc, color: CYAN },
     { label: L.jobServo, color: AMBER },
@@ -291,6 +299,10 @@ export function MStepChoose({ labels: L, stepT }: { labels: RbActuatorsLabels; s
         <MobileRobotSide view={R5M} />
         {/* spokes at the kit's axles — the kit's WheelSpokes aug (LAW §8 / ORDERS 02:20) */}
         <WheelSpokes view={R5M} cy={430} r={16} wdeg={wdeg} strokeWidth={2.4} />
+        {/* the three actuator families, on the robot (the s5-labels law's subject) */}
+        <MCutLabelM x={280} y={112} color={AMBER} label={L.jobServo} tx={352} ty={350} />
+        <MCutLabelM x={655} y={190} color={GREEN} label={L.jobStepper} tx={462} ty={300} />
+        <MCutLabelM x={705} y={500} color={CYAN} label={L.jobDc} tx={471} ty={442} />
       </MStage>
       <MPanel>
         <MCapHead title={L.title} />

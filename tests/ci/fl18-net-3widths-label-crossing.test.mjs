@@ -534,7 +534,13 @@ const FL18_NET3W_RED_BIRTH = {  /* FROZEN from the birth census docs/evidence/FL
      tower caption «one function per floor»/«وظيفة واحدة لكل طابق»
      grazed the stage chrome's bottom-centre tick (480, 522..534);
      caption lifted +30 → +22, osi-scene.tsx; law 2 rows RED → 0 rows
-     GREEN @1440 ar+en, logs in docs/evidence/D/FL18-NET3W/w2c5/osi/). */
+     GREEN @1440 ar+en, logs in docs/evidence/D/FL18-NET3W/w2c5/osi/).
+     19 → 15 (w2c5, router-switch class — the 4 router-switch@390+360:ar:s2
+     label∩label rows retired: the «←» scene label crossed the MAC pills;
+     the pixels were fixed by w6d's cde7dc29 (the AR s2 MAC table mirrored,
+     «←» in its own clear band — law scoped ar@390+360 CONCEPTS=router-switch
+     exits 0, 0 rows); w2c5 banks the verification frames + this shrink;
+     docs/evidence/D/FL18-NET3W/w2c5/router-switch/). */
   "dhcp@1440:ar:s2:label-crosses-line:التهيئة الآلية للعناوين DHCP@594,232|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,272,493x237": 1,
@@ -549,10 +555,6 @@ const FL18_NET3W_RED_BIRTH = {  /* FROZEN from the birth census docs/evidence/FL
   "http-https@1440:ar:s3:label-crosses-line:articles/7@541,614|path@554,630,0x20": 1,
   "http-https@1440:en:s3:label-crosses-line:articles/7@541,389|path@554,406,0x20": 1,
   "http-https@1440:en:s3:label-crosses-line:articles/7@541,614|path@554,630,0x20": 1,
-  "router-switch@360:ar:s2:label-crosses-label:←@119,264|3C:5A:B4@129,264": 1,
-  "router-switch@360:ar:s2:label-crosses-label:←@119,280|A4:E9:1C@130,280": 1,
-  "router-switch@390:ar:s2:label-crosses-label:←@128,271|3C:5A:B4@139,271": 1,
-  "router-switch@390:ar:s2:label-crosses-label:←@128,288|A4:E9:1C@140,288": 1,
   "vpn@360:ar:s4:label-crosses-line:بوابة VPN@110,363|line@161,279,0x141": 1
 };
 const FINDING_KINDS = new Set(["label-crosses-line", "label-crosses-label"]);

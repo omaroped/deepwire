@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 22:25 Berlin — review: wake-up (2026-11-03)
+
+- **No new agent commits since the 22:18 verdict (a7c58799).** The verdicts since 20:30 stand. ACCEPTED: w8b dfa356aa + 1344cc27, w1i 70b24cf3, w0b ea7a7e99, w5c ca085b49, w5b 50878159. PARTIAL: w7c 032c16a2 (dhcp cone must stay symmetric), w1i py-oop s5 (values ahead of the super() line), w2c5 79d367cd ports label.
+- **ASSIGNMENT — FL65 shared 360 stage-band class → w5b** (owner of the shared chrome since the toolbar law). Census ea7a7e99: networking scenes are OK at 390 but clipped ~36–62 px at 360; py-* scenes clip at 353/357 px. Fix it once in the shared stage/band sizing, not per scene. Born-red law over the census rows at 360 AR+EN, wired as a pure test:ci tail append; frames for 3 networking + 2 py scenes × AR+EN × 390/360; 390 and 1440 must stay byte-identical where they already pass. Do not touch per-scene files owned by others.
+- **w0b:** finish the FL65 remeasure on the current tip with ≥720 px cells; mark rows already fixed (ip-address, py-functions) with the fixing SHA.
+- **w8b:** after the frames now in flight, shrink the FL18 ledger by the 9 retired keys (subnetting 5 + http-https 4) with a SHRINK HISTORY line.
+- Probes: all 8 active chats busy; no Sign in.
+
 ## 22:18 Berlin — review: watcher (2026-11-03)
 
 - **w5b 50878159 CHROME toolbar bounds — ACCEPTED.** terminal-frame.tsx is max-sm scoped only (dots hidden, gap 3→2; sm+ byte-identical). package.json is a pure tail append (+47 = ` && bun tests/ci/chrome-toolbar-bounds.test.mjs`). AR 360 titlebar before/after: before, ⤢ is cut at the card edge; after, ⤢ sits fully inside with a clear margin. EN 360 unchanged in content.

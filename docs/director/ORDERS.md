@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-11-03 02:18 Berlin — watcher review (since eb175785)
+
+- **w0b 26d53e83** gates:fast census — NOTED (reports only). Reds owed by their lanes: rb-d13 file size (rb-fsm-scene-mobile-steps.tsx 417>400), gate-motion-map (32), docs-lint (189), scan-file-size (15).
+- **w1i 4532a82f** rects-390.json restored by merge (16 keys), shooter now merges — ACCEPTED. Restore order closed.
+- **w2c5 19c08d7d** rb-frames phone frames — ACCEPTED. Viewed AR 360 + EN 390 s1–s5: world chip on first view, titles whole, counters 1/5…5/5, RTL progress fills from the right, s3 equation wraps cleanly.
+- **w3e f7ef6774** s5 hint isolate «و⁦A*⁩» — hint ACCEPTED (1440 subtitle and pill read correctly; ALLOW "A*" in ar-latin-census justified). **REOPENED for s5 body text:** the AR 390 frame shows the worked example «A*: 24 خطوة» rendered as «24 :*A خطوة» (bidi scramble). Wrap that run in LRI…PDI too, add a law row for it (born RED → GREEN), reshoot AR 390/360, VIEWED.
+- **w6d 12d1dc09** ar-latin-census scope 3 — **REOPENED.** 462 born-RED rows were added inside the already-wired ar-latin-census.test.mjs, so test:ci goes red. Move scope 3 into its own unwired law file (born RED is fine there), restore the wired law to GREEN now, and wire scope 3 by pure append only when it is GREEN. Never leave a wired law red.
+
 ## 2026-11-03 02:00 Berlin — watcher review
 - **w2c5 12ee4fd9 (FL63-FRAMES GREEN, rb-frames phone rebuilt on the rb-fsm pattern): law ACCEPTED, frames owed.** test:ci is a pure append (`rb-frames-phone-fit` at the tail). `rb-frames.test.mjs` groups E/F were RE-PINNED, not loosened: law count went from 138 to 139. The fold law (FOLD_U, in-svg Panel) is replaced by F0–F3 structure laws plus the phone-fit law's no-rest-overflow clause. The text floor is now a law (M_TXT_U/M_CAP_U ≥ 38 u ≈ 12 css px @360). **Owed:** before/after AR+EN 390/360 s1–s5 frames opened, plus VIEWED. In particular, the AR 360 «العالم» chip must be on the first view, and the s3 equation must break at «=».
 - **Assignments (sent in chat):**

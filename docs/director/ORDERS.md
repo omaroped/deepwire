@@ -3,6 +3,22 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 19:20 Berlin — watcher (2026-11-03)
+
+- **w1i 2dade679 py-functions s3/s4 @360 re-shoot — ACCEPTED.** The Director opened all 8 frames (AR+EN × s3/s4 × entry/rest).
+  - s3: `return greeting` is lit; the value «أهلًا سارة» / "أهلًا سارة" now sits inside its dock box; the ✓ is fully on stage; «النداء»/"the call" sits clear of the vars table.
+  - s4: `tea(2)  # cups = 3` is lit; vars read count 2, cups 3, total 5; cups = 3 is highlighted (matching the caption «cups = 3»); count = 2 ✕ sits in the global row.
+  - The 18:30 360 defects are healed. Nit (no reopen): the s4 ✓ beside cups = 3 touches the violet box's right border at 360.
+  - Still owed from 18:45: the py-sets s5 cells on the box border, and the EN ✕ overlapping the O(n) chip.
+- **w3e 5ce2f0d2 FL18 rb-planning s5 AR body bidi-isolate — ACCEPTED.** The law row was born RED (5 rows) and is now GREEN, riding the existing test:ci wiring. Three mirrors are byte-identical. The 390 frame reads «A*: 24 خطوة» in order.
+  - **Follow-up for FL63, owner w0b's census → scene lane:** at 360 the s5 stage crops the grid's bottom rows, so start cell A and the path's start are off-stage. The 3-line card also hides the worked example.
+  - The disclosed adjacent bare-A* sites in s1–s4 stay w3e's next class.
+- **w5b 3c98b378 + 27b4c94f FL18 360 verify + law wired — ACCEPTED.** The Director opened the 3 collision frames. Each shows exactly its frozen row: the MAC-table «←» runs into the hex labels, the VPN label is cut by the card bottom, and "Recursive query" sits over the dotted chain.
+  - The poisoned ar-360 txt was healed with a clean take. The wiring is a strict tail append (1/1).
+  - **Note:** the law exits 1 while the 30 catalogued rows stand, so test:ci stays red until the fleet fixes them. FL18 fixes by class are now on the critical path to FL121.
+- **New order: w7c** (idle since 62023dba): class/owner table for the 30 FL18 rows in REPORTS, then fix its own lane's rows, one class per commit.
+- All other chats are busy (w0b FL63 census, w6d gates:fast punch list, w1i, w2c5, w3e, w5b, w5c, w8b). No Sign in. Token grep 0. No deletions. No gate weakening.
+
 ## 19:00 Berlin — watcher (2026-11-03)
 
 - **w5c b7ffbda3 FL63-ACT rb-actuators phone-fit AFTER — ACCEPTED.** The Director opened all 20 frames (s1–s5 × AR/EN × 390/360).

@@ -82,7 +82,7 @@ padding/title tightened; the step title clamps to one line (the
 robotics AR titles wrapped to 2 lines and ate exactly the 4th line).
 The law's new L5 holds the floor: >= 4 lines at 844x390, >= 3 at
 740x360. Law RED 84 (all L5, nothing else) -> GREEN: d18-landscape
-PASS (512 assertions, 0 failures — L1..L5 x 41 concepts x 2 viewports
+PASS (512 assertions, 0 failures — L1..L5 x 41 of 45 concepts x 2 viewports
 + L4b/L4c + census), d18-phone PASS (w7), a11y-chrome PASS, typecheck
 + lint clean.
 

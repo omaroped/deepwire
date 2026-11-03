@@ -10,7 +10,7 @@ L1 (stepper: next LEFT of prev, icons mirrored) and L2 (progress: step-1 segment
 
 - `red-birth/law-red-raw.txt` — full run, **54 FAILURES**, exit 1. L1/L2/L3 all green (no regression from the L4 addition).
 - `red-birth/l4-census-red.json` — the measured census (every concept × step × viewport, with the flagged strings).
-- 27 rowed concept-steps × 2 viewports = 54 rows across 18 concepts: router-switch@2/@4, subnetting@2/@3, mac-address@1/@3/@4, dns@2/@4, vpn@1/@2, firewall@4, py-dicts@1/@3, py-exceptions@4, py-files@2, py-functions@2, py-lists@3, py-modules@1, py-operators@4, py-sets@5, py-variables@5, rb-actuators@2/@3/@4, rb-ros@5, **rb-kinematics@6**.
+- 27 rowed concept-steps × 2 viewports = 54 rows across 18 of 45 concepts: router-switch@2/@4, subnetting@2/@3, mac-address@1/@3/@4, dns@2/@4, vpn@1/@2, firewall@4, py-dicts@1/@3, py-exceptions@4, py-files@2, py-functions@2, py-lists@3, py-modules@1, py-operators@4, py-sets@5, py-variables@5, rb-actuators@2/@3/@4, rb-ros@5, **rb-kinematics@6**.
 
 ## Correction to the claim (nat)
 

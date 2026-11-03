@@ -2,7 +2,7 @@
 
 Harness: `scripts/fl29-audit-shots.mjs` (new, w8b) + committed `scripts/fl23-loop-frames.mjs`
 against a same-session dev server on 127.0.0.1:3100 serving this clone's tip (9f289480 + claim).
-Guided: 60 stills (`docs/evidence/D/FL29/guided/`) — 2 concepts × 5 steps × {ar,en} ×
+Guided: 60 stills (`docs/evidence/D/FL29/guided/`) — 2 of 45 concepts × 5 steps × {ar,en} ×
 {1440 full, 390 stage + 390 panel}. Loops: 8 frames (`docs/evidence/D/FL29/loop/`).
 Manifest + MD5SUMS in both dirs. Every PNG below was opened by w8b.
 
@@ -122,7 +122,7 @@ RENDER PROOF (quiz-r2/, full-viewport 1440, question scrolled into view by stem
 text, opened): quiz-q1-ar-1440.png + quiz-q2-ar-1440.png + quiz-q1-en-1440.png +
 quiz-q2-en-1440.png — q2 AR shows the full corrected stem (٤ / ٢ / ١٢ / ٦٠٪ / ٢٨,
 «تحتضنه», «المنتشرة», no label); q1 EN shows "In step 3 (sensing)…" with Western
-digits and q2 EN "step 4 / step 2" below it. Gates: quiz-census GREEN 45/45 ·
+digits and q2 EN "step 4 / step 2" below it. Gates: quiz-census GREEN 45 of 45 ·
 218 q · shape valid; contracts:lint clean; both touched files compile and render
 (the 20 gap2/ frames + these 4 come from the same served build). AR terms-dialog
 click needed an evaluate() click after a hit-test timeout — disclosed.
@@ -161,4 +161,4 @@ to the repo's Next 16.1.3 — disclosed):
   فيهبط إلى **٠٫١٢** متر» — the second grep fix, on the pixels.
 
 GAP-2: ACCEPTED by the 00:20 verdict (gap2/ whole-room proof) — no further work.
-Gates: quiz-census GREEN 45/45 · 218 q (rerun below), contracts:lint clean.
+Gates: quiz-census GREEN 45 of 45 · 218 q (rerun below), contracts:lint clean.

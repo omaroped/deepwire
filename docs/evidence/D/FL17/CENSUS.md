@@ -3,7 +3,7 @@
 The line-17 law half: "…and the CI geometry laws pass." Born-RED census FIRST
 (the FL1/D18 model: a law is born from its RED list, fixes retire rows, the
 ratchet only shrinks). Scope = every robotics concept EXCEPT rb-kinematics
-(w5c's lane per ORDERS 21:31 queue): 14 concepts — rb-ik, rb-kinematics law
+(w5c's lane per ORDERS 21:31 queue): 14 of 45 concepts — rb-ik, rb-kinematics law
 excluded from my claim, rb-frames, rb-localization, rb-slam, rb-planning,
 rb-sensors, rb-actuators, rb-pid, rb-fsm, rb-ros, rb-see-think-act, rb-vision,
 rb-ai, rb-safety.
@@ -40,7 +40,7 @@ raw logs kept in this dir (`<law>.log`), per-law exit codes + fail-line greps:
 Disclosures:
 - rb-kinematics law ran GREEN too but its file is NOT part of this census/claim
   (w5c's line-17 lane); log not retained.
-- rb-label-crossing: the STATIC phase (key ratchet, 15 concepts × 1440/390/360
+- rb-label-crossing: the STATIC phase (key ratchet, 15 of 45 concepts × 1440/390/360
   × ar+en) ran GREEN — 0 finding rows; the BROWSER phase env-skipped in this
   sandbox ("browser phase skipped, environment not code"), the same env-skip
   precedent the other browser laws use here. The first real §5 pixel frames

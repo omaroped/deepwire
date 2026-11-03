@@ -32,6 +32,15 @@
  * skipped; a re-export barrel (rb-localization-labels) resolves to the
  * same tree object and is deduped.
  *
+ * Scope 3 (Director IM ORDERS 00:20): the AR STEP TITLES of every
+ * concept (the flagged «Offer: عرض الغرفة» class — neither a narration
+ * nor a stage label, so scopes 1–2 flew past it) and the AR QUIZ TEXT
+ * of all 45 concepts, across BOTH quiz corpora: the course-package
+ * quiz.yaml files (authoring, where present) AND the production banks
+ * behind quizFor() (src/content/quizzes — every concept's shipped quiz,
+ * the bank-only concepts have no quiz.yaml at all). Same frozen
+ * tokenizer, same whitelist: one law, one vocabulary.
+ *
  * Tokenizer: the SAME three-shape tokenizer as teaching-text §D
  * (bidi-isolated Latin spans as whole tokens, MAC strings as one token,
  * plain Latin runs trimmed of edge punctuation) so the two laws can
@@ -191,12 +200,97 @@ for (const lane of ["robotics", "python", "networking"]) {
   }
 }
 ok("selftest: the on-stage labels corpus is fully mounted (45 trees)", labelFiles >= 45);
+
+/* ---------- Scope 3 (ORDERS 00:20): AR step titles + AR quiz text
+   (both corpora — authoring quiz.yaml AND the production banks) ---------- */
+const banksMod = await import(
+  pathToFileURL(join(process.cwd(), "src/content/quizzes/index.ts")).href
+);
+const BANKS = banksMod.ALL_QUIZ_BANKS;
+
+const quizArStrings = (q) => {
+  /* the AR teaching fields of either quiz shape → [fieldLabel, string] pairs */
+  const out = [];
+  const str = (label, v) => { if (typeof v === "string" && v.trim()) out.push([label, v]); };
+  if (typeof q?.prompt?.ar === "string") str("prompt", q.prompt.ar);
+  if (typeof q?.explanation?.ar === "string") str("explanation", q.explanation.ar);
+  const opts = Array.isArray(q?.options) ? q.options : null;
+  if (opts) {
+    for (let i = 0; i < opts.length; i++) {
+      const o = opts[i];
+      if (o && typeof o === "object") {
+        str(`option${i + 1}`, o.ar);
+        str(`option${i + 1}.why`, o.why?.ar);
+      } else if (typeof o === "string") str(`option${i + 1}`, o);
+    }
+  } else if (q?.options?.ar) {
+    q.options.ar.forEach((s, i) => str(`option${i + 1}`, s));
+    if (q?.wrongWhy?.ar) q.wrongWhy.ar.forEach((s, i) => str(`option${i + 1}.why`, s));
+  }
+  if (Array.isArray(q?.items)) {
+    q.items.forEach((it, i) => str(`item${i + 1}`, it?.ar ?? it));
+  } else if (q?.items?.ar) {
+    q.items.ar.forEach((s, i) => str(`item${i + 1}`, s));
+  }
+  if (Array.isArray(q?.pairs)) {
+    q.pairs.forEach((p, i) => { str(`pair${i + 1}.left`, p?.left?.ar); str(`pair${i + 1}.right`, p?.right?.ar); });
+  } else if (q?.pairs?.ar) {
+    q.pairs.ar.forEach((p, i) => { str(`pair${i + 1}.term`, p?.term); str(`pair${i + 1}.def`, p?.def); });
+  }
+  return out;
+};
+
+let titles = 0;
+let quizStrings = 0;
+let quizQuestions = 0;
+for (const [courseId, pkg] of assembleAll("courses")) {
+  for (const concept of pkg.concepts) {
+    const cid = concept.meta?.id ?? "(unknown-concept)";
+    const stepsAr = concept.content?.steps?.ar ?? [];
+    for (let i = 0; i < stepsAr.length; i++) {
+      const title = stepsAr[i]?.title;
+      if (typeof title !== "string" || !title.trim()) continue;
+      titles++;
+      const unknown = [...new Set(latinRuns(title))].filter((t) => !ALLOW.has(t));
+      for (const t of unknown) hits.push(`${courseId}/${cid} title s${i + 1} (${stepsAr[i].id ?? "?"}) — «${title}» → «${t}»`);
+    }
+    /* corpus A — the authoring course-package quiz.yaml (where present) */
+    const questions = concept.quiz?.questions ?? [];
+    for (let qi = 0; qi < questions.length; qi++) {
+      const q = questions[qi];
+      const qid = q?.id ?? `q${qi + 1}`;
+      quizQuestions++;
+      for (const [label, s] of quizArStrings(q)) {
+        quizStrings++;
+        const unknown = [...new Set(latinRuns(s))].filter((t) => !ALLOW.has(t));
+        for (const t of unknown) hits.push(`${courseId}/${cid} quiz ${qid} ${label} — «${s.slice(0, 90)}» → «${t}»`);
+      }
+    }
+  }
+}
+/* corpus B — the production banks behind quizFor(): every concept's
+   shipped quiz (the bank-only concepts have no quiz.yaml at all) */
+for (const [cid, questions] of Object.entries(BANKS)) {
+  for (let qi = 0; qi < questions.length; qi++) {
+    const q = questions[qi];
+    const qid = q?.id ?? `q${qi + 1}`;
+    quizQuestions++;
+    for (const [label, s] of quizArStrings(q)) {
+      quizStrings++;
+      const unknown = [...new Set(latinRuns(s))].filter((t) => !ALLOW.has(t));
+      for (const t of unknown) hits.push(`banks/${cid} quiz ${qid} ${label} — «${s.slice(0, 90)}» → «${t}»`);
+    }
+  }
+}
+ok("selftest: the AR title corpus is fully mounted (one title per narration step)", titles >= 220);
+ok("selftest: the quiz corpus is fully mounted (both corpora, 45 concepts)", quizQuestions >= 200);
+
 if (failures > 0) process.exit(1);
 
 if (hits.length > 0) {
-  console.error(`ar-latin-census: ${hits.length} Latin word(s) in AR narration/§8/stage-label text outside the whitelist — FINISH-LINE line 38 (born RED, Director IM ORDERS 22:30; labels scope ORDERS 23:40):`);
+  console.error(`ar-latin-census: ${hits.length} Latin word(s) in AR narration/§8/stage-label/title/quiz text outside the whitelist — FINISH-LINE line 38 (born RED, Director IM ORDERS 22:30; labels scope ORDERS 23:40; titles+quiz scope ORDERS 00:20):`);
   for (const h of hits) console.error(`  ✗ ${h}`);
   process.exit(1);
 }
-console.log(`ar-latin-census: ${steps} AR narrations + ${labelStrings} AR on-stage label strings across every concept, 0 Latin words outside the ${ALLOW.size}-token whitelist (code ∪ units ∪ glossary acronyms) — PASS`);
+console.log(`ar-latin-census: ${steps} AR narrations + ${titles} AR step titles + ${quizStrings} AR quiz strings (${quizQuestions} questions, both corpora) + ${labelStrings} AR on-stage label strings across every concept, 0 Latin words outside the ${ALLOW.size}-token whitelist (code ∪ units ∪ glossary acronyms) — PASS`);
 process.exit(0);

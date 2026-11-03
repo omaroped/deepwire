@@ -72,3 +72,74 @@ across runs; the re-shoot (this tree, 4fd472f2) is the committed evidence set.
   Arabic/English copy fully; the player controls (play/pause, 1× speed,
   5-segment strip with the current segment filled, counter N/5) read
   correctly in both locales; progress fill advances 1→5 with the step.
+
+## 390 ×844 (phone, focused mode, AR+EN × s1..s5, entry + rest)
+
+- 20 frames + the 32 crop PNGs' source regions opened and read literally
+  (4 crops opened at 4×: s1-ar code, s2-en vars, s3-ar vars entry+rest,
+  s4-ar vars — all crisp; the rest verified via the full frames). The
+  page's OWN fullscreen focus toggle asserted pressed (the accepted
+  py-dicts/py-sets protocol); the guided svg, its code lane and the vars
+  cell asserted fully in view by the shooter (top ≥ 48, bottom ≤ vh−4).
+  THE 2b507c92 ARROW-BAND FIX IS IN THE PIXELS: the player's ‹ › circles
+  (x ≤ 55 / x ≥ 335, y ≈ 442..474) sit in their own clear gutters on every
+  frame — s3's machine re-fitted to x ≈ 70..270 (its left edge no longer
+  under the ‹ circle) and s4's scope boxes inset to x ≈ 68..322; nothing
+  overlaps the arrows on any of the 20 frames.
+- s1 (the def line): the bar on `def greet(name):` in the phone code band
+  (the LTR island: def olive, greet teal, (name) purple, colon — reads
+  whole in both locales); the greet machine frame with the gear; the
+  purple `name` pill rides BELOW the machine (between the arrow gutters,
+  touching neither); «غرفة علم تُشَغَّل»/"defined, not executed" + the
+  caption in the white MCard; DWG PY-06 · FUNCTIONS plate; NO vars lane —
+  the n/a state (s1-ar/en entry+rest, 4 frames).
+- s2 (the call): `greet("سارة")` — the Arabic literal riding its LTR island
+  inside the LTR band; ABOVE the machine the PyVarsTable (rect 340x59,
+  x19/ar, x31/en) title المتغيرات/variables with ONE row
+  `name | "سارة"` — the repr quoted, riding its CodeTspan island, reads
+  WHOLE at 4×; the green value arrow from the call line into the machine
+  funnel; ✓ beside the machine's shoulder; below the machine the purple
+  local-frame box `name = "سارة"`; MCard الإطار المحلي / the local frame +
+  the caption. Oracle `[["name","سارة"]]` (s2-ar/en entry+rest, 4 frames).
+- s3 (return): the 2-row panel — `return greeting` carries the bar,
+  `print("إن يعدل")` lit at entry and DIMMED at rest; the variables box
+  GROWS IN THE PIXELS: entry rect 340x38 (title المتغيرات/variables only —
+  no rows) → rest rect 340x59 (the row `result | 'أهلًا سارة'` added) —
+  the phone growth matches the desktop ReturnVars choreography; the result
+  ribbon docked at the النداء/the call dashed card with ✓ + caption
+  النتيجة/the result; MCard the result / return ينهي / nothing after runs /
+  "أهلًا سارة". The machine x ≈ 70..270 — the ‹ circle CLEAR of its left
+  edge (the fix). Oracle `[["result","أهلًا سارة"]]` (s3-ar/en entry+rest,
+  4 frames).
+- s4 (default + scope): both bands (`def tea(count, cups = 3):` idle,
+  `tea(2)  # cups = 3` barred); the PyVarsTable (rect 340x101) rows
+  `count 2 / cups 3 / total 5` with the bar on total; below, the two scope
+  boxes inset (النطاق العام/global scope x ≈ 68..190, النطاق
+  المحلي/local scope purple x ≈ 200..322) with the tea pill + the dashed
+  empty gap row; the drawn rows ride the band BETWEEN the boxes as
+  designed — `count = 2` struck through with the red ✗ (dies with the
+  function), `cups = (3)` docked with the green ✓, `total = 5` dimmed
+  grey (the visual's own phase — the PyVarsTable above carries the same
+  truth); the box borders pass BEHIND the row chips (opaque), every
+  character legible; «فراغ بلا وسيطة»/"a gap with no argument" caption;
+  MCard قيمة افتراضية / default value + «ما يولد في الدالة يموت داخلها»/
+  "what is born in the function dies with it" + cups = 3. Entry and rest
+  identical in the scope area (the growth one-shots land ≤ 2.9 s, before
+  the entry shot's settle — the disclosed wall-clock artifact; the census
+  reads REST). Entry = rest bytes differ only in the progress fill
+  (s4-ar/en entry+rest, 4 frames).
+- s5 (docstring): the 4-row phone panel — `def greet(name):` /
+  `"""تحية فصيرة للضيف"""` WITH THE BAR + the help() lens magnifier ON that
+  row's right end (the lens circle centred on the docstring row, not the
+  def line) / `msg = "أهلًا" + name` / `return msg`; «نسى
+  التوثيق»/"docstring" chip; the help(greet) card with the docstring + ✓;
+  MCard واجبه الدلالة أقواه العالم / the function's interface to the world.
+  NO vars lane — the n/a state. The help card (x ≈ 80..300) sits between
+  the arrow gutters (s5-ar/en entry+rest, 4 frames).
+- crops/MD5SUMS.txt (34 rows: 32 code/vars crops + rects.json +
+  rects-390.json) and after/MD5SUMS.txt (40 rows: the 1440 + 390 frames)
+  verified md5sum -c clean. rects-390.json carries exactly the committed
+  390 rows (20) — the died-run's stale 360 rows were dropped before this
+  commit and the 360 re-shoot re-adds them (merge-protected); rects.json
+  (the 1440 vars rects, 20 rows — s1/s5 vars:null n/a) rides here one
+  commit late, disclosed.

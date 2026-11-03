@@ -78,7 +78,7 @@ steps:
       duration: 13
     - id: reliability
       title: ثمن الموثوقية
-      narration: "الفكرة: موثوقية TCP تُشترى بصمت: حين تضيع حزمة لا يُعاد الإرسال فورًا بل بعد مهلة محسوبة، لئلا يُغرق التكرارُ الشبكةَ بحزم لا أحد يحتاجها. مثال بالأرقام: ⁦seq=1000⁩ وصلت وأُكدت فورًا، و⁦seq=2000⁩ ضاعت (علامة ✗) — وبعد انتهاء المهلة تُعاد الحزمة نفسها برقمها نفسه ⁦seq=2000⁩ مع علامة الإعادة ⟳ وتُؤكد. خطأ شائع: أن الضياع يظهر للمستخدم خطأً أو صفحة مكسورة — لا؛ TCP يعيد الإرسال خلف الكواليس والمتصفح لا يشعر بشيء. في الواقع: شبكة منزلكم تفقد حزمًا كل يوم، وصفحة تفتح «بشكل طبيعي» خلفها إعادات إرسال لم تروها."
+      narration: "الفكرة: موثوقية TCP تُشترى بصمت: حين تضيع حزمة لا يُعاد الإرسال فورًا بل بعد مهلة محسوبة، لئلا يُغرق التكرارُ الشبكةَ بحزم لا أحد يحتاجها. على المسرح مسار الحزم بين الطرفين وعلامة ✗ عند الحزمة الضائعة، وبعد شريط المهلة يخرج سهم الإعادة ⟳ حاملًا الحزمة نفسها. مثال بالأرقام: ⁦seq=1000⁩ وصلت وأُكدت فورًا، و⁦seq=2000⁩ ضاعت (علامة ✗) — وبعد انتهاء المهلة تُعاد الحزمة نفسها برقمها نفسه ⁦seq=2000⁩ مع علامة الإعادة ⟳ وتُؤكد. خطأ شائع: أن الضياع يظهر للمستخدم خطأً أو صفحة مكسورة — لا؛ TCP يعيد الإرسال خلف الكواليس والمتصفح لا يشعر بشيء. في الواقع: شبكة منزلكم تفقد حزمًا كل يوم، وصفحة تفتح «بشكل طبيعي» خلفها إعادات إرسال لم تروها."
       duration: 12
     - id: speed
       title: سرعة UDP
@@ -91,7 +91,7 @@ steps:
   en:
     - id: two
       title: Two protocols, two philosophies
-      narration: "The idea: two protocols deliver the same packets in two opposite ways: TCP builds an ordered, guaranteed channel, while UDP fires independent datagrams, each on its own. Worked example: the TCP card carries a chain of 4 linked squares joined by 3 connectors — each square depends on the one before it; the UDP card carries 5 independent dots with not a single link between them. Common mistake: that UDP is just a \"faster, cheaper TCP\" — no; these are two philosophies: TCP pays for ordering and guarantees with waiting and acknowledgments, while UDP trades every guarantee for instant launch. In real life: every web page you open arrives over TCP and every voice call carries its payload over UDP — and choosing between them is an engineering decision every internet service makes explicitly."
+      narration: "The idea: two protocols deliver the same packets in two opposite ways: TCP builds an ordered, guaranteed channel, while UDP fires independent datagrams, each on its own. On stage two cards side by side: a TCP card whose squares hang in a linked chain and a UDP card whose dots scatter free with no link. Worked example: the TCP card carries a chain of 4 linked squares joined by 3 connectors — each square depends on the one before it; the UDP card carries 5 independent dots with not a single link between them. Common mistake: that UDP is just a \"faster, cheaper TCP\" — no; these are two philosophies: TCP pays for ordering and guarantees with waiting and acknowledgments, while UDP trades every guarantee for instant launch. In real life: every web page you open arrives over TCP and every voice call carries its payload over UDP — and choosing between them is an engineering decision every internet service makes explicitly."
       duration: 10
     - id: handshake
       title: The three-way handshake
@@ -99,7 +99,7 @@ steps:
       duration: 13
     - id: reliability
       title: The price of reliability
-      narration: "The idea: TCP buys reliability in silence: when a packet is lost it is not resent immediately but after a calculated timeout, so retransmit floods don't drown the network in duplicates nobody needs. Worked example: ⁦seq=1000⁩ arrived and was acknowledged at once, while ⁦seq=2000⁩ was lost (the ✗ mark) — after the timeout the very same packet is resent under its same number ⁦seq=2000⁩ with the ⟳ mark, and is acknowledged. Common mistake: that the loss reaches the user as an error or a broken page — no; TCP resends behind the curtain and the browser notices nothing. In real life: your home network loses packets every day, and a page that opens \"normally\" has invisible retransmissions behind it."
+      narration: "The idea: TCP buys reliability in silence: when a packet is lost it is not resent immediately but after a calculated timeout, so retransmit floods don't drown the network in duplicates nobody needs. On stage the packet lane between the two ends with the ✗ mark at the lost packet, and after the timeout bar the ⟳ resend arrow leaves carrying the very same packet. Worked example: ⁦seq=1000⁩ arrived and was acknowledged at once, while ⁦seq=2000⁩ was lost (the ✗ mark) — after the timeout the very same packet is resent under its same number ⁦seq=2000⁩ with the ⟳ mark, and is acknowledged. Common mistake: that the loss reaches the user as an error or a broken page — no; TCP resends behind the curtain and the browser notices nothing. In real life: your home network loses packets every day, and a page that opens \"normally\" has invisible retransmissions behind it."
       duration: 12
     - id: speed
       title: UDP speed

@@ -76,7 +76,7 @@ steps:
       duration: 11
     - id: unwrap
       title: الفتح عند البوابة
-      narration: "الفكرة: عند البوابة ينتهي النفق: يُنزع الغلاف ويُفك التشفير وتُمرَّر الحزمة الأصلية إلى الشبكة الداخلية بعنوانها الأول، ويعود الرد بالطريقة نفسها. مثال بالأرقام: غلاف واحد يُنزع عند ⁦203.0.113.7⁩، فيصير العنوانان عنوانًا واحدًا وتخرج حزمة وجهتها ⁦10.0.1.20⁩، ثم يُغلَّف الرد مرة ثانية ويعود إلى المقهى. خطأ شائع: أن الرد يعود من الخادم إلى المقهى مباشرة — لا؛ يعود إلى البوابة أولًا لتغلّفه وتشفّره ثم يصلكم. في الواقع: حين تتصلون بشبكة جامعتكم أو شركتكم من البيت عبر برنامج VPN، فهذا الفتح والتغليف يتم عند بوابتها."
+      narration: "الفكرة: عند البوابة ينتهي النفق: يُنزع الغلاف ويُفك التشفير وتُمرَّر الحزمة الأصلية إلى الشبكة الداخلية بعنوانها الأول، ويعود الرد بالطريقة نفسها. على المسرح الغلاف يُنزع عند بطاقة البوابة فتظهر الحزمة الداخلية بعنوانها الأول وتكمل طريقها، ويعود سهم الرد إلى البوابة ليُغلَّف من جديد. مثال بالأرقام: غلاف واحد يُنزع عند ⁦203.0.113.7⁩، فيصير العنوانان عنوانًا واحدًا وتخرج حزمة وجهتها ⁦10.0.1.20⁩، ثم يُغلَّف الرد مرة ثانية ويعود إلى المقهى. خطأ شائع: أن الرد يعود من الخادم إلى المقهى مباشرة — لا؛ يعود إلى البوابة أولًا لتغلّفه وتشفّره ثم يصلكم. في الواقع: حين تتصلون بشبكة جامعتكم أو شركتكم من البيت عبر برنامج VPN، فهذا الفتح والتغليف يتم عند بوابتها."
       duration: 12
     - id: map
       title: أنفاق لكل حاجة
@@ -97,7 +97,7 @@ steps:
       duration: 11
     - id: unwrap
       title: Unwrapping at the gateway
-      narration: "The idea: the tunnel ends at the gateway: the wrapper comes off, the encryption is undone, and the original packet is forwarded onto the internal network with its first address, while the reply returns the same way. Worked example: one wrapper is removed at ⁦203.0.113.7⁩, so two addresses become one and a packet leaves addressed to ⁦10.0.1.20⁩; then the reply is wrapped a second time and returns to the café. Common mistake: that the reply goes from the server straight back to the café — no; it returns to the gateway first, which wraps and encrypts it before it reaches you. In real life: when you connect to your university or company network from home through a VPN program, this unwrapping and wrapping happens at its gateway."
+      narration: "The idea: the tunnel ends at the gateway: the wrapper comes off, the encryption is undone, and the original packet is forwarded onto the internal network with its first address, while the reply returns the same way. On stage the wrapper comes off at the gateway card, the inner packet appears with its first address and carries on, and the reply arrow returns to the gateway to be wrapped again. Worked example: one wrapper is removed at ⁦203.0.113.7⁩, so two addresses become one and a packet leaves addressed to ⁦10.0.1.20⁩; then the reply is wrapped a second time and returns to the café. Common mistake: that the reply goes from the server straight back to the café — no; it returns to the gateway first, which wraps and encrypts it before it reaches you. In real life: when you connect to your university or company network from home through a VPN program, this unwrapping and wrapping happens at its gateway."
       duration: 12
     - id: map
       title: A tunnel for every need

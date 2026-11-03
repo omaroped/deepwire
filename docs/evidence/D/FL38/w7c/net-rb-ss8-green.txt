@@ -1,0 +1,14 @@
+net-rb-ss8-source — GREEN run after the data-string fixes (w7c, ORDERS 01:18)
+tree: 6897bcd + working fixes; UTC 2026-11-03T01:27:50Z; command: bun tests/ci/net-rb-ss8-source.test.mjs; exit 0
+net-rb-ss8-source: 30 concepts read from src/content/{networking,robotics} — 151 AR + 151 EN step narrations audited, every step carries the four §8 parts (why, what you see, number to watch, common mistake) — PASS
+
+collateral (same tree):
+  course-content-parity PASS (yaml record generated all three mirrors equal)
+  generated-registry PASS; narration-no-repeat PASS; ar-digits-boundary PASS
+  ar-latin-census RED 462 rows = w6d's born-RED census verbatim (12d1dc0) — ZERO rows in the w7c narration scope
+  teaching-text RED — failure set md5 db654700f6d8be06ee04bbcee55b9e9c IDENTICAL with and without the w7c fixes (pre-existing, other lanes' strings)
+
+disclosures:
+  - tcp-udp AR s1 + rb-kinematics AR s6 already carried على المسرح mid-narration (law-passing) — left untouched, minimal diff
+  - sandbox node_modules framer-motion extract was truncated (missing AnimatePresence) — repaired from the bun cache copy (env-only, no repo change)
+  - AR first: 12 AR strings authored, then 14 EN mirrors; every worked example keeps its real digits (anchor span byte-verified)

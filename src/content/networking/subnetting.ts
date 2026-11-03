@@ -104,7 +104,7 @@ export const subnetting: BilingualConcept = {
         id: "math",
         title: "قانون البتات المستعارة",
         narration:
-          "الفكرة: التقسيم لا يخلق عناوين جديدة بل يعيد رسم الحدود، وحسابه ثلاثة أسطر تعرضها اللوحة: بتان مستعاران، ثم القسمة، ثم التحقق بالضرب. مثال بالأرقام: بتان تعطيان 2 أس 2 = 4 شبكات؛ 256 ÷ 4 = 64 عنوانًا لكل شبكة؛ و4 × 64 = 256 فيعود الأصل كاملًا، والقناع الناتج ⁦/26⁩ أي ⁦255.255.255.192⁩. خطأ شائع: أن أربع شبكات تعني أربعة أضعاف العناوين، 4 × 256 — لا؛ المجموع ثابت 256، وكل ما تغيّر أن الأصل قُسّم إلى أحياء. في الواقع: أدوات مثل ⁦ipcalc⁩ تجري هذا الحساب لكم، ومن الأرقام المحفوظة أن ⁦/27⁩ تعني 32 عنوانًا و⁦/28⁩ تعني 16 و⁦/30⁩ تعني 4 عناوين تصلح وصلةً بين موجِّهين بجهازين فقط.",
+          "الفكرة: التقسيم لا يخلق عناوين جديدة بل يعيد رسم الحدود، وحسابه ثلاثة أسطر تعرضها اللوحة: بتان مستعاران، ثم القسمة، ثم التحقق بالضرب. على المسرح اللوحة تعرض الحساب في ثلاثة أسطر متتالية: سطر البتات المستعارة، فسطر القسمة، فسطر التحقق بالضرب. مثال بالأرقام: بتان تعطيان 2 أس 2 = 4 شبكات؛ 256 ÷ 4 = 64 عنوانًا لكل شبكة؛ و4 × 64 = 256 فيعود الأصل كاملًا، والقناع الناتج ⁦/26⁩ أي ⁦255.255.255.192⁩. خطأ شائع: أن أربع شبكات تعني أربعة أضعاف العناوين، 4 × 256 — لا؛ المجموع ثابت 256، وكل ما تغيّر أن الأصل قُسّم إلى أحياء. في الواقع: أدوات مثل ⁦ipcalc⁩ تجري هذا الحساب لكم، ومن الأرقام المحفوظة أن ⁦/27⁩ تعني 32 عنوانًا و⁦/28⁩ تعني 16 و⁦/30⁩ تعني 4 عناوين تصلح وصلةً بين موجِّهين بجهازين فقط.",
         duration: 13,
       },
       {
@@ -141,7 +141,7 @@ export const subnetting: BilingualConcept = {
         id: "math",
         title: "The law of borrowed bits",
         narration:
-          "The idea: subnetting creates no new addresses, it only redraws the borders, and the arithmetic is the three lines the panel shows: two borrowed bits, then the division, then the multiplication check. Worked example: two bits give 2 to the power 2 = 4 subnets; 256 ÷ 4 = 64 addresses per subnet; and 4 × 64 = 256, so the original returns whole, with the resulting mask /26, i.e. 255.255.255.192. Common mistake: that four subnets means four times the addresses, 4 × 256 — no; the total stays 256, and all that changed is that the original was divided into neighborhoods. In real life: tools such as ipcalc do this arithmetic for you, and worth memorizing: /27 means 32 addresses, /28 means 16, and /30 means 4, which suits a link between two routers with just two devices.",
+          "The idea: subnetting creates no new addresses, it only redraws the borders, and the arithmetic is the three lines the panel shows: two borrowed bits, then the division, then the multiplication check. On stage the panel shows the arithmetic in three successive lines: the borrowed-bits line, then the division line, then the multiplication check. Worked example: two bits give 2 to the power 2 = 4 subnets; 256 ÷ 4 = 64 addresses per subnet; and 4 × 64 = 256, so the original returns whole, with the resulting mask /26, i.e. 255.255.255.192. Common mistake: that four subnets means four times the addresses, 4 × 256 — no; the total stays 256, and all that changed is that the original was divided into neighborhoods. In real life: tools such as ipcalc do this arithmetic for you, and worth memorizing: /27 means 32 addresses, /28 means 16, and /30 means 4, which suits a link between two routers with just two devices.",
         duration: 13,
       },
       {

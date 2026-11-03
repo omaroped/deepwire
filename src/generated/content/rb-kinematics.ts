@@ -111,31 +111,31 @@ export const rbKinematics: BilingualConcept = {
       {
         "id": "meet",
         "title": "سلسلة من المفاصل والوصلات",
-        "narration": "الفكرة: الذراع سلسلة تتناوب فيها وصلة صلبة ومفصل: وصلة، فمفصل، فوصلة، فمفصل، ثم وصلة أخيرة تحمل المقبض، تبدأ من قاعدة ثابتة ولا شيء غيرها. مثال بالأرقام: الوصلات الثلاث أطوالها 0.42 و0.34 و0.23 م، فإذا بُسطت مستقيمة بلغ طولها 0.42 + 0.34 + 0.23 = 0.99 م، والمسرح يقيس الوصلة الأولى بالأمتار: 0.42 م. خطأ شائع: ظنّ أن الوصلة تنثني — الوصلة عمود صلب لا يتغير طوله ولا شكله، وكل الانحناء يحدث عند المفصل وحده. في الواقع: الذراع الصناعية UR5 هي هذه السلسلة نفسها، لكن بست مفاصل.",
+        "narration": "الفكرة: الذراع سلسلة تتناوب فيها وصلة صلبة ومفصل: وصلة، فمفصل، فوصلة، فمفصل، ثم وصلة أخيرة تحمل المقبض، تبدأ من قاعدة ثابتة ولا شيء غيرها. على المسرح الذراع مبنية من قاعدة ثابتة: وصلة، فمفصل، فوصلة، فمفصل، ثم وصلة أخيرة تحمل المقبض. مثال بالأرقام: الوصلات الثلاث أطوالها 0.42 و0.34 و0.23 م، فإذا بُسطت مستقيمة بلغ طولها 0.42 + 0.34 + 0.23 = 0.99 م، والمسرح يقيس الوصلة الأولى بالأمتار: 0.42 م. خطأ شائع: ظنّ أن الوصلة تنثني — الوصلة عمود صلب لا يتغير طوله ولا شكله، وكل الانحناء يحدث عند المفصل وحده. في الواقع: الذراع الصناعية UR5 هي هذه السلسلة نفسها، لكن بست مفاصل.",
         "duration": 14
       },
       {
         "id": "dof",
         "title": "عدّ الحركات المستقلة",
-        "narration": "الفكرة: درجة الحرية حركة مستقلة واحدة، ونعدّها بتجميد كل المفاصل وتحريك مفصل واحد فقط فيرسم قوسًا واحدًا. مثال بالأرقام: ثلاثة مفاصل ترسم ثلاثة أقواس بزوايا 42° و52° و−38° في هذه الوضعية، فيصعد العدّاد من 1 إلى 2 إلى 3: ثلاث درجات حرية. خطأ شائع: ظنّ أن الدرجات تُعدّ بالوصلات لا بالمفاصل — يتطابق العددان هنا صدفة، لكن وصلة ثابتة إضافية لا تضيف حركة فلا تضيف درجة. في الواقع: كل محرك Dynamixel يقيس زاوية مفصله بنفسه، فعدد المحركات المتسلسلة في الذراع يعدّ لك درجاتها.",
+        "narration": "الفكرة: درجة الحرية حركة مستقلة واحدة، ونعدّها بتجميد كل المفاصل وتحريك مفصل واحد فقط فيرسم قوسًا واحدًا. على المسرح المفاصل المجمَّدة تبقى باهتة والمفصل المُحرَّك وحده يرسم قوسًا مضيئًا، وعدّاد بجانب القاعدة يرتفع مع كل قوس. مثال بالأرقام: ثلاثة مفاصل ترسم ثلاثة أقواس بزوايا 42° و52° و−38° في هذه الوضعية، فيصعد العدّاد من 1 إلى 2 إلى 3: ثلاث درجات حرية. خطأ شائع: ظنّ أن الدرجات تُعدّ بالوصلات لا بالمفاصل — يتطابق العددان هنا صدفة، لكن وصلة ثابتة إضافية لا تضيف حركة فلا تضيف درجة. في الواقع: كل محرك Dynamixel يقيس زاوية مفصله بنفسه، فعدد المحركات المتسلسلة في الذراع يعدّ لك درجاتها.",
         "duration": 14
       },
       {
         "id": "fk",
         "title": "الزوايا في، الموضع خارج",
-        "narration": "الفكرة: الحركة الأمامية تأخذ زوايا المفاصل وتعطي موضع المقبض؛ كل زاوية تُقاس عن الوصلة التي قبلها عكس عقارب الساعة، والمحور y إلى الأعلى. مثال بالأرقام: تنتقل الزوايا من 42° و52° و−38° إلى 22° و36° و18°، فينتقل المقبض من (0.42، 0.81) م إلى (0.63، 0.67) م بالنسبة إلى القاعدة، وكل مرة تعطي الزوايا نفسها النقطة نفسها. خطأ شائع: قراءة الزاوية 18° على أنها ميل الوصلة الأخيرة عن الأفق — هي نسبية إلى ما قبلها، والميل الفعلي 22 + 36 + 18 = 76°. في الواقع: حزمة TF في ROS تنشر موضع كل وصلة من زوايا المفاصل بهذه العملية بالضبط.",
+        "narration": "الفكرة: الحركة الأمامية تأخذ زوايا المفاصل وتعطي موضع المقبض؛ كل زاوية تُقاس عن الوصلة التي قبلها عكس عقارب الساعة، والمحور y إلى الأعلى. على المسرح بطاقة الزوايا تتحدث أرقامها وخط المقبض ينزلق على شبكة القاعدة حتى يستقر في النقطة الجديدة. مثال بالأرقام: تنتقل الزوايا من 42° و52° و−38° إلى 22° و36° و18°، فينتقل المقبض من (0.42، 0.81) م إلى (0.63، 0.67) م بالنسبة إلى القاعدة، وكل مرة تعطي الزوايا نفسها النقطة نفسها. خطأ شائع: قراءة الزاوية 18° على أنها ميل الوصلة الأخيرة عن الأفق — هي نسبية إلى ما قبلها، والميل الفعلي 22 + 36 + 18 = 76°. في الواقع: حزمة TF في ROS تنشر موضع كل وصلة من زوايا المفاصل بهذه العملية بالضبط.",
         "duration": 14
       },
       {
         "id": "chain",
         "title": "الحركة الأمامية سلسلة دوران",
-        "narration": "الفكرة: الموضع النهائي مجموع ثلاثة حدود، لأن كل مفصل يدير كل ما بعده: اتجاه الوصلة الثانية هو مجموع زاويتين لا زاويتها وحدها. مثال بالأرقام: عند 38° و54° و−14° تتراكم الحدود في x: 0.33 ثم 0.33 − 0.01 = 0.32 ثم 0.32 + 0.05 = 0.37 م؛ وفي y: 0.26 ثم 0.60 ثم 0.82 م، فيستقر المقبض عند (0.37، 0.82) م. خطأ شائع: حساب الحد الثاني بزاويته وحدها: 0.34 × cos 54° = 0.20 م؛ والصحيح cos(q1+q2) عند 92° فيعطي 0.34 × cos 92° = −0.01 م. في الواقع: مكتبة KDL تحسب موضع الطرف بضرب دورانات متتالية كهذه.",
+        "narration": "الفكرة: الموضع النهائي مجموع ثلاثة حدود، لأن كل مفصل يدير كل ما بعده: اتجاه الوصلة الثانية هو مجموع زاويتين لا زاويتها وحدها. على المسرح عمودان يتغذيان من كل مفصل بالترتيب: عمود للحدود الأفقية وعمود للحدود الرأسية، وكل حد يُضاف فوق سابقه حتى يستقر المجموع عند بطاقة المقبض. مثال بالأرقام: عند 38° و54° و−14° تتراكم الحدود في x: 0.33 ثم 0.33 − 0.01 = 0.32 ثم 0.32 + 0.05 = 0.37 م؛ وفي y: 0.26 ثم 0.60 ثم 0.82 م، فيستقر المقبض عند (0.37، 0.82) م. خطأ شائع: حساب الحد الثاني بزاويته وحدها: 0.34 × cos 54° = 0.20 م؛ والصحيح cos(q1+q2) عند 92° فيعطي 0.34 × cos 92° = −0.01 م. في الواقع: مكتبة KDL تحسب موضع الطرف بضرب دورانات متتالية كهذه.",
         "duration": 14
       },
       {
         "id": "workspace",
         "title": "حلقة الوصول",
-        "narration": "الفكرة: النقاط التي يبلغها المقبض كلها تكوّن حلقة الوصول؛ داخلها كل ما يُبلغ وخارجها المستحيل، وأبعد نقطة حين تُبسط الذراع مستقيمة. مثال بالأرقام: نصف القطر 0.42 + 0.34 + 0.23 = 0.99 م؛ النقطة (0.63، 0.67) م تبعد 0.92 م فهي داخل الحلقة، والنقطة (0.80، 0.80) م تبعد 1.13 م فهي خارجها مهما حرّكت المفاصل. خطأ شائع: ظنّ أن الحافة 0.99 م تُبلغ بأي وضعية — لا تُبلغ إلا والزوايا النسبية كلها صفر، أي والذراع مستقيمة تمامًا. في الواقع: مخطط الحركة MoveIt لا يجد حلًّا لهدف خارج هذه الحلقة.",
+        "narration": "الفكرة: النقاط التي يبلغها المقبض كلها تكوّن حلقة الوصول؛ داخلها كل ما يُبلغ وخارجها المستحيل، وأبعد نقطة حين تُبسط الذراع مستقيمة. على المسرح حلقة متقطعة ترسم حدود الوصول حول القاعدة، ونقطة داخلها تُجاب ونقطة خارجها تبقى مستحيلة مهما تحركت المفاصل. مثال بالأرقام: نصف القطر 0.42 + 0.34 + 0.23 = 0.99 م؛ النقطة (0.63، 0.67) م تبعد 0.92 م فهي داخل الحلقة، والنقطة (0.80، 0.80) م تبعد 1.13 م فهي خارجها مهما حرّكت المفاصل. خطأ شائع: ظنّ أن الحافة 0.99 م تُبلغ بأي وضعية — لا تُبلغ إلا والزوايا النسبية كلها صفر، أي والذراع مستقيمة تمامًا. في الواقع: مخطط الحركة MoveIt لا يجد حلًّا لهدف خارج هذه الحلقة.",
         "duration": 14
       },
       {
@@ -149,37 +149,37 @@ export const rbKinematics: BilingualConcept = {
       {
         "id": "meet",
         "title": "A chain of joints and links",
-        "narration": "The idea: the arm is a chain that alternates a stiff link and a joint: link, joint, link, joint, then a final link carrying the gripper, starting from a fixed base and nothing else. Worked example: the three links are 0.42, 0.34 and 0.23 m, so stretched straight their length is 0.42 + 0.34 + 0.23 = 0.99 m, and the stage dimensions the first link in metres: 0.42 m. Common mistake: thinking a link bends — a link is a stiff rod whose length and shape never change; all the bending happens at the joint alone. In real life: the industrial UR5 arm is this same chain, with six joints.",
+        "narration": "The idea: the arm is a chain that alternates a stiff link and a joint: link, joint, link, joint, then a final link carrying the gripper, starting from a fixed base and nothing else. On stage the arm is built from a fixed base: a link, then a joint, then a link, then a joint, then a final link carrying the gripper. Worked example: the three links are 0.42, 0.34 and 0.23 m, so stretched straight their length is 0.42 + 0.34 + 0.23 = 0.99 m, and the stage dimensions the first link in metres: 0.42 m. Common mistake: thinking a link bends — a link is a stiff rod whose length and shape never change; all the bending happens at the joint alone. In real life: the industrial UR5 arm is this same chain, with six joints.",
         "duration": 14
       },
       {
         "id": "dof",
         "title": "Counting the independent motions",
-        "narration": "The idea: a degree of freedom is one independent motion, counted by freezing every joint and moving a single one, which draws one arc. Worked example: three joints draw three arcs, at 42°, 52° and −38° in this pose, so the counter climbs from 1 to 2 to 3: three degrees of freedom. Common mistake: thinking degrees are counted by links instead of joints — the two counts coincide here by accident, but an extra fixed link adds no motion, so it adds no degree. In real life: each Dynamixel motor measures its own joint angle, so the number of motors chained in an arm counts its degrees.",
+        "narration": "The idea: a degree of freedom is one independent motion, counted by freezing every joint and moving a single one, which draws one arc. On stage the frozen joints stay dim and only the joint in motion draws a lit arc, while a counter beside the base climbs with every arc. Worked example: three joints draw three arcs, at 42°, 52° and −38° in this pose, so the counter climbs from 1 to 2 to 3: three degrees of freedom. Common mistake: thinking degrees are counted by links instead of joints — the two counts coincide here by accident, but an extra fixed link adds no motion, so it adds no degree. In real life: each Dynamixel motor measures its own joint angle, so the number of motors chained in an arm counts its degrees.",
         "duration": 14
       },
       {
         "id": "fk",
         "title": "Angles in, position out",
-        "narration": "The idea: forward kinematics takes the joint angles and returns the gripper position; each angle is measured from the link before it, counter-clockwise, with y up. Worked example: the angles go from 42°, 52° and −38° to 22°, 36° and 18°, so the gripper moves from (0.42, 0.81) m to (0.63, 0.67) m relative to the base, and the same angles always give the same point. Common mistake: reading the angle 18° as the tilt of the last link from the horizontal — it is relative to the link before, and the real tilt is 22 + 36 + 18 = 76°. In real life: the TF package in ROS publishes the position of every link from the joint angles by exactly this process.",
+        "narration": "The idea: forward kinematics takes the joint angles and returns the gripper position; each angle is measured from the link before it, counter-clockwise, with y up. On stage the angles card updates its numbers and the gripper marker slides along the base grid until it settles on the new point. Worked example: the angles go from 42°, 52° and −38° to 22°, 36° and 18°, so the gripper moves from (0.42, 0.81) m to (0.63, 0.67) m relative to the base, and the same angles always give the same point. Common mistake: reading the angle 18° as the tilt of the last link from the horizontal — it is relative to the link before, and the real tilt is 22 + 36 + 18 = 76°. In real life: the TF package in ROS publishes the position of every link from the joint angles by exactly this process.",
         "duration": 14
       },
       {
         "id": "chain",
         "title": "FK is a chain of rotations",
-        "narration": "The idea: the final position is a sum of three terms, because each joint turns everything after it: the direction of the second link is the sum of two angles, not its own angle alone. Worked example: at 38°, 54° and −14° the terms accumulate in x: 0.33, then 0.33 − 0.01 = 0.32, then 0.32 + 0.05 = 0.37 m; and in y: 0.26, then 0.60, then 0.82 m, so the gripper settles at (0.37, 0.82) m. Common mistake: computing the second term with its own angle alone: 0.34 × cos 54° = 0.20 m; the right one is cos(q1+q2) at 92°, giving 0.34 × cos 92° = −0.01 m. In real life: the KDL library computes the tip position by multiplying successive rotations like these.",
+        "narration": "The idea: the final position is a sum of three terms, because each joint turns everything after it: the direction of the second link is the sum of two angles, not its own angle alone. On stage two columns feed from every joint in order, one for the horizontal terms and one for the vertical, each term stacking on the one before until the sum settles on the gripper card. Worked example: at 38°, 54° and −14° the terms accumulate in x: 0.33, then 0.33 − 0.01 = 0.32, then 0.32 + 0.05 = 0.37 m; and in y: 0.26, then 0.60, then 0.82 m, so the gripper settles at (0.37, 0.82) m. Common mistake: computing the second term with its own angle alone: 0.34 × cos 54° = 0.20 m; the right one is cos(q1+q2) at 92°, giving 0.34 × cos 92° = −0.01 m. In real life: the KDL library computes the tip position by multiplying successive rotations like these.",
         "duration": 14
       },
       {
         "id": "workspace",
         "title": "The ring of reach",
-        "narration": "The idea: every point the gripper can reach together forms the workspace ring; inside it everything is reachable, outside it is impossible, and the farthest point comes when the arm is stretched straight. Worked example: the maximum reach is 0.42 + 0.34 + 0.23 = 0.99 m; the point (0.63, 0.67) m is 0.92 m away so it is inside the ring, and the point (0.80, 0.80) m is 1.13 m away so it is outside however you move the joints. Common mistake: thinking the 0.99 m edge is reachable in any pose — it is reached only when all the relative angles are zero, that is, the arm fully straight. In real life: the MoveIt motion planner finds no solution for a goal outside this ring.",
+        "narration": "The idea: every point the gripper can reach together forms the workspace ring; inside it everything is reachable, outside it is impossible, and the farthest point comes when the arm is stretched straight. On stage a dashed ring draws the reach boundary around the base, a point inside it answers, and a point outside stays impossible however the joints move. Worked example: the maximum reach is 0.42 + 0.34 + 0.23 = 0.99 m; the point (0.63, 0.67) m is 0.92 m away so it is inside the ring, and the point (0.80, 0.80) m is 1.13 m away so it is outside however you move the joints. Common mistake: thinking the 0.99 m edge is reachable in any pose — it is reached only when all the relative angles are zero, that is, the arm fully straight. In real life: the MoveIt motion planner finds no solution for a goal outside this ring.",
         "duration": 14
       },
       {
         "id": "why",
         "title": "Why six joints?",
-        "narration": "The idea: placing a hand fully in space needs a position of three numbers and an orientation of three, and each joint supplies one of the six; that is why industrial arms settle at six joints. Worked example: 3 for position + 3 for orientation = 6, and the counter on the stage climbs from 3 to 6 as each pair lights. Common mistake: thinking each extra joint improves reach accuracy — beyond six it adds no new ability to place the hand, only more solutions for the same goal and heavier maths. In real life: the industrial UR5 arm has exactly six joints. Quick check: how many joints do we need at least to place a hand in space with position and orientation together? a) 3 b) 6 c) 9. Answer: b, because position is three numbers and orientation is three.",
+        "narration": "The idea: placing a hand fully in space needs a position of three numbers and an orientation of three, and each joint supplies one of the six; that is why industrial arms settle at six joints. On stage a new joint joins the chain at every lighting, so the arm lengthens and its six numbers complete pair by pair. Worked example: 3 for position + 3 for orientation = 6, and the counter on the stage climbs from 3 to 6 as each pair lights. Common mistake: thinking each extra joint improves reach accuracy — beyond six it adds no new ability to place the hand, only more solutions for the same goal and heavier maths. In real life: the industrial UR5 arm has exactly six joints. Quick check: how many joints do we need at least to place a hand in space with position and orientation together? a) 3 b) 6 c) 9. Answer: b, because position is three numbers and orientation is three.",
         "duration": 14
       }
     ]

@@ -527,8 +527,14 @@ const FL18_NET3W_RED_BIRTH = {  /* FROZEN from the birth census docs/evidence/FL
      26 → 21 (w2c5, subnetting class — the 5 subnetting@1440:s1 rows
      retired: the outer broadcast-ripple ring r=150 crossed the .12/.16
      card labels and the en «one broadcast domain» label; r 150 → 120,
-     subnetting-scene-steps.tsx; law 5 rows RED → 0 rows GREEN @1440 ar+en,
-     logs in docs/evidence/D/FL18-NET3W/w2c5/subnetting/). */
+     subnetting-scene-steps.tsx — pixels w8b's dfa356aa per the 20:40
+     reassignment, keys retired by w2c5 b02f59d7; logs in
+     docs/evidence/D/FL18-NET3W/w2c5/subnetting/).
+     21 → 19 (w2c5, osi class — the 2 osi@1440:s1 rows retired: the
+     tower caption «one function per floor»/«وظيفة واحدة لكل طابق»
+     grazed the stage chrome's bottom-centre tick (480, 522..534);
+     caption lifted +30 → +22, osi-scene.tsx; law 2 rows RED → 0 rows
+     GREEN @1440 ar+en, logs in docs/evidence/D/FL18-NET3W/w2c5/osi/). */
   "dhcp@1440:ar:s2:label-crosses-line:التهيئة الآلية للعناوين DHCP@594,232|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,272,493x237": 1,
@@ -543,8 +549,6 @@ const FL18_NET3W_RED_BIRTH = {  /* FROZEN from the birth census docs/evidence/FL
   "http-https@1440:ar:s3:label-crosses-line:articles/7@541,614|path@554,630,0x20": 1,
   "http-https@1440:en:s3:label-crosses-line:articles/7@541,389|path@554,406,0x20": 1,
   "http-https@1440:en:s3:label-crosses-line:articles/7@541,614|path@554,630,0x20": 1,
-  "osi@1440:ar:s1:label-crosses-line:وظيفة واحدة لكل طابق@657,758|line@720,774,0x13": 1,
-  "osi@1440:en:s1:label-crosses-line:one function per floor@650,758|line@720,774,0x13": 1,
   "router-switch@360:ar:s2:label-crosses-label:←@119,264|3C:5A:B4@129,264": 1,
   "router-switch@360:ar:s2:label-crosses-label:←@119,280|A4:E9:1C@130,280": 1,
   "router-switch@390:ar:s2:label-crosses-label:←@128,271|3C:5A:B4@139,271": 1,

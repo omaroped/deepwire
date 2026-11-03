@@ -118,7 +118,13 @@ function StepTower({ labels }: { labels: OsiLabels }) {
         {labels.towerHint}
       </Lbl>
       <Tower x={330} w={300} labels={labels} />
-      <Lbl x={480} y={TOWER_TOP + TOWER_H + 30} size={13} fill="var(--ink-2)">
+      {/* FL18 net3w class fix (osi s1 @1440, 2 rows): the caption sat at
+          +30 (bbox bottom ≈ 524.5) and grazed the stage chrome's bottom-
+          centre tick (480, 522..534 — stage.tsx's h−18..h−6 pointer);
+          +22 lifts the box clear (bottom ≈ 516.5, 5.5 u above the tick),
+          the tower floor ends at 488 so the caption still reads as the
+          tower's. A move, not a shrink. */}
+      <Lbl x={480} y={TOWER_TOP + TOWER_H + 22} size={13} fill="var(--ink-2)">
         {labels.oneFunction}
       </Lbl>
     </motion.g>

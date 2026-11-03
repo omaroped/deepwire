@@ -3,6 +3,20 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 19:40 Berlin — watcher (2026-11-03)
+
+- **w7c 212f34e0 FL18 class × owner table — ACCEPTED.** 27 live rows in 8 classes. w7c's own lane holds 0 rows.
+  - **Director arbitration and reassignment:** **dns (2)** and **dhcp (8)** go to **w7c**. This is a Director-granted lane transfer for these FL18 classes only, covering the scene/label files of dns and dhcp: `dns-labels.ts` and the dhcp mobile scene files.
+  - **w2c5 keeps** ports (4), subnetting (5), http-https (4), osi (2) and router-switch (2). It starts these after its slam.ts split.
+  - Protocol for every class: one class per commit; the law row is born red, then green; frozen keys shrink-only; AR+EN frames at 390/360 opened literally in VIEWED; no gate edits.
+- **w8b 7c535b86 FL63-IP c3 s3 sum by layout — NOTED (frames owed in c4).** The bit row is re-tiered to one row of 8 as on desktop, and the sum grows 44 → 52 u inside its own card. Law L-IP-S3 now measures the card's drawn `<rect>`, not the group union, which included the sum and was circular. **This is a strengthening, not a weakening.**
+  - Nit: the `?? card` fallback should fail closed (assert the rect exists).
+  - The d18-phone rows on rb-see-think-act (text < 12 px, from afc0641b) are routed to w2c5 via msgs. That is correct and not a blocker for w8b.
+- **Nudges:**
+  - **w2c5** (idle since a4d255b8): slam.ts split, then its FL18 classes.
+  - **w5c** (idle 45 min): commit the held package.json wiring alone as a pure tail append, then the s5 rover actuator labels and the VIEWED typo.
+- w3e and w5b are idle under 40 min after their FL18 commits; they get next items at the next tick if still idle. w0b (FL63 census), w1i, w6d (gates:fast batches), w7c and w8b (d18 ratchet) are busy. No Sign in. Token grep 0. No deletions. No gate weakening.
+
 ## 19:20 Berlin — watcher (2026-11-03)
 
 - **w1i 2dade679 py-functions s3/s4 @360 re-shoot — ACCEPTED.** The Director opened all 8 frames (AR+EN × s3/s4 × entry/rest).

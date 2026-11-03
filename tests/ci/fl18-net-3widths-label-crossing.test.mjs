@@ -2,7 +2,8 @@
  * FL18 NETWORKING 3-WIDTH LABEL-CROSSING LAW — FINISH-LINE §1 line 18, the
  * NETWORKING slice across ALL THREE widths (claim docs/team/claims/
  * FL18-net3w-w5b.md, Director IM 14:3x / ORDERS adf1af60 — reports-only:
- * the census + this born-RED UNWIRED law, zero src/ files).
+ * the census + this born-RED law (WIRED by the Director's 18:20
+ * order as a strict test:ci tail append), zero src/ files).
  *
  *   Run (one lang x one width per call — the birth/verify cadence):
  *     FL18_LANG=ar FL18_WIDTHS=1440 bun tests/ci/fl18-net-3widths-label-crossing.test.mjs
@@ -39,9 +40,10 @@
  * (per-slice census + law-red txt + the MERGED fl18-net3w-census.json,
  * ONE ROW PER COLLISION); FL18_NET3W_RED_BIRTH is born EMPTY and gets
  * frozen from that catalog in the birth commit — keys may only shrink.
- * The law exits 1 while any finding row exists (RED), but it is NOT
- * wired into test:ci, so the fleet's battery stays green — it wires at
- * the END of test:ci only when the catalog is empty (line 18 ticks).
+ * The law exits 1 while any finding row exists (RED). The Director's
+ * 18:20 order (2026-11-03) wires it into test:ci as a STRICT tail append
+ * WHILE the catalog is still RED — the wire is the Director's; the
+ * catalog keeps owning the debt until line 18 ticks green.
  *
  * HONEST SCOPE NOTES (disclosed, not silent):
  *   - Stage judged: the shared 960×540 landscape stage at 1440 and the
@@ -515,8 +517,8 @@ const FL18_NET3W_RED_BIRTH = {  /* FROZEN from the birth census docs/evidence/FL
      (birth run of THIS law on the standalone production build of the tip;
      policy: keys may ONLY shrink — fixes retire keys by class, one class
      per commit with the shrink history noted here; probe-error env noise
-     is never frozen; NOT wired into test:ci while the catalog is red —
-     it wires at the END of test:ci when the catalog is empty). */
+     is never frozen; WIRED into test:ci as a strict tail append per the
+     Director's 18:20 order while the catalog is still RED). */
   "dhcp@1440:ar:s2:label-crosses-line:التهيئة الآلية للعناوين DHCP@594,232|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,272,493x237": 1,

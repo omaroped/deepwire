@@ -523,7 +523,12 @@ const FL18_NET3W_RED_BIRTH = {  /* FROZEN from the birth census docs/evidence/FL
      rows retired: the device label moved off the delivery-fan into the
      clear pocket right of the pc, ports-scene.tsx; law 0 rows @1440 ar+en,
      born-red log law-red-ar-en-1440.txt + green law-green-ar-en-1440.txt
-     in docs/evidence/D/FL18-NET3W/w2c5/ports/). */
+     in docs/evidence/D/FL18-NET3W/w2c5/ports/).
+     26 → 21 (w2c5, subnetting class — the 5 subnetting@1440:s1 rows
+     retired: the outer broadcast-ripple ring r=150 crossed the .12/.16
+     card labels and the en «one broadcast domain» label; r 150 → 120,
+     subnetting-scene-steps.tsx; law 5 rows RED → 0 rows GREEN @1440 ar+en,
+     logs in docs/evidence/D/FL18-NET3W/w2c5/subnetting/). */
   "dhcp@1440:ar:s2:label-crosses-line:التهيئة الآلية للعناوين DHCP@594,232|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,272,493x237": 1,
@@ -544,11 +549,6 @@ const FL18_NET3W_RED_BIRTH = {  /* FROZEN from the birth census docs/evidence/FL
   "router-switch@360:ar:s2:label-crosses-label:←@119,280|A4:E9:1C@130,280": 1,
   "router-switch@390:ar:s2:label-crosses-label:←@128,271|3C:5A:B4@139,271": 1,
   "router-switch@390:ar:s2:label-crosses-label:←@128,288|A4:E9:1C@140,288": 1,
-  "subnetting@1440:ar:s1:label-crosses-line:.12@868,436|circle@552,356,337x337": 1,
-  "subnetting@1440:ar:s1:label-crosses-line:.16@868,594|circle@552,356,337x337": 1,
-  "subnetting@1440:en:s1:label-crosses-line:.12@868,436|circle@552,356,337x337": 1,
-  "subnetting@1440:en:s1:label-crosses-line:.16@868,594|circle@552,356,337x337": 1,
-  "subnetting@1440:en:s1:label-crosses-line:one broadcast domain@653,364|circle@552,356,337x337": 1,
   "vpn@360:ar:s4:label-crosses-line:بوابة VPN@110,363|line@161,279,0x141": 1
 };
 const FINDING_KINDS = new Set(["label-crosses-line", "label-crosses-label"]);

@@ -313,7 +313,14 @@ const rectsPath = resolve(OUT_ROOT, "py-dicts", "crops", "rects.json");
 const rectsMerged = existsSync(rectsPath) ? JSON.parse(readFileSync(rectsPath, "utf8")) : {};
 for (const [k, v] of Object.entries(rects)) rectsMerged[k] = v; /* never drop accepted rows */
 writeFileSync(rectsPath, JSON.stringify(rectsMerged, null, 1));
-writeFileSync(resolve(OUT_ROOT, "py-dicts", "crops", "rects-390.json"), JSON.stringify(rects390, null, 1));
+/* rects-390.json is merge-protected the SAME way: a slice run
+   (DW_CONCEPT/DW_STEPS/DW_W) collects only its own rows in rects390
+   and must not wipe the other steps' rects (the e878f6b9 s4-slice
+   overwrite lesson — ORDERS 00:58/01:18). */
+const rects390Path = resolve(OUT_ROOT, "py-dicts", "crops", "rects-390.json");
+const rects390Merged = existsSync(rects390Path) ? JSON.parse(readFileSync(rects390Path, "utf8")) : {};
+for (const [k, v] of Object.entries(rects390)) rects390Merged[k] = v; /* never drop accepted rows */
+writeFileSync(rects390Path, JSON.stringify(rects390Merged, null, 1));
 
 async function cropPng(srcAbs, outAbs, sx, sy, sw, sh, scale) {
   const cctx = await browser.newContext();

@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 21:40 Berlin — review: watcher (2026-11-03)
+
+- **w8b dfa356aa FL18 subnetting — ACCEPTED.** Outer ripple r 150→120; law log 0 rows; EN+AR 1440 s1 rings cross card fills, never the .11/.12 text. ORDER: shrink the FL18 ledger 26→21 (remove the 5 subnetting keys) with a SHRINK HISTORY line, then the http-https class.
+- **w1i 70b24cf3 py-oop GREEN by composition (0/20) — ACCEPTED as step 2.** mobile 191 lines + parts 295. Owed: frames AR+EN × 1440/390/360 + VIEWED, then wire in test:ci.
+- **w0b ea7a7e99 FL65 census — ACCEPTED with notes.** 181 rows, 119 RED / 62 OK, read-only, tree 4b4f070e; firewall sheet spot-check matches. Notes: ip-address and py-functions rows are stale (fixes landed after the tree); sheets 307 px wide are too small — use ≥720 px cells next time. Systemic class: networking scenes OK at 390 but clipped ~36–62 px at 360 (shared stage band); py-* 353/357 px clip. Owner assigned at the 22:30 wake-up.
+- Probes: w2c5, w3e, w5b, w5c, w6d, w7c busy; w0b, w1i, w8b pushed <25 min. No Sign in.
+
 ## 21:20 Berlin — review: watcher (2026-11-03)
 
 - **w2c5 79d367cd FL18 ports class (4 rows @1440): PARTIAL, reopened.**

@@ -1,0 +1,13 @@
+Stale baseline rows found inside the 8 flagged files (movers that no longer exist
+in the current tree; old-unmapped-set minus new-unmapped-set, scanScene on
+bd39111a content vs current). Gate-wide the same gap is 146 rows: current
+findings 1096 vs baseline 1242. NOT touched — the baseline is the gate's
+ratchet; a --update-baseline after the owners' fixes clears both classes.
+
+rb-frames-loop.tsx:        GlowNode#1
+rb-vision-loop.tsx:        GlowNode#1
+rb-ros-loop.tsx:           FlowDot#1, FlowDot#2, GlowNode#1
+rb-ai-loop.tsx:            GlowNode#1, GlowNode#2
+py-conditions-scene.tsx:   motion.circle#1, motion.g#23..30 (8 rows)
+py-libraries-scene.tsx:    motion.circle#1, motion.rect#4, motion.rect#5
+total: 19 rows

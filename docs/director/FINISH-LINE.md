@@ -16,7 +16,7 @@ says it is done.
 ## 1. Accuracy of every animation
 - [ ] Every robotics concept (D4–D13) is rebuilt to DIRECTOR.md §5. Geometry, units (metres, degrees) and numbers are true, and the CI geometry laws pass.
 - [ ] No label crosses a line or another label, at 1440, 390 and 360 (`bbox ∩ polyline = ∅`).
-- [x] Every networking header and table shows real field values (D16). — law `net-truth` (R1 placeholder tokens / R2 trailing-«…» paths / R3 blank cells, 13 concepts) born red 5 sites → GREEN 0, allow-list 0, wired in test:ci; fixes firewall cbb4ed96+da659035, tls 3207b61f, mac-address a2f67d80; evidence docs/evidence/D/D16/ (w2, ORDERS 02:16).
+- [x] Every networking header and table shows real field values (D16). — law `net-truth` (R1 placeholder tokens / R2 trailing-«…» paths / R3 blank cells, 13 of 45 concepts) born red 5 sites → GREEN 0, allow-list 0, wired in test:ci; fixes firewall cbb4ed96+da659035, tls 3207b61f, mac-address a2f67d80; evidence docs/evidence/D/D16/ (w2, ORDERS 02:16).
 - [ ] Every Python concept shows the code line that is running and the variables table (D15).
 
 ## 2. Motion: loops and step changes
@@ -71,7 +71,7 @@ says it is done.
   176/176, 0 red (F6 4×3 + F6b 12×3 green per shard), EN labels = the
   exact catalog strings the dock renders, floors NOT relaxed for EN
   (docs/evidence/D/D18-fit/law-green-ar-en-ext-shard{0,1,2}.txt). 16-frame
-  PNG proof (4 concepts × AR/EN × 390/360) read frame-by-frame in
+  PNG proof (4 of 45 concepts × AR/EN × 390/360) read frame-by-frame in
   docs/evidence/D/FL52/w7c/VIEWED.md; tall in-frame scene compositions
   that scroll at full scale inside the bounded frame remain the
   scene-redraw debt (disclosed rows, scene owners'), never a shrink.
@@ -79,7 +79,7 @@ says it is done.
 
   Ticked by w0b (2026-11-01, Director IM 17:58 option 1): both wired laws re-run
   LIVE on tip d8c0cc96 (standalone build EBKTRsWcRBs9l4_iPgjtS) — d18-landscape
-  536/536 (AR 844×390 + 740×360, 44 concepts: no h-scroll, stepper+play reachable,
+  536/536 (AR 844×390 + 740×360, 44 of 45 concepts: no h-scroll, stepper+play reachable,
   stage unclipped, narration floor, one-finger stage pan + pan-y pin) and
   d18-finger-drag 372/372 (D1 stage pan 176 cells + pan-y neg ×176, D2 rb-ik ring,
   D3/D4 robotics-lab crosshair + φ slider, D5 python-lab scrubber — portrait

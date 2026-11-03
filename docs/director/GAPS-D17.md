@@ -126,7 +126,7 @@ Order = shortest path to a closed ratchet first (robotics 15/15 is two concepts 
 
 Notes for whoever takes the queue:
 
-- Items 1-2 and 7-12 have no live owner. Suggest the Director assigns 1-2 to a free chat and splits networking 5-15 (11 concepts) across at most two chats, since w5 holds 4.
+- Items 1-2 and 7-12 have no live owner. Suggest the Director assigns 1-2 to a free chat and splits networking 5-15 (11 of 45 concepts) across at most two chats, since w5 holds 4.
 - Networking and Python texts need real numbers from the scene modules (the recipe forbids invented ones); nat must show the PAT table values, per DIRECTOR §8.
 - Latin in AR prose for Python is mostly code (`range(5`, `KeyError`); the law's ALLOW is a frozen robotics vocabulary, so each Python/networking concept will add tokens in the same commit as its text (reviewable diff).
 - Quiz census (5 questions, 2 read-the-picture, a why per wrong option) is a separate §8 requirement and was not audited here.

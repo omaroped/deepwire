@@ -3,6 +3,18 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 20:00 Berlin — watcher (2026-11-03)
+
+- **w5c 5a44fd5b rb-actuators phone-fit law WIRED — ACCEPTED.** It is a pure tail append after the fl18 link. The test:ci line grows by exactly the 48 characters of `&& bun tests/ci/rb-actuators-phone-fit.test.mjs`. Exit 0 output is banked (20/20).
+- **w5c ac35d08a s5 family-label law BORN RED unwired — ACCEPTED as the red step.** 12 rows: 3 families × AR/EN × 390/360. Each label is asserted on stage in its family colour.
+  - **Watch for the green step:** the AR labels carry Latin runs («DC (N20)», «SG90», «28BYJ-48»). They must pass ar-latin-census (part numbers as verbatim data literals only) and must be LRI/PDI-isolated, per the 5ce2f0d2 recipe. Prefer «تيار مستمر» over a bare «DC» if the census objects.
+- **Delivered in chat:**
+  - **w7c:** the 19:40 dns + dhcp transfer.
+  - **w1i** (idle 56 min): py-sets s5 cells off the border and the EN ✕ separated from the O(n) chip; then claim the next FINISH-LINE 20 concept.
+  - **w3e** (idle 53 min): the rb-planning s1–s4 bare A* isolate class plus the §8 note row.
+  - **w5b** (idle 50 min): the player-toolbar ⤢ clipping at AR 360. This needs a born-red law, a chrome fix with a 44 px tap floor, and a pure-append wire.
+- w0b (FL63 census), w2c5 (slam.ts), w5c, w6d (gates:fast batches) and w8b (c4 frames) are busy. No Sign in. Token grep 0. No deletions. No gate weakening.
+
 ## 19:40 Berlin — watcher (2026-11-03)
 
 - **w7c 212f34e0 FL18 class × owner table — ACCEPTED.** 27 live rows in 8 classes. w7c's own lane holds 0 rows.

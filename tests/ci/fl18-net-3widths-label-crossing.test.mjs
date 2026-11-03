@@ -518,7 +518,12 @@ const FL18_NET3W_RED_BIRTH = {  /* FROZEN from the birth census docs/evidence/FL
      policy: keys may ONLY shrink — fixes retire keys by class, one class
      per commit with the shrink history noted here; probe-error env noise
      is never frozen; WIRED into test:ci as a strict tail append per the
-     Director's 18:20 order while the catalog is still RED). */
+     Director's 18:20 order while the catalog is still RED).
+     SHRINK HISTORY: 30 → 26 (w2c5, ports class — the 4 ports@1440:s1
+     rows retired: the device label moved off the delivery-fan into the
+     clear pocket right of the pc, ports-scene.tsx; law 0 rows @1440 ar+en,
+     born-red log law-red-ar-en-1440.txt + green law-green-ar-en-1440.txt
+     in docs/evidence/D/FL18-NET3W/w2c5/ports/). */
   "dhcp@1440:ar:s2:label-crosses-line:التهيئة الآلية للعناوين DHCP@594,232|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,272,493x237": 1,
@@ -535,10 +540,6 @@ const FL18_NET3W_RED_BIRTH = {  /* FROZEN from the birth census docs/evidence/FL
   "http-https@1440:en:s3:label-crosses-line:articles/7@541,614|path@554,630,0x20": 1,
   "osi@1440:ar:s1:label-crosses-line:وظيفة واحدة لكل طابق@657,758|line@720,774,0x13": 1,
   "osi@1440:en:s1:label-crosses-line:one function per floor@650,758|line@720,774,0x13": 1,
-  "ports@1440:ar:s1:label-crosses-line:جهازكم@780,504|path@720,532,90x90": 1,
-  "ports@1440:en:s1:label-crosses-line:your device@753,504|path@439,532,415x90": 1,
-  "ports@1440:en:s1:label-crosses-line:your device@753,504|path@720,532,90x90": 1,
-  "ports@1440:en:s1:label-crosses-line:your device@753,504|path@764,532,239x90": 1,
   "router-switch@360:ar:s2:label-crosses-label:←@119,264|3C:5A:B4@129,264": 1,
   "router-switch@360:ar:s2:label-crosses-label:←@119,280|A4:E9:1C@130,280": 1,
   "router-switch@390:ar:s2:label-crosses-label:←@128,271|3C:5A:B4@139,271": 1,

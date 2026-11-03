@@ -174,3 +174,56 @@ the chip) is healed in the committed frames. No code change, no re-shoot needed 
 entry re-attests the 2b507c92 s5 @390 (+360) pixels under the 18:30 order. The s5 @360
 frames were opened and read the same way in the 2b507c92 round (arrow band clear, «list»
 whole, same composition at the narrower card).
+
+## 20:00 order — s5 RE-SHOT on the air-fix tree, every frame opened literal (2026-11-03)
+
+The 18:45 review was right and the section above OVERSTATED: the committed s5 @390/@360
+rest frames did carry two real defects — (1) the five list cells sat ON the list box's
+bottom border with the outer cell's left edge ON the side border, and (2) in EN the ✕
+ring's right edge sat under the left end of the measured «O(n) — scans every element»
+chip. Both are pinned by the born-RED 8a0a4a99 law (cell 0 air left 0u on all 4 rows; EN
+ring∩chip −6.4u @390 / −5.4u @360), fixed by layout in 8ad19d74 (cell row 454→450 +
+centers 46..326→54..334; ✕-row chip 150→172), law GREEN 4/4. The 12-frame s5 set below
+was re-shot on that tree; every PNG opened and read literally, per frame:
+
+- py-sets-s5-en-390-rest-after.png — the five cells (12 9 3 7 5, 5 green-rimmed found)
+  now sit with VISIBLE air inside the red list box: clear gap left of the 12 cell and
+  under the cell row before the box's bottom border; the ✕ ring and the «O(n) — scans
+  every element» chip are fully separated (chip's left end clear of the ring). «list» tag
+  whole, «5 in my_list» chip whole, ‹ › in their own band touching nothing; the bar rests
+  on the in_list line, vars in_set True / in_list True, ✓ «in → O(1)» + «one direct
+  jump», «the race result: the hash table» centered below.
+- py-sets-s5-ar-390-rest-after.png — mirrored: cells inside the box with air (12 clear of
+  the left border, air under the row), ✕ ring clear of «O(n) — يفحص كل عنصر», «list»
+  whole, chip whole, ‹ › clear, bar on in_list, المتغيرات in_set/in_list True, ✓ «O(1) ←
+  in» + «قفزة واحدة مباشرة», «نتيجة السباق: جدول التجزئة».
+- py-sets-s5-en-360-rest-after.png — same healed composition at the narrower card: cells
+  with air on all sides, ✕/chip separated, rest state matches the oracle (bar on in_list,
+  True/True, 5 green-rimmed, both verdict rows + result line inside the viewport).
+- py-sets-s5-ar-360-rest-after.png — mirrored 360: same air, ✕/chip clear, rest state
+  matches; nothing clipped at the 360 edges.
+- py-sets-s5-en-390-entry-after.png — ENTRY wall-clock state (disclosed): bar on in_set,
+  vars table title-only, the set dot between «5 in my_set» and the hash gate, the 5 slot
+  dimmed, the scanner dot parked at the dashed line's start riding by the 12 cell's left
+  edge (the one-shot artifact — at entry the sweep has not started), no verdict rows.
+  Cells already inside the box with air.
+- py-sets-s5-ar-390-entry-after.png — mirrored entry: same disclosed scanner-dot-at-12
+  state, bar on in_set, vars title-only, cells with air.
+- py-sets-s5-en-360-entry-after.png / py-sets-s5-ar-360-entry-after.png — the same entry
+  state at 360, cells with air, nothing clipped.
+- py-sets-s5-en-1440-rest-after.png — the desktop composition (untouched by the phone
+  fix): set track + hash gate + 5 slot + True, ✓ «in → O(1)» left of the ring + «one
+  direct jump», list track 12 9 3 7 5 (5 green) under the dashed scanner line, «O(n) —
+  scans every element» chip and ✕ ring clear of each other, code panel bar on line 2
+  in_list = 5 in my_list, variables in_set True / in_list True, DWG PY-09 · SETS.
+- py-sets-s5-ar-1440-rest-after.png — mirrored desktop: same truth in Arabic, المتغيرات
+  table, bar on line 2.
+- py-sets-s5-en-1440-entry-after.png / py-sets-s5-ar-1440-entry-after.png — desktop
+  entry: bar on line 1 in_set, variables title-only, both dots at their starts, cells
+  neutral (no rims), verdicts not yet shown.
+
+Remaining disclosed artifacts (NOT defects): the entry frames' scanner dot parked by the
+12 cell and the set dot pre-teleport — the one-shot wall-clock state while the transport
+is paused, same as every entry column since bd72ef1c; the REST frames are the acceptance
+target and they match the oracle exactly. MD5SUMS refreshed (after 60 rows, crops 82 rows
+incl. rects.json/rects-390.json), md5sum -c clean both.

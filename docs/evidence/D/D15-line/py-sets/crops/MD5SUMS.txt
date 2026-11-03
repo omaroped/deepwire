@@ -78,5 +78,5 @@ d6d84a07b77ff742d8008c30e0882a69  crops/py-sets-s5-en-390-entry-after-code-4x.pn
 164a22d0e0cce3ffa98026cee6320eae  crops/py-sets-s5-en-390-entry-after-vars-4x.png
 9e8266b54b2c478c84fdb8aac519accc  crops/py-sets-s5-en-390-rest-after-code-4x.png
 0754bd3b7bc6e243302d6d7fbc11fa98  crops/py-sets-s5-en-390-rest-after-vars-4x.png
-12546950f9100d54492bcbe7e8c4dc36  crops/rects-390.json
 d357f903c39e6e0551f28f10e24ef0bb  crops/rects.json
+12546950f9100d54492bcbe7e8c4dc36  crops/rects-390.json

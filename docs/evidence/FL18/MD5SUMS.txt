@@ -25,3 +25,11 @@ b40084eb16be9fc16c62b90eac5415a7  w7c/dns-green/law-red-net3w-ar.en-1440.txt
 d216a24d63ad81b17d741103c8abe2b0  w7c/dns-green/law-red-net3w-ar.en-390.360.txt
 7c8a881c0259b9ec8ca85ee59c70490b  w7c/dns-green/fl18-net3w-census-ar.en-1440.json
 dae35ab83251a86735c69444a31959e5  w7c/dns-green/fl18-net3w-census-ar.en-390.360.json
+71001d0560981afec4a8e2f7dbf6136e  w7c/dhcp-s2-red/law-red-net3w-ar.en-1440.txt
+3933ec82b4bd41c724e5bc550506d8ce  w7c/dhcp-s2-red/fl18-net3w-census-ar.en-1440.json
+c71bb5696ee61563d0b4fe4b5fe94d26  w7c/dhcp-s2-red/fl18net3w-dhcp-s2-ar-1440.png
+24a51e6cf3c3c42666241c0a8bfc2bfe  w7c/dhcp-s2-red/fl18net3w-dhcp-s2-en-1440.png
+1bf0f854c337974f6e60ed9997052a6b  w7c/dhcp-s2-green/law-red-net3w-ar.en-1440.txt
+7c8a881c0259b9ec8ca85ee59c70490b  w7c/dhcp-s2-green/fl18-net3w-census-ar.en-1440.json
+594dacc8cac69641e234db3956a6bc27  frames-w7c-dns-dhcp/fl18net3w-dhcp-s2-ar-1440.png
+85227aaf145e39d24b52a9912f1ec493  frames-w7c-dns-dhcp/fl18net3w-dhcp-s2-en-1440.png

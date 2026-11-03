@@ -151,16 +151,27 @@ function StepDiscover({ labels }: { labels: DhcpLabels }) {
 
       {/* broadcast cone to the whole network */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35, duration: 0.45 }}>
-        {[100, 170, 240].map((r, i) => (
+        {/* FL18 (w7c, ORDERS 19:40 arbitration): the two long upper rays
+            (r=170/240) climbed into the title + discoverHint band and
+            crossed them at 1440 (6 frozen dhcp s2 rows,
+            evidence/FL18/w7c/dhcp-s2-red). Their tips stop at y=121 u —
+            15 u below the hint's tight box — the same break/clear idiom
+            as this file's s5 T1 tick and the desktop dns caption lift.
+            The r=100 ray, the lower fan and the dashed axis are
+            untouched; the rays pass behind the DISCOVER chip as before. */}
+        {[100, 170, 240].map((r, i) => {
+          const tipY = r === 100 ? 180 - r * 0.62 : 121;
+          return (
           <path
             key={r}
-            d={`M 250 180 L ${760 - r * 0.42} ${180 - r * 0.62} M 250 180 L ${760 - r * 0.42} ${180 + r * 0.62}`}
+            d={`M 250 180 L ${760 - r * 0.42} ${tipY} M 250 180 L ${760 - r * 0.42} ${180 + r * 0.62}`}
             stroke={CYAN}
             strokeWidth={1.6}
             opacity={0.5 - i * 0.13}
             strokeLinecap="round"
           />
-        ))}
+          );
+        })}
         <path d="M 250 180 L 690 180" stroke={CYAN} strokeWidth={2.4} strokeDasharray="7 6" />
         <path d="M 680 172 L 694 180 L 680 188" fill="none" stroke={CYAN} strokeWidth={2.4} strokeLinecap="round" />
         <Chip x={470} y={140} label="DISCOVER" color={CYAN} fontSize={15} h={32} glow />

@@ -51,3 +51,35 @@ browser relaunched" + the SIGKILL recovery line — the w5b verify-take
 class (their ar AND en slices each disclosed one). The skipped page is
 ar@360 s2 — exactly the page the shooter's 4 s fonts-bounded frame above
 photographs; the EN rows this class freezes were probed in full.
+
+## dhcp s2 class — 6 rows (label-crosses-line, ar+en @1440: title + discoverHint vs the r=170/r=240 upper cone rays) — FIXED, GREEN
+
+Fix: dhcp-scene.tsx only — the two long upper rays' tips clamp to y=121 u
+(15 u below the discoverHint tight box; the r=100 ray, the lower fan and
+the dashed axis untouched; the rays pass behind the DISCOVER chip exactly
+as before). Born-red take: w7c/dhcp-s2-red/ (CONCEPTS=dhcp 1440 step 2,
+selftest 4/4, 6 finding rows byte-stable vs the frozen keys). Green take:
+w7c/dhcp-s2-green/ (same scope, 0 finding rows, ratchet both lines PASS,
+exit 0). The dhcp-scene law (tests/ci/dhcp-scene.test.mjs) exit 0 — the
+400-line budget holds (356 -> 366); scene-overlap's 13 failures are w6d's
+punch-list rows (dhcp×2 MStepOffer + mac×3 + vpn×1 mobile, + 8 selftest),
+byte-unchanged by this desktop-only edit.
+
+BEFORE (opened, the crossings visible):
+- w7c/dhcp-s2-red/fl18net3w-dhcp-s2-ar-1440.png — the DISCOVER step: the
+  two long upper rays climb from the phone through the hint «كيف يسأل من
+  لا عنوان له؟ يبثّ إلى الجميع — والمصدر أصفار» (two crossings right of
+  centre) and the longer one grazes the title «التهيئة الآلية للعناوين
+  DHCP» at its left — the three ar rows.
+- w7c/dhcp-s2-red/fl18net3w-dhcp-s2-en-1440.png — same composition:
+  two rays cross "how can the address-less ask? Broadcast to everyone —
+  source all zeros" and one grazes "Dynamic Host Configuration (DHCP)" —
+  the three en rows.
+
+AFTER (opened, both):
+- frames-w7c-dns-dhcp/fl18net3w-dhcp-s2-ar-1440.png — the upper rays stop
+  just under the hint band; title and hint have clear air; the cone still
+  reads (upper sweep + lower fan + dashed axis); DISCOVER chip rides the
+  rays unchanged.
+- frames-w7c-dns-dhcp/fl18net3w-dhcp-s2-en-1440.png — same: the rays tip
+  into the space beside the chip; no glyph under any stroke.

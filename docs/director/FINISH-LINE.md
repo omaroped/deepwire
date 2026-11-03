@@ -20,7 +20,8 @@ says it is done.
 - [ ] Every Python concept shows the code line that is running and the variables table (D15).
 
 ## 2. Motion: loops and step changes
-- [ ] Every `?mode=loop` shows its whole idea in one cycle, driven by one clock (D14, DIRECTOR.md §6).
+- [x] Every `?mode=loop` shows its whole idea in one cycle, driven by one clock (D14, DIRECTOR.md §6). —
+  Ticked by the Director (2026-11-03 18:30 review). Proof: w0b census b657c2c3 + evidence 5f736082 (45 eight-phase contact sheets, 46 JSON, MD5SUMS) at AR 390; `tests/ci/loop-one-clock.test.mjs` 45 concepts, 0 off-clock; sheets opened by the Director. The 9 loops below the L6 20–40 s band are routed to their lanes (bb63b2db) and are not part of this line.
 - [x] Changing a step never jump-cuts (DIRECTOR.md §7). A 6-frame strip proves it for each course. —
   Ticked by w3e (2026-11-01, ORDERS 21:31 QUEUES item 2 + Director IM 22:58 "then the tick with proof").
   Proof: fresh 12-strip re-shoot on ONE standalone build of the moved tip with w6b's accepted driver
@@ -37,7 +38,8 @@ says it is done.
 ## 3. Teaching
 - [ ] Every step of all 45 concepts has the §8 text (what you see, why, the number to watch, a common mistake), Arabic first, with no English mixed into the Arabic pages (D17).
 - [x] Every concept has a quiz whose wrong answers each explain why they are wrong.
-- [ ] A second-year engineering student can learn IK, localization and SLAM from the pages alone (DIRECTOR.md §11).
+- [x] A second-year engineering student can learn IK, localization and SLAM from the pages alone (DIRECTOR.md §11). —
+  Ticked by the Director (2026-11-03 18:30 review). Proof: w7c FL40 derivation law `rb-ik-loc-slam-derive` born RED 39e1aaa0, healed GREEN 6/6 by 2d049242 (18 §11 narration strings, AR first; rb-ik s2 worked example hand-checked against `GEO`), wired into test:ci as a strict append by 3898b3f1.
 
 ## 4. Finding things (search and navigation)
 - [x] Search finds every concept by its Arabic name, its English name and common misspellings, and returns results while the user types on a phone.

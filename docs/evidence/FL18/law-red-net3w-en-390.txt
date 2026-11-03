@@ -1,0 +1,43 @@
+FL18 net-3widths law-red — FINISH-LINE line 18, NETWORKING @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: course=networking langs=en viewports=390x844
+probe: VERBATIM extraction of tests/ci/fl18-desktop-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-03T15:18:48.396Z — selftest 4/4 PASS; hungSkips=24 fontsCapped=0 shots=6 (/tmp/dw-fl18net3w-shots-N1sVkc)
+rows: 30 total · 1 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
+
+RED networking/dns@390:en:s2:label-crosses-line:Recursive query@253,290|path@251,279,68x13
+    «Recursive query» (253,290) crossed by a path sw=2.6 near (252,291)
+RED networking/nat@390:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/nat@390:en:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/nat@390:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/nat@390:en:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/nat@390:en:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV networking/tcp-udp s2 en@390 [probe-error] Error: waitForTimeout: Page crashed
+ENV networking/tcp-udp s3 en@390 [probe-error] goto failed
+ENV networking/tcp-udp s4 en@390 [probe-error] goto failed
+ENV networking/tcp-udp s5 en@390 [probe-error] goto failed
+ENV networking/http-https s1 en@390 [probe-error] goto failed
+ENV networking/http-https s2 en@390 [probe-error] goto failed
+ENV networking/http-https s3 en@390 [probe-error] goto failed
+ENV networking/http-https s4 en@390 [probe-error] goto failed
+ENV networking/http-https s5 en@390 [probe-error] goto failed
+ENV networking/tls s1 en@390 [probe-error] goto failed
+ENV networking/tls s2 en@390 [probe-error] goto failed
+ENV networking/tls s3 en@390 [probe-error] goto failed
+ENV networking/tls s4 en@390 [probe-error] goto failed
+ENV networking/tls s5 en@390 [probe-error] goto failed
+ENV networking/firewall s1 en@390 [probe-error] goto failed
+ENV networking/firewall s2 en@390 [probe-error] goto failed
+ENV networking/firewall s3 en@390 [probe-error] goto failed
+ENV networking/firewall s4 en@390 [probe-error] goto failed
+ENV networking/firewall s5 en@390 [probe-error] goto failed
+ENV networking/vpn s1 en@390 [probe-error] goto failed
+ENV networking/vpn s2 en@390 [probe-error] goto failed
+ENV networking/vpn s3 en@390 [probe-error] goto failed
+ENV networking/vpn s4 en@390 [probe-error] goto failed
+ENV networking/vpn s5 en@390 [probe-error] goto failed

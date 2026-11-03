@@ -144,3 +144,33 @@ extractor verified: 0 red rows, exit 0 (law-green.txt).
   oracle is unchanged.
 - The 390 frames ride the page's fullscreen focus toggle (aria-pressed asserted) — the
   unfocused stage card clips the composition at ~296 u (the accepted py-dicts protocol).
+
+## 18:30 order — s5 @390 re-opened and re-read literal (the "s5 first" answer)
+
+Director 18:30 re-listed py-sets s5 @390 as the first item. The 2b507c92 arrow-band fix is
+already in the committed pixels; all four s5 @390 frames were re-opened on 2026-11-03 and
+read literally again, per frame:
+
+- py-sets-s5-en-390-rest-after.png — the ‹ › circles sit in their own clear band BETWEEN
+  the set track (bottom edge ~423 img px) and the list track (top ~480 img px), touching
+  neither; the red list track's «list» tag at its top-left reads WHOLE (bold red, no
+  occlusion); the «5 in my_list» chip below it is whole; cells 12 9 3 7 5 with the 5 cell
+  green-rimmed (found); verdict rows ✓ «in → O(1)» + «one direct jump» and ✕ «O(n) — scans
+  every element»; «the race result: the hash table» at the bottom; vars in_set True /
+  in_list True; the bar rests on the in_list line.
+- py-sets-s5-ar-390-rest-after.png — mirrored RTL truth: «list» bold red whole at the
+  track's top-left, «5 in my_list» chip whole, the ‹ › circles clear in their band
+  touching nothing, cells 12 9 3 7 5 mirrored with 5 green-rimmed, verdicts ✓ «in → O(1)
+  واحد مباشر» / ✕ «O(n) — يفحص كل عنصر», «نتيجة السباق: جدول التجزئة» centered.
+- py-sets-s5-en-390-entry-after.png — the entry wall-clock state as disclosed: the
+  scanner dot sits at the start of the dashed line on the 12 cell, no verdicts yet, the
+  dot rides between «5 in my_set» and the hash gate, the 5 slot dimmed; ‹ › still clear,
+  «list» still whole.
+- py-sets-s5-ar-390-entry-after.png — same mirrored: scanner dot at 12, no verdicts,
+  hash gate dot pre-teleport, ‹ › clear, «list» whole, chip whole.
+
+Nothing hides anything: the 16:27 rejection (the ‹ arrow covering the «list» tag / grazing
+the chip) is healed in the committed frames. No code change, no re-shoot needed — this
+entry re-attests the 2b507c92 s5 @390 (+360) pixels under the 18:30 order. The s5 @360
+frames were opened and read the same way in the 2b507c92 round (arrow band clear, «list»
+whole, same composition at the narrower card).

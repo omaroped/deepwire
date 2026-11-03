@@ -217,3 +217,32 @@ the fixed tree and opened literally:
 
 after/MD5SUMS.txt regenerated over all 60 frames (md5sum -c clean), crops/MD5SUMS.txt 66 rows
 (64 crops + 2 rects, clean).
+
+## 18:30 order — s3/s4 re-shot @360 (literal, per frame)
+
+The 360 render is the fixed 390 composition at the narrower card (16 u ≈ 13.7 px ≥ the
+12 px floor). Every frame opened literally on the fixed tree (a2597690 + the x=306 label fix):
+
+- s3 EN rest: the dock box holds «"أهلًا سارة"» whole, green, centered inside (was EMPTY with
+  the label on its edge); the ✓ fully inside the stage above the box's right end (was clipped
+  at the edge — the 18:30 360-EN red); «the call» clear of the vars table; "the result" whole
+  right of the machine; vars `result | 'أهلًا سارة'` fresh; bar on `return greeting`, print
+  dimmed.
+- s3 AR rest: «النداء» clear, the box holds «"أهلًا سارة"», ✓ inside, «النتيجة» whole, machine
+  clear.
+- s4 EN rest: «count = 2» inside the violet box (no border straddle), «cups = 3» chip inside
+  the amber gap rect with the ✓ beside covering nothing, no doubled outline, «count = 2 ✕»
+  inside the global dashed row (✕ never on the border), «total = 5» dimmed inside the box
+  clear of its border, «a gap with no argument» in its own band touching nothing; vars
+  count 2 / cups 3 / total 5.
+- s4 AR rest: «فجوة بلا وسيط» in its own band, «count = 2» inside the violet box, «cups = 3» +
+  ✓ beside, «count = 2 ✕» inside the global row, «total = 5» dimmed inside — borders behind
+  nothing.
+- s3 EN/AR entry: the dock empty BY DESIGN pre-flight, vars title-only, labels clear.
+- s4 EN/AR entry: the standing wall-clock disclosure (the scope clocks run while paused — the
+  chip already landed); every drawn row inside its own rect, nothing occluded.
+- 2 crops opened at 4× (s3-ar vars, s4-en vars): 'أهلًا سارة' whole with its fresh bar;
+  count 2 / cups 3 / total 5 with the fresh bar on total — crisp at 360.
+
+after/MD5SUMS.txt 60 rows, crops/MD5SUMS.txt 66 rows (64 crops + 2 rects), md5sum -c clean
+both. The py-functions AFTER evidence set now matches the oracle across 1440/390/360.

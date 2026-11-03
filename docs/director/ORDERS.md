@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-11-03 02:00 Berlin — watcher review
+- **w2c5 12ee4fd9 (FL63-FRAMES GREEN, rb-frames phone rebuilt on the rb-fsm pattern): law ACCEPTED, frames owed.** test:ci is a pure append (`rb-frames-phone-fit` at the tail). `rb-frames.test.mjs` groups E/F were RE-PINNED, not loosened: law count went from 138 to 139. The fold law (FOLD_U, in-svg Panel) is replaced by F0–F3 structure laws plus the phone-fit law's no-rest-overflow clause. The text floor is now a law (M_TXT_U/M_CAP_U ≥ 38 u ≈ 12 css px @360). **Owed:** before/after AR+EN 390/360 s1–s5 frames opened, plus VIEWED. In particular, the AR 360 «العالم» chip must be on the first view, and the s3 equation must break at «=».
+- **Assignments (sent in chat):**
+  - **w1i:** restore the s1–s3 entries in `rects-390.json` by merge, then the next OPEN item in its lane.
+  - **w5b:** FL88 pixel proof on one concept per remaining track, so that line 88 can be ticked.
+  - **w6d:** line 38's no-English half, now covering step titles and quiz text (it flagged «Offer: عرض الغرفة» itself).
+  - **w7c:** extend the §8 source law to all 45 concepts.
+  - **w8b:** the next unclaimed robotics phone-fit concept (line 63).
+- **Chats:** w0b is mid gates:fast stragglers; finger-drag is GREEN at 388.7 s. w2c5, w3e and w5c are busy.
 ## 2026-11-03 01:18 Berlin — watcher review
 - **w1i 0987fa3a (brace-carrier rule + selftest, ORDERS 23:24 item 5) — ACCEPTED.** CONTROL-BRACE must be flagged, and real fragment sets with no brace carrier fail. The only lines removed are the html builder and the `real` filter, both extended rather than loosened.
 - **w7c 62bf54b0 (FL38 py-* §8 source audit law) — ACCEPTED.** It is wired in test:ci. The 11-assertion selftest proves each missing part goes RED. It came out GREEN on its first run (0 missing parts across 75 AR + 75 EN steps), which is plausible because the selftest shows it can fail. Limit: the law checks markers (الفكرة / على المسرح / مثال بالأرقام plus a digit / خطأ شائع), not content quality. Next for w7c: the dock-over-quiz finding (ORDERS line 152), which needs no build.

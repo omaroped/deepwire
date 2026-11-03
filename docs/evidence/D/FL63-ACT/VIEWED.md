@@ -79,3 +79,44 @@ Shooter `shoot-act-s5-labels.mjs` (exits 1 unless exactly 4 frames), checksums
 `after/s5-labels-MD5SUMS.txt` (4 lines, md5-verified OK), accepted 20-line MD5SUMS.txt
 byte-untouched. The law is NOT wired yet (package.json untouched — pure-append wire only
 once ordered, the lane's own precedent).
+
+# ADDENDUM 2 — the 21:00 wire order + the 20:20 leader nit (supersedes the 19:40 addendum's close)
+
+The 19:40 addendum's last line ("the law is NOT wired yet") is retired here. The 20:20
+nit ("end the drive-wheels leader ON the wheel, not on the ground dots") is fixed in the
+same commit: the DC leader tip moved (471, 442) → (499, 438) — ON the rear wheel disc
+(wheel centre (499, 430), r 21.7 u; the tip rides 8 u below the centre, well inside the
+disc), clear of the ground line (y 430) and its tick band (y 425..431); the leader's last
+dashes land ON the wheel in every frame below. The scene comment's own truth updated with
+the tip coords. The label itself never moved (705, 500) — only the leader endpoint.
+
+THE WIRE (Director 21:00): ` && bun tests/ci/rb-actuators-s5-labels.test.mjs` appended as
+a STRICT TAIL APPEND to test:ci after the then-last link ip-address-sum-fit.test.mjs
+(numstat 1/1, JSON valid, 191 links, nothing else in the manifest touched). The law
+re-run ON THE WIRED TREE against a fresh standalone build of it (BUILD_ID
+JwrqZgUY_ugsMXPX8Jl4R, server restarted on 4311): banked `law-wired.txt` — 12/12 ✓,
+0 red, exit 0. HONESTY NOTE: the first pass of this evidence rode a build started with
+SW_KILL=1 (the build's sw-kill step stubbed the committed public/sw.js in the standalone
+copy — a tree-vs-HEAD deviation this lane does not accept) and on the pre-rebase parent;
+the standalone was rebuilt clean (no SW_KILL) on the rebased line and the law + shooter
+re-run on it — THREE clean builds across the push-race rebases (parents ed231bcd /
+ea7a7e99 / 5d87cf8e at bank time): every rebuild returns law exit 0 and the SAME four
+frame md5s (deterministic render); the later rebase commits touched only foreign lanes
+(w8b's http-https scene) — the rb-actuators src, the wire line and the law bytes never
+moved, so the banked pixels are this tree's pixels: the law exit 0 again and the 4 frame md5s are
+BYTE-IDENTICAL to the opened frames above (889e7204…/2e99bbf7…/1f26cdaf…/9d43cceb…) —
+the banked pixels are the committed tree's pixels.
+
+## after/ s5-labels RE-SHOT (the same 4 filenames, replaced in place, each opened before writing)
+
+- `after/rbact-s5-ar-390-labels.png` — opened. md5 889e720452da899cb1c4d689db41d9ef. The three families ON stage, band metrics svg 190.1 css / clip 0 / svgOver −48.9; the cyan «عجلات القيادة — DC (N20)» leader now climbs up-left from the label and its final dashes land ON the rightmost wheel disc — the tip reads as touching the wheel itself, the ground tick dots to the leader's right untouched.
+- `after/rbact-s5-en-390-labels.png` — opened. md5 2e99bbf73a163d60f3427cd87da59f59. Same in EN ("drive wheels — DC (N20)"): dashed leader terminates ON the wheel, clear of the ticks; amber camera-joint and green mast-axis leaders unchanged.
+- `after/rbact-s5-ar-360-labels.png` — opened. md5 1f26cdafc71c2352f302ed834fed7876. At 360 (svg 173.3 css / clip 0 / svgOver −9.8) the tip crop shows the leader's last dashes ON the wheel's lower-right disc; ticks clear.
+- `after/rbact-s5-en-360-labels.png` — opened. md5 9d43cceb899247435fcb4435a82016e8. Same at EN 360 — tip ON the wheel, the closing «(N20)» still holding its clear air at the card's inner edge.
+
+`after/s5-labels-MD5SUMS.txt` refreshed in place (4 lines, md5-verified OK via the
+hash+name columns); the accepted 20-line MD5SUMS.txt byte-untouched. The shooter, law
+strings/fills and every other label position are byte-identical to the accepted 2b4a7bac
+state — the only pixel deltas are the DC leader's endpoint. The VIEWED typo fix
+(«الثنائبان»→«الثابتان») already rides the pushed 2b4a7bac; this push carries the wire +
+leader fix + this addendum.

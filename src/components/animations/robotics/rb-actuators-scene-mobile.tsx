@@ -280,8 +280,10 @@ export function MStepChoose({ labels: L, stepT }: { labels: RbActuatorsLabels; s
      follow-up: ON the stage as three MCutLabelM part labels (the same
      idiom the s2/s3/s4 cutaways use — 40 u corpus strings, leader into
      the free bands: servo → the camera wedge over the empty deck-left
-     sky, stepper → the mast axis past the puck's lower edge, DC → the
-     axle line under the ground, clear of the tick band) so the
+     sky, stepper → the mast axis past the puck's lower edge, DC →
+     ON the rear wheel disc (the 20:20 nit: the tip rides the wheel
+     itself at (499, 438), 8 u below the wheel centre and clear of
+     the ground line and its tick band) so the
      caption's claim («mixes all three») is visible on the robot
      itself, and IN the panel as the wrapped pills (same strings, same
      colours) */
@@ -302,7 +304,7 @@ export function MStepChoose({ labels: L, stepT }: { labels: RbActuatorsLabels; s
         {/* the three actuator families, on the robot (the s5-labels law's subject) */}
         <MCutLabelM x={280} y={112} color={AMBER} label={L.jobServo} tx={352} ty={350} />
         <MCutLabelM x={655} y={190} color={GREEN} label={L.jobStepper} tx={462} ty={300} />
-        <MCutLabelM x={705} y={500} color={CYAN} label={L.jobDc} tx={471} ty={442} />
+        <MCutLabelM x={705} y={500} color={CYAN} label={L.jobDc} tx={499} ty={438} />
       </MStage>
       <MPanel>
         <MCapHead title={L.title} />

@@ -1,0 +1,14 @@
+✓ s5-labels ar @390: «عجلات القيادة — DC (N20)» on stage in net-cyan
+✓ s5-labels ar @390: «مفصل الكاميرا — سيرفو (SG90)» on stage in net-amber
+✓ s5-labels ar @390: «محور الصاري — ستيبر (28BYJ-48)» on stage in net-green
+✓ s5-labels en @390: «drive wheels — DC (N20)» on stage in net-cyan
+✓ s5-labels en @390: «camera joint — servo (SG90)» on stage in net-amber
+✓ s5-labels en @390: «mast axis — stepper (28BYJ-48)» on stage in net-green
+✓ s5-labels ar @360: «عجلات القيادة — DC (N20)» on stage in net-cyan
+✓ s5-labels ar @360: «مفصل الكاميرا — سيرفو (SG90)» on stage in net-amber
+✓ s5-labels ar @360: «محور الصاري — ستيبر (28BYJ-48)» on stage in net-green
+✓ s5-labels en @360: «drive wheels — DC (N20)» on stage in net-cyan
+✓ s5-labels en @360: «camera joint — servo (SG90)» on stage in net-amber
+✓ s5-labels en @360: «mast axis — stepper (28BYJ-48)» on stage in net-green
+
+rb-actuators-s5-labels: 0 red row(s) — 4 expected

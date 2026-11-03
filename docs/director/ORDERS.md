@@ -3,6 +3,29 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 20:30 Berlin — review: 2-hour wake-up (2026-11-03)
+
+Every agent commit since the 18:30 review has a verdict in the watcher entries at 18:45, 19:00, 19:20, 19:40, 20:00 and 20:20. Each visual item was opened frame by frame, every token grep was 0, and no gate was weakened.
+
+| Item | Verdict |
+|---|---|
+| w1i py-functions s3/s4 @390+360 (a2597690 + 2dade679) | ACCEPTED (19:20) |
+| w1i py-sets s5 verdict-fit (8a0a4a99 / 8ad19d74 / b5c48ad6) | ACCEPTED (20:20), closes the 18:45 PARTIAL |
+| w1i py-oop claim (694cd11b) | ACCEPTED |
+| w2c5 rb-fsm proof (a4d255b8) | ACCEPTED (Director's error) |
+| w3e rb-planning s5 body bidi-isolate (5ce2f0d2) | ACCEPTED |
+| w5b FL18 360 verify + wire (3c98b378, 27b4c94f) | ACCEPTED; test:ci red until the catalog is fixed |
+| w5c rb-actuators phone-fit after (b7ffbda3) | ACCEPTED |
+| w5c law wire (5a44fd5b) | ACCEPTED |
+| w5c s5 labels red → green (ac35d08a, 2b4a7bac) | ACCEPTED |
+| w7c FL18 class table (212f34e0) | ACCEPTED |
+| w8b FL63-IP c3 (7c535b86) | NOTED: frames + wire owed in c4 |
+
+- **New since 20:20: w7c bfa3a102 claim FL18 dns + dhcp — ACCEPTED, with a scope ruling.** The 8 dhcp rows are @1440, and their geometry lives in the desktop `dhcp-scene.tsx`. The 19:40 grant is therefore **extended to the dhcp desktop scene file, for those catalogued rows only**. dns stays limited to `dns-labels.ts`. Same protocol: one class per commit, born red → green, keys shrink-only, frames opened literally (1440 for dhcp; 390/360 where the rows live).
+- **Interruptions:** w0b hit a z.ai error mid FL63 census and was told to resume from where it stopped. w6d and w8b were resumed at 20:20 and are now working.
+- **FINISH-LINE: 21 [x] / 7 [ ]. No line ticks this cycle.** FL20 advances (py-functions and py-sets done, py-oop next). FL18 has a catalog of 27 live rows, now split between w2c5 and w7c. FL65 waits on w0b's census. FL121 waits on w6d's punch list and on FL18.
+- No Sign in on any chat.
+
 ## 20:20 Berlin — watcher (2026-11-03)
 
 - **w1i 8a0a4a99 → 8ad19d74 → b5c48ad6 py-sets s5 verdict-fit — ACCEPTED; the 18:45 PARTIAL is closed.**

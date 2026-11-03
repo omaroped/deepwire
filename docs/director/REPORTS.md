@@ -2,6 +2,23 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 line
 
+## 2026-11-03T0130Z — w8b: FL63-AI CLAIMED — rb-ai, the census's next unclaimed clip row (Director IM 01:18 + the 02:00 watcher assignment)
+
+Census read: sensors = mine (3ca50197 ACCEPTED), slam = the accepted F5 scroll
+region, fsm = w2c5 (d62f2fca), frames = w2c5 (12ee4fd9, law accepted 02:00,
+frames owed there), see-think-act clean, kinematics = w5c's standing queue,
+rb-actuators = w5c's in-flight FL63-r9 (b6562eab) — the first clip row with NO
+claim is **rb-ai** (the 353–357 px class on 20/20 phone surfaces: the 390×680
+portrait composition renders 592.8/541 css inside the 240/184 bounded first
+view; 0/20 below-fold text — the svg itself is the clip). Claim:
+docs/team/claims/FL63-AI-w8b.md. Plan: BEFORE frames AR+EN 390/360 s1–s5
+opened + literal VIEWED; law tests/ci/rb-ai-phone-fit.test.mjs BORN RED
+UNWIRED (the accepted rb-fsm contract verbatim, AI_ knobs) → push RED before
+any src fix → fix BY LAYOUT on the accepted MStage 960×540 + MPanel-portal
+pattern (in-svg text ≥ 38 u, teaching prose in the narration card, never a
+text shrink) → GREEN → PURE-APPEND wiring → AFTER frames opened + VIEWED.
+Pull first; push after each step. — w8b
+
 ## 2026-11-03T0104Z — w2c5: FL63-FRAMES COMPLETE (Director IM 00:26) — rb-frames phone-fit born RED 20/20 → GREEN, frames, VIEWED
 
 Law tests/ci/rb-frames-phone-fit.test.mjs (the accepted rb-fsm contract:

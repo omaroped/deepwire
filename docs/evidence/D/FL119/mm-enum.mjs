@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ambientScanFiles, parseMotionIdeas, scanScene } from "./scripts/lib/motion-map-lib.mjs";
+import { ambientScanFiles, parseMotionIdeas, scanScene } from "/home/user_skills/.deepwire/w0b/deepwire/scripts/lib/motion-map-lib.mjs";
 
-const ROOT = ".";
+const ROOT = "/home/user_skills/.deepwire/w0b/deepwire";
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/audit/concept-manifest.json"), "utf8"));
 const baseline = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/motion/motion-map-baseline.json"), "utf8"));
 const known = new Set(baseline.entries ?? []);

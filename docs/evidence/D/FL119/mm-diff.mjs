@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { execSync } from "node:child_process";
-import { scanScene } from "./scripts/lib/motion-map-lib.mjs";
-const REPO = ".";
+import { scanScene } from "/home/user_skills/.deepwire/w0b/deepwire/scripts/lib/motion-map-lib.mjs";
+const REPO = "/home/user_skills/.deepwire/w0b/deepwire";
 const files = [
   "src/components/animations/ambient/robotics/rb-frames-loop.tsx",
   "src/components/animations/ambient/robotics/rb-vision-loop.tsx",

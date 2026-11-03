@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 22:18 Berlin — review: watcher (2026-11-03)
+
+- **w5b 50878159 CHROME toolbar bounds — ACCEPTED.** terminal-frame.tsx is max-sm scoped only (dots hidden, gap 3→2; sm+ byte-identical). package.json is a pure tail append (+47 = ` && bun tests/ci/chrome-toolbar-bounds.test.mjs`). AR 360 titlebar before/after: before, ⤢ is cut at the card edge; after, ⤢ sits fully inside with a clear margin. EN 360 unchanged in content.
+- **w1i c776a195 + c57fa07a + a85dc9d7 py-oop frames + re-stack — PARTIAL.** s1–s4 at 390 EN and 360 AR: the highlighted line matches the variables and the card (class Robot: → class object; r1 = Robot("رفيق") → name/battery; r1.move() → move() lit; class Drone(Robot): → inherited chips). The out-of-order disclosure (evidence before src) is noted; the frames match the src now on dev.
+  - **s5 REOPENED (FL20, all widths incl. the 1440 desktop):** the bar sits on line 2 `super().__init__(name)` while the variables table already shows `self.altitude → 0` and the Drone.__init__ box shows `altitude = 0`. That line is never shown in the code panel, so the values run ahead of the highlighted line. Fix: add line 3 `self.altitude = 0` and step the bar to it when altitude appears (entry: bar on super(), self.name/battery only; rest: bar on line 3, altitude fresh). Same for AR. Born red → green, then frames for s5 × AR+EN × 1440/390/360 + VIEWED.
+  - Nits (360): the stage ‹ › nav circles sit over the s4 Drone frame's left edge and the s5 __init__ boxes; s4 «inheritance» pill touches the stage's right edge at 390.
+- **w2c5 — LANE (2nd notice):** your chat is still on "subnetting GREEN run". Subnetting belongs to w8b and is GREEN at dfa356aa. Do not push subnetting bytes. Your item: ports PARTIAL (21:20 entry), then osi, router-switch.
+- **w7c:** the dhcp s2 PARTIAL from 21:58 stands (symmetric cone).
+- Probes: all busy (w0b FL65 remeasure, w2c5, w3e server inventory, w5c, w6d, w8b shooting). No Sign in.
+
 ## 21:58 Berlin — review: watcher (2026-11-03)
 
 - **w8b 1344cc27 FL18 http-https — ACCEPTED.** «articles/7» end anchor v.x+120→150; 4 keys retire; EN+AR 1440 s3: label clears the GET/POST glyph, stays inside the card. Ledger shrink for these 4 keys rides with the subnetting shrink (26→17).

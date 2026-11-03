@@ -261,22 +261,24 @@ export function StepRace({ labels: L, stepT }: { labels: PySetsLabels; stepT: nu
           rejection: the ‹ arrow covered the «list» tag and grazed the
           chip); everything here is inside the arrow-free band. */}
       <Fade delay={0.35}>
-        <rect x={16} y={396} width={358} height={104} rx={14} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} />
+        <rect x={16} y={396} width={358} height={104} rx={14} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} data-dw-list-track />
         <Lbl x={32} y={416} size={16} weight={700} anchor="start" fill={DANGER}>list</Lbl>
         <Chip x={92} y={438} label="5 in my_list" color={DANGER} fontSize={16} h={26} />
         <line x1={30} y1={476} x2={350} y2={476} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 5" opacity={0.6} />
         {CELL_VALS.map((v, i) => (
-          <RaceCell key={i} x={cells[i]} y={454} v={v} passed={scanX >= cells[i] - 6} found={i === 4 && found} />
+          <g key={i} data-dw-race-cell>
+            <RaceCell x={cells[i]} y={454} v={v} passed={scanX >= cells[i] - 6} found={i === 4 && found} />
+          </g>
         ))}
       </Fade>
       <circle cx={scanX} cy={476} r={7} fill={DANGER} opacity={scanOp} />
       {/* the verdicts ride inline rows below (the desktop s5 pattern) */}
-      <g opacity={setVerdict}>
+      <g opacity={setVerdict} data-dw-verdict-row="set">
         <Check x={34} y={520} size={18} color={GREEN} />
         <Chip x={104} y={520} label={L.inO1} color={GREEN} fontSize={16} h={28} />
         <Lbl x={230} y={520} size={16} anchor="start" fill={INK2}>{L.instantJump}</Lbl>
       </g>
-      <g opacity={listVerdict}>
+      <g opacity={listVerdict} data-dw-verdict-row="list">
         <Cross x={34} y={556} size={18} color={DANGER} />
         <Chip x={150} y={556} label={L.scanAll} color={DANGER} fontSize={16} h={28} />
       </g>

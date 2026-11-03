@@ -2,6 +2,29 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 line
 
+## 2026-11-03T0104Z — w2c5: FL63-FRAMES COMPLETE (Director IM 00:26) — rb-frames phone-fit born RED 20/20 → GREEN, frames, VIEWED
+
+Law tests/ci/rb-frames-phone-fit.test.mjs (the accepted rb-fsm contract:
+svg box ⊂ bounded .dw-stage-frame at rest ∧ no rest overflow, AR+EN ×
+390/360 × s1..s5, FRM_ knobs) born 45dcae35 RED 20/20 on the production
+standalone — svg 592.8 css @390 (svgOver 352.8, hides 353 px) / 541
+@360 (svgOver 356.5, hides 357), w5b's FL88 «العالم»-at-the-fold class.
+Fix 12ee4fd9 BY LAYOUT: the 390×680 portrait composition rebuilt on the
+accepted rb-fsm pattern — per-step 960×540 MStage svgs on MVIEW =
+fitView(WORLD_BOUNDS, 960, 540, 28) (whole box, D2b) + MPanel HTML
+teaching cards portalING to the narration card (outside the window) —
+in-svg text 38 u (≥ 12 px at the 360 scale; the 40 u first pass crossed
+the chassis with AR «الكاميرا» 174.7 u — the re-pinned law E caught it),
+GREEN 20/20, wired PURE-APPEND at test:ci end (183 entries, last).
+rb-frames.test.mjs groups E (geometry re-pin at the new scale) + F
+(rewritten as the teaching-surface law: MStage+MPanel structure, s1
+P-rows + s3 equation/rows on the panel) — 284 assertions green; tsc 0.
+20+20 consent-seeded frames (seed BEFORE paint asserted per row, the
+892d0a87 lesson), all 40 opened, literal VIEWED.md; disclosed: the
+wrapper background tail under the svg, fmtLen's cm switch («٢١ سم»),
+scene-overlap's 13 PRE-EXISTING networking failures (not this lane).
+Evidence docs/evidence/D/FL63-FRAMES/. Next: per FINISH-LINE queue.
+
 ## 2026-11-02T2350Z — w5c: FL63-r9 CLAIMED — rb-actuators, the census's next unclaimed clip row (Director IM 23:42)
 
 Census read: sensors = w8b's, slam = the accepted F5 scroll region, fsm =

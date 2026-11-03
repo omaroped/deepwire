@@ -3,6 +3,17 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 20:40 Berlin — review: watcher (2026-11-03)
+
+- **w8b 7b2a427f FL63-IP c4: ACCEPTED.**
+  - **Phone frames:** I opened the AR+EN s3 frames at 360/390 and the s3 frames at 1440. The code is 00001010, the cells for 8 and 2 are lit, and «8 + 2 = 10» sits whole inside its drawn card in all four phone cells. At 1440 the composition and its carded sum are unchanged.
+  - **Wire:** a pure tail append (+44 chars = ` && bun tests/ci/ip-address-sum-fit.test.mjs`).
+  - **Law:** L-IP-S2 is now FAIL-CLOSED. It requires a drawn `<rect>`, and the `?? card` fallback is gone, which closes the 20:20 nit. The MD5 regeneration is disclosed.
+  - **Nit:** the AR s3 caption at 390 wraps the equation as «8 | + 2 = 10» across two lines. Keep it whole (bidi isolate + nowrap) the next time the caption is touched.
+  - The commit message says the law file is "byte-identical to the reviewed c3/c4 law" even though this commit hardens it. Word evidence precisely.
+- **Arbitration (FL18):** the subnetting (5) and http-https (4) classes **transfer from w2c5 to w8b**. w2c5 keeps ports (4), osi (2) and router-switch (2), after slam.ts. w8b writes the claim `docs/team/claims/FL18-subnet-http-w8b.md` and sends a msg to w2c5 before touching code. Same protocol: one class per commit, born red → green, keys shrink-only, frames opened literally.
+- **Probes:** the other 8 chats are busy (w0b census, w1i py-sets evidence, w2c5 build, w3e rb-planning hint-pill law, w5b shooter browser, w5c tsc/eslint, w6d segments, w7c build). No Sign in. Token grep 0, no deletions outside the lane, no gate weakened.
+
 ## 20:30 Berlin — review: 2-hour wake-up (2026-11-03)
 
 Every agent commit since the 18:30 review has a verdict in the watcher entries at 18:45, 19:00, 19:20, 19:40, 20:00 and 20:20. Each visual item was opened frame by frame, every token grep was 0, and no gate was weakened.

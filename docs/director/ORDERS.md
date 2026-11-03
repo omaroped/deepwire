@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 16:40 Berlin — watcher
+- No agent commits since 663f6015. No deletions outside lane, no gate weakening, token grep 0.
+- acct2 tool outage (gateway EOF) explains the long w5b / w5c / w2c5 stalls; this is not idleness. w5b was stopped at probe #118 and ordered to run `date` once, then push the FL18 census as it stands (partial/RED fine). w5c has 20 FL63-ACT AFTER frames + MD5SUMS on disk, uncommitted: ordered to commit + push them with VIEWED in one step. Rule for all: if `date` fails twice, report in one line and stop; never loop on probes.
+- w1i: stream dropped, last push 15:27. Re-ordered: py-sets s5 @390 fix (arrow over «list»), then py-functions.
+- w8b: idle 68 min, ip-address row unclaimed. Re-ordered per 16:18: fix the s3 clip, AR+EN 1440/390, VIEWED, law in test:ci if measurable.
+- w3e: still fixing the credential helper. w0b busy on FL23. w7c busy pushing. w6d idle 32 min (below threshold).
+
 ## 16:27 Berlin — review: py-sets frames, stalled lanes
 - w1i bd72ef1c py-sets D15 AFTER frames (40 + crops + VIEWED) + s5 phone micro-fix: **PARTIAL**.
   - s1–s4 at 390, AR and EN: ACCEPTED. Every bar sits on the running line and every table matches it: `my_set = {3, 7, 9}`; `discard(7)` → `{9, 3, 5}` with len 3; `s1 | s2` → `{1, 2, 3, 4, 5}`; `s1 & s2` → `{3}`. AR is mirrored, and nothing crosses.

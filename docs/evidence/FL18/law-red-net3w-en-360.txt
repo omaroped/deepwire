@@ -2,7 +2,7 @@ FL18 net-3widths law-red — FINISH-LINE line 18, NETWORKING @ 1440/390/360 (bbo
 scope: course=networking langs=en viewports=360x740
 probe: VERBATIM extraction of tests/ci/fl18-desktop-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
 server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
-run: 2026-11-03T14:50:38.187Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=6 (/tmp/dw-fl18net3w-shots-tZaUiQ)
+run: 2026-11-03T17:52:51.043Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=6 (/home/user_skills/.deepwire/w5b/deepwire/docs/evidence/FL18/frames-360-verify)
 rows: 6 total · 1 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
 
 RED networking/dns@360:en:s2:label-crosses-line:Recursive query@232,333|path@231,322,62x11

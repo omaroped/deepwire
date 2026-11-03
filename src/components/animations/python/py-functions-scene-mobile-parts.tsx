@@ -267,7 +267,7 @@ export function StepReturn({ labels: L, stepT }: { labels: PyFunctionsLabels; st
         <CodeTspanRow x={0} y={1} parts={<tspan fill={GREEN}><CodeTspan text={RESULT} /></tspan>} />
       </g>
       <g opacity={clamp01((s - 0.36) / 0.06)}>
-        <Lbl x={295} y={330} size={16} fill={GREEN}>{L.result}</Lbl>
+        <Lbl x={306} y={330} size={16} fill={GREEN}>{L.result}</Lbl>
         <Check x={352} y={254} size={16} color={GREEN} />
       </g>
       <MCard>

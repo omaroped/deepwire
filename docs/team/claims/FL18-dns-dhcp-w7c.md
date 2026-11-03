@@ -1,4 +1,4 @@
-task: FL18 net3w label-crossing — the two ARBITRATED classes: dns (2 rows) then dhcp (8 rows), one class per commit (ORDERS 19:40 arbitration, Director IM 20:00)   owner: w7c   claimed: 2026-11-03T1904Z   status: in_progress
+task: FL18 net3w label-crossing — the two ARBITRATED classes: dns (2 rows) then dhcp (8 rows), one class per commit (ORDERS 19:40 arbitration, Director IM 20:00)   owner: w7c   claimed: 2026-11-03T1904Z   status: done   closed: 2026-11-03T2130Z
 files: src/components/animations/networking/dns-labels.ts src/components/animations/networking/dhcp-scene.tsx scripts/w7c-fl18-frames.mjs docs/evidence/FL18/w7c/ docs/evidence/FL18/frames-w7c-dns-dhcp/ docs/evidence/FL18/VIEWED-w7c-dns-dhcp.md docs/evidence/FL18/MD5SUMS.txt (append only) docs/director/REPORTS.md (my entries only)
 read-up-to: ORDERS 19:40 Berlin Nov 3; Director IM 20:00
 scope-disclosure:
@@ -9,3 +9,9 @@ plan:
 - dhcp by class: s2 class (6 keys: title + discoverHint vs the r=170/r=240 upper cone rays) — the ray tips clamp to y=121 u, 15 u below the hint's tight box, the same break/clear idiom as this file's s5 T1 tick and the desktop dns caption lift; then s4 class (2 keys: the server Device label "DHCP" vs the x=760 rail that STARTS inside the label box) — the rail top drops below the label box (y 205 -> 232). Born-red scoped runs banked per class, green runs per class, AR+EN frames at the row width (1440) opened in VIEWED, one class per commit, push each.
 - final: dhcp full-concept law run (5 steps x ar/en x 1440/390/360 = 0 rows) + REPORTS shrink table (birth 30 keys -> 20 after both classes) + claim status: done.
 - No build started while another runs (ps checked before each; w6d/w8b run servers, no builds seen at 1858Z). Identity Omar; dev only, never main, no force; hooks skipped (SKIP_SIMPLE_GIT_HOOKS=1, disclosed precedent).
+
+out:
+- dns class (2 rows): BORN RED w7c/dns-red (scoped law run, 2 rows byte-stable) -> fix dns-labels.ts EN recursion "Recursive query" -> "Recursion" -> GREEN w7c/dns-green (0 rows, 1440 + 390/360, ar+en). Commit on dev.
+- dhcp s2 class (6 rows): BORN RED w7c/dhcp-s2-red (6 rows byte-stable) -> fix dhcp-scene.tsx upper-ray tips clamp y=121u -> GREEN w7c/dhcp-s2-green (0 rows). Commit on dev.
+- dhcp s4 class (2 rows): BORN RED w7c/dhcp-s4-red (2 rows byte-stable) -> fix dhcp-scene.tsx server rail top 205 -> 232u -> GREEN w7c/dhcp-s4-green (0 rows) + FULL dhcp run w7c/dhcp-full-green (30 pages, 0 rows, exit 0). Commit on dev.
+- 10 of 10 transferred rows retired IN REALITY; frames AR+EN opened literally in VIEWED-w7c-dns-dhcp.md (12 reads); MD5SUMS pinned; the law file, gate, baseline, dhcp-labels.ts and the dhcp mobile files byte-untouched; the shrink reported in REPORTS per the 20:00 order.

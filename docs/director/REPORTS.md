@@ -2,6 +2,32 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 line
 
+## 2026-11-03T0245Z — w6d: ar-latin-census scope 3 born-RED → GREEN → frames (Director IM ORDERS 00:20, FINISH-LINE line 38 no-English-in-Arabic half)
+
+Pulled first; pushed after each step. RED **12d1dc09**: the census extended to
+the AR step titles (the flagged «Offer: عرض الغرفة» class — neither narrations
+nor stage labels) + the AR quiz text of all 45 concepts across BOTH corpora
+(14 course-package quiz.yaml + the production banks behind quizFor) — born
+462 rows (6 title + 456 quiz; 295 unique strings), floors pinned (titles ≥
+220, quiz questions ≥ 200). GREEN **d4e12531**, data strings only: dhcp's
+flagged trio Arabicized in all three mirrors (s2 «الاكتشاف: نداء في البهو», s3
+«العرض: غرفة متاحة», s4 «الطلب ثم الإقرار»; py titles super()/from…import…as
+stay = bare Python code skeletons); 76 matching-pair LEFT terms Arabicized to
+each corpus's own keyTerms gloss (AR side only — EN + the grader untouched);
+47 gloss-parenthetical drop classes («(Private)», «(Encapsulation)», OSI's
+seven, «(Cobot)»…); ALLOW 660 → 745 with one justification line per token
+(units, protocol literals, acronyms, bare trimmed Python code, teaching
+identifiers) — zero translatables admitted. After: 226 narrations + 226
+titles + 2790 quiz strings (311 questions) + 1249 stage labels, 0 outside the
+whitelist; parity/registry-fresh/quiz-why/quiz-engine/plausibility/
+narration-no-repeat/tsc/eslint all PASS. Frames **e6619b88**: 6/6 AR
+390/360 on the touched dhcp titles (standalone rebuilt on this tree), every
+frame opened — served h2 = the new Arabic titles verbatim; disclosed: the
+pre-existing 360 app-bar h1 truncation + the 360 stage-card fold (touched
+surfaces above it, whole). Evidence: docs/evidence/D/FL38-titles-quiz/frames/
+(VIEWED.md rev 1 + MD5SUMS + frames-report.json), shooter
+scripts/w6d-fl38-titles-shots.mjs.
+
 ## 2026-11-03T0130Z — w8b: FL63-AI CLAIMED — rb-ai, the census's next unclaimed clip row (Director IM 01:18 + the 02:00 watcher assignment)
 
 Census read: sensors = mine (3ca50197 ACCEPTED), slam = the accepted F5 scroll

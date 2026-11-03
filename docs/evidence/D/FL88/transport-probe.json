@@ -1,0 +1,1056 @@
+{
+ "generatedAt": "2026-11-03T01:24:22.148Z",
+ "base": "http://127.0.0.1:3311",
+ "frames": [
+  {
+   "name": "fl88tr-ip-address-s3-ar-390",
+   "url": "http://127.0.0.1:3311/ar/networking/ip-address?step=3",
+   "probe": {
+    "dir": "rtl",
+    "prev": {
+     "left": 334,
+     "right": 378,
+     "cx": 356,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 234,
+     "right": 278,
+     "cx": 256,
+     "vis": true,
+     "mirror": true
+    },
+    "pills": [
+     {
+      "i": 0,
+      "label": "الخطوة 1 من 5",
+      "trackLeft": 308,
+      "trackRight": 378,
+      "fillLeft": 308,
+      "fillRight": 378,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "الخطوة 2 من 5",
+      "trackLeft": 234,
+      "trackRight": 304,
+      "fillLeft": 234,
+      "fillRight": 304,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "الخطوة 3 من 5",
+      "trackLeft": 160,
+      "trackRight": 230,
+      "fillLeft": 230,
+      "fillRight": 230,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     },
+     {
+      "i": 3,
+      "label": "الخطوة 4 من 5",
+      "trackLeft": 86,
+      "trackRight": 156,
+      "fillLeft": 156,
+      "fillRight": 156,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     },
+     {
+      "i": 4,
+      "label": "الخطوة 5 من 5",
+      "trackLeft": 12,
+      "trackRight": 82,
+      "fillLeft": 82,
+      "fillRight": 82,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     }
+    ],
+    "counter": "3/5",
+    "transportBox": {
+     "x0": 12,
+     "y0": 732,
+     "x1": 378,
+     "y1": 832
+    }
+   },
+   "zoom": {
+    "clip": {
+     "x": 6,
+     "y": 726,
+     "width": 378,
+     "height": 112
+    },
+    "file": "fl88tr-ip-address-s3-ar-390-bar.png"
+   },
+   "zoomProbe": {
+    "dir": "rtl",
+    "prev": {
+     "left": 334,
+     "right": 378,
+     "cx": 356,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 234,
+     "right": 278,
+     "cx": 256,
+     "vis": true,
+     "mirror": true
+    },
+    "pills": [
+     {
+      "i": 0,
+      "label": "الخطوة 1 من 5",
+      "trackLeft": 308,
+      "trackRight": 378,
+      "fillLeft": 308,
+      "fillRight": 378,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "الخطوة 2 من 5",
+      "trackLeft": 234,
+      "trackRight": 304,
+      "fillLeft": 234,
+      "fillRight": 304,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "الخطوة 3 من 5",
+      "trackLeft": 160,
+      "trackRight": 230,
+      "fillLeft": 230,
+      "fillRight": 230,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     },
+     {
+      "i": 3,
+      "label": "الخطوة 4 من 5",
+      "trackLeft": 86,
+      "trackRight": 156,
+      "fillLeft": 156,
+      "fillRight": 156,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     },
+     {
+      "i": 4,
+      "label": "الخطوة 5 من 5",
+      "trackLeft": 12,
+      "trackRight": 82,
+      "fillLeft": 82,
+      "fillRight": 82,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 70
+     }
+    ],
+    "counter": "3/5",
+    "transportBox": {
+     "x0": 12,
+     "y0": 732,
+     "x1": 378,
+     "y1": 832
+    }
+   }
+  },
+  {
+   "name": "fl88tr-ip-address-s3-ar-360",
+   "url": "http://127.0.0.1:3311/ar/networking/ip-address?step=3",
+   "probe": {
+    "dir": "rtl",
+    "prev": {
+     "left": 304,
+     "right": 348,
+     "cx": 326,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 204,
+     "right": 248,
+     "cx": 226,
+     "vis": true,
+     "mirror": true
+    },
+    "pills": [
+     {
+      "i": 0,
+      "label": "الخطوة 1 من 5",
+      "trackLeft": 284,
+      "trackRight": 348,
+      "fillLeft": 284,
+      "fillRight": 348,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "الخطوة 2 من 5",
+      "trackLeft": 216,
+      "trackRight": 280,
+      "fillLeft": 216,
+      "fillRight": 280,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "الخطوة 3 من 5",
+      "trackLeft": 148,
+      "trackRight": 212,
+      "fillLeft": 212,
+      "fillRight": 212,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 64
+     },
+     {
+      "i": 3,
+      "label": "الخطوة 4 من 5",
+      "trackLeft": 80,
+      "trackRight": 144,
+      "fillLeft": 144,
+      "fillRight": 144,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 64
+     },
+     {
+      "i": 4,
+      "label": "الخطوة 5 من 5",
+      "trackLeft": 12,
+      "trackRight": 76,
+      "fillLeft": 76,
+      "fillRight": 76,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 64
+     }
+    ],
+    "counter": "3/5",
+    "transportBox": {
+     "x0": 12,
+     "y0": 628,
+     "x1": 348,
+     "y1": 728
+    }
+   },
+   "zoom": {
+    "clip": {
+     "x": 6,
+     "y": 622,
+     "width": 348,
+     "height": 112
+    },
+    "file": "fl88tr-ip-address-s3-ar-360-bar.png"
+   },
+   "zoomProbe": {
+    "dir": "rtl",
+    "prev": {
+     "left": 304,
+     "right": 348,
+     "cx": 326,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 204,
+     "right": 248,
+     "cx": 226,
+     "vis": true,
+     "mirror": true
+    },
+    "pills": [
+     {
+      "i": 0,
+      "label": "الخطوة 1 من 5",
+      "trackLeft": 284,
+      "trackRight": 348,
+      "fillLeft": 284,
+      "fillRight": 348,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "الخطوة 2 من 5",
+      "trackLeft": 216,
+      "trackRight": 280,
+      "fillLeft": 216,
+      "fillRight": 280,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "الخطوة 3 من 5",
+      "trackLeft": 148,
+      "trackRight": 212,
+      "fillLeft": 212,
+      "fillRight": 212,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 64
+     },
+     {
+      "i": 3,
+      "label": "الخطوة 4 من 5",
+      "trackLeft": 80,
+      "trackRight": 144,
+      "fillLeft": 144,
+      "fillRight": 144,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 64
+     },
+     {
+      "i": 4,
+      "label": "الخطوة 5 من 5",
+      "trackLeft": 12,
+      "trackRight": 76,
+      "fillLeft": 76,
+      "fillRight": 76,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 64
+     }
+    ],
+    "counter": "3/5",
+    "transportBox": {
+     "x0": 12,
+     "y0": 628,
+     "x1": 348,
+     "y1": 728
+    }
+   }
+  },
+  {
+   "name": "fl88tr-ip-address-s3-ar-1440",
+   "url": "http://127.0.0.1:3311/ar/networking/ip-address?step=3",
+   "probe": {
+    "dir": "rtl",
+    "prev": {
+     "left": 1215,
+     "right": 1259,
+     "cx": 1237,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 1115,
+     "right": 1159,
+     "cx": 1137,
+     "vis": true,
+     "mirror": true
+    },
+    "pills": [
+     {
+      "i": 0,
+      "label": "الخطوة 1 من 5",
+      "trackLeft": 1158.6,
+      "trackRight": 1259,
+      "fillLeft": 1158.6,
+      "fillRight": 1259,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "الخطوة 2 من 5",
+      "trackLeft": 1054.2,
+      "trackRight": 1154.6,
+      "fillLeft": 1054.2,
+      "fillRight": 1154.6,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "الخطوة 3 من 5",
+      "trackLeft": 949.8,
+      "trackRight": 1050.2,
+      "fillLeft": 1050.2,
+      "fillRight": 1050.2,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 100.4
+     },
+     {
+      "i": 3,
+      "label": "الخطوة 4 من 5",
+      "trackLeft": 845.4,
+      "trackRight": 945.8,
+      "fillLeft": 945.8,
+      "fillRight": 945.8,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 100.4
+     },
+     {
+      "i": 4,
+      "label": "الخطوة 5 من 5",
+      "trackLeft": 741,
+      "trackRight": 841.4,
+      "fillLeft": 841.4,
+      "fillRight": 841.4,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 100.4
+     }
+    ],
+    "counter": "3/5",
+    "transportBox": {
+     "x0": 741,
+     "y0": 836.4,
+     "x1": 1259,
+     "y1": 936.4
+    }
+   },
+   "zoom": {
+    "clip": {
+     "x": 735,
+     "y": 612.4,
+     "width": 530,
+     "height": 112
+    },
+    "file": "fl88tr-ip-address-s3-ar-1440-bar.png"
+   },
+   "zoomProbe": {
+    "dir": "rtl",
+    "prev": {
+     "left": 1215,
+     "right": 1259,
+     "cx": 1237,
+     "vis": true,
+     "mirror": true
+    },
+    "next": {
+     "left": 1115,
+     "right": 1159,
+     "cx": 1137,
+     "vis": true,
+     "mirror": true
+    },
+    "pills": [
+     {
+      "i": 0,
+      "label": "الخطوة 1 من 5",
+      "trackLeft": 1158.6,
+      "trackRight": 1259,
+      "fillLeft": 1158.6,
+      "fillRight": 1259,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "الخطوة 2 من 5",
+      "trackLeft": 1054.2,
+      "trackRight": 1154.6,
+      "fillLeft": 1054.2,
+      "fillRight": 1154.6,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "الخطوة 3 من 5",
+      "trackLeft": 949.8,
+      "trackRight": 1050.2,
+      "fillLeft": 1050.2,
+      "fillRight": 1050.2,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 100.4
+     },
+     {
+      "i": 3,
+      "label": "الخطوة 4 من 5",
+      "trackLeft": 845.4,
+      "trackRight": 945.8,
+      "fillLeft": 945.8,
+      "fillRight": 945.8,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 100.4
+     },
+     {
+      "i": 4,
+      "label": "الخطوة 5 من 5",
+      "trackLeft": 741,
+      "trackRight": 841.4,
+      "fillLeft": 841.4,
+      "fillRight": 841.4,
+      "frac": 0,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 100.4
+     }
+    ],
+    "counter": "3/5",
+    "transportBox": {
+     "x0": 741,
+     "y0": 618.4,
+     "x1": 1259,
+     "y1": 718.4
+    }
+   }
+  },
+  {
+   "name": "fl88tr-ip-address-s3-en-390",
+   "url": "http://127.0.0.1:3311/en/networking/ip-address?step=3",
+   "probe": {
+    "dir": "ltr",
+    "prev": {
+     "left": 12,
+     "right": 56,
+     "cx": 34,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 112,
+     "right": 156,
+     "cx": 134,
+     "vis": true,
+     "mirror": false
+    },
+    "pills": [
+     {
+      "i": 0,
+      "label": "Step 1 of 5",
+      "trackLeft": 12,
+      "trackRight": 82,
+      "fillLeft": 12,
+      "fillRight": 82,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "Step 2 of 5",
+      "trackLeft": 86,
+      "trackRight": 156,
+      "fillLeft": 86,
+      "fillRight": 156,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "Step 3 of 5",
+      "trackLeft": 160,
+      "trackRight": 230,
+      "fillLeft": 160,
+      "fillRight": 160,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 3,
+      "label": "Step 4 of 5",
+      "trackLeft": 234,
+      "trackRight": 304,
+      "fillLeft": 234,
+      "fillRight": 234,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 4,
+      "label": "Step 5 of 5",
+      "trackLeft": 308,
+      "trackRight": 378,
+      "fillLeft": 308,
+      "fillRight": 308,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     }
+    ],
+    "counter": "3/5",
+    "transportBox": {
+     "x0": 12,
+     "y0": 732,
+     "x1": 378,
+     "y1": 832
+    }
+   },
+   "zoom": {
+    "clip": {
+     "x": 6,
+     "y": 726,
+     "width": 378,
+     "height": 112
+    },
+    "file": "fl88tr-ip-address-s3-en-390-bar.png"
+   },
+   "zoomProbe": {
+    "dir": "ltr",
+    "prev": {
+     "left": 12,
+     "right": 56,
+     "cx": 34,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 112,
+     "right": 156,
+     "cx": 134,
+     "vis": true,
+     "mirror": false
+    },
+    "pills": [
+     {
+      "i": 0,
+      "label": "Step 1 of 5",
+      "trackLeft": 12,
+      "trackRight": 82,
+      "fillLeft": 12,
+      "fillRight": 82,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "Step 2 of 5",
+      "trackLeft": 86,
+      "trackRight": 156,
+      "fillLeft": 86,
+      "fillRight": 156,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "Step 3 of 5",
+      "trackLeft": 160,
+      "trackRight": 230,
+      "fillLeft": 160,
+      "fillRight": 160,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 3,
+      "label": "Step 4 of 5",
+      "trackLeft": 234,
+      "trackRight": 304,
+      "fillLeft": 234,
+      "fillRight": 234,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 4,
+      "label": "Step 5 of 5",
+      "trackLeft": 308,
+      "trackRight": 378,
+      "fillLeft": 308,
+      "fillRight": 308,
+      "frac": 0,
+      "edgeGapRtl": 70,
+      "edgeGapLtr": 0
+     }
+    ],
+    "counter": "3/5",
+    "transportBox": {
+     "x0": 12,
+     "y0": 732,
+     "x1": 378,
+     "y1": 832
+    }
+   }
+  },
+  {
+   "name": "fl88tr-ip-address-s3-en-360",
+   "url": "http://127.0.0.1:3311/en/networking/ip-address?step=3",
+   "probe": {
+    "dir": "ltr",
+    "prev": {
+     "left": 12,
+     "right": 56,
+     "cx": 34,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 112,
+     "right": 156,
+     "cx": 134,
+     "vis": true,
+     "mirror": false
+    },
+    "pills": [
+     {
+      "i": 0,
+      "label": "Step 1 of 5",
+      "trackLeft": 12,
+      "trackRight": 76,
+      "fillLeft": 12,
+      "fillRight": 76,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "Step 2 of 5",
+      "trackLeft": 80,
+      "trackRight": 144,
+      "fillLeft": 80,
+      "fillRight": 144,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "Step 3 of 5",
+      "trackLeft": 148,
+      "trackRight": 212,
+      "fillLeft": 148,
+      "fillRight": 148,
+      "frac": 0,
+      "edgeGapRtl": 64,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 3,
+      "label": "Step 4 of 5",
+      "trackLeft": 216,
+      "trackRight": 280,
+      "fillLeft": 216,
+      "fillRight": 216,
+      "frac": 0,
+      "edgeGapRtl": 64,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 4,
+      "label": "Step 5 of 5",
+      "trackLeft": 284,
+      "trackRight": 348,
+      "fillLeft": 284,
+      "fillRight": 284,
+      "frac": 0,
+      "edgeGapRtl": 64,
+      "edgeGapLtr": 0
+     }
+    ],
+    "counter": "3/5",
+    "transportBox": {
+     "x0": 12,
+     "y0": 628,
+     "x1": 348,
+     "y1": 728
+    }
+   },
+   "zoom": {
+    "clip": {
+     "x": 6,
+     "y": 622,
+     "width": 348,
+     "height": 112
+    },
+    "file": "fl88tr-ip-address-s3-en-360-bar.png"
+   },
+   "zoomProbe": {
+    "dir": "ltr",
+    "prev": {
+     "left": 12,
+     "right": 56,
+     "cx": 34,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 112,
+     "right": 156,
+     "cx": 134,
+     "vis": true,
+     "mirror": false
+    },
+    "pills": [
+     {
+      "i": 0,
+      "label": "Step 1 of 5",
+      "trackLeft": 12,
+      "trackRight": 76,
+      "fillLeft": 12,
+      "fillRight": 76,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "Step 2 of 5",
+      "trackLeft": 80,
+      "trackRight": 144,
+      "fillLeft": 80,
+      "fillRight": 144,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "Step 3 of 5",
+      "trackLeft": 148,
+      "trackRight": 212,
+      "fillLeft": 148,
+      "fillRight": 148,
+      "frac": 0,
+      "edgeGapRtl": 64,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 3,
+      "label": "Step 4 of 5",
+      "trackLeft": 216,
+      "trackRight": 280,
+      "fillLeft": 216,
+      "fillRight": 216,
+      "frac": 0,
+      "edgeGapRtl": 64,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 4,
+      "label": "Step 5 of 5",
+      "trackLeft": 284,
+      "trackRight": 348,
+      "fillLeft": 284,
+      "fillRight": 284,
+      "frac": 0,
+      "edgeGapRtl": 64,
+      "edgeGapLtr": 0
+     }
+    ],
+    "counter": "3/5",
+    "transportBox": {
+     "x0": 12,
+     "y0": 628,
+     "x1": 348,
+     "y1": 728
+    }
+   }
+  },
+  {
+   "name": "fl88tr-ip-address-s3-en-1440",
+   "url": "http://127.0.0.1:3311/en/networking/ip-address?step=3",
+   "probe": {
+    "dir": "ltr",
+    "prev": {
+     "left": 181,
+     "right": 225,
+     "cx": 203,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 281,
+     "right": 325,
+     "cx": 303,
+     "vis": true,
+     "mirror": false
+    },
+    "pills": [
+     {
+      "i": 0,
+      "label": "Step 1 of 5",
+      "trackLeft": 181,
+      "trackRight": 281.4,
+      "fillLeft": 181,
+      "fillRight": 281.4,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "Step 2 of 5",
+      "trackLeft": 285.4,
+      "trackRight": 385.8,
+      "fillLeft": 285.4,
+      "fillRight": 385.8,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "Step 3 of 5",
+      "trackLeft": 389.8,
+      "trackRight": 490.2,
+      "fillLeft": 389.8,
+      "fillRight": 389.8,
+      "frac": 0,
+      "edgeGapRtl": 100.4,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 3,
+      "label": "Step 4 of 5",
+      "trackLeft": 494.2,
+      "trackRight": 594.6,
+      "fillLeft": 494.2,
+      "fillRight": 494.2,
+      "frac": 0,
+      "edgeGapRtl": 100.4,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 4,
+      "label": "Step 5 of 5",
+      "trackLeft": 598.6,
+      "trackRight": 699,
+      "fillLeft": 598.6,
+      "fillRight": 598.6,
+      "frac": 0,
+      "edgeGapRtl": 100.4,
+      "edgeGapLtr": 0
+     }
+    ],
+    "counter": "3/5",
+    "transportBox": {
+     "x0": 181,
+     "y0": 836.4,
+     "x1": 699,
+     "y1": 936.4
+    }
+   },
+   "zoom": {
+    "clip": {
+     "x": 175,
+     "y": 556.4,
+     "width": 530,
+     "height": 112
+    },
+    "file": "fl88tr-ip-address-s3-en-1440-bar.png"
+   },
+   "zoomProbe": {
+    "dir": "ltr",
+    "prev": {
+     "left": 181,
+     "right": 225,
+     "cx": 203,
+     "vis": true,
+     "mirror": false
+    },
+    "next": {
+     "left": 281,
+     "right": 325,
+     "cx": 303,
+     "vis": true,
+     "mirror": false
+    },
+    "pills": [
+     {
+      "i": 0,
+      "label": "Step 1 of 5",
+      "trackLeft": 181,
+      "trackRight": 281.4,
+      "fillLeft": 181,
+      "fillRight": 281.4,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 1,
+      "label": "Step 2 of 5",
+      "trackLeft": 285.4,
+      "trackRight": 385.8,
+      "fillLeft": 285.4,
+      "fillRight": 385.8,
+      "frac": 1,
+      "edgeGapRtl": 0,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 2,
+      "label": "Step 3 of 5",
+      "trackLeft": 389.8,
+      "trackRight": 490.2,
+      "fillLeft": 389.8,
+      "fillRight": 389.8,
+      "frac": 0,
+      "edgeGapRtl": 100.4,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 3,
+      "label": "Step 4 of 5",
+      "trackLeft": 494.2,
+      "trackRight": 594.6,
+      "fillLeft": 494.2,
+      "fillRight": 494.2,
+      "frac": 0,
+      "edgeGapRtl": 100.4,
+      "edgeGapLtr": 0
+     },
+     {
+      "i": 4,
+      "label": "Step 5 of 5",
+      "trackLeft": 598.6,
+      "trackRight": 699,
+      "fillLeft": 598.6,
+      "fillRight": 598.6,
+      "frac": 0,
+      "edgeGapRtl": 100.4,
+      "edgeGapLtr": 0
+     }
+    ],
+    "counter": "3/5",
+    "transportBox": {
+     "x0": 181,
+     "y0": 562.4,
+     "x1": 699,
+     "y1": 662.4
+    }
+   }
+  }
+ ]
+}

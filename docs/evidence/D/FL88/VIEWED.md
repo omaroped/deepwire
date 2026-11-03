@@ -1,5 +1,59 @@
 # FL88 VIEWED — the player chrome as DRAWN (FINISH-LINE line 88 lane, w5b)
 
+> REV 3 — the TRANSPORT ROW across the REMAINING TRACK (Director 00:20,
+> 7a52a280 ACCEPTED): pixel proof so far covered robotics (rb-frames) and
+> python (py-variables); this phase adds ONE concept from the other track
+> — networking — ip-address, deep-linked /ar/networking/ip-address?step=3,
+> AR+EN x 1440x900 / 390x844 / 360x740, over the standalone production
+> build of the tip 12ee4fd9 (BUILD_ID nxHHX01FmaRPocx4p-_lH, port 3311).
+> 12 files: 6 clean-load full frames fl88tr-ip-address-s3-{ar,en}-{390,
+> 360,1440}.png + 6 transport-row ZOOMS fl88tr-...-bar.png. Each zoom is
+> a clip of the MEASURED transport union box (pills group + prev + next +
+> the visible N/M counter, rects from transport-probe.json captured in
+> the same session) at deviceScaleFactor 2. At 1440 the ip-address
+> narration card puts the transport row ~36 px below the 900 fold (probe
+> y1 936.4 > 900), so the zoom first scrolls the row to the viewport
+> bottom edge and re-measures (zoomProbe) — the full frames stay the
+> untouched clean load. Take history, disclosed: run 1 wrote no frames —
+> the probe template emitted a broken regex (single-escaped backslashes
+> inside a JS template literal -> /matrix(([^)]+)))/ -> SyntaxError on
+> every page.evaluate; fixed by double-escaping); run 2 shot all 12 but
+> its 1440 bar clips caught the pills row ONLY (the .dw-land-player bbox
+> is the pills row alone at desktop — the controls row was cut); run 3 is
+> the final take (union-box clip + the 1440 scroll-into-view). MD5SUMS
+> stays append-only, 75 lines: every take's line kept, closed by the
+> final 12-line block for the shipped files (tail -12 | md5sum -c - :
+> 12 OK); the 10 earlier fl88tr lines are superseded/duplicate takes of
+> the same filenames, the 41 pre-fl88tr lines (pills 14 + arrows 26 +
+> heading 1) unchanged and still verifying. ZERO source files touched
+> this phase — the chrome fix is 536a28c3, already accepted; no scene
+> files opened.
+
+## ip-address (networking, «عنوان IP» / "IP Address") — AR
+
+- fl88tr-ip-address-s3-ar-390.png — the deep link opens STRAIGHT on step 3 «النظام الثنائي» (counter 3/5 in both the narration card and the bar — no wrong-step flash): the stage paints the binary cell row (weights 128/64/32/16 over 8/4/2/1, cells lit at 8 and 2, «8 + 2 = 10» sum panel, plate DWG NET-01 · IP ADDRESS, «عنوان IP — 192.168.1.10»), tabs «حلقة متحركة / جولة مؤقّتة», top bar «عنوان IP» + the «الشبكات» chip. Transport bar, fixed bottom: pill row — the TWO RIGHT pills filled accent orange, the THREE LEFT empty beige (probe: step-1 track left 308 -> right 378 = the RIGHTMOST track, order right->left الخطوة 1..5 من 5; filled pills frac 1 with edgeGapRtl 0 = the fill hugs the RIGHT edge; the three unfilled tracks carry their whole gap on the LEFT — edgeGapLtr 70 — i.e. right-anchored at frac 0 too). Controls right->left as drawn: [prev ▷| MIRRORED — points RIGHT toward the earlier steps][play ▶ orange][next |◁ MIRRORED — points LEFT, the way progress grows][restart ↺]; probe rects prev cx 356 / next cx 256, both mirror=true; the counter 3/5 sits beside the 1x pill at the LEFT end. Zoom fl88tr-ip-address-s3-ar-390-bar.png shows the row at 2x: right two pills orange, |◁ left of the play, ▷| rightmost.
+- fl88tr-ip-address-s3-ar-360.png — the same page at 360x740: identical chrome state — 2 right pills filled (step-1 track right edge 348, filled frac 1 gapRtl 0, unfilled gapLtr 64), prev cx 326 / next cx 226 both mirrored, counter 3/5 at the left end. Zoom -bar.png confirms.
+- fl88tr-ip-address-s3-ar-1440.png — the desktop layout: browser-chrome plate «deepwire://networking/ip-address/visualizer», the binary row full-width (8 cells, 8 + 2 = 10 panel, «البِتات المضاءة تجمع لتكوِّن 10»), the «النظام الثنائي» narration card 3/5 at the bottom-left (RTL-first) column, and the transport pills row at the viewport bottom edge: the TWO RIGHT pills filled, three left beige (step-1 track right 1259 = rightmost; prev cx 1237 / next cx 1137, both mirror=true). At 900 tall the controls row sits ~36 px below the fold — the ZOOM scrolls it into view: fl88tr-ip-address-s3-ar-1440-bar.png reads [1x][3/5] at the left end, then right->left [restart ↺][next |◁ pointing LEFT][play ▶ orange][prev ▷| pointing RIGHT, rightmost] — prev RIGHT of next, both mirrored, fills right-to-left, naked-eye confirmed.
+
+## ip-address — EN (the mirror)
+
+- fl88tr-ip-address-s3-en-390.png — the deep link opens on "The binary reality" 3/5: the same binary stage in EN ("IP Address — 192.168.1.10", "Lit bits sum up to 10", "8 + 2 = 10", Networking chip). Pill row mirrored: the TWO LEFT pills filled orange, three right beige (step-1 track leftmost at left 12; fills frac 1 with edgeGapLtr 0 = left-anchored). Controls left->right as drawn: [prev |◀ UNMIRRORED — points LEFT][play ▶][next ▶| UNMIRRORED — points RIGHT][restart ↺]; probe prev cx 34 / next cx 134, mirror=false both; counter 3/5 beside 1x at the RIGHT end. Zoom -bar.png confirms at 2x.
+- fl88tr-ip-address-s3-en-360.png — the same mirror state at 360x740: 2 left pills filled (gapLtr 0), prev cx 34 / next cx 134 unmirrored, counter right. Zoom -bar.png confirms.
+- fl88tr-ip-address-s3-en-1440.png — desktop EN: plate «deepwire://networking/ip-address/visualizer», "The binary reality" card 3/5 at the bottom-RIGHT column, transport pills at the bottom edge — TWO LEFT filled (step-1 leftmost at 181), prev cx 203 / next cx 303 unmirrored; the zoom fl88tr-ip-address-s3-en-1440-bar.png (scrolled into view) reads left->right [prev |◀][play ▶][next ▶|][restart ↺] then [3/5][↗ 1x] at the right end — the exact LTR mirror of the AR row.
+
+## What this take establishes (line 88, per Director 00:20)
+
+Every track now carries AR+EN x 1440/390/360 transport-row pixel proof,
+deep-linked at step 3, read literally against the pixels: robotics
+rb-frames + python py-variables (REV 2, 7a52a280, ACCEPTED) and now
+networking ip-address (this REV). In AR the progress fills right-to-left
+(the filled set grows from the RIGHT edge; every pill's fill anchors
+right, edgeGapRtl 0), prev sits RIGHT of next, both icons mirrored so
+next |◁ points LEFT the way progress grows, and the counter mirrors to
+the left end; EN is the exact mirror. The chrome is the ONE shared player
++ stage chrome (fix 536a28c3) — no per-scene code, no scene files touched.
+
+
 > REV 2 — the ARROWS + STEPPER phase (Director 22:20, "the rest of it"):
 > every line below was read against the pixels of the named PNG (all 12
 > fl88arw-* frames opened) and against the measured DOM geometry in

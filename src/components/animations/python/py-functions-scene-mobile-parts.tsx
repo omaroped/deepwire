@@ -208,10 +208,12 @@ export function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
   );
 }
 
-/* one centered code row (16 u) — the frame readouts */
-function CodeTspanRow({ y, parts }: { y: number; parts: React.ReactNode }) {
+/* one centered code row (16 u) — the frame readouts. The 18:30 order:
+   x is a PROP (default 195) — text centers inside its OWN rect, never
+   mid-stage across borders */
+function CodeTspanRow({ x = 195, y, parts }: { x?: number; y: number; parts: React.ReactNode }) {
   return (
-    <text className="svg-lbl" fontSize={16} textAnchor="middle" x={195} y={y} dominantBaseline="middle" fill="var(--stage-ink)" style={{ direction: "ltr", unicodeBidi: "isolate" }}>
+    <text className="svg-lbl" fontSize={16} textAnchor="middle" x={x} y={y} dominantBaseline="middle" fill="var(--stage-ink)" style={{ direction: "ltr", unicodeBidi: "isolate" }}>
       {parts}
     </text>
   );
@@ -219,7 +221,7 @@ function CodeTspanRow({ y, parts }: { y: number; parts: React.ReactNode }) {
 
 /* ---------- step 3: return ends execution (stepT drives the ribbon) ---------- */
 
-const RIBBON_ROUTE: Array<[number, number]> = [[262, 316], [278, 306], [288, 296], [291, 290]];
+const RIBBON_ROUTE: Array<[number, number]> = [[262, 330], [280, 316], [290, 300], [295, 290]];
 
 export function StepReturn({ labels: L, stepT }: { labels: PyFunctionsLabels; stepT: number }) {
   const s = clamp01(stepT);
@@ -246,25 +248,27 @@ export function StepReturn({ labels: L, stepT }: { labels: PyFunctionsLabels; st
       }] : []} />
       {/* the call-site dock, waiting for the result */}
       <Fade delay={0.35}>
-        <Lbl x={295} y={248} size={16} fill={INK2}>{L.callNow}</Lbl>
-        <rect x={225} y={260} width={140} height={48} rx={10} fill="none" stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 4" opacity={0.7} />
+        <Lbl x={295} y={252} size={16} fill={INK2}>{L.callNow}</Lbl>
+        <rect x={225} y={266} width={140} height={48} rx={10} fill="none" stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 4" opacity={0.7} />
       </Fade>
       <Fade delay={0.5} y={14}>
         {/* x 70..270 — inside the player's prev/next arrow-free band
             (the circles occupy x ≤ 64 / x ≥ 326 at svg y ≈ 348..392) */}
-        <MMachine x={170} y={372} w={200} h={120} label={L.machineName} />
+        <MMachine x={170} y={380} w={200} h={110} label={L.machineName} />
       </Fade>
       {/* return shuts the machine down on the spot */}
-      <motion.rect x={70} y={312} width={200} height={120} rx={14} fill={AMBER}
+      <motion.rect x={70} y={325} width={200} height={110} rx={14} fill={AMBER}
         initial={{ opacity: 0 }} animate={{ opacity: [0, 0.14, 0] }} transition={{ delay: 0.9, duration: 0.5, times: [0, 0.4, 1] }} />
-      {/* the result ribbon flies OUT to the dock (pure function of stepT) */}
-      <g opacity={clamp01(u / 0.05)}>
-        <rect x={pos[0] - 59} y={pos[1] - 18} width={118} height={36} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={2} className="dw-glow-green" />
-        <CodeTspanRow y={pos[1] + 1} parts={<tspan fill={GREEN}><CodeTspan text={RESULT} /></tspan>} />
+      {/* the result ribbon flies OUT to the dock (pure function of
+          stepT) — the whole ribbon TRANSLATES (the desktop idiom), so
+          the value rides INSIDE its box and the dock is never empty */}
+      <g transform={`translate(${pos[0]} ${pos[1]})`} opacity={clamp01(u / 0.05)}>
+        <rect x={-59} y={-18} width={118} height={36} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={2} className="dw-glow-green" />
+        <CodeTspanRow x={0} y={1} parts={<tspan fill={GREEN}><CodeTspan text={RESULT} /></tspan>} />
       </g>
       <g opacity={clamp01((s - 0.36) / 0.06)}>
         <Lbl x={295} y={330} size={16} fill={GREEN}>{L.result}</Lbl>
-        <Check x={376} y={276} size={16} color={GREEN} />
+        <Check x={352} y={254} size={16} color={GREEN} />
       </g>
       <MCard>
         <MNote title={L.result} color={GREEN} text={L.returnEnds} />
@@ -296,55 +300,50 @@ export function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
         lines={[[["def ", AMBER], ["tea", CYAN], ["(", INK2], ["count", VIOLET], [", ", INK2], ["cups", VIOLET], [" = ", INK2], ["3", CYAN], ["):", INK2]]]} />
       <PyCodePanel x={16} y={150} w={358} lineNumbers={false} size={16} active={0}
         lines={[[["tea", CYAN], ["(", INK2], ["2", CYAN], [")", INK2], ["   # cups = 3", GREEN]]]} />
-      <PyVarsTable x={16} y={184} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
+      <PyVarsTable x={16} y={184} w={358} rowH={20} size={16} titleSize={16} title={L.varsTitle} rows={[
         { name: "count", value: "2", fresh: phase === 0 },
         ...(phase >= 1 ? [{ name: "cups", value: "3", fresh: phase === 1 }] : []),
         ...(phase >= 2 ? [{ name: "total", value: "5", fresh: true }] : []),
       ]} />
       <Fade delay={0.65}>
-        <Lbl x={195} y={296} size={16} fill={AMBER}>{L.gapEmpty}</Lbl>
+        <Lbl x={195} y={297} size={16} fill={AMBER}>{L.gapEmpty}</Lbl>
       </Fade>
-      {/* global scope — no trace of the inner names | local frame.
-          Both boxes sit INSIDE the player's prev/next arrow-free band
-          (x 64..326 at svg y ≈ 348..392 — the py-sets s5 lesson). */}
+      {/* The scopes — global holds no trace of the inner names; every
+          drawn row's text is centered inside its OWN rect (rows never
+          straddle a border, the chip hides nothing, ✓ covers nothing),
+          both boxes inside the arrow-free band x 64..326 (svg y 348..392). */}
       <Fade delay={0.7} y={12}>
-        <rect x={68} y={302} width={118} height={134} rx={14} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.8} />
-        <Lbl x={127} y={324} size={16} fill={INK2}>{L.globalScope}</Lbl>
-        <rect x={204} y={302} width={118} height={134} rx={14} fill="var(--card)" stroke={VIOLET} strokeWidth={2.2} />
-        <Lbl x={263} y={324} size={16} fill={VIOLET}>{L.localScope}</Lbl>
-        <line x1={195} y1={302} x2={195} y2={436} stroke="var(--hairline)" strokeWidth={2} strokeDasharray="6 6" />
+        <rect x={68} y={310} width={118} height={126} rx={14} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.8} />
+        <Lbl x={127} y={328} size={16} fill={INK2}>{L.globalScope}</Lbl>
+        <rect x={204} y={310} width={118} height={126} rx={14} fill="var(--card)" stroke={VIOLET} strokeWidth={2.2} />
+        <Lbl x={263} y={328} size={16} fill={VIOLET}>{L.localScope}</Lbl>
+        <line x1={195} y1={310} x2={195} y2={436} stroke="var(--hairline)" strokeWidth={2} strokeDasharray="6 6" />
       </Fade>
-      <Pop x={127} y={350} delay={0.95}>
-        <Chip x={127} y={350} label="tea" color={ACC} fontSize={16} h={26} />
-      </Pop>
+      <Pop x={127} y={356} delay={0.95}><Chip x={127} y={356} label="tea" color={ACC} fontSize={16} h={26} /></Pop>
       <Fade delay={1.1}>
-        <rect x={76} y={384} width={96} height={30} rx={8} fill="none" stroke="var(--ink-3)" strokeWidth={1.3} strokeDasharray="4 4" opacity={0.7} />
-        <CodeTspanRow y={399} parts={<tspan fill={INK2}>count = 2</tspan>} />
-        <Cross x={162} y={399} size={16} />
+        <rect x={74} y={374} width={106} height={26} rx={8} fill="none" stroke="var(--ink-3)" strokeWidth={1.3} strokeDasharray="4 4" opacity={0.7} />
+        <CodeTspanRow x={118} y={387} parts={<tspan fill={INK2}>count = 2</tspan>} />
+        <Cross x={166} y={387} size={16} />
       </Fade>
       <Fade delay={0.85}>
-        <rect x={208} y={346} width={110} height={30} rx={8} fill="var(--panel)" />
-        <CodeTspanRow y={361} parts={<>
-          <tspan fill={VIOLET}>count</tspan><tspan fill={INK2}> = </tspan><tspan fill={CYAN}>2</tspan>
-        </>} />
+        <rect x={210} y={340} width={88} height={26} rx={8} fill="var(--panel)" />
+        <CodeTspanRow x={254} y={353} parts={<><tspan fill={VIOLET}>count</tspan><tspan fill={INK2}> = </tspan><tspan fill={CYAN}>2</tspan></>} />
       </Fade>
       {/* the missing-argument gap glows */}
-      <motion.rect x={208} y={384} width={110} height={28} rx={8} fill="none" stroke={AMBER} strokeWidth={1.6} strokeDasharray="5 4"
+      <motion.rect x={210} y={374} width={88} height={26} rx={8} fill="none" stroke={AMBER} strokeWidth={1.6} strokeDasharray="5 4"
         initial={{ opacity: 0.25 }} animate={{ opacity: [0.25, 0.7, 0.25] }} transition={{ delay: 1.0, duration: 1.2, repeat: Infinity, ease: "linear" }} />
-      {/* the default cup slides in from the def line and fills the gap */}
-      <motion.g initial={{ opacity: 0, x: 278, y: 140 }} animate={{ opacity: [0, 1, 1, 1], x: [278, 272, 266, 263], y: [140, 240, 330, 398] }}
+      {/* the default cup slides in from the def line and fills the gap
+          (the chip IS the fill — no second outline, the 'doubled
+          outline' red) */}
+      <motion.g initial={{ opacity: 0, x: 278, y: 140 }} animate={{ opacity: [0, 1, 1, 1], x: [278, 272, 264, 252], y: [140, 235, 320, 387] }}
         transition={{ delay: 1.7, duration: 0.9, times: [0, 0.45, 0.75, 1], ease: "linear", opacity: { delay: 1.7, duration: 0.2 } }}>
         <Chip x={0} y={0} label="cups = 3" color={GREEN} fontSize={16} h={26} lift />
       </motion.g>
-      <motion.rect x={208} y={384} width={110} height={28} rx={8} fill="none" stroke={GREEN} strokeWidth={2}
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.75, duration: 0.3 }} />
-      <Pop x={300} y={398} delay={2.85}><Check x={300} y={398} size={16} color={GREEN} /></Pop>
+      <Pop x={311} y={387} delay={2.85}><Check x={311} y={387} size={16} color={GREEN} /></Pop>
       {/* a local total is born inside the frame… and ghosts away at close */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0.45] }} transition={{ delay: 2.9, duration: 1.0, times: [0, 0.3, 0.65, 1] }}>
-        <rect x={208} y={414} width={110} height={22} rx={8} fill="var(--panel)" />
-        <CodeTspanRow y={425} parts={<>
-          <tspan fill={GREEN}>total</tspan><tspan fill={INK2}> = </tspan><tspan fill={GREEN}>5</tspan>
-        </>} />
+        <rect x={210} y={408} width={88} height={22} rx={8} fill="var(--panel)" />
+        <CodeTspanRow x={254} y={419} parts={<><tspan fill={GREEN}>total</tspan><tspan fill={INK2}> = </tspan><tspan fill={GREEN}>5</tspan></>} />
       </motion.g>
       <MCard>
         <MNote title={L.defaultValue} color={GREEN} text={L.diesWithFrame} foot={

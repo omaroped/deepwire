@@ -1,0 +1,27 @@
+{
+ "id": "rb-fsm",
+ "course": "robotics",
+ "url": "http://localhost:3000/ar/robotics/rb-fsm?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/rb-fsm-f0.png",
+  "/tmp/loopcensus/shots/rb-fsm-f1.png",
+  "/tmp/loopcensus/shots/rb-fsm-f2.png",
+  "/tmp/loopcensus/shots/rb-fsm-f3.png",
+  "/tmp/loopcensus/shots/rb-fsm-f4.png",
+  "/tmp/loopcensus/shots/rb-fsm-f5.png",
+  "/tmp/loopcensus/shots/rb-fsm-f6.png",
+  "/tmp/loopcensus/shots/rb-fsm-f7.png"
+ ],
+ "error": null,
+ "animCount": 15,
+ "durDistinct": [
+  12
+ ],
+ "durFreq": {
+  "12": 15
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 12
+}

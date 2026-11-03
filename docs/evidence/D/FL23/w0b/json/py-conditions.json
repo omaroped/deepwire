@@ -1,0 +1,27 @@
+{
+ "id": "py-conditions",
+ "course": "python",
+ "url": "http://localhost:3000/ar/python/py-conditions?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/py-conditions-f0.png",
+  "/tmp/loopcensus/shots/py-conditions-f1.png",
+  "/tmp/loopcensus/shots/py-conditions-f2.png",
+  "/tmp/loopcensus/shots/py-conditions-f3.png",
+  "/tmp/loopcensus/shots/py-conditions-f4.png",
+  "/tmp/loopcensus/shots/py-conditions-f5.png",
+  "/tmp/loopcensus/shots/py-conditions-f6.png",
+  "/tmp/loopcensus/shots/py-conditions-f7.png"
+ ],
+ "error": null,
+ "animCount": 10,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 10
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

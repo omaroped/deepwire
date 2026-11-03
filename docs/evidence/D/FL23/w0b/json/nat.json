@@ -1,0 +1,27 @@
+{
+ "id": "nat",
+ "course": "networking",
+ "url": "http://localhost:3000/ar/networking/nat?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/nat-f0.png",
+  "/tmp/loopcensus/shots/nat-f1.png",
+  "/tmp/loopcensus/shots/nat-f2.png",
+  "/tmp/loopcensus/shots/nat-f3.png",
+  "/tmp/loopcensus/shots/nat-f4.png",
+  "/tmp/loopcensus/shots/nat-f5.png",
+  "/tmp/loopcensus/shots/nat-f6.png",
+  "/tmp/loopcensus/shots/nat-f7.png"
+ ],
+ "error": null,
+ "animCount": 19,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 19
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

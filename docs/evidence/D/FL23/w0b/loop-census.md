@@ -110,3 +110,21 @@ distinct dur in the rendered DOM, clock advances at wall time, static law 0 rows
   laws. rb-see-think-act's 9 s was the value the Director accepted with its one-clock fix
   (ORDERS 18:35). Routing the band rows belongs to the loop owners above; no limits or
   baselines were touched by this census.
+
+## Evidence landing (2026-11-03 ~18:05 Berlin, Director 18:00 order)
+
+The visual + machine evidence behind the table now lives in the repo next to this file:
+
+- `sheets/` — 45 labeled eight-frame contact sheets (one per concept, the 8 phases
+  `setCurrentTime(k·DUR/8)` of one cycle at AR 390 `?mode=loop`) plus the 2 verification
+  sheets: `firewall-verdicts.png` (second pass at the 4 verdict arrivals
+  1.9/7.9/13.9/19.9 s) and `rb-sensors-captions.png` (2× caption re-read).
+- `json/` — the 45 per-concept census JSONs (`animCount`, `durDistinct`, `durFreq`,
+  `beginCount`, `suspended`, `clockDt`, `cycle` — the numbers behind each row) plus
+  `firewall-reshoot.json` (the second pass).
+- `MD5SUMS.txt` — pins all 93 files; `md5sum -c MD5SUMS.txt` from this directory.
+- The 360 phase PNGs and 12 firewall verdict frames stay ephemeral (/tmp/loopcensus);
+  the sheets above are the repo evidence, the JSONs carry the measured durs.
+- Machine cross-check of the committed JSONs: 45/45 `durDistinct` length 1 (one clock),
+  cycles {9, 12, 24, 28, 32}, 9 rows below 20 s, 36 in band — the same rows as the
+  table above (shot on tree bd72ef1c).

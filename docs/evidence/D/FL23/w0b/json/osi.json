@@ -1,0 +1,27 @@
+{
+ "id": "osi",
+ "course": "networking",
+ "url": "http://localhost:3000/ar/networking/osi?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/osi-f0.png",
+  "/tmp/loopcensus/shots/osi-f1.png",
+  "/tmp/loopcensus/shots/osi-f2.png",
+  "/tmp/loopcensus/shots/osi-f3.png",
+  "/tmp/loopcensus/shots/osi-f4.png",
+  "/tmp/loopcensus/shots/osi-f5.png",
+  "/tmp/loopcensus/shots/osi-f6.png",
+  "/tmp/loopcensus/shots/osi-f7.png"
+ ],
+ "error": null,
+ "animCount": 20,
+ "durDistinct": [
+  12
+ ],
+ "durFreq": {
+  "12": 20
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 12
+}

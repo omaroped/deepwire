@@ -1,0 +1,27 @@
+{
+ "id": "rb-sensors",
+ "course": "robotics",
+ "url": "http://localhost:3000/ar/robotics/rb-sensors?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/rb-sensors-f0.png",
+  "/tmp/loopcensus/shots/rb-sensors-f1.png",
+  "/tmp/loopcensus/shots/rb-sensors-f2.png",
+  "/tmp/loopcensus/shots/rb-sensors-f3.png",
+  "/tmp/loopcensus/shots/rb-sensors-f4.png",
+  "/tmp/loopcensus/shots/rb-sensors-f5.png",
+  "/tmp/loopcensus/shots/rb-sensors-f6.png",
+  "/tmp/loopcensus/shots/rb-sensors-f7.png"
+ ],
+ "error": null,
+ "animCount": 92,
+ "durDistinct": [
+  28
+ ],
+ "durFreq": {
+  "28": 92
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2.02,
+ "cycle": 28
+}

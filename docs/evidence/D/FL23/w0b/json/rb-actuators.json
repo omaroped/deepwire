@@ -1,0 +1,27 @@
+{
+ "id": "rb-actuators",
+ "course": "robotics",
+ "url": "http://localhost:3000/ar/robotics/rb-actuators?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/rb-actuators-f0.png",
+  "/tmp/loopcensus/shots/rb-actuators-f1.png",
+  "/tmp/loopcensus/shots/rb-actuators-f2.png",
+  "/tmp/loopcensus/shots/rb-actuators-f3.png",
+  "/tmp/loopcensus/shots/rb-actuators-f4.png",
+  "/tmp/loopcensus/shots/rb-actuators-f5.png",
+  "/tmp/loopcensus/shots/rb-actuators-f6.png",
+  "/tmp/loopcensus/shots/rb-actuators-f7.png"
+ ],
+ "error": null,
+ "animCount": 13,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 13
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

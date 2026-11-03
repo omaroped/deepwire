@@ -1,0 +1,27 @@
+{
+ "id": "py-files",
+ "course": "python",
+ "url": "http://localhost:3000/ar/python/py-files?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/py-files-f0.png",
+  "/tmp/loopcensus/shots/py-files-f1.png",
+  "/tmp/loopcensus/shots/py-files-f2.png",
+  "/tmp/loopcensus/shots/py-files-f3.png",
+  "/tmp/loopcensus/shots/py-files-f4.png",
+  "/tmp/loopcensus/shots/py-files-f5.png",
+  "/tmp/loopcensus/shots/py-files-f6.png",
+  "/tmp/loopcensus/shots/py-files-f7.png"
+ ],
+ "error": null,
+ "animCount": 4,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 4
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2.02,
+ "cycle": 24
+}

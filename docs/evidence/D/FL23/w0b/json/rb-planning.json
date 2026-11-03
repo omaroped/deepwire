@@ -1,0 +1,27 @@
+{
+ "id": "rb-planning",
+ "course": "robotics",
+ "url": "http://localhost:3000/ar/robotics/rb-planning?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/rb-planning-f0.png",
+  "/tmp/loopcensus/shots/rb-planning-f1.png",
+  "/tmp/loopcensus/shots/rb-planning-f2.png",
+  "/tmp/loopcensus/shots/rb-planning-f3.png",
+  "/tmp/loopcensus/shots/rb-planning-f4.png",
+  "/tmp/loopcensus/shots/rb-planning-f5.png",
+  "/tmp/loopcensus/shots/rb-planning-f6.png",
+  "/tmp/loopcensus/shots/rb-planning-f7.png"
+ ],
+ "error": null,
+ "animCount": 159,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 159
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

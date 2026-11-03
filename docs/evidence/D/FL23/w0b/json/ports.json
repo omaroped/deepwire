@@ -1,0 +1,27 @@
+{
+ "id": "ports",
+ "course": "networking",
+ "url": "http://localhost:3000/ar/networking/ports?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/ports-f0.png",
+  "/tmp/loopcensus/shots/ports-f1.png",
+  "/tmp/loopcensus/shots/ports-f2.png",
+  "/tmp/loopcensus/shots/ports-f3.png",
+  "/tmp/loopcensus/shots/ports-f4.png",
+  "/tmp/loopcensus/shots/ports-f5.png",
+  "/tmp/loopcensus/shots/ports-f6.png",
+  "/tmp/loopcensus/shots/ports-f7.png"
+ ],
+ "error": null,
+ "animCount": 12,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 12
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

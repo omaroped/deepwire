@@ -1,0 +1,27 @@
+{
+ "id": "dns",
+ "course": "networking",
+ "url": "http://localhost:3000/ar/networking/dns?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/dns-f0.png",
+  "/tmp/loopcensus/shots/dns-f1.png",
+  "/tmp/loopcensus/shots/dns-f2.png",
+  "/tmp/loopcensus/shots/dns-f3.png",
+  "/tmp/loopcensus/shots/dns-f4.png",
+  "/tmp/loopcensus/shots/dns-f5.png",
+  "/tmp/loopcensus/shots/dns-f6.png",
+  "/tmp/loopcensus/shots/dns-f7.png"
+ ],
+ "error": null,
+ "animCount": 8,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 8
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

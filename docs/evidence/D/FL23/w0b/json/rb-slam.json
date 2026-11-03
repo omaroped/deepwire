@@ -1,0 +1,27 @@
+{
+ "id": "rb-slam",
+ "course": "robotics",
+ "url": "http://localhost:3000/ar/robotics/rb-slam?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/rb-slam-f0.png",
+  "/tmp/loopcensus/shots/rb-slam-f1.png",
+  "/tmp/loopcensus/shots/rb-slam-f2.png",
+  "/tmp/loopcensus/shots/rb-slam-f3.png",
+  "/tmp/loopcensus/shots/rb-slam-f4.png",
+  "/tmp/loopcensus/shots/rb-slam-f5.png",
+  "/tmp/loopcensus/shots/rb-slam-f6.png",
+  "/tmp/loopcensus/shots/rb-slam-f7.png"
+ ],
+ "error": null,
+ "animCount": 74,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 74
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2.02,
+ "cycle": 24
+}

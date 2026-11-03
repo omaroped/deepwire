@@ -1,0 +1,27 @@
+{
+ "id": "py-modules",
+ "course": "python",
+ "url": "http://localhost:3000/ar/python/py-modules?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/py-modules-f0.png",
+  "/tmp/loopcensus/shots/py-modules-f1.png",
+  "/tmp/loopcensus/shots/py-modules-f2.png",
+  "/tmp/loopcensus/shots/py-modules-f3.png",
+  "/tmp/loopcensus/shots/py-modules-f4.png",
+  "/tmp/loopcensus/shots/py-modules-f5.png",
+  "/tmp/loopcensus/shots/py-modules-f6.png",
+  "/tmp/loopcensus/shots/py-modules-f7.png"
+ ],
+ "error": null,
+ "animCount": 13,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 13
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

@@ -1,0 +1,780 @@
+✓ L1 390: census covers 44 phone-visible concepts
+✓ L1 390 /ar/networking/ip-address: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/ip-address: prev+next icons mirrored
+✓ L2 390 /ar/networking/ip-address: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/ip-address: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/dns: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/dns: prev+next icons mirrored
+✓ L2 390 /ar/networking/dns: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/dns: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/ports: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/ports: prev+next icons mirrored
+✓ L2 390 /ar/networking/ports: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/ports: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/mac-address: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/mac-address: prev+next icons mirrored
+✓ L2 390 /ar/networking/mac-address: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/mac-address: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/packets: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/packets: prev+next icons mirrored
+✓ L2 390 /ar/networking/packets: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/packets: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/dhcp: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/dhcp: prev+next icons mirrored
+✓ L2 390 /ar/networking/dhcp: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/dhcp: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/osi: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/osi: prev+next icons mirrored
+✓ L2 390 /ar/networking/osi: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/osi: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/subnetting: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/subnetting: prev+next icons mirrored
+✓ L2 390 /ar/networking/subnetting: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/subnetting: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/router-switch: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/router-switch: prev+next icons mirrored
+✓ L2 390 /ar/networking/router-switch: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/router-switch: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/tcp-udp: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/tcp-udp: prev+next icons mirrored
+✓ L2 390 /ar/networking/tcp-udp: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/tcp-udp: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/http-https: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/http-https: prev+next icons mirrored
+✓ L2 390 /ar/networking/http-https: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/http-https: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/tls: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/tls: prev+next icons mirrored
+✓ L2 390 /ar/networking/tls: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/tls: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/firewall: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/firewall: prev+next icons mirrored
+✓ L2 390 /ar/networking/firewall: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/firewall: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/vpn: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/vpn: prev+next icons mirrored
+✓ L2 390 /ar/networking/vpn: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/vpn: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-see-think-act: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-see-think-act: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-see-think-act: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-see-think-act: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-actuators: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-actuators: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-actuators: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-actuators: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-sensors: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-sensors: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-sensors: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-sensors: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-pid: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-pid: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-pid: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-pid: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-fsm: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-fsm: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-fsm: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-fsm: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-frames: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-frames: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-frames: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-frames: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-kinematics: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-kinematics: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-kinematics: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-kinematics: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-ik: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-ik: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-ik: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-ik: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-localization: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-localization: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-localization: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-localization: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-slam: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-slam: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-slam: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-slam: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-planning: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-planning: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-planning: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-planning: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-vision: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-vision: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-vision: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-vision: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-ros: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-ros: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-ros: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-ros: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-ai: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-ai: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-ai: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-ai: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-safety: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-safety: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-safety: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-safety: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-variables: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-variables: prev+next icons mirrored
+✓ L2 390 /ar/python/py-variables: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-variables: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-types: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-types: prev+next icons mirrored
+✓ L2 390 /ar/python/py-types: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-types: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-operators: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-operators: prev+next icons mirrored
+✓ L2 390 /ar/python/py-operators: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-operators: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-conditions: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-conditions: prev+next icons mirrored
+✓ L2 390 /ar/python/py-conditions: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-conditions: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-loops: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-loops: prev+next icons mirrored
+✓ L2 390 /ar/python/py-loops: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-loops: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-functions: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-functions: prev+next icons mirrored
+✓ L2 390 /ar/python/py-functions: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-functions: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-lists: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-lists: prev+next icons mirrored
+✓ L2 390 /ar/python/py-lists: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-lists: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-dicts: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-dicts: prev+next icons mirrored
+✓ L2 390 /ar/python/py-dicts: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-dicts: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-sets: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-sets: prev+next icons mirrored
+✓ L2 390 /ar/python/py-sets: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-sets: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-tuples: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-tuples: prev+next icons mirrored
+✓ L2 390 /ar/python/py-tuples: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-tuples: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-oop: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-oop: prev+next icons mirrored
+✓ L2 390 /ar/python/py-oop: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-oop: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-modules: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-modules: prev+next icons mirrored
+✓ L2 390 /ar/python/py-modules: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-modules: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-files: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-files: prev+next icons mirrored
+✓ L2 390 /ar/python/py-files: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-files: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-exceptions: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-exceptions: prev+next icons mirrored
+✓ L2 390 /ar/python/py-exceptions: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-exceptions: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-libraries: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-libraries: prev+next icons mirrored
+✓ L2 390 /ar/python/py-libraries: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-libraries: fills anchor to the RIGHT edge
+✓ L1 360: census covers 44 phone-visible concepts
+✓ L1 360 /ar/networking/ip-address: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/ip-address: prev+next icons mirrored
+✓ L2 360 /ar/networking/ip-address: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/ip-address: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/dns: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/dns: prev+next icons mirrored
+✓ L2 360 /ar/networking/dns: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/dns: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/ports: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/ports: prev+next icons mirrored
+✓ L2 360 /ar/networking/ports: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/ports: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/mac-address: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/mac-address: prev+next icons mirrored
+✓ L2 360 /ar/networking/mac-address: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/mac-address: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/packets: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/packets: prev+next icons mirrored
+✓ L2 360 /ar/networking/packets: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/packets: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/dhcp: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/dhcp: prev+next icons mirrored
+✓ L2 360 /ar/networking/dhcp: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/dhcp: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/osi: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/osi: prev+next icons mirrored
+✓ L2 360 /ar/networking/osi: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/osi: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/subnetting: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/subnetting: prev+next icons mirrored
+✓ L2 360 /ar/networking/subnetting: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/subnetting: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/router-switch: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/router-switch: prev+next icons mirrored
+✓ L2 360 /ar/networking/router-switch: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/router-switch: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/tcp-udp: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/tcp-udp: prev+next icons mirrored
+✓ L2 360 /ar/networking/tcp-udp: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/tcp-udp: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/http-https: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/http-https: prev+next icons mirrored
+✓ L2 360 /ar/networking/http-https: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/http-https: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/tls: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/tls: prev+next icons mirrored
+✓ L2 360 /ar/networking/tls: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/tls: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/firewall: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/firewall: prev+next icons mirrored
+✓ L2 360 /ar/networking/firewall: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/firewall: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/vpn: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/vpn: prev+next icons mirrored
+✓ L2 360 /ar/networking/vpn: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/vpn: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-see-think-act: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-see-think-act: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-see-think-act: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-see-think-act: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-actuators: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-actuators: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-actuators: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-actuators: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-sensors: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-sensors: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-sensors: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-sensors: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-pid: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-pid: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-pid: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-pid: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-fsm: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-fsm: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-fsm: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-fsm: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-frames: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-frames: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-frames: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-frames: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-kinematics: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-kinematics: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-kinematics: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-kinematics: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-ik: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-ik: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-ik: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-ik: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-localization: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-localization: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-localization: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-localization: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-slam: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-slam: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-slam: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-slam: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-planning: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-planning: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-planning: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-planning: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-vision: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-vision: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-vision: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-vision: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-ros: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-ros: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-ros: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-ros: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-ai: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-ai: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-ai: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-ai: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-safety: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-safety: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-safety: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-safety: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-variables: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-variables: prev+next icons mirrored
+✓ L2 360 /ar/python/py-variables: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-variables: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-types: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-types: prev+next icons mirrored
+✓ L2 360 /ar/python/py-types: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-types: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-operators: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-operators: prev+next icons mirrored
+✓ L2 360 /ar/python/py-operators: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-operators: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-conditions: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-conditions: prev+next icons mirrored
+✓ L2 360 /ar/python/py-conditions: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-conditions: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-loops: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-loops: prev+next icons mirrored
+✓ L2 360 /ar/python/py-loops: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-loops: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-functions: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-functions: prev+next icons mirrored
+✓ L2 360 /ar/python/py-functions: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-functions: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-lists: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-lists: prev+next icons mirrored
+✓ L2 360 /ar/python/py-lists: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-lists: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-dicts: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-dicts: prev+next icons mirrored
+✓ L2 360 /ar/python/py-dicts: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-dicts: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-sets: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-sets: prev+next icons mirrored
+✓ L2 360 /ar/python/py-sets: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-sets: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-tuples: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-tuples: prev+next icons mirrored
+✓ L2 360 /ar/python/py-tuples: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-tuples: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-oop: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-oop: prev+next icons mirrored
+✓ L2 360 /ar/python/py-oop: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-oop: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-modules: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-modules: prev+next icons mirrored
+✓ L2 360 /ar/python/py-modules: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-modules: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-files: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-files: prev+next icons mirrored
+✓ L2 360 /ar/python/py-files: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-files: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-exceptions: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-exceptions: prev+next icons mirrored
+✓ L2 360 /ar/python/py-exceptions: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-exceptions: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-libraries: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-libraries: prev+next icons mirrored
+✓ L2 360 /ar/python/py-libraries: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-libraries: fills anchor to the RIGHT edge
+✓ L3 390 dhcp@2: client RIGHT of server (rtl start side)
+✓ L3 390 dhcp@3: client RIGHT of server (rtl start side)
+✓ L3 390 ports: port number RIGHT of service (rtl)
+✓ L3 390 tcp-udp@2: start label RIGHT of end label (rtl sequence)
+✓ L3 390 tcp-udp@3: start label RIGHT of end label (rtl sequence)
+✓ L3 390 tcp-udp@4: start label RIGHT of end label (rtl sequence)
+✓ L3 390 vpn@1: start label RIGHT of end label (rtl sequence)
+✓ L3 390 vpn@3: start label RIGHT of end label (rtl sequence)
+✓ L3 390 firewall@1: start label RIGHT of end label (rtl sequence)
+✓ L3 390 http-https@1: start label RIGHT of end label (rtl sequence)
+✓ L3 390 http-https@3: start label RIGHT of end label (rtl sequence)
+✓ L3 390 http-https@4: start label RIGHT of end label (rtl sequence)
+✓ L3 390 router-switch@2: start label RIGHT of end label (rtl sequence)
+✓ L3 360 dhcp@2: client RIGHT of server (rtl start side)
+✓ L3 360 dhcp@3: client RIGHT of server (rtl start side)
+✓ L3 360 ports: port number RIGHT of service (rtl)
+✓ L3 360 tcp-udp@2: start label RIGHT of end label (rtl sequence)
+✓ L3 360 tcp-udp@3: start label RIGHT of end label (rtl sequence)
+✓ L3 360 tcp-udp@4: start label RIGHT of end label (rtl sequence)
+✓ L3 360 vpn@1: start label RIGHT of end label (rtl sequence)
+✓ L3 360 vpn@3: start label RIGHT of end label (rtl sequence)
+✓ L3 360 firewall@1: start label RIGHT of end label (rtl sequence)
+✓ L3 360 http-https@1: start label RIGHT of end label (rtl sequence)
+✓ L3 360 http-https@3: start label RIGHT of end label (rtl sequence)
+✓ L3 360 http-https@4: start label RIGHT of end label (rtl sequence)
+✓ L3 360 router-switch@2: start label RIGHT of end label (rtl sequence)
+✓ L4 390 ip-address@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 ip-address@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 ip-address@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 ip-address@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 ip-address@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 dns@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 dns@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 dns@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 dns@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 dns@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 ports@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 ports@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 ports@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 ports@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 ports@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 mac-address@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 mac-address@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 mac-address@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 mac-address@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 mac-address@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 packets@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 packets@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 packets@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 packets@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 packets@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 dhcp@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 dhcp@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 dhcp@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 dhcp@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 dhcp@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 osi@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 osi@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 osi@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 osi@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 osi@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 subnetting@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 subnetting@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 subnetting@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 subnetting@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 subnetting@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 router-switch@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 router-switch@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 router-switch@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 router-switch@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 router-switch@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 tcp-udp@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 tcp-udp@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 tcp-udp@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 tcp-udp@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 tcp-udp@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 http-https@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 http-https@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 http-https@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 http-https@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 http-https@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 tls@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 tls@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 tls@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 tls@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 tls@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 firewall@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 firewall@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 firewall@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 firewall@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 firewall@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 vpn@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 vpn@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 vpn@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 vpn@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 vpn@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-see-think-act@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-see-think-act@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-see-think-act@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-see-think-act@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-see-think-act@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-actuators@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-actuators@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-actuators@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-actuators@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-actuators@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-sensors@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-sensors@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-sensors@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-sensors@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-sensors@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-pid@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-pid@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-pid@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-pid@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-pid@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-fsm@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-fsm@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-fsm@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-fsm@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-fsm@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-frames@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-frames@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-frames@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-frames@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-frames@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-kinematics@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-kinematics@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-kinematics@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-kinematics@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-kinematics@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-kinematics@6: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-ik@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-ik@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-ik@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-ik@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-ik@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-localization@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-localization@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-localization@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-localization@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-localization@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-slam@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-slam@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-slam@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-slam@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-slam@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-planning@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-planning@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-planning@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-planning@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-planning@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-vision@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-vision@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-vision@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-vision@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-vision@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-ros@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-ros@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-ros@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-ros@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-ros@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-ai@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-ai@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-ai@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-ai@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-ai@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-safety@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-safety@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-safety@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-safety@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 rb-safety@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-variables@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-variables@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-variables@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-variables@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-variables@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-types@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-types@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-types@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-types@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-types@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-operators@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-operators@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-operators@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-operators@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-operators@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-conditions@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-conditions@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-conditions@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-conditions@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-conditions@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-loops@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-loops@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-loops@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-loops@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-loops@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-functions@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-functions@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-functions@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-functions@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-functions@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-lists@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-lists@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-lists@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-lists@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-lists@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-dicts@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-dicts@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-dicts@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-dicts@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-dicts@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-sets@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-sets@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-sets@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-sets@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-sets@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-tuples@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-tuples@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-tuples@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-tuples@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-tuples@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-oop@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-oop@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-oop@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-oop@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-oop@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-modules@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-modules@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-modules@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-modules@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-modules@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-files@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-files@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-files@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-files@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-files@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-exceptions@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-exceptions@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-exceptions@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-exceptions@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-exceptions@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-libraries@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-libraries@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-libraries@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-libraries@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 390 py-libraries@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 ip-address@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 ip-address@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 ip-address@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 ip-address@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 ip-address@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 dns@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 dns@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 dns@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 dns@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 dns@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 ports@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 ports@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 ports@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 ports@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 ports@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 mac-address@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 mac-address@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 mac-address@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 mac-address@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 mac-address@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 packets@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 packets@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 packets@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 packets@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 packets@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 dhcp@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 dhcp@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 dhcp@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 dhcp@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 dhcp@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 osi@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 osi@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 osi@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 osi@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 osi@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 subnetting@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 subnetting@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 subnetting@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 subnetting@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 subnetting@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 router-switch@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 router-switch@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 router-switch@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 router-switch@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 router-switch@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 tcp-udp@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 tcp-udp@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 tcp-udp@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 tcp-udp@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 tcp-udp@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 http-https@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 http-https@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 http-https@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 http-https@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 http-https@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 tls@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 tls@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 tls@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 tls@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 tls@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 firewall@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 firewall@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 firewall@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 firewall@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 firewall@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 vpn@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 vpn@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 vpn@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 vpn@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 vpn@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-see-think-act@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-see-think-act@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-see-think-act@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-see-think-act@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-see-think-act@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-actuators@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-actuators@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-actuators@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-actuators@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-actuators@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-sensors@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-sensors@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-sensors@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-sensors@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-sensors@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-pid@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-pid@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-pid@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-pid@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-pid@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-fsm@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-fsm@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-fsm@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-fsm@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-fsm@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-frames@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-frames@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-frames@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-frames@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-frames@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-kinematics@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-kinematics@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-kinematics@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-kinematics@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-kinematics@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-kinematics@6: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-ik@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-ik@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-ik@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-ik@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-ik@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-localization@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-localization@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-localization@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-localization@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-localization@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-slam@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-slam@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-slam@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-slam@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-slam@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-planning@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-planning@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-planning@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-planning@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-planning@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-vision@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-vision@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-vision@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-vision@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-vision@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-ros@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-ros@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-ros@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-ros@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-ros@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-ai@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-ai@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-ai@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-ai@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-ai@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-safety@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-safety@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-safety@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-safety@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 rb-safety@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-variables@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-variables@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-variables@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-variables@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-variables@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-types@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-types@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-types@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-types@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-types@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-operators@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-operators@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-operators@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-operators@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-operators@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-conditions@1: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-conditions@2: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-conditions@3: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-conditions@4: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-conditions@5: no LTR arrow glyph in AR text outside a code island
+✓ L4 360 py-loops@1: no LTR arrow glyph in AR text outside a code island
+✗ L4 360 py-loops: step sweep loads Error: waitForTimeout: Target page, context or browser has been closed
+✗ L4 360 py-functions: step sweep loads Error: goto: Target page, context or browser has been closed
+✗ L4 360 py-lists: step sweep loads Error: goto: Target page, context or browser has been closed
+✗ L4 360 py-dicts: step sweep loads Error: goto: Target page, context or browser has been closed
+✗ L4 360 py-sets: step sweep loads Error: goto: Target page, context or browser has been closed
+✗ L4 360 py-tuples: step sweep loads Error: goto: Target page, context or browser has been closed
+✗ L4 360 py-oop: step sweep loads Error: goto: Target page, context or browser has been closed
+✗ L4 360 py-modules: step sweep loads Error: goto: Target page, context or browser has been closed
+✗ L4 360 py-files: step sweep loads Error: goto: Target page, context or browser has been closed
+✗ L4 360 py-exceptions: step sweep loads Error: goto: Target page, context or browser has been closed
+✗ L4 360 py-libraries: step sweep loads Error: goto: Target page, context or browser has been closed
+rtl-arrows: 11 FAILURES

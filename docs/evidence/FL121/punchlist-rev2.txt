@@ -1,0 +1,94 @@
+FL121 punch list REV 2 — re-run on the current tip 16505072 (w6d, read-only, Director 21:58)
+================================================================================
+base       : git pull --rebase origin dev clean: f5277653 -> 16505072. The four
+             named tip movements verified on the tree: subnetting dfa356aa,
+             http-https 1344cc27, dhcp s2 032c16a2, rb-actuators s5 ca085b49
+             (the last also WIRES a new tail law: rb-actuators-s5-labels).
+method     : full re-enumeration, every segment run individually and appended
+             incrementally: 4 pre-segments + 191 test:ci + 24 gates:ci rows in
+             segments-rev2.tsv (latest row per index wins; append-only ledger).
+             Exit codes captured immediately after each run and VALIDATED against
+             a known-green and a known-red law before the batch started.
+scope      : read-only. Zero src bytes, zero gate/law/baseline bytes. Three laws
+             write their banked evidence files in-repo on every run (law-s5fit-
+             green.txt, FL63-ACT/law-green-both.txt, FL63-IP/law-run.txt, plus
+             D18-fit/law-green-both-vps.txt): the re-run outputs were reverted
+             post-run (git checkout --), verdicts live in this ledger and in
+             logs-rev2/. The net3w law's six per-scope census json byproducts
+             were deleted post-run (untracked). The gen trio ran byte-identical:
+             git diff --exit-code = 0 at the end of gates:ci.
+env        : node_modules + playwright chromium from the REV 1 env fixes still
+             present (disclosed there). fl88-rtl-arrows-stepper needs DW_CHROME
+             (its hardcoded sandbox browser path does not exist here) — passed
+             via env-only DW_CHROME=/home/z/.cache/ms-playwright/.../chrome,
+             zero repo bytes. TWO standalone pre-builds disclosed (setup only,
+             .next is untracked): the fresh tip needs a fresh build or the first
+             server law burns its cap; the second rebuild replaced .next WIPED
+             by a bun OOM crash inside d18-cap-occlusion (see F below).
+ledger bug : the REV 1 segments.tsv exit column is demonstrated-unreliable
+             (it records exit 0 for scene-overlap and fl27-net-teaching, both
+             RED on the ACCEPTED REV 1 punch list itself). REV 1's list was
+             built from the real banked outputs; this REV 2 re-run supersedes
+             the ledger. Two laws the REV 1 enumeration missed are classified
+             below with direct evidence.
+
+THE 11 ITEMS, MARKED RED/GREEN ON 16505072
+--------------------------------------------------------------------------------
+#  gate/test                          status   fixing SHA / note
+1  py-code-panel                      RED      same first line as REV 1 (w1i/D15-py, standing disclosure 2fb63224). w1i's 70b24cf3 moved MORE Arabic into the shared panel (the CodeTspan island), still found: YES.
+2  osi-scene s5 card                  RED      same first line (w2c5).
+3  ip-address-scene >160-char line    GREEN    fixed by 7c535b86 (w8b FL63-IP c3: the s3 sum re-tier rewrote the >160-char lines in ip-address-scene-mobile-steps.tsx; law now exits 0).
+4  http-https-scene s1+s4             RED      same first line (w3e/FL27-net). w8b's 1344cc27 fixed the DESKTOP scene label class (http-https-scene.tsx, the net3w class); this law reads http-https-scene-mobile-steps.tsx — a different file, still red.
+5  py-functions-scene-phone 64 x      RED      same first line (w1i round 12).
+6  py-exceptions-scene-phone 29 y     RED      same first line (w1i).
+7  scene-overlap                      RED      13 failures — same total as REV 1 (w7c's own 032c16a2 states "scene-overlap 13 byte-unchanged"): 6 live containment rows (dhcp EN x2 «Dot@160,320», mac-address EN x2 + AR x1, vpn AR x1 pill contract) + 1 contract + 6 selftest. Owners per REV 1: dhcp/mac-address/vpn = w2c5.
+8  teaching-text                      RED      same first line: rb-ik AR 1,4 (w7c) + tcp-udp (w5).
+9  gate-motion-map                    RED      IDENTICAL to REV 1: 32 NEW findings (baseline 1242); classification per w0b stands.
+10 docs-lint                          RED      now 2 hits: (a) loop-census.md:128 stale /45 — same as REV 1 (w0b/FL23); (b) NEW: docs/evidence/D/FL65/w0b/phone-fit-census.md:29 (says 14, producer says 45) — arrived with w0b's FL65 census ea7a7e99, i.e. after the REV 1 tree. Both w0b.
+11 scan-file-size                    RED      14 -> 12 files: slam.ts 468 retired by 4155b999 (w2c5 D18 file-budget split, slam.ts now 58 lines); py-oop-mobile 401 retired by 70b24cf3 (w1i's split into 191+295). The 12 standing: concept-overlay 621 (w5b), ambient/shared 591 (D14-py), ports 542 (D18-rtl/w2c5 — grew 533->542 via 79d367cd's class work, still over), scene-text 529 (w3), analytics 479 (lead), terminal-frame 459 (w5b), header 456 (w7), rb-localization-mobile 452 (w8b), ip-address 437 (w7), mac-address-steps 427 (w2c5), subnetting-steps 405 (w6d), py-types 401 (w7c).
+
+NEW ROWS (not on the REV 1 list)
+--------------------------------------------------------------------------------
+A  fl27-net-teaching (test:ci)      RED      4 rows: dns s4 AR unknown Latin 93.184.216.34 <- example.com; firewall s4 AR (same IP); router-switch s4 AR (LAN/WAN); vpn s1 AR (GET /report). Owner lanes (file's latest lane-token commit): dns = w6d (5a46f6bd — my lane), router-switch = w6d (cde7dc29), vpn = w2c5 (cfae9ba1), firewall = (unlabeled; last touch fb9b32ad fix(firewall-rtl) FL47-era). CLASSIFICATION: verified ALREADY RED on c5bae5fc (throwaway worktree, same 4 rows, exit 1) — the REV 1 enumeration missed it via the ledger bug above, it is NOT a new regression.
+B  d18-phone (test:ci)              RED      4 content rows + ratchet: robotics/rb-see-think-act @390 text<12 12.0px and @360 10.9px for «التغذية الراجعة» and «السر كله» (ar; the frozen birth list has 8 keys and the ratchet flags BOTH @390:text<12 and @360:text<12 as NEW sites). CLASSIFICATION: no src bytes touched rb-see-think-act since c5bae5fc (w0b's ea7a7e99 is read-only; its glob hit is evidence docs) — REV 1 missed it via the ledger bug, not a new regression. OWNER: w6d per the FL65 routing ("w6d see-think-act/safety"); the file's last lane-token commit is w2c5 afc0641b (MCapHead tag 11->12px) — both facts disclosed, arbitration to the Director. Ran at a DISCLOSED 575s cap (300s yields exit 124; the run needs 546s on this box).
+C  fl18-net-3widths-label-crossing  RED      WIRED law (27b4c94f, exits 1 while debt stands) the REV 1 enumeration never ran (absent from the REV 1 ledger entirely). Six scoped runs (ar/en x 1440/390/360, the law's documented cadence): 4 live rows, ALL at 1440 — dhcp s4 «DHCP» (1009,416) crossed by a line (ar+en) and osi s1 «وظيفة واحدة لكل طابق»/"one function per floor" (653..646,758) crossed by a line (ar+en); 0 rows at 390/360; "every key's red count only shrank" PASSES; both 1440 keys flagged NEW vs the frozen 26-key list. OWNERS: dhcp = w2c5 (catalog history) and osi = w2c5 — but the NEW-key flag + the fact dhcp-scene.tsx's latest touch is w7c's s2 cone clamp 032c16a2 are routed for the Director's arbitration. 17+1 hung-op skips disclosed in the logs (browser churn on this box).
+
+TIME-CAPPED / ENV-UNSTABLE (no content verdict — NOT marked RED)
+--------------------------------------------------------------------------------
+D  rtl-arrows          TIME-CAP   The sweep needs ~620s+ on this box (575s and 560s attempts both reached the verdict with the final L4-360 py-* block killed in-flight; "9 FAILURES"/"11 FAILURES" are ALL browser-closed transport kills of that block, zero content findings in every completed block). Past the 600s single-call ceiling; law has no scope knobs. REV 1's "green at 300s" is inconsistent with the measured sweep cost and rests on the buggy ledger.
+E  net-label-crossing  TIME-CAP   Measured ~290s/concept (2 concepts clean in 575s at NET_VW=390; 2 more in the earlier 300s attempt at 1440) — a full 3-width x 2-lang run needs hours. Zero content findings in the 4 completed concept-slices. No verdict.
+F  d18-cap-occlusion   ENV        bun OOM crash mid-sweep at the 300s AND the 575s caps (3GB box; the crash also WIPED .next once — rebuilt, disclosed above). No verdict.
+
+GREENS of note (context)
+--------------------------------------------------------------------------------
+typecheck 0 (10s), eslint 0 errors (11 warnings, 52s), scan-smil 0, test:lazy 0,
+visual-truth-fixture PASS, gen trio byte-identical + git diff --exit-code 0,
+docs-lint non-hit segments 0, secrets-in-bundle clean, visual-goldens-lint 0,
+verify-sources 0 (hermetic), workflows-lint 0, check-worklog 0 (standing rotation
+WARN), plausibility 0, and the server laws: rb-actuators-s5-labels GREEN (the new
+tail law, 0 red rows vs its 4 expected, harness contract = standalone served at
+:4311 in-call), rb-actuators-phone-fit GREEN, py-sets-s5-verdict-fit GREEN,
+ip-address-sum-fit GREEN, dns-phone-fit GREEN, d18-fit GREEN (FIT_LOCALES split
+ar 376s + en 371s, both PASS), d18-finger-drag GREEN (383s), fl88-rtl-arrows-
+stepper GREEN (395s, 0 failures, 2 in-law skips disclosed), dock-clearance x2,
+home-two-taps 180/180, a11y-chrome, terms-pageerror, lang-toggle, rtl-steppers x2,
+rb-sensors/frames/ai/fsm phone-fits, rb-kit ratchets (planning x2, localization,
+kinematics s4/s6) — full ledger in segments-rev2.tsv.
+
+NOTES
+- No fixes, no gate edits (both orders): every row above is someone else's lane
+  or a disclosed pre-existing red; the only lane-owned rows are the two
+  fl27-net-teaching AR rows (dns s4, router-switch s4 — w6d files) and the
+  d18-phone rows via the FL65 routing — reported, not touched.
+- Method deltas vs REV 1, all disclosed: two standalone pre-builds (setup),
+  DW_CHROME env for fl88-rtl-arrows-stepper (env-only), the 575s classification
+  caps for the four >300s laws (the REV 1 precedent: former 150s timeouts re-run
+  at the bigger 300s cap by the Director's own 20:20 order), the FIT_LOCALES /
+  NET_VW scoped splits where the laws provide knobs, the :4311 in-call server
+  for rb-actuators-s5-labels (its harness contract), and the c5bae5fc worktree
+  verification for the two missed-row classifications (worktree removed after).
+- Servers spawned during the enumeration were killed in-call (the sandbox kills
+  call-local background processes at the call boundary — verified; the three
+  law-helper servers that leaked past their laws were SIGKILLed during cleanup).
+- logs-rev2/ holds the verbatim outputs of every red, the two time-caps and the
+  env-unstable law; segments-rev2.tsv is the per-segment ledger (latest row wins).

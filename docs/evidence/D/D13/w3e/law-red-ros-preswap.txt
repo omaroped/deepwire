@@ -1,0 +1,21 @@
+✓ selftest: the retired-rover pattern catches the historical box rovers
+✗ selftest: the kit publishes the real rates (§5: show Hz — 30/20/50) — got false, want true
+✗ selftest: the loop convoy counts carry the 30:20 ratio — got false, want true
+✗ A: the scene imports the rover from the rb-kit barrel — got false, want true
+✗ A: the step-4 pair renders the kit rover at exactly 2 sites — got 0, want 2
+✗ A: both columns park the ONE module pose through the two views — got 0, want 2
+✗ A: the ONE pose is the scene's exported module constant (ROBOT_POSE, metres) — got false, want true
+✓ B: mobile file absent on this birth tree (pre-swap; A+C+D carry the red)
+✗ C: no retired box rover in rb-ros-scene.tsx — got false, want true
+   retired rover pattern «RoverReal» still in src/components/animations/robotics/rb-ros-scene.tsx
+✗ C: no retired box rover in rb-ros-kit.tsx — got false, want true
+   retired rover pattern «RoverReal» still in src/components/animations/robotics/rb-ros-kit.tsx
+✓ C: rb-ros-scene-mobile.tsx absent on this birth tree (n/a)
+✓ C: rb-ros-scene-tf.tsx absent on this birth tree (n/a)
+✓ C: the ambient loop draws the node graph, no robot at all
+✗ D: the two labelled pipes render at exactly 4 sites (topics + flow) — got 0, want 4
+✗ D: every pipe site is fed its REAL rate from the kit's ONE source (no hand-typed Hz) — got 0, want 4
+✓ D: no literal Hz number is hand-typed at a render site (the printed truth is ROS_HZ's)
+✗ D: the flow step carries the real payloads (photo frames / cmd arrows) — got false, want true
+✗ D: the loop declares exactly two LapConvoy counts (image : command) — got "[0,false]", want "[2,true]"
+✗ D: the loop convoy ratio equals the real 30:20 (6 dots : 4 dots over the same laps) — got false, want true

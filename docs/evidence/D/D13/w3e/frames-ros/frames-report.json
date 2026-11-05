@@ -1,0 +1,814 @@
+{
+  "generatedAt": "2026-11-05T16:53:55.866Z",
+  "base": "http://127.0.0.1:45069",
+  "concept": "rb-ros",
+  "settleMs": 2500,
+  "frames": [
+    {
+      "lang": "ar",
+      "vw": 1440,
+      "step": 1,
+      "file": "rbros-ar-1440-s1.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-04 · ROS GRAPH",
+          "نظام ROS 2 والمحاكاة",
+          "برنامج عملاق واحد ينشطر إلى ثلاث عقد، كل عقدة تبيع خدمة واحدة",
+          "برنامج عملاق واحد",
+          "/camera",
+          "يقرأ العالم",
+          "/planner",
+          "يحسب المسار",
+          "/driver",
+          "يقود العجلات",
+          "برامج صغيرة مستقلة، كل واحدة تبيع خدمة واحدة"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 1440,
+      "step": 2,
+      "file": "rbros-ar-1440-s2.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-04 · ROS GRAPH",
+          "نظام ROS 2 والمحاكاة",
+          "المواضيع أسلاك مسمّاة: الكاميرا تنشر الصور، والمخطِّط يسمع بصمت",
+          "/camera",
+          "يقرأ العالم",
+          "/planner",
+          "يحسب المسار",
+          "/driver",
+          "يقود العجلات",
+          "/image",
+          "/image",
+          "٣٠ هرتز",
+          "الكاميرا تنشر",
+          "/cmd_vel",
+          "/cmd_vel",
+          "٢٠ هرتز",
+          "المخطِّط يأمر",
+          "المخطِّط يسمع من دون أن تعلّم الكاميرا بوجوده"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 1440,
+      "step": 3,
+      "file": "rbros-ar-1440-s3.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-04 · ROS GRAPH",
+          "نظام ROS 2 والمحاكاة",
+          "الصورة تجري إلى المخطِّط، فأوامر السرعة إلى المشغّل، فتدور العجلات",
+          "/camera",
+          "يقرأ العالم",
+          "/planner",
+          "يحسب المسار",
+          "/driver",
+          "يقود العجلات",
+          "٣٠ هرتز",
+          "٢٠ هرتز",
+          "على الحديد: ٣٠ صورة و٢٠ أمر سرعة كل ثانية — الرسم أبطأ لتراه عينك",
+          "العقد تتكلم، ولا أحد يدخل داخل جاره",
+          "العقد تتكلم، ولا أحد يدخل داخل جاره"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 1440,
+      "step": 4,
+      "file": "rbros-ar-1440-s4.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-04 · ROS GRAPH",
+          "نظام ROS 2 والمحاكاة",
+          "نفس العقد على المحاكي ثم على الحديد — العقد لا تشعر بالفرق",
+          "المحاكي",
+          "Gazebo · Isaac · Webots",
+          "عالم مزيّف وحساسات مزيّفة",
+          "الحديد",
+          "الروبوت الحقيقي",
+          "/camera",
+          "/planner",
+          "/driver",
+          "نفس الكود",
+          "نفس الكود",
+          "بادلوا الحديد بمحاكي: العقد لا تشعر بالفرق"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 1440,
+      "step": 5,
+      "file": "rbros-ar-1440-s5.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-04 · ROS GRAPH",
+          "نظام ROS 2 والمحاكاة",
+          "شجرة الإحداثيات TF تجيب: أين الكاميرا نسبة إلى القاعدة؟",
+          "tf2",
+          "tf2",
+          "٥٠ هرتز",
+          "٥٠ هرتز",
+          "world",
+          "base",
+          "camera",
+          "ball",
+          "base ← world",
+          "base ← world",
+          "camera ← base",
+          "camera ← base",
+          "ball ← camera",
+          "ball ← camera",
+          "سؤال واحد يتكرر في كل عقدة تتحرك",
+          "سؤال واحد يتكرر في كل عقدة تتحرك"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "vw": 1440,
+      "step": 1,
+      "file": "rbros-en-1440-s1.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-04 · ROS GRAPH",
+          "ROS 2 & Simulation",
+          "one giant program splits into three nodes, each selling exactly one service",
+          "one giant program",
+          "/camera",
+          "reads the world",
+          "/planner",
+          "plans the route",
+          "/driver",
+          "drives the wheels",
+          "small independent programs, each selling exactly one service"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "vw": 1440,
+      "step": 2,
+      "file": "rbros-en-1440-s2.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-04 · ROS GRAPH",
+          "ROS 2 & Simulation",
+          "topics are named wires: the camera publishes images, the planner just listens",
+          "/camera",
+          "reads the world",
+          "/planner",
+          "plans the route",
+          "/driver",
+          "drives the wheels",
+          "/image",
+          "/image",
+          "30 Hz",
+          "camera publishes",
+          "/cmd_vel",
+          "/cmd_vel",
+          "20 Hz",
+          "planner commands",
+          "the planner listens without the camera ever knowing it exists"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "vw": 1440,
+      "step": 3,
+      "file": "rbros-en-1440-s3.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-04 · ROS GRAPH",
+          "ROS 2 & Simulation",
+          "an image runs to the planner, speed commands to the driver, the wheels turn",
+          "/camera",
+          "reads the world",
+          "/planner",
+          "plans the route",
+          "/driver",
+          "drives the wheels",
+          "30 Hz",
+          "20 Hz",
+          "on metal: 30 images and 20 speed commands every second — the drawing runs slower so your eye can follow",
+          "nodes talk, nobody reaches inside",
+          "nodes talk, nobody reaches inside"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "vw": 1440,
+      "step": 4,
+      "file": "rbros-en-1440-s4.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-04 · ROS GRAPH",
+          "ROS 2 & Simulation",
+          "the same nodes on the simulator, then on metal — the nodes never feel it",
+          "SIM",
+          "Gazebo · Isaac · Webots",
+          "a faked world, faked sensors",
+          "METAL",
+          "the real rover",
+          "/camera",
+          "/planner",
+          "/driver",
+          "same code",
+          "same code",
+          "swap metal for a simulator: the nodes never feel the difference"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "vw": 1440,
+      "step": 5,
+      "file": "rbros-en-1440-s5.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-04 · ROS GRAPH",
+          "ROS 2 & Simulation",
+          "the TF tree answers: where is the camera relative to the base?",
+          "tf2",
+          "tf2",
+          "50 Hz",
+          "50 Hz",
+          "world",
+          "base",
+          "camera",
+          "ball",
+          "world → base",
+          "world → base",
+          "base → camera",
+          "base → camera",
+          "camera → ball",
+          "camera → ball",
+          "one question, repeated in every moving node",
+          "one question, repeated in every moving node"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 390,
+      "step": 1,
+      "file": "rbros-ar-390-s1.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-04 · ROS GRAPH",
+          "نظام ROS 2 والمحاكاة",
+          "برنامج عملاق واحد ينشطر إلى ثلاث عقد، كل",
+          "عقدة تبيع خدمة واحدة",
+          "برنامج عملاق واحد",
+          "/camera",
+          "يقرأ العالم",
+          "/planner",
+          "يحسب المسار",
+          "/driver",
+          "يقود العجلات",
+          "برامج صغيرة مستقلة، كل واحدة تبيع خدمة",
+          "واحدة"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 593
+          },
+          "clipPx": 353,
+          "svg": {
+            "t": 184,
+            "b": 776.8,
+            "h": 592.8
+          },
+          "svgOver": 352.8
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 390,
+      "step": 2,
+      "file": "rbros-ar-390-s2.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-04 · ROS GRAPH",
+          "نظام ROS 2 والمحاكاة",
+          "المواضيع أسلاك مسمّاة",
+          "الكاميرا تنشر الصور، والمخطِّط يسمع بصمت",
+          "/camera",
+          "/planner",
+          "/image",
+          "/image",
+          "٣٠ هرتز",
+          "الكاميرا تنشر",
+          "/planner",
+          "/driver",
+          "/cmd_vel",
+          "/cmd_vel",
+          "٢٠ هرتز",
+          "المخطِّط يأمر",
+          "المخطِّط يسمع من دون أن تعلّم الكاميرا",
+          "بوجوده"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 593
+          },
+          "clipPx": 353,
+          "svg": {
+            "t": 184,
+            "b": 776.8,
+            "h": 592.8
+          },
+          "svgOver": 352.8
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 390,
+      "step": 3,
+      "file": "rbros-ar-390-s3.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-04 · ROS GRAPH",
+          "نظام ROS 2 والمحاكاة",
+          "الصورة تجري إلى المخطِّط، فأوامر السرعة",
+          "إلى المشغّل، فتدور العجلات",
+          "/camera",
+          "/planner",
+          "/image",
+          "/image",
+          "٣٠ هرتز",
+          "الكاميرا تنشر",
+          "/planner",
+          "/driver",
+          "/cmd_vel",
+          "/cmd_vel",
+          "٢٠ هرتز",
+          "المخطِّط يأمر",
+          "على الحديد",
+          "٣٠ صورة و٢٠ أمر سرعة كل ثانية",
+          "الرسم أبطأ لتراه عينك",
+          "العقد تتكلم، ولا أحد يدخل داخل جاره",
+          "العقد تتكلم، ولا أحد يدخل داخل جاره"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 593
+          },
+          "clipPx": 353,
+          "svg": {
+            "t": 184,
+            "b": 776.8,
+            "h": 592.8
+          },
+          "svgOver": 352.8
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 390,
+      "step": 4,
+      "file": "rbros-ar-390-s4.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-04 · ROS GRAPH",
+          "نظام ROS 2 والمحاكاة",
+          "نفس العقد على المحاكي ثم على الحديد",
+          "العقد لا تشعر بالفرق",
+          "المحاكي",
+          "عالم مزيّف وحساسات مزيّفة",
+          "الحديد",
+          "الروبوت الحقيقي",
+          "/camera",
+          "/planner",
+          "/driver",
+          "نفس الكود",
+          "نفس الكود",
+          "بادلوا الحديد بمحاكي",
+          "العقد لا تشعر بالفرق"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 593
+          },
+          "clipPx": 353,
+          "svg": {
+            "t": 184,
+            "b": 776.8,
+            "h": 592.8
+          },
+          "svgOver": 352.8
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 390,
+      "step": 5,
+      "file": "rbros-ar-390-s5.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-04 · ROS GRAPH",
+          "نظام ROS 2 والمحاكاة",
+          "شجرة الإحداثيات TF تجيب",
+          "أين الكاميرا نسبة إلى القاعدة؟",
+          "tf2",
+          "tf2",
+          "٥٠ هرتز",
+          "٥٠ هرتز",
+          "world",
+          "base",
+          "camera",
+          "ball",
+          "base ← world",
+          "base ← world",
+          "camera ← base",
+          "camera ← base",
+          "ball ← camera",
+          "ball ← camera",
+          "سؤال واحد يتكرر في كل عقدة تتحرك"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 593
+          },
+          "clipPx": 353,
+          "svg": {
+            "t": 184,
+            "b": 776.8,
+            "h": 592.8
+          },
+          "svgOver": 352.8
+        }
+      }
+    }
+  ],
+  "strip": {
+    "period": 12,
+    "frames": [
+      {
+        "t": 0,
+        "file": "strip-f0.png",
+        "texts": [
+          "/camera",
+          "/planner",
+          "/driver",
+          "⁦/image⁩ · ٣٠ هرتز",
+          "⁦/image⁩ · ٣٠ هرتز",
+          "⁦/cmd_vel⁩ · ٢٠ هرتز",
+          "⁦/cmd_vel⁩ · ٢٠ هرتز",
+          "نقاط الرسائل لا تتوقف"
+        ]
+      },
+      {
+        "t": 1.5,
+        "file": "strip-f1.png",
+        "texts": [
+          "/camera",
+          "/planner",
+          "/driver",
+          "⁦/image⁩ · ٣٠ هرتز",
+          "⁦/image⁩ · ٣٠ هرتز",
+          "⁦/cmd_vel⁩ · ٢٠ هرتز",
+          "⁦/cmd_vel⁩ · ٢٠ هرتز",
+          "نقاط الرسائل لا تتوقف"
+        ]
+      },
+      {
+        "t": 3,
+        "file": "strip-f2.png",
+        "texts": [
+          "/camera",
+          "/planner",
+          "/driver",
+          "⁦/image⁩ · ٣٠ هرتز",
+          "⁦/image⁩ · ٣٠ هرتز",
+          "⁦/cmd_vel⁩ · ٢٠ هرتز",
+          "⁦/cmd_vel⁩ · ٢٠ هرتز",
+          "نقاط الرسائل لا تتوقف"
+        ]
+      },
+      {
+        "t": 4.5,
+        "file": "strip-f3.png",
+        "texts": [
+          "/camera",
+          "/planner",
+          "/driver",
+          "⁦/image⁩ · ٣٠ هرتز",
+          "⁦/image⁩ · ٣٠ هرتز",
+          "⁦/cmd_vel⁩ · ٢٠ هرتز",
+          "⁦/cmd_vel⁩ · ٢٠ هرتز",
+          "نقاط الرسائل لا تتوقف"
+        ]
+      },
+      {
+        "t": 6,
+        "file": "strip-f4.png",
+        "texts": [
+          "/camera",
+          "/planner",
+          "/driver",
+          "⁦/image⁩ · ٣٠ هرتز",
+          "⁦/image⁩ · ٣٠ هرتز",
+          "⁦/cmd_vel⁩ · ٢٠ هرتز",
+          "⁦/cmd_vel⁩ · ٢٠ هرتز",
+          "نقاط الرسائل لا تتوقف"
+        ]
+      },
+      {
+        "t": 7.5,
+        "file": "strip-f5.png",
+        "texts": [
+          "/camera",
+          "/planner",
+          "/driver",
+          "⁦/image⁩ · ٣٠ هرتز",
+          "⁦/image⁩ · ٣٠ هرتز",
+          "⁦/cmd_vel⁩ · ٢٠ هرتز",
+          "⁦/cmd_vel⁩ · ٢٠ هرتز",
+          "نقاط الرسائل لا تتوقف"
+        ]
+      },
+      {
+        "t": 9,
+        "file": "strip-f6.png",
+        "texts": [
+          "/camera",
+          "/planner",
+          "/driver",
+          "⁦/image⁩ · ٣٠ هرتز",
+          "⁦/image⁩ · ٣٠ هرتز",
+          "⁦/cmd_vel⁩ · ٢٠ هرتز",
+          "⁦/cmd_vel⁩ · ٢٠ هرتز",
+          "نقاط الرسائل لا تتوقف"
+        ]
+      },
+      {
+        "t": 10.5,
+        "file": "strip-f7.png",
+        "texts": [
+          "/camera",
+          "/planner",
+          "/driver",
+          "⁦/image⁩ · ٣٠ هرتز",
+          "⁦/image⁩ · ٣٠ هرتز",
+          "⁦/cmd_vel⁩ · ٢٠ هرتز",
+          "⁦/cmd_vel⁩ · ٢٠ هرتز",
+          "نقاط الرسائل لا تتوقف"
+        ]
+      }
+    ],
+    "file": "rb-ros-loop-strip.png"
+  }
+}

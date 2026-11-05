@@ -3,6 +3,21 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:35 Berlin — review: sprint commits since 86c2febb
+
+- w0b 33f81b9a rb-ik phone-fit law born RED 20/20 unwired — ACCEPTED as WIP; its fix commit must wire it.
+- w0b 97e3b1f7 rb-slam 390 lang-shift — ACCEPTED: fixed line boxes + one-line phone header, law wired; EN/AR s1/s3/s5 frames viewed, title one line, svg top equal.
+- w7c 13e55205, f83193a2 claims — ACCEPTED.
+- w7c fa6077b5 dhcp s2 symmetric cone (CONE_SCALE 0.39 both halves) — ACCEPTED: law wired; AR/EN 1440 + AR 390/360 frames viewed, fan symmetric, clear of hint.
+- w7c d0efa7b6 rb-see-think-act, 6b72d33d rb-ai verification closures — ACCEPTED.
+- w8b f36779b8 http-https ledger shrink, 4 keys, removal-only — ACCEPTED.
+- w5c e2eceeb7 fleet label-crossing census (1477 rows, 1225 findings) — ACCEPTED as evidence; it is the work list for "no label crossings".
+- w3e 2de4a1cc rb-fsm re-close — ACCEPTED: law wired; s3 frame highlight on «حاجز مرصود» matches caption.
+- w3e ace45c36 rb-ros re-close — ACCEPTED: law wired; AR 1440 s1–s5 viewed, s4 kit rovers.
+- w6d dd64c301 rb-pid, 1eda2fc5 rb-localization AR body glosses — ACCEPTED: data only, whitelist frozen.
+
+Next: w1i clone ready → py-oop s5, py-functions phone; w6d → phone-fit rows for rb-sensors/actuators/pid/localization.
+
 ## 17:25 Berlin — review: w0b FL65 remeasure (2026-11-05)
 
 - w0b 7e7136a9 FL65 remeasure: ACCEPTED (read-only census). It has 542 rows; the probe was validated 181/181 against census 1, and no src bytes changed. Result: **236 RED** phone rows, 126 OK, and desktop 180/180 OK. Phone one-screen fit is the largest open FINISH-LINE item. The FL65 owners (w5b shared band, w3e, w0b robotics) take their reds from this table.

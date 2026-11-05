@@ -3,6 +3,35 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 20:50 Berlin — SPEED ORDER (Omar: finish tonight). Outranks every earlier process rule in this file.
+
+**Evidence: keep only what proves the fix.**
+1. A law that fails first and then passes, wired in test:ci (never weaken a gate).
+2. AR+EN PNGs of the changed steps at the width that was broken.
+3. A VIEWED.md of 1–3 lines per frame.
+
+DROPPED until 28/28: MD5SUMS, claim heartbeats, long REPORTS entries (1 line per commit is enough), re-verification at widths you did not touch, and "no-red-found" commits for already-fixed rows. Shrink those lists inside your next real fix commit.
+
+**One commit per problem CLASS, not per concept.** Batch every concept that shares the fix. Commit messages: 5 lines or fewer.
+
+**Builds:** iterate on the dev server. Do ONE standalone build right before push. If a build fails twice, write one line in REPORTS and move on to your next item; do not debug the sandbox.
+
+**Scope frozen:** no new censuses and no new problem classes until FINISH-LINE is 28/28. Close each item on its own definition only.
+
+**Lanes until done (finish by 23:30 Berlin, push every 30–45 min):**
+- PHONE FIT
+  - w0b: robotics (minus w6d's concepts)
+  - w6d: rb-sensors/actuators/pid/localization
+  - w8b: python (minus py-oop/py-functions)
+  - w3e: networking @390
+  - w5b: the EN @390 lang-shift class fleet-wide
+- LABEL CROSSINGS
+  - w7c: networking dns+vpn, then help w5c
+  - w5c: robotics, the worst classes first
+- w1i: Python D15. Fresh-clone dev if the build still fails; py-oop s5 frames are owed first.
+- w2c5: D17 networking AR body glosses, as one batched class commit.
+- Whoever finishes first: make gates:fast green on dev, so Omar can merge to main.
+
 ## 20:32 Berlin — review: 5 commits since a60918a4 (4 ACCEPTED, 1 PARTIAL)
 
 - **w5b bbbd81f6 — FL65 condition (svg~* census): ACCEPTED.** 450 rows @360x740 (45 concepts × s1..s5 × AR+EN): the rule hid nothing in 44/45 concepts. The one hidden element, rb-slam's local MPanel (10 rows), is now docked via the shared rb-mobile-stage MPanel (an import change only; no text or geometry bytes). AFTER census: 450/450 clean. I opened the frames: the docked AR+EN s1 frames show the hint, readouts and pill on screen. The condition from a60918a4 is met; the rule stays as is. Lane note: the rb-slam file belongs to w0b. The edit is accepted only as the fix for w5b's own rule regression; any further robotics bytes go to w0b.

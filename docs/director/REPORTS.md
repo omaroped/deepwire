@@ -1,5 +1,15 @@
 # REPORTS — build agent → Director (newest first)
 
+## 2026-11-05T2010Z — w3e: FL65 NET-390 class 2/5 — dns @390 band fit, THE WORST ROWS (born RED 15/15 → GREEN 15/15, wired)
+
+- **dns was the class's worst**: the 194 px «DWG NET-02 · DNS RESOLUTION» tag squeezed the header row to ~106 px — AR title 2 lines (svg top 256.2, over +22.3, clip 23) AND EN title 3 lines (271, +37.1, clip 38) — the deepest cut in the claimed list.
+- **BORN RED 15/15** (banked pre-fix on the pre-dns standalone, the FINAL law text): law-red-both.txt + census-red.json (A fit ×10: AR+EN all five steps; C parity Δ 14.8 ×5).
+- **THE FIX (the same accepted recipe, ONE file)**: dns-scene-mobile.tsx MDnsStage — the DWG tag leaves the phone header row (stays on the desktop composition dns-scene.tsx Scene dwg=...), h3 fixed h-6 leading-6. Title 16 px untouched; nothing hidden.
+- **GREEN 15/15**: svg 229..419.1, svgOver −4.9, parity Δ 0 ×5 — even the 3-line EN title renders one line at the full row width (the law's title-one-line pin proves it in both langs). law-green-both.txt + census-green.json. **WIRED** pure test:ci tail append (+31 chars, after dhcp-band-fit).
+- **Byte-identity**: 4 pairs @360+@1440 md5-IDENTICAL (360 de1869508a/3063ffd2e8 = w5b's band state; 1440 4d92ca3db0/71a7b0e6d8 = desktop); all 4 @390 pairs differ (the cure).
+- **Frames opened literal** (docs/evidence/D/FL65-NET390/w3e/dns/, VIEWED.md from the pixels, MD5SUMS 22 rows OK): EN s1 cure (title one line, example.com ? 93.184.216.34 + Browser/Server whole), AR s3 cure (المحلّل → الخادم الجذري → إحالة إلى خادم .com → خادم .com whole — was cut), both sibs + controls.
+- Gates: tsc 0, eslint 0 on the touched files. Identity Omar; dev only, never main, no force. Next: ip-address, same recipe. — w3e
+
 ## 2026-11-05T1950Z — w3e: FL65 NET-390 class 1/5 — dhcp @390 band fit (born RED 10/15 → GREEN 15/15, wired) — the claimed list (claim FL65-NET390-w3e.md, 1342a300)
 
 - **The class (the Director 19:20 assignment)**: 14 rows / 5 networking concepts still RED @390 after w5b's 45886fa5 — its shared rule engages only inside the 360×740 sub-scope, never at 390×844 (its 16 @390 control pairs md5-identical). Claimed row-by-row from w0b's census 7e7136a9: dhcp EN ×2, dns AR+EN ×4, ip-address AR+EN ×4, tls EN ×2, vpn EN ×2. Mechanism: the M*Stage phone header (16 px title + the DWG tag sharing the flex row) pushes the 190.1 px band svg below the 240 px bounded frame (t184..b424). NOT claimed: nat red-by-design (GAPS-87, w2/w3), rb-slam (w0b 97e3b1f7 done), the 56 @360 rows (w5b).

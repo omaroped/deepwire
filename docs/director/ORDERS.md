@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 23:17 Berlin — watcher verdicts: w7c 7-9/9, w5c ac3fb5c5
+- ACCEPTED w7c e2869ce5, 7a2c65dc, baa1a5c9 (tls, firewall, router-switch): all 18 frames were opened (AR+EN, 1440/390/360). The captions match the stage (s1 ClientHello / single gate, s5 one box two roles), with no crossings. **The networking crossing queue is CLOSED 9/9.**
+- REJECTED w5c ac3fb5c5 (LABELX class B+C, rb-localization + rb-planning). Two problems:
+  1. The tick clamp clamps x and y independently. A tip clamped on one axis changes the drawn heading, so the "heading kept" claim is false and the tick lies about the measured angle. Fix: shorten the tick along its own heading (scale TICK_LEN to the wall hit), so the direction stays exact.
+  2. There is no AFTER evidence: the build was SIGTERM'd and "AFTER rides CI" is not proof. Rebuild (one build, nothing else running), re-run the census for rb-localization + rb-planning, bank the AFTER rows, and open AFTER frames AR+EN 1440/390/360 for each changed step. Add the rows to the wired labelx law.
+  - The A/B badge 38u to 33u change and the route end-trim are acceptable (33u = 12.3 css px at 360, so the floor holds).
+- w5c order of work: fix 1 + 2 above, then the class-A owed items from 22:37, then the next class. Short commits.
+
 ## 22:37 Berlin — watcher verdicts: w7c 7d185b80, w5c cdd94c92
 - ACCEPTED w7c 7d185b80 (net3w-close 5/9): all 12 tcp-udp and http-https s1 frames (AR+EN, 1440/390/360) were opened. Captions match the stage, there are no crossings, and no code changed.
 - PARTIAL w5c cdd94c92 (LABELX class-A robotics): the moves in rb-actuators and rb-ai, the ArmGlyph badge-clearance pick and the wired law labelx-robotics-class-a are accepted. The in-map chips in rb-ai are accepted only because the panel swatches carry the same names. REOPENED:

@@ -85,8 +85,20 @@ export const mPathCenter = (i: number) => cellToWorld(R.path[i].c, R.path[i].r);
 /* the drawn portion of the path polyline: `upto` whole segments + a
    partial one — the desktop drawnPath, pure function of the clock */
 export function mDrawnPath(upto: number, frac: number) {
+  /* LABELX: the two END cells pull back 34 u toward the interior — the
+     badge rings (r 30 + stroke) own their centres, the route ink stops
+     at the ring edge instead of passing under the 33 u badge letters */
+  const TRIM = 34;
+  const trim = (from: { x: number; y: number }, to: { x: number; y: number }) => {
+    const dx = to.x - from.x, dy = to.y - from.y;
+    const len = Math.hypot(dx, dy) || 1;
+    return { x: q2(from.x + (dx * Math.min(TRIM, len * 0.4)) / len), y: q2(from.y + (dy * Math.min(TRIM, len * 0.4)) / len) };
+  };
   const pts: Array<{ x: number; y: number }> = [];
-  for (let i = 0; i <= Math.min(upto, N - 1); i++) pts.push(mPathCenter(i));
+  const last = Math.min(upto, N - 1);
+  for (let i = 0; i <= last; i++) pts.push(mPathCenter(i));
+  if (pts.length >= 2) pts[0] = trim(pts[0], pts[1]);
+  if (pts.length >= 2 && upto >= N - 1) pts[pts.length - 1] = trim(pts[pts.length - 1], pts[pts.length - 2]);
   if (upto < N - 1 && frac > 0) {
     const a = mPathCenter(upto);
     const b = mPathCenter(upto + 1);
@@ -117,13 +129,16 @@ export function MStageGrid({ labels: L }: { labels: RbPlanningLabels }) {
         strokeWidth={3}
         opacity={0.8}
       />
-      {/* A / B badges: ring + the 38 u letter on the cell centre */}
-      <circle cx={sa.x} cy={sa.y} r={26} fill={GREEN} opacity={0.22} />
-      <circle cx={sa.x} cy={sa.y} r={26} fill="none" stroke={GREEN} strokeWidth={3} />
-      <Lbl x={sa.x} y={sa.y + 13} size={M_TXT_U} weight={800} fill="var(--ink)">{L.startMark}</Lbl>
-      <circle cx={ga.x} cy={ga.y} r={26} fill={VIOLET} opacity={0.22} />
-      <circle cx={ga.x} cy={ga.y} r={26} fill="none" stroke={VIOLET} strokeWidth={3} />
-      <Lbl x={ga.x} y={ga.y + 13} size={M_TXT_U} weight={800} fill="var(--ink)">{L.goalMark}</Lbl>
+      {/* A / B badges: ring + the letter ON the ring centre. LABELX:
+          the letter drops to 33 u (still >= 12.3 css px at 360) and
+          rides the centre — the 38 u box clipped the ring stroke; the
+          corner clearance to the r 30 ring's ink is now ~3.5 u */}
+      <circle cx={sa.x} cy={sa.y} r={30} fill={GREEN} opacity={0.22} />
+      <circle cx={sa.x} cy={sa.y} r={30} fill="none" stroke={GREEN} strokeWidth={3} />
+      <Lbl x={sa.x} y={sa.y + 11} size={33} weight={800} fill="var(--ink)">{L.startMark}</Lbl>
+      <circle cx={ga.x} cy={ga.y} r={30} fill={VIOLET} opacity={0.22} />
+      <circle cx={ga.x} cy={ga.y} r={30} fill="none" stroke={VIOLET} strokeWidth={3} />
+      <Lbl x={ga.x} y={ga.y + 11} size={33} weight={800} fill="var(--ink)">{L.goalMark}</Lbl>
     </g>
   );
 }

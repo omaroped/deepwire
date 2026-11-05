@@ -60,20 +60,31 @@ export interface Tick {
    Plain <line> elements recomputed per render — NO per-particle
    framer-motion; the whole cloud fades in as ONE motion.g. Every
    endpoint passes through the kit view (q2). */
-export function TickCloud({ view, ticks, color = VIOLET, delay = 0 }: {
+export function TickCloud({ view, ticks, color = VIOLET, delay = 0, clipTo }: {
   view: View;
   ticks: readonly Tick[];
   color?: string;
   delay?: number;
+  /** LABELX: optional world-space clamp for the tick TIPS — the ticks
+      mark returns ON the walls; a tip whose heading pokes past the wall
+      crossed the landmark digits and the DWG plate (the census class).
+      Clamping the tip keeps the base (the measured truth) and the
+      heading's drawn direction honest. */
+  clipTo?: { minX: number; minY: number; maxX: number; maxY: number };
 }) {
   return (
     <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay, duration: 0.5 }}>
       {ticks.map((t, i) => {
         const c = view.toScreen({ x: t.x, y: t.y });
-        const tip = view.toScreen({
-          x: q2(t.x + Math.cos(t.th) * TICK_LEN),
-          y: q2(t.y + Math.sin(t.th) * TICK_LEN),
-        });
+        const tipW = {
+          x: t.x + Math.cos(t.th) * TICK_LEN,
+          y: t.y + Math.sin(t.th) * TICK_LEN,
+        };
+        if (clipTo) {
+          tipW.x = Math.min(clipTo.maxX, Math.max(clipTo.minX, tipW.x));
+          tipW.y = Math.min(clipTo.maxY, Math.max(clipTo.minY, tipW.y));
+        }
+        const tip = view.toScreen({ x: q2(tipW.x), y: q2(tipW.y) });
         return (
           <line key={i} x1={c.x} y1={c.y} x2={tip.x} y2={tip.y} stroke={color} strokeWidth={t.w} strokeLinecap="round" opacity={t.op} />
         );

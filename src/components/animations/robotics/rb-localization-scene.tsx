@@ -39,7 +39,7 @@ import type { GuidedSceneProps } from "../registry";
 import type { RbLocalizationLabels } from "./rb-localization-scene-labels";
 import { MobileRobotGlyph, Room, Landmark, fmtLen, q2 } from "./rb-kit";
 import { weightedEstimate } from "@/lib/localization/particle-filter";
-import { buildGuidedRun, buildRepeatRun, WALLS, LANDMARKS } from "@/lib/localization/scenario";
+import { buildGuidedRun, buildRepeatRun, WALLS, LANDMARKS, ROOM_BOUNDS } from "@/lib/localization/scenario";
 import {
   ACC, AMBER, CYAN, GREEN, VIOLET, VIEW,
   TickCloud, RangeRays, LandmarkPulse, BeliefEllipse, MiniErrorPlot,
@@ -265,6 +265,7 @@ function StepWhere({ labels: L }: { labels: RbLocalizationLabels }) {
         view={VIEW}
         ticks={G.uniform.map((p) => ({ x: p.x, y: p.y, th: p.th, op: BASE_OP, w: BASE_W }))}
         delay={0.25}
+        clipTo={ROOM_BOUNDS}
       />
       {/* the TRUE pose — present but hidden behind the question */}
       <g opacity={0.35}>
@@ -298,7 +299,7 @@ function StepMove({ labels: L, stepT }: { labels: RbLocalizationLabels; stepT: n
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <StageRoom lang={L.lang} />
-      <TickCloud view={VIEW} ticks={moveTicks(stepT)} delay={0.2} />
+      <TickCloud view={VIEW} ticks={moveTicks(stepT)} delay={0.2} clipTo={ROOM_BOUNDS} />
       {/* the true robot glides truth0→truth1; the kit draws its trail */}
       <MobileRobotGlyph pose={pose} view={VIEW} trail={legTrail(G.truth0, pose)} />
       <motion.g initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.45, ...EASE }}>
@@ -314,7 +315,7 @@ function StepSense({ labels: L, stepT }: { labels: RbLocalizationLabels; stepT: 
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <StageRoom lang={L.lang} />
-      <TickCloud view={VIEW} ticks={senseTicks(stepT)} delay={0.2} />
+      <TickCloud view={VIEW} ticks={senseTicks(stepT)} delay={0.2} clipTo={ROOM_BOUNDS} />
       {/* the measured ranges — REAL numbers from G.ranges, landmark order */}
       <RangeRays
         view={VIEW}

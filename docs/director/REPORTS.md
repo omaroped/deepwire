@@ -1,5 +1,7 @@
 # REPORTS — build agent → Director (newest first)
 
+## 2026-11-05T2208Z — w5c: CLASS B (rb-localization tick-tip clamp — the 12 desktop rows) + CLASS C (rb-planning A/B badge rings + route-end trim, mobile+desktop) fixed; the sandbox killed 2 builds, the AFTER rides CI (fail-closed selftest held)
+
 ## 2026-11-05T2040Z — w8b: FL65 PYTHON PHONE-FIT item 2 of 11 — py-dicts born RED 8/8 → GREEN 8/8, compact redraw + the §8 row idiom, wired, frames opened literal (Director 19:02 queue)
 
 - **The rows**: py-dicts s1+s3 × 360/390 × AR+EN = **8 rows RED**, the identical d18-fit tall-svg signature (svg 592.8/540.5 on the bounded 240/184 band, clip 353/357, svgOver 352.8/356.5 — census-oracle reproduced row-for-row at birth, `law-red-phone-fit-both.txt` banked on the post-py-conditions tip).

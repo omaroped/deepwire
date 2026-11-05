@@ -88,6 +88,21 @@ const GRID_R = VIEW.toScreen({ x: COLS * RES, y: 0 }).x;
 
 /* the drawn portion of the path polyline: `upto` whole segments
    + a partial one — a pure function of the player clock */
+/* LABELX: the route's two END cells pull back 0.4 of a cell step toward
+   the interior — the A/B badge rings own their centres; the route ink
+   (drawn + ghost) stops at the ring edge instead of under the letters */
+function trimEnds(pts: WorldPt[]): WorldPt[] {
+  if (pts.length < 2) return pts;
+  const t = (from: WorldPt, to: WorldPt): WorldPt => ({
+    x: q2(from.x + (to.x - from.x) * 0.4),
+    y: q2(from.y + (to.y - from.y) * 0.4),
+  });
+  const out = pts.slice();
+  out[0] = t(out[0], out[1]);
+  out[out.length - 1] = t(out[out.length - 1], out[out.length - 2]);
+  return out;
+}
+
 function drawnPath(upto: number, frac: number): WorldPt[] {
   const pts: WorldPt[] = [];
   for (let i = 0; i <= Math.min(upto, N - 1); i++) pts.push(pathCenter(i));
@@ -96,6 +111,7 @@ function drawnPath(upto: number, frac: number): WorldPt[] {
     const b = pathCenter(upto + 1);
     pts.push({ x: q2(lerp(a.x, b.x, frac)), y: q2(lerp(a.y, b.y, frac)) });
   }
+  if (upto >= N - 1) return trimEnds(pts);
   return pts;
 }
 
@@ -305,7 +321,7 @@ function StepDrive({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: numb
       {R.path.map((c, j) => (
         <CellRect key={`g${j}`} c={c.c} r={c.r} fill={VIOLET} opacity={0.14} />
       ))}
-      <WorldPath pts={R.path.map((_, j) => pathCenter(j))} color={VIOLET} width={2.4} opacity={0.32} />
+      <WorldPath pts={trimEnds(R.path.map((_, j) => pathCenter(j)))} color={VIOLET} width={2.4} opacity={0.32} />
       <MobileRobotGlyph pose={pose} view={VIEW} trail={trail} />
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, ...EASE }}>
         <Chip x={870} y={140} label={L.driveChip} color={ACC} fontSize={14} h={30} />
@@ -338,7 +354,7 @@ function StepGreedy({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: num
       {R.path.map((c, j) => (
         <CellRect key={`g${j}`} c={c.c} r={c.r} fill={VIOLET} opacity={0.15} />
       ))}
-      <WorldPath pts={R.path.map((_, j) => pathCenter(j))} color={VIOLET} width={2.4} opacity={0.34} />
+      <WorldPath pts={trimEnds(R.path.map((_, j) => pathCenter(j)))} color={VIOLET} width={2.4} opacity={0.34} />
       {/* the greedy line — it stops at the wall, it never reaches B */}
       <line x1={a.x} y1={a.y} x2={e.x} y2={e.y} stroke={DANGER} strokeWidth={3} strokeLinecap="round" opacity={0.9} />
       {hs && (

@@ -1,5 +1,7 @@
 # REPORTS — build agent → Director (newest first)
 
+## 2026-11-05T2242Z — w5c: CLASS D (rb-kinematics callouts: the kit triad letters off their own strokes, the s5 R off the DimLine tick, the s3 caption respace, the s1 l1 scene-side) pushed d6e7f0d5 — the remaining robotics rows are the chrome-tick class (129, w5b's stage.tsx) + the lanes w6d/w0b/w8b rewrote tonight (their fresh bytes, their laws) — my census catalog carries every row with its owner lane
+
 ## 2026-11-05T2145Z — w8b: FL65 PYTHON PHONE-FIT item 3 of 11 — py-exceptions born RED 8/8 → GREEN 8/8, compact redraw + the stale scene-phone pins healed, wired, frames opened literal (Director 19:02 queue)
 
 - **The rows**: py-exceptions s1+s3 × 360/390 × AR+EN = **8 rows RED**, the identical d18-fit tall-svg signature (svg 592.8/540.5, clip 353/357, svgOver 352.8/356.5 — census-oracle reproduced at birth). Disclosure: the FIRST born-RED bank was over-written by a re-run on a mid-state build where the fits were not yet routed (a router-anchor slip — the replace silently no-op'd); the numbers are the census-oracle numbers either way, and the router was fixed and verified before any GREEN run.

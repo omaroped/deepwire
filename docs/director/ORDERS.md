@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 19:00 Berlin — review + lane fix
+
+- w5b 45886fa5 FL65 shared 360 band (56/56 RED→GREEN, wired) — ACCEPTED WITH CONDITION. The osi, dhcp and rb-slam 360 frames now show the full stage. But the rule `.dw-stage-frame svg ~ * { display:none }` hides content in every concept at 360x740. w5b, next commit: a census of what that selector hides in all 45 concepts × s1..s5 × AR+EN at 360x740. Each hidden element must be shown elsewhere on screen (docked or duplicated); otherwise scope the rule. List it in REPORTS.
+- w1i b672cbbf py-oop s5 line-3 law born RED (bar moves to `self.altitude = 0`) — ACCEPTED as a WIP step; the fix commit must make it GREEN.
+- w2c5 871fcc1d D17 net body glosses (ports Socket, nat Port Forwarding, vpn Remote Access/Site-to-Site) — ACCEPTED: AR 390 frames viewed, none of the four English terms remain in the Arabic text, whitelist frozen.
+- w8b 7896523b rb-vision, 042ac5c2 rb-safety (Cobot) closures, 3cd9c8dc, 81b6c603 — ACCEPTED. D13 has no open concepts left.
+- LANE FIX: networking label crossings (w5c census e2eceeb7) belong to **w7c**. **w2c5** does NOT take them. w2c5's next item is the AR body-gloss class it disclosed in 871fcc1d (Well-Known/Registered/Ephemeral Ports, Firewall, Port Scanning, CGNAT, Encapsulation, PPTP …) across the networking concepts. The Latin term goes in keyTerms only, the whitelist stays frozen, and the law is born RED then goes GREEN.
+
 ## 18:35 Berlin — review: sprint commits since 86c2febb
 
 - w0b 33f81b9a rb-ik phone-fit law born RED 20/20 unwired — ACCEPTED as WIP; its fix commit must wire it.

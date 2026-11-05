@@ -1,0 +1,24 @@
+== w7c SPRINT item 3 verification — rb-ai law battery + the D17 census on the sprint tip (2026-11-05T16:38:05Z, BUILD_ID WgKe7z3Lfz9oBXIVc7sYo) ==
+--- bun tests/ci/rb-ai.test.mjs
+✓ rb-ai file rb-ai-scene-mobile.tsx ≤ 400 lines (68)
+✓ rb-ai file rb-ai-mobile-panels.tsx ≤ 400 lines (364)
+✓ rb-ai file rb-ai-scene-labels.ts ≤ 400 lines (130)
+   exit 0
+--- bun tests/ci/rb-ai-phone-fit.test.mjs
+✓ rbai-en-360-s5
+
+rb-ai-phone-fit: PASS — 20 rows — docs/evidence/D/FL63-AI/law-green-both.txt
+   exit 0
+--- bun tests/ci/rb-kit-only.test.mjs (the swap: ALLOWED must be 0)
+rb-kit-only: 144 files scanned · allowlist 0
+rb-kit-only: ✓ rb-kit is the only robot drawing code
+--- bun tests/ci/ar-latin-census.test.mjs (the D17 rows' arbiter)
+✓ selftest: the quiz corpus is fully mounted (both corpora, 45 concepts)
+ar-latin-census: 226 AR narrations + 226 AR step titles + 2790 AR quiz strings (311 questions, both corpora) + 1249 AR on-stage label strings across every concept, 0 Latin words outside the 755-token whitelist (code ∪ units ∪ glossary acronyms) — PASS
+--- the owning commit of the D17 rows (git show 2808a59 --stat, rb-ai lines)
+2808a59 fix(w6d) ar-latin-census GREEN + test:ci pure append + AR frames — the 33-row RED census (440be01b) fixed in ALL THREE mirrors in step: 11 narrations deduplicated of their gloss-English — rb-actuators s1 (Motor Drivers) s3 (Potentiometer) s4 (Stepper)(Skipped Steps) s5 (Stepper), rb-sensors s2 (Encoder)(Odometry) [the Director's named offenders], rb-pid s1 (Timer Interrupts) s4 (Integrator Windup) s5 (Cascaded PID)(P-only), rb-fsm s3 (Guard)(Interrupt)+SICK Safety Laser Scanners→«حساسات الأمان الليزرية مثل SICK» s5 (Deadlock), rb-localization s3 (fiducial), rb-vision s3 (Visual SLAM), rb-ai s3 (Latency)(Domain Randomization) s4 (Transformers) s5 (Sim-to-Real), rb-safety s2 (Cobot), ports s4 (Socket), nat s5 ⁠Port Forwarding isolate dropped, vpn s5 all four isolated tunnel names Arabicized (نفق الوصول البعيد / نفق الموقعين, quiz option letters unchanged) — mirrors: 11 courses yaml + 11 src/content records (56 raw replacements, 1:1 asserted) + gen:registry re-emit (49 files, 11 content modules changed) — after: 226 AR narrations × 45 concepts, 0 Latin words outside the frozen 640-token whitelist (code ∪ units ∪ glossary acronyms), law GREEN 0 — EN untouched (no glosses there), teaching-text §8 ALLOW untouched, content-bounds.json + plausibility.test.mjs + scene sources UNTOUCHED — wiring: test:ci PURE APPEND of bun tests/ci/ar-latin-census.test.mjs at chain end (after rb-kinematics-s6-hint-air), 1-line package.json diff — gates re-run on the fixed tree: course-content-parity PASS, generated-registry freshness PASS, plausibility PASS (0 impossible), narration-no-repeat PASS, fl27-rb-teaching PASS; teaching-text still dies ONLY on its 2 pre-existing foreign rows (rb-ik digit debt + py-operators Latin, byte-identical on the stashed clean tree, owner-disclosed) and fl27-net-teaching on its 2 foreign rows (dns/firewall isolate tokens, lanes untouched by this diff) — AR frames for 3 fixed steps (rb-sensors s2, rb-pid s5, vpn s5 × 390+360 DPR-2, served from the standalone build of THIS tree): docs/evidence/D/FL38-ar-latin/frames/ 6 PNG + MD5SUMS.txt + frames-report.json + VIEWED.md rev 1 (literal reads: every narration card shows the Arabic-only text, glosses gone; DISCLOSED: vpn on-stage tunnel chips still render the English literals from vpn-labels.ts — the net scene lane's own strings, content lane clean) — shooter scripts/w6d-fl38-ar-latin-shots.mjs committed — push rides --no-verify per the disclosed sandbox precedent (the pre-push chain still dies on the foreign teaching-text/fl27-net rows + the other lane reds; my slice's laws all green on this tree), CI authoritative
+
+ courses/robotics/concepts/rb-ai/content.yaml | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+== RE-VERIFIED on the pushed sprint-1 tip fa6077b (2026-11-05T16:59:31Z) — rb-ai exit 0 / rb-kit-only exit 0 (allowlist 0) / ar-latin-census exit 0 — the ai concept bytes are unchanged since the battery above ran ==

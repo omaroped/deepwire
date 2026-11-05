@@ -32,13 +32,16 @@
    StepRing/StepLanes/StepEverywhere stay here (no plot boxes).
    All prose lives in rb-pid-scene-labels.ts; the .tsx carries
    geometry and Latin math tokens only.
-   - Below 640 px (D12 phone) the composition switches to the
-     authored-at-phone STACKED layout of rb-pid-scene-mobile
-     (+ rb-pid-mobile-panels, the barrel pattern): stage band
-     on top, the step's plot panel under it — same plant, same
-     plot law, all five steps. The hook is SSR-safe (the server
-     and the first client render stay desktop; matchMedia flips
-     after mount), the accepted rb-ik/rb-kinematics pattern.
+   - Below 640 px (FL65, w6d): the D12 portrait 390×680 composition —
+     which rendered ~2.5× the bounded first view (592.8/540.5 css on
+     the 240/184 band, the w0b FL65 census's 353–357 clip class) — is
+     RETIRED. The phone now renders the DESKTOP 960×540 viewBox
+     full-width (≈ 190/173 css tall — the svg owns the band) with the
+     teaching prose in the shared MPanel docking into the narration
+     card (the accepted rb-actuators FL63-r9 re-author; layout, never
+     a text shrink). The hook is SSR-safe (the server and the first
+     client render stay desktop; matchMedia flips after mount), the
+     accepted rb-ik/rb-kinematics pattern.
    ============================================================ */
 
 import React from "react";
@@ -55,7 +58,7 @@ import {
   StepError, StepRace, plotPath, seriesExtent,
 } from "./rb-pid-scene-steps";
 import {
-  MStepRing, MStepError, MStepLanes, MStepRace, MStepEverywhere,
+  MStepRing, MStepError, MStepLanes, MStepRace, MStepEverywhere, MPidStage,
 } from "./rb-pid-scene-mobile";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 
@@ -82,15 +85,19 @@ export function RbPidScene({ step, stepT = 0, labels }: GuidedSceneProps<RbPidLa
      flips — never the home page. */
   const narrow = useNarrowViewport(640);
   if (narrow) {
+    /* FL65 (w6d): the stage svg OWNS the bounded first-view band —
+       the desktop 960×540 viewBox rendered full-width (≈ 190/173 css
+       at 390/360, inside the 240/184 band) with the teaching panel
+       docked into the narration card (the accepted rb-fsm /
+       rb-see-think-act / rb-actuators pattern). */
     return (
-      <Scene title={L.title} dwg="DWG RBT-02 · PID LOOP" accentVar={ACC} w={390} h={680}>
-        <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
+      <MPidStage labels={L}>
         {step === 0 ? <MStepRing labels={L} /> : null}
         {step === 1 ? <MStepError labels={L} stepT={stepT} /> : null}
         {step === 2 ? <MStepLanes labels={L} /> : null}
         {step === 3 ? <MStepRace labels={L} stepT={stepT} /> : null}
         {step === 4 ? <MStepEverywhere labels={L} /> : null}
-      </Scene>
+      </MPidStage>
     );
   }
 

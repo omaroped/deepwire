@@ -1,56 +1,95 @@
 "use client";
 
 /* ============================================================
-   Rb-localization scene — MOBILE composition (6-d, D18).
-   At 390 the 960×540 room shrank to ~330 px and every label
-   fell under the 12 px law. Authored AT the phone width
-   (viewBox 390×680): nothing authored under 16 u — the vt
-   stage scale lands 16 u at ≈12.7 px @360 / ≈13.9 px @390
-   (the 17:25 fix lane). The room rides the ONE pinned MVIEW below
-   (walls y 84.5..216.5 — the whole room, hatch ink 75..226, fits the
-   phone stage frame's visible band, fold 275.3 @390 / 231.5 @360), the
-   step's readouts stacked
-   BELOW the map (chip lane y ≈ 252 + panel 446..636) — the
-   rb-ik D4l stacked-card architecture: same kit, same scenario,
-   same beat-for-beat story, phone-shaped. One importer:
-   rb-localization-scene.tsx (useNarrowViewport(640)). The tick
-   builders mirror the desktop scene's over a fixed phone
-   subset; every number is the SCENARIO's real run.
+   Rb-localization scene — MOBILE composition (FL65 re-author,
+   w6d). The 6-d D18 portrait composition (viewBox 390×680, the
+   MVIEW pin) rendered ~2.5× the phone's bounded first view
+   (592.8 css tall @390 / 541 @360 inside the 240/184
+   .dw-stage-frame band — the w0b FL65 census's 353–357 px clip on
+   every phone surface), and every teaching text scrolled WITH it.
+   RE-AUTHORED at the accepted rb-fsm / rb-see-think-act /
+   rb-actuators phone pattern (layout, never a shrink): the stage
+   keeps the DESKTOP 960×540 viewBox rendered full-width (≈ 338 css
+   px at 390 → the svg is ≈ 190 css tall; ≈ 308 at 360 → ≈ 173) —
+   the svg OWNS the first-view band at both widths, and the room
+   rides the DESKTOP kit VIEW (the same one world→screen map as the
+   1440 stage — R4 restored: one map, two canvases). In-svg text is
+   authored ≥ 40 u (MFONT = 12.9 px rendered @360 — the kit's 16 u
+   landmark digits are drawn by the local MLandmark at 40 u
+   instead); the teaching prose, the range grid (data-dw-loc-ranges)
+   and the readouts are HTML in the shared MPanel, which docks into
+   the narration card — on the first view, never inside the stage
+   band. Same scenario runs, same tick builders (world-space — the
+   view is applied at draw), same beat-for-beat story.
+
+   This module: the stage wrapper (MLocStage), the phone furniture
+   (MCapHead / MNote — the scene's own DWG tag), the run mirrors,
+   the tick builders, the room, and steps 1–2 (MStepWhere /
+   MStepMove). Steps 3–5 (MStepSense / MStepResample / MStepRepeat)
+   live in rb-localization-scene-mobile-steps.tsx (the W6-P6.1
+   barrel split) and are re-exported below — one importer surface:
+   rb-localization-scene.tsx (useNarrowViewport(640)).
    ============================================================ */
 
 import { motion } from "framer-motion";
-import type { ReactNode } from "react";
-import { Lbl, Chip, Note } from "../shared";
+import { Lbl } from "../shared";
 import type { RbLocalizationLabels } from "./rb-localization-scene-labels";
-import { MobileRobotGlyph, Room, Landmark, arDigits, makeView, fmtLen, q2, type View } from "./rb-kit";
+import { MobileRobotGlyph, Room, arDigits, q2, type WorldPt } from "./rb-kit";
 import { weightedEstimate } from "@/lib/localization/particle-filter";
 import { buildGuidedRun, buildRepeatRun, WALLS, LANDMARKS } from "@/lib/localization/scenario";
 import {
-  ACC, AMBER, CYAN, GREEN, VIOLET,
-  TickCloud, LandmarkPulse, BeliefEllipse, MiniErrorPlot,
+  ACC, AMBER, VIOLET, VIEW,
+  TickCloud,
   fillTpl, fmtCount, clamp01, lerp, smooth,
-  type Tick, type PlotBox,
+  type Tick,
 } from "./rb-localization-scene-parts";
+import { MStage, MPanel, MHint, MPill } from "./rb-mobile-stage";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
-/* ---------- the ONE mobile world→screen map (R4) ----------
-   GAP-2 r2 (FL29 §11 @390+360, ORDERS 22:40): the stage frame is a
-   BOUNDED SCROLLER on phones (globals.css body:has(.dw-land-player)
-   block: .dw-stage-frame overflow-y auto, height = row − narration
-   share − titlebar). Measured on the live pages (DOM probe, scrollTop 0):
-   the visible band ends at viewBox y 275.3 @390×844 and y 231.5
-   @360×740 — the BINDING fold. The r1 map (pxPerM 34, walls y
-   83..287) put the bottom wall + hatches (ink to 296.5) and beacon
-   chips ١/٢ (halo bottom ≈266) past both folds: the wall never
-   rendered at rest and the chips cut in half. Re-pinned by hand so
-   the WHOLE room (all 4 walls + all 4 beacon halos, hatch ink
-   included) fits above the 360 fold with margin:
-   pxPerM 22 → walls y 84.5..216.5, wall ink 75..226 (≤ 228),
-   beacons (world y 0.55/5.45) halos y 72.6..216.4 — clear of the
-   hint lane (2-line block bottom = 73, Lbl centers on y) and of
-   both folds. Every drawn element (ticks, trails, robot, chips,
-   rays) still routes through this ONE view, so nothing else moves. */
-const MVIEW: View = makeView({ x: 195 - 4 * 22, y: 216.5 }, 22);
+/* the phone stage's in-svg text floor: 40 u at the 960×540
+   full-width render (≈ 0.323 scale @360) = 12.9 px — never lower */
+export const MFONT = 40;
+
+/* the teaching panel's head row: title + DWG tag (15 px / 12 px) —
+   the caption-card chrome the stage band no longer carries */
+export function MCapHead({ title }: { title: string }) {
+  return (
+    <div className="mb-2 flex items-baseline justify-between gap-3">
+      <h3 dir="auto" className="text-[15px] font-bold leading-snug text-[var(--ink)]">{title}</h3>
+      <span className="shrink-0 font-mono text-[12px] text-[var(--ink-3)]">DWG RBT-09 · LOCALIZATION</span>
+    </div>
+  );
+}
+
+/* one muted teaching line: optional bold title + 12.5 px body */
+export function MNote({ title, body, color }: { title?: string; body: string; color?: string }) {
+  return (
+    <div className="mt-1 border-t border-[var(--hairline)] pt-1.5">
+      {title ? (
+        <span dir="auto" className="me-2 text-[12.5px] font-bold" style={{ color: color ?? "var(--ink)" }}>
+          {title}
+        </span>
+      ) : null}
+      <span dir="auto" className="text-[12.5px] leading-relaxed text-[var(--ink-2)]">{body}</span>
+    </div>
+  );
+}
+
+/* ---------- the mobile stage wrapper (one importer line) ---------- */
+
+/** Phone chrome for the rb-localization scene: the stage svg OWNS
+ *  the first-view band (FL65 — the portrait 390×680 composition
+ *  clipped 353–357 px on every phone surface). sr-only heading keeps
+ *  the stage landmark; the visible title + DWG tag live in the panel
+ *  head (MCapHead — the accepted FCapHead pattern). */
+export function MLocStage({ labels: L, children }: { labels: RbLocalizationLabels; children: React.ReactNode }) {
+  return (
+    <section className="w-full overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)]">
+      <h3 dir="auto" className="sr-only">{L.title}</h3>
+      {children}
+    </section>
+  );
+}
 
 /* ---------- the shared run (memoized inside scenario — one build) ----------
    Mirrors of the desktop scene's module constants: one story, two
@@ -69,12 +108,14 @@ const CYC_EST = R.cycles.map((c) => ({
 const SPREAD0 = q2(Math.sqrt(G.est.sxx + G.est.syy)); /* the first fix's 1σ */
 const CYC = 0.25; /* each repeat cycle owns a quarter of the player clock */
 
+export { G, R, CYC, CYC_EST, SPREAD0 };
+
 /* ---------- the phone tick subset ----------
-   The desktop draws all 200 hypotheses; at ≈ 41 px/m the full cloud reads
-   as mush, so every mobile cloud shows the fixed stride subset i % 5 < 3 —
-   exactly 120 of 200, POSITION-based (no weight or region favoured) and
-   the SAME particles at every step (move→sense→resample continuity).
-   Chips still report the filter's true count from G.uniform.length. */
+   The desktop draws all 200 hypotheses; the phone keeps the fixed
+   stride subset i % 5 < 3 — exactly 120 of 200, POSITION-based (no
+   weight or region favoured) and the SAME particles at every step
+   (move→sense→resample continuity). Chips still report the filter's
+   true count from G.uniform.length. */
 const PHONE_KEEP = (i: number): boolean => i % 5 < 3;
 const subTicks = (build: (i: number) => Tick): Tick[] => {
   const out: Tick[] = [];
@@ -82,7 +123,7 @@ const subTicks = (build: (i: number) => Tick): Tick[] => {
   return out;
 };
 
-/* ---------- tick-spec builders (mirrors of the desktop scene) ---------- */
+/* ---------- tick-spec builders (world-space — the view is applied at draw) ---------- */
 
 const BASE_OP = 0.6;
 const BASE_W = 1.4;
@@ -152,6 +193,8 @@ const mCycleTicks = (k: number, u: number): Tick[] => {
   });
 };
 
+export { mSenseTicks, mResampleTicks, mCycleTicks };
+
 /* ---------- trails (the kit glyph draws them) ---------- */
 
 const LEG_PTS = 12;
@@ -176,82 +219,31 @@ const repeatTrail = (k: number, mt: number) => {
   return pts;
 };
 
-/* ---------- the persistent room + the shared phone furniture ---------- */
+export { repeatTrail };
 
-function MStageRoom({ lang }: { lang: "ar" | "en" }) {
+/* ---------- the persistent room + the phone landmark ---------- */
+
+/* the kit Landmark's digit is authored 16 u (5.6 px rendered here) —
+   under the phone floor, so the phone draws its OWN beacon: same kit
+   position through the SAME desktop VIEW, disc + 40 u digit */
+export function MLandmark({ id, pos, lang }: { id: number; pos: WorldPt; lang: "ar" | "en" }) {
+  const s = VIEW.toScreen(pos);
   return (
     <g>
-      <Room walls={WALLS} view={MVIEW} />
-      {LANDMARKS.map((lm) => (
-        <Landmark key={lm.id} id={lm.id} pos={lm} view={MVIEW} lang={lang} />
-      ))}
+      <circle cx={s.x} cy={s.y} r={26} fill={AMBER} opacity={0.2} />
+      <circle cx={s.x} cy={s.y} r={17} fill={AMBER} stroke="var(--ink)" strokeWidth={2} />
+      <Lbl x={s.x} y={s.y + 1} size={MFONT} weight={700} fill="var(--ink)">{arDigits(String(id), lang)}</Lbl>
     </g>
   );
 }
 
-/* the hint lane: Lbl centers on y, so the 2-line block (44/65) paints
-   36..73 and the 1-line (55) 47..63; the room's top wall ink reaches
-   y 75 (wall 84.5, hatches to 75), clearing the 2-line bottom by 2 */
-const wrapLines = (s: string): string[] => {
-  if (s.length <= 42) return [s];
-  const out: string[] = [];
-  let cur = "";
-  for (const w of s.split(" ")) {
-    const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 42 && cur) {
-      out.push(cur);
-      cur = w;
-    } else {
-      cur = cand;
-    }
-  }
-  if (cur) out.push(cur);
-  return out;
-};
-
-function MHint({ text }: { text: string }) {
-  const lines = text.split(/: | — /).flatMap(wrapLines).slice(0, 2);
-  const ys = lines.length === 2 ? [44, 65] : [55];
-  return (
-    <>
-      {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={ys[i]} size={16} fill="var(--ink-2)">{ln}</Lbl>
-      ))}
-    </>
-  );
-}
-
-/* the chip lane under the map (y 252 — below the hatch ink 226, above
-   the panel band; at 390 the fold is 275.3 so the state chip is visible
-   at rest, at 360 it is one scroll away) */
-function MLaneChip({ label, color, glow = false, delay = 0.6 }: {
-  label: string; color: string; glow?: boolean; delay?: number;
-}) {
-  return (
-    <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, ...EASE }}>
-      <Chip x={195} y={252} label={label} color={color} fontSize={16} h={30} glow={glow} />
-    </motion.g>
-  );
-}
-
-/* the stacked panel card (y 446..636 — clear of the DWG block at 642) */
-function MPanel({ children }: { children: ReactNode }) {
-  return (
-    <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-      <rect x={16} y={446} width={358} height={190} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-      {children}
-    </motion.g>
-  );
-}
-
-/* a readout row: the label's box pinned at the LEFT edge (x 36 — Lbl keeps
-   the forced-LTR-era box), the value's RIGHT edge pinned at 354 — two fixed
-   columns in both languages, overlap impossible */
-function MReadout({ y, label, value, color }: { y: number; label: string; value: string; color?: string }) {
+export function MStageRoom({ lang }: { lang: "ar" | "en" }) {
   return (
     <g>
-      <Lbl x={36} y={y} size={16} anchor="start" fill="var(--ink-3)">{label}</Lbl>
-      <Lbl x={354} y={y} size={16} weight={700} anchor="end" fill={color ?? "var(--ink)"}>{value}</Lbl>
+      <Room walls={WALLS} view={VIEW} />
+      {LANDMARKS.map((lm) => (
+        <MLandmark key={lm.id} id={lm.id} pos={lm} lang={lang} />
+      ))}
     </g>
   );
 }
@@ -259,37 +251,41 @@ function MReadout({ y, label, value, color }: { y: number; label: string; value:
 /* ---------- step 1 — where am I? the belief is a cloud ---------- */
 
 export function MStepWhere({ labels: L }: { labels: RbLocalizationLabels }) {
-  const r0 = MVIEW.toScreen({ x: G.truth0.x, y: G.truth0.y });
+  const r0 = VIEW.toScreen({ x: G.truth0.x, y: G.truth0.y });
   return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MHint text={L.s1Hint} />
-      <MStageRoom lang={L.lang} />
-      <TickCloud
-        view={MVIEW}
-        ticks={subTicks((i) => {
-          const p = G.uniform[i];
-          return { x: p.x, y: p.y, th: p.th, op: BASE_OP, w: BASE_W };
-        })}
-        delay={0.25}
-      />
-      {/* the TRUE pose — present but hidden behind the question */}
-      <g opacity={0.35}>
-        <MobileRobotGlyph pose={G.truth0} view={MVIEW} />
-      </g>
-      <motion.g
-        initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.55, ...EASE }}
-        style={{ transformOrigin: `${r0.x}px ${r0.y - 30}px` }}
-      >
-        <Chip x={r0.x} y={r0.y - 30} label={L.qChip} color={ACC} fontSize={16} h={30} glow />
-      </motion.g>
-      {/* the honest count — the filter's real 200, not the drawn subset */}
-      <MLaneChip label={fillTpl(L.hypChip, { n: fmtCount(N, L.lang) })} color={VIOLET} delay={0.85} />
-      {/* the paragraph card under the map (grow-aware exact-metric wrap) */}
-      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, ...EASE }}>
-        <Note x={16} y={452} w={358} lines={[fillTpl(L.mWhereBody, { n: fmtCount(N, L.lang) })]} color={VIOLET} size={16} />
-      </motion.g>
-    </motion.g>
+    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <MStage ariaLabel={L.title}>
+        <MStageRoom lang={L.lang} />
+        <TickCloud
+          view={VIEW}
+          ticks={subTicks((i) => {
+            const p = G.uniform[i];
+            return { x: p.x, y: p.y, th: p.th, op: BASE_OP, w: BASE_W };
+          })}
+          delay={0.25}
+        />
+        {/* the TRUE pose — present but hidden behind the question */}
+        <g opacity={0.35}>
+          <MobileRobotGlyph pose={G.truth0} view={VIEW} />
+        </g>
+        {/* the question mark rides the truth at 40 u (qChip) */}
+        <motion.g
+          initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.55, ...EASE }}
+          style={{ transformOrigin: `${r0.x}px ${r0.y - 40}px` }}
+        >
+          <circle cx={r0.x} cy={r0.y - 40} r={34} fill="var(--card)" stroke={ACC} strokeWidth={3} />
+          <Lbl x={r0.x} y={r0.y - 39} size={MFONT} weight={800} fill={ACC}>{L.qChip}</Lbl>
+        </motion.g>
+      </MStage>
+      <MPanel>
+        <MCapHead title={L.title} />
+        <MHint text={L.s1Hint} />
+        {/* the honest count — the filter's real 200, not the drawn subset */}
+        <MPill label={fillTpl(L.hypChip, { n: fmtCount(N, L.lang) })} color={VIOLET} />
+        <MNote body={fillTpl(L.mWhereBody, { n: fmtCount(N, L.lang) })} color={VIOLET} />
+      </MPanel>
+    </motion.div>
   );
 }
 
@@ -303,149 +299,24 @@ export function MStepMove({ labels: L, stepT }: { labels: RbLocalizationLabels; 
     th: q2(lerp(G.truth0.th, G.truth1.th, t)),
   };
   return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MHint text={L.s2Hint} />
-      <MStageRoom lang={L.lang} />
-      <TickCloud view={MVIEW} ticks={mMoveTicks(stepT)} delay={0.2} />
-      {/* the true robot glides truth0→truth1; the kit draws its trail */}
-      <MobileRobotGlyph pose={pose} view={MVIEW} trail={legTrail(G.truth0, pose)} />
-      {/* the desktop note collapsed to a compact chip line under the map */}
-      <MLaneChip label={L.motionNote} color={AMBER} delay={0.45} />
-      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, ...EASE }}>
-        <Note x={16} y={452} w={358} lines={[L.motionNoteBody]} color={AMBER} size={16} />
-      </motion.g>
-    </motion.g>
-  );
-}
-
-/* ---------- step 3 — sense: the landmarks vote ---------- */
-
-/* the 2×2 range-chip grid inside the panel: landmark id + measured range.
-   The id rides arDigits in AR so the chip points at the kit beacon glyph
-   (which is always Arabic-Indic); each label stays ONE digit system (R6). */
-const CELL_X = [108, 282];
-const CELL_Y = [524, 570];
-
-export function MStepSense({ labels: L, stepT }: { labels: RbLocalizationLabels; stepT: number }) {
-  const o = MVIEW.toScreen({ x: G.truth1.x, y: G.truth1.y });
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MHint text={L.s3Hint} />
-      <MStageRoom lang={L.lang} />
-      <TickCloud view={MVIEW} ticks={mSenseTicks(stepT)} delay={0.2} />
-      {/* the dashed rays carry NO in-map labels: at ≈ 41 px/m the desktop's
-          ray-midpoint lane would cross ticks and walls, so the four MEASURED
-          ranges live in the panel's chip grid — OUTSIDE the room (lanes) */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45, duration: 0.5 }}>
-        {LANDMARKS.map((lm) => {
-          const s = MVIEW.toScreen(lm);
-          return <line key={lm.id} x1={o.x} y1={o.y} x2={s.x} y2={s.y} stroke={AMBER} strokeWidth={1.4} strokeDasharray="4 4" opacity={0.8} />;
-        })}
-      </motion.g>
-      {LANDMARKS.map((lm, i) => (
-        <LandmarkPulse key={lm.id} view={MVIEW} pos={lm} delay={0.7 + i * 0.4} />
-      ))}
-      <MobileRobotGlyph pose={G.truth1} view={MVIEW} />
-      <MLaneChip label={L.senseChip} color={GREEN} glow delay={0.9} />
+    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <MStage ariaLabel={L.title}>
+        <MStageRoom lang={L.lang} />
+        <TickCloud view={VIEW} ticks={mMoveTicks(stepT)} delay={0.2} />
+        {/* the true robot glides truth0→truth1; the kit draws its trail */}
+        <MobileRobotGlyph pose={pose} view={VIEW} trail={legTrail(G.truth0, pose)} />
+      </MStage>
       <MPanel>
-        <Lbl x={36} y={478} size={16} weight={700} anchor="start" fill={GREEN}>{L.mRangesTitle}</Lbl>
-        {LANDMARKS.map((lm, i) => {
-          const id = L.lang === "ar" ? arDigits(String(lm.id)) : String(lm.id);
-          return (
-            <Chip key={lm.id} x={CELL_X[i % 2]} y={CELL_Y[Math.floor(i / 2)]}
-              label={`${id} · ${fmtLen(G.ranges[i], L.lang)}`} color={AMBER} fontSize={16} h={30}
-            />
-          );
-        })}
-        {/* the note wraps inside the panel at 16 u (82 AR chars ≈ 615 px
-            on one line — two greedy-wrapped lines at 596/617) */}
-        {wrapLines(L.mRangeNote).slice(0, 2).map((ln, i) => (
-          <Lbl key={i} x={195} y={596 + i * 21} size={16} fill="var(--ink-3)">{ln}</Lbl>
-        ))}
+        <MCapHead title={L.title} />
+        <MHint text={L.s2Hint} />
+        <MPill label={L.motionNote} color={AMBER} />
+        <MNote body={L.motionNoteBody} color={AMBER} />
       </MPanel>
-    </motion.g>
+    </motion.div>
   );
 }
 
-/* ---------- step 4 — resample: the cloud converges ---------- */
-
-export function MStepResample({ labels: L, stepT }: { labels: RbLocalizationLabels; stepT: number }) {
-  const est = G.est;
-  const estS = MVIEW.toScreen({ x: est.x, y: est.y });
-  /* the honest readout: computed from the run, never hardcoded */
-  const chip = fillTpl(L.fixChip, { e: fmtLen(G.errors.resampled, L.lang), r: fmtLen(G.r60, L.lang) });
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MHint text={L.s4Hint} />
-      <MStageRoom lang={L.lang} />
-      <TickCloud view={MVIEW} ticks={mResampleTicks(stepT)} delay={0.2} />
-      {/* the kit covariance ellipse + the estimate dot (the belief's landing) */}
-      <BeliefEllipse view={MVIEW} cx={est.x} cy={est.y} sxx={est.sxx} syy={est.syy} sxy={est.sxy} />
-      <circle cx={estS.x} cy={estS.y} r={4} fill={VIOLET} className="dw-glow-robotics" />
-      <MobileRobotGlyph pose={G.truth1} view={MVIEW} />
-      <MLaneChip label={chip} color={GREEN} glow delay={0.6} />
-      <MPanel>
-        <MReadout y={492} label={L.mErrBefore} value={fmtLen(G.errors.sensed, L.lang)} />
-        <MReadout y={530} label={L.mErrAfter} value={fmtLen(G.errors.resampled, L.lang)} color={GREEN} />
-        <MReadout y={568} label={fillTpl(L.mWithin10, { r: fmtLen(0.1, L.lang) })} value={fmtCount(G.within10, L.lang)} color={VIOLET} />
-      </MPanel>
-    </motion.g>
-  );
-}
-
-/* ---------- step 5 — repeat: four cycles, the error glides down ---------- */
-
-/* the full-width error plot stacked under the map (title lane at y 444) */
-const PLOT_BOX_M: PlotBox = { x: 16, y: 452, w: 358, h: 140 };
-
-export function MStepRepeat({ labels: L, stepT }: { labels: RbLocalizationLabels; stepT: number }) {
-  const k = Math.min(R.cycles.length - 1, Math.max(0, Math.floor(stepT / CYC)));
-  const u = clamp01((stepT - k * CYC) / CYC);
-  const c = R.cycles[k];
-  const mt = clamp01(u / 0.4);
-  const rt = smooth(clamp01((u - 0.7) / 0.3));
-
-  /* the true robot rides the leg; the trail accumulates the wander */
-  const prevTruth = k === 0 ? G.truth1 : R.cycles[k - 1].truth;
-  const pose = {
-    x: q2(lerp(prevTruth.x, c.truth.x, smooth(mt))),
-    y: q2(lerp(prevTruth.y, c.truth.y, smooth(mt))),
-    th: q2(lerp(prevTruth.th, c.truth.th, smooth(mt))),
-  };
-
-  /* the belief: inflates with motion, deflates with the resample */
-  const prevSpread = k === 0 ? SPREAD0 : R.cycles[k - 1].spreadAfter;
-  const spread = rt > 0 ? lerp(c.spreadBefore, c.spreadAfter, rt) : lerp(prevSpread, c.spreadBefore, smooth(mt));
-  const eb = CYC_EST[k].before;
-  const em = CYC_EST[k].moved;
-  const ex = q2(lerp(lerp(eb.x, em.x, smooth(mt)), CYC_EST[k].after.x, rt));
-  const ey = q2(lerp(lerp(eb.y, em.y, smooth(mt)), CYC_EST[k].after.y, rt));
-  const kk = spread / SPREAD0; /* covariance × k² ⇔ radii × k */
-  const estS = MVIEW.toScreen({ x: ex, y: ey });
-
-  /* the plot's highlighted point: the fix lands at the resample beat */
-  const idx = u < 0.7 ? 2 + k : 3 + k;
-
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MHint text={L.s5Hint} />
-      <MStageRoom lang={L.lang} />
-      <TickCloud view={MVIEW} ticks={mCycleTicks(k, u)} delay={0.2} />
-      <BeliefEllipse
-        view={MVIEW} cx={ex} cy={ey}
-        sxx={q2(G.est.sxx * kk * kk)} syy={q2(G.est.syy * kk * kk)} sxy={q2(G.est.sxy * kk * kk)}
-      />
-      <circle cx={estS.x} cy={estS.y} r={4} fill={VIOLET} className="dw-glow-robotics" />
-      <MobileRobotGlyph pose={pose} view={MVIEW} trail={repeatTrail(k, smooth(mt))} />
-      {/* the mini error plot: uniform → moved → first fix → 4 cycles */}
-      <MiniErrorPlot box={PLOT_BOX_M} title={L.plotTitle} vals={R.fullErrSeries} idx={idx} color={CYAN} />
-      {/* the AMCL caption wraps to two 16-u lines (66 AR chars ≈ 462 px
-          — a one-line chip would run past the 390 edge) */}
-      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, ...EASE }}>
-        {L.amclCaption.split(/: /).flatMap(wrapLines).slice(0, 2).map((ln, i) => (
-          <Lbl key={i} x={195} y={606 + i * 21} size={16} fill={CYAN}>{ln}</Lbl>
-        ))}
-      </motion.g>
-    </motion.g>
-  );
-}
+/* barrel: steps 3–5 (file-size ratchet, W6-P6.1) */
+export {
+  MStepSense, MStepResample, MStepRepeat,
+} from "./rb-localization-scene-mobile-steps";

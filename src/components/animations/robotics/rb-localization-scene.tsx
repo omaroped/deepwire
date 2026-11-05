@@ -49,7 +49,7 @@ import {
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
-import { MStepWhere, MStepMove, MStepSense, MStepResample, MStepRepeat } from "./rb-localization-scene-mobile";
+import { MStepWhere, MStepMove, MStepSense, MStepResample, MStepRepeat, MLocStage } from "./rb-localization-scene-mobile";
 
 /* ---------- the ONE shared run (seeded, memoized inside scenario) ---------- */
 
@@ -199,24 +199,27 @@ function repeatTrail(k: number, mt: number) {
 
 export function RbLocalizationScene({ step, stepT = 0, labels }: GuidedSceneProps<RbLocalizationLabels>) {
   const L = labels;
-  /* 6-d (D18): at phone widths the 960×540 room shrank to ~330 px and every
-     label fell under the 12 px law. The mobile composition is authored AT
-     the phone width (390×680, stacked band under the map — the rb-ik-scene
-     D4l pattern). The hook is SSR-safe: the first client render matches
-     the server's desktop tree. */
+  /* FL65 (w6d): the 6-d D18 portrait 390×680 composition — which
+     rendered ~2.5× the bounded first view (592.8/540.5 css on the
+     240/184 band, the w0b FL65 census's 353–357 clip class) — is
+     RETIRED. The phone now renders the DESKTOP 960×540 viewBox
+     full-width through the SAME kit VIEW as the 1440 stage (R4
+     restored: one map, two canvases; ≈ 190/173 css tall — the svg
+     owns the band), the room's beacons redrawn at 40 u by the local
+     MLandmark, and the teaching prose + the range grid in the shared
+     MPanel docking into the narration card (the accepted rb-actuators
+     FL63-r9 re-author; layout, never a text shrink). The hook is
+     SSR-safe: the first client render matches the server's tree. */
   const narrow = useNarrowViewport(640);
   if (narrow) {
     return (
-      <Scene title={L.title} dwg="DWG RBT-09 · LOCALIZATION" accentVar={ACC} w={390} h={680}>
-        {/* y 22: the 16-u hint block starts at 44 — the 18-u title's bbox
-            (11.2..32.8) clears it (the 42-char wrapped hints are 2 lines) */}
-        <Lbl x={195} y={22} size={18} weight={700}>{L.title}</Lbl>
+      <MLocStage labels={L}>
         {step === 0 ? <MStepWhere labels={L} /> : null}
         {step === 1 ? <MStepMove labels={L} stepT={stepT} /> : null}
         {step === 2 ? <MStepSense labels={L} stepT={stepT} /> : null}
         {step === 3 ? <MStepResample labels={L} stepT={stepT} /> : null}
         {step === 4 ? <MStepRepeat labels={L} stepT={stepT} /> : null}
-      </Scene>
+      </MLocStage>
     );
   }
   const hints = [L.s1Hint, L.s2Hint, L.s3Hint, L.s4Hint, L.s5Hint];

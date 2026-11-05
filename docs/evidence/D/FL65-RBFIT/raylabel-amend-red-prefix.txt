@@ -1,0 +1,22 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ chromium is up
+✓ raylabel selftest: the injector ran on a live stage
+✓ raylabel selftest: the ON-ray fake label FIRES the own-ray branch
+✓ raylabel selftest: the 2 px-off fake FIRES the air branch
+✓ raylabel selftest: the fake stroke through a real label FIRES the sampler
+✓ raylabel selftest: the far-corner fake stays SILENT
+  RED rb-localization s3 ar@390 [range-chip-grid] the phone range grid is incomplete (pills 0/4, dashed rays 4/4) — fail-closed
+  RED rb-localization s3 ar@360 [range-chip-grid] the phone range grid is incomplete (pills 0/4, dashed rays 4/4) — fail-closed
+  RED rb-localization s3 en@390 [range-chip-grid] the phone range grid is incomplete (pills 0/4, dashed rays 4/4) — fail-closed
+  RED rb-localization s3 en@360 [range-chip-grid] the phone range grid is incomplete (pills 0/4, dashed rays 4/4) — fail-closed
+✗ ray-label ratchet: no new failing sites outside the born-RED list (8 keys) — got false, want true
+  NEW rb-localization@390:ar:range-chip-grid:grid:0:4
+  NEW rb-localization@360:ar:range-chip-grid:grid:0:4
+  NEW rb-localization@390:en:range-chip-grid:grid:0:4
+  NEW rb-localization@360:en:range-chip-grid:grid:0:4
+✓ ray-label ratchet: every key's red count only shrank
+✗ ray-label law: every ray label clears its own ray, the step caption and every stage stroke with >= 4 px air (rb-localization s3, ar+en @1440/390/360) — got false, want true
+  catalog → /tmp/dw-raylabel-out-tsGWLg/law-red-rb-localization-ray-labels-ar-en.txt
+  frames → /tmp/dw-raylabel-shots-EKD6pY (6)
+rb-localization-ray-labels: ✗ findings above — fix the scene by class, one class per commit, evidence per the claim

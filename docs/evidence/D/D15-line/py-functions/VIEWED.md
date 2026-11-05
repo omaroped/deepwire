@@ -246,3 +246,7 @@ The 360 render is the fixed 390 composition at the narrower card (16 u ≈ 13.7 
 
 after/MD5SUMS.txt 60 rows, crops/MD5SUMS.txt 66 rows (64 crops + 2 rects), md5sum -c clean
 both. The py-functions AFTER evidence set now matches the oracle across 1440/390/360.
+
+## s3 ribbon re-shoot 2026-11-05 (phone-fit punch REV 2 row 99 fix; all 8 frames opened literal)
+
+At 390+360 AR+EN: entry shows the empty dashed call-site dock with the bar on `return greeting`; at rest the result ribbon «أهلاً سارة» docks INSIDE the canvas with the check above it and the fresh result row — the re-anchored (+59/+18) box never leaves 0..390 × 0..680; law-phone born-red→green in 7656f3dc, census 0 red rows.

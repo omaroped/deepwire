@@ -559,9 +559,17 @@ const FL18_NET3W_RED_BIRTH = {  /* FROZEN from the birth census docs/evidence/FL
      rows, ratchet PASS ×2, exit 0 (2 disclosed font-hung skips at the
      30 s bound, the w5b cold-browser class — take
      law-red-net3w-ar.en-1440.390.360.txt); ONLY the 8 matching keys
-     leave the map (removal-only). */
-  "dns@360:en:s2:label-crosses-line:Recursive query@232,333|path@231,322,62x11": 1,
-  "dns@390:en:s2:label-crosses-line:Recursive query@253,290|path@251,279,68x13": 1,
+     leave the map (removal-only).
+     3 → 1 (w7c, dns class — the 2 dns@390+360:en:s2 rows retired in
+     reality by 551548d: EN recursion "Recursive query" → "Recursion",
+     the middle-anchored MixedLbl at (780,84) pulled clear of the dotted
+     curve's low tail). Today's fresh tip verification on the standalone
+     build zjwKnyVply0-FbtcAspKi of 7d88442: CONCEPTS=dns ar+en ×
+     1440/390/360 = 0 finding rows, ratchet PASS ×2 (1 disclosed
+     font-hung skip per lang at the 30 s bound — the w5b cold-browser
+     class; the KEY-BEARING en@360 s2 page measured clean on a
+     single-page retry FL18_WIDTHS=360 FL18_STEP=2); ONLY the 2 matching
+     keys leave the map (removal-only). */
   "vpn@360:ar:s4:label-crosses-line:بوابة VPN@110,363|line@161,279,0x141": 1
 };
 const FINDING_KINDS = new Set(["label-crosses-line", "label-crosses-label"]);

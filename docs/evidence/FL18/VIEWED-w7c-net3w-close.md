@@ -48,3 +48,59 @@ VERDICT (dhcp): the 8 frozen keys are retired IN REALITY on the tip — the law'
 take is 0 finding rows over 30 pages (ar+en × 1440/390/360; 2 disclosed font-hung skips
 at the 30 s bound, the w5b cold-browser class; ratchet PASS ×2 both pre- and
 post-shrink). Map FL18_NET3W_RED_BIRTH 11 → 3, removal-only.
+
+## dns — 6 frames (s2 × AR+EN × 1440/390/360), law 0 rows, map shrunk 3→1
+
+- net3w-dns-s2-ar-1440.png — the query chain at rest: «استعلام تكراري» sits LEFT of the
+  dashed curve's tail with air (the AR label was never the frozen row; the EN one was),
+  the three-questions card («ثلاثة أسئلة متتالية») clear, «المتصفح»/«المحلّل» labels
+  under their glyphs, the dashed browser→resolver link clear of both. NO crossings.
+- net3w-dns-s2-en-1440.png — same EN: «Recursion» (the 551548d fix — the label pulled
+  clear of the curve's low tail) clear of the dashed arc, the Three-questions card clear,
+  Browser/Resolver labels under their glyphs. NO crossings.
+- net3w-dns-s2-ar-390.png — phone portrait: «استعلام تكراري» clear above the dotted
+  curve, the ١→٢→٣ chain + question pills clear, narration below. NO crossings.
+- net3w-dns-s2-ar-360.png — same at 360: «استعلام تكراري» clear of the curve, chain
+  pills clear. NO crossings.
+- net3w-dns-s2-en-390.png — **THE FROZEN KEY'S PAGE (dns@390:en:s2)**: «Recursion» sits
+  above the dotted curve's tail with clear air on both bbox ends — the birth crossing
+  (label bbox over the dotted chain path) is GONE. The chain cards clear. NO crossings.
+- net3w-dns-s2-en-360.png — **THE FROZEN KEY'S PAGE (dns@360:en:s2)**: same — «Recursion»
+  clear of the dotted curve at 360, cards clear. NO crossings.
+
+VERDICT (dns): both frozen keys retired IN REALITY on the tip — the fresh takes
+(w7c/net3w-close/dns/: ar+en × 1440/390/360) are 0 finding rows; the key-bearing
+en@360 s2 page measured clean on a single-page retry (the whole-lang pass hit the
+disclosed fonts-hung skip once per lang — the w5b cold-browser class). Map
+FL18_NET3W_RED_BIRTH 3 → 1, removal-only.
+
+## vpn — 6 frames (s4 × AR+EN × 1440/390/360), law 0 rows — the LAST standing key does not reproduce
+
+- net3w-vpn-s4-ar-1440.png — the unwrap scene: «بوابة VPN» sits BELOW the router glyph;
+  the dashed company-boundary line passes RIGHT of the label with clear air; «شبكتكم»
+  chip above the line, «نزّع الغلاف» card + 10.0.1.20 chip clear, the return wire and
+  «الرد يعود مغلّفًا» pill clear of each other, «الجهاز الداخلي» label under its glyph.
+  NO crossings.
+- net3w-vpn-s4-ar-390.png — phone portrait (mirrored): «بوابة VPN» under the router,
+  the boundary line clear of the label's box, «نزّع الغلاف» card and the tunnel arc
+  clear, «الرد يعود مغلّفًا» pill clear. **The frozen key's crossing geometry
+  («بوابة VPN»@110,363 | line@161,279,0x141) is not present on this page.** NO crossings.
+- net3w-vpn-s4-ar-360.png — **THE FROZEN KEY'S PAGE (vpn@360:ar:s4)**: same composition
+  at 360 — the gateway label clear of the boundary line (the label sits below-left, the
+  line passes above/right), the reply pill partially at the mini-stage fold (the
+  disclosed band class, NOT a crossing). NO crossings — the key does not reproduce.
+- net3w-vpn-s4-en-1440.png — same scene EN: "VPN gateway" below the router, the boundary
+  line clear right, "wrapper removed" card + 10.0.1.20 chip + "forwarded with its first
+  address" caption + "the reply returns wrapped" pill all clear. NO crossings.
+- net3w-vpn-s4-en-390.png — phone EN: "VPN gateway" clear of the line, the reply pill
+  partially at the fold (band class). NO crossings.
+- net3w-vpn-s4-en-360.png — phone EN 360: same, all visible labels clear. NO crossings.
+
+VERDICT (vpn): the ONE remaining key (vpn@360:ar:s4 «بوابة VPN»|line@161,279,0x141 —
+byte-stable at w5b's 1850Z verify on the Nov 3 tree) DOES NOT REPRODUCE on today's tip:
+the scoped runs (w7c/net3w-close/vpn/: ar+en × 1440/390/360) measure 0 finding rows and
+the frames show the gateway label clear of the boundary line at every width. The
+intervening vpn-labels data work (w6d's a31d2e1 — the AR label translations + bidi
+isolates in the same file family) moved the rendered bbox; per FL119 no red is
+manufactured against a clean tree — the key leaves the map with the honest
+no-red-found shape, and the map lands EMPTY (the fl18-net law fully GREEN).

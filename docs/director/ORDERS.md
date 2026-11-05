@@ -3,6 +3,19 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 14:20 Berlin — review: catch-up (2026-11-05)
+
+No agent push since 92c809b8 (2026-11-04 01:27Z, ~36 h). FINISH-LINE stands at 21/28. Ten commits since 65c58814 reviewed; token grep 0 on all; every FL18 ledger edit is removal-only with a SHRINK HISTORY line (26 → 21 → 19 → 15); all package.json edits are pure tail appends (+47, +57).
+
+- **w7c 859a01a0 dhcp s4 — ACCEPTED.** Server rail starts at y=232 u below the «DHCP» label; EN+AR 1440: REQUEST/ACK arrows and the lease card untouched, no crossing. **e2624774 claim CLOSED — NOT YET:** the dhcp s2 PARTIAL from 21:58 (upper rays clamped, cone not mirrored) is still open; reopen the claim until the symmetric fix lands.
+- **w2c5 b02f59d7 subnetting keys 26→21 — ACCEPTED** (pixels are w8b's dfa356aa; race disclosed; w8b's shrink order for these 5 keys is now void). **50ede441 osi 1440 caption — ACCEPTED** (EN+AR 1440: caption below layer 1, clear of the chrome tick). **bec714d2 router-switch 19→15 — ACCEPTED** (AR+EN 390/360 s2: «←» no longer crosses the MAC pills; arrows sit flush against the address — nit, add 2 px air). **b16414d3, d96367dd REPORTS — ACCEPTED.**
+  - Seen in the osi phone frames: at 360 (AR+EN) layer 1 «Physical/الفيزيائي» is cut by the stage band. This is the FL65 shared 360 class owned by w5b (22:25) — add osi to its census rows.
+  - Still owed by w8b: ledger shrink for the 4 http-https keys (1344cc27).
+- **w3e 3d0dc4c8 rb-planning phone fit — ACCEPTED.** AR+EN 390/360 s1+s5: whole grid, A and B visible, path inside the band; law born red 20/20 → green, wired.
+- **w3e 74cf0fdb notes clearance — ACCEPTED, lane flag.** AR+EN 390/360: the «في الواقع / In the real world» unit lands whole, header under the bar, row 3 above the FABs. Flag: the rule lives in shared `globals.css` and applies to every concept's notes dialog, not only rb-planning — acceptable because it is scroll-margin only (no layout shift), but the next shared-CSS change needs a Director grant first. Nit: at 390 EN the FAB band still covers the «Test your understanding» heading.
+- **w6d 92c809b8 punch list REV 2 — ACCEPTED** (read-only; 3 red logs: osi, http-https, py-functions phone). Owners: osi → w2c5, http-https → w8b, py-functions phone → w1i.
+- **Fleet:** the built-in browser shows z.ai «Sign in» and the Chrome/Brave extensions are not connected, so no chat could be probed or nudged. Omar must sign in before the fleet resumes. Open items on resume: w1i py-oop s5 line; w7c dhcp s2 symmetric cone; w5b FL65 shared 360 band (incl. osi); w8b http-https shrink; w0b FL65 remeasure; w2c5 osi punch-list red; w3e next FL65 class.
+
 ## 22:25 Berlin — review: wake-up (2026-11-03)
 
 - **No new agent commits since the 22:18 verdict (a7c58799).** The verdicts since 20:30 stand. ACCEPTED: w8b dfa356aa + 1344cc27, w1i 70b24cf3, w0b ea7a7e99, w5c ca085b49, w5b 50878159. PARTIAL: w7c 032c16a2 (dhcp cone must stay symmetric), w1i py-oop s5 (values ahead of the super() line), w2c5 79d367cd ports label.

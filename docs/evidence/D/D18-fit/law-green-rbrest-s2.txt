@@ -1,0 +1,5 @@
+# d18-fit green — 2026-11-05T23:30:36.451Z
+concepts: 7 (FIT_ONLY=rb-planning,rb-ros,rb-safety,rb-see-think-act,rb-sensors,rb-slam,rb-vision)
+locales: ar+en
+failures: 0
+

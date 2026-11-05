@@ -1,0 +1,858 @@
+✓ rb-actuators: record meta.module == robotics
+✓ rb-actuators: AR and EN step counts match
+✓ rb-actuators: الفكرة on every AR step
+✓ rb-actuators: مثال بالأرقام on every AR step
+✓ rb-actuators: في الواقع on every AR step
+✓ rb-actuators: AR worked examples anchor a real number (debt: [])
+✓ rb-actuators: خطأ شائع on ≥2 AR steps (5)
+✓ rb-actuators: AR step 5 (last) carries سؤال سريع + الجواب
+✓ rb-actuators: The idea on every EN step
+✓ rb-actuators: Worked example on every EN step
+✓ rb-actuators: In real life on every EN step
+✓ rb-actuators: EN worked examples anchor a real number (mirrors the AR debts)
+✓ rb-actuators: Common mistake on ≥2 EN steps (5)
+✓ rb-actuators: EN step 5 (last) carries Quick check + Answer
+✓ rb-actuators s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-actuators s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-actuators s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-actuators s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-actuators s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-ai: record meta.module == robotics
+✓ rb-ai: AR and EN step counts match
+✓ rb-ai: الفكرة on every AR step
+✓ rb-ai: مثال بالأرقام on every AR step
+✓ rb-ai: في الواقع on every AR step
+✓ rb-ai: AR worked examples anchor a real number (debt: [])
+✓ rb-ai: خطأ شائع on ≥2 AR steps (5)
+✓ rb-ai: AR step 5 (last) carries سؤال سريع + الجواب
+✓ rb-ai: The idea on every EN step
+✓ rb-ai: Worked example on every EN step
+✓ rb-ai: In real life on every EN step
+✓ rb-ai: EN worked examples anchor a real number (mirrors the AR debts)
+✓ rb-ai: Common mistake on ≥2 EN steps (5)
+✓ rb-ai: EN step 5 (last) carries Quick check + Answer
+✓ rb-ai s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-ai s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-ai s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-ai s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-ai s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-frames: record meta.module == robotics
+✓ rb-frames: AR and EN step counts match
+✓ rb-frames: الفكرة on every AR step
+✓ rb-frames: مثال بالأرقام on every AR step
+✓ rb-frames: في الواقع on every AR step
+✓ rb-frames: AR worked examples anchor a real number (debt: [])
+✓ rb-frames: خطأ شائع on ≥2 AR steps (5)
+✓ rb-frames: AR step 5 (last) carries سؤال سريع + الجواب
+✓ rb-frames: The idea on every EN step
+✓ rb-frames: Worked example on every EN step
+✓ rb-frames: In real life on every EN step
+✓ rb-frames: EN worked examples anchor a real number (mirrors the AR debts)
+✓ rb-frames: Common mistake on ≥2 EN steps (5)
+✓ rb-frames: EN step 5 (last) carries Quick check + Answer
+✓ rb-frames s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-frames s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-frames s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-frames s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-frames s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-fsm: record meta.module == robotics
+✓ rb-fsm: AR and EN step counts match
+✓ rb-fsm: الفكرة on every AR step
+✓ rb-fsm: مثال بالأرقام on every AR step
+✓ rb-fsm: في الواقع on every AR step
+✓ rb-fsm: AR worked examples anchor a real number (debt: [])
+✓ rb-fsm: خطأ شائع on ≥2 AR steps (5)
+✓ rb-fsm: AR step 5 (last) carries سؤال سريع + الجواب
+✓ rb-fsm: The idea on every EN step
+✓ rb-fsm: Worked example on every EN step
+✓ rb-fsm: In real life on every EN step
+✓ rb-fsm: EN worked examples anchor a real number (mirrors the AR debts)
+✓ rb-fsm: Common mistake on ≥2 EN steps (5)
+✓ rb-fsm: EN step 5 (last) carries Quick check + Answer
+✓ rb-fsm s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-fsm s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-fsm s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-fsm s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-fsm s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-ik: record meta.module == robotics
+✓ rb-ik: AR and EN step counts match
+✓ rb-ik: الفكرة on every AR step
+✓ rb-ik: مثال بالأرقام on every AR step
+✓ rb-ik: في الواقع on every AR step
+✓ rb-ik: AR worked examples anchor a real number (debt: [])
+✓ rb-ik: خطأ شائع on ≥2 AR steps (5)
+✓ rb-ik: AR step 5 (last) carries سؤال سريع + الجواب
+✓ rb-ik: The idea on every EN step
+✓ rb-ik: Worked example on every EN step
+✓ rb-ik: In real life on every EN step
+✓ rb-ik: EN worked examples anchor a real number (mirrors the AR debts)
+✓ rb-ik: Common mistake on ≥2 EN steps (5)
+✓ rb-ik: EN step 5 (last) carries Quick check + Answer
+✓ rb-ik s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-ik s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-ik s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-ik s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-ik s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-kinematics: record meta.module == robotics
+✓ rb-kinematics: AR and EN step counts match
+✓ rb-kinematics: الفكرة on every AR step
+✓ rb-kinematics: مثال بالأرقام on every AR step
+✓ rb-kinematics: في الواقع on every AR step
+✓ rb-kinematics: AR worked examples anchor a real number (debt: [])
+✓ rb-kinematics: خطأ شائع on ≥2 AR steps (6)
+✓ rb-kinematics: AR step 6 (last) carries سؤال سريع + الجواب
+✓ rb-kinematics: The idea on every EN step
+✓ rb-kinematics: Worked example on every EN step
+✓ rb-kinematics: In real life on every EN step
+✓ rb-kinematics: EN worked examples anchor a real number (mirrors the AR debts)
+✓ rb-kinematics: Common mistake on ≥2 EN steps (6)
+✓ rb-kinematics: EN step 6 (last) carries Quick check + Answer
+✓ rb-kinematics s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-kinematics s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-kinematics s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-kinematics s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-kinematics s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-kinematics s6 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-localization: record meta.module == robotics
+✓ rb-localization: AR and EN step counts match
+✓ rb-localization: الفكرة on every AR step
+✓ rb-localization: مثال بالأرقام on every AR step
+✓ rb-localization: في الواقع on every AR step
+✓ rb-localization: AR worked examples anchor a real number (debt: [])
+✓ rb-localization: خطأ شائع on ≥2 AR steps (5)
+✓ rb-localization: AR step 5 (last) carries سؤال سريع + الجواب
+✓ rb-localization: The idea on every EN step
+✓ rb-localization: Worked example on every EN step
+✓ rb-localization: In real life on every EN step
+✓ rb-localization: EN worked examples anchor a real number (mirrors the AR debts)
+✓ rb-localization: Common mistake on ≥2 EN steps (5)
+✓ rb-localization: EN step 5 (last) carries Quick check + Answer
+✓ rb-localization s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-localization s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-localization s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-localization s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-localization s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-planning: record meta.module == robotics
+✓ rb-planning: AR and EN step counts match
+✓ rb-planning: الفكرة on every AR step
+✓ rb-planning: مثال بالأرقام on every AR step
+✓ rb-planning: في الواقع on every AR step
+✓ rb-planning: AR worked examples anchor a real number (debt: [])
+✓ rb-planning: خطأ شائع on ≥2 AR steps (5)
+✓ rb-planning: AR step 5 (last) carries سؤال سريع + الجواب
+✓ rb-planning: The idea on every EN step
+✓ rb-planning: Worked example on every EN step
+✓ rb-planning: In real life on every EN step
+✓ rb-planning: EN worked examples anchor a real number (mirrors the AR debts)
+✓ rb-planning: Common mistake on ≥2 EN steps (5)
+✓ rb-planning: EN step 5 (last) carries Quick check + Answer
+✓ rb-planning s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-planning s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-planning s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-planning s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-planning s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-ros: record meta.module == robotics
+✓ rb-ros: AR and EN step counts match
+✓ rb-ros: الفكرة on every AR step
+✓ rb-ros: مثال بالأرقام on every AR step
+✓ rb-ros: في الواقع on every AR step
+✓ rb-ros: AR worked examples anchor a real number (debt: [])
+✓ rb-ros: خطأ شائع on ≥2 AR steps (5)
+✓ rb-ros: AR step 5 (last) carries سؤال سريع + الجواب
+✓ rb-ros: The idea on every EN step
+✓ rb-ros: Worked example on every EN step
+✓ rb-ros: In real life on every EN step
+✓ rb-ros: EN worked examples anchor a real number (mirrors the AR debts)
+✓ rb-ros: Common mistake on ≥2 EN steps (5)
+✓ rb-ros: EN step 5 (last) carries Quick check + Answer
+✓ rb-ros s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-ros s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-ros s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-ros s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-ros s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-pid: record meta.module == robotics
+✓ rb-pid: AR and EN step counts match
+✓ rb-pid: الفكرة on every AR step
+✓ rb-pid: مثال بالأرقام on every AR step
+✓ rb-pid: في الواقع on every AR step
+✓ rb-pid: AR worked examples anchor a real number (debt: [])
+✓ rb-pid: خطأ شائع on ≥2 AR steps (5)
+✓ rb-pid: AR step 5 (last) carries سؤال سريع + الجواب
+✓ rb-pid: The idea on every EN step
+✓ rb-pid: Worked example on every EN step
+✓ rb-pid: In real life on every EN step
+✓ rb-pid: EN worked examples anchor a real number (mirrors the AR debts)
+✓ rb-pid: Common mistake on ≥2 EN steps (5)
+✓ rb-pid: EN step 5 (last) carries Quick check + Answer
+✓ rb-pid s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-pid s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-pid s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-pid s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-pid s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-safety: record meta.module == robotics
+✓ rb-safety: AR and EN step counts match
+✓ rb-safety: الفكرة on every AR step
+✓ rb-safety: مثال بالأرقام on every AR step
+✓ rb-safety: في الواقع on every AR step
+✓ rb-safety: AR worked examples anchor a real number (debt: [])
+✓ rb-safety: خطأ شائع on ≥2 AR steps (5)
+✓ rb-safety: AR step 5 (last) carries سؤال سريع + الجواب
+✓ rb-safety: The idea on every EN step
+✓ rb-safety: Worked example on every EN step
+✓ rb-safety: In real life on every EN step
+✓ rb-safety: EN worked examples anchor a real number (mirrors the AR debts)
+✓ rb-safety: Common mistake on ≥2 EN steps (5)
+✓ rb-safety: EN step 5 (last) carries Quick check + Answer
+✓ rb-safety s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-safety s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-safety s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-safety s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-safety s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-see-think-act: record meta.module == robotics
+✓ rb-see-think-act: AR and EN step counts match
+✓ rb-see-think-act: الفكرة on every AR step
+✓ rb-see-think-act: مثال بالأرقام on every AR step
+✓ rb-see-think-act: في الواقع on every AR step
+✓ rb-see-think-act: AR worked examples anchor a real number (debt: [])
+✓ rb-see-think-act: خطأ شائع on ≥2 AR steps (5)
+✓ rb-see-think-act: AR step 5 (last) carries سؤال سريع + الجواب
+✓ rb-see-think-act: The idea on every EN step
+✓ rb-see-think-act: Worked example on every EN step
+✓ rb-see-think-act: In real life on every EN step
+✓ rb-see-think-act: EN worked examples anchor a real number (mirrors the AR debts)
+✓ rb-see-think-act: Common mistake on ≥2 EN steps (5)
+✓ rb-see-think-act: EN step 5 (last) carries Quick check + Answer
+✓ rb-see-think-act s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-see-think-act s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-see-think-act s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-see-think-act s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-see-think-act s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-sensors: record meta.module == robotics
+✓ rb-sensors: AR and EN step counts match
+✓ rb-sensors: الفكرة on every AR step
+✓ rb-sensors: مثال بالأرقام on every AR step
+✓ rb-sensors: في الواقع on every AR step
+✓ rb-sensors: AR worked examples anchor a real number (debt: [])
+✓ rb-sensors: خطأ شائع on ≥2 AR steps (5)
+✓ rb-sensors: AR step 5 (last) carries سؤال سريع + الجواب
+✓ rb-sensors: The idea on every EN step
+✓ rb-sensors: Worked example on every EN step
+✓ rb-sensors: In real life on every EN step
+✓ rb-sensors: EN worked examples anchor a real number (mirrors the AR debts)
+✓ rb-sensors: Common mistake on ≥2 EN steps (5)
+✓ rb-sensors: EN step 5 (last) carries Quick check + Answer
+✓ rb-sensors s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-sensors s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-sensors s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-sensors s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-sensors s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-slam: record meta.module == robotics
+✓ rb-slam: AR and EN step counts match
+✓ rb-slam: الفكرة on every AR step
+✓ rb-slam: مثال بالأرقام on every AR step
+✓ rb-slam: في الواقع on every AR step
+✓ rb-slam: AR worked examples anchor a real number (debt: [])
+✓ rb-slam: خطأ شائع on ≥2 AR steps (5)
+✓ rb-slam: AR step 5 (last) carries سؤال سريع + الجواب
+✓ rb-slam: The idea on every EN step
+✓ rb-slam: Worked example on every EN step
+✓ rb-slam: In real life on every EN step
+✓ rb-slam: EN worked examples anchor a real number (mirrors the AR debts)
+✓ rb-slam: Common mistake on ≥2 EN steps (5)
+✓ rb-slam: EN step 5 (last) carries Quick check + Answer
+✓ rb-slam s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-slam s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-slam s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-slam s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-slam s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-vision: record meta.module == robotics
+✓ rb-vision: AR and EN step counts match
+✓ rb-vision: الفكرة on every AR step
+✓ rb-vision: مثال بالأرقام on every AR step
+✓ rb-vision: في الواقع on every AR step
+✓ rb-vision: AR worked examples anchor a real number (debt: [])
+✓ rb-vision: خطأ شائع on ≥2 AR steps (5)
+✓ rb-vision: AR step 5 (last) carries سؤال سريع + الجواب
+✓ rb-vision: The idea on every EN step
+✓ rb-vision: Worked example on every EN step
+✓ rb-vision: In real life on every EN step
+✓ rb-vision: EN worked examples anchor a real number (mirrors the AR debts)
+✓ rb-vision: Common mistake on ≥2 EN steps (5)
+✓ rb-vision: EN step 5 (last) carries Quick check + Answer
+✓ rb-vision s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-vision s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-vision s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-vision s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ rb-vision s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-variables: record meta.module == python
+✓ py-variables: AR and EN step counts match
+✓ py-variables: الفكرة on every AR step
+✓ py-variables: مثال بالأرقام on every AR step
+✓ py-variables: في الواقع on every AR step
+✓ py-variables: AR worked examples anchor a real number (debt: [])
+✓ py-variables: خطأ شائع on ≥2 AR steps (5)
+✓ py-variables: AR step 5 (last) carries سؤال سريع + الجواب
+✓ py-variables: The idea on every EN step
+✓ py-variables: Worked example on every EN step
+✓ py-variables: In real life on every EN step
+✓ py-variables: EN worked examples anchor a real number (mirrors the AR debts)
+✓ py-variables: Common mistake on ≥2 EN steps (5)
+✓ py-variables: EN step 5 (last) carries Quick check + Answer
+✓ py-variables s1 AR attributes the digits to the traveling value — no جدول/صف claim
+✓ py-variables s1 EN attributes the digits to the traveling value — no row/table claim
+✓ py-variables s2 AR attributes the digits to the traveling value — no جدول/صف claim
+✓ py-variables s2 EN attributes the digits to the traveling value — no row/table claim
+✓ py-variables s3 AR attributes the digits to the traveling value — no جدول/صف claim
+✓ py-variables s3 EN attributes the digits to the traveling value — no row/table claim
+✓ py-variables s4 AR attributes the digits to the traveling value — no جدول/صف claim
+✓ py-variables s4 EN attributes the digits to the traveling value — no row/table claim
+✓ py-variables s5 AR attributes the digits to the traveling value — no جدول/صف claim
+✓ py-variables s5 EN attributes the digits to the traveling value — no row/table claim
+✓ py-variables s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-variables s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-variables s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-variables s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-variables s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-files: record meta.module == python
+✓ py-files: AR and EN step counts match
+✓ py-files: الفكرة on every AR step
+✓ py-files: مثال بالأرقام on every AR step
+✓ py-files: في الواقع on every AR step
+✓ py-files: AR worked examples anchor a real number (debt: [])
+✓ py-files: خطأ شائع on ≥2 AR steps (5)
+✓ py-files: AR step 5 (last) carries سؤال سريع + الجواب
+✓ py-files: The idea on every EN step
+✓ py-files: Worked example on every EN step
+✓ py-files: In real life on every EN step
+✓ py-files: EN worked examples anchor a real number (mirrors the AR debts)
+✓ py-files: Common mistake on ≥2 EN steps (5)
+✓ py-files: EN step 5 (last) carries Quick check + Answer
+✓ py-files s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-files s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-files s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-files s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-files s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-sets: record meta.module == python
+✓ py-sets: AR and EN step counts match
+✓ py-sets: الفكرة on every AR step
+✓ py-sets: مثال بالأرقام on every AR step
+✓ py-sets: في الواقع on every AR step
+✓ py-sets: AR worked examples anchor a real number (debt: [])
+✓ py-sets: خطأ شائع on ≥2 AR steps (5)
+✓ py-sets: AR step 5 (last) carries سؤال سريع + الجواب
+✓ py-sets: The idea on every EN step
+✓ py-sets: Worked example on every EN step
+✓ py-sets: In real life on every EN step
+✓ py-sets: EN worked examples anchor a real number (mirrors the AR debts)
+✓ py-sets: Common mistake on ≥2 EN steps (5)
+✓ py-sets: EN step 5 (last) carries Quick check + Answer
+✓ py-sets s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-sets s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-sets s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-sets s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-sets s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-exceptions: record meta.module == python
+✓ py-exceptions: AR and EN step counts match
+✓ py-exceptions: الفكرة on every AR step
+✓ py-exceptions: مثال بالأرقام on every AR step
+✓ py-exceptions: في الواقع on every AR step
+✓ py-exceptions: AR worked examples anchor a real number (debt: [])
+✓ py-exceptions: خطأ شائع on ≥2 AR steps (5)
+✓ py-exceptions: AR step 5 (last) carries سؤال سريع + الجواب
+✓ py-exceptions: The idea on every EN step
+✓ py-exceptions: Worked example on every EN step
+✓ py-exceptions: In real life on every EN step
+✓ py-exceptions: EN worked examples anchor a real number (mirrors the AR debts)
+✓ py-exceptions: Common mistake on ≥2 EN steps (5)
+✓ py-exceptions: EN step 5 (last) carries Quick check + Answer
+✓ py-exceptions s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-exceptions s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-exceptions s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-exceptions s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-exceptions s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-oop: record meta.module == python
+✓ py-oop: AR and EN step counts match
+✓ py-oop: الفكرة on every AR step
+✓ py-oop: مثال بالأرقام on every AR step
+✓ py-oop: في الواقع on every AR step
+✓ py-oop: AR worked examples anchor a real number (debt: [])
+✓ py-oop: خطأ شائع on ≥2 AR steps (5)
+✓ py-oop: AR step 5 (last) carries سؤال سريع + الجواب
+✓ py-oop: The idea on every EN step
+✓ py-oop: Worked example on every EN step
+✓ py-oop: In real life on every EN step
+✓ py-oop: EN worked examples anchor a real number (mirrors the AR debts)
+✓ py-oop: Common mistake on ≥2 EN steps (5)
+✓ py-oop: EN step 5 (last) carries Quick check + Answer
+✓ py-oop s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-oop s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-oop s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-oop s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-oop s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-modules: record meta.module == python
+✓ py-modules: AR and EN step counts match
+✓ py-modules: الفكرة on every AR step
+✓ py-modules: مثال بالأرقام on every AR step
+✓ py-modules: في الواقع on every AR step
+✓ py-modules: AR worked examples anchor a real number (debt: [])
+✓ py-modules: خطأ شائع on ≥2 AR steps (5)
+✓ py-modules: AR step 5 (last) carries سؤال سريع + الجواب
+✓ py-modules: The idea on every EN step
+✓ py-modules: Worked example on every EN step
+✓ py-modules: In real life on every EN step
+✓ py-modules: EN worked examples anchor a real number (mirrors the AR debts)
+✓ py-modules: Common mistake on ≥2 EN steps (5)
+✓ py-modules: EN step 5 (last) carries Quick check + Answer
+✓ py-modules s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-modules s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-modules s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-modules s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-modules s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-tuples: record meta.module == python
+✓ py-tuples: AR and EN step counts match
+✓ py-tuples: الفكرة on every AR step
+✓ py-tuples: مثال بالأرقام on every AR step
+✓ py-tuples: في الواقع on every AR step
+✓ py-tuples: AR worked examples anchor a real number (debt: [])
+✓ py-tuples: خطأ شائع on ≥2 AR steps (5)
+✓ py-tuples: AR step 5 (last) carries سؤال سريع + الجواب
+✓ py-tuples: The idea on every EN step
+✓ py-tuples: Worked example on every EN step
+✓ py-tuples: In real life on every EN step
+✓ py-tuples: EN worked examples anchor a real number (mirrors the AR debts)
+✓ py-tuples: Common mistake on ≥2 EN steps (5)
+✓ py-tuples: EN step 5 (last) carries Quick check + Answer
+✓ py-tuples s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-tuples s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-tuples s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-tuples s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-tuples s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-libraries: record meta.module == python
+✓ py-libraries: AR and EN step counts match
+✓ py-libraries: الفكرة on every AR step
+✓ py-libraries: مثال بالأرقام on every AR step
+✓ py-libraries: في الواقع on every AR step
+✓ py-libraries: AR worked examples anchor a real number (debt: [])
+✓ py-libraries: خطأ شائع on ≥2 AR steps (5)
+✓ py-libraries: AR step 5 (last) carries سؤال سريع + الجواب
+✓ py-libraries: The idea on every EN step
+✓ py-libraries: Worked example on every EN step
+✓ py-libraries: In real life on every EN step
+✓ py-libraries: EN worked examples anchor a real number (mirrors the AR debts)
+✓ py-libraries: Common mistake on ≥2 EN steps (5)
+✓ py-libraries: EN step 5 (last) carries Quick check + Answer
+✓ py-libraries s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-libraries s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-libraries s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-libraries s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-libraries s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-dicts: record meta.module == python
+✓ py-dicts: AR and EN step counts match
+✓ py-dicts: الفكرة on every AR step
+✓ py-dicts: مثال بالأرقام on every AR step
+✓ py-dicts: في الواقع on every AR step
+✓ py-dicts: AR worked examples anchor a real number (debt: [])
+✓ py-dicts: خطأ شائع on ≥2 AR steps (5)
+✓ py-dicts: AR step 5 (last) carries سؤال سريع + الجواب
+✓ py-dicts: The idea on every EN step
+✓ py-dicts: Worked example on every EN step
+✓ py-dicts: In real life on every EN step
+✓ py-dicts: EN worked examples anchor a real number (mirrors the AR debts)
+✓ py-dicts: Common mistake on ≥2 EN steps (5)
+✓ py-dicts: EN step 5 (last) carries Quick check + Answer
+✓ py-dicts s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-dicts s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-dicts s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-dicts s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-dicts s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-functions: record meta.module == python
+✓ py-functions: AR and EN step counts match
+✓ py-functions: الفكرة on every AR step
+✓ py-functions: مثال بالأرقام on every AR step
+✓ py-functions: في الواقع on every AR step
+✓ py-functions: AR worked examples anchor a real number (debt: [])
+✓ py-functions: خطأ شائع on ≥2 AR steps (5)
+✓ py-functions: AR step 5 (last) carries سؤال سريع + الجواب
+✓ py-functions: The idea on every EN step
+✓ py-functions: Worked example on every EN step
+✓ py-functions: In real life on every EN step
+✓ py-functions: EN worked examples anchor a real number (mirrors the AR debts)
+✓ py-functions: Common mistake on ≥2 EN steps (5)
+✓ py-functions: EN step 5 (last) carries Quick check + Answer
+✓ py-functions s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-functions s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-functions s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-functions s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-functions s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-types: record meta.module == python
+✓ py-types: AR and EN step counts match
+✓ py-types: الفكرة on every AR step
+✓ py-types: مثال بالأرقام on every AR step
+✓ py-types: في الواقع on every AR step
+✓ py-types: AR worked examples anchor a real number (debt: [])
+✓ py-types: خطأ شائع on ≥2 AR steps (5)
+✓ py-types: AR step 5 (last) carries سؤال سريع + الجواب
+✓ py-types: The idea on every EN step
+✓ py-types: Worked example on every EN step
+✓ py-types: In real life on every EN step
+✓ py-types: EN worked examples anchor a real number (mirrors the AR debts)
+✓ py-types: Common mistake on ≥2 EN steps (5)
+✓ py-types: EN step 5 (last) carries Quick check + Answer
+✓ py-types s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-types s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-types s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-types s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-types s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-operators: record meta.module == python
+✓ py-operators: AR and EN step counts match
+✓ py-operators: الفكرة on every AR step
+✓ py-operators: مثال بالأرقام on every AR step
+✓ py-operators: في الواقع on every AR step
+✓ py-operators: AR worked examples anchor a real number (debt: [])
+✓ py-operators: خطأ شائع on ≥2 AR steps (5)
+✓ py-operators: AR step 5 (last) carries سؤال سريع + الجواب
+✓ py-operators: The idea on every EN step
+✓ py-operators: Worked example on every EN step
+✓ py-operators: In real life on every EN step
+✓ py-operators: EN worked examples anchor a real number (mirrors the AR debts)
+✓ py-operators: Common mistake on ≥2 EN steps (5)
+✓ py-operators: EN step 5 (last) carries Quick check + Answer
+✓ py-operators s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-operators s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-operators s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-operators s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-operators s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-conditions: record meta.module == python
+✓ py-conditions: AR and EN step counts match
+✓ py-conditions: الفكرة on every AR step
+✓ py-conditions: مثال بالأرقام on every AR step
+✓ py-conditions: في الواقع on every AR step
+✓ py-conditions: AR worked examples anchor a real number (debt: [])
+✓ py-conditions: خطأ شائع on ≥2 AR steps (5)
+✓ py-conditions: AR step 5 (last) carries سؤال سريع + الجواب
+✓ py-conditions: The idea on every EN step
+✓ py-conditions: Worked example on every EN step
+✓ py-conditions: In real life on every EN step
+✓ py-conditions: EN worked examples anchor a real number (mirrors the AR debts)
+✓ py-conditions: Common mistake on ≥2 EN steps (5)
+✓ py-conditions: EN step 5 (last) carries Quick check + Answer
+✓ py-conditions s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-conditions s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-conditions s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-conditions s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-conditions s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-loops: record meta.module == python
+✓ py-loops: AR and EN step counts match
+✓ py-loops: الفكرة on every AR step
+✓ py-loops: مثال بالأرقام on every AR step
+✓ py-loops: في الواقع on every AR step
+✓ py-loops: AR worked examples anchor a real number (debt: [])
+✓ py-loops: خطأ شائع on ≥2 AR steps (5)
+✓ py-loops: AR step 5 (last) carries سؤال سريع + الجواب
+✓ py-loops: The idea on every EN step
+✓ py-loops: Worked example on every EN step
+✓ py-loops: In real life on every EN step
+✓ py-loops: EN worked examples anchor a real number (mirrors the AR debts)
+✓ py-loops: Common mistake on ≥2 EN steps (5)
+✓ py-loops: EN step 5 (last) carries Quick check + Answer
+✓ py-loops s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-loops s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-loops s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-loops s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-loops s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-lists: record meta.module == python
+✓ py-lists: AR and EN step counts match
+✓ py-lists: الفكرة on every AR step
+✓ py-lists: مثال بالأرقام on every AR step
+✓ py-lists: في الواقع on every AR step
+✓ py-lists: AR worked examples anchor a real number (debt: [])
+✓ py-lists: خطأ شائع on ≥2 AR steps (5)
+✓ py-lists: AR step 5 (last) carries سؤال سريع + الجواب
+✓ py-lists: The idea on every EN step
+✓ py-lists: Worked example on every EN step
+✓ py-lists: In real life on every EN step
+✓ py-lists: EN worked examples anchor a real number (mirrors the AR debts)
+✓ py-lists: Common mistake on ≥2 EN steps (5)
+✓ py-lists: EN step 5 (last) carries Quick check + Answer
+✓ py-lists s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-lists s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-lists s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-lists s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ py-lists s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ ip-address: record meta.module == networking
+✓ ip-address: AR and EN step counts match
+✓ ip-address: الفكرة on every AR step
+✓ ip-address: مثال بالأرقام on every AR step
+✓ ip-address: في الواقع on every AR step
+✓ ip-address: AR worked examples anchor a real number (debt: [])
+✓ ip-address: خطأ شائع on ≥2 AR steps (5)
+✓ ip-address: AR step 5 (last) carries سؤال سريع + الجواب
+✓ ip-address: The idea on every EN step
+✓ ip-address: Worked example on every EN step
+✓ ip-address: In real life on every EN step
+✓ ip-address: EN worked examples anchor a real number (mirrors the AR debts)
+✓ ip-address: Common mistake on ≥2 EN steps (5)
+✓ ip-address: EN step 5 (last) carries Quick check + Answer
+✓ ip-address s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ ip-address s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ ip-address s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ ip-address s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ ip-address s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ dns: record meta.module == networking
+✓ dns: AR and EN step counts match
+✓ dns: الفكرة on every AR step
+✓ dns: مثال بالأرقام on every AR step
+✓ dns: في الواقع on every AR step
+✓ dns: AR worked examples anchor a real number (debt: [])
+✓ dns: خطأ شائع on ≥2 AR steps (5)
+✓ dns: AR step 5 (last) carries سؤال سريع + الجواب
+✓ dns: The idea on every EN step
+✓ dns: Worked example on every EN step
+✓ dns: In real life on every EN step
+✓ dns: EN worked examples anchor a real number (mirrors the AR debts)
+✓ dns: Common mistake on ≥2 EN steps (5)
+✓ dns: EN step 5 (last) carries Quick check + Answer
+✓ dns s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ dns s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ dns s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✗ dns s4 AR Latin runs all in the §8 allow-list (unknown: 93.184.216.34 ← example.com) — got "93.184.216.34 ← example.com", want ""
+✓ dns s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ ports: record meta.module == networking
+✓ ports: AR and EN step counts match
+✓ ports: الفكرة on every AR step
+✓ ports: مثال بالأرقام on every AR step
+✓ ports: في الواقع on every AR step
+✓ ports: AR worked examples anchor a real number (debt: [])
+✓ ports: خطأ شائع on ≥2 AR steps (5)
+✓ ports: AR step 5 (last) carries سؤال سريع + الجواب
+✓ ports: The idea on every EN step
+✓ ports: Worked example on every EN step
+✓ ports: In real life on every EN step
+✓ ports: EN worked examples anchor a real number (mirrors the AR debts)
+✓ ports: Common mistake on ≥2 EN steps (5)
+✓ ports: EN step 5 (last) carries Quick check + Answer
+✓ ports s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ ports s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ ports s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ ports s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ ports s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ dhcp: record meta.module == networking
+✓ dhcp: AR and EN step counts match
+✓ dhcp: الفكرة on every AR step
+✓ dhcp: مثال بالأرقام on every AR step
+✓ dhcp: في الواقع on every AR step
+✓ dhcp: AR worked examples anchor a real number (debt: [])
+✓ dhcp: خطأ شائع on ≥2 AR steps (5)
+✓ dhcp: AR step 5 (last) carries سؤال سريع + الجواب
+✓ dhcp: The idea on every EN step
+✓ dhcp: Worked example on every EN step
+✓ dhcp: In real life on every EN step
+✓ dhcp: EN worked examples anchor a real number (mirrors the AR debts)
+✓ dhcp: Common mistake on ≥2 EN steps (5)
+✓ dhcp: EN step 5 (last) carries Quick check + Answer
+✓ dhcp s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ dhcp s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ dhcp s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ dhcp s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ dhcp s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ mac-address: record meta.module == networking
+✓ mac-address: AR and EN step counts match
+✓ mac-address: الفكرة on every AR step
+✓ mac-address: مثال بالأرقام on every AR step
+✓ mac-address: في الواقع on every AR step
+✓ mac-address: AR worked examples anchor a real number (debt: [])
+✓ mac-address: خطأ شائع on ≥2 AR steps (5)
+✓ mac-address: AR step 5 (last) carries سؤال سريع + الجواب
+✓ mac-address: The idea on every EN step
+✓ mac-address: Worked example on every EN step
+✓ mac-address: In real life on every EN step
+✓ mac-address: EN worked examples anchor a real number (mirrors the AR debts)
+✓ mac-address: Common mistake on ≥2 EN steps (5)
+✓ mac-address: EN step 5 (last) carries Quick check + Answer
+✓ mac-address s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ mac-address s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ mac-address s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ mac-address s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ mac-address s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ osi: record meta.module == networking
+✓ osi: AR and EN step counts match
+✓ osi: الفكرة on every AR step
+✓ osi: مثال بالأرقام on every AR step
+✓ osi: في الواقع on every AR step
+✓ osi: AR worked examples anchor a real number (debt: [])
+✓ osi: خطأ شائع on ≥2 AR steps (5)
+✓ osi: AR step 5 (last) carries سؤال سريع + الجواب
+✓ osi: The idea on every EN step
+✓ osi: Worked example on every EN step
+✓ osi: In real life on every EN step
+✓ osi: EN worked examples anchor a real number (mirrors the AR debts)
+✓ osi: Common mistake on ≥2 EN steps (5)
+✓ osi: EN step 5 (last) carries Quick check + Answer
+✓ osi s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ osi s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ osi s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ osi s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ osi s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ subnetting: record meta.module == networking
+✓ subnetting: AR and EN step counts match
+✓ subnetting: الفكرة on every AR step
+✓ subnetting: مثال بالأرقام on every AR step
+✓ subnetting: في الواقع on every AR step
+✓ subnetting: AR worked examples anchor a real number (debt: [])
+✓ subnetting: خطأ شائع on ≥2 AR steps (5)
+✓ subnetting: AR step 5 (last) carries سؤال سريع + الجواب
+✓ subnetting: The idea on every EN step
+✓ subnetting: Worked example on every EN step
+✓ subnetting: In real life on every EN step
+✓ subnetting: EN worked examples anchor a real number (mirrors the AR debts)
+✓ subnetting: Common mistake on ≥2 EN steps (5)
+✓ subnetting: EN step 5 (last) carries Quick check + Answer
+✓ subnetting s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ subnetting s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ subnetting s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ subnetting s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ subnetting s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ firewall: record meta.module == networking
+✓ firewall: AR and EN step counts match
+✓ firewall: الفكرة on every AR step
+✓ firewall: مثال بالأرقام on every AR step
+✓ firewall: في الواقع on every AR step
+✓ firewall: AR worked examples anchor a real number (debt: [])
+✓ firewall: خطأ شائع on ≥2 AR steps (5)
+✓ firewall: AR step 5 (last) carries سؤال سريع + الجواب
+✓ firewall: The idea on every EN step
+✓ firewall: Worked example on every EN step
+✓ firewall: In real life on every EN step
+✓ firewall: EN worked examples anchor a real number (mirrors the AR debts)
+✓ firewall: Common mistake on ≥2 EN steps (5)
+✓ firewall: EN step 5 (last) carries Quick check + Answer
+✓ firewall s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ firewall s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ firewall s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✗ firewall s4 AR Latin runs all in the §8 allow-list (unknown: 93.184.216.34 ← :443 · conn 1) — got "93.184.216.34 ← :443 · conn 1", want ""
+✓ firewall s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ tls: record meta.module == networking
+✓ tls: AR and EN step counts match
+✓ tls: الفكرة on every AR step
+✓ tls: مثال بالأرقام on every AR step
+✓ tls: في الواقع on every AR step
+✓ tls: AR worked examples anchor a real number (debt: [])
+✓ tls: خطأ شائع on ≥2 AR steps (5)
+✓ tls: AR step 5 (last) carries سؤال سريع + الجواب
+✓ tls: The idea on every EN step
+✓ tls: Worked example on every EN step
+✓ tls: In real life on every EN step
+✓ tls: EN worked examples anchor a real number (mirrors the AR debts)
+✓ tls: Common mistake on ≥2 EN steps (5)
+✓ tls: EN step 5 (last) carries Quick check + Answer
+✓ tls s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ tls s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ tls s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ tls s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ tls s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ router-switch: record meta.module == networking
+✓ router-switch: AR and EN step counts match
+✓ router-switch: الفكرة on every AR step
+✓ router-switch: مثال بالأرقام on every AR step
+✓ router-switch: في الواقع on every AR step
+✓ router-switch: AR worked examples anchor a real number (debt: [])
+✓ router-switch: خطأ شائع on ≥2 AR steps (5)
+✓ router-switch: AR step 5 (last) carries سؤال سريع + الجواب
+✓ router-switch: The idea on every EN step
+✓ router-switch: Worked example on every EN step
+✓ router-switch: In real life on every EN step
+✓ router-switch: EN worked examples anchor a real number (mirrors the AR debts)
+✓ router-switch: Common mistake on ≥2 EN steps (5)
+✓ router-switch: EN step 5 (last) carries Quick check + Answer
+✓ router-switch s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ router-switch s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ router-switch s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✗ router-switch s4 AR Latin runs all in the §8 allow-list (unknown: LAN ← 192.168.1.0/24 | WAN ← 0.0.0.0/0) — got "LAN ← 192.168.1.0/24 | WAN ← 0.0.0.0/0", want ""
+✓ router-switch s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ vpn: record meta.module == networking
+✓ vpn: AR and EN step counts match
+✓ vpn: الفكرة on every AR step
+✓ vpn: مثال بالأرقام on every AR step
+✓ vpn: في الواقع on every AR step
+✓ vpn: AR worked examples anchor a real number (debt: [])
+✓ vpn: خطأ شائع on ≥2 AR steps (5)
+✓ vpn: AR step 5 (last) carries سؤال سريع + الجواب
+✓ vpn: The idea on every EN step
+✓ vpn: Worked example on every EN step
+✓ vpn: In real life on every EN step
+✓ vpn: EN worked examples anchor a real number (mirrors the AR debts)
+✓ vpn: Common mistake on ≥2 EN steps (5)
+✓ vpn: EN step 5 (last) carries Quick check + Answer
+✗ vpn s1 AR Latin runs all in the §8 allow-list (unknown: GET /report · 10.0.1.20 ← 10.0.5.7) — got "GET /report · 10.0.1.20 ← 10.0.5.7", want ""
+✓ vpn s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ vpn s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ vpn s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ vpn s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ packets: record meta.module == networking
+✓ packets: AR and EN step counts match
+✓ packets: الفكرة on every AR step
+✓ packets: مثال بالأرقام on every AR step
+✓ packets: في الواقع on every AR step
+✓ packets: AR worked examples anchor a real number (debt: [])
+✓ packets: خطأ شائع on ≥2 AR steps (5)
+✓ packets: AR step 5 (last) carries سؤال سريع + الجواب
+✓ packets: The idea on every EN step
+✓ packets: Worked example on every EN step
+✓ packets: In real life on every EN step
+✓ packets: EN worked examples anchor a real number (mirrors the AR debts)
+✓ packets: Common mistake on ≥2 EN steps (5)
+✓ packets: EN step 5 (last) carries Quick check + Answer
+✓ packets s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ packets s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ packets s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ packets s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ packets s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ nat: record meta.module == networking
+✓ nat: AR and EN step counts match
+✓ nat: الفكرة on every AR step
+✓ nat: مثال بالأرقام on every AR step
+✓ nat: في الواقع on every AR step
+✓ nat: AR worked examples anchor a real number (debt: [])
+✓ nat: خطأ شائع on ≥2 AR steps (5)
+✓ nat: AR step 5 (last) carries سؤال سريع + الجواب
+✓ nat: The idea on every EN step
+✓ nat: Worked example on every EN step
+✓ nat: In real life on every EN step
+✓ nat: EN worked examples anchor a real number (mirrors the AR debts)
+✓ nat: Common mistake on ≥2 EN steps (5)
+✓ nat: EN step 5 (last) carries Quick check + Answer
+✓ nat s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ nat s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ nat s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ nat s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ nat s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ http-https: record meta.module == networking
+✓ http-https: AR and EN step counts match
+✓ http-https: الفكرة on every AR step
+✓ http-https: مثال بالأرقام on every AR step
+✓ http-https: في الواقع on every AR step
+✓ http-https: AR worked examples anchor a real number (debt: [])
+✓ http-https: خطأ شائع on ≥2 AR steps (5)
+✓ http-https: AR step 5 (last) carries سؤال سريع + الجواب
+✓ http-https: The idea on every EN step
+✓ http-https: Worked example on every EN step
+✓ http-https: In real life on every EN step
+✓ http-https: EN worked examples anchor a real number (mirrors the AR debts)
+✓ http-https: Common mistake on ≥2 EN steps (5)
+✓ http-https: EN step 5 (last) carries Quick check + Answer
+✓ http-https s1 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ http-https s2 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ http-https s3 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ http-https s4 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ http-https s5 AR Latin runs all in the §8 allow-list (unknown: none)
+✓ robotics ratchet holds 15/15 (the owe-list is empty)
+✓ the robotics owe-list is empty (15/15 ratcheted)
+✓ python ratchet holds 15/15
+✓ networking ratchet holds 14/15 (tcp-udp is w5's lane)
+✓ ALLOW floor (may only grow)
+✓ selftest: an un-isolated stray English word is a token and fails ALLOW
+✓ selftest: a stray English word inside an isolate still fails ALLOW (no code-span exemption)
+✓ selftest: a bare MAC string is one token
+✓ selftest: an isolated code expression is one token
+✓ selftest: an underscore identifier is one token
+✓ the ratcheted robotics set excludes the owe-list

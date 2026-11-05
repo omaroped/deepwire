@@ -1,0 +1,5 @@
+# rb-slam-phone-fit green — 2026-11-05T17:09:31.631Z
+contract: the rb-slam svg top is lang-independent at 390 (|EN−AR| ≤ 1 px, s1..s5) — the title-wrap class; band-fit rows recorded but NOT pinned (360 = w5b's band class; 390 s5 = the accepted 18:22 fold strip)
+slices: RB_SLAM_VW=* RB_SLAM_LOC=* RB_SLAM_STEPS=*
+ROW COUNT: 15 rows, 0 red
+failures: 0

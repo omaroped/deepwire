@@ -1,2 +1,17 @@
 485041bec0d224f01d98cb35171fa45d  law-red-both.txt
 4b8e8c3a7f3069b7d5266b55a0ccec72  census-red.json
+010d4e117f94382c2d457b6958ff8a76  law-red-slam.txt
+4c3a0090610a643c01a10a3c3203c71e  law-red-slam-intermediate-h6.txt
+1f44dde05c1f5b8053fceaff72557eb7  law-green-slam-green.txt
+8c52d9e38b569a40dbeb612092b279c7  census-green-slam.json
+88918ec637a0c35e0fb3f48e631a650d  census-red-slam.json
+bfbb9cbaefef17d9223cc734d3b4a8d8  frames/slam-fit-390-ar-s1.png
+31a6badc0ff0769c93a250d35b25cc82  frames/slam-fit-390-ar-s2.png
+d2991fe6aeb532c29b856c7697102129  frames/slam-fit-390-ar-s3.png
+169a2b08aba14a09300784e62ebf6203  frames/slam-fit-390-ar-s4.png
+6b83bb532a97277b282edc0ef6a21605  frames/slam-fit-390-ar-s5.png
+329cbecb77903a13155a44a73afe1ef0  frames/slam-fit-390-en-s1.png
+3f54540a807288044bb52eae1ab54d68  frames/slam-fit-390-en-s2.png
+88f053437b79fcee6d6b5f131b929c62  frames/slam-fit-390-en-s3.png
+58d97d2d3a4c315e974461ce1ce979b6  frames/slam-fit-390-en-s4.png
+6256daf1b1b67b1a9259a2714cc00e01  frames/slam-fit-390-en-s5.png

@@ -276,18 +276,24 @@ export function MStepEverywhere({ labels: L }: MStepProps) {
           phone map has no wall-free slot for it (the FL1-w8 scans) and
           in-svg text at the phone scale renders under the 12 px law. The
           SAME table the MPanel carried — moved verbatim, not duplicated. */}
+      {/* the strip's line boxes are FIXED (h-4/h-8, leading-4): the Arabic
+          webfont's taller metrics inflate leading-tight line boxes by ~2.4 px
+          over EN, which tilted the s5 svg top by lang (rb-slam-phone-fit
+          parity-s5) — fixed boxes make the strip height lang-independent.
+          bothAtOnce is the 2-line cell in BOTH languages (verified strings),
+          so h-8 fits it in either; overflow-visible paints, never clips. */}
       <div dir="auto" data-dw-s5-table className="mb-1 grid grid-cols-3 overflow-hidden rounded-lg border border-[var(--hairline)] bg-[var(--card)] text-center">
         <div className="border-e border-[var(--hairline)] px-1 py-1">
-          <div className="text-[12px] font-bold" style={{ color: CYAN }}>{L.colLoc}</div>
-          <div className="text-[12px] leading-tight text-[var(--ink-2)]">{L.poseQ}</div>
+          <div className="h-4 text-[12px] font-bold leading-4" style={{ color: CYAN }}>{L.colLoc}</div>
+          <div className="h-8 text-[12px] leading-4 text-[var(--ink-2)]">{L.poseQ}</div>
         </div>
         <div className="border-e border-[var(--hairline)] px-1 py-1">
-          <div className="text-[12px] font-bold" style={{ color: VIOLET }}>{L.colMap}</div>
-          <div className="text-[12px] leading-tight text-[var(--ink-2)]">{L.mapQ}</div>
+          <div className="h-4 text-[12px] font-bold leading-4" style={{ color: VIOLET }}>{L.colMap}</div>
+          <div className="h-8 text-[12px] leading-4 text-[var(--ink-2)]">{L.mapQ}</div>
         </div>
         <div className="px-1 py-1">
-          <div className="text-[12px] font-bold" style={{ color: ACC }}>{L.colSlam}</div>
-          <div className="text-[12px] font-bold leading-tight" style={{ color: ACC }}>{L.bothAtOnce}</div>
+          <div className="h-4 text-[12px] font-bold leading-4" style={{ color: ACC }}>{L.colSlam}</div>
+          <div className="h-8 text-[12px] font-bold leading-4" style={{ color: ACC }}>{L.bothAtOnce}</div>
         </div>
       </div>
       <MStage ariaLabel={L.title}>

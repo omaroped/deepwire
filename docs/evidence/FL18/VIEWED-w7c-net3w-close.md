@@ -128,3 +128,14 @@ no-red-found shape, and the map lands EMPTY (the fl18-net law fully GREEN).
 VERDICT (nat): @1440 measured clean on the tip (take w7c/net3w-close/nat/, 0 finding
 rows ar+en); @390/360 the stage is hidden by design — the census rows close as the
 disclosed design gate, zero crossings possible on a page with no stage.
+
+## tcp-udp — 6 frames (s1 × AR+EN × 1440/390/360) + the @1440 take — the census's 5 probe-error rows close measured-clean
+
+- net3w-tcp-udp-s1-ar-1440.png — the two cards: TCP (موثوق · مرتّب · بطيء نسبيًا / الحزم تصل مرتّبة ومضمونة) and UDP (سريع · بلا اتصال · بلا ضمان / الحزم مستقلة، قد تضيع) — every label inside its card, clear of the card strokes and of the packet glyphs, the check badge clear. NO crossings (the law measured 0 rows @1440 ar+en).
+- net3w-tcp-udp-s1-en-1440.png — same EN: "Reliable · ordered · slower" / "Packets arrive ordered and guaranteed" / "Fast · connectionless · no guarantees" / "Datagrams are independent; may be lost" — all clear. NO crossings.
+- net3w-tcp-udp-s1-ar-390.png / -360.png — the phone stacked cards (TCP row + UDP row), the labels and packet glyphs inside their boxes, the narration below. NO crossings.
+- net3w-tcp-udp-s1-en-390.png / -360.png — same EN. NO crossings.
+
+VERDICT (tcp-udp): the census's 5 probe-error rows (ar@1440, the crashed pass) close
+measured-clean on the tip — @1440 take w7c/net3w-close/tcp-udp/ 0 rows ar+en; the
+@390/360 widths were already w5c-measured clean (zero rows in the census).

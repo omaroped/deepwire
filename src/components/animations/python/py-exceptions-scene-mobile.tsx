@@ -25,7 +25,8 @@ import { Scene, Lbl, Chip, Check, Cross } from "../shared";
 import { CodeTspan } from "../scene-text";
 import type { PyExceptionsLabels } from "./py-exceptions-labels";
 import { PY_EXCEPTIONS_SCENE_X1 } from "./py-exceptions-scene-texts";
-import { StepTypes, StepElseFinally, StepRaise } from "./py-exceptions-scene-mobile-parts";
+import { StepElseFinally, StepRaise } from "./py-exceptions-scene-mobile-parts";
+import { PyExceptionsHaltFit, PyExceptionsTypesFit } from "./py-exceptions-scene-mobile-steps";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, ErrorDot, Fade, Pop, Ripple, TypeLine, clamp01, win, bez, q2 } from "./py-exceptions-kit";
 import { PyCodePanel, PyVarsTable } from "./py-code-panel"; /* D15-line: the phone steps carry the SAME running line + vars the census holds — panels sit in the at-rest stage window (y ≤ ~350) */
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
@@ -112,81 +113,18 @@ function MNet({ x, w, draw, s }: { x: number; w: number; draw: number; s: number
 export function PyExceptionsMobileScene({ step, stepT = 0, labels: L }: {
   step: number; stepT: number; labels: PyExceptionsLabels;
 }) {
+  /* FL65-w8b: the census-red steps s1 + s3 ride the compact
+     390x230 bounded-fit redraws (the FL27/w7c pattern) — the
+     680 canvas keeps the uncensus'd s2/s4/s5 until their own order. */
+  if (step === 0) return <PyExceptionsHaltFit labels={L} />;
+  if (step === 2) return <PyExceptionsTypesFit labels={L} />;
   return (
     <Scene title={L.title} dwg="DWG PY-14 · EXCEPTIONS" accentVar={ACC} w={390} h={680}>
       <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
-      {step === 0 ? <StepHalt labels={L} /> : null}
       {step === 1 ? <StepNet labels={L} stepT={stepT} /> : null}
-      {step === 2 ? <StepTypes labels={L} /> : null}
       {step === 3 ? <StepElseFinally labels={L} /> : null}
       {step === 4 ? <StepRaise labels={L} /> : null}
     </Scene>
-  );
-}
-
-/* ---------- step 1: the error halts everything ---------- */
-function StepHalt({ labels: L }: { labels: PyExceptionsLabels }) {
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s1Hint} />
-      {/* the program timeline — alive then dead */}
-      <Fade delay={0.25} y={14}>
-        <rect x={28} y={142} width={334} height={92} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        <motion.line x1={64} y1={182} x2={326} y2={182} stroke={GREEN} strokeWidth={3} strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: (186 - 64) / (326 - 64) }} transition={{ delay: 0.6, duration: 1.2, ease: "linear" }} />
-        <line x1={186} y1={182} x2={326} y2={182} stroke="var(--ink-3)" strokeWidth={2} strokeDasharray="3 7" opacity={0.5} />
-        {[
-          { x: 64, t: "start", ok: true },
-          { x: 122, t: "load", ok: true },
-          { x: 186, t: 'int("")', ok: false },
-          { x: 262, t: "save()", ok: null },
-          { x: 314, t: "done", ok: null },
-        ].map((s, i) => (
-          <motion.g key={s.t} initial={{ opacity: 0 }} animate={{ opacity: s.ok === null ? 0.4 : 1 }} transition={{ delay: 0.7 + i * 0.3, duration: 0.3 }}>
-            <circle cx={s.x} cy={182} r={5} fill={s.ok === true ? GREEN : s.ok === false ? DANGER : "var(--ink-3)"} />
-            <Lbl x={s.x} y={210} size={16} fill={s.ok === false ? DANGER : "var(--ink-3)"}>{s.t}</Lbl>
-          </motion.g>
-        ))}
-      </Fade>
-      {/* the boom marker */}
-      <Pop x={186} y={182} delay={1.8}>
-        <circle cx={186} cy={182} r={15} fill={DANGER} opacity={0.18} />
-        <Cross x={186} y={182} size={18} />
-      </Pop>
-      {/* D15-line: the line that halts everything, on stage — no variable
-          state on this step (the assignment never completes), so no table */}
-      <Fade delay={0.5} y={-6}>
-        <PyCodePanel x={16} y={252} w={358} lineNumbers={false} size={16} active={0} lines={[
-          <text key="halt-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
-            <tspan fill={VIOLET}>n</tspan>
-            <tspan fill={INK2}> = </tspan>
-            <tspan fill={CYAN}>int(</tspan>
-            <tspan fill={GREEN}>""</tspan>
-            <tspan fill={CYAN}>)</tspan>
-          </text>,
-        ]} />
-      </Fade>
-      {/* the falling error ball — no net below */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 1, 0], x: [186, 180, 184, 180, 180], y: [200, 276, 344, 392, 392] }}
-        transition={{ delay: 1.9, duration: 0.9, times: [0, 0.3, 0.65, 0.95, 1], ease: "easeIn", opacity: { delay: 1.9, duration: 0.9, times: [0, 0.08, 0.9, 0.98, 1] } }}>
-        <ErrorDot />
-      </motion.g>
-      {/* the stage dims — everything halts */}
-      <motion.rect x={14} y={132} width={362} height={300} fill="var(--stage-bg)" initial={{ opacity: 0 }} animate={{ opacity: 0.45 }} transition={{ delay: 2.75, duration: 0.4 }} />
-      {/* impact + the verdict */}
-      <Ripple x={180} y={392} delay={2.8} />
-      <Fade delay={2.95}><Lbl x={262} y={392} size={16} weight={700} fill={DANGER}>{L.noNet}</Lbl></Fade>
-      {/* the traceback card types itself out (above the dim) */}
-      <Fade delay={2.9} y={16}>
-        <rect x={16} y={446} width={358} height={190} rx={12} fill="var(--card)" stroke={DANGER} strokeWidth={2} />
-        <TypeLine id="mtb-1" x={36} y={482} text={L.traceback} w={140} delay={3.1} size={16} />
-        <TypeLine id="mtb-2" x={36} y={516} text="ValueError: invalid literal for int()" w={312} delay={3.5} size={16} />
-        <TypeLine id="mtb-3" x={36} y={550} text={L.noNet} w={120} delay={3.9} size={16} />
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 4.3, duration: 0.25 }}>
-          <Cross x={340} y={482} size={18} />
-        </motion.g>
-        <Fade delay={4.4}><Chip x={195} y={598} label={L.haltEverything} color={DANGER} fontSize={16} h={28} /></Fade>
-      </Fade>
-    </motion.g>
   );
 }
 

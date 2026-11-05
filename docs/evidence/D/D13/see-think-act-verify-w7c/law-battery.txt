@@ -1,0 +1,21 @@
+== w7c SPRINT item 2 verification — rb-see-think-act law battery on the sprint tip (2026-11-05T16:37:25Z, BUILD_ID WgKe7z3Lfz9oBXIVc7sYo) ==
+--- bun tests/ci/rb-sta.test.mjs
+✓ s5 cobot row stays inside the stage (bottom ≤ 538.5 u)
+✓ s5 arm hides its joint badges on the phone (even the lead's 16 u renders 5.6 px at the 0.352 stage scale — a textsize violation)
+✓ the desktop scene carries the useNarrowViewport(640) phone switch
+   exit 0
+--- bun tests/ci/rb-sta-kit.test.mjs
+✓ g4. ACT stays a prop — no kit import statement reaches @/lib/sta
+
+rb-sta-kit: ALL GREEN — the act icon is single-sourced in rb-kit
+   exit 0
+--- bun tests/ci/rb-sta-band-cuts.test.mjs
+✓ rbsta-en-360-s3
+
+rb-sta-band-cuts: PASS — 8 rows — docs/evidence/D/RB-STA-BAND/law-green-both.txt
+   exit 0
+--- bun tests/ci/rb-kit-only.test.mjs
+rb-kit-only: 144 files scanned · allowlist 0
+rb-kit-only: ✓ rb-kit is the only robot drawing code
+
+== RE-VERIFIED on the pushed sprint-1 tip fa6077b (2026-11-05T16:59:31Z) — rb-sta exit 0 / rb-ai exit 0 / rb-kit-only exit 0 (allowlist 0) — the sta/ai concept bytes are unchanged since the battery above ran (the intervening remote commits are rb-fsm/rb-localization lanes) ==

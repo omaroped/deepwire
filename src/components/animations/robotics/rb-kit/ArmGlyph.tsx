@@ -363,8 +363,11 @@ export function ArmGlyph({
                 (the badges={false} pattern); desktop keeps 16 u. */}
             {show.axisLabels !== false ? (
               <>
-                <text x={o.x + 30} y={o.y} fontSize={16} fill={INK} fontFamily="var(--font-mono-latin), monospace">x</text>
-                <text x={o.x + 5} y={o.y - 28} fontSize={16} fill={INK} fontFamily="var(--font-mono-latin), monospace">y</text>
+                {/* LABELX: the letters ride past their arms' arrowheads and
+                    off the joint arcs — the tuned offsets grazed the x
+                    arrow tip and the y arm's own line (the census class) */}
+                <text x={o.x + 34} y={o.y} fontSize={16} fill={INK} fontFamily="var(--font-mono-latin), monospace">x</text>
+                <text x={o.x + 12} y={o.y - 34} fontSize={16} fill={INK} fontFamily="var(--font-mono-latin), monospace">y</text>
               </>
             ) : null}
           </g>

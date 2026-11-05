@@ -173,9 +173,11 @@ export function MStepFk({ labels: L, stepT }: { labels: RbKinematicsLabels; step
             </g>
           );
         })}
-        <Lbl x={195} y={576} size={17} weight={800} fill={ACC}>{fmtPt(tip, L.lang, L.unitM)}</Lbl>
-        <Lbl x={195} y={598} size={16} fill="var(--ink-3)">{L.toolPosM}</Lbl>
-        <Lbl x={195} y={618} size={16} fill="var(--ink-2)">{L.oneAnswer}</Lbl>
+        {/* LABELX: 576/598/618 -> 575/599/622 — the AR descender boxes
+            overlapped the next line by ~3 px at both phone widths */}
+        <Lbl x={195} y={575} size={17} weight={800} fill={ACC}>{fmtPt(tip, L.lang, L.unitM)}</Lbl>
+        <Lbl x={195} y={599} size={16} fill="var(--ink-3)">{L.toolPosM}</Lbl>
+        <Lbl x={195} y={622} size={16} fill="var(--ink-2)">{L.oneAnswer}</Lbl>
       </Panel>
     </motion.g>
   );
@@ -311,7 +313,9 @@ export function MStepWorkspace({ labels: L, stepT }: { labels: RbKinematicsLabel
          the label is authored ≥ 13.5 u, the DimLine's own 12 u label
          would render under the 12 px law at phone width */}
       <DimLine x1={base.x} y1={base.y + 56} x2={rimR.x} y2={base.y + 56} color={GREEN} />
-      <MixedLbl x={(base.x + rimR.x) / 2} y={base.y + 44} size={16} fill={GREEN} text={`R = ${fmtM(REACH.outer, L.lang, L.unitM)}`} />
+      {/* LABELX: 44 -> 32 — the DimLine end-tick (6x8) rose into the
+          label box; the dome arc and dots stay clear above */}
+      <MixedLbl x={(base.x + rimR.x) / 2} y={base.y + 32} size={16} fill={GREEN} text={`R = ${fmtM(REACH.outer, L.lang, L.unitM)}`} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, ...EASE }}>
         <Chip x={100} y={150} label={L.reachRing} color={GREEN} fontSize={16} h={26} />
       </motion.g>

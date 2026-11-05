@@ -47,7 +47,11 @@ export function StepMeet({ labels: L }: { labels: RbKinematicsLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s1Hint}</Lbl>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.4 }}>
-        <DimLine x1={da.x} y1={da.y} x2={db.x} y2={db.y} label={`l1 = ${fmtM(LINKS[0], L.lang, L.unitM)}`} color={CYAN} />
+        <DimLine x1={da.x} y1={da.y} x2={db.x} y2={db.y} color={CYAN} />
+        {/* LABELX: the metre text rides the SCENE, 20 u further along the
+            link's outward normal — the DimLine's own mid-offset box
+            grazed the line's samples (the census l1 class) */}
+        <Lbl x={(da.x + db.x) / 2 + n.x * 20} y={(da.y + db.y) / 2 - n.y * 20} size={12.5} weight={700} fill={CYAN}>{`l1 = ${fmtM(LINKS[0], L.lang, L.unitM)}`}</Lbl>
       </motion.g>
       {/* the story lands on the computed tip */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.5 }}>

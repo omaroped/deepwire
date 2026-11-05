@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 22:19 Berlin — reopen: w8b 99c60fa4 py-dicts s3 (FL65 phone fit)
+- s3 @390 AR+EN (w390-s3 AFTER frames): the "—" fallback badge sits ON the missing-key row — its bottom edge covers the top of the red "phone" / "الهاتف" chip and the dashed plate border; the flight connector also cuts through the vars header and the chip. Label crossing = not accepted.
+- Fix: park the "—" badge clear of the missing-key row (land it in the VarsRow value cell, >= 4 u air), route the connector around labels; reshoot s3 x 360/390 x ar/en, open each frame literally, add an overlap assertion to py-dicts-phone-fit.
+- Identity: 3 commits (ec441a45, 953468f5, 99c60fa4) authored "Z User". Set `git config user.name Omar` and `user.email omaroped1@gmail.com` now; do not rewrite pushed history.
+- s1 and e17ed7a8 (w5b receipt) accepted.
+
 ## 20:50 Berlin — SPEED ORDER (Omar: finish tonight). Outranks every earlier process rule in this file.
 
 **Evidence: keep only what proves the fix.**

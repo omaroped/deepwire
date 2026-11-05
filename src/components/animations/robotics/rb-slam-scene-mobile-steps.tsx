@@ -52,7 +52,6 @@ import {
   ptsOf,
   MStage,
   StageBg,
-  MPanel,
   MHint,
   MRow,
   MSwatch,
@@ -60,6 +59,17 @@ import {
   Outline,
   type MStepProps,
 } from "./rb-slam-scene-mobile-chrome";
+/* FL65 condition (ORDERS a60918a4, 19:00 review): the slam-local MPanel
+   rendered INLINE under the stage svg, so the accepted shared band rule
+   `.dw-stage-frame svg ~ *` hid it at 360x740 (census: the ONLY
+   un-docked matches fleet-wide, 10/450 rows — hint + readouts + pill
+   visible NOWHERE else on screen). This file adopts the SHARED robotics
+   MPanel (rb-mobile-stage): same card chrome, same motion intro, but it
+   cap-occlusion-docks to the overlay's narration card, so the teaching
+   content stays on screen at every phone width and the stage svg keeps
+   owning the band. Layout docking only — the panel's 12-16 px type and
+   every authored string are untouched. */
+import { MPanel } from "./rb-mobile-stage";
 
 /* ---------- s0 — the chicken-and-egg puzzle ---------- */
 

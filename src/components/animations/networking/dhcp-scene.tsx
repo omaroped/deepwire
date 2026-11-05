@@ -151,20 +151,24 @@ function StepDiscover({ labels }: { labels: DhcpLabels }) {
 
       {/* broadcast cone to the whole network */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35, duration: 0.45 }}>
-        {/* FL18 (w7c, ORDERS 19:40 arbitration): the two long upper rays
-            (r=170/240) climbed into the title + discoverHint band and
-            crossed them at 1440 (6 frozen dhcp s2 rows,
-            evidence/FL18/w7c/dhcp-s2-red). Their tips stop at y=121 u —
-            15 u below the hint's tight box — the same break/clear idiom
-            as this file's s5 T1 tick and the desktop dns caption lift.
-            The r=100 ray, the lower fan and the dashed axis are
-            untouched; the rays pass behind the DISCOVER chip as before. */}
+        {/* 16:58 sprint (w7c): BOTH halves of the cone scale by the ONE
+            factor CONE_SCALE — the 2052Z FL18 fix clamped ONLY the upper
+            tips of the r=170/240 rays flat at y=121 u while the lower fan
+            kept the natural 0.62 slope (59 vs 148.8 u at r=240 — the
+            Director's PARTIAL verdict). k=0.39 shrinks every ray's offset
+            by the same amount on BOTH sides of the axis, so the fan is
+            symmetric again, and the LONGEST upper tip lands at y≈122 u —
+            still 15 u below the discoverHint tight box (bottom y=106), so
+            the 6 retired dhcp s2 frozen keys stay retired. The dashed
+            axis, the arrow and the DISCOVER chip are untouched; the rays
+            pass behind the chip as before. */}
         {[100, 170, 240].map((r, i) => {
-          const tipY = r === 100 ? 180 - r * 0.62 : 121;
+          const CONE_SCALE = 0.39; /* the ONE factor — both halves */
+          const yOff = r * 0.62 * CONE_SCALE;
           return (
           <path
             key={r}
-            d={`M 250 180 L ${760 - r * 0.42} ${tipY} M 250 180 L ${760 - r * 0.42} ${180 + r * 0.62}`}
+            d={`M 250 180 L ${760 - r * 0.42} ${180 - yOff} M 250 180 L ${760 - r * 0.42} ${180 + yOff}`}
             stroke={CYAN}
             strokeWidth={1.6}
             opacity={0.5 - i * 0.13}

@@ -42,3 +42,12 @@ df7adbf8084723d66881ea7a6a7d8490  w7c/dhcp-s4-green/law-red-net3w-ar.en-1440.txt
 120f110c1d6027f12e9080ab87e0171f  frames-w7c-dns-dhcp/fl18net3w-dhcp-s4-ar-1440.png
 18a30405e12b6ad9d6920cca35f13edc  frames-w7c-dns-dhcp/fl18net3w-dhcp-s4-en-1440.png
 e001ddbe1b19f8104b7f99f6d08f879d  w7c/dhcp-full-green/law-red-net3w-ar.en-1440.390.360.txt
+5105da2fdf1ee6eb2c545b9bf561a38f  frames-w7c-sprint/dhcp-s2-sym-ar-1440.png
+8074aa2d06312dc08561e94e6e53209c  frames-w7c-sprint/dhcp-s2-sym-ar-360.png
+85175a81c0764277034462aa17ae56ab  frames-w7c-sprint/dhcp-s2-sym-ar-390.png
+c4063b5bf081b307e85a5846af93f29a  frames-w7c-sprint/dhcp-s2-sym-en-1440.png
+ff2e610f4566c66f2d1f19a8271b31f1  frames-w7c-sprint/dhcp-s2-sym-en-360.png
+d75f9fd5fbc521ed8d4cc04b961ee6d1  frames-w7c-sprint/dhcp-s2-sym-en-390.png
+b9edea5070fa83d9d7e6eeccaaca08af  w7c/dhcp-s2-sym/law-red.txt
+bca79650f92be39cc2f10ad0731085d8  w7c/dhcp-s2-sym/law-green.txt
+ade55275dbef9d84660b71442a832c89  w7c/dhcp-s2-sym/fl18-dhcp-1440-green.txt

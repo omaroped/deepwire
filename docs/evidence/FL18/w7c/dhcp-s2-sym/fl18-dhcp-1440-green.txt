@@ -1,0 +1,16 @@
+✓ fl18-net3w: course networking enumerated (fail-closed floor 15)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (networking, 1 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@1440 networking/dhcp: done
+  · en@1440 networking/dhcp: done
+✓ FL18 net-3widths ratchet: no new failing sites outside the frozen birth list (15 keys)
+✓ FL18 net-3widths ratchet: every key's red count only shrank
+  census rows → /home/user_skills/.deepwire/w7c/deepwire/docs/evidence/FL18/fl18-net3w-census-ar.en-1440.json
+  catalog → /home/user_skills/.deepwire/w7c/deepwire/docs/evidence/FL18/law-red-net3w-ar.en-1440.txt
+fl18-net-3widths-label-crossing: 1 networking concepts × 1440 px × ar+en — 0 finding row(s) across 0 concepts
+fl18-net-3widths-label-crossing: ✓ bbox ∩ polyline = ∅ and label ∩ label = ∅ on every scanned frame

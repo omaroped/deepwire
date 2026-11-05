@@ -111,3 +111,11 @@ aeaabd71412b9315247b5bdc6786588c  frames-w7c-net3w-close/net3w-http-https-s1-en-
 9d331cb11987f662fca143fe5b8ba4b6  frames-w7c-net3w-close/net3w-http-https-s1-en-390.png
 7c8a881c0259b9ec8ca85ee59c70490b  w7c/net3w-close/http-https/fl18-net3w-census-ar.en-1440.json
 1a52301693fc76c186b6bd5f78c562db  w7c/net3w-close/http-https/law-red-net3w-ar.en-1440.txt
+dd0855a3fb43a60deea501cb087610ef  frames-w7c-net3w-close/net3w-tls-s1-ar-1440.png
+75ee1c37bc5db152d7e99212397d0b1d  frames-w7c-net3w-close/net3w-tls-s1-ar-360.png
+e0208f3fd7e12aadc6372ea439566be5  frames-w7c-net3w-close/net3w-tls-s1-ar-390.png
+8127c6205a2372fbbedeab15434c9f5f  frames-w7c-net3w-close/net3w-tls-s1-en-1440.png
+51b40066df20c01f297cc3041c038ed6  frames-w7c-net3w-close/net3w-tls-s1-en-360.png
+e3212cbc5dce22aaad7bf4bb8968c9f7  frames-w7c-net3w-close/net3w-tls-s1-en-390.png
+7c8a881c0259b9ec8ca85ee59c70490b  w7c/net3w-close/tls/fl18-net3w-census-ar.en-1440.json
+2572b96ef173f00f08999969a9219244  w7c/net3w-close/tls/law-red-net3w-ar.en-1440.txt

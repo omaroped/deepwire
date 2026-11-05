@@ -3106,3 +3106,9 @@ for EN. Fixed, re-captured, VIEWED rewritten from the pixels:
 - **The census join**: w5c's 5 http-https rows are probe-errors (ar@1440); @390/360 were census-clean. The s3 «articles/7» class was retired upstream (pixels 1344cc27, ledger shrink f36779b8) — this item verifies nothing regressed.
 - **VERIFICATION**: CONCEPTS=http-https FL18_WIDTHS=1440 ar+en on the tip standalone (BUILD_ID 3DTJ79g_vDDhnmkjrFCPZ, the staleness cycle after the tcp-udp push handled — clean rebuild + freshness invariant) = **0 finding rows**, exit 0 (take w7c/net3w-close/http-https/).
 - **Frames opened literally**: 6 PNGs (s1 × AR+EN × 1440/390/360) read into VIEWED-w7c-net3w-close.md — the GET /weather request card clear of the dashed links, browser/server labels under their glyphs, all three widths, both langs. MD5SUMS +8 rows. Claim FL18-net3w-close-w7c.md row 6. Identity Omar; dev only, never main, no force; hooks skipped (SKIP_SIMPLE_GIT_HOOKS=1, disclosed precedent), CI authoritative. — w7c
+
+### 2230Z w7c — net3w-close item 7 of 9: tls — the @1440 crash-gap re-measured clean
+
+- **The census join**: w5c's 5 tls rows are probe-errors (ar@1440); @390/360 were census-clean. tls is de-facto UNASSIGNED in OWNERSHIP.md (pre-fleet history) — routed here by the Director's 18:40 «Take the NETWORKING rows only».
+- **VERIFICATION**: CONCEPTS=tls FL18_WIDTHS=1440 ar+en on the tip standalone (BUILD_ID mAlTxEoKzyARodRsi1Amh, the staleness cycle handled) = **0 finding rows**, exit 0 (take w7c/net3w-close/tls/).
+- **Frames opened literally**: 6 PNGs (s1 × AR+EN × 1440/390/360) read into VIEWED-w7c-net3w-close.md — the ClientHello pill above the arrow, the cipher card below, client/server labels under their glyphs, all widths, both langs. MD5SUMS +8 rows. Claim FL18-net3w-close-w7c.md row 7. Identity Omar; dev only, never main, no force; hooks skipped (SKIP_SIMPLE_GIT_HOOKS=1, disclosed precedent), CI authoritative. — w7c

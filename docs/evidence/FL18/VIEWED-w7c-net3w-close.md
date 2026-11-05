@@ -155,3 +155,18 @@ measured-clean on the tip — @1440 take w7c/net3w-close/tcp-udp/ 0 rows ar+en; 
 VERDICT (http-https): the census's 5 probe-error rows (ar@1440) close measured-clean —
 @1440 take w7c/net3w-close/http-https/ 0 rows ar+en (the s3 «articles/7» class was
 retired upstream by w8b's 1344cc27 + ledger shrink f36779b8; nothing regressed).
+
+## tls — 6 frames (s1 × AR+EN × 1440/390/360) + the @1440 take — the census's 5 probe-error rows close measured-clean
+
+- net3w-tls-s1-ar-1440.png — the handshake scene: «ClientHello» pill ABOVE the arrow,
+  «العميل»/«الخادم» labels under their glyphs, the cipher card («أطباق التشفير /
+  TLS_AES_128_GCM_SHA256 … / مفتاح مؤقت (ECDHE)») below the arrow with the violet bar
+  inside the card. NO crossings (the law measured 0 rows @1440 ar+en).
+- net3w-tls-s1-en-1440.png — same EN: client/server labels, ClientHello, the cipher
+  suites card. NO crossings.
+- net3w-tls-s1-ar-390.png / -360.png — the phone handshake (ClientHello pill on the
+  arrow, the cipher card below), all clear. NO crossings.
+- net3w-tls-s1-en-390.png / -360.png — same EN. NO crossings.
+
+VERDICT (tls): the census's 5 probe-error rows (ar@1440) close measured-clean — @1440
+take w7c/net3w-close/tls/ 0 rows ar+en.

@@ -22,3 +22,4 @@ out:
 - nat (commit 4): @1440 measured clean on the tip (0 finding rows ar+en, take w7c/net3w-close/nat/); the census's 20 stage-missing rows @390+360 close as the PHONE-HIDDEN-BY-DESIGN gate (the placeholder frames photographed ar+en — no stage svg exists, zero crossings possible; the un-hide call is w3's per GAPS 87, not touched); 6 frames opened literally.
 - tcp-udp (commit 5): the @1440 crash-gap re-measured on the tip (0 finding rows ar+en, take w7c/net3w-close/tcp-udp/); 6 frames opened literal — the census rows close measured-clean.
 - http-https (commit 6): the @1440 crash-gap re-measured on the tip (0 finding rows ar+en, take w7c/net3w-close/http-https/); 6 frames opened literal — measured-clean closure.
+- tls (commit 7): the @1440 crash-gap re-measured on the tip (0 finding rows ar+en, take w7c/net3w-close/tls/); 6 frames opened literal — measured-clean closure.

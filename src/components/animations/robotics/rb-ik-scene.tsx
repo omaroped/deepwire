@@ -37,7 +37,7 @@ import {
   S5_PLOT_BOXES, S5_PLOT_INNER,
   type IkSolution,
 } from "./rb-ik-scene-parts";
-import { MStepProblem, MStepGeometry, MStepTwo, MStepUnreachable, MStepMotion } from "./rb-ik-scene-mobile";
+import { RbIkMobileScene, MStepProblem, MStepGeometry, MStepTwo, MStepUnreachable, MStepMotion } from "./rb-ik-scene-mobile";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
@@ -46,23 +46,26 @@ type Pose = IkSolution;
 
 export function RbIkScene({ step, stepT = 0, labels }: GuidedSceneProps<RbIkLabels>) {
   const L = labels;
-  /* D4l (00:24 #7): at phone widths the 960×540 stage shrank to ~340 px and
-     every label fell under the 12 px law. The mobile composition is authored
-     AT the phone width (390×680, stacked card under the stage). The hook is
-     SSR-safe: the first client render matches the server's desktop tree. */
+  /* D4l (00:24 #7), FL65-RBFIT redo: at phone widths the 960×540 stage shrank
+     to ~340 px and every label fell under the 12 px law. The mobile
+     composition is authored AT the phone width (390×228 band + the portaled
+     MPanel card). The hook is SSR-safe: the first client render matches the
+     server's desktop tree. */
   const narrow = useNarrowViewport(640);
   if (narrow) {
+    /* FL65-RBFIT: the mobile composition owns its 390×228 stage svg
+       (rb-ik-scene-mobile IkStage — the band the bounded frame gives
+       the phone at BOTH 390×844 and 360×740) plus the MPanel HTML
+       teaching card that portals to the narration card. The old
+       390×680 Scene (title + DWG plate in-svg) is retired here. */
     return (
-      <Scene title={L.title} dwg="DWG RBT-08 · INVERSE KIN" accentVar={ACC} w={390} h={680}>
-        {/* y 22: the 16-u hint block starts at 44 — the 18-u title's bbox
-            (11.2..32.8) clears it (the wrapped 3-line hints) */}
-        <Lbl x={195} y={22} size={18} weight={700}>{L.title}</Lbl>
+      <RbIkMobileScene labels={L}>
         {step === 0 ? <MStepProblem labels={L} /> : null}
         {step === 1 ? <MStepGeometry labels={L} /> : null}
         {step === 2 ? <MStepTwo labels={L} /> : null}
         {step === 3 ? <MStepUnreachable labels={L} /> : null}
         {step === 4 ? <MStepMotion labels={L} stepT={stepT} /> : null}
-      </Scene>
+      </RbIkMobileScene>
     );
   }
   return (

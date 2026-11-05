@@ -1,0 +1,5 @@
+# rb-ik-phone-fit green — 2026-11-05T21:27:39.966Z
+contract: the rb-ik stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × steps 1..5
+slices: RB_IK_VW=* RB_IK_LOC=* RB_IK_STEPS=*
+ROW COUNT: 20 rows, 0 red
+failures: 0

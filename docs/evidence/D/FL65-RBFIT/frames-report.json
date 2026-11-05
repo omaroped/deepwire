@@ -1,0 +1,830 @@
+[
+ {
+  "name": "rbik-fit-390-ar-s1.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 1,
+  "fonts": "loaded",
+  "md5": "74aa6fc4d1d59bfb1d6479587191aee5",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الحركة العكسية",
+    "DWG RBT-08 · INVERSE KIN",
+    "أسحب الهدف إلى أي نقطة — الذراع تحسب الزوايا التي تُوصل القابض إليه",
+    "الهدف x (م)",
+    "٠.٣٨ م",
+    "الهدف y (م)",
+    "٠.٢٨ م",
+    "المسافة d",
+    "٠.٤٧ م",
+    "الزاوية θ1",
+    "٨٥.٤°",
+    "الزاوية θ2",
+    "−١١٨.٠°",
+    "لها حلّ — انظر الزاويتين"
+   ],
+   "texts": [
+    "اسحبني",
+    "الهدف",
+    "الهدف"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-390-ar-s2.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 2,
+  "fonts": "loaded",
+  "md5": "1feba1fc7cac4082f41201aa526ac946",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الحركة العكسية",
+    "DWG RBT-08 · INVERSE KIN",
+    "مثلث القاعدة والمرفق والهدف: قانون جيوب التمام يعطي الزوايا واحدة واحدة"
+   ],
+   "texts": [
+    "⁦d = ٠.٤١ م⁩",
+    "⁦l1 = ٠.٥٠ م⁩",
+    "⁦l2 = ٠.٤٠ م⁩",
+    "⁦θ1 = ٨٠.٢°⁩",
+    "⁦cos γ = (l١²+l٢²−d²)/(٢·l١·l٢) = ٠.٦٠⁩",
+    "⁦γ = acos(٠.٦٠) = ٥٢.٨°⁩",
+    "⁦θ٢ = −(١٨٠° − γ) = −١٢٧.٢°⁩"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-390-ar-s3.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 3,
+  "fonts": "loaded",
+  "md5": "57831b51db9045dcf42a0b7c33df25ac",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الحركة العكسية",
+    "DWG RBT-08 · INVERSE KIN",
+    "هدف واحد وحلّان: مرفق لأعلى أو مرفق لأسفل — انقر لتختار الفرع النشط",
+    "مرفق لأعلى⁦θ1 = ٨١.٩° · θ2 = −١٢٥.٥°⁩",
+    "مرفق لأعلى",
+    "⁦θ1 = ٨١.٩° · θ2 = −١٢٥.٥°⁩",
+    "مرفق لأسفل⁦θ1 = −١٨.٩° · θ2 = ١٢٥.٥°⁩",
+    "مرفق لأسفل",
+    "⁦θ1 = −١٨.٩° · θ2 = ١٢٥.٥°⁩",
+    "انقر على بطاقة لتقليب الحل النشط",
+    "الحلّال يختار بقاعدة: حدود المفاصل، تصادم، أو أقصر حركة"
+   ],
+   "texts": [
+    "الهدف",
+    "الهدف"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-390-ar-s4.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 4,
+  "fonts": "loaded",
+  "md5": "f3b71aa4727a25c0906334dc81f6ed63",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الحركة العكسية",
+    "DWG RBT-08 · INVERSE KIN",
+    "اسحب الهدف خارج الدائرة الكبرى أو داخل الثقب الصغير — لا زوايا تصل",
+    "لا حلّ — خارج المدى",
+    "المسافة d",
+    "١.٠٦ م",
+    "أقصى مدى",
+    "٠.٩٠ م",
+    "أدنى مدى",
+    "٠.١٠ م",
+    "الثقب الداخلي — أقرب مما يظنه المبتدئون: ⁦|l2 − l1| = ٠.١٠ م⁩",
+    "⁦|l2 − l1| = ٠.١٠ م⁩"
+   ],
+   "texts": [
+    "اسحبني"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-390-ar-s5.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 5,
+  "fonts": "loaded",
+  "md5": "83dca157e2c6dac2b1428689c33b9cf1",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الحركة العكسية",
+    "DWG RBT-08 · INVERSE KIN",
+    "الهدف يركض على حرف الباء والذراع تلاحقه: الحلّال الحقيقي في كل إطار"
+   ],
+   "texts": [
+    "مسار حرف الباء",
+    "الهدف",
+    "الهدف",
+    "θ1 · درجة",
+    "θ2 · درجة",
+    "d · م"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-390-en-s1.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 1,
+  "fonts": "loaded",
+  "md5": "1978ffaca864dcef137d75d138490047",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Inverse Kinematics",
+    "DWG RBT-08 · INVERSE KIN",
+    "drag the target anywhere — the arm re-solves the angles that put the gripper on it",
+    "target x (m)",
+    "0.38 m",
+    "target y (m)",
+    "0.28 m",
+    "distance d",
+    "0.47 m",
+    "angle θ1",
+    "85.4°",
+    "angle θ2",
+    "−118.0°",
+    "solvable — see the two angles"
+   ],
+   "texts": [
+    "drag me",
+    "the target",
+    "the target"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-390-en-s2.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 2,
+  "fonts": "loaded",
+  "md5": "7515827f23328f21d83559199c30da96",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Inverse Kinematics",
+    "DWG RBT-08 · INVERSE KIN",
+    "the base–elbow–target triangle: the law of cosines yields the angles one by one"
+   ],
+   "texts": [
+    "⁦d = 0.41 m⁩",
+    "⁦l1 = 0.50 m⁩",
+    "⁦l2 = 0.40 m⁩",
+    "⁦θ1 = 80.2°⁩",
+    "⁦cos γ = (l1²+l2²−d²)/(2·l1·l2) = 0.60⁩",
+    "⁦γ = acos(0.60) = 52.8°⁩",
+    "⁦θ2 = −(180° − γ) = −127.2°⁩"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-390-en-s3.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 3,
+  "fonts": "loaded",
+  "md5": "b33426e9298cb79b3696ac96666ab948",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Inverse Kinematics",
+    "DWG RBT-08 · INVERSE KIN",
+    "one target, two answers: elbow up or elbow down — click to toggle the active one",
+    "elbow up⁦θ1 = 81.9° · θ2 = −125.5°⁩",
+    "elbow up",
+    "⁦θ1 = 81.9° · θ2 = −125.5°⁩",
+    "elbow down⁦θ1 = −18.9° · θ2 = 125.5°⁩",
+    "elbow down",
+    "⁦θ1 = −18.9° · θ2 = 125.5°⁩",
+    "click a card to flip the active solution",
+    "the solver picks by a rule: joint limits, a collision, or the shortest move"
+   ],
+   "texts": [
+    "the target",
+    "the target"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-390-en-s4.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 4,
+  "fonts": "loaded",
+  "md5": "bde511093a702bc21b5e6f834b74b72c",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Inverse Kinematics",
+    "DWG RBT-08 · INVERSE KIN",
+    "drag the target outside the big circle or into the small hole — no angles reach",
+    "no solution — out of reach",
+    "distance d",
+    "1.06 m",
+    "max reach",
+    "0.90 m",
+    "min reach",
+    "0.10 m",
+    "the inner hole — closer than beginners think: ⁦|l2 − l1| = 0.10 m⁩",
+    "⁦|l2 − l1| = 0.10 m⁩"
+   ],
+   "texts": [
+    "drag me"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-390-en-s5.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 5,
+  "fonts": "loaded",
+  "md5": "8bbf86559955078cc674294f55061144",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Inverse Kinematics",
+    "DWG RBT-08 · INVERSE KIN",
+    "the target runs the ب stroke and the arm tracks it: the real solver, every frame"
+   ],
+   "texts": [
+    "⁦the ب path⁩",
+    "the target",
+    "the target",
+    "θ1 · deg",
+    "θ2 · deg",
+    "d · m"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-360-ar-s1.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 1,
+  "fonts": "loaded",
+  "md5": "0db1fefcf5dde7be49d02d03929e0997",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الحركة العكسية",
+    "DWG RBT-08 · INVERSE KIN",
+    "أسحب الهدف إلى أي نقطة — الذراع تحسب الزوايا التي تُوصل القابض إليه",
+    "الهدف x (م)",
+    "٠.٣٨ م",
+    "الهدف y (م)",
+    "٠.٢٨ م",
+    "المسافة d",
+    "٠.٤٧ م",
+    "الزاوية θ1",
+    "٨٥.٤°",
+    "الزاوية θ2",
+    "−١١٨.٠°",
+    "لها حلّ — انظر الزاويتين"
+   ],
+   "texts": [
+    "اسحبني",
+    "الهدف",
+    "الهدف"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-360-ar-s2.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 2,
+  "fonts": "loaded",
+  "md5": "afe4811a2e0e34a658f0ceb7f038a2e2",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الحركة العكسية",
+    "DWG RBT-08 · INVERSE KIN",
+    "مثلث القاعدة والمرفق والهدف: قانون جيوب التمام يعطي الزوايا واحدة واحدة"
+   ],
+   "texts": [
+    "⁦d = ٠.٤١ م⁩",
+    "⁦l1 = ٠.٥٠ م⁩",
+    "⁦l2 = ٠.٤٠ م⁩",
+    "⁦θ1 = ٨٠.٢°⁩",
+    "⁦cos γ = (l١²+l٢²−d²)/(٢·l١·l٢) = ٠.٦٠⁩",
+    "⁦γ = acos(٠.٦٠) = ٥٢.٨°⁩",
+    "⁦θ٢ = −(١٨٠° − γ) = −١٢٧.٢°⁩"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-360-ar-s3.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 3,
+  "fonts": "loaded",
+  "md5": "1c763080f4037e2731e82c98b2e370ba",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الحركة العكسية",
+    "DWG RBT-08 · INVERSE KIN",
+    "هدف واحد وحلّان: مرفق لأعلى أو مرفق لأسفل — انقر لتختار الفرع النشط",
+    "مرفق لأعلى⁦θ1 = ٨١.٩° · θ2 = −١٢٥.٥°⁩",
+    "مرفق لأعلى",
+    "⁦θ1 = ٨١.٩° · θ2 = −١٢٥.٥°⁩",
+    "مرفق لأسفل⁦θ1 = −١٨.٩° · θ2 = ١٢٥.٥°⁩",
+    "مرفق لأسفل",
+    "⁦θ1 = −١٨.٩° · θ2 = ١٢٥.٥°⁩",
+    "انقر على بطاقة لتقليب الحل النشط",
+    "الحلّال يختار بقاعدة: حدود المفاصل، تصادم، أو أقصر حركة"
+   ],
+   "texts": [
+    "الهدف",
+    "الهدف"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-360-ar-s4.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 4,
+  "fonts": "loaded",
+  "md5": "dda509ec3a6cc01d8d18a2f1844189b6",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الحركة العكسية",
+    "DWG RBT-08 · INVERSE KIN",
+    "اسحب الهدف خارج الدائرة الكبرى أو داخل الثقب الصغير — لا زوايا تصل",
+    "لا حلّ — خارج المدى",
+    "المسافة d",
+    "١.٠٦ م",
+    "أقصى مدى",
+    "٠.٩٠ م",
+    "أدنى مدى",
+    "٠.١٠ م",
+    "الثقب الداخلي — أقرب مما يظنه المبتدئون: ⁦|l2 − l1| = ٠.١٠ م⁩",
+    "⁦|l2 − l1| = ٠.١٠ م⁩"
+   ],
+   "texts": [
+    "اسحبني"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-360-ar-s5.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 5,
+  "fonts": "loaded",
+  "md5": "892f3dab5abcbc95ba111dcd040ea3c9",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الحركة العكسية",
+    "DWG RBT-08 · INVERSE KIN",
+    "الهدف يركض على حرف الباء والذراع تلاحقه: الحلّال الحقيقي في كل إطار"
+   ],
+   "texts": [
+    "مسار حرف الباء",
+    "الهدف",
+    "الهدف",
+    "θ1 · درجة",
+    "θ2 · درجة",
+    "d · م"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-360-en-s1.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 1,
+  "fonts": "loaded",
+  "md5": "d7b0b4dbb27b5d927f05b3174f0a0bda",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Inverse Kinematics",
+    "DWG RBT-08 · INVERSE KIN",
+    "drag the target anywhere — the arm re-solves the angles that put the gripper on it",
+    "target x (m)",
+    "0.38 m",
+    "target y (m)",
+    "0.28 m",
+    "distance d",
+    "0.47 m",
+    "angle θ1",
+    "85.4°",
+    "angle θ2",
+    "−118.0°",
+    "solvable — see the two angles"
+   ],
+   "texts": [
+    "drag me",
+    "the target",
+    "the target"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-360-en-s2.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 2,
+  "fonts": "loaded",
+  "md5": "5b7e0fce3e3f7ef59ab0dad667cc0bd5",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Inverse Kinematics",
+    "DWG RBT-08 · INVERSE KIN",
+    "the base–elbow–target triangle: the law of cosines yields the angles one by one"
+   ],
+   "texts": [
+    "⁦d = 0.41 m⁩",
+    "⁦l1 = 0.50 m⁩",
+    "⁦l2 = 0.40 m⁩",
+    "⁦θ1 = 80.2°⁩",
+    "⁦cos γ = (l1²+l2²−d²)/(2·l1·l2) = 0.60⁩",
+    "⁦γ = acos(0.60) = 52.8°⁩",
+    "⁦θ2 = −(180° − γ) = −127.2°⁩"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-360-en-s3.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 3,
+  "fonts": "loaded",
+  "md5": "2f29ee26cc327d031242819b58feff9b",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Inverse Kinematics",
+    "DWG RBT-08 · INVERSE KIN",
+    "one target, two answers: elbow up or elbow down — click to toggle the active one",
+    "elbow up⁦θ1 = 81.9° · θ2 = −125.5°⁩",
+    "elbow up",
+    "⁦θ1 = 81.9° · θ2 = −125.5°⁩",
+    "elbow down⁦θ1 = −18.9° · θ2 = 125.5°⁩",
+    "elbow down",
+    "⁦θ1 = −18.9° · θ2 = 125.5°⁩",
+    "click a card to flip the active solution",
+    "the solver picks by a rule: joint limits, a collision, or the shortest move"
+   ],
+   "texts": [
+    "the target",
+    "the target"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-360-en-s4.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 4,
+  "fonts": "loaded",
+  "md5": "2b1305e5cf066f98af821ac2dafff6c8",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Inverse Kinematics",
+    "DWG RBT-08 · INVERSE KIN",
+    "drag the target outside the big circle or into the small hole — no angles reach",
+    "no solution — out of reach",
+    "distance d",
+    "1.06 m",
+    "max reach",
+    "0.90 m",
+    "min reach",
+    "0.10 m",
+    "the inner hole — closer than beginners think: ⁦|l2 − l1| = 0.10 m⁩",
+    "⁦|l2 − l1| = 0.10 m⁩"
+   ],
+   "texts": [
+    "drag me"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-360-en-s5.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 5,
+  "fonts": "loaded",
+  "md5": "be7e6efd667222ad09c145fc602d7b76",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Inverse Kinematics",
+    "DWG RBT-08 · INVERSE KIN",
+    "the target runs the ب stroke and the arm tracks it: the real solver, every frame"
+   ],
+   "texts": [
+    "⁦the ب path⁩",
+    "the target",
+    "the target",
+    "θ1 · deg",
+    "θ2 · deg",
+    "d · m"
+   ]
+  }
+ }
+]

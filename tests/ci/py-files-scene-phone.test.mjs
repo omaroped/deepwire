@@ -46,6 +46,11 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
 
 ok("the mobile composition renders the 390×680 Scene",
   mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
+/* FL65-w8b: the census-red s1+s3 ride the compact 390×230 bounded-fit
+   redraw (the FL27/w7c pattern) — the whole body fits the band frame */
+ok("the census-red steps ride the compact 390×230 bounded-fit redraw (routed)",
+  mobStepsSrc.includes("w={390}") && mobStepsSrc.includes("h={230}")
+  && mobSrc.includes("PyFilesDoorsFit") && mobSrc.includes("PyFilesReadsFit"));
 {
   const sizes = [...mobSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   const fonts = [...mobSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));

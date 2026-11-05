@@ -22,6 +22,7 @@ import { CodeTspan } from "../scene-text";
 import type { PyFilesLabels } from "./py-files-labels";
 import { PY_FILES_SCENE_T3, PY_FILES_SCENE_T6, PY_FILES_SCENE_T7, PY_FILES_SCENE_X4 } from "./py-files-scene-texts";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, win, tri, Fade, Pop, Flyer, PopCheck, FileGlyph, KeyCard, DoorGlyph, PlatterGlyph, pathD } from "./py-files-kit";
+import { PyFilesDoorsFit, PyFilesReadsFit } from "./py-files-scene-mobile-steps";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
 const INK2 = "var(--ink-2)";
@@ -107,64 +108,18 @@ function RackM({ x, y, label }: { x: number; y: number; label: string }) {
 }
 
 export function PyFilesMobileScene({ step, stepT = 0, labels: L }: { step: number; stepT: number; labels: PyFilesLabels }) {
+  /* FL65-w8b: the census-red steps s1 + s3 ride the compact
+     390x230 bounded-fit redraws (the FL27/w7c pattern) — the
+     680 canvas keeps the uncensus'd s2/s4/s5 until their own order. */
+  if (step === 0) return <PyFilesDoorsFit labels={L} />;
+  if (step === 2) return <PyFilesReadsFit labels={L} />;
   return (
     <Scene title={L.title} dwg="DWG PY-13 · FILES" accentVar={ACC} w={390} h={680}>
       <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
-      {step === 0 ? <StepDoors labels={L} /> : null}
       {step === 1 ? <StepWrite labels={L} /> : null}
-      {step === 2 ? <StepRead labels={L} /> : null}
       {step === 3 ? <StepWith labels={L} stepT={stepT} /> : null}
       {step === 4 ? <StepEncoding labels={L} /> : null}
     </Scene>
-  );
-}
-
-/* ---------- step 1: three doors, one key card ---------- */
-
-function StepDoors({ labels: L }: { labels: PyFilesLabels }) {
-  const doors = [
-    { x: 71, mode: L.readMode, cap: L.doorRead, c: GREEN }, { x: 195, mode: L.writeMode, cap: L.doorWrite, c: AMBER }, { x: 319, mode: L.appendMode, cap: L.doorAppend, c: VIOLET },
-  ];
-  const lampAt = [1.85, 2.72, 3.63];
-  const beams = ["M 71 240 C 71 230 150 226 178 224", "M 195 240 V 228", "M 319 240 C 319 230 240 226 212 224"];
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s1Hint} />
-      {/* the open() call — Q3.5 island */}
-      <MCode>
-        <Lbl x={195} y={146} size={16} fill={STAGE}><tspan fill={VIOLET} fontWeight={700}>open</tspan><tspan fill={INK2}>(</tspan><tspan fill={GREEN}>&quot;data.txt&quot;</tspan><tspan fill={INK2}>, mode)</tspan></Lbl>
-      </MCode>
-      {/* the file the doors open into */}
-      <Fade delay={0.2}><FileGlyph x={195} y={200} scale={0.5} hot /><Lbl x={245} y={200} size={16} anchor="start" fill={INK2}>data.txt</Lbl></Fade>
-      {doors.map((d, i) => (
-        <motion.g key={d.cap} initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 + i * 0.25, duration: 0.5, ease: CURVE.standard }}>
-          <rect x={d.x - 59} y={240} width={118} height={108} rx={10} fill="var(--card)" stroke={d.c} strokeWidth={2} />
-          <circle cx={d.x} cy={258} r={7} fill="none" stroke="var(--ink-3)" strokeWidth={1.6} opacity={0.6} />
-          <motion.g initial={{ opacity: 0.35 }} animate={{ opacity: [0.35, 0.35, 1, 1], scale: [1, 1, 1.6, 1] }} transition={{ delay: lampAt[i], duration: 0.5, times: [0, 0.45, 0.7, 1] }} style={{ transformOrigin: `${d.x}px 258px` }}><circle cx={d.x} cy={258} r={7} fill={d.c} /></motion.g>
-          <Lbl x={d.x} y={290} size={18} weight={800} fill={d.c}>{d.mode}</Lbl>
-          <Lbl x={d.x} y={334} size={16} fill={d.c}>{d.cap}</Lbl>
-          <motion.path d={beams[i]} fill="none" stroke={d.c} strokeWidth={1.5} strokeDasharray="4 5" opacity={0.55} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.05 + i * 0.2, duration: 0.5, ease: "linear" }} />
-        </motion.g>
-      ))}
-      {/* the key card flies r → w → a (the desktop beats) */}
-      <motion.g initial={{ opacity: 0, x: 195, y: 420 }} animate={{ opacity: [0, 1, 1, 1], x: [195, 71, 71, 195, 195, 319, 319], y: [420, 312, 312, 312, 312, 312, 312] }} transition={{ delay: 1.15, duration: 2.7, times: [0, 0.26, 0.4, 0.58, 0.72, 0.92, 1], ease: "linear", opacity: { delay: 1.15, duration: 0.3 } }}>
-        <KeyCard />
-      </motion.g>
-      <MCard>
-        <g data-dw-code="true">
-          <Lbl x={36} y={478} size={16} anchor="start" fill={STAGE}><tspan fill={VIOLET} fontWeight={700}>open</tspan><tspan fill={INK2}>(</tspan><tspan fill={GREEN}>&quot;data.txt&quot;</tspan><tspan fill={INK2}>, mode)</tspan></Lbl>
-        </g>
-        {/* two nodes per row — the Arabic caption is its own string-children
-            Lbl so Lbl's textDir gives it rtl (Q3.2 Arabic-first law; a
-            tspan row inherits ltr and trips the vt bidi check) */}
-        <Lbl x={44} y={516} size={16} weight={800} fill={GREEN}>{L.readMode}</Lbl>
-        <Lbl x={64} y={516} size={16} anchor="start" fill={INK2}>{L.doorRead}</Lbl>
-        <Lbl x={44} y={554} size={16} weight={800} fill={AMBER}>{L.writeMode}</Lbl>
-        <Lbl x={64} y={554} size={16} anchor="start" fill={INK2}>{L.doorWrite}</Lbl>
-        <Lbl x={44} y={592} size={16} weight={800} fill={VIOLET}>{L.appendMode}</Lbl>
-        <Lbl x={64} y={592} size={16} anchor="start" fill={INK2}>{L.doorAppend}</Lbl>
-      </MCard>
-    </motion.g>
   );
 }
 
@@ -214,58 +169,6 @@ function StepWrite({ labels: L }: { labels: PyFilesLabels }) {
         <Lbl x={195} y={478} size={16} weight={700} fill={AMBER}>{L.bufferToDisk}</Lbl>
         <g data-dw-code="true"><Lbl x={195} y={516} size={16} fill={STAGE}><tspan fill={VIOLET} fontWeight={700}>f</tspan><tspan fill={INK2}>.write(</tspan><tspan fill={GREEN}>&quot;</tspan><tspan fill={GREEN}><CodeTspan text={PY_FILES_SCENE_T3[0]} /></tspan><tspan fill={GREEN}>&quot;</tspan><tspan fill={INK2}>)</tspan></Lbl></g>
         <Lbl x={195} y={556} size={16} weight={700} fill={GREEN}>data.txt ✓</Lbl>
-      </MCard>
-    </motion.g>
-  );
-}
-
-/* ---------- step 3: three grades of reading ---------- */
-
-const ROUTES = [
-  [[105, 185], [200, 178], [283, 190]], [[105, 215], [200, 262], [283, 280]], [[105, 245], [200, 340], [253, 364]],
-] as Array<Array<[number, number]>>;
-const ROW_C = [CYAN, GREEN, AMBER];
-const ROW_D = [0.5, 1.35, 2.4];
-
-function StepRead({ labels: L }: { labels: PyFilesLabels }) {
-  const lines = PY_FILES_SCENE_T3;
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s3Hint} />
-      {/* the written file (left) — the three lines it holds */}
-      <Fade delay={0.25}>
-        <FileGlyph x={72} y={170} scale={0.5} lines={false} />
-        <Lbl x={72} y={128} size={16} fill={INK2}>data.txt</Lbl>
-        {lines.map((ln, i) => (<Lbl key={ln} x={72} y={216 + i * 26} size={16} fill={INK2}>{ln}</Lbl>))}
-      </Fade>
-      {/* reader chips + their pour routes */}
-      {[L.readAll, L.readLine, L.readLines].map((fn, i) => (
-        <Fade key={fn} delay={0.45 + i * 0.25}><Chip x={160} y={190 + i * 89} label={fn} color={ROW_C[i]} fontSize={16} h={28} /></Fade>))}
-      {ROUTES.map((pts, i) => (
-        <motion.path key={i} d={pathD(pts)} fill="none" stroke={ROW_C[i]} strokeWidth={2} strokeDasharray="5 5" opacity={0.7} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: ROW_D[i], duration: 0.55, ease: "linear" }} />))}
-      {/* read(): the whole file pours — the cup fills to the brim */}
-      <Fade delay={0.5}><CupM x={317} y={190} /></Fade>
-      <motion.rect x={305} width={24} fill={CYAN} opacity={0.5} initial={{ y: 217, height: 0 }} animate={{ y: [217, 165], height: [0, 52] }} transition={{ delay: 1.05, duration: 0.65, ease: "linear" }} />
-      <PopCheck x={356} y={162} delay={1.8} size={16} color={CYAN} />
-      {/* readline(): one droplet — the cup takes a single line */}
-      <Fade delay={0.5}><CupM x={317} y={280} /></Fade>
-      <Flyer delay={1.55} dur={0.7} times={[0, 0.35, 0.8, 1]} xs={[105, 200, 290, 308]} ys={[215, 262, 280, 280]}><circle r={6} fill={GREEN} className="dw-glow-python" /></Flyer>
-      <motion.rect x={305} width={24} fill={GREEN} opacity={0.5} initial={{ y: 307, height: 0 }} animate={{ y: [307, 297], height: [0, 10] }} transition={{ delay: 2.25, duration: 0.3, ease: "linear" }} />
-      <PopCheck x={356} y={252} delay={2.55} size={16} color={GREEN} />
-      {/* readlines(): three droplets stack line chips in the rack */}
-      <Fade delay={0.5}><rect x={247} y={336} width={140} height={92} rx={10} fill="none" stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="5 4" /></Fade>
-      {[0, 1, 2].map((k) => (<Flyer key={`drop-${k}`} delay={2.8 + k * 0.22} dur={0.45} times={[0, 0.35, 0.8, 1]} xs={[105, 200, 260, 300]} ys={[245, 340, 364, 368]}>
-        <circle r={6} fill={AMBER} className="dw-glow-python" />
-      </Flyer>))}
-      {[0, 1, 2].map((k) => (
-        <Pop key={`rack-${k}`} x={317} y={352 + k * 26} delay={3.3 + k * 0.22}><RackM x={317} y={352 + k * 26} label={lines[k]} /></Pop>))}
-      <PopCheck x={372} y={344} delay={3.88} size={16} color={AMBER} />
-      <MCard>
-        <Lbl x={195} y={478} size={16}><tspan fill={CYAN} fontWeight={700}>{L.readAll}</tspan><tspan fill={GREEN} fontWeight={800}> ✓</tspan></Lbl>
-        <Lbl x={36} y={516} size={16} weight={700} anchor="start" fill={GREEN}>{L.readLine}</Lbl>
-        <g data-dw-code="true"><Lbl x={354} y={516} size={16} anchor="end"><CodeTspan text={PY_FILES_SCENE_T6} fill={GREEN} /></Lbl></g>
-        <Lbl x={36} y={554} size={16} weight={700} anchor="start" fill={AMBER}>{L.readLines}</Lbl>
-        <g data-dw-code="true"><Lbl x={354} y={554} size={16} anchor="end"><CodeTspan text={PY_FILES_SCENE_T7} fill={AMBER} /></Lbl></g>
       </MCard>
     </motion.g>
   );

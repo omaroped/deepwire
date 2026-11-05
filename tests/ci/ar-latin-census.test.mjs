@@ -279,6 +279,58 @@ for (const [courseId, pkg] of assembleAll("courses")) {
 }
 ok("selftest: the four AR body-gloss pins are mounted (ports/nat/vpn)", bodyPins === 4);
 
+/* ---------- Scope 5 (Director IM 20:30 → ORDERS 47782fc2): the AR
+   BODY-GLOSS CLASS across the NETWORKING course — the disclosed
+   remainder of 871fcc1d (probe-net3-body-class.txt banked beside the
+   Scope 4 logs), assigned to w2c5 with the Director's class boundary
+   "networking concepts only". The surface is the AR PAGE PROSE the
+   concept page renders — title, tagline, body paragraphs, the analogy,
+   the realWorld stories (the defensive loop walk rides the same probe
+   surface; the course carries none) — scanned with the SAME frozen
+   tokenizer + frozen whitelist as every other scope. The class fix:
+   the Arabic gloss carries the prose, the Latin term lives ONLY in the
+   keyTerms table (untouched; the validator caps keyTerms at 6).
+   Scope 4's four pins stay mounted underneath — widening ADDS rows, it
+   never removes one. The probe's python/robotics rows (149 of the 300)
+   are a different lane and stay OUT of this scope — disclosed, not
+   silenced; they widen only on a Director assignment. */
+let netBodyConcepts = 0;
+let netBodyStrings = 0;
+{
+  const netSurfaces = (ar) => {
+    const out = [];
+    if (typeof ar?.title === "string" && ar.title.trim()) out.push(["title", ar.title]);
+    if (typeof ar?.tagline === "string" && ar.tagline.trim()) out.push(["tagline", ar.tagline]);
+    const paras = ar?.body?.paragraphs;
+    if (Array.isArray(paras)) paras.forEach((p, i) => { if (typeof p === "string" && p.trim()) out.push([`paragraphs[${i}]`, p]); });
+    const anal = ar?.body?.analogy;
+    if (typeof anal?.title === "string" && anal.title.trim()) out.push(["analogy.title", anal.title]);
+    if (typeof anal?.text === "string" && anal.text.trim()) out.push(["analogy", anal.text]);
+    const rw = ar?.body?.realWorld;
+    if (Array.isArray(rw)) rw.forEach((p, i) => { if (typeof p === "string" && p.trim()) out.push([`realWorld[${i}]`, p]); });
+    const loop = ar?.body?.loop;
+    if (typeof loop === "string" && loop.trim()) out.push(["loop", loop]);
+    if (Array.isArray(loop)) loop.forEach((p, i) => { if (typeof p === "string" && p.trim()) out.push([`loop[${i}]`, p]); });
+    return out;
+  };
+  for (const [courseId, pkg] of assembleAll("courses")) {
+    if (courseId !== "networking") continue;
+    for (const concept of pkg.concepts) {
+      const cid = concept.meta?.id ?? "(unknown-concept)";
+      const ar = concept.content?.ar;
+      if (!ar || typeof ar !== "object") continue;
+      netBodyConcepts++;
+      for (const [label, s] of netSurfaces(ar)) {
+        netBodyStrings++;
+        const unknown = [...new Set(latinRuns(s))].filter((t) => !ALLOW.has(t));
+        for (const t of unknown) hits.push(`${courseId}/${cid} ${label} — «${t}»`);
+      }
+    }
+  }
+}
+ok("selftest: the networking body corpus is fully mounted (15 concepts)", netBodyConcepts === 15);
+ok("selftest: the networking body string corpus is fully mounted (floor 150, may only grow)", netBodyStrings >= 150);
+
 /* ---------- the stage-label census (ORDERS 23:40): every
    *-labels.ts AR branch under src/components/animations ---------- */
 import { readdirSync } from "node:fs";
@@ -419,9 +471,9 @@ ok("selftest: the quiz corpus is fully mounted (both corpora, 45 concepts)", qui
 if (failures > 0) process.exit(1);
 
 if (hits.length > 0) {
-  console.error(`ar-latin-census: ${hits.length} Latin word(s) in AR narration/§8/stage-label/title/quiz text outside the whitelist — FINISH-LINE line 38 (born RED, Director IM ORDERS 22:30; labels scope ORDERS 23:40; titles+quiz scope ORDERS 00:20):`);
+  console.error(`ar-latin-census: ${hits.length} Latin word(s) in AR narration/§8/stage-label/title/quiz/networking-body text outside the whitelist — FINISH-LINE line 38 (born RED, Director IM ORDERS 22:30; labels scope ORDERS 23:40; titles+quiz scope ORDERS 00:20):`);
   for (const h of hits) console.error(`  ✗ ${h}`);
   process.exit(1);
 }
-console.log(`ar-latin-census: ${steps} AR narrations + ${titles} AR step titles + ${quizStrings} AR quiz strings (${quizQuestions} questions, both corpora) + ${labelStrings} AR on-stage label strings across every concept, 0 Latin words outside the ${ALLOW.size}-token whitelist (code ∪ units ∪ glossary acronyms) — PASS`);
+console.log(`ar-latin-census: ${steps} AR narrations + ${titles} AR step titles + ${quizStrings} AR quiz strings (${quizQuestions} questions, both corpora) + ${labelStrings} AR on-stage label strings + ${netBodyStrings} AR networking body strings across ${netBodyConcepts} networking concepts, 0 Latin words outside the ${ALLOW.size}-token whitelist (code ∪ units ∪ glossary acronyms) — PASS`);
 process.exit(0);

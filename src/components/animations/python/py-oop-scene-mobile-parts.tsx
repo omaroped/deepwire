@@ -70,7 +70,8 @@ export function MCard({ children }: { children: React.ReactNode }) {
 }
 
 /* phone-local class run box (the kit ClassBox renders 12 u text — under
-   the phone floor, so s5 redraws it at 16 u with the same tint/rowGlow) */
+   the phone floor, so s5 redraws it at 16 u with the same tint/rowGlow;
+   h=58 so the three-row panel + table + two boxes clear the MCard) */
 function MClassBox({ x, y, w, h, color, title, sub, tint = 0, rowGlow = 0 }: {
   x: number; y: number; w: number; h: number; color: string; title: string; sub: string; tint?: number; rowGlow?: number;
 }) {
@@ -78,9 +79,9 @@ function MClassBox({ x, y, w, h, color, title, sub, tint = 0, rowGlow = 0 }: {
     <g>
       <rect x={x} y={y} width={w} height={h} rx={12} fill="var(--card)" stroke={color} strokeWidth={2.2} />
       {tint > 0 ? <rect x={x} y={y} width={w} height={h} rx={12} fill={color} opacity={tint * 0.16} /> : null}
-      <g data-dw-code="true"><Lbl x={x + w / 2} y={y + 24} size={16} weight={700} fill={color}>{title}</Lbl></g>
-      {rowGlow > 0 ? <rect x={x + 20} y={y + 38} width={w - 40} height={24} rx={6} fill={GREEN} opacity={rowGlow * 0.14} /> : null}
-      <g data-dw-code="true"><Lbl x={x + w / 2} y={y + 50} size={16} fill={INK2} opacity={0.55 + 0.45 * rowGlow}>{sub}</Lbl></g>
+      <g data-dw-code="true"><Lbl x={x + w / 2} y={y + 22} size={16} weight={700} fill={color}>{title}</Lbl></g>
+      {rowGlow > 0 ? <rect x={x + 20} y={y + 32} width={w - 40} height={22} rx={6} fill={GREEN} opacity={rowGlow * 0.14} /> : null}
+      <g data-dw-code="true"><Lbl x={x + w / 2} y={y + 46} size={16} fill={INK2} opacity={0.55 + 0.45 * rowGlow}>{sub}</Lbl></g>
     </g>
   );
 }
@@ -253,25 +254,31 @@ export function StepSuper({ labels: L, stepT }: { labels: PyOopLabels; stepT: nu
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s5Hint} />
-      {/* D15-line r13: the two-row panel RUNS (the bar marks super(); the
-          authored green flash re-tracks onto the panel's own row pitch) */}
-      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={1} lines={[
+      {/* D15-line r13 + SPRINT c58ed614: the THREE-row panel RUNS — the
+          bar marks super() during the dive, then STEPS to line 3
+          `self.altitude = 0` when the child continues (u >= 0.72, the
+          same window that writes the fresh altitude row); the authored
+          green flash stays on the super() row (re-tracked to the
+          panel's own row pitch) */}
+      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={u >= 0.72 ? 2 : 1} lines={[
         [["def ", AMBER], ["__init__", CYAN], ["(", "var(--ink-2)"], ["self, name", VIOLET], ["):", "var(--ink-2)"]],
         [["super()", GREEN], [".__init__", CYAN], ["(", "var(--ink-2)"], ["name", VIOLET], [")", "var(--ink-2)"]],
+        [["self", VIOLET], [".altitude", VIOLET], [" = ", "var(--ink-2)"], ["0", CYAN]],
       ]} />
       <motion.rect x={64} y={139} width={262} height={20} rx={6} fill={GREEN} opacity={flash * 0.16} />
       {/* D15 §8: self's attributes appear as each init writes them (the
           desktop ReturnVars gating, the table GROWS with the dive) */}
-      <PyVarsTable x={16} y={178} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
+      <PyVarsTable x={16} y={202} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
         ...(pRow > 0 ? [{ name: "self.name", value: NAME_V }, { name: "self.battery", value: "100", fresh: aRow <= 0 }] : []),
         ...(aRow > 0 ? [{ name: "self.altitude", value: "0", fresh: true }] : []),
       ]} />
-      {/* parent runs first, then the child continues (pure fns of stepT) */}
+      {/* parent runs first, then the child continues (pure fns of stepT;
+          316/382 under the 3-row table, 6u clear of the MCard) */}
       <Fade delay={0.5} y={10}>
-        <MClassBox x={60} y={292} w={270} h={64} color={ACC} title="Robot.__init__" sub="name · battery = 100" tint={pFlash} rowGlow={pRow} />
+        <MClassBox x={60} y={316} w={270} h={58} color={ACC} title="Robot.__init__" sub="name · battery = 100" tint={pFlash} rowGlow={pRow} />
       </Fade>
       <Fade delay={0.65} y={10}>
-        <MClassBox x={60} y={364} w={270} h={64} color={AMBER} title="Drone.__init__" sub="altitude = 0" tint={cFlash} rowGlow={aRow} />
+        <MClassBox x={60} y={382} w={270} h={58} color={AMBER} title="Drone.__init__" sub="altitude = 0" tint={cFlash} rowGlow={aRow} />
       </Fade>
       {/* the call dot dives child → parent … then returns */}
       {diveF > 0 && diveF < 1 ? (

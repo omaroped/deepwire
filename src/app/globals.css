@@ -1244,6 +1244,40 @@ html[data-focus] svg.dw-stage-svg {
     body:has(.dw-land-player) .concept-overlay-dialog .dw-land-row {
       --dw-fit-narr: 9.5rem;
     }
+    /* ============================================================
+       FL65 SHARED 360 STAGE BAND (w5b) — ORDERS 22:25 + 14:20 + the
+       16:50 sprint split (c58ed614): the bounded .dw-stage-frame at
+       the 740-class phones (360x740) is 184 px and the mobile
+       compositions' in-band chrome rode INSIDE it above/below the
+       173.3 px stage svg — the section header (16 px title + DWG
+       tag, 1-4 wrapped lines: 34-121 px) pushed the svg past the
+       band bottom (w0b's remeasure census 7e7136a9: 56 rows RED —
+       the Director's named osi layer-1 cut is clip 37 ar / 34 en;
+       rb-slam also carried its pre-docking inline teaching panel,
+       clip 228-238). ONE shared fix in the band sizing, no
+       per-scene byte (ORDERS 22:25): inside the bounded window the
+       stage svg OWNS the band — the same accepted rb-planning phone
+       pattern — because on this scope every piece of that chrome is
+       duplicated or docked outside: the concept title already
+       renders in the sticky .dw-land-header above the card, the
+       step title in the narration card's h2, and the teaching panel
+       portals to the narration card (rb-mobile-stage MPanel
+       cap-occlusion docking). Scoped exactly like the --dw-fit-narr
+       split above: max-width phone + min-height 501 (portrait) +
+       max-height 799.98 — engages at 360x740, NEVER at 390x844 /
+       1440x900 ("390 and 1440 must stay byte-identical where they
+       already pass") and never in landscape (the D18-land block
+       owns it). Law: tests/ci/fl65-stage-band.test.mjs. */
+    /* the in-band section header (title + DWG tag) collapses */
+    body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-frame section > header {
+      display: none;
+    }
+    /* nothing may ride in-flow after the stage svg inside the
+       bounded window (rb-slam's pre-docking inline panel) — the
+       window shows the svg alone, no clipped slice below it */
+    body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-frame svg ~ * {
+      display: none;
+    }
   }
   /* stage column = the row minus the narration share */
   body:has(.dw-land-player) .concept-overlay-dialog .dw-land-stage-col {

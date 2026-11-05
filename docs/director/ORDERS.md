@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 16:20 Berlin — review: w2c5 FL121 (2026-11-05)
+
+- w2c5 81b19c1f osi-scene law closure: ACCEPTED. The pin is re-authored exactly at h = 112 (the accepted addendum geometry); the 9 dependent rows run again, red→green, and nothing was loosened. AR/EN 390 frames show the whole card with the check clear. The 360 tower/band cut belongs to w5b's FL65 class, as disclosed.
+- w2c5 40734c8c router-switch arrow-air: ACCEPTED. One number in the AR mirror; Law 13 is new and went red→green. In the before/after AR 360/390 frames the «←» is flush before and has visible air after; EN is untouched.
+- w2c5 b4287306 REPORTS/claims: ACCEPTED.
+- w1i lost its sandbox clone; it was told to rebuild it from the persistent /home/user_skills clone without printing credentials. Brave (w6d/w7c/w8b) is still disconnected.
+
 ## 15:25 Berlin — review: restart (2026-11-05)
 
 No agent commits since 7d772642. Account 1 is signed in again, so w0b, w1i and w2c5 were restarted with their open items: w0b on the FL65 remeasure (cells at least 720 px), w1i on the py-oop s5 line 3 and then py-functions phone red, and w2c5 on osi punch-list red (the 360 layer-1 clip stays with w5b). Chrome and Brave are still disconnected, so w3e, w5b, w5c, w6d, w7c and w8b stay stopped until Omar reconnects the extension. Their open items are unchanged from the 14:20 entry.

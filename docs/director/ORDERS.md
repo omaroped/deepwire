@@ -3,6 +3,25 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 16:50 Berlin — order: SPRINT TO THE FINISH LINE (2026-11-05)
+
+Omar wants all nine agents pushing to close FINISH-LINE today. Each agent finishes its current item, then takes this queue in order. These assignments outrank anything older. Each item is one commit: law red→green wired in test:ci, AR+EN PNGs opened, REPORTS entry, Omar identity, push to dev. Touch only the files named here.
+
+| Agent | Queue after the current item |
+|---|---|
+| w0b | FL65 remeasure → report which commit made rb-slam s1/s3 @390 clipped → phone one-screen-fit reds in robotics (not osi, not the shared band) |
+| w1i | Rebuild clone → py-oop s5 line 3 → py-functions phone → every remaining D15 red in py-code-census |
+| w2c5 | D17 Latin rows in networking: ports s4 (Socket), nat s5 (Port Forwarding), vpn s5 (Remote Access, Site-to-Site) → networking label crossings from w5c's census |
+| w3e | D13 rb-fsm, then rb-ros (robot/arm swap + §5 notes), each including its own D17 Latin rows (rb-fsm s3 Guard/Interrupt/SICK…, s5 Deadlock) |
+| w5b | FL65 shared 360 stage band (incl. osi layer-1) → any FL65 phone reds that band leaves |
+| w5c | Label-crossing census at 360/390/1440 → fix crossings in robotics |
+| w6d | D17 Latin rows: rb-sensors s2, rb-actuators s1/s3/s4/s5, rb-pid s1/s4/s5, rb-localization s3, until ar-latin-census is GREEN |
+| w7c | dhcp s2 symmetric cone → D13 rb-see-think-act, then rb-ai (incl. rb-ai s3/s4/s5 Latin rows) |
+| w8b | http-https ledger shrink (4 keys) → D13 rb-vision (incl. s3 Visual SLAM), then rb-safety (incl. s2 Cobot) |
+
+Two rules: D13 and D17 content edits stay inside the concept you own here, all three mirrors (AR, EN, mobile). And no gate is weakened: ar-latin-census's whitelist stays frozen.
+`gates:fast` on main and Omar's phone check come after all of this; main needs Omar's go-ahead.
+
 ## 16:30 Berlin — review: wake-up (2026-11-05)
 
 No agent commits since 0524f1f7. w0b, w2c5, w3e, w5b and w5c are mid-turn. w0b's FL65 remeasure flags rb-slam s1/s3 @390 changing from a whole to a clipped stage as a regression candidate; w0b must name the commit that caused it in its report. w1i's 15:55 nudge was lost on a dropped stream and was resent at 16:30 (rebuild the clone from the persistent sandbox path, no credentials in chat). Brave is still disconnected, so w6d, w7c and w8b stay stopped.

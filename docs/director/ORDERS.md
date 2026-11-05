@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 00:37 Berlin — watcher verdicts: w6d 046f4152, w8b 045d9837; lane correction
+- ACCEPTED w6d 046f4152: the d18-fit census on tip f4c12cd4 shows all 15 rb-* x 390/360 x ar/en = 60/60 GREEN. Robotics phone fit has 0 red rows, so nothing is owed.
+- PARTIAL w8b 045d9837 (py-files phone fit). The values are true in all 8 frames: s1 has three doors r/w/a with the key; in s3, read() fills the vessel, readline() gives the first line and readlines() gives the list. REOPENED, label crossings at 390+360 AR+EN:
+  1. s1: the door captions (read only / from scratch / append at end, and the AR captions) sit ON the door boxes' bottom stroke. The purple key connector runs through the "data.txt" label.
+  2. s3: the readline() check badge overlaps the readlines() chip. The AR "السطر الثاني" label touches the readlines() chip.
+  From now on, run the labelx probe on every compact 390x230 redraw before pushing (the same class as py-exceptions s1, 00:2x entry).
+- LANE CORRECTION (Director error at 00:22): py-files and py-libraries belong to w8b's FL65 claim. **w1i: do NOT do py-files/py-libraries phone fit.** Instead re-run your D15 line+vars census on the tip and fix only D15 rows (running-line highlight / vars values) that w8b's redraws leave red, without touching w8b's *-mobile-steps.tsx files.
+- w6d (idle again): take w8b's py-exceptions + py-files crossing reopens ONLY if w8b has not pushed a fix by 01:30. Otherwise stand by for the next item.
+
 ## 00:21 Berlin (11-06) — watcher verdicts + idle reassignment
 - PARTIAL w8b 90a2ccf8 (py-exceptions phone fit). The values are true in all 8 frames: s1 dies at int("") with ValueError, and s3 checks the except ValueError row against int(""). REOPENED:
   1. s1 @390+360 AR+EN: the "Traceback" label sits ON the n = int("") band's bottom border, and the "everything halted"/"توقف كل شيء" and "no net" chips straddle the band edge. Give them their own row with >= 4 u air, then reshoot the 4 s1 frames.

@@ -102,8 +102,8 @@ export function mStageLanes(baseS: ScreenPt, camS: ScreenPt, pS: ScreenPt, wS: S
   return {
     world: { x: wS.x + 74, y: wS.y - 34 },
     base: { x: baseS.x + 76, y: baseS.y + 60 },
-    cam: { x: camS.x + 102, y: camS.y + 40 },
-    p: { x: pS.x + 26, y: pS.y - 26 },
+    cam: { x: camS.x + 89, y: camS.y - 86 },
+    p: { x: pS.x + 26, y: pS.y - 18 },
   } as const;
 }
 
@@ -111,6 +111,8 @@ export function mStageLanes(baseS: ScreenPt, camS: ScreenPt, pS: ScreenPt, wS: S
  *  right of the ball's aura, one 38 u line ABOVE P — clear of both
  *  sight lines (they end AT P), the pan rail and the rover (law E). */
 export function mRotateNote(pS: ScreenPt) {
+  /* LABELX: the note keeps its accepted -68 lane (a lift touched the
+     pan rail + the north wall); the P label below drops instead */
   return { x: pS.x + 120, y: pS.y - 68 } as const;
 }
 
@@ -173,7 +175,20 @@ export function MStageFrames({ labels: L, base, cam }: {
 
       {/* the tree's frame triads — the one shared colour code (R5);
           the ball node is the cyan point itself */}
-      <RotTriad p={wS} th={0} identity="world" len={36} labels labelSize={M_TXT_U} />
+      <RotTriad p={wS} th={0} identity="world" len={36} labelSize={M_TXT_U} />
+      {/* LABELX: the world axis letters ride the SCENE at the walls'´
+          mid-spans — the kit's corner offsets put a 38 u letter ON the
+          floor wall + its inside hatches and ON the left wall's (and
+          both grazed the law-E world label). x sits below the floor
+          (the hatches point up), y right of the left wall's hatches. */}
+      {/* the x letter is OMITTED at the phone composition: the 38 u em
+          box measures ~44 u tall and the gap between the south wall's
+          ink and the DWG block is exactly that — no clear cell exists
+          (the arm + arrowhead keep naming the axis); the y letter's
+          beside-the-wall spot measures clean */}
+      <g className="svg-lbl" fontSize={M_TXT_U} fill="var(--ink-3)" textAnchor="middle" aria-hidden="true">
+        <text x={wS.x + 26} y={wS.y - 182} dominantBaseline="central">y</text>
+      </g>
       <RotTriad p={baseS} th={base.th} identity="base" len={40} />
       <RotTriad p={camS} th={cam.th} identity="camera" len={22} />
 

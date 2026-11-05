@@ -93,7 +93,7 @@ export function RbActuatorsScene({ step, stepT = 0, labels }: GuidedSceneProps<R
   const hints = [L.s1Hint, L.s2Hint, L.s3Hint, L.s4Hint, L.s5Hint];
   return (
     <Scene title={L.title} dwg="DWG RBT-05 · MOTORS" accentVar={ACC}>
-      <Lbl x={480} y={30} size={20} weight={700}>{L.title}</Lbl>
+      <Lbl x={480} y={36} size={20} weight={700}>{L.title}</Lbl>
       <Lbl x={480} y={56} size={14} fill="var(--ink-2)">{hints[step] ?? L.s1Hint}</Lbl>
       {step === 0 ? <StepConvert labels={L} stepT={stepT} /> : null}
       {step === 1 ? <StepDc labels={L} stepT={stepT} /> : null}
@@ -216,12 +216,12 @@ function StepServo({ labels: L, stepT }: { labels: RbActuatorsLabels; stepT: num
       <CutawayServo cx={250} cy={310} wiperDeg={ang} />
       <Leader x1={128} y1={262} x2={172} y2={294} />
       <Lbl x={100} y={254} size={14} weight={700} fill={CYAN}>{L.servoMotorLabel}</Lbl>
-      <Leader x1={128} y1={326} x2={199} y2={313} />
+      <Leader x1={148} y1={322} x2={199} y2={313} />
       <Lbl x={100} y={334} size={14} weight={700} fill={VIOLET}>{L.servoGearsLabel}</Lbl>
-      <Leader x1={132} y1={398} x2={172} y2={366} />
+      <Leader x1={166} y1={394} x2={172} y2={366} />
       <Lbl x={110} y={408} size={14} weight={700} fill={VIOLET}>{L.servoPotLabel}</Lbl>
       <Leader x1={388} y1={356} x2={366} y2={313} />
-      <Lbl x={415} y={364} size={14} weight={700} fill="var(--ink-2)">{L.servoShaftLabel}</Lbl>
+      <Lbl x={448} y={364} size={14} weight={700} fill="var(--ink-2)">{L.servoShaftLabel}</Lbl>
       <Lbl x={250} y={452} size={15} weight={700} fill={ACC}>{L.nameServo}</Lbl>
       <ServoArm cx={655} cy={245} r={95} deg={ang} />
       <Chip x={655} y={402} label={readout} color={VIOLET} fontSize={14} glow />
@@ -298,7 +298,7 @@ function StepChoose({ labels: L, stepT }: { labels: RbActuatorsLabels; stepT: nu
       <Chip x={215} y={470} label={L.jobDc} color={CYAN} fontSize={14} />
       <Leader x1={230} y1={456} x2={352} y2={444} />
       <Chip x={170} y={300} label={L.jobServo} color={AMBER} fontSize={14} />
-      <Leader x1={248} y1={306} x2={392} y2={358} />
+      <Leader x1={252} y1={318} x2={392} y2={358} />
       <Chip x={665} y={300} label={L.jobStepper} color={GREEN} fontSize={14} />
       <Leader x1={560} y1={304} x2={488} y2={291} />
       <Note x={775} y={112} w={165} title={L.legTitle} lines={[L.legTorque, L.legSpeed, L.legPrecision]} color={ACC} size={14} />

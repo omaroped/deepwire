@@ -63,6 +63,56 @@ function arcPath(cx: number, cy: number, r: number, a0: number, a1: number): str
   return `M ${p0.x} ${p0.y} A ${r} ${r} 0 0 ${sweep} ${p1.x} ${p1.y}`;
 }
 
+/* LABELX: the joint digit must not sit on a stroke. The digit rides a
+   RECTANGLE (half-w 6, half-h 9.5 at 16 u) — a diagonal link passes at
+   the CORNER, so the model is exact segment-vs-rect distance (Liang-
+   Barsky overlap, else endpoints + corners), not a circle approx.
+   Clearance = distance − the stroke's half ink; the probe flags at
+   half-ink − 0.75 (BAND_GRACE), so keeping needs ≥ 1.75. */
+type BadgeSeg = { a: { x: number; y: number }; b: { x: number; y: number }; hw: number };
+type BadgeCirc = { c: { x: number; y: number }; r: number };
+function ptSegDist(px: number, py: number, s: BadgeSeg): number {
+  const dx = s.b.x - s.a.x;
+  const dy = s.b.y - s.a.y;
+  const len2 = dx * dx + dy * dy || 1;
+  const t = Math.max(0, Math.min(1, ((px - s.a.x) * dx + (py - s.a.y) * dy) / len2));
+  return Math.hypot(px - (s.a.x + dx * t), py - (s.a.y + dy * t));
+}
+function ptRectDist(px: number, py: number, x0: number, y0: number, x1: number, y1: number): number {
+  const dx = Math.max(x0 - px, 0, px - x1);
+  const dy = Math.max(y0 - py, 0, py - y1);
+  return Math.hypot(dx, dy);
+}
+function badgeClearance(bp: { x: number; y: number }, segs: BadgeSeg[], circles: BadgeCirc[]): number {
+  /* generous rect: the rendered em box measures wider than the nominal
+     glyph (the fallback-font metrics) — half-w 10, half-h 11 */
+  const x0 = bp.x - 10, x1 = bp.x + 10, y0 = bp.y - 11, y1 = bp.y + 11;
+  let min = Infinity;
+  for (const s of segs) {
+    const ax = s.a.x, ay = s.a.y, bx = s.b.x, by = s.b.y;
+    /* Liang-Barsky: does the segment cross the rect? */
+    const d = { x: bx - ax, y: by - ay };
+    let t0 = 0, t1 = 1;
+    let clip = true;
+    for (let i = 0; i < 4; i++) {
+      const p = i === 0 ? -d.x : i === 1 ? d.x : i === 2 ? -d.y : d.y;
+      const q = i === 0 ? ax - x0 : i === 1 ? x1 - ax : i === 2 ? ay - y0 : y1 - ay;
+      if (p === 0) { if (q < 0) { clip = false; break; } }
+      else { const r = q / p; if (p < 0) { if (r > t1) { clip = false; break; } if (r > t0) t0 = r; } else { if (r < t0) { clip = false; break; } if (r < t1) t1 = r; } }
+    }
+    const dist = clip ? 0 : Math.min(
+      ptRectDist(ax, ay, x0, y0, x1, y1),
+      ptRectDist(bx, by, x0, y0, x1, y1),
+      ptSegDist(x0, y0, s), ptSegDist(x1, y0, s), ptSegDist(x1, y1, s), ptSegDist(x0, y1, s),
+    );
+    min = Math.min(min, dist - s.hw);
+  }
+  for (const c of circles) {
+    min = Math.min(min, Math.abs(ptRectDist(c.c.x, c.c.y, x0, y0, x1, y1) - c.r) - 1);
+  }
+  return min;
+}
+
 export function ArmGlyph({
   q,
   links,
@@ -152,11 +202,61 @@ export function ArmGlyph({
            pedestal lives strictly in the world-down half), and ±90° off
            the link's world angle keeps the badge circle (r 14, dist r+18)
            clear of the link ray and of the joint's rotation arc. */
-        const badgeDir = i === 0
+        /* LABELX: keep the tuned FL1-w8 spot when it clears every stroke
+           (clean scenes stay pixel-identical); when the folded pose puts
+           a link / arc under the digit, try the elbow's outer bisector
+           and the opposite perpendicular, then push the distance out —
+           the least-cleared candidate wins, fail-closed to the original. */
+        const segs: BadgeSeg[] = [
+          ...links.map((_, k) => ({
+            a: view.toScreen(joints[k]),
+            b: view.toScreen(joints[k + 1]),
+            /* the rendered capsule is the outline stroke w + 3.5 wide */
+            hw: widths[Math.min(k, widths.length - 1)] / 2 + 1.75,
+          })),
+          /* the pedestal path draws its top edge too (the Z closure) */
+          { a: { x: base.x - 30, y: base.y }, b: { x: base.x + 30, y: base.y }, hw: 0.7 },
+          { a: { x: base.x - 30, y: base.y }, b: { x: base.x - 20, y: base.y + 24 }, hw: 0.7 },
+          { a: { x: base.x + 30, y: base.y }, b: { x: base.x + 20, y: base.y + 24 }, hw: 0.7 },
+          { a: { x: base.x - 62, y: base.y + 24 }, b: { x: base.x + 62, y: base.y + 24 }, hw: 1 },
+        ];
+        const circles: BadgeCirc[] = joints.slice(0, -1).map((_, k) => ({
+          c: view.toScreen(joints[k]),
+          r: Math.max(6.5, widths[Math.min(k, widths.length - 1)] * 0.62) + 4.5,
+        }));
+        const phi0 = i === 0
           ? (abs[0] < Math.PI / 2 ? abs[0] + Math.PI / 2 : abs[0] - Math.PI / 2)
           : abs[Math.max(0, i - 1)] + Math.PI / 2;
-        const badgeDist = r + 18;
-        const bp = pol(j.x, j.y, badgeDist, badgeDir);
+        const cands: Array<[number, number]> = i === 0
+          ? [[phi0, r + 18], [phi0, r + 26], [phi0, r + 34]]
+          : [[phi0, r + 18], [phi0 + Math.PI, r + 18]];
+        if (i > 0) {
+          /* WORLD-space dirs — pol() owns the y-flip, the bisector must
+             be a world angle or it lands mirrored */
+          const uin = { x: Math.cos(abs[i - 1]), y: Math.sin(abs[i - 1]) };
+          const uout = { x: Math.cos(abs[i]), y: Math.sin(abs[i]) };
+          const bx = uout.x - uin.x;
+          const by = uout.y - uin.y;
+          if (Math.hypot(bx, by) > 1e-6) {
+            const bis = Math.atan2(by, bx);
+            cands.push([bis, r + 18], [bis + Math.PI, r + 18]);
+          }
+        }
+        const phi0Cl = badgeClearance(pol(j.x, j.y, r + 18, phi0), segs, circles);
+        let best = { dir: phi0, dist: r + 18, cl: phi0Cl };
+        for (const [dir, dist] of cands.slice(1)) {
+          const cl = badgeClearance(pol(j.x, j.y, dist, dir), segs, circles);
+          if (cl > best.cl) best = { dir, dist, cl };
+        }
+        /* keep the tuned spot unless a candidate beats it by > 1 u */
+        if (best.dir !== phi0 && best.cl < phi0Cl + 1) best = { dir: phi0, dist: r + 18, cl: phi0Cl };
+        if (best.cl < 2) {
+          for (const dist of [r + 26, r + 34]) {
+            const cl = badgeClearance(pol(j.x, j.y, dist, best.dir), segs, circles);
+            if (cl > best.cl) best = { ...best, dist, cl };
+          }
+        }
+        const bp = pol(j.x, j.y, best.dist, best.dir);
         return (
           <g key={`j${i}`}>
             <circle cx={j.x} cy={j.y} r={r} fill={CARD} stroke={INK} strokeWidth={1.6} />

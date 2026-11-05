@@ -161,7 +161,16 @@ export function RbFramesScene({ step, stepT = 0, labels }: GuidedSceneProps<RbFr
           world axis-aligned at the room corner with its axis letters,
           base/camera rotated to their TRUE headings; the ball node is
           the cyan point itself */}
-      <RotTriad p={wS} th={0} identity="world" len={20} labels />
+      <RotTriad p={wS} th={0} identity="world" len={20} />
+      {/* LABELX: the world axis letters ride the SCENE, not the kit's
+          fixed triad offsets — at the room corner the kit puts the x
+          letter ON the floor wall and the y letter ON the left wall
+          (both walls carry inside hatches here). x sits below the
+          floor (hatches point up), y right of the left wall hatches. */}
+      <g className="svg-lbl" fontSize={9} fill="var(--ink-3)" textAnchor="middle" aria-hidden="true">
+        <text x={wS.x + 30} y={wS.y + 12} dominantBaseline="central">x</text>
+        <text x={wS.x + 14} y={wS.y - 29} dominantBaseline="central">y</text>
+      </g>
       <RotTriad p={baseS} th={base.th} identity="base" len={22} />
       <RotTriad p={camS} th={cam.th} identity="camera" len={17} />
 

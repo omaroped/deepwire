@@ -98,7 +98,9 @@ export function MStepScripted({ labels: L }: { labels: RbAiLabels }) {
           <Cross x={349} y={335} size={24} color={DANGER} />
         </motion.g>
         <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 5.5, ...EASE }}>
-          <Chip x={349} y={430} label={L.brittleness} color={DANGER} fontSize={M_CAP_U} h={56} />
+          {/* LABELX: 430 -> 446 — the 38 u chip text box clipped the
+              belt/bin label boxes (the census brittle ∩ the line/the bin) */}
+          <Chip x={349} y={446} label={L.brittleness} color={DANGER} fontSize={M_CAP_U} h={56} />
         </motion.g>
         <Lbl x={210} y={396} size={M_TXT_U} fill={INK2}>{L.beltLabel}</Lbl>
         <Lbl x={615} y={396} size={M_TXT_U} fill={INK2}>{L.binLabel}</Lbl>
@@ -137,7 +139,7 @@ export function MStepRl({ labels: L, stepT = 0 }: { labels: RbAiLabels; stepT?: 
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.5 }}>
           <rect x={120} y={130} width={720} height={290} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
         </motion.g>
-        <Lbl x={480} y={182} size={M_TXT_U} weight={700} fill={CYAN}>{L.simCard}</Lbl>
+        <Lbl x={500} y={170} size={M_TXT_U} weight={700} fill={CYAN}>{L.simCard}</Lbl>
         {M_GHOST_PATHS.map((pts, i) =>
           i < drawn ? (
             <g key={i}>
@@ -196,19 +198,14 @@ export function MStepSim2Real({ labels: L }: { labels: RbAiLabels }) {
         <StageBg />
         <motion.g initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1, ...EASE }}>
           <rect x={90} y={148} width={300} height={272} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
-          <Lbl x={240} y={196} size={M_TXT_U} weight={700} fill={CYAN}>{L.colSim}</Lbl>
+          <Lbl x={240} y={186} size={M_TXT_U} weight={700} fill={CYAN}>{L.colSim}</Lbl>
           <SimGrid x={122} y={216} />
         </motion.g>
-        {[
-          { x: 166, y: 250, label: L.texLight, d: 0.7 },
-          { x: 316, y: 280, label: L.texShadow, d: 0.95 },
-          { x: 176, y: 372, label: L.texFriction, d: 1.2 },
-        ].map((c) => (
-          <motion.g key={c.label} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: c.d, ...EASE }} style={{ transformOrigin: `${c.x}px ${c.y}px` }}>
-            <Chip x={c.x} y={c.y} label={c.label} color={VIOLET} fontSize={M_CAP_U} h={54} />
-          </motion.g>
-        ))}
+        {/* LABELX: the three in-map randomisation chips are GONE — this
+            file's own contract (above) says the names ride the PANEL
+            swatches, never over the map; the chips' 38 u text boxes sat
+            ON the SimGrid's cell strokes (the census's light/shadow/
+            friction × grid class). The MSwatch rows below carry them. */}
         <motion.g initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1, ...EASE }}>
           <rect x={570} y={148} width={300} height={272} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
           <Lbl x={720} y={196} size={M_TXT_U} weight={700} fill={AMBER}>{L.colReal}</Lbl>
@@ -270,7 +267,7 @@ export function MStepVla({ labels: L }: { labels: RbAiLabels }) {
         <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15, ...EASE }}
           style={{ transformOrigin: "480px 250px" }}>
           <rect x={360} y={190} width={240} height={120} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={2.2} />
-          <Lbl x={480} y={240} size={M_TXT_U} weight={700} fill={VIOLET}>{L.vlaModel}</Lbl>
+          <Lbl x={480} y={230} size={M_TXT_U} weight={700} fill={VIOLET}>{L.vlaModel}</Lbl>
           <Chip x={480} y={276} label="VLA" color={VIOLET} fontSize={M_CAP_U} h={56} />
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.45 }}>
@@ -282,7 +279,9 @@ export function MStepVla({ labels: L }: { labels: RbAiLabels }) {
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.45 }}>
           <ArmGlyph q={VLA_Q} links={ARM_LINKS} view={M_VLA_VIEW} lang={L.lang} />
-          <Lbl x={800} y={430} size={M_TXT_U} fill={INK2}>{L.motionCap}</Lbl>
+          {/* LABELX: 430 -> 444 — the 38 u box top grazed the kit base
+              plate line + hatches (the census motion × plate class) */}
+          <Lbl x={800} y={444} size={M_TXT_U} fill={INK2}>{L.motionCap}</Lbl>
         </motion.g>
         <MCup x={M_VLA_TIP_PX.x + 9} y={M_VLA_TIP_PX.y - 5} />
         <FlowDot delay={0.9} from={[178, 240]} to={[356, 252]} color={CYAN} />

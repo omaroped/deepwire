@@ -235,6 +235,50 @@ for (const [courseId, pkg] of assembleAll("courses")) {
   }
 }
 
+
+/* ---------- Scope 4 (Director 16:50 sprint ORDERS c58ed614, w2c5 row):
+   the AR PAGE BODY gloss pins. The four born-RED census rows above were
+   Arabicized in the narration slice 2808a594, but the SAME four Latin
+   terms kept riding the AR body paragraphs (the concept page prose):
+   ports «مقبسًا (Socket)» (¶2), nat «تمرير ثابت (Port Forwarding)» (¶3),
+   vpn «النفق البعيد (Remote Access)» + «النفق بين المواقع (Site-to-Site)»
+   (¶2). The Director's order: the Arabic gloss in the AR narration across
+   all three mirrors, the Latin term ONLY in keyTerms. Each pin is EXACT
+   (concept + paragraph index + term, the paragraph identified on the
+   tree before the fix): the law fails only when the named gloss re-enters
+   its named paragraph — nothing loosened, the whitelist frozen (zero
+   tokens added or removed), ALLOW_FLOOR untouched. DISCLOSED: the same
+   three paragraphs carry OTHER glosses (Well-Known/Registered/Ephemeral/
+   Firewall/Port Scanning/Private/Translation/Table/CGNAT/Encapsulation/
+   PPTP + the realWorld proper nouns) and the other 42 concepts carry the
+   same class on the same surface (probe banked beside the law logs) —
+   a SEPARATE Director assignment, NOT this scope; widening later adds
+   rows, it never removes one. */
+const BODY_GLOSS_PINS = [
+  { course: "networking", cid: "ports", p: 1, term: "Socket", row: "s4 (socket)" },
+  { course: "networking", cid: "nat", p: 2, term: "Port Forwarding", row: "s5 (walls)" },
+  { course: "networking", cid: "vpn", p: 1, term: "Remote Access", row: "s5 (map)" },
+  { course: "networking", cid: "vpn", p: 1, term: "Site-to-Site", row: "s5 (map)" },
+];
+let bodyPins = 0;
+for (const [courseId, pkg] of assembleAll("courses")) {
+  for (const pin of BODY_GLOSS_PINS.filter((x) => x.course === courseId)) {
+    const concept = pkg.concepts.find((c) => c.meta?.id === pin.cid);
+    const para = concept?.content?.ar?.body?.paragraphs?.[pin.p];
+    if (typeof para !== "string" || !para.trim()) {
+      hits.push(`${courseId}/${pin.cid} body¶${pin.p + 1} (${pin.row}) — paragraph missing, pin unmountable`);
+      continue;
+    }
+    bodyPins++;
+    /* the body prose does NOT bidi-isolate its glosses (plain «(Port
+       Forwarding)»), so the tokenizer yields two plain runs — match the
+       phrase on the token join (paragraph-level containment, disclosed) */
+    if (latinRuns(para).join(" ").includes(pin.term))
+      hits.push(`${courseId}/${pin.cid} body¶${pin.p + 1} (${pin.row}) — «${pin.term}»`);
+  }
+}
+ok("selftest: the four AR body-gloss pins are mounted (ports/nat/vpn)", bodyPins === 4);
+
 /* ---------- the stage-label census (ORDERS 23:40): every
    *-labels.ts AR branch under src/components/animations ---------- */
 import { readdirSync } from "node:fs";

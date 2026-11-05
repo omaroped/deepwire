@@ -119,3 +119,11 @@ e0208f3fd7e12aadc6372ea439566be5  frames-w7c-net3w-close/net3w-tls-s1-ar-390.png
 e3212cbc5dce22aaad7bf4bb8968c9f7  frames-w7c-net3w-close/net3w-tls-s1-en-390.png
 7c8a881c0259b9ec8ca85ee59c70490b  w7c/net3w-close/tls/fl18-net3w-census-ar.en-1440.json
 2572b96ef173f00f08999969a9219244  w7c/net3w-close/tls/law-red-net3w-ar.en-1440.txt
+ce9ef93a67ab645f099f9475f7f7647a  frames-w7c-net3w-close/net3w-firewall-s1-ar-1440.png
+3b288b21651a497f939dfa77b44c96e3  frames-w7c-net3w-close/net3w-firewall-s1-ar-360.png
+b7a6cb6e765048c0416cc560544b697c  frames-w7c-net3w-close/net3w-firewall-s1-ar-390.png
+1b49f894df85f82dc61b070083e0f00e  frames-w7c-net3w-close/net3w-firewall-s1-en-1440.png
+be725d2743951524846d5d0cf796f8e1  frames-w7c-net3w-close/net3w-firewall-s1-en-360.png
+1831156e9ca3f251d8692930b6d7dd26  frames-w7c-net3w-close/net3w-firewall-s1-en-390.png
+7c8a881c0259b9ec8ca85ee59c70490b  w7c/net3w-close/firewall/fl18-net3w-census-ar.en-1440.json
+cecddeb490d1fa0e5c791000e91a93e3  w7c/net3w-close/firewall/law-red-net3w-ar.en-1440.txt

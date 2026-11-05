@@ -23,3 +23,4 @@ out:
 - tcp-udp (commit 5): the @1440 crash-gap re-measured on the tip (0 finding rows ar+en, take w7c/net3w-close/tcp-udp/); 6 frames opened literal — the census rows close measured-clean.
 - http-https (commit 6): the @1440 crash-gap re-measured on the tip (0 finding rows ar+en, take w7c/net3w-close/http-https/); 6 frames opened literal — measured-clean closure.
 - tls (commit 7): the @1440 crash-gap re-measured on the tip (0 finding rows ar+en, take w7c/net3w-close/tls/); 6 frames opened literal — measured-clean closure.
+- firewall (commit 8): the @1440 crash-gap re-measured on the tip (0 finding rows ar+en, take w7c/net3w-close/firewall/); 6 frames opened literal — measured-clean closure.

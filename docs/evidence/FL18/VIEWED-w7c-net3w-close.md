@@ -170,3 +170,18 @@ retired upstream by w8b's 1344cc27 + ledger shrink f36779b8; nothing regressed).
 
 VERDICT (tls): the census's 5 probe-error rows (ar@1440) close measured-clean — @1440
 take w7c/net3w-close/tls/ 0 rows ar+en.
+
+## firewall — 6 frames (s1 × AR+EN × 1440/390/360) + the @1440 take — the census's 5 probe-error rows close measured-clean
+
+- net3w-firewall-s1-ar-1440.png — the gate scene: «بوابة واحدة» pill above the firewall
+  tower, «جدار الحماية» below it, «الشبكة الداخلية» inside the dashed zone, the three
+  device wires converging on the gate, «الإنترنت» under the cloud, the dashed ISP link
+  clear. NO crossings (the law measured 0 rows @1440 ar+en).
+- net3w-firewall-s1-en-1440.png — same EN: "a single gate" / "firewall" / "internal
+  network" / "internet". NO crossings.
+- net3w-firewall-s1-ar-390.png / -360.png — the phone composition (internet left, the
+  gate centre, the internal zone right), all labels clear. NO crossings.
+- net3w-firewall-s1-en-390.png / -360.png — same EN. NO crossings.
+
+VERDICT (firewall): the census's 5 probe-error rows (ar@1440) close measured-clean —
+@1440 take w7c/net3w-close/firewall/ 0 rows ar+en.

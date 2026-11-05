@@ -24,3 +24,4 @@ out:
 - http-https (commit 6): the @1440 crash-gap re-measured on the tip (0 finding rows ar+en, take w7c/net3w-close/http-https/); 6 frames opened literal — measured-clean closure.
 - tls (commit 7): the @1440 crash-gap re-measured on the tip (0 finding rows ar+en, take w7c/net3w-close/tls/); 6 frames opened literal — measured-clean closure.
 - firewall (commit 8): the @1440 crash-gap re-measured on the tip (0 finding rows ar+en, take w7c/net3w-close/firewall/); 6 frames opened literal — measured-clean closure.
+- router-switch (commit 9): the @1440 crash-gap row re-measured on the tip (0 finding rows ar+en, take w7c/net3w-close/router-switch/); 6 frames opened literal. QUEUE CLOSED: the fl18-net FROZEN catalog EMPTY (11 -> 0), all 46 census networking rows resolved (0 live crossings), claim done.

@@ -185,3 +185,32 @@ take w7c/net3w-close/tls/ 0 rows ar+en.
 
 VERDICT (firewall): the census's 5 probe-error rows (ar@1440) close measured-clean —
 @1440 take w7c/net3w-close/firewall/ 0 rows ar+en.
+
+## router-switch — 6 frames (s5 × AR+EN × 1440/390/360) + the @1440 take — the census's last probe-error row closes measured-clean
+
+- net3w-router-switch-s5-ar-1440.png — the one-box scene: «موجّهك المنزلي: علبة واحدة، دوران»
+  heading inside the box, «مبدّل داخلي» under the switch glyph, «موجّه» under the router
+  glyph, «إلى الإنترنت» under the cloud, the three device wires and the dashed links
+  clear of every label. NO crossings (the law measured 0 rows @1440 ar+en).
+- net3w-router-switch-s5-en-1440.png — same EN: "your home router: one box, two roles" /
+  "internal switch" / "router" / "to the internet". NO crossings.
+- net3w-router-switch-s5-ar-390.png / -360.png — the phone one-box card, labels clear.
+  NO crossings.
+- net3w-router-switch-s5-en-390.png / -360.png — same EN. NO crossings.
+
+VERDICT (router-switch): the census's 1 probe-error row (s5 ar@1440 "Page crashed")
+closes measured-clean — @1440 take w7c/net3w-close/router-switch/ 0 rows ar+en (the
+s2 «←»∩MAC-pills class was retired upstream by w6d's cde7dc29 + w2c5's shrink; the
+FL121 arrow-air class is w2c5's; nothing regressed).
+
+## THE QUEUE CLOSED (items 1-9)
+
+The networking slice of FINISH-LINE «no label crossings at 3 widths» stands fully
+closed on this tree: the fl18-net law's FROZEN catalog is EMPTY (11 → 0 across items
+1-3, removal-only, every retirement verified by fresh scoped runs), and every one of
+w5c census e2eceeb7's 46 networking rows is resolved — 0 of them were live crossings
+(26 probe-errors + 20 stage-missing = environment noise + the nat phone-hidden design
+gate, now re-measured/documented clean per concept), while the LAW's own 11 keys (the
+authoritative born-RED debt) retired: dhcp 8 (pixels 032c16a/fa6077b/859a01a), dns 2
+(551548d), vpn 1 (no-red-found — the intervening vpn-labels data work moved the bbox).
+w5c keeps robotics, python untouched — zero bytes outside my files line.

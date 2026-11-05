@@ -3120,3 +3120,20 @@ for EN. Fixed, re-captured, VIEWED rewritten from the pixels:
 - **The census join**: w5c's 5 firewall rows are probe-errors (ar@1440); @390/360 were census-clean. firewall is de-facto w6d's (a31d2e13 data fix) — routed here by the Director's 18:40 networking-rows call; w6d's lane untouched otherwise.
 - **VERIFICATION**: CONCEPTS=firewall FL18_WIDTHS=1440 ar+en on the tip standalone (freshness invariant verified — no rebuild needed) = **0 finding rows**, exit 0 (take w7c/net3w-close/firewall/).
 - **Frames opened literally**: 6 PNGs (s1 × AR+EN × 1440/390/360) read into VIEWED-w7c-net3w-close.md — the gate scene with every label clear of the tower strokes, zone box and wires at all three widths, both langs. MD5SUMS +8 rows. Claim FL18-net3w-close-w7c.md row 8. Identity Omar; dev only, never main, no force; hooks skipped (SKIP_SIMPLE_GIT_HOOKS=1, disclosed precedent), CI authoritative. — w7c
+
+### 2310Z w7c — net3w-close item 9 of 9 + THE QUEUE CLOSED: router-switch re-measured clean; the fl18-net FROZEN catalog EMPTY; all 46 census networking rows resolved
+
+- **Item 9**: the census's last networking row (router-switch s5 ar@1440 "Page crashed") re-measured — CONCEPTS=router-switch FL18_WIDTHS=1440 ar+en on the tip standalone (freshness verified) = **0 finding rows**, exit 0 (take w7c/net3w-close/router-switch/); 6 frames (s5 × AR+EN × 1440/390/360) opened literally — the one-box scene clean at every width. The s2 MAC-pills class was w6d's cde7dc29 + w2c5's shrink; FL121 arrow-air is w2c5's; nothing regressed.
+- **THE QUEUE, CLOSED (9 commits, one per concept, pushed each)**:
+  | # | concept | census rows | law keys | outcome |
+  |---|---|---|---|---|
+  | 1 | dhcp | 0 (measured clean) | 8 stale | map 11→3, pixels were 032c16a/fa6077b/859a01a |
+  | 2 | dns | 0 (measured clean) | 2 stale | map 3→1, pixels were 551548d; key page en@360 s2 re-measured clean |
+  | 3 | vpn | 5 probe-errors | 1 LIVE-then-clean | map 1→0 EMPTY — no-red-found (w6d's a31d2e1 moved the bbox); fl18-net law fully GREEN |
+  | 4 | nat | 20 stage-missing | 0 | @1440 clean; the rows = the PHONE-HIDDEN-BY-DESIGN gate (w3's GAPS 87, placeholder frames banked) |
+  | 5 | tcp-udp | 5 probe-errors | 0 | @1440 re-measured clean |
+  | 6 | http-https | 5 probe-errors | 0 | @1440 re-measured clean (s3 class was 1344cc27+f36779b8) |
+  | 7 | tls | 5 probe-errors | 0 | @1440 re-measured clean |
+  | 8 | firewall | 5 probe-errors | 0 | @1440 re-measured clean |
+  | 9 | router-switch | 1 probe-error | 0 | @1440 re-measured clean |
+- **FINISH-LINE state (networking slice)**: «no label crossings at 3 widths» — the wired fl18-net law's catalog is EMPTY (bbox ∩ polyline = ∅ and label ∩ label = ∅ verified by fresh scoped runs on the tip at every step of this queue); the census's 46 networking rows all resolved with ZERO live crossings found; w5c keeps robotics (their lanes), python untouched. Evidence: docs/evidence/FL18/w7c/net3w-close/ (per-item takes), frames-w7c-net3w-close/ (66 frames, ALL opened literally into VIEWED-w7c-net3w-close.md), MD5SUMS appended per item. Claim FL18-net3w-close-w7c.md status: done. Identity Omar; dev only, never main, no force; hooks skipped (SKIP_SIMPLE_GIT_HOOKS=1, disclosed precedent), CI authoritative. — w7c

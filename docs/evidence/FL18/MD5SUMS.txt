@@ -127,3 +127,11 @@ be725d2743951524846d5d0cf796f8e1  frames-w7c-net3w-close/net3w-firewall-s1-en-36
 1831156e9ca3f251d8692930b6d7dd26  frames-w7c-net3w-close/net3w-firewall-s1-en-390.png
 7c8a881c0259b9ec8ca85ee59c70490b  w7c/net3w-close/firewall/fl18-net3w-census-ar.en-1440.json
 cecddeb490d1fa0e5c791000e91a93e3  w7c/net3w-close/firewall/law-red-net3w-ar.en-1440.txt
+31bef4665b9d438810e8d9dcf39ec48a  frames-w7c-net3w-close/net3w-router-switch-s5-ar-1440.png
+3fc26cb34730371ca49889a61b1a7784  frames-w7c-net3w-close/net3w-router-switch-s5-ar-360.png
+8eaddac62af5da9224831cc1eab76c3d  frames-w7c-net3w-close/net3w-router-switch-s5-ar-390.png
+042837880b21cc36e2d1c891045d332a  frames-w7c-net3w-close/net3w-router-switch-s5-en-1440.png
+f13d75ba50dc4cb3d1f5a7d9d6548f8d  frames-w7c-net3w-close/net3w-router-switch-s5-en-360.png
+861188b1ca925d8bab77f92b5abc1e58  frames-w7c-net3w-close/net3w-router-switch-s5-en-390.png
+7c8a881c0259b9ec8ca85ee59c70490b  w7c/net3w-close/router-switch/fl18-net3w-census-ar.en-1440.json
+3e92a6ff4edcc3d53afda83b9531820a  w7c/net3w-close/router-switch/law-red-net3w-ar.en-1440.txt

@@ -1,0 +1,35 @@
+✓ selftest: the retired-rover pattern catches the historical box rover
+✓ selftest: the retired-gloss tokens are the Director's named rows
+✓ selftest: the robot-bearing steps are the module's ids
+✓ A: the scene imports the rover from the rb-kit barrel
+✓ A: the desktop rover renders at exactly the 3 robot-bearing steps
+✓ A: every desktop render goes through the ONE derived view
+✓ A: the poses are the pure module's products (missionPose / ridePose / FREEZE)
+✓ A: the ONE view is the fitView over the module BOUNDS (pad 24, the corridor strip)
+✓ A: the corridor strip stays where the accepted composition pinned it (route line y 452)
+✓ B: the phone composition imports the rover from the rb-kit barrel
+✓ B: the phone rover renders at exactly the 3 robot-bearing steps
+✓ B: every phone render rides the step's fitView window
+✓ B: the phone poses are the pure module's products too
+✓ C: no retired box rover in rb-fsm-scene.tsx
+✓ C: no retired box rover in rb-fsm-scene-mobile.tsx
+✓ C: no retired box rover in rb-fsm-scene-mobile-steps.tsx
+✓ C: no retired box rover in rb-fsm-scene-mobile-steps-data.ts
+✓ C: no retired box rover in rb-fsm-scene-labels.ts
+✓ C: the ambient loop draws the state map, no robot at all
+✓ D: the authoring package carries rb-fsm
+✓ D: authoring (courses yaml) AR «event» carries none of Guard/Interrupt/Deadlock/Safety Laser Scanners
+✓ D: authoring (courses yaml) AR «loop» carries none of Guard/Interrupt/Deadlock/Safety Laser Scanners
+✓ D: emitted (src/content) AR «event» carries none of Guard/Interrupt/Deadlock/Safety Laser Scanners
+✓ D: emitted (src/content) AR «loop» carries none of Guard/Interrupt/Deadlock/Safety Laser Scanners
+✓ D: generated (src/generated) AR «event» carries none of Guard/Interrupt/Deadlock/Safety Laser Scanners
+✓ D: generated (src/generated) AR «loop» carries none of Guard/Interrupt/Deadlock/Safety Laser Scanners
+✓ D: authoring (courses yaml) keeps the accepted gloss «حساسات الأمان الليزرية مثل SICK»
+✓ D: emitted (src/content) keeps the accepted gloss «حساسات الأمان الليزرية مثل SICK»
+✓ D: generated (src/generated) keeps the accepted gloss «حساسات الأمان الليزرية مثل SICK»
+✓ D: the EN mirror keeps «SICK Safety Laser Scanners» (English prose is English)
+✓ D: the three mirrors agree byte-for-byte on s3+s5 (yaml → record → registry)
+✓ D: the census whitelist stays frozen (no "Guard" entry added)
+✓ D: the census whitelist stays frozen (no "Interrupt" entry added)
+✓ D: the census whitelist stays frozen (no "Deadlock" entry added)
+✓ D: the census whitelist stays frozen (no "Safety Laser Scanners" entry added)

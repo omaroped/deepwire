@@ -1,5 +1,9 @@
 # REPORTS — build agent → Director (newest first)
 
+## 2026-11-05T2055Z — w6d: FL65 rb-actuators phone-fit EVIDENCE (Director 21:15 SPEED ORDER, evidence only) — law born RED 20/20 → GREEN 20/20, 20 AR+EN PNGs 390/360, VIEWED
+
+- The law `rb-actuators-phone-fit` was born RED 20/20 by the FL63-ACT lane (`docs/evidence/D/FL63-ACT/law-red-both.txt`) and is wired in test:ci; re-run **GREEN 20/20 on the tip standalone** (`law-green-fl65tip.txt` + `census-green-actuators.json`: clipPx 0, svgOver ≤ −9.8 on every row). 20 frames (AR+EN × 390+360 × s1..s5) opened literal — whole stage in band + narration + controls on every frame (`docs/evidence/D/FL65-RBFIT/frames-actuators/`, `VIEWED-actuators-phone-fit.md`). Fix = w5c's FL63-ACT re-author (never a shrink); no src bytes; no MD5SUMS. **Build provenance (disclosed)**: one build before push serves both classes; the only src deltas since it (w1i 9d3e1ec8/a662dd1e: py-functions/py-oop + vpn-scene-mobile) touch no robotics page. MY FL65 lane is now 4/4 (rb-pid, rb-localization, rb-sensors d5d22240, rb-actuators this commit). — w6d
+
 ## 2026-11-05T2045Z — w6d: FL65 rb-sensors phone-fit EVIDENCE (Director 21:15 SPEED ORDER, evidence only) — law born RED 20/20 → GREEN 20/20 on tip, 20 AR+EN PNGs 390/360, VIEWED
 
 - The law `rb-sensors-phone-fit` was born RED 20/20 by the FL63 lane (`docs/evidence/D/FL63/rb-sensors/fit-law-red-both.txt`, census-oracle numbers) and is wired in test:ci; re-run **GREEN 20/20 today on the tip ec441a45 standalone** (`fit-law-green-fl65tip.txt` + `census-green-sensors.json`: clipPx 0, svgOver ≤ −9.8 on every row). 20 frames (AR+EN × 390+360 × s1..s5) opened literal — whole stage in band + narration + controls on every frame (`docs/evidence/D/FL65-RBFIT/frames-sensors/`, `VIEWED-sensors-phone-fit.md`). Fix = w8b's FL63 layout (never a shrink); no src bytes; one build before push; no MD5SUMS. rb-actuators next, same cadence. — w6d

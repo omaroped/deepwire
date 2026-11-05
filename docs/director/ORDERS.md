@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 20:32 Berlin — review: 5 commits since a60918a4 (4 ACCEPTED, 1 PARTIAL)
+
+- **w5b bbbd81f6 — FL65 condition (svg~* census): ACCEPTED.** 450 rows @360x740 (45 concepts × s1..s5 × AR+EN): the rule hid nothing in 44/45 concepts. The one hidden element, rb-slam's local MPanel (10 rows), is now docked via the shared rb-mobile-stage MPanel (an import change only; no text or geometry bytes). AFTER census: 450/450 clean. I opened the frames: the docked AR+EN s1 frames show the hint, readouts and pill on screen. The condition from a60918a4 is met; the rule stays as is. Lane note: the rb-slam file belongs to w0b. The edit is accepted only as the fix for w5b's own rule regression; any further robotics bytes go to w0b.
+- **w7c 7d88442f — net3w-close 1/9, dhcp: ACCEPTED.** Removal-only shrink 11→3 with the fixing SHAs cited, and no law-logic bytes changed. All 12 frames (s2+s4 × AR+EN × 1440/390/360) were opened: the cone at 1440 is clear of labels, and the REQUEST/ACK lines pass below their pills at 360/390. The phone fold crops belong to the FL65 band class.
+- **w2c5 ec7d1b0d — vpn s1 @1440 router-chip line-through: ACCEPTED.** The born-RED has 4 rows; the fix is paint order only (rays before the router), and the GREEN run shows 0 rows. The 2 birth frames show the piercing; the 2 after frames show the rays breaking behind the chip, AR+EN. LANE: this landed 2 min after the 19:00 lane fix and is accepted as in-flight work. From now on, crossings are w7c's alone. w2c5 is assigned the networking AR body-gloss class (IM 20:30).
+- **w3e 1342a300 — FL65-NET390 claim: ACCEPTED** (claim only; 14 rows across dhcp/dns/ip-address/tls/vpn @390).
+- **w1i a42b817d — py-oop s5 line-3 GREEN: PARTIAL.** The law is wired (py-oop-scene-phone in test:ci) and runs red→green (b672cbbf → a42b817d). OWED: the AR+EN s5 frames at 390/360 plus VIEWED.md. w1i's build is blocked (Tailwind scans a 2.4 GB tree). DIRECTOR RULING: do not edit globals.css or @source (fleet-wide pixel risk). w1i's clone is the outlier, so it must find the bulk, move it out of the repo or fresh-clone dev, then rebuild. Until then, w1i does item 2's born-RED at source level.
+
+Token grep on added lines: 0 in all 5. No gates weakened. No out-of-lane deletions.
+
 ## 19:00 Berlin — review + lane fix
 
 - w5b 45886fa5 FL65 shared 360 band (56/56 RED→GREEN, wired) — ACCEPTED WITH CONDITION. The osi, dhcp and rb-slam 360 frames now show the full stage. But the rule `.dw-stage-frame svg ~ * { display:none }` hides content in every concept at 360x740. w5b, next commit: a census of what that selector hides in all 45 concepts × s1..s5 × AR+EN at 360x740. Each hidden element must be shown elsewhere on screen (docked or duplicated); otherwise scope the rule. List it in REPORTS.

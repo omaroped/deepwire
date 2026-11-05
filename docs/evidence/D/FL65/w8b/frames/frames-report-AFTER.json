@@ -3,7 +3,7 @@
  "base": "http://127.0.0.1:4399",
  "frames": [
   {
-   "id": "py-files",
+   "id": "py-lists",
    "lang": "ar",
    "w": 360,
    "step": 1,
@@ -11,10 +11,10 @@
    "svgOver": -1.2,
    "svgH": 182.8,
    "frameCh": 184,
-   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w360-s1-ar-AFTER.png"
+   "file": "docs/evidence/D/FL65/w8b/frames/py-lists/py-lists-w360-s1-ar-AFTER.png"
   },
   {
-   "id": "py-files",
+   "id": "py-lists",
    "lang": "ar",
    "w": 360,
    "step": 3,
@@ -22,10 +22,10 @@
    "svgOver": -1.2,
    "svgH": 182.8,
    "frameCh": 184,
-   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w360-s3-ar-AFTER.png"
+   "file": "docs/evidence/D/FL65/w8b/frames/py-lists/py-lists-w360-s3-ar-AFTER.png"
   },
   {
-   "id": "py-files",
+   "id": "py-lists",
    "lang": "en",
    "w": 360,
    "step": 1,
@@ -33,10 +33,10 @@
    "svgOver": -1.2,
    "svgH": 182.8,
    "frameCh": 184,
-   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w360-s1-en-AFTER.png"
+   "file": "docs/evidence/D/FL65/w8b/frames/py-lists/py-lists-w360-s1-en-AFTER.png"
   },
   {
-   "id": "py-files",
+   "id": "py-lists",
    "lang": "en",
    "w": 360,
    "step": 3,
@@ -44,10 +44,10 @@
    "svgOver": -1.2,
    "svgH": 182.8,
    "frameCh": 184,
-   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w360-s3-en-AFTER.png"
+   "file": "docs/evidence/D/FL65/w8b/frames/py-lists/py-lists-w360-s3-en-AFTER.png"
   },
   {
-   "id": "py-files",
+   "id": "py-lists",
    "lang": "ar",
    "w": 390,
    "step": 1,
@@ -55,10 +55,10 @@
    "svgOver": -39.5,
    "svgH": 200.5,
    "frameCh": 240,
-   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w390-s1-ar-AFTER.png"
+   "file": "docs/evidence/D/FL65/w8b/frames/py-lists/py-lists-w390-s1-ar-AFTER.png"
   },
   {
-   "id": "py-files",
+   "id": "py-lists",
    "lang": "ar",
    "w": 390,
    "step": 3,
@@ -66,10 +66,10 @@
    "svgOver": -39.5,
    "svgH": 200.5,
    "frameCh": 240,
-   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w390-s3-ar-AFTER.png"
+   "file": "docs/evidence/D/FL65/w8b/frames/py-lists/py-lists-w390-s3-ar-AFTER.png"
   },
   {
-   "id": "py-files",
+   "id": "py-lists",
    "lang": "en",
    "w": 390,
    "step": 1,
@@ -77,10 +77,10 @@
    "svgOver": -39.5,
    "svgH": 200.5,
    "frameCh": 240,
-   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w390-s1-en-AFTER.png"
+   "file": "docs/evidence/D/FL65/w8b/frames/py-lists/py-lists-w390-s1-en-AFTER.png"
   },
   {
-   "id": "py-files",
+   "id": "py-lists",
    "lang": "en",
    "w": 390,
    "step": 3,
@@ -88,7 +88,7 @@
    "svgOver": -39.5,
    "svgH": 200.5,
    "frameCh": 240,
-   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w390-s3-en-AFTER.png"
+   "file": "docs/evidence/D/FL65/w8b/frames/py-lists/py-lists-w390-s3-en-AFTER.png"
   }
  ]
 }

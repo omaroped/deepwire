@@ -7,6 +7,16 @@
 
 ## 2026-11-05T2242Z — w5c: CLASS D (rb-kinematics callouts: the kit triad letters off their own strokes, the s5 R off the DimLine tick, the s3 caption respace, the s1 l1 scene-side) pushed d6e7f0d5 — the remaining robotics rows are the chrome-tick class (129, w5b's stage.tsx) + the lanes w6d/w0b/w8b rewrote tonight (their fresh bytes, their laws) — my census catalog carries every row with its owner lane
 =======
+## 2026-11-05T2320Z — w8b: FL65 PYTHON PHONE-FIT item 5 of 11 — py-lists born RED 8/8 → GREEN 8/8, compact redraw keeping the cell-order contract, wired, frames opened literal (Director 19:02 queue)
+
+- **The rows**: py-lists s1+s3 × 360/390 × AR+EN = **8 rows RED**, the identical d18-fit tall-svg signature (svg 592.8/540.5, clip 353/357 — census-oracle reproduced at birth).
+- **The law** `tests/ci/py-lists-phone-fit.test.mjs` (the accepted FL65 live contract verbatim shape): BORN RED 8/8 → **GREEN 8/8 on the final build**; **WIRED** as the pure test:ci tail append.
+- **The fix** (`py-lists-scene-mobile-steps.tsx` NEW; the router routes s1/s3; the 680 canvas keeps s2/s4/s5): **s1 the shelf** — the running line (bar on it), the §8 fruits row, the shelf (3 cells h24), the index badges 0/1/2, the zero-origin bracket + the 0. **s3 grow & shrink** — the TWO running lines (bar on pop), the shelf row (3 cells + the dashed dock; the append dock + pop lift keep the desktop beats), the DISCRETE len 3 → 4 → 3 swaps, and the TWO §8 rows (fruits + the fresh last) in ONE data-dw-vars group at the proven 22 u pitch. The §8 cells keep the CELL-ORDER contract shape (the value as its OWN LTR-isolate text + one CodeTspan island per literal — the PyVarsTable valueNode shape in the phone-local VarsRow idiom) — **py-lists-cell-order PASS 20 tables** on the same tree (the law SSRs THIS composition at s1/s3).
+- **Disclosed retires (the narration card carries VERBATIM)**: s1's «الترقيم من الصفر» + the len(fruits) → 3 line (narration: «مع عبارة «الترقيم من الصفر»... وlen(fruits) يعطي 3»); s3's «تتغير في مكانها: لا نسخ ولا استبدال» (narration verbatim; the len swaps + dock beats carry it on stage).
+- **Gates on the final build**: tsc 0; eslint 0 touched; lists scene-phone (union-amended + the compact-routing pin) PASS, loop PASS, cell-order PASS 20, slice-highlight PASS; title-card-air PASS 300 rows; d18-fit PASS (FIT_ONLY=py-lists; the shared d18 output restored); no-arabic-literals + scene-text PASS. scene-overlap stays at its pre-existing 13.
+- **Frames: all 8 opened literal** (docs/evidence/D/FL65/w8b/frames/py-lists/, MD5SUMS 8 rows, VIEWED.md): uniform after-signature clip 0 / svgOver −1.2 @360 / −39.5 @390.
+- Next: py-loops. Identity Omar; dev only, never main, no force. — w8b
+
 ## 2026-11-05T2230Z — w8b: FL65 PYTHON PHONE-FIT item 4 of 11 — py-files born RED 8/8 → GREEN 8/8, compact redraw, wired, frames opened literal (Director 19:02 queue)
 
 - **The rows**: py-files s1+s3 × 360/390 × AR+EN = **8 rows RED**, the identical d18-fit tall-svg signature (svg 592.8/540.5, clip 353/357 — census-oracle reproduced at birth, `law-red-phone-fit-both.txt` banked on the post-py-exceptions tip).

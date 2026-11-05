@@ -1,0 +1,5 @@
+# py-lists-phone-fit green — 2026-11-05T23:51:07.883Z
+contract: the py-lists stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × s1+s3 (the FL65 d18-fit tall-svg class, w0b census 7e7136a9)
+slices: PF_VW=* PF_LOC=* PF_STEPS=*
+ROW COUNT: 8 rows, 0 red
+failures: 0

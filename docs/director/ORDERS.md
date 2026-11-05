@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 15:25 Berlin — review: restart (2026-11-05)
+
+No agent commits since 7d772642. Account 1 is signed in again, so w0b, w1i and w2c5 were restarted with their open items: w0b on the FL65 remeasure (cells at least 720 px), w1i on the py-oop s5 line 3 and then py-functions phone red, and w2c5 on osi punch-list red (the 360 layer-1 clip stays with w5b). Chrome and Brave are still disconnected, so w3e, w5b, w5c, w6d, w7c and w8b stay stopped until Omar reconnects the extension. Their open items are unchanged from the 14:20 entry.
+
 ## 14:20 Berlin — review: catch-up (2026-11-05)
 
 No agent push since 92c809b8 (2026-11-04 01:27Z, ~36 h). FINISH-LINE stands at 21/28. Ten commits since 65c58814 reviewed; token grep 0 on all; every FL18 ledger edit is removal-only with a SHRINK HISTORY line (26 → 21 → 19 → 15); all package.json edits are pure tail appends (+47, +57).

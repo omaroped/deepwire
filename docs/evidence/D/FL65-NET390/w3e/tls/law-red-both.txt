@@ -1,0 +1,15 @@
+# tls-band-fit red — 2026-11-05T19:10:04.043Z
+contract: at 390 the tls band svg fits the bounded .dw-stage-frame window at rest (box inside, clipPx <= 1) AND the fixed title box holds the whole 16 px title AND the svg top is lang-independent (|EN-AR| <= 1 px, s1..s5) — the NET-390 header class
+slices: TLS_BF_VW=* TLS_BF_LOC=* TLS_BF_STEPS=*
+ROW COUNT: 15 rows, 10 red
+failures: 10
+tls-390-en-s1: svg 249..439.1 vs frame 184..424 (clip 16, svgOver 15.1)
+tls-390-en-s2: svg 249..439.1 vs frame 184..424 (clip 16, svgOver 15.1)
+tls-390-en-s3: svg 249..439.1 vs frame 184..424 (clip 16, svgOver 15.1)
+tls-390-en-s4: svg 249..439.1 vs frame 184..424 (clip 16, svgOver 15.1)
+tls-390-en-s5: svg 249..439.1 vs frame 184..424 (clip 16, svgOver 15.1)
+tls-parity-s1: EN svg top 249 vs AR 230.6 (Δ 18.4 px > 1 — the title wraps in EN)
+tls-parity-s2: EN svg top 249 vs AR 230.6 (Δ 18.4 px > 1 — the title wraps in EN)
+tls-parity-s3: EN svg top 249 vs AR 230.6 (Δ 18.4 px > 1 — the title wraps in EN)
+tls-parity-s4: EN svg top 249 vs AR 230.6 (Δ 18.4 px > 1 — the title wraps in EN)
+tls-parity-s5: EN svg top 249 vs AR 230.6 (Δ 18.4 px > 1 — the title wraps in EN)

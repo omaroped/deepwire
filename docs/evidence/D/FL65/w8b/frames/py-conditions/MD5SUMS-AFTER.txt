@@ -1,0 +1,8 @@
+fec1184e00264a181472fd47e7628ed8  py-conditions/py-conditions-w360-s1-ar-AFTER.png
+02ac2c0805c0595a5a590edf31497b2c  py-conditions/py-conditions-w360-s3-ar-AFTER.png
+0a75945fe01bb2a651f5aa4a379656c9  py-conditions/py-conditions-w360-s1-en-AFTER.png
+a774b2cd18769f6dbf28c8664f74923a  py-conditions/py-conditions-w360-s3-en-AFTER.png
+8e380e368ccc4c76acb5cb10521c4eaf  py-conditions/py-conditions-w390-s1-ar-AFTER.png
+a87443ca1b8db4c1b07b63e3f6bdadf3  py-conditions/py-conditions-w390-s3-ar-AFTER.png
+ef066d83dd127c5153492a945f70aefa  py-conditions/py-conditions-w390-s1-en-AFTER.png
+3e6ae58a3d825022cbc688ea64cb581d  py-conditions/py-conditions-w390-s3-en-AFTER.png

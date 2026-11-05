@@ -424,4 +424,42 @@ ok("no mobile-steps line exceeds 160 chars (readable headers law)", STEPS.split(
   }
 }
 
+/* ---------- Law 13 (the Director 15:25 nit, carried from the 14:20
+   bec714d2 acceptance): the AR s2 «←» keeps ink air to the address.
+   The 14:20 acceptance: "«←» no longer crosses the MAC pills; arrows
+   sit flush against the address — nit, add 2 px air". The BEFORE probe
+   (docs/evidence/FL121/w2c5/rs-arrow-air/before/probe-arrow-air.json,
+   getBBox on the served standalone build) measured the ink boxes:
+   «←» ink right edge 328.97 u vs the widest MAC ink «3C:5A:B4» left
+   edge 325.27 u = −3.7 u (−1.4 px) — the ink GRAZED (4 of 5 rows
+   ≤ +2 u). Model (measured constants, probe json provenance): the
+   «←» ink half-width 19.0 u at 38 u (ink right 329 − centre 310), the
+   widest MAC ink 165.2 u at 38/700 (anchor end 490 − left 324.8).
+   air = (490 − 165.2) − (arrowX + 19.0) = 305.8 − arrowX.
+   RED BIRTH: air(310) = −4.2 u < 5.5. The fix (one number, this law's
+   own file pair) moves the site 310 → 300 (−10 u ≈ +3.5 px): air 5.8 u
+   ≈ 2 px at both phone widths — the rendered after-probe reads the
+   worst row +6.27 u = +2.2 px @390 / +5.81 u = +1.9 px @360. ---------- */
+{
+  const AR_STEPS = readFileSync(
+    new URL("../../src/components/animations/networking/router-switch-scene-mobile-steps-ar.tsx", import.meta.url),
+    "utf8",
+  );
+  const arrowSite = AR_STEPS.match(/<Lbl x=\{(\d+)\} y=\{273 \+ i \* 50\} size=\{38\} fill="var\(--ink-2\)" anchor="middle">←<\/Lbl>/);
+  ok("Law 13: the AR s2 «←» site is authored (x, y=273+50i, anchor middle)", !!arrowSite);
+  if (arrowSite) {
+    const arrowX = Number(arrowSite[1]);
+    const ARROW_HALF_INK = 19.0, MAC_W_MAX = 165.2, MAC_ANCHOR = 490, PORT_ANCHOR = 130;
+    const air = (MAC_ANCHOR - MAC_W_MAX) - (arrowX + ARROW_HALF_INK);
+    ok(
+      `Law 13: the AR «←» keeps ≥ 5.5 u of ink air to the widest MAC address (got ${air.toFixed(1)} u at x ${arrowX} — the 15:25 2 px nit; the before state measured −3.7 u, the ink grazed)`,
+      air >= 5.5,
+    );
+    ok(
+      `Law 13: the AR «←» keeps its own band off the port numbers (port-side air ${arrowX - ARROW_HALF_INK - PORT_ANCHOR} u ≥ 100)`,
+      arrowX - ARROW_HALF_INK - PORT_ANCHOR >= 100,
+    );
+  }
+}
+
 process.exit(failures() === 0 ? 0 : 1);

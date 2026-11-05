@@ -1,0 +1,4191 @@
+{
+ "counted": 135,
+ "redRows": 0,
+ "rows": [
+  {
+   "key": "langshift-dhcp-390-s1",
+   "concept": "dhcp",
+   "course": "networking",
+   "pinned": true,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-dhcp-390-s2",
+   "concept": "dhcp",
+   "course": "networking",
+   "pinned": true,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-dhcp-390-s3",
+   "concept": "dhcp",
+   "course": "networking",
+   "pinned": true,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-dns-390-s1",
+   "concept": "dns",
+   "course": "networking",
+   "pinned": true,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-dns-390-s2",
+   "concept": "dns",
+   "course": "networking",
+   "pinned": true,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-dns-390-s3",
+   "concept": "dns",
+   "course": "networking",
+   "pinned": true,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-firewall-390-s1",
+   "concept": "firewall",
+   "course": "networking",
+   "pinned": true,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-firewall-390-s2",
+   "concept": "firewall",
+   "course": "networking",
+   "pinned": true,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-firewall-390-s3",
+   "concept": "firewall",
+   "course": "networking",
+   "pinned": true,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-http-https-390-s1",
+   "concept": "http-https",
+   "course": "networking",
+   "pinned": true,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-http-https-390-s2",
+   "concept": "http-https",
+   "course": "networking",
+   "pinned": true,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-http-https-390-s3",
+   "concept": "http-https",
+   "course": "networking",
+   "pinned": true,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-ip-address-390-s1",
+   "concept": "ip-address",
+   "course": "networking",
+   "pinned": true,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-ip-address-390-s2",
+   "concept": "ip-address",
+   "course": "networking",
+   "pinned": true,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-ip-address-390-s3",
+   "concept": "ip-address",
+   "course": "networking",
+   "pinned": true,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-mac-address-390-s1",
+   "concept": "mac-address",
+   "course": "networking",
+   "pinned": true,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-mac-address-390-s2",
+   "concept": "mac-address",
+   "course": "networking",
+   "pinned": true,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-mac-address-390-s3",
+   "concept": "mac-address",
+   "course": "networking",
+   "pinned": true,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-nat-390-s1",
+   "concept": "nat",
+   "course": "networking",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 0,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -424,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 0,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -424,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-nat-390-s2",
+   "concept": "nat",
+   "course": "networking",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 0,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -424,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 0,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -424,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-nat-390-s3",
+   "concept": "nat",
+   "course": "networking",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 0,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -424,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 0,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -424,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-osi-390-s1",
+   "concept": "osi",
+   "course": "networking",
+   "pinned": true,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-osi-390-s2",
+   "concept": "osi",
+   "course": "networking",
+   "pinned": true,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-osi-390-s3",
+   "concept": "osi",
+   "course": "networking",
+   "pinned": true,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-packets-390-s1",
+   "concept": "packets",
+   "course": "networking",
+   "pinned": true,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-packets-390-s2",
+   "concept": "packets",
+   "course": "networking",
+   "pinned": true,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-packets-390-s3",
+   "concept": "packets",
+   "course": "networking",
+   "pinned": true,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-ports-390-s1",
+   "concept": "ports",
+   "course": "networking",
+   "pinned": true,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-ports-390-s2",
+   "concept": "ports",
+   "course": "networking",
+   "pinned": true,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-ports-390-s3",
+   "concept": "ports",
+   "course": "networking",
+   "pinned": true,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-router-switch-390-s1",
+   "concept": "router-switch",
+   "course": "networking",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": {
+      "display": "none",
+      "h": 0
+     },
+     "h3": {
+      "h": 0,
+      "lines": 0
+     }
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": {
+      "display": "none",
+      "h": 0
+     },
+     "h3": {
+      "h": 0,
+      "lines": 0
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-router-switch-390-s2",
+   "concept": "router-switch",
+   "course": "networking",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": {
+      "display": "none",
+      "h": 0
+     },
+     "h3": {
+      "h": 0,
+      "lines": 0
+     }
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": {
+      "display": "none",
+      "h": 0
+     },
+     "h3": {
+      "h": 0,
+      "lines": 0
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-router-switch-390-s3",
+   "concept": "router-switch",
+   "course": "networking",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": {
+      "display": "none",
+      "h": 0
+     },
+     "h3": {
+      "h": 0,
+      "lines": 0
+     }
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": {
+      "display": "none",
+      "h": 0
+     },
+     "h3": {
+      "h": 0,
+      "lines": 0
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-subnetting-390-s1",
+   "concept": "subnetting",
+   "course": "networking",
+   "pinned": true,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-subnetting-390-s2",
+   "concept": "subnetting",
+   "course": "networking",
+   "pinned": true,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-subnetting-390-s3",
+   "concept": "subnetting",
+   "course": "networking",
+   "pinned": true,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-tcp-udp-390-s1",
+   "concept": "tcp-udp",
+   "course": "networking",
+   "pinned": true,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-tcp-udp-390-s2",
+   "concept": "tcp-udp",
+   "course": "networking",
+   "pinned": true,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-tcp-udp-390-s3",
+   "concept": "tcp-udp",
+   "course": "networking",
+   "pinned": true,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-tls-390-s1",
+   "concept": "tls",
+   "course": "networking",
+   "pinned": true,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-tls-390-s2",
+   "concept": "tls",
+   "course": "networking",
+   "pinned": true,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-tls-390-s3",
+   "concept": "tls",
+   "course": "networking",
+   "pinned": true,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-vpn-390-s1",
+   "concept": "vpn",
+   "course": "networking",
+   "pinned": true,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-vpn-390-s2",
+   "concept": "vpn",
+   "course": "networking",
+   "pinned": true,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-vpn-390-s3",
+   "concept": "vpn",
+   "course": "networking",
+   "pinned": true,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-actuators-390-s1",
+   "concept": "rb-actuators",
+   "course": "robotics",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-actuators-390-s2",
+   "concept": "rb-actuators",
+   "course": "robotics",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-actuators-390-s3",
+   "concept": "rb-actuators",
+   "course": "robotics",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-ai-390-s1",
+   "concept": "rb-ai",
+   "course": "robotics",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-ai-390-s2",
+   "concept": "rb-ai",
+   "course": "robotics",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-ai-390-s3",
+   "concept": "rb-ai",
+   "course": "robotics",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-frames-390-s1",
+   "concept": "rb-frames",
+   "course": "robotics",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-frames-390-s2",
+   "concept": "rb-frames",
+   "course": "robotics",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-frames-390-s3",
+   "concept": "rb-frames",
+   "course": "robotics",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-fsm-390-s1",
+   "concept": "rb-fsm",
+   "course": "robotics",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-fsm-390-s2",
+   "concept": "rb-fsm",
+   "course": "robotics",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-fsm-390-s3",
+   "concept": "rb-fsm",
+   "course": "robotics",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-ik-390-s1",
+   "concept": "rb-ik",
+   "course": "robotics",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-ik-390-s2",
+   "concept": "rb-ik",
+   "course": "robotics",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-ik-390-s3",
+   "concept": "rb-ik",
+   "course": "robotics",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-kinematics-390-s1",
+   "concept": "rb-kinematics",
+   "course": "robotics",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-kinematics-390-s2",
+   "concept": "rb-kinematics",
+   "course": "robotics",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-kinematics-390-s3",
+   "concept": "rb-kinematics",
+   "course": "robotics",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-localization-390-s1",
+   "concept": "rb-localization",
+   "course": "robotics",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-localization-390-s2",
+   "concept": "rb-localization",
+   "course": "robotics",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-localization-390-s3",
+   "concept": "rb-localization",
+   "course": "robotics",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-pid-390-s1",
+   "concept": "rb-pid",
+   "course": "robotics",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-pid-390-s2",
+   "concept": "rb-pid",
+   "course": "robotics",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-pid-390-s3",
+   "concept": "rb-pid",
+   "course": "robotics",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-planning-390-s1",
+   "concept": "rb-planning",
+   "course": "robotics",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-planning-390-s2",
+   "concept": "rb-planning",
+   "course": "robotics",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-planning-390-s3",
+   "concept": "rb-planning",
+   "course": "robotics",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-ros-390-s1",
+   "concept": "rb-ros",
+   "course": "robotics",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-ros-390-s2",
+   "concept": "rb-ros",
+   "course": "robotics",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-ros-390-s3",
+   "concept": "rb-ros",
+   "course": "robotics",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-safety-390-s1",
+   "concept": "rb-safety",
+   "course": "robotics",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-safety-390-s2",
+   "concept": "rb-safety",
+   "course": "robotics",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-safety-390-s3",
+   "concept": "rb-safety",
+   "course": "robotics",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-see-think-act-390-s1",
+   "concept": "rb-see-think-act",
+   "course": "robotics",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-see-think-act-390-s2",
+   "concept": "rb-see-think-act",
+   "course": "robotics",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-see-think-act-390-s3",
+   "concept": "rb-see-think-act",
+   "course": "robotics",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-sensors-390-s1",
+   "concept": "rb-sensors",
+   "course": "robotics",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-sensors-390-s2",
+   "concept": "rb-sensors",
+   "course": "robotics",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-sensors-390-s3",
+   "concept": "rb-sensors",
+   "course": "robotics",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 185,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -48.9,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-slam-390-s1",
+   "concept": "rb-slam",
+   "course": "robotics",
+   "pinned": true,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-slam-390-s2",
+   "concept": "rb-slam",
+   "course": "robotics",
+   "pinned": true,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-slam-390-s3",
+   "concept": "rb-slam",
+   "course": "robotics",
+   "pinned": true,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    },
+    "en": {
+     "svgTop": 229,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -4.9,
+     "hdr": {
+      "display": "flex",
+      "h": 44
+     },
+     "h3": {
+      "h": 24,
+      "lines": 1
+     }
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-vision-390-s1",
+   "concept": "rb-vision",
+   "course": "robotics",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-vision-390-s2",
+   "concept": "rb-vision",
+   "course": "robotics",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-rb-vision-390-s3",
+   "concept": "rb-vision",
+   "course": "robotics",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-conditions-390-s1",
+   "concept": "py-conditions",
+   "course": "python",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-conditions-390-s2",
+   "concept": "py-conditions",
+   "course": "python",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-conditions-390-s3",
+   "concept": "py-conditions",
+   "course": "python",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-dicts-390-s1",
+   "concept": "py-dicts",
+   "course": "python",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-dicts-390-s2",
+   "concept": "py-dicts",
+   "course": "python",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-dicts-390-s3",
+   "concept": "py-dicts",
+   "course": "python",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-exceptions-390-s1",
+   "concept": "py-exceptions",
+   "course": "python",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-exceptions-390-s2",
+   "concept": "py-exceptions",
+   "course": "python",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-exceptions-390-s3",
+   "concept": "py-exceptions",
+   "course": "python",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-files-390-s1",
+   "concept": "py-files",
+   "course": "python",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-files-390-s2",
+   "concept": "py-files",
+   "course": "python",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-files-390-s3",
+   "concept": "py-files",
+   "course": "python",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-functions-390-s1",
+   "concept": "py-functions",
+   "course": "python",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-functions-390-s2",
+   "concept": "py-functions",
+   "course": "python",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-functions-390-s3",
+   "concept": "py-functions",
+   "course": "python",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-libraries-390-s1",
+   "concept": "py-libraries",
+   "course": "python",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -39.5,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -39.5,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-libraries-390-s2",
+   "concept": "py-libraries",
+   "course": "python",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-libraries-390-s3",
+   "concept": "py-libraries",
+   "course": "python",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-lists-390-s1",
+   "concept": "py-lists",
+   "course": "python",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-lists-390-s2",
+   "concept": "py-lists",
+   "course": "python",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-lists-390-s3",
+   "concept": "py-lists",
+   "course": "python",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-loops-390-s1",
+   "concept": "py-loops",
+   "course": "python",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-loops-390-s2",
+   "concept": "py-loops",
+   "course": "python",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-loops-390-s3",
+   "concept": "py-loops",
+   "course": "python",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-modules-390-s1",
+   "concept": "py-modules",
+   "course": "python",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-modules-390-s2",
+   "concept": "py-modules",
+   "course": "python",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-modules-390-s3",
+   "concept": "py-modules",
+   "course": "python",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-oop-390-s1",
+   "concept": "py-oop",
+   "course": "python",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-oop-390-s2",
+   "concept": "py-oop",
+   "course": "python",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-oop-390-s3",
+   "concept": "py-oop",
+   "course": "python",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-operators-390-s1",
+   "concept": "py-operators",
+   "course": "python",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-operators-390-s2",
+   "concept": "py-operators",
+   "course": "python",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-operators-390-s3",
+   "concept": "py-operators",
+   "course": "python",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-sets-390-s1",
+   "concept": "py-sets",
+   "course": "python",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-sets-390-s2",
+   "concept": "py-sets",
+   "course": "python",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-sets-390-s3",
+   "concept": "py-sets",
+   "course": "python",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-tuples-390-s1",
+   "concept": "py-tuples",
+   "course": "python",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-tuples-390-s2",
+   "concept": "py-tuples",
+   "course": "python",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-tuples-390-s3",
+   "concept": "py-tuples",
+   "course": "python",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 353,
+     "svgOver": 352.8,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-types-390-s1",
+   "concept": "py-types",
+   "course": "python",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -39.5,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -39.5,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-types-390-s2",
+   "concept": "py-types",
+   "course": "python",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -39.5,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -39.5,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-types-390-s3",
+   "concept": "py-types",
+   "course": "python",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -39.5,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -39.5,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-variables-390-s1",
+   "concept": "py-variables",
+   "course": "python",
+   "pinned": false,
+   "step": 1,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -39.5,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -39.5,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-variables-390-s2",
+   "concept": "py-variables",
+   "course": "python",
+   "pinned": false,
+   "step": 2,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -39.5,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -39.5,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  },
+  {
+   "key": "langshift-py-variables-390-s3",
+   "concept": "py-variables",
+   "course": "python",
+   "pinned": false,
+   "step": 3,
+   "m": {
+    "ar": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -39.5,
+     "hdr": null,
+     "h3": null
+    },
+    "en": {
+     "svgTop": 184,
+     "frameTop": 184,
+     "clipPx": 0,
+     "svgOver": -39.5,
+     "hdr": null,
+     "h3": null
+    }
+   },
+   "err": null,
+   "D": 0
+  }
+ ]
+}

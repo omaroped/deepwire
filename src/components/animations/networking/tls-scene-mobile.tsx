@@ -38,11 +38,19 @@ export {
 export function MTlsStage({ labels: L, children }: { labels: TlsLabels; children: ReactNode }) {
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)]">
+      {/* one-line header (fl65-langshift-390, the 19:20 fleet-wide
+          assignment on w0b's 97e3b1f7 pattern): the DWG tag leaves the
+          header row (a drawing number, not teaching content — it stays
+          on the desktop composition and in the svg's aria-label; the
+          flex-row tag ~130 px forced the long EN title onto a 2nd line,
+          sinking the svg ~18 px vs AR) and the title's box is FIXED
+          h-6/leading-6 so the Arabic webfont's taller ascent/descent
+          (~3.6 px over the EN strut at one line) can't inflate the
+          layout. 16 px size untouched — layout, never text. */}
       <header className="flex items-baseline justify-between gap-3 px-3 pb-2 pt-3">
-        <h3 dir="auto" className="text-[16px] font-bold leading-snug text-[var(--ink)]">
+        <h3 dir="auto" className="h-6 text-[16px] font-bold leading-6 text-[var(--ink)]">
           {L.title}
         </h3>
-        <span className="shrink-0 font-mono text-[12px] text-[var(--ink-3)]">DWG NET-13 · TLS 1.3</span>
       </header>
       {children}
     </section>

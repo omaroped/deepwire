@@ -33,27 +33,21 @@ export {
   MStepGuest, MStepDiscover, MStepOffer, MStepRequest, MStepLease,
 } from "./dhcp-scene-mobile-steps";
 
-/** Phone chrome for the dhcp scene: 16 px title header (one line, both
- * languages - the DWG tag stays on the desktop composition), then the
- * active M-step (stage SVG over teaching panel). */
+/** Phone chrome for the dhcp scene: 16 px title header + DWG tag,
+ * then the active M-step (stage SVG over teaching panel). */
 export function MDhcpStage({ labels: L, children }: { labels: DhcpLabels; children: ReactNode }) {
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)]">
-      {/* one-line header (dhcp-band-fit, the FL65 NET-390 class): the
-          16 px title must render ONE line in BOTH languages at 390 - the
-          flex-row DWG tag (~122 px) forced the EN title to wrap onto a
-          second line, sinking the svg below the bounded frame (svgOver
-          15.1-37.1 across the five RED concepts - w0b's FL65 remeasure).
-          The tag is a drawing number, not teaching content - it stays on
-          the desktop composition (dhcp-scene.tsx Scene dwg=...); the phone header
-          is the title alone. Layout fix: the title's 16 px size is
-          untouched (never a text shrink). */}
+      {/* one-line header (fl65-langshift-390, the 19:20 fleet-wide
+          assignment on w0b's 97e3b1f7 pattern): the DWG tag leaves the
+          header row (a drawing number, not teaching content — it stays
+          on the desktop composition and in the svg's aria-label; the
+          flex-row tag ~130 px forced the long EN title onto a 2nd line,
+          sinking the svg ~18 px vs AR) and the title's box is FIXED
+          h-6/leading-6 so the Arabic webfont's taller ascent/descent
+          (~3.6 px over the EN strut at one line) can't inflate the
+          layout. 16 px size untouched — layout, never text. */}
       <header className="flex items-baseline justify-between gap-3 px-3 pb-2 pt-3">
-        {/* h-6 leading-6: the header height must be LANG-INDEPENDENT - the
-            Arabic webfont's ascent+descent metrics (~25.6 px) exceed the
-            leading-snug strut (22 px) and inflate the AR line box by 3.6 px
-            over the EN one; a fixed 24 px box paints the Arabic overhang into
-            the 8 px pb-2 padding instead of growing the layout. */}
         <h3 dir="auto" className="h-6 text-[16px] font-bold leading-6 text-[var(--ink)]">
           {L.title}
         </h3>

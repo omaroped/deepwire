@@ -1,0 +1,6 @@
+# fl65-langshift-390 green — 2026-11-05T21:03:08.844Z
+contract: the svg top is LANG-INDEPENDENT at 390 — |t_EN − t_AR| ≤ 1 px per concept × step (the w0b rb-slam-phone-fit contract fleet-wide; pattern 97e3b1f7: one-line header, fixed line boxes)
+pinned: the 13 networking barrels with a visible in-band header + rb-slam (regression guard); recorded-not-pinned: the rest (single-Scene class → w3e)
+slices: FL_VW=* FL_LOC=* FL_STEPS=* FL_IDS=*
+ROW COUNT: 70 parity rows, 0 red
+failures: 0

@@ -178,7 +178,12 @@ const CENSUS = {
     { cap: { ar: ["الميلاد عبر __init__"], en: ["birth through __init__"] }, line: `r1 = Robot("رفيق")`, vars: [["r1.name", `"رفيق"`], ["r1.battery", "100"]] },
     { cap: { ar: ["خصائص وأساليب"], en: ["attributes and methods"] }, line: "r1.move()", vars: [["r1.name", `"رفيق"`], ["r1.battery", "100"]] },
     { cap: { ar: ["الوراثة تمدّ الجسور"], en: ["inheritance bridges across"] }, line: "class Drone(Robot):", vars: [["Drone", "<class '__main__.Drone'>"]] },
-    { cap: { ar: ["super() ينادي الأب"], en: ["super() calls the parent"] }, line: "super().__init__(name)", vars: [["self.name", `"رفيق"`], ["self.battery", "100"], ["self.altitude", "0"]] },
+    /* ORDERS c58ed614 item 1 (Director 15:25): s5's settled bar STEPS to
+       line 3 — after super() returns the child continues, so the last
+       executed line is `self.altitude = 0`; the caption (the parent
+       call), the bar (the running line) and the shown altitude=0 now
+       agree on one settled frame. */
+    { cap: { ar: ["super() ينادي الأب"], en: ["super() calls the parent"] }, line: "self.altitude = 0", vars: [["self.name", `"رفيق"`], ["self.battery", "100"], ["self.altitude", "0"]] },
   ],
   "py-exceptions": [
     { cap: { ar: ["الخطأ يوقف كل شيء"], en: ["the error halts everything"] }, line: `n = int("")`, vars: null },

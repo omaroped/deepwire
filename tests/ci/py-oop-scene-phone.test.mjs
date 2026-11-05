@@ -31,6 +31,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PY = "src/components/animations/python";
 const sceneSrc = readFileSync(join(ROOT, PY, "py-oop-scene.tsx"), "utf8");
 const mobSrc = readFileSync(join(ROOT, PY, "py-oop-scene-mobile.tsx"), "utf8");
+const partsSrc = readFileSync(join(ROOT, PY, "py-oop-scene-mobile-parts.tsx"), "utf8");
 
 /* ============================================================
    A. the SSR-safe narrow branch
@@ -82,9 +83,31 @@ ok("the mobile file imports the typed labels (no inline catalog)",
 for (const [f, src] of [
   ["py-oop-scene.tsx", sceneSrc],
   ["py-oop-scene-mobile.tsx", mobSrc],
+  ["py-oop-scene-mobile-parts.tsx", partsSrc],
 ]) {
   const n = src.endsWith("\n") ? src.split("\n").length - 1 : src.split("\n").length;
   ok(`py-oop file ${f} ≤ 400 lines (${n})`, n <= 400);
+}
+
+/* ============================================================
+   F. s5's settled bar STEPS to line 3 (ORDERS c58ed614 item 1):
+      the panel carries `self.altitude = 0` as its THIRD row and the
+      highlight bar steps onto it for the settled state — the caption
+      (the super() call), the bar (the running line) and the shown
+      altitude=0 agree on one frame. Source-level on the parts file
+      (StepSuper's owner); the desktop twin is held by the py-code-line
+      census oracle — asserted here so the two laws cannot drift.
+   ============================================================ */
+{
+  const s5 = partsSrc.slice(partsSrc.indexOf("step 5: super()"));
+  ok("s5 panel adds line 3 self.altitude = 0 (the child continues)",
+    /\[\s*"self",\s*VIOLET\s*\],\s*\["\.altitude",\s*VIOLET\s*\]/.test(s5));
+  ok("the s5 bar steps to row 3 at the settled state (u >= 0.72)",
+    /active=\{u >= 0\.72 \? 2 : 1\}/.test(s5));
+  const censusSrc = readFileSync(join(ROOT, "tests", "ci", "py-code-line.test.mjs"), "utf8");
+  const oop = censusSrc.slice(censusSrc.indexOf('"py-oop"'), censusSrc.indexOf('"py-exceptions"'));
+  ok("the census oracle's py-oop s5 line is self.altitude = 0",
+    oop.includes('line: "self.altitude = 0"'));
 }
 
 process.exit(failures() === 0 ? 0 : 1);

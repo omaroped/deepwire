@@ -125,6 +125,6 @@ The visual + machine evidence behind the table now lives in the repo next to thi
 - `MD5SUMS.txt` — pins all 93 files; `md5sum -c MD5SUMS.txt` from this directory.
 - The 360 phase PNGs and 12 firewall verdict frames stay ephemeral (/tmp/loopcensus);
   the sheets above are the repo evidence, the JSONs carry the measured durs.
-- Machine cross-check of the committed JSONs: 45/45 `durDistinct` length 1 (one clock),
+- Machine cross-check of the committed JSONs: 45 of 45 `durDistinct` length 1 (one clock),
   cycles {9, 12, 24, 28, 32}, 9 rows below 20 s, 36 in band — the same rows as the
   table above (shot on tree bd72ef1c).

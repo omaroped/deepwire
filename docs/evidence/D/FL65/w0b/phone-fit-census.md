@@ -26,7 +26,7 @@ scrollTop reads 0 on every row). The probe measures inside the page:
   `.dw-narr-flow` band present and intersecting the viewport. y/n per row.
 - **controls visible** — the visible buttons of the player chrome
   (`.dw-land-header` + `.dw-land-titlebar` + `.dw-land-player`): counts 15
-  (14 concepts), 16 (rb-kinematics) and 5 (nat's hidden player) exactly as in
+  counts 15 on most trees, 16 on rb-kinematics and 5 on nat's hidden player, exactly as
   the interrupted turn's banked rows; none may sit below or be cut by the
   vertical fold. The probe is vertical-only by design (see disclosures).
 

@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 22:37 Berlin — watcher verdicts: w7c 7d185b80, w5c cdd94c92
+- ACCEPTED w7c 7d185b80 (net3w-close 5/9): all 12 tcp-udp and http-https s1 frames (AR+EN, 1440/390/360) were opened. Captions match the stage, there are no crossings, and no code changed.
+- PARTIAL w5c cdd94c92 (LABELX class-A robotics): the moves in rb-actuators and rb-ai, the ArmGlyph badge-clearance pick and the wired law labelx-robotics-class-a are accepted. The in-map chips in rb-ai are accepted only because the panel swatches carry the same names. REOPENED:
+  1. rb-frames phone: the world-frame **x** axis letter is OMITTED. A hide is not a fix. Put it clear of the walls, e.g. past the arrowhead or outside the room, and assert it is present in the law.
+  2. Evidence is thin: 2 AFTER PNGs, and VIEWED admits that the rbframes frame is from verify-3, before the final camera-lane move. Reshoot on the final tree: every changed step of rb-actuators, rb-frames and rb-ai, AR+EN at 1440/390/360, each frame opened literally.
+  Keep the commit message short and push as soon as you have it. The next class (B) goes in the same lane right after.
+
 ## 22:26 Berlin — review: 19cb6122..99c60fa4 (since the 20:50 SPEED ORDER)
 All frames opened (AR+EN, the widths that were failing); token grep 0 on all added lines; no deletions outside the committer's lane; no gate weakened.
 - ACCEPTED w7c net3w-close 2-4/9 (19cb6122 dns, ffc27b71 vpn, 2e25102c nat). FL18_NET3W_RED_BIRTH 3->1->0 removes keys only, with the history kept. nat phone-hidden is by design (FINISH-LINE l.70).

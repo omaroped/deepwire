@@ -569,8 +569,21 @@ const FL18_NET3W_RED_BIRTH = {  /* FROZEN from the birth census docs/evidence/FL
      font-hung skip per lang at the 30 s bound — the w5b cold-browser
      class; the KEY-BEARING en@360 s2 page measured clean on a
      single-page retry FL18_WIDTHS=360 FL18_STEP=2); ONLY the 2 matching
-     keys leave the map (removal-only). */
-  "vpn@360:ar:s4:label-crosses-line:بوابة VPN@110,363|line@161,279,0x141": 1
+     keys leave the map (removal-only).
+     1 → 0 (w7c, vpn — the LAST standing key vpn@360:ar:s4
+     «بوابة VPN»@110,363|line@161,279,0x141 DOES NOT REPRODUCE on the
+     tip: byte-stable at w5b's 1850Z verify on the Nov 3 tree, but
+     today's scoped runs CONCEPTS=vpn ar+en × 1440/390/360 on the
+     standalone build zjwKnyVply0-FbtcAspKi of the net3w-close tip = 0
+     finding rows and the s4 frames show the gateway label clear of the
+     boundary line at every width — the intervening vpn-labels data work
+     (w6d's a31d2e1, the AR label translations + bidi isolates in the
+     same file family) moved the rendered bbox; per FL119 NO red is
+     manufactured against a clean tree. THE MAP IS EMPTY: the
+     networking 3-width law is fully GREEN — bbox ∩ polyline = ∅ and
+     label ∩ label = ∅ on every scanned networking frame at
+     1440/390/360, ar+en. Takes: docs/evidence/FL18/w7c/net3w-close/vpn/;
+     frames read literally in VIEWED-w7c-net3w-close.md.) */
 };
 const FINDING_KINDS = new Set(["label-crosses-line", "label-crosses-label"]);
 const keyOf = (r) => `${r.id}@${r.vw}:${r.lang}:s${r.step}:${r.kind}:${r.sig}`;

@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 16:30 Berlin — review: wake-up (2026-11-05)
+
+No agent commits since 0524f1f7. w0b, w2c5, w3e, w5b and w5c are mid-turn. w0b's FL65 remeasure flags rb-slam s1/s3 @390 changing from a whole to a clipped stage as a regression candidate; w0b must name the commit that caused it in its report. w1i's 15:55 nudge was lost on a dropped stream and was resent at 16:30 (rebuild the clone from the persistent sandbox path, no credentials in chat). Brave is still disconnected, so w6d, w7c and w8b stay stopped.
+
 ## 16:20 Berlin — review: w2c5 FL121 (2026-11-05)
 
 - w2c5 81b19c1f osi-scene law closure: ACCEPTED. The pin is re-authored exactly at h = 112 (the accepted addendum geometry); the 9 dependent rows run again, red→green, and nothing was loosened. AR/EN 390 frames show the whole card with the check clear. The 360 tower/band cut belongs to w5b's FL65 class, as disclosed.

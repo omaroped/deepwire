@@ -72,3 +72,7 @@ ENTRY frames (30) — the disclosed one-shot wall-clock states, NOT defects:
 MD5SUMS refreshed (after 60 rows, crops 82 rows incl. rects.json/rects-390.json),
 md5sum -c clean both. The py-oop census shard: RED 20/20 (e541ae47) → GREEN 0/20
 (70b24cf3 + the re-stack fix), law-green.txt exit 0.
+
+## s5 line-3 re-shoot 2026-11-05 (post SPEED ORDER 71a58b98; all 12 frames opened literal)
+
+Entry: bar on row 2 `super().__init__(name)`, variables table still empty, cards dimmed — at rest: bar stepped onto row 3 `self.altitude = 0` and the fresh self.name "رفيق" / self.battery 100 / self.altitude 0 rows written, the caption «super() ينادي الأب / super() calls the parent» agreeing with both at 1440/390/360, AR and EN alike; census 0 red rows on the real build.

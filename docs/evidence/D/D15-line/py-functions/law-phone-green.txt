@@ -1,0 +1,10 @@
+== py-functions-scene-phone GREEN after the ribbon re-anchor (same tree, patch applied) ==
+✓ py-functions EN label gapEmpty carries no Arabic-Indic digits
+✓ py-functions EN label diesWithFrame carries no Arabic-Indic digits
+✓ py-functions EN label helpReads carries no Arabic-Indic digits
+✓ py-functions EN label docFace carries no Arabic-Indic digits
+✓ py-functions EN label flowArrow carries no Arabic-Indic digits
+✓ py-functions file py-functions-scene.tsx ≤ 400 lines (387)
+✓ py-functions file py-functions-scene-mobile.tsx ≤ 400 lines (52)
+✓ py-functions file py-functions-scene-mobile-parts.tsx ≤ 400 lines (398)
+exit=0

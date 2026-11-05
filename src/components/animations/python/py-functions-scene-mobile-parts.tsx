@@ -262,9 +262,10 @@ export function StepReturn({ labels: L, stepT }: { labels: PyFunctionsLabels; st
       {/* the result ribbon flies OUT to the dock (pure function of
           stepT) — the whole ribbon TRANSLATES (the desktop idiom), so
           the value rides INSIDE its box and the dock is never empty */}
-      <g transform={`translate(${pos[0]} ${pos[1]})`} opacity={clamp01(u / 0.05)}>
-        <rect x={-59} y={-18} width={118} height={36} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={2} className="dw-glow-green" />
-        <CodeTspanRow x={0} y={1} parts={<tspan fill={GREEN}><CodeTspan text={RESULT} /></tspan>} />
+      <g transform={`translate(${pos[0] - 59} ${pos[1] - 18})`} opacity={clamp01(u / 0.05)}>
+        {/* route point = ribbon CENTER; the box anchors top-left (+59/+18 half-extents) — authored coords stay inside 0..390 × 0..680 */}
+        <rect x={0} y={0} width={118} height={36} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={2} className="dw-glow-green" />
+        <CodeTspanRow x={59} y={19} parts={<tspan fill={GREEN}><CodeTspan text={RESULT} /></tspan>} />
       </g>
       <g opacity={clamp01((s - 0.36) / 0.06)}>
         <Lbl x={306} y={330} size={16} fill={GREEN}>{L.result}</Lbl>

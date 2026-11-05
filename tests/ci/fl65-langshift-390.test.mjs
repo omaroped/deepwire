@@ -78,6 +78,11 @@ const concepts = [];
 for (const [course, list] of Object.entries(COURSES)) {
   for (const id of list) if (!ids || ids.includes(id)) concepts.push({ id, course, pinned: PINNED.has(id) });
 }
+/* CI default = the PINNED contract matrix only (14 barrels x s1..s5 x
+   ar/en = 70 parity rows) — the recorded-not-pinned fleet diagnostic
+   rides FL_IDS= slices; the fail conditions are identical (only pinned
+   rows can fail), so no gate byte is weakened. */
+const ciConcepts = ids ? concepts : concepts.filter((c) => c.pinned);
 
 /* per-load measure: svg top + the header wrap evidence (h3 box vs one
    line) — the mechanism fingerprint w0b documented */
@@ -129,7 +134,7 @@ for (const vw of vws) {
     await ctx.addInitScript(SEED);
     pages[loc] = { ctx, page: await ctx.newPage() };
   }
-  for (const c of concepts) {
+  for (const c of ciConcepts) {
     for (const step of steps) {
       rows++;
       const key = `langshift-${c.id}-${vw}-s${step}`;

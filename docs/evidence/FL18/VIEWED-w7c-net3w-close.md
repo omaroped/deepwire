@@ -139,3 +139,19 @@ disclosed design gate, zero crossings possible on a page with no stage.
 VERDICT (tcp-udp): the census's 5 probe-error rows (ar@1440, the crashed pass) close
 measured-clean on the tip — @1440 take w7c/net3w-close/tcp-udp/ 0 rows ar+en; the
 @390/360 widths were already w5c-measured clean (zero rows in the census).
+
+## http-https — 6 frames (s1 × AR+EN × 1440/390/360) + the @1440 take — the census's 5 probe-error rows close measured-clean
+
+- net3w-http-https-s1-ar-1440.png — the request scene: «GET /weather» card (Host /
+  User-Agent / Accept-Language lines) clear of the dashed browser→server links,
+  «المتصفح» under its glyph, «الخادم» under its glyph, «https://example.com» in its
+  address bar. NO crossings (the law measured 0 rows @1440 ar+en).
+- net3w-http-https-s1-en-1440.png — same EN: browser/server labels, the GET /weather
+  card, the address bar. NO crossings.
+- net3w-http-https-s1-ar-390.png / -360.png — the phone composition (server left,
+  browser right, the request card below), all labels clear. NO crossings.
+- net3w-http-https-s1-en-390.png / -360.png — same EN. NO crossings.
+
+VERDICT (http-https): the census's 5 probe-error rows (ar@1440) close measured-clean —
+@1440 take w7c/net3w-close/http-https/ 0 rows ar+en (the s3 «articles/7» class was
+retired upstream by w8b's 1344cc27 + ledger shrink f36779b8; nothing regressed).

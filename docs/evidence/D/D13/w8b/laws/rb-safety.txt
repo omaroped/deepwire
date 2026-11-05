@@ -1,0 +1,89 @@
+✓ arm rings: warning (0.9 m) > stop (0.5 m) > 0
+✓ rover rings: warning (0.6 m) > stop (0.3 m) > 0
+✓ the module's home positions sit where the yard draws them
+✓ the walk starts outside BOTH rover rings
+✓ the walk ends INSIDE the stop ring (the §5 demo)
+✓ separation strictly decreases across the whole walk
+✓ separation holds at 0.18 m after the walk (t 0.8..1)
+✓ walkX(0) is the authored start
+✓ the person never enters the arm's warning ring (min 2.18 m > 0.9 m)
+✓ speed outside the warning ring is full speed
+✓ speed inside the warning ring is the collaborative SLOW_MPS
+✓ speed at/inside the stop ring is 0
+✓ the law discriminates (positive control just outside each ring)
+✓ separation(WARN_CROSS_T) == ROVER_WARN_M (crossing 0.1538)
+✓ separation(STOP_CROSS_T) == ROVER_STOP_M (crossing 0.6154)
+✓ both crossings sit inside the walk pace (the rings are actually crossed)
+✓ speedAtT == the independent recompute at 501 grid points (pure in stepT)
+✓ the rover's speed is monotone non-increasing along the walk
+✓ stateIndex before the warning crossing
+✓ stateIndex between the crossings
+✓ stateIndex after the stop crossing
+✓ the decel choreography ends at q1 = 0 rad (full stop)
+✓ the decel choreography ends at q2 = 0 rad (full stop)
+✓ the stop holds (flat keys to t=1)
+✓ the swing starts from its authored first key (at the q2 hydration resolution)
+✓ the scene imports the pure zones module (one truth)
+✓ the phone composition imports the pure zones module (one truth)
+✓ the scene hand-types NO ring digits (the legend composes from fmtLen + the module)
+✓ the scene keeps NO inline speed thresholds (the crossings own the law)
+✓ the phone legend composes from fmtLen + the module too
+✓ NO translate group around the yard arm in the scene (the view carries the placement)
+✓ NO translate group around the yard arm on the phone either
+✓ the phone speed-bar tick sits at 146·SLOW_MPS (from the module)
+✓ the scene's yard arm rides ARM_AT (the desktop twin of the phone's M_ARM_AT)
+✓ the desktop s2 arc radius comes from the module (no hand-drawn 150 px)
+✓ the phone s2 arc radius comes from the module too
+✓ the s2 person's stop x is module-derived on both compositions (never a literal)
+✓ the phone person stops exactly ON the module warning ring
+✓ the phone ring radius is a positive pixel radius derived from the 0.9 m law
+✓ the mobile composition renders the 390×680 Scene
+✓ the phone robot is the rb-kit ArmGlyph/MobileRobotGlyph (one kit)
+✓ every authored Lbl size ≥ 16 u (min 16)
+✓ every authored chip fontSize ≥ 16 u (min 16)
+✓ all 27 literal x coordinates inside 0..390
+✓ all 27 literal y coordinates inside 0..680
+✓ the desktop scene owns the SSR-safe narrow branch (useNarrowViewport 640)
+✓ arDigits('1', 'en') stays Latin
+✓ arDigits('2', 'ar') is Arabic-Indic
+✓ arDigits('1') defaults to ar (every existing caller stays truthful)
+✓ the kit arm's joint-number badge forwards its lang to the formatter
+✓ rb-safety EN label lang carries no Arabic-Indic digits
+✓ rb-safety EN label warnWord carries no Arabic-Indic digits
+✓ rb-safety EN label stopWord carries no Arabic-Indic digits
+✓ rb-safety EN label title carries no Arabic-Indic digits
+✓ rb-safety EN label s1Hint carries no Arabic-Indic digits
+✓ rb-safety EN label s2Hint carries no Arabic-Indic digits
+✓ rb-safety EN label s3Hint carries no Arabic-Indic digits
+✓ rb-safety EN label s4Hint carries no Arabic-Indic digits
+✓ rb-safety EN label s5Hint carries no Arabic-Indic digits
+✓ rb-safety EN label dangerChip carries no Arabic-Indic digits
+✓ rb-safety EN label armCap carries no Arabic-Indic digits
+✓ rb-safety EN label workerCap carries no Arabic-Indic digits
+✓ rb-safety EN label cagedNote carries no Arabic-Indic digits
+✓ rb-safety EN label cobotChip carries no Arabic-Indic digits
+✓ rb-safety EN label cobotNote carries no Arabic-Indic digits
+✓ rb-safety EN label certTitle carries no Arabic-Indic digits
+✓ rb-safety EN label editionLine carries no Arabic-Indic digits
+✓ rb-safety EN label stampCap carries no Arabic-Indic digits
+✓ rb-safety EN label certChip carries no Arabic-Indic digits
+✓ rb-safety EN label standardsNote carries no Arabic-Indic digits
+✓ rb-safety EN label speedLabel carries no Arabic-Indic digits
+✓ rb-safety EN label spdFast carries no Arabic-Indic digits
+✓ rb-safety EN label spdSlow carries no Arabic-Indic digits
+✓ rb-safety EN label spdStop carries no Arabic-Indic digits
+✓ rb-safety EN label sepLabel carries no Arabic-Indic digits
+✓ rb-safety EN label sssNote carries no Arabic-Indic digits
+✓ rb-safety EN label qJobs carries no Arabic-Indic digits
+✓ rb-safety EN label qAccount carries no Arabic-Indic digits
+✓ rb-safety EN label qPrivacy carries no Arabic-Indic digits
+✓ rb-safety EN label verdict carries no Arabic-Indic digits
+✓ rb-safety EN loop text ariaTitle carries no Arabic-Indic digits
+✓ rb-safety EN loop text capCaged carries no Arabic-Indic digits
+✓ rb-safety EN loop text capCobot carries no Arabic-Indic digits
+✓ rb-safety EN loop text verdict carries no Arabic-Indic digits
+✓ rb-safety file rb-safety-zones.ts ≤ 400 lines (112)
+✓ rb-safety file rb-safety-kit.tsx ≤ 400 lines (75)
+✓ rb-safety file rb-safety-scene.tsx ≤ 400 lines (373)
+✓ rb-safety file rb-safety-scene-mobile.tsx ≤ 400 lines (302)
+✓ rb-safety file rb-safety-scene-labels.ts ≤ 400 lines (112)

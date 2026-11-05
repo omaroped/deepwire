@@ -1,0 +1,103 @@
+✓ PIX is the audited 10×7 grid
+✓ the reference run covers every cell
+✓ sobelEdges() == the test's own Sobel, cell for cell
+✓ the edges sit on the 0..6 display scale and are not all dark
+✓ the strongest edges sit on the mug contour (col 2..7 × row 1..5 — the silhouette)
+✓ detectBox() == the bbox of the reference edges ≥ TH (interior, kit geometry)
+✓ the detection box is the mug's draw rect (186×186 px at 396,188)
+✓ at TH 1 the edge set grows past the mug (the threshold does the work)
+✓ the audited two-derivation agreement: the edge bbox == the PIX≥3 cluster bbox
+✓ the scene's edge step draws the kit's sobelEdges (never a hand matrix)
+✓ the scene's detect step draws the kit's detectBox
+✓ the module owns the detector's confidence (0.94, audited)
+✓ the confidence is a sane probability
+✓ the phone prints the module's confidence (never a placeholder ?)
+✓ the ghost label is gone from the lane files (ORDERS 12:24: no stray ?)
+✓ rb-vision ar label title is not a placeholder ?
+✓ rb-vision ar label s1Hint is not a placeholder ?
+✓ rb-vision ar label s2Hint is not a placeholder ?
+✓ rb-vision ar label s3Hint is not a placeholder ?
+✓ rb-vision ar label s4Hint is not a placeholder ?
+✓ rb-vision ar label s5Hint is not a placeholder ?
+✓ rb-vision ar label stateObject is not a placeholder ?
+✓ rb-vision ar label rawNumbers is not a placeholder ?
+✓ rb-vision ar label pixelNote is not a placeholder ?
+✓ rb-vision ar label edgeChip is not a placeholder ?
+✓ rb-vision ar label gradDark is not a placeholder ?
+✓ rb-vision ar label gradLight is not a placeholder ?
+✓ rb-vision ar label edgeNote is not a placeholder ?
+✓ rb-vision ar label frameLive is not a placeholder ?
+✓ rb-vision ar label frameLearned is not a placeholder ?
+✓ rb-vision ar label matchNote is not a placeholder ?
+✓ rb-vision ar label detectChip is not a placeholder ?
+✓ rb-vision ar label confLabel is not a placeholder ?
+✓ rb-vision ar label keepSearching is not a placeholder ?
+✓ rb-vision ar label detectNote is not a placeholder ?
+✓ rb-vision ar label chainSee is not a placeholder ?
+✓ rb-vision ar label chainDecide is not a placeholder ?
+✓ rb-vision ar label chainAct is not a placeholder ?
+✓ rb-vision ar label grabVerdict is not a placeholder ?
+✓ rb-vision ar label decideNote is not a placeholder ?
+✓ rb-vision en label title is not a placeholder ?
+✓ rb-vision en label s1Hint is not a placeholder ?
+✓ rb-vision en label s2Hint is not a placeholder ?
+✓ rb-vision en label s3Hint is not a placeholder ?
+✓ rb-vision en label s4Hint is not a placeholder ?
+✓ rb-vision en label s5Hint is not a placeholder ?
+✓ rb-vision en label stateObject is not a placeholder ?
+✓ rb-vision en label rawNumbers is not a placeholder ?
+✓ rb-vision en label pixelNote is not a placeholder ?
+✓ rb-vision en label edgeChip is not a placeholder ?
+✓ rb-vision en label gradDark is not a placeholder ?
+✓ rb-vision en label gradLight is not a placeholder ?
+✓ rb-vision en label edgeNote is not a placeholder ?
+✓ rb-vision en label frameLive is not a placeholder ?
+✓ rb-vision en label frameLearned is not a placeholder ?
+✓ rb-vision en label matchNote is not a placeholder ?
+✓ rb-vision en label detectChip is not a placeholder ?
+✓ rb-vision en label confLabel is not a placeholder ?
+✓ rb-vision en label keepSearching is not a placeholder ?
+✓ rb-vision en label detectNote is not a placeholder ?
+✓ rb-vision en label chainSee is not a placeholder ?
+✓ rb-vision en label chainDecide is not a placeholder ?
+✓ rb-vision en label chainAct is not a placeholder ?
+✓ rb-vision en label grabVerdict is not a placeholder ?
+✓ rb-vision en label decideNote is not a placeholder ?
+✓ no lane file re-authors the edge values (no second 10×7 table)
+✓ the scene owns the SSR-safe narrow branch (useNarrowViewport 640)
+✓ rb-vision EN label title carries no Arabic-Indic digits
+✓ rb-vision EN label s1Hint carries no Arabic-Indic digits
+✓ rb-vision EN label s2Hint carries no Arabic-Indic digits
+✓ rb-vision EN label s3Hint carries no Arabic-Indic digits
+✓ rb-vision EN label s4Hint carries no Arabic-Indic digits
+✓ rb-vision EN label s5Hint carries no Arabic-Indic digits
+✓ rb-vision EN label stateObject carries no Arabic-Indic digits
+✓ rb-vision EN label rawNumbers carries no Arabic-Indic digits
+✓ rb-vision EN label pixelNote carries no Arabic-Indic digits
+✓ rb-vision EN label edgeChip carries no Arabic-Indic digits
+✓ rb-vision EN label gradDark carries no Arabic-Indic digits
+✓ rb-vision EN label gradLight carries no Arabic-Indic digits
+✓ rb-vision EN label edgeNote carries no Arabic-Indic digits
+✓ rb-vision EN label frameLive carries no Arabic-Indic digits
+✓ rb-vision EN label frameLearned carries no Arabic-Indic digits
+✓ rb-vision EN label matchNote carries no Arabic-Indic digits
+✓ rb-vision EN label detectChip carries no Arabic-Indic digits
+✓ rb-vision EN label confLabel carries no Arabic-Indic digits
+✓ rb-vision EN label keepSearching carries no Arabic-Indic digits
+✓ rb-vision EN label detectNote carries no Arabic-Indic digits
+✓ rb-vision EN label chainSee carries no Arabic-Indic digits
+✓ rb-vision EN label chainDecide carries no Arabic-Indic digits
+✓ rb-vision EN label chainAct carries no Arabic-Indic digits
+✓ rb-vision EN label grabVerdict carries no Arabic-Indic digits
+✓ rb-vision EN label decideNote carries no Arabic-Indic digits
+✓ the mobile composition renders the 390×680 Scene
+✓ the phone pitch fits the arena (10 cols × 32 px = 320 ≤ 390) and is the phone twin of the desktop pitch
+✓ the phone grid draws the kit's PIX data through its own geometry
+✓ every authored Lbl size ≥ 16 u (min 16)
+✓ every authored chip fontSize ≥ 16 u (min 16)
+✓ all 17 literal x coordinates inside 0..390
+✓ all 12 literal y coordinates inside 0..680
+✓ rb-vision file rb-vision-kit.tsx ≤ 400 lines (188)
+✓ rb-vision file rb-vision-scene.tsx ≤ 400 lines (383)
+✓ rb-vision file rb-vision-scene-mobile.tsx ≤ 400 lines (277)
+✓ rb-vision file rb-vision-scene-labels.ts ≤ 400 lines (96)

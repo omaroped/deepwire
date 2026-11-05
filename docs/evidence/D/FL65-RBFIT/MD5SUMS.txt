@@ -1,0 +1,2 @@
+485041bec0d224f01d98cb35171fa45d  law-red-both.txt
+4b8e8c3a7f3069b7d5266b55a0ccec72  census-red.json

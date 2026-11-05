@@ -1,0 +1,8 @@
+3e86a992cb4a363889aa2f1187c0caf8  py-dicts/py-dicts-w360-s1-ar-AFTER.png
+4dfa55c345a2b58f1ce6df6ef7bdbd55  py-dicts/py-dicts-w360-s3-ar-AFTER.png
+d551b2bae30da636cda06eb0fbe683ba  py-dicts/py-dicts-w360-s1-en-AFTER.png
+2a915523952adea2285a6c6aae15284e  py-dicts/py-dicts-w360-s3-en-AFTER.png
+19ce8727b6fe17c35500dfecc3571705  py-dicts/py-dicts-w390-s1-ar-AFTER.png
+c84e98ad09764866f37f8859907d18ad  py-dicts/py-dicts-w390-s3-ar-AFTER.png
+079895b4e9b8bfedbb8f08e4939fae65  py-dicts/py-dicts-w390-s1-en-AFTER.png
+474ccd932eaa5c9ff4d977b1f0ad0af5  py-dicts/py-dicts-w390-s3-en-AFTER.png

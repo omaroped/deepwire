@@ -1,0 +1,6134 @@
+{
+ "scope": {
+  "langs": [
+   "ar",
+   "en"
+  ],
+  "vws": [
+   390
+  ],
+  "concepts": 45
+ },
+ "rows": [
+  {
+   "course": "networking",
+   "id": "nat",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "networking",
+   "id": "nat",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "networking",
+   "id": "nat",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "networking",
+   "id": "nat",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "networking",
+   "id": "nat",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الروبوت» (72,326) crossed by a line sw=5.0 near (71,346)",
+   "sig": "الروبوت@72,326|line@39,346,211x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«١» (187,258) crossed by a line sw=1.0 near (188,268)",
+   "sig": "١@187,258|line@71,264,130x33"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«٠» (308,327) ∩ «نقرة» (301,343) by 4×5 px",
+   "sig": "٠@308,327|نقرة@301,343"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«٠» (308,327) ∩ «نقرة» (301,343) by 4×5 px",
+   "sig": "٠@308,327|نقرة@301,343"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«IMU» (297,233) crossed by a line sw=4.0 near (310,252)",
+   "sig": "IMU@297,233|line@310,250,0x23"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "التحكم المغلق و PID@127,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الهدف المطلوب» (80,296) crossed by a path sw=2.0 near (163,301)",
+   "sig": "الهدف المطلوب@80,296|path@163,285,65x16"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«التحكم المغلق و PID» (127,198) ∩ «الحلقة المغلقة بأربع محطات» (122,215) by 137×4 px",
+   "sig": "التحكم المغلق و PID@127,198|الحلقة المغلقة بأربع محطات@122,215"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "التحكم المغلق و PID@127,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "التحكم المغلق و PID@127,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "التحكم المغلق و PID@127,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«التحكم المغلق و PID» (127,198) ∩ «محاكاة حقيقية للحلقة» (139,215) by 112×4 px",
+   "sig": "التحكم المغلق و PID@127,198|محاكاة حقيقية للحلقة@139,215"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«١٠» (191,468) ∩ «الزمن · ث» (170,484) by 8×2 px",
+   "sig": "١٠@191,468|الزمن · ث@170,484"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "التحكم المغلق و PID@127,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=5.0 near (84,348)",
+   "sig": "x@85,339|line@72,348,245x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.5 near (87,348)",
+   "sig": "x@85,339|line@87,346,0x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.5 near (91,348)",
+   "sig": "x@85,339|line@91,346,0x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=5.0 near (72,322)",
+   "sig": "y@69,323|line@72,219,0x130"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,324)",
+   "sig": "y@69,323|line@72,324,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,329)",
+   "sig": "y@69,323|line@72,329,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,333)",
+   "sig": "y@69,323|line@72,333,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,337)",
+   "sig": "y@69,323|line@72,337,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.6 near (85,348)",
+   "sig": "x@85,339|line@74,348,11x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.6 near (72,341)",
+   "sig": "y@69,323|line@72,336,0x11"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«x» (85,339) ∩ «العالم» (83,326) by 7×5 px",
+   "sig": "x@85,339|العالم@83,326"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=5.0 near (84,348)",
+   "sig": "x@85,339|line@72,348,245x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.5 near (87,348)",
+   "sig": "x@85,339|line@87,346,0x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.5 near (91,348)",
+   "sig": "x@85,339|line@91,346,0x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=5.0 near (72,322)",
+   "sig": "y@69,323|line@72,219,0x130"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,324)",
+   "sig": "y@69,323|line@72,324,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,329)",
+   "sig": "y@69,323|line@72,329,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,333)",
+   "sig": "y@69,323|line@72,333,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,337)",
+   "sig": "y@69,323|line@72,337,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.6 near (85,348)",
+   "sig": "x@85,339|line@74,348,11x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.6 near (72,341)",
+   "sig": "y@69,323|line@72,336,0x11"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«x» (85,339) ∩ «العالم» (83,326) by 7×5 px",
+   "sig": "x@85,339|العالم@83,326"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=5.0 near (84,348)",
+   "sig": "x@85,339|line@72,348,245x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.5 near (87,348)",
+   "sig": "x@85,339|line@87,346,0x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.5 near (91,348)",
+   "sig": "x@85,339|line@91,346,0x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=5.0 near (72,322)",
+   "sig": "y@69,323|line@72,219,0x130"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,324)",
+   "sig": "y@69,323|line@72,324,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,329)",
+   "sig": "y@69,323|line@72,329,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,333)",
+   "sig": "y@69,323|line@72,333,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,337)",
+   "sig": "y@69,323|line@72,337,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.6 near (85,348)",
+   "sig": "x@85,339|line@74,348,11x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.6 near (72,341)",
+   "sig": "y@69,323|line@72,336,0x11"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«x» (85,339) ∩ «العالم» (83,326) by 7×5 px",
+   "sig": "x@85,339|العالم@83,326"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«P» (275,237) ∩ «الكرة لم تتحرك سنتيمترًا» (199,222) by 9×3 px",
+   "sig": "P@275,237|الكرة لم تتحرك سنتيمترًا@199,222"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)",
+   "sig": "درجات الحرية والحركة الأمام…@101,193|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)",
+   "sig": "درجات الحرية والحركة الأمام…@101,193|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)",
+   "sig": "درجات الحرية والحركة الأمام…@101,193|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-label",
+   "detail": "«من الإطار الأساسي، بالمتر» (131,695) ∩ «زوايا واحدة، وجواب واحد لا …» (113,712) by 128×3 px",
+   "sig": "من الإطار الأساسي، بالمتر@131,695|زوايا واحدة، وجواب واحد لا …@113,712"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)",
+   "sig": "درجات الحرية والحركة الأمام…@101,193|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«x» (218,405) crossed by a path sw=1.4 near (218,414)",
+   "sig": "x@218,405|path@169,414,52x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (191,380) crossed by a line sw=1.6 near (195,397)",
+   "sig": "y@191,380|line@195,397,0x14"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)",
+   "sig": "درجات الحرية والحركة الأمام…@101,193|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«R = ٠.٩٩ م» (225,442) crossed by a line sw=1.6 near (226,443)",
+   "sig": "R = ٠.٩٩ م@225,442|line@226,435,6x8"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«R = ٠.٩٩ م» (225,442) crossed by a line sw=1.6 near (238,443)",
+   "sig": "R = ٠.٩٩ م@225,442|line@238,435,6x8"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "ar",
+   "step": 6,
+   "kind": "label-crosses-line",
+   "detail": "«درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)",
+   "sig": "درجات الحرية والحركة الأمام…@101,193|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "الحركة العكسية@147,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "الحركة العكسية@147,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«⁦cos γ = (l١²+l٢²−d²)/(٢·l١…» (56,346) ∩ «⁦γ = acos(٠.٦٠) = ٥٢.٨°⁩» (56,362) by 125×2 px",
+   "sig": "⁦cos γ = (l١²+l٢²−d²)/(٢·l١…@56,346|⁦γ = acos(٠.٦٠) = ٥٢.٨°⁩@56,362"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«⁦γ = acos(٠.٦٠) = ٥٢.٨°⁩» (56,362) ∩ «⁦θ٢ = −(١٨٠° − γ) = −١٢٧.٢°⁩» (56,378) by 125×2 px",
+   "sig": "⁦γ = acos(٠.٦٠) = ٥٢.٨°⁩@56,362|⁦θ٢ = −(١٨٠° − γ) = −١٢٧.٢°⁩@56,378"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "الحركة العكسية@147,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-label",
+   "detail": "«انقر على بطاقة لتقليب الحل …» (49,686) ∩ «الحلّال يختار بقاعدة: حدود …» (49,702) by 179×2 px",
+   "sig": "انقر على بطاقة لتقليب الحل …@49,686|الحلّال يختار بقاعدة: حدود …@49,702"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "الحركة العكسية@147,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«اسحبني» (323,390) crossed by a circle sw=2.6 near (322,391)",
+   "sig": "اسحبني@323,390|circle@66,285,259x259"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "الحركة العكسية@147,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«مسار حرف الباء» (30,344) crossed by a circle sw=1.8 near (48,361)",
+   "sig": "مسار حرف الباء@30,344|circle@45,265,149x149"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«تحديد الموقع» (150,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "تحديد الموقع@150,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«١» (127,353) crossed by a line sw=5.0 near (126,373)",
+   "sig": "١@127,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (258,353) crossed by a line sw=5.0 near (256,373)",
+   "sig": "٢@258,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=1.5 near (266,273)",
+   "sig": "٣@257,259|line@266,273,6x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=1.5 near (266,263)",
+   "sig": "٣@257,259|line@266,263,6x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=5.0 near (267,258)",
+   "sig": "٣@257,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«٤» (125,259) crossed by a line sw=5.0 near (134,258)",
+   "sig": "٤@125,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«١» (127,353) crossed by a line sw=1.4 near (130,357)",
+   "sig": "١@127,353|line@129,356,3x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«تحديد الموقع» (150,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "تحديد الموقع@150,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«١» (127,353) crossed by a line sw=5.0 near (126,373)",
+   "sig": "١@127,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (258,353) crossed by a line sw=5.0 near (256,373)",
+   "sig": "٢@258,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=1.5 near (266,273)",
+   "sig": "٣@257,259|line@266,273,6x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=1.5 near (266,263)",
+   "sig": "٣@257,259|line@266,263,6x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=5.0 near (267,258)",
+   "sig": "٣@257,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«٤» (125,259) crossed by a line sw=5.0 near (134,258)",
+   "sig": "٤@125,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«١» (127,353) crossed by a line sw=1.4 near (130,357)",
+   "sig": "١@127,353|line@129,356,3x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«تحديد الموقع» (150,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "تحديد الموقع@150,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«١» (127,353) crossed by a line sw=5.0 near (126,373)",
+   "sig": "١@127,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (258,353) crossed by a line sw=5.0 near (256,373)",
+   "sig": "٢@258,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=1.5 near (266,273)",
+   "sig": "٣@257,259|line@266,273,6x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=1.5 near (266,263)",
+   "sig": "٣@257,259|line@266,263,6x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=5.0 near (267,258)",
+   "sig": "٣@257,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٤» (125,259) crossed by a line sw=5.0 near (134,258)",
+   "sig": "٤@125,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=1.4 near (259,276)",
+   "sig": "٣@257,259|line@259,274,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«قياس المسافات إلى المعالم ي…» (85,222) crossed by a line sw=1.4 near (240,241)",
+   "sig": "قياس المسافات إلى المعالم ي…@85,222|line@240,239,0x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٤» (125,259) crossed by a line sw=1.4 near (128,272)",
+   "sig": "٤@125,259|line@124,272,3x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«قياس المسافات إلى المعالم ي…» (85,222) crossed by a line sw=1.4 near (133,233)",
+   "sig": "قياس المسافات إلى المعالم ي…@85,222|line@132,230,1x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«قياس المسافات إلى المعالم ي…» (85,222) crossed by a line sw=1.4 near (151,230)",
+   "sig": "قياس المسافات إلى المعالم ي…@85,222|line@150,227,1x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«١» (127,353) crossed by a line sw=1.4 near (131,360)",
+   "sig": "١@127,353|line@129,323,41x39"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (258,353) crossed by a line sw=1.4 near (259,361)",
+   "sig": "٢@258,353|line@169,323,92x39"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=1.4 near (259,270)",
+   "sig": "٣@257,259|line@169,268,92x55"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٤» (125,259) crossed by a line sw=1.4 near (132,272)",
+   "sig": "٤@125,259|line@129,268,41x55"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«تحديد الموقع» (150,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "تحديد الموقع@150,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«١» (127,353) crossed by a line sw=5.0 near (126,373)",
+   "sig": "١@127,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (258,353) crossed by a line sw=5.0 near (256,373)",
+   "sig": "٢@258,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=1.5 near (266,273)",
+   "sig": "٣@257,259|line@266,273,6x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=1.5 near (266,263)",
+   "sig": "٣@257,259|line@266,263,6x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=5.0 near (267,258)",
+   "sig": "٣@257,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«٤» (125,259) crossed by a line sw=5.0 near (134,258)",
+   "sig": "٤@125,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=1.0 near (259,276)",
+   "sig": "٣@257,259|line@259,274,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الثقيل يُنسخ، والخافت يزول» (125,222) crossed by a line sw=1.0 near (240,239)",
+   "sig": "الثقيل يُنسخ، والخافت يزول@125,222|line@240,239,0x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«٤» (125,259) crossed by a line sw=1.0 near (128,272)",
+   "sig": "٤@125,259|line@124,272,3x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الثقيل يُنسخ، والخافت يزول» (125,222) crossed by a line sw=1.0 near (133,233)",
+   "sig": "الثقيل يُنسخ، والخافت يزول@125,222|line@132,230,1x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الثقيل يُنسخ، والخافت يزول» (125,222) crossed by a line sw=1.0 near (151,230)",
+   "sig": "الثقيل يُنسخ، والخافت يزول@125,222|line@150,227,1x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«تحديد الموقع» (150,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "تحديد الموقع@150,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«١» (127,353) crossed by a line sw=5.0 near (126,373)",
+   "sig": "١@127,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (258,353) crossed by a line sw=5.0 near (256,373)",
+   "sig": "٢@258,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=1.5 near (266,273)",
+   "sig": "٣@257,259|line@266,273,6x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=1.5 near (266,263)",
+   "sig": "٣@257,259|line@266,263,6x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (257,259) crossed by a line sw=5.0 near (267,258)",
+   "sig": "٣@257,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«٤» (125,259) crossed by a line sw=5.0 near (134,258)",
+   "sig": "٤@125,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«A» (91,337) crossed by a circle sw=3.0 near (100,351)",
+   "sig": "A@91,337|circle@87,334,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,211) crossed by a circle sw=3.0 near (299,225)",
+   "sig": "B@290,211|circle@285,208,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«A» (91,337) crossed by a line sw=6.0 near (96,343)",
+   "sig": "A@91,337|line@96,217,198x126"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,211) crossed by a line sw=6.0 near (288,221)",
+   "sig": "B@290,211|line@96,217,198x126"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«A» (91,337) crossed by a circle sw=3.0 near (99,352)",
+   "sig": "A@91,337|circle@87,334,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,211) crossed by a circle sw=3.0 near (299,225)",
+   "sig": "B@290,211|circle@285,208,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«A» (91,337) crossed by a circle sw=3.0 near (100,351)",
+   "sig": "A@91,337|circle@87,334,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,211) crossed by a circle sw=3.0 near (299,225)",
+   "sig": "B@290,211|circle@285,208,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«A» (91,337) crossed by a circle sw=3.0 near (100,352)",
+   "sig": "A@91,337|circle@87,334,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,211) crossed by a circle sw=3.0 near (298,225)",
+   "sig": "B@290,211|circle@285,208,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,211) crossed by a polyline sw=7.0 near (294,232)",
+   "sig": "B@290,211|polyline@96,217,198x126"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«A» (91,337) crossed by a line sw=1.4 near (96,343)",
+   "sig": "A@91,337|line@96,343,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«A» (91,337) crossed by a circle sw=3.0 near (100,352)",
+   "sig": "A@91,337|circle@87,334,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,211) crossed by a circle sw=3.0 near (298,225)",
+   "sig": "B@290,211|circle@285,208,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«A» (91,337) crossed by a polyline sw=7.0 near (96,343)",
+   "sig": "A@91,337|polyline@96,217,198x126"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,211) crossed by a polyline sw=7.0 near (294,232)",
+   "sig": "B@290,211|polyline@96,217,198x126"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«هشّة: أي تغيّر يوقفها» (99,326) ∩ «خط الإنتاج» (75,314) by 26×6 px",
+   "sig": "هشّة: أي تغيّر يوقفها@99,326|خط الإنتاج@75,314"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«إضاءة» (70,263) crossed by a line sw=1.3 near (75,263)",
+   "sig": "إضاءة@70,263|line@75,263,0x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«احتكاك» (70,306) crossed by a line sw=1.3 near (85,306)",
+   "sig": "احتكاك@70,306|line@81,303,7x7"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«احتكاك» (70,306) crossed by a line sw=1.3 near (87,306)",
+   "sig": "احتكاك@70,306|line@84,303,7x7"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«احتكاك» (70,306) crossed by a line sw=1.3 near (90,306)",
+   "sig": "احتكاك@70,306|line@86,303,7x7"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«احتكاك» (70,306) crossed by a circle sw=1.3 near (102,306)",
+   "sig": "احتكاك@70,306|circle@99,304,3x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«إضاءة» (70,263) crossed by a path sw=1.1 near (82,263)",
+   "sig": "إضاءة@70,263|path@69,261,63x51"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«ظلال» (124,273) crossed by a path sw=1.1 near (132,274)",
+   "sig": "ظلال@124,273|path@69,261,63x51"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«المحاكاة» (88,244) crossed by a path sw=1.1 near (89,261)",
+   "sig": "المحاكاة@88,244|path@69,261,63x51"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«١» (270,310) crossed by a line sw=2.5 near (270,317)",
+   "sig": "١@270,310|line@237,317,86x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«١» (270,310) crossed by a path sw=1.4 near (271,317)",
+   "sig": "١@270,310|path@269,317,21x8"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (277,292) crossed by a line sw=11.1 near (285,304)",
+   "sig": "٢@277,292|line@280,300,7x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (277,292) crossed by a line sw=10.5 near (284,289)",
+   "sig": "٢@277,292|line@283,284,3x16"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«ظلال» (124,273) crossed by a path sw=1.8 near (150,277)",
+   "sig": "ظلال@124,273|path@150,256,91x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«١» (299,311) crossed by a path sw=1.4 near (299,319)",
+   "sig": "١@299,311|path@297,319,21x8"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«حركة» (297,326) crossed by a path sw=1.4 near (315,326)",
+   "sig": "حركة@297,326|path@297,319,21x8"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«حركة» (297,326) crossed by a line sw=2.0 near (297,327)",
+   "sig": "حركة@297,326|line@286,327,44x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«حركة» (297,326) crossed by a line sw=1.6 near (298,327)",
+   "sig": "حركة@297,326|line@295,327,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«حركة» (297,326) crossed by a line sw=1.6 near (303,327)",
+   "sig": "حركة@297,326|line@300,327,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«حركة» (297,326) crossed by a line sw=1.6 near (308,327)",
+   "sig": "حركة@297,326|line@305,327,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«حركة» (297,326) crossed by a line sw=1.6 near (313,327)",
+   "sig": "حركة@297,326|line@310,327,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«حركة» (297,326) crossed by a line sw=1.6 near (318,327)",
+   "sig": "حركة@297,326|line@315,327,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (310,288) crossed by a line sw=13.7 near (316,301)",
+   "sig": "٢@310,288|line@308,296,11x23"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (310,288) crossed by a line sw=12.4 near (318,291)",
+   "sig": "٢@310,288|line@315,274,4x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«نموذج واحد» (164,259) ∩ «VLA» (184,272) by 24×5 px",
+   "sig": "نموذج واحد@164,259|VLA@184,272"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (137,333) crossed by a circle sw=2.0 near (138,344)",
+   "sig": "٢@137,333|circle@86,334,59x59"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«والسؤال باقٍ» (163,238) ∩ «من المسؤول حين تخطئ الآلة؟» (115,256) by 64×4 px",
+   "sig": "والسؤال باقٍ@163,238|من المسؤول حين تخطئ الآلة؟@115,256"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«العمليات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "العمليات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«3.5» (191,434) ∩ «float» (188,434) by 23×18 px",
+   "sig": "3.5@191,434|float@188,434"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«العمليات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "العمليات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«العمليات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "العمليات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«العمليات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "العمليات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«العمليات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "العمليات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الشروط في بايثون» (142,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الشروط في بايثون@142,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الشروط في بايثون» (142,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الشروط في بايثون@142,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«score» (238,314) crossed by a path sw=2.0 near (238,331)",
+   "sig": "score@238,314|path@217,317,76x155"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«grade» (238,333) crossed by a path sw=2.0 near (242,334)",
+   "sig": "grade@238,333|path@217,317,76x155"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«grade» (243,491) ∩ «\"ممتاز\"» (236,506) by 35×3 px",
+   "sig": "grade@243,491|\"ممتاز\"@236,506"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«الشروط في بايثون» (142,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الشروط في بايثون@142,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الشروط في بايثون» (142,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الشروط في بايثون@142,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«1» (59,383) crossed by a line sw=1.2 near (63,398)",
+   "sig": "1@59,383|line@63,398,0x126"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«2» (87,383) crossed by a line sw=1.2 near (91,398)",
+   "sig": "2@87,383|line@91,398,0x126"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«if logged_in:» (63,383) crossed by a line sw=1.2 near (91,398)",
+   "sig": "if logged_in:@63,383|line@91,398,0x126"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«3» (115,383) crossed by a line sw=1.2 near (119,398)",
+   "sig": "3@115,383|line@119,398,0x126"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«if logged_in:» (63,383) crossed by a line sw=1.2 near (119,398)",
+   "sig": "if logged_in:@63,383|line@119,398,0x126"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«badge = \"لا شيء\"» (53,372) ∩ «1» (59,383) by 8×10 px",
+   "sig": "badge = \"لا شيء\"@53,372|1@59,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«badge = \"لا شيء\"» (53,372) ∩ «2» (87,383) by 8×10 px",
+   "sig": "badge = \"لا شيء\"@53,372|2@87,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«badge = \"لا شيء\"» (53,372) ∩ «3» (115,383) by 8×10 px",
+   "sig": "badge = \"لا شيء\"@53,372|3@115,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«badge = \"لا شيء\"» (53,372) ∩ «if logged_in:» (63,383) by 78×10 px",
+   "sig": "badge = \"لا شيء\"@53,372|if logged_in:@63,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«1» (59,383) ∩ «if logged_in:» (63,383) by 4×18 px",
+   "sig": "1@59,383|if logged_in:@63,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«2» (87,383) ∩ «if logged_in:» (63,383) by 8×18 px",
+   "sig": "2@87,383|if logged_in:@63,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«3» (115,383) ∩ «if logged_in:» (63,383) by 8×18 px",
+   "sig": "3@115,383|if logged_in:@63,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الشروط في بايثون» (142,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الشروط في بايثون@142,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«label» (179,491) ∩ «\"ناجح\"» (171,506) by 31×3 px",
+   "sig": "label@179,491|\"ناجح\"@171,506"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الحلقات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الحلقات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«تمر» (83,445) crossed by a line sw=2.0 near (85,454)",
+   "sig": "تمر@83,445|line@51,454,288x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«قهوة» (182,445) crossed by a line sw=2.0 near (182,454)",
+   "sig": "قهوة@182,445|line@51,454,288x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«هيل» (285,445) crossed by a line sw=2.0 near (287,454)",
+   "sig": "هيل@285,445|line@51,454,288x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الحلقات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الحلقات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«الحلقات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الحلقات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«مصباح الشرط» (60,473) crossed by a path sw=2.0 near (100,491)",
+   "sig": "مصباح الشرط@60,473|path@95,477,161x40"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الحلقات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الحلقات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«a» (69,448) crossed by a line sw=3.0 near (70,458)",
+   "sig": "a@69,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«b» (121,448) crossed by a line sw=3.0 near (122,458)",
+   "sig": "b@121,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«c» (174,448) crossed by a line sw=3.0 near (174,458)",
+   "sig": "c@174,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«d» (225,448) crossed by a line sw=3.0 near (226,458)",
+   "sig": "d@225,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«e» (278,448) crossed by a line sw=3.0 near (278,458)",
+   "sig": "e@278,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«d» (225,448) crossed by a circle sw=1.4 near (232,458)",
+   "sig": "d@225,448|circle@205,445,26x26"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الحلقات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الحلقات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«قهوة» (134,442) crossed by a path sw=2.4 near (158,442)",
+   "sig": "قهوة@134,442|path@158,435,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-functions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الدوال في بايثون@145,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-functions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الدوال في بايثون@145,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-functions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الدوال في بايثون@145,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-functions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الدوال في بايثون@145,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-functions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الدوال في بايثون@145,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«القوائم في بايثون» (143,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "القوائم في بايثون@143,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«القوائم في بايثون» (143,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "القوائم في بايثون@143,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«القوائم في بايثون» (143,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "القوائم في بايثون@143,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-label",
+   "detail": "«last» (53,396) ∩ «len 3» (41,411) by 19×3 px",
+   "sig": "last@53,396|len 3@41,411"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«القوائم في بايثون» (143,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "القوائم في بايثون@143,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«القوائم في بايثون» (143,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "القوائم في بايثون@143,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«القواميس في بايثون» (135,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "القواميس في بايثون@135,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«القواميس في بايثون» (135,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "القواميس في بايثون@135,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«\"الهاتف\"» (132,410) crossed by a path sw=2.0 near (140,410)",
+   "sig": "\"الهاتف\"@132,410|path@121,311,74x214"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«\"الرياض\"» (189,520) crossed by a path sw=2.0 near (189,521)",
+   "sig": "\"الرياض\"@189,520|path@121,311,74x214"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«القواميس في بايثون» (135,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "القواميس في بايثون@135,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«⁦\"—\"⁩» (314,349) crossed by a path sw=1.8 near (314,350)",
+   "sig": "⁦\"—\"⁩@314,349|path@295,311,21x177"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«القواميس في بايثون» (135,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "القواميس في بايثون@135,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«القواميس في بايثون» (135,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "القواميس في بايثون@135,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«المجموعات في بايثون» (128,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "المجموعات في بايثون@128,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«المجموعات في بايثون» (128,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "المجموعات في بايثون@128,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«المجموعات في بايثون» (128,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "المجموعات في بايثون@128,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«s1» (120,437) crossed by a circle sw=2.2 near (121,447)",
+   "sig": "s1@120,437|circle@100,435,112x112"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«s2» (269,437) crossed by a circle sw=2.2 near (269,439)",
+   "sig": "s2@269,437|circle@192,435,112x112"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«المجموعات في بايثون» (128,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "المجموعات في بايثون@128,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«s1» (120,437) crossed by a circle sw=2.2 near (121,447)",
+   "sig": "s1@120,437|circle@100,435,112x112"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«s2» (269,437) crossed by a circle sw=2.2 near (269,439)",
+   "sig": "s2@269,437|circle@192,435,112x112"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«المجموعات في بايثون» (128,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "المجموعات في بايثون@128,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الصفوف في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الصفوف في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الصفوف في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الصفوف في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«(10, 20, 30)» (265,349) crossed by a path sw=3.2 near (308,367)",
+   "sig": "(10, 20, 30)@265,349|path@308,367,9x66"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«الصفوف في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الصفوف في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الصفوف في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الصفوف في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الصفوف في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الصفوف في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الكائنات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الكائنات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الكائنات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الكائنات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«الكائنات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الكائنات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الكائنات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الكائنات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الكائنات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الكائنات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الوحدات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الوحدات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الوحدات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الوحدات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«floor()» (121,441) crossed by a path sw=2.0 near (123,441)",
+   "sig": "floor()@121,441|path@60,439,87x87"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«sin()» (127,464) crossed by a path sw=2.0 near (147,464)",
+   "sig": "sin()@127,464|path@60,439,87x87"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«رفّ مساحة الاسم» (96,512) crossed by a path sw=2.0 near (147,513)",
+   "sig": "رفّ مساحة الاسم@96,512|path@60,439,87x87"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«الوحدات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الوحدات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-label",
+   "detail": "«root» (255,372) ∩ «built-in sqrt» (259,372) by 23×18 px",
+   "sig": "root@255,372|built-in sqrt@259,372"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-label",
+   "detail": "«root» (255,372) ∩ «الاسم مباشرة» (252,372) by 27×17 px",
+   "sig": "root@255,372|الاسم مباشرة@252,372"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-label",
+   "detail": "«built-in sqrt» (259,372) ∩ «الاسم مباشرة» (252,372) by 63×17 px",
+   "sig": "built-in sqrt@259,372|الاسم مباشرة@252,372"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الوحدات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الوحدات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«__name__» (62,460) ∩ «\"__main__\"» (97,460) by 32×18 px",
+   "sig": "__name__@62,460|\"__main__\"@97,460"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الوحدات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الوحدات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«shop» (255,372) ∩ «package» (280,372) by 6×18 px",
+   "sig": "shop@255,372|package@280,372"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الملفات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الملفات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الملفات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«⁦read()⁩» (145,340) crossed by a path sw=2.0 near (148,343)",
+   "sig": "⁦read()⁩@145,340|path@117,339,155x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«السطر الأول» (57,362) crossed by a path sw=2.0 near (117,371)",
+   "sig": "السطر الأول@57,362|path@117,371,155x57"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«السطر الثاني» (57,385) crossed by a path sw=2.0 near (117,398)",
+   "sig": "السطر الثاني@57,385|path@117,398,129x104"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«⁦readline()⁩» (133,417) crossed by a path sw=2.0 near (137,418)",
+   "sig": "⁦readline()⁩@133,417|path@117,398,129x104"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الملفات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الملفات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«B1» (306,447) crossed by a path sw=2.4 near (328,468)",
+   "sig": "B1@306,447|path@328,468,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«A7» (328,472) crossed by a path sw=2.4 near (333,473)",
+   "sig": "A7@328,472|path@328,468,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«D8» (329,448) crossed by a path sw=2.4 near (335,469)",
+   "sig": "D8@329,448|path@328,468,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«D8» (306,472) crossed by a path sw=2.4 near (328,475)",
+   "sig": "D8@306,472|path@328,468,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«D8» (263,472) ∩ «نص مشوه» (267,491) by 17×3 px",
+   "sig": "D8@263,472|نص مشوه@267,491"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«A8» (285,473) ∩ «نص مشوه» (267,491) by 20×2 px",
+   "sig": "A8@285,473|نص مشوه@267,491"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«D8» (306,472) ∩ «نص مشوه» (267,491) by 17×3 px",
+   "sig": "D8@306,472|نص مشوه@267,491"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الاستثناءات في بايثون@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الاستثناءات في بايثون@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الاستثناءات في بايثون@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الاستثناءات في بايثون@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«n = int(input())» (149,392) ∩ «الشيفرة الخطرة» (156,405) by 78×4 px",
+   "sig": "n = int(input())@149,392|الشيفرة الخطرة@156,405"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الاستثناءات في بايثون@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«المكتبات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "المكتبات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«المكتبات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "المكتبات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«المكتبات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "المكتبات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«المكتبات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "المكتبات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "networking",
+   "id": "nat",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "networking",
+   "id": "nat",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "networking",
+   "id": "nat",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "networking",
+   "id": "nat",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "networking",
+   "id": "nat",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«the rover» (65,326) crossed by a line sw=5.0 near (64,346)",
+   "sig": "the rover@65,326|line@39,346,211x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«the rover» (65,326) crossed by a line sw=1.0 near (113,326)",
+   "sig": "the rover@65,326|line@71,297,70x49"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«1» (185,258) crossed by a line sw=1.0 near (186,268)",
+   "sig": "1@185,258|line@71,264,130x33"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«the encoder» (274,232) ∩ «wheel» (292,246) by 37×4 px",
+   "sig": "the encoder@274,232|wheel@292,246"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«0» (306,327) ∩ «ticks» (296,343) by 9×5 px",
+   "sig": "0@306,327|ticks@296,343"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«the encoder» (274,232) ∩ «wheel» (292,246) by 37×4 px",
+   "sig": "the encoder@274,232|wheel@292,246"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«0» (306,327) ∩ «ticks» (296,343) by 9×5 px",
+   "sig": "0@306,327|ticks@296,343"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«IMU» (297,233) crossed by a line sw=4.0 near (310,252)",
+   "sig": "IMU@297,233|line@310,250,0x23"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Closed-Loop Control & PID» (95,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Closed-Loop Control & PID@95,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«Closed-Loop Control & PID» (95,198) ∩ «four stations, one ring» (126,215) by 139×3 px",
+   "sig": "Closed-Loop Control & PID@95,198|four stations, one ring@126,215"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Closed-Loop Control & PID» (95,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Closed-Loop Control & PID@95,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Closed-Loop Control & PID» (95,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Closed-Loop Control & PID@95,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Closed-Loop Control & PID» (95,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Closed-Loop Control & PID@95,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«Closed-Loop Control & PID» (95,198) ∩ «a real simulation of the lo…» (108,215) by 175×3 px",
+   "sig": "Closed-Loop Control & PID@95,198|a real simulation of the lo…@108,215"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«10» (187,468) ∩ «time · s» (172,484) by 16×2 px",
+   "sig": "10@187,468|time · s@172,484"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Closed-Loop Control & PID» (95,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Closed-Loop Control & PID@95,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=5.0 near (84,348)",
+   "sig": "x@85,339|line@72,348,245x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.5 near (87,348)",
+   "sig": "x@85,339|line@87,346,0x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.5 near (91,348)",
+   "sig": "x@85,339|line@91,346,0x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=5.0 near (72,322)",
+   "sig": "y@69,323|line@72,219,0x130"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,324)",
+   "sig": "y@69,323|line@72,324,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,329)",
+   "sig": "y@69,323|line@72,329,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,333)",
+   "sig": "y@69,323|line@72,333,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,337)",
+   "sig": "y@69,323|line@72,337,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«camera» (154,308) crossed by a polyline sw=1.6 near (154,309)",
+   "sig": "camera@154,308|polyline@130,290,109x24"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.6 near (85,348)",
+   "sig": "x@85,339|line@74,348,11x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.6 near (72,341)",
+   "sig": "y@69,323|line@72,336,0x11"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«x» (85,339) ∩ «world» (81,326) by 7×5 px",
+   "sig": "x@85,339|world@81,326"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=5.0 near (84,348)",
+   "sig": "x@85,339|line@72,348,245x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.5 near (87,348)",
+   "sig": "x@85,339|line@87,346,0x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.5 near (91,348)",
+   "sig": "x@85,339|line@91,346,0x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=5.0 near (72,322)",
+   "sig": "y@69,323|line@72,219,0x130"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,324)",
+   "sig": "y@69,323|line@72,324,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,329)",
+   "sig": "y@69,323|line@72,329,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,333)",
+   "sig": "y@69,323|line@72,333,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,337)",
+   "sig": "y@69,323|line@72,337,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«camera» (154,308) crossed by a polyline sw=1.6 near (154,309)",
+   "sig": "camera@154,308|polyline@130,290,109x24"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.6 near (85,348)",
+   "sig": "x@85,339|line@74,348,11x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.6 near (72,341)",
+   "sig": "y@69,323|line@72,336,0x11"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«x» (85,339) ∩ «world» (81,326) by 7×5 px",
+   "sig": "x@85,339|world@81,326"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=5.0 near (84,348)",
+   "sig": "x@85,339|line@72,348,245x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.5 near (87,348)",
+   "sig": "x@85,339|line@87,346,0x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.5 near (91,348)",
+   "sig": "x@85,339|line@91,346,0x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=5.0 near (72,322)",
+   "sig": "y@69,323|line@72,219,0x130"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,324)",
+   "sig": "y@69,323|line@72,324,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,329)",
+   "sig": "y@69,323|line@72,329,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,333)",
+   "sig": "y@69,323|line@72,333,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.5 near (72,337)",
+   "sig": "y@69,323|line@72,337,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«x» (85,339) crossed by a line sw=1.6 near (85,348)",
+   "sig": "x@85,339|line@74,348,11x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (69,323) crossed by a line sw=1.6 near (72,341)",
+   "sig": "y@69,323|line@72,336,0x11"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«x» (85,339) ∩ «world» (81,326) by 7×5 px",
+   "sig": "x@85,339|world@81,326"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«P» (275,237) ∩ «the ball never moved» (190,222) by 9×3 px",
+   "sig": "P@275,237|the ball never moved@190,222"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)",
+   "sig": "DOF & Forward Kinematics@95,193|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)",
+   "sig": "DOF & Forward Kinematics@95,193|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)",
+   "sig": "DOF & Forward Kinematics@95,193|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)",
+   "sig": "DOF & Forward Kinematics@95,193|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«x» (218,405) crossed by a path sw=1.4 near (218,414)",
+   "sig": "x@218,405|path@169,414,52x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (191,380) crossed by a line sw=1.6 near (195,397)",
+   "sig": "y@191,380|line@195,397,0x14"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)",
+   "sig": "DOF & Forward Kinematics@95,193|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«R = 0.99 m» (220,442) crossed by a line sw=1.6 near (226,443)",
+   "sig": "R = 0.99 m@220,442|line@226,435,6x8"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«R = 0.99 m» (220,442) crossed by a line sw=1.6 near (238,443)",
+   "sig": "R = 0.99 m@220,442|line@238,435,6x8"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "en",
+   "step": 6,
+   "kind": "label-crosses-line",
+   "detail": "«DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)",
+   "sig": "DOF & Forward Kinematics@95,193|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "Inverse Kinematics@122,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "Inverse Kinematics@122,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«⁦cos γ = (l1²+l2²−d²)/(2·l1…» (56,346) ∩ «⁦γ = acos(0.60) = 52.8°⁩» (56,362) by 137×2 px",
+   "sig": "⁦cos γ = (l1²+l2²−d²)/(2·l1…@56,346|⁦γ = acos(0.60) = 52.8°⁩@56,362"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«⁦γ = acos(0.60) = 52.8°⁩» (56,362) ∩ «⁦θ2 = −(180° − γ) = −127.2°⁩» (56,378) by 137×2 px",
+   "sig": "⁦γ = acos(0.60) = 52.8°⁩@56,362|⁦θ2 = −(180° − γ) = −127.2°⁩@56,378"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "Inverse Kinematics@122,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "Inverse Kinematics@122,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«drag me» (317,390) crossed by a circle sw=2.6 near (322,391)",
+   "sig": "drag me@317,390|circle@66,285,259x259"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "Inverse Kinematics@122,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«⁦the ب path⁩» (36,344) crossed by a circle sw=1.8 near (48,361)",
+   "sig": "⁦the ب path⁩@36,344|circle@45,265,149x149"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Localization» (150,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "Localization@150,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«1» (125,353) crossed by a line sw=5.0 near (123,373)",
+   "sig": "1@125,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«2» (257,353) crossed by a line sw=5.0 near (256,373)",
+   "sig": "2@257,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«3» (257,259) crossed by a line sw=5.0 near (267,258)",
+   "sig": "3@257,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«4» (125,259) crossed by a line sw=5.0 near (134,258)",
+   "sig": "4@125,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«1» (125,353) crossed by a line sw=1.4 near (132,356)",
+   "sig": "1@125,353|line@129,356,3x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Localization» (150,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "Localization@150,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«1» (125,353) crossed by a line sw=5.0 near (123,373)",
+   "sig": "1@125,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«2» (257,353) crossed by a line sw=5.0 near (256,373)",
+   "sig": "2@257,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«3» (257,259) crossed by a line sw=5.0 near (267,258)",
+   "sig": "3@257,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«4» (125,259) crossed by a line sw=5.0 near (134,258)",
+   "sig": "4@125,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«1» (125,353) crossed by a line sw=1.4 near (132,356)",
+   "sig": "1@125,353|line@129,356,3x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Localization» (150,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "Localization@150,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«1» (125,353) crossed by a line sw=5.0 near (123,373)",
+   "sig": "1@125,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«2» (257,353) crossed by a line sw=5.0 near (256,373)",
+   "sig": "2@257,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«3» (257,259) crossed by a line sw=5.0 near (267,258)",
+   "sig": "3@257,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«4» (125,259) crossed by a line sw=5.0 near (134,258)",
+   "sig": "4@125,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«3» (257,259) crossed by a line sw=1.4 near (259,276)",
+   "sig": "3@257,259|line@259,274,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«4» (125,259) crossed by a line sw=1.4 near (128,272)",
+   "sig": "4@125,259|line@124,272,3x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«ranging the landmarks weigh…» (90,212) crossed by a line sw=1.4 near (151,230)",
+   "sig": "ranging the landmarks weigh…@90,212|line@150,227,1x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«1» (125,353) crossed by a line sw=1.4 near (126,358)",
+   "sig": "1@125,353|line@123,358,3x1"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«1» (125,353) crossed by a line sw=1.4 near (133,359)",
+   "sig": "1@125,353|line@129,323,41x39"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«2» (257,353) crossed by a line sw=1.4 near (259,361)",
+   "sig": "2@257,353|line@169,323,92x39"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«3» (257,259) crossed by a line sw=1.4 near (259,270)",
+   "sig": "3@257,259|line@169,268,92x55"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«4» (125,259) crossed by a line sw=1.4 near (132,272)",
+   "sig": "4@125,259|line@129,268,41x55"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Localization» (150,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "Localization@150,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«1» (125,353) crossed by a line sw=5.0 near (123,373)",
+   "sig": "1@125,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«2» (257,353) crossed by a line sw=5.0 near (256,373)",
+   "sig": "2@257,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«3» (257,259) crossed by a line sw=5.0 near (267,258)",
+   "sig": "3@257,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«4» (125,259) crossed by a line sw=5.0 near (134,258)",
+   "sig": "4@125,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«3» (257,259) crossed by a line sw=1.0 near (259,276)",
+   "sig": "3@257,259|line@259,274,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«the heavy are copied, the f…» (78,222) crossed by a line sw=1.0 near (240,239)",
+   "sig": "the heavy are copied, the f…@78,222|line@240,239,0x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«4» (125,259) crossed by a line sw=1.0 near (128,272)",
+   "sig": "4@125,259|line@124,272,3x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«the heavy are copied, the f…» (78,222) crossed by a line sw=1.0 near (133,233)",
+   "sig": "the heavy are copied, the f…@78,222|line@132,230,1x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«the heavy are copied, the f…» (78,222) crossed by a line sw=1.0 near (151,230)",
+   "sig": "the heavy are copied, the f…@78,222|line@150,227,1x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«1» (125,353) crossed by a line sw=1.0 near (126,358)",
+   "sig": "1@125,353|line@123,358,3x1"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Localization» (150,191) crossed by a line sw=1.5 near (195,192)",
+   "sig": "Localization@150,191|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«1» (125,353) crossed by a line sw=5.0 near (123,373)",
+   "sig": "1@125,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«2» (257,353) crossed by a line sw=5.0 near (256,373)",
+   "sig": "2@257,353|line@118,373,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«3» (257,259) crossed by a line sw=5.0 near (267,258)",
+   "sig": "3@257,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«4» (125,259) crossed by a line sw=5.0 near (134,258)",
+   "sig": "4@125,259|line@118,258,153x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«A» (91,337) crossed by a circle sw=3.0 near (100,351)",
+   "sig": "A@91,337|circle@87,334,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,211) crossed by a circle sw=3.0 near (299,225)",
+   "sig": "B@290,211|circle@285,208,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«A» (91,337) crossed by a line sw=6.0 near (96,343)",
+   "sig": "A@91,337|line@96,217,198x126"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,211) crossed by a line sw=6.0 near (288,221)",
+   "sig": "B@290,211|line@96,217,198x126"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«A» (91,337) crossed by a circle sw=3.0 near (99,352)",
+   "sig": "A@91,337|circle@87,334,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,211) crossed by a circle sw=3.0 near (299,225)",
+   "sig": "B@290,211|circle@285,208,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«A» (91,337) crossed by a circle sw=3.0 near (100,351)",
+   "sig": "A@91,337|circle@87,334,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,211) crossed by a circle sw=3.0 near (299,225)",
+   "sig": "B@290,211|circle@285,208,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«A» (91,337) crossed by a circle sw=3.0 near (100,352)",
+   "sig": "A@91,337|circle@87,334,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,211) crossed by a circle sw=3.0 near (298,225)",
+   "sig": "B@290,211|circle@285,208,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,211) crossed by a polyline sw=7.0 near (294,232)",
+   "sig": "B@290,211|polyline@96,217,198x126"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«A» (91,337) crossed by a line sw=1.4 near (96,343)",
+   "sig": "A@91,337|line@96,343,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«A» (91,337) crossed by a circle sw=3.0 near (100,352)",
+   "sig": "A@91,337|circle@87,334,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,211) crossed by a circle sw=3.0 near (298,225)",
+   "sig": "B@290,211|circle@285,208,18x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«A» (91,337) crossed by a polyline sw=7.0 near (96,343)",
+   "sig": "A@91,337|polyline@96,217,198x126"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,211) crossed by a polyline sw=7.0 near (294,232)",
+   "sig": "B@290,211|polyline@96,217,198x126"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "ROS 2 & Simulation@121,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "ROS 2 & Simulation@121,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "ROS 2 & Simulation@121,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "ROS 2 & Simulation@121,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "ROS 2 & Simulation@121,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«brittle: any change stops it» (71,326) ∩ «the line» (78,314) by 43×6 px",
+   "sig": "brittle: any change stops it@71,326|the line@78,314"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«brittle: any change stops it» (71,326) ∩ «the bin» (223,314) by 4×6 px",
+   "sig": "brittle: any change stops it@71,326|the bin@223,314"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«inside simulation» (142,239) crossed by a path sw=4.0 near (237,258)",
+   "sig": "inside simulation@142,239|path@102,250,186x51"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«light» (71,263) crossed by a line sw=1.3 near (75,263)",
+   "sig": "light@71,263|line@75,263,0x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«friction» (67,306) crossed by a line sw=1.3 near (85,306)",
+   "sig": "friction@67,306|line@81,303,7x7"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«friction» (67,306) crossed by a line sw=1.3 near (87,306)",
+   "sig": "friction@67,306|line@84,303,7x7"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«friction» (67,306) crossed by a line sw=1.3 near (90,306)",
+   "sig": "friction@67,306|line@86,303,7x7"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«friction» (67,306) crossed by a circle sw=1.3 near (102,306)",
+   "sig": "friction@67,306|circle@99,304,3x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«light» (71,263) crossed by a path sw=1.1 near (82,263)",
+   "sig": "light@71,263|path@69,261,63x51"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«shadow» (115,273) crossed by a path sw=1.1 near (120,274)",
+   "sig": "shadow@115,273|path@69,261,63x51"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«SIM» (98,244) crossed by a path sw=1.1 near (99,261)",
+   "sig": "SIM@98,244|path@69,261,63x51"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«1» (270,310) crossed by a line sw=2.5 near (270,317)",
+   "sig": "1@270,310|line@237,317,86x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«1» (270,310) crossed by a path sw=1.4 near (271,317)",
+   "sig": "1@270,310|path@269,317,21x8"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«2» (277,292) crossed by a line sw=11.1 near (285,304)",
+   "sig": "2@277,292|line@280,300,7x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«2» (277,292) crossed by a line sw=10.5 near (285,294)",
+   "sig": "2@277,292|line@283,284,3x16"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«shadow» (115,273) crossed by a path sw=1.8 near (150,277)",
+   "sig": "shadow@115,273|path@150,256,91x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«1» (298,311) crossed by a path sw=1.4 near (299,319)",
+   "sig": "1@298,311|path@297,319,21x8"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«motion» (288,326) crossed by a path sw=1.4 near (315,326)",
+   "sig": "motion@288,326|path@297,319,21x8"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«motion» (288,326) crossed by a line sw=2.0 near (288,327)",
+   "sig": "motion@288,326|line@286,327,44x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«motion» (288,326) crossed by a line sw=1.6 near (288,327)",
+   "sig": "motion@288,326|line@285,327,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«motion» (288,326) crossed by a line sw=1.6 near (293,327)",
+   "sig": "motion@288,326|line@290,327,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«motion» (288,326) crossed by a line sw=1.6 near (298,327)",
+   "sig": "motion@288,326|line@295,327,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«motion» (288,326) crossed by a line sw=1.6 near (303,327)",
+   "sig": "motion@288,326|line@300,327,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«motion» (288,326) crossed by a line sw=1.6 near (308,327)",
+   "sig": "motion@288,326|line@305,327,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«motion» (288,326) crossed by a line sw=1.6 near (313,327)",
+   "sig": "motion@288,326|line@310,327,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«motion» (288,326) crossed by a line sw=1.6 near (318,327)",
+   "sig": "motion@288,326|line@315,327,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«motion» (288,326) crossed by a line sw=1.6 near (322,327)",
+   "sig": "motion@288,326|line@320,327,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«motion» (288,326) crossed by a line sw=1.6 near (327,327)",
+   "sig": "motion@288,326|line@325,327,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«1» (298,311) crossed by a line sw=13.7 near (308,319)",
+   "sig": "1@298,311|line@308,296,11x23"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«2» (310,288) crossed by a line sw=13.7 near (316,301)",
+   "sig": "2@310,288|line@308,296,11x23"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«2» (310,288) crossed by a line sw=12.4 near (319,296)",
+   "sig": "2@310,288|line@315,274,4x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«one model» (164,259) ∩ «VLA» (184,272) by 24×5 px",
+   "sig": "one model@164,259|VLA@184,272"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Safety, Applications & Ethi…@85,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Safety, Applications & Ethi…@85,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Safety, Applications & Ethi…@85,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Safety, Applications & Ethi…@85,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«2» (136,333) crossed by a circle sw=2.0 near (136,342)",
+   "sig": "2@136,333|circle@86,334,59x59"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Safety, Applications & Ethi…@85,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Operators in Python» (119,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Operators in Python@119,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«3.5» (191,434) ∩ «float» (188,434) by 23×18 px",
+   "sig": "3.5@191,434|float@188,434"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Operators in Python» (119,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Operators in Python@119,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Operators in Python» (119,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Operators in Python@119,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Operators in Python» (119,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Operators in Python@119,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Operators in Python» (119,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Operators in Python@119,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Conditions in Python» (115,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Conditions in Python@115,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Conditions in Python» (115,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Conditions in Python@115,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«score» (238,314) crossed by a path sw=2.0 near (238,331)",
+   "sig": "score@238,314|path@217,317,76x155"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«grade» (238,333) crossed by a path sw=2.0 near (242,334)",
+   "sig": "grade@238,333|path@217,317,76x155"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«grade» (243,491) ∩ «\"ممتاز\"» (236,506) by 35×3 px",
+   "sig": "grade@243,491|\"ممتاز\"@236,506"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Conditions in Python» (115,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Conditions in Python@115,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Conditions in Python» (115,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Conditions in Python@115,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«1» (59,383) crossed by a line sw=1.2 near (63,398)",
+   "sig": "1@59,383|line@63,398,0x126"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«2» (87,383) crossed by a line sw=1.2 near (91,398)",
+   "sig": "2@87,383|line@91,398,0x126"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«if logged_in:» (63,383) crossed by a line sw=1.2 near (91,398)",
+   "sig": "if logged_in:@63,383|line@91,398,0x126"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«3» (115,383) crossed by a line sw=1.2 near (119,398)",
+   "sig": "3@115,383|line@119,398,0x126"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«if logged_in:» (63,383) crossed by a line sw=1.2 near (119,398)",
+   "sig": "if logged_in:@63,383|line@119,398,0x126"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«badge = \"لا شيء\"» (53,372) ∩ «1» (59,383) by 8×10 px",
+   "sig": "badge = \"لا شيء\"@53,372|1@59,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«badge = \"لا شيء\"» (53,372) ∩ «2» (87,383) by 8×10 px",
+   "sig": "badge = \"لا شيء\"@53,372|2@87,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«badge = \"لا شيء\"» (53,372) ∩ «3» (115,383) by 8×10 px",
+   "sig": "badge = \"لا شيء\"@53,372|3@115,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«badge = \"لا شيء\"» (53,372) ∩ «if logged_in:» (63,383) by 78×10 px",
+   "sig": "badge = \"لا شيء\"@53,372|if logged_in:@63,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«1» (59,383) ∩ «if logged_in:» (63,383) by 4×18 px",
+   "sig": "1@59,383|if logged_in:@63,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«2» (87,383) ∩ «if logged_in:» (63,383) by 8×18 px",
+   "sig": "2@87,383|if logged_in:@63,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«3» (115,383) ∩ «if logged_in:» (63,383) by 8×18 px",
+   "sig": "3@115,383|if logged_in:@63,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Conditions in Python» (115,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Conditions in Python@115,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«label» (179,491) ∩ «\"ناجح\"» (171,506) by 31×3 px",
+   "sig": "label@179,491|\"ناجح\"@171,506"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Loops in Python» (134,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Loops in Python@134,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«تمر» (83,445) crossed by a line sw=2.0 near (85,454)",
+   "sig": "تمر@83,445|line@51,454,288x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«قهوة» (182,445) crossed by a line sw=2.0 near (182,454)",
+   "sig": "قهوة@182,445|line@51,454,288x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«هيل» (285,445) crossed by a line sw=2.0 near (287,454)",
+   "sig": "هيل@285,445|line@51,454,288x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Loops in Python» (134,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Loops in Python@134,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Loops in Python» (134,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Loops in Python@134,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«the condition lamp» (36,473) crossed by a line sw=1.5 near (38,480)",
+   "sig": "the condition lamp@36,473|line@30,480,10x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«the condition lamp» (36,473) crossed by a path sw=2.0 near (100,491)",
+   "sig": "the condition lamp@36,473|path@95,477,161x40"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Loops in Python» (134,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Loops in Python@134,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«a» (69,448) crossed by a line sw=3.0 near (70,458)",
+   "sig": "a@69,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«b» (121,448) crossed by a line sw=3.0 near (122,458)",
+   "sig": "b@121,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«c» (174,448) crossed by a line sw=3.0 near (174,458)",
+   "sig": "c@174,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«d» (225,448) crossed by a line sw=3.0 near (226,458)",
+   "sig": "d@225,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«e» (278,448) crossed by a line sw=3.0 near (278,458)",
+   "sig": "e@278,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«d» (225,448) crossed by a circle sw=1.4 near (232,458)",
+   "sig": "d@225,448|circle@205,445,26x26"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Loops in Python» (134,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Loops in Python@134,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«قهوة» (134,442) crossed by a path sw=2.4 near (158,442)",
+   "sig": "قهوة@134,442|path@158,435,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-functions",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Functions in Python» (119,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Functions in Python@119,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-functions",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Functions in Python» (119,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Functions in Python@119,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-functions",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Functions in Python» (119,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Functions in Python@119,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-functions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Functions in Python» (119,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Functions in Python@119,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-functions",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Functions in Python» (119,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Functions in Python@119,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Lists in Python» (139,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Lists in Python@139,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Lists in Python» (139,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Lists in Python@139,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Lists in Python» (139,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Lists in Python@139,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-label",
+   "detail": "«last» (53,396) ∩ «len 3» (41,411) by 19×3 px",
+   "sig": "last@53,396|len 3@41,411"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Lists in Python» (139,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Lists in Python@139,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Lists in Python» (139,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Lists in Python@139,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Dictionaries in Python» (111,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Dictionaries in Python@111,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Dictionaries in Python» (111,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Dictionaries in Python@111,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«\"phone\"» (130,410) crossed by a path sw=2.0 near (140,410)",
+   "sig": "\"phone\"@130,410|path@121,311,74x214"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«\"الرياض\"» (189,520) crossed by a path sw=2.0 near (189,521)",
+   "sig": "\"الرياض\"@189,520|path@121,311,74x214"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Dictionaries in Python» (111,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Dictionaries in Python@111,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«⁦\"—\"⁩» (314,349) crossed by a path sw=1.8 near (314,350)",
+   "sig": "⁦\"—\"⁩@314,349|path@295,311,21x177"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Dictionaries in Python» (111,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Dictionaries in Python@111,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Dictionaries in Python» (111,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Dictionaries in Python@111,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Sets in Python» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Sets in Python@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Sets in Python» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Sets in Python@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Sets in Python» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Sets in Python@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«s1» (120,437) crossed by a circle sw=2.2 near (121,447)",
+   "sig": "s1@120,437|circle@100,435,112x112"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«s2» (269,437) crossed by a circle sw=2.2 near (269,439)",
+   "sig": "s2@269,437|circle@192,435,112x112"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Sets in Python» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Sets in Python@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«s1» (120,437) crossed by a circle sw=2.2 near (121,447)",
+   "sig": "s1@120,437|circle@100,435,112x112"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«s2» (269,437) crossed by a circle sw=2.2 near (269,439)",
+   "sig": "s2@269,437|circle@192,435,112x112"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Sets in Python» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Sets in Python@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Tuples in Python» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Tuples in Python@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Tuples in Python» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Tuples in Python@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«(10, 20, 30)» (265,349) crossed by a path sw=3.2 near (308,367)",
+   "sig": "(10, 20, 30)@265,349|path@308,367,9x66"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«variables» (53,318) crossed by a path sw=2.0 near (111,318)",
+   "sig": "variables@53,318|path@111,308,9x71"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Tuples in Python» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Tuples in Python@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Tuples in Python» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Tuples in Python@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Tuples in Python» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Tuples in Python@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Objects & Classes in Python» (89,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Objects & Classes in Python@89,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Objects & Classes in Python» (89,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Objects & Classes in Python@89,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Objects & Classes in Python» (89,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Objects & Classes in Python@89,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Objects & Classes in Python» (89,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Objects & Classes in Python@89,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Objects & Classes in Python» (89,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Objects & Classes in Python@89,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Modules in Python» (124,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Modules in Python@124,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Modules in Python» (124,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Modules in Python@124,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«floor()» (121,441) crossed by a path sw=2.0 near (123,441)",
+   "sig": "floor()@121,441|path@60,439,87x87"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«sin()» (127,464) crossed by a path sw=2.0 near (147,464)",
+   "sig": "sin()@127,464|path@60,439,87x87"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«the namespace shelf» (76,514) crossed by a path sw=2.0 near (147,515)",
+   "sig": "the namespace shelf@76,514|path@60,439,87x87"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Modules in Python» (124,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Modules in Python@124,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-label",
+   "detail": "«root» (255,372) ∩ «built-in sqrt» (259,372) by 23×18 px",
+   "sig": "root@255,372|built-in sqrt@259,372"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-label",
+   "detail": "«root» (255,372) ∩ «the name directly» (230,372) by 27×17 px",
+   "sig": "root@255,372|the name directly@230,372"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-label",
+   "detail": "«built-in sqrt» (259,372) ∩ «the name directly» (230,372) by 76×17 px",
+   "sig": "built-in sqrt@259,372|the name directly@230,372"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Modules in Python» (124,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Modules in Python@124,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«__name__» (62,460) ∩ «\"__main__\"» (97,460) by 32×18 px",
+   "sig": "__name__@62,460|\"__main__\"@97,460"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Modules in Python» (124,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Modules in Python@124,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«shop» (255,372) ∩ «package» (280,372) by 6×18 px",
+   "sig": "shop@255,372|package@280,372"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Files in Python» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Files in Python@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Files in Python» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Files in Python@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Files in Python» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Files in Python@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«read()» (145,340) crossed by a path sw=2.0 near (148,343)",
+   "sig": "read()@145,340|path@117,339,155x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«السطر الأول» (57,362) crossed by a path sw=2.0 near (117,371)",
+   "sig": "السطر الأول@57,362|path@117,371,155x57"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«السطر الثاني» (57,385) crossed by a path sw=2.0 near (117,398)",
+   "sig": "السطر الثاني@57,385|path@117,398,129x104"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«readline()» (133,417) crossed by a path sw=2.0 near (137,418)",
+   "sig": "readline()@133,417|path@117,398,129x104"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "probe-error",
+   "detail": "Error: waitForTimeout: Page crashed",
+   "sig": "err"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "probe-error",
+   "detail": "goto failed",
+   "sig": "err"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "probe-error",
+   "detail": "goto failed",
+   "sig": "err"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "probe-error",
+   "detail": "goto failed",
+   "sig": "err"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "probe-error",
+   "detail": "goto failed",
+   "sig": "err"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "probe-error",
+   "detail": "goto failed",
+   "sig": "err"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "probe-error",
+   "detail": "goto failed",
+   "sig": "err"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "probe-error",
+   "detail": "goto failed",
+   "sig": "err"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "probe-error",
+   "detail": "goto failed",
+   "sig": "err"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "probe-error",
+   "detail": "goto failed",
+   "sig": "err"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "probe-error",
+   "detail": "goto failed",
+   "sig": "err"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "probe-error",
+   "detail": "goto failed",
+   "sig": "err"
+  }
+ ]
+}

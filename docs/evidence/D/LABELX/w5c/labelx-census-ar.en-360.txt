@@ -1,0 +1,1197 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 45 concepts · langs=ar,en · viewports=360x740
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-05T15:34:15.370Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=36 (/home/user_skills/.deepwire/w5c/deepwire/docs/evidence/D/LABELX/w5c/shots-360)
+rows: 595 total · 563 geometry finding row(s) across 23 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED networking/nat@360:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/nat@360:ar:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/nat@360:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/nat@360:ar:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/nat@360:ar:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-sensors@360:ar:s1:label-crosses-line:١@173,252|line@67,257,118x30
+    «١» (173,252) crossed by a line sw=1.0 near (174,260)
+RED robotics/rb-sensors@360:ar:s1:label-crosses-label:٠@283,315|نقرة@277,329
+    «٠» (283,315) ∩ «نقرة» (277,329) by 4×4 px
+RED robotics/rb-sensors@360:ar:s2:label-crosses-label:٠@283,315|نقرة@277,329
+    «٠» (283,315) ∩ «نقرة» (277,329) by 4×4 px
+RED robotics/rb-sensors@360:ar:s3:label-crosses-line:IMU@274,229|line@285,244,0x21
+    «IMU» (274,229) crossed by a line sw=4.0 near (285,245)
+RED robotics/rb-pid@360:ar:s1:label-crosses-line:التحكم المغلق و PID@121,197|line@180,189,0x10
+    «التحكم المغلق و PID» (121,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid@360:ar:s1:label-crosses-line:الهدف المطلوب@74,286|path@151,276,59x14
+    «الهدف المطلوب» (74,286) crossed by a path sw=2.0 near (151,291)
+RED robotics/rb-pid@360:ar:s1:label-crosses-label:التحكم المغلق و PID@121,197|الحلقة المغلقة بأربع محطات@111,212
+    «التحكم المغلق و PID» (121,197) ∩ «الحلقة المغلقة بأربع محطات» (111,212) by 118×3 px
+RED robotics/rb-pid@360:ar:s2:label-crosses-line:التحكم المغلق و PID@121,197|line@180,189,0x10
+    «التحكم المغلق و PID» (121,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid@360:ar:s3:label-crosses-line:التحكم المغلق و PID@121,197|line@180,189,0x10
+    «التحكم المغلق و PID» (121,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid@360:ar:s4:label-crosses-line:التحكم المغلق و PID@121,197|line@180,189,0x10
+    «التحكم المغلق و PID» (121,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid@360:ar:s4:label-crosses-label:التحكم المغلق و PID@121,197|محاكاة حقيقية للحلقة@126,212
+    «التحكم المغلق و PID» (121,197) ∩ «محاكاة حقيقية للحلقة» (126,212) by 107×3 px
+RED robotics/rb-pid@360:ar:s5:label-crosses-line:التحكم المغلق و PID@121,197|line@180,189,0x10
+    «التحكم المغلق و PID» (121,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-frames@360:ar:s1:label-crosses-line:x@80,326|line@68,334,224x0
+    «x» (80,326) crossed by a line sw=5.0 near (79,334)
+RED robotics/rb-frames@360:ar:s1:label-crosses-line:x@80,326|line@82,331,0x2
+    «x» (80,326) crossed by a line sw=1.5 near (82,334)
+RED robotics/rb-frames@360:ar:s1:label-crosses-line:x@80,326|line@86,331,0x2
+    «x» (80,326) crossed by a line sw=1.5 near (86,334)
+RED robotics/rb-frames@360:ar:s1:label-crosses-line:y@65,312|line@68,216,0x118
+    «y» (65,312) crossed by a line sw=5.0 near (68,311)
+RED robotics/rb-frames@360:ar:s1:label-crosses-line:y@65,312|line@68,312,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,312)
+RED robotics/rb-frames@360:ar:s1:label-crosses-line:y@65,312|line@68,316,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,316)
+RED robotics/rb-frames@360:ar:s1:label-crosses-line:y@65,312|line@68,320,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,320)
+RED robotics/rb-frames@360:ar:s1:label-crosses-line:y@65,312|line@68,324,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,324)
+RED robotics/rb-frames@360:ar:s1:label-crosses-line:y@65,312|line@68,322,0x10
+    «y» (65,312) crossed by a line sw=1.6 near (68,326)
+RED robotics/rb-frames@360:ar:s1:label-crosses-label:x@80,326|العالم@78,314
+    «x» (80,326) ∩ «العالم» (78,314) by 6×4 px
+RED robotics/rb-frames@360:ar:s2:label-crosses-line:x@80,326|line@68,334,224x0
+    «x» (80,326) crossed by a line sw=5.0 near (79,334)
+RED robotics/rb-frames@360:ar:s2:label-crosses-line:x@80,326|line@82,331,0x2
+    «x» (80,326) crossed by a line sw=1.5 near (82,334)
+RED robotics/rb-frames@360:ar:s2:label-crosses-line:x@80,326|line@86,331,0x2
+    «x» (80,326) crossed by a line sw=1.5 near (86,334)
+RED robotics/rb-frames@360:ar:s2:label-crosses-line:y@65,312|line@68,216,0x118
+    «y» (65,312) crossed by a line sw=5.0 near (68,311)
+RED robotics/rb-frames@360:ar:s2:label-crosses-line:y@65,312|line@68,312,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,312)
+RED robotics/rb-frames@360:ar:s2:label-crosses-line:y@65,312|line@68,316,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,316)
+RED robotics/rb-frames@360:ar:s2:label-crosses-line:y@65,312|line@68,320,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,320)
+RED robotics/rb-frames@360:ar:s2:label-crosses-line:y@65,312|line@68,324,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,324)
+RED robotics/rb-frames@360:ar:s2:label-crosses-line:y@65,312|line@68,322,0x10
+    «y» (65,312) crossed by a line sw=1.6 near (68,326)
+RED robotics/rb-frames@360:ar:s2:label-crosses-label:x@80,326|العالم@78,314
+    «x» (80,326) ∩ «العالم» (78,314) by 6×4 px
+RED robotics/rb-frames@360:ar:s4:label-crosses-line:x@80,326|line@68,334,224x0
+    «x» (80,326) crossed by a line sw=5.0 near (79,334)
+RED robotics/rb-frames@360:ar:s4:label-crosses-line:x@80,326|line@82,331,0x2
+    «x» (80,326) crossed by a line sw=1.5 near (82,334)
+RED robotics/rb-frames@360:ar:s4:label-crosses-line:x@80,326|line@86,331,0x2
+    «x» (80,326) crossed by a line sw=1.5 near (86,334)
+RED robotics/rb-frames@360:ar:s4:label-crosses-line:y@65,312|line@68,216,0x118
+    «y» (65,312) crossed by a line sw=5.0 near (68,311)
+RED robotics/rb-frames@360:ar:s4:label-crosses-line:y@65,312|line@68,312,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,312)
+RED robotics/rb-frames@360:ar:s4:label-crosses-line:y@65,312|line@68,316,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,316)
+RED robotics/rb-frames@360:ar:s4:label-crosses-line:y@65,312|line@68,320,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,320)
+RED robotics/rb-frames@360:ar:s4:label-crosses-line:y@65,312|line@68,324,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,324)
+RED robotics/rb-frames@360:ar:s4:label-crosses-line:y@65,312|line@68,322,0x10
+    «y» (65,312) crossed by a line sw=1.6 near (68,326)
+RED robotics/rb-frames@360:ar:s4:label-crosses-label:x@80,326|العالم@78,314
+    «x» (80,326) ∩ «العالم» (78,314) by 6×4 px
+RED robotics/rb-frames@360:ar:s4:label-crosses-label:P@253,233|الكرة لم تتحرك سنتيمترًا@182,219
+    «P» (253,233) ∩ «الكرة لم تتحرك سنتيمترًا» (182,219) by 8×2 px
+RED robotics/rb-kinematics@360:ar:s1:label-crosses-line:درجات الحرية والحركة الأمام…@101,192|line@180,189,0x10
+    «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics@360:ar:s2:label-crosses-line:درجات الحرية والحركة الأمام…@101,192|line@180,189,0x10
+    «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics@360:ar:s3:label-crosses-line:درجات الحرية والحركة الأمام…@101,192|line@180,189,0x10
+    «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics@360:ar:s3:label-crosses-label:من الإطار الأساسي، بالمتر@119,650|زوايا واحدة، وجواب واحد لا …@102,666
+    «من الإطار الأساسي، بالمتر» (119,650) ∩ «زوايا واحدة، وجواب واحد لا …» (102,666) by 121×3 px
+RED robotics/rb-kinematics@360:ar:s4:label-crosses-line:درجات الحرية والحركة الأمام…@101,192|line@180,189,0x10
+    «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics@360:ar:s4:label-crosses-line:x@200,386|path@156,394,48x19
+    «x» (200,386) crossed by a path sw=1.4 near (201,394)
+RED robotics/rb-kinematics@360:ar:s4:label-crosses-line:y@177,363|line@180,378,0x13
+    «y» (177,363) crossed by a line sw=1.6 near (180,378)
+RED robotics/rb-kinematics@360:ar:s4:label-crosses-label:كل مفصل يدير الوصلات التي ب…@100,234|نجمع الحدود واحدًا واحدًا ح…@72,251
+    «كل مفصل يدير الوصلات التي ب…» (100,234) ∩ «نجمع الحدود واحدًا واحدًا ح…» (72,251) by 162×2 px
+RED robotics/rb-kinematics@360:ar:s5:label-crosses-line:درجات الحرية والحركة الأمام…@101,192|line@180,189,0x10
+    «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics@360:ar:s5:label-crosses-line:R = ٠.٩٩ م@206,419|line@208,413,6x7
+    «R = ٠.٩٩ م» (206,419) crossed by a line sw=1.6 near (208,420)
+RED robotics/rb-kinematics@360:ar:s5:label-crosses-line:R = ٠.٩٩ م@206,419|line@219,413,6x7
+    «R = ٠.٩٩ م» (206,419) crossed by a line sw=1.6 near (219,420)
+RED robotics/rb-kinematics@360:ar:s6:label-crosses-line:درجات الحرية والحركة الأمام…@101,192|line@180,189,0x10
+    «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-ik@360:ar:s1:label-crosses-line:الحركة العكسية@140,190|line@180,189,0x10
+    «الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik@360:ar:s1:label-crosses-label:أسحب الهدف إلى أي نقطة@117,214|الذراع تحسب الزوايا التي تُ…@75,231
+    «أسحب الهدف إلى أي نقطة» (117,214) ∩ «الذراع تحسب الزوايا التي تُ…» (75,231) by 126×2 px
+RED robotics/rb-ik@360:ar:s2:label-crosses-line:الحركة العكسية@140,190|line@180,189,0x10
+    «الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik@360:ar:s2:label-crosses-label:⁦d = ٠.٤١ م⁩@206,317|⁦cos γ = (l١²+l٢²−d²)/(٢·l١…@54,332
+    «⁦d = ٠.٤١ م⁩» (206,317) ∩ «⁦cos γ = (l١²+l٢²−d²)/(٢·l١…» (54,332) by 32×2 px
+RED robotics/rb-ik@360:ar:s3:label-crosses-line:الحركة العكسية@140,190|line@180,189,0x10
+    «الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik@360:ar:s4:label-crosses-line:الحركة العكسية@140,190|line@180,189,0x10
+    «الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik@360:ar:s4:label-crosses-line:اسحبني@295,372|circle@62,276,236x236
+    «اسحبني» (295,372) crossed by a circle sw=2.6 near (296,373)
+RED robotics/rb-ik@360:ar:s4:label-crosses-label:الثقب الداخلي — أقرب مما يظ…@54,634|⁦|l2 − l1| = ٠.١٠ م⁩@54,650
+    «الثقب الداخلي — أقرب مما يظ…» (54,634) ∩ «⁦|l2 − l1| = ٠.١٠ م⁩» (54,650) by 85×3 px
+RED robotics/rb-ik@360:ar:s5:label-crosses-line:الحركة العكسية@140,190|line@180,189,0x10
+    «الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik@360:ar:s5:label-crosses-line:مسار حرف الباء@29,330|circle@43,258,136x136
+    «مسار حرف الباء» (29,330) crossed by a circle sw=1.8 near (46,345)
+RED robotics/rb-ik@360:ar:s5:label-crosses-line:الهدف@50,266|path@66,282,89x42
+    «الهدف» (50,266) crossed by a path sw=12.0 near (78,288)
+RED robotics/rb-localization@360:ar:s1:label-crosses-line:تحديد الموقع@142,190|line@180,189,0x10
+    «تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization@360:ar:s1:label-crosses-line:١@118,338|line@110,356,140x0
+    «١» (118,338) crossed by a line sw=5.0 near (117,356)
+RED robotics/rb-localization@360:ar:s1:label-crosses-line:٢@237,338|line@110,356,140x0
+    «٢» (237,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization@360:ar:s1:label-crosses-line:٣@236,252|line@110,251,140x0
+    «٣» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization@360:ar:s1:label-crosses-line:٤@116,252|line@110,251,140x0
+    «٤» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization@360:ar:s1:label-crosses-line:٣@236,252|line@237,269,1x3
+    «٣» (236,252) crossed by a line sw=1.4 near (238,269)
+RED robotics/rb-localization@360:ar:s1:label-crosses-line:١@118,338|line@120,341,3x2
+    «١» (118,338) crossed by a line sw=1.4 near (121,342)
+RED robotics/rb-localization@360:ar:s2:label-crosses-line:تحديد الموقع@142,190|line@180,189,0x10
+    «تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization@360:ar:s2:label-crosses-line:١@118,338|line@110,356,140x0
+    «١» (118,338) crossed by a line sw=5.0 near (117,356)
+RED robotics/rb-localization@360:ar:s2:label-crosses-line:٢@237,338|line@110,356,140x0
+    «٢» (237,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization@360:ar:s2:label-crosses-line:٣@236,252|line@110,251,140x0
+    «٣» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization@360:ar:s2:label-crosses-line:٤@116,252|line@110,251,140x0
+    «٤» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization@360:ar:s2:label-crosses-line:٣@236,252|line@237,269,1x3
+    «٣» (236,252) crossed by a line sw=1.4 near (238,269)
+RED robotics/rb-localization@360:ar:s2:label-crosses-line:١@118,338|line@120,341,3x2
+    «١» (118,338) crossed by a line sw=1.4 near (121,342)
+RED robotics/rb-localization@360:ar:s3:label-crosses-line:تحديد الموقع@142,190|line@180,189,0x10
+    «تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization@360:ar:s3:label-crosses-line:١@118,338|line@110,356,140x0
+    «١» (118,338) crossed by a line sw=5.0 near (117,356)
+RED robotics/rb-localization@360:ar:s3:label-crosses-line:٢@237,338|line@110,356,140x0
+    «٢» (237,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization@360:ar:s3:label-crosses-line:٣@236,252|line@110,251,140x0
+    «٣» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization@360:ar:s3:label-crosses-line:٤@116,252|line@110,251,140x0
+    «٤» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization@360:ar:s3:label-crosses-line:٣@236,252|line@238,266,2x3
+    «٣» (236,252) crossed by a line sw=1.4 near (238,268)
+RED robotics/rb-localization@360:ar:s3:label-crosses-line:قياس المسافات إلى المعالم ي…@75,218|line@221,234,0x3
+    «قياس المسافات إلى المعالم ي…» (75,218) crossed by a line sw=1.4 near (221,236)
+RED robotics/rb-localization@360:ar:s3:label-crosses-line:٤@116,252|line@116,264,3x0
+    «٤» (116,252) crossed by a line sw=1.4 near (119,264)
+RED robotics/rb-localization@360:ar:s3:label-crosses-line:قياس المسافات إلى المعالم ي…@75,218|line@122,226,1x3
+    «قياس المسافات إلى المعالم ي…» (75,218) crossed by a line sw=1.4 near (123,229)
+RED robotics/rb-localization@360:ar:s3:label-crosses-line:قياس المسافات إلى المعالم ي…@75,218|line@139,223,1x3
+    «قياس المسافات إلى المعالم ي…» (75,218) crossed by a line sw=1.4 near (140,226)
+RED robotics/rb-localization@360:ar:s3:label-crosses-line:١@118,338|line@120,311,37x35
+    «١» (118,338) crossed by a line sw=1.4 near (121,345)
+RED robotics/rb-localization@360:ar:s3:label-crosses-line:٢@237,338|line@157,311,84x35
+    «٢» (237,338) crossed by a line sw=1.4 near (238,346)
+RED robotics/rb-localization@360:ar:s3:label-crosses-line:٣@236,252|line@157,261,84x50
+    «٣» (236,252) crossed by a line sw=1.4 near (238,262)
+RED robotics/rb-localization@360:ar:s3:label-crosses-line:٤@116,252|line@120,261,37x50
+    «٤» (116,252) crossed by a line sw=1.4 near (122,265)
+RED robotics/rb-localization@360:ar:s4:label-crosses-line:تحديد الموقع@142,190|line@180,189,0x10
+    «تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization@360:ar:s4:label-crosses-line:١@118,338|line@110,356,140x0
+    «١» (118,338) crossed by a line sw=5.0 near (117,356)
+RED robotics/rb-localization@360:ar:s4:label-crosses-line:٢@237,338|line@110,356,140x0
+    «٢» (237,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization@360:ar:s4:label-crosses-line:٣@236,252|line@110,251,140x0
+    «٣» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization@360:ar:s4:label-crosses-line:٤@116,252|line@110,251,140x0
+    «٤» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization@360:ar:s4:label-crosses-line:٣@236,252|line@238,266,2x3
+    «٣» (236,252) crossed by a line sw=1.0 near (238,268)
+RED robotics/rb-localization@360:ar:s4:label-crosses-line:الثقيل يُنسخ، والخافت يزول@112,218|line@221,234,0x3
+    «الثقيل يُنسخ، والخافت يزول» (112,218) crossed by a line sw=1.0 near (221,234)
+RED robotics/rb-localization@360:ar:s4:label-crosses-line:٤@116,252|line@116,264,3x0
+    «٤» (116,252) crossed by a line sw=1.0 near (119,264)
+RED robotics/rb-localization@360:ar:s4:label-crosses-line:الثقيل يُنسخ، والخافت يزول@112,218|line@122,226,1x3
+    «الثقيل يُنسخ، والخافت يزول» (112,218) crossed by a line sw=1.0 near (123,229)
+RED robotics/rb-localization@360:ar:s4:label-crosses-line:الثقيل يُنسخ، والخافت يزول@112,218|line@139,223,1x3
+    «الثقيل يُنسخ، والخافت يزول» (112,218) crossed by a line sw=1.0 near (140,226)
+RED robotics/rb-localization@360:ar:s5:label-crosses-line:تحديد الموقع@142,190|line@180,189,0x10
+    «تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization@360:ar:s5:label-crosses-line:١@118,338|line@110,356,140x0
+    «١» (118,338) crossed by a line sw=5.0 near (117,356)
+RED robotics/rb-localization@360:ar:s5:label-crosses-line:٢@237,338|line@110,356,140x0
+    «٢» (237,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization@360:ar:s5:label-crosses-line:٣@236,252|line@110,251,140x0
+    «٣» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization@360:ar:s5:label-crosses-line:٤@116,252|line@110,251,140x0
+    «٤» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization@360:ar:s5:label-crosses-label:في الواقع@160,656|عقدة AMCL في حزمة nav2 بنظا…@85,673
+    «في الواقع» (160,656) ∩ «عقدة AMCL في حزمة nav2 بنظا…» (85,673) by 42×2 px
+RED robotics/rb-planning@360:ar:s1:label-crosses-line:A@86,325|circle@81,321,17x17
+    «A» (86,325) crossed by a circle sw=3.0 near (94,336)
+RED robotics/rb-planning@360:ar:s1:label-crosses-line:B@266,209|circle@262,206,17x17
+    «B» (266,209) crossed by a circle sw=3.0 near (275,221)
+RED robotics/rb-planning@360:ar:s1:label-crosses-line:A@86,325|line@90,214,181x115
+    «A» (86,325) crossed by a line sw=6.0 near (90,329)
+RED robotics/rb-planning@360:ar:s1:label-crosses-line:B@266,209|line@90,214,181x115
+    «B» (266,209) crossed by a line sw=6.0 near (265,218)
+RED robotics/rb-planning@360:ar:s2:label-crosses-line:A@86,325|circle@81,321,17x17
+    «A» (86,325) crossed by a circle sw=3.0 near (92,337)
+RED robotics/rb-planning@360:ar:s2:label-crosses-line:B@266,209|circle@262,206,17x17
+    «B» (266,209) crossed by a circle sw=3.0 near (275,221)
+RED robotics/rb-planning@360:ar:s3:label-crosses-line:A@86,325|circle@81,321,17x17
+    «A» (86,325) crossed by a circle sw=3.0 near (94,336)
+RED robotics/rb-planning@360:ar:s3:label-crosses-line:B@266,209|circle@262,206,17x17
+    «B» (266,209) crossed by a circle sw=3.0 near (275,221)
+RED robotics/rb-planning@360:ar:s4:label-crosses-line:A@86,325|circle@81,321,17x17
+    «A» (86,325) crossed by a circle sw=3.0 near (93,337)
+RED robotics/rb-planning@360:ar:s4:label-crosses-line:B@266,209|circle@262,206,17x17
+    «B» (266,209) crossed by a circle sw=3.0 near (274,222)
+RED robotics/rb-planning@360:ar:s4:label-crosses-line:A@86,325|polyline@90,214,181x115
+    «A» (86,325) crossed by a polyline sw=7.0 near (96,329)
+RED robotics/rb-planning@360:ar:s4:label-crosses-line:B@266,209|polyline@90,214,181x115
+    «B» (266,209) crossed by a polyline sw=7.0 near (270,227)
+RED robotics/rb-planning@360:ar:s4:label-crosses-line:A@86,325|line@90,329,2x0
+    «A» (86,325) crossed by a line sw=1.4 near (90,329)
+RED robotics/rb-planning@360:ar:s5:label-crosses-line:A@86,325|circle@81,321,17x17
+    «A» (86,325) crossed by a circle sw=3.0 near (93,337)
+RED robotics/rb-planning@360:ar:s5:label-crosses-line:B@266,209|circle@262,206,17x17
+    «B» (266,209) crossed by a circle sw=3.0 near (274,222)
+RED robotics/rb-planning@360:ar:s5:label-crosses-line:A@86,325|polyline@90,214,181x115
+    «A» (86,325) crossed by a polyline sw=7.0 near (90,329)
+RED robotics/rb-planning@360:ar:s5:label-crosses-line:B@266,209|polyline@90,214,181x115
+    «B» (266,209) crossed by a polyline sw=7.0 near (270,227)
+RED robotics/rb-ros@360:ar:s1:label-crosses-line:نظام ROS 2 والمحاكاة@118,197|line@180,189,0x10
+    «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros@360:ar:s2:label-crosses-line:نظام ROS 2 والمحاكاة@118,197|line@180,189,0x10
+    «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros@360:ar:s3:label-crosses-line:نظام ROS 2 والمحاكاة@118,197|line@180,189,0x10
+    «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros@360:ar:s4:label-crosses-line:نظام ROS 2 والمحاكاة@118,197|line@180,189,0x10
+    «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros@360:ar:s4:label-crosses-label:بادلوا الحديد بمحاكي@131,554|العقد لا تشعر بالفرق@132,571
+    «بادلوا الحديد بمحاكي» (131,554) ∩ «العقد لا تشعر بالفرق» (132,571) by 96×2 px
+RED robotics/rb-ros@360:ar:s5:label-crosses-line:نظام ROS 2 والمحاكاة@118,197|line@180,189,0x10
+    «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ai@360:ar:s1:label-crosses-label:هشّة: أي تغيّر يوقفها@90,314|خط الإنتاج@70,303
+    «هشّة: أي تغيّر يوقفها» (90,314) ∩ «خط الإنتاج» (70,303) by 26×5 px
+RED robotics/rb-ai@360:ar:s3:label-crosses-line:١@249,299|line@218,306,78x0
+    «١» (249,299) crossed by a line sw=2.5 near (249,306)
+RED robotics/rb-ai@360:ar:s3:label-crosses-line:١@249,299|path@247,306,19x8
+    «١» (249,299) crossed by a path sw=1.4 near (249,306)
+RED robotics/rb-ai@360:ar:s3:label-crosses-line:٢@255,283|line@257,289,6x16
+    «٢» (255,283) crossed by a line sw=11.1 near (261,295)
+RED robotics/rb-ai@360:ar:s3:label-crosses-line:٢@255,283|line@260,275,3x14
+    «٢» (255,283) crossed by a line sw=10.5 near (262,282)
+RED robotics/rb-ai@360:ar:s3:label-crosses-line:ظلال@116,266|path@139,250,83x19
+    «ظلال» (116,266) crossed by a path sw=1.8 near (139,269)
+RED robotics/rb-ai@360:ar:s4:label-crosses-line:١@275,300|path@273,307,19x8
+    «١» (275,300) crossed by a path sw=1.4 near (276,307)
+RED robotics/rb-ai@360:ar:s4:label-crosses-line:حركة@272,314|path@273,307,19x8
+    «حركة» (272,314) crossed by a path sw=1.4 near (289,315)
+RED robotics/rb-ai@360:ar:s4:label-crosses-line:حركة@272,314|line@263,315,40x0
+    «حركة» (272,314) crossed by a line sw=2.0 near (272,315)
+RED robotics/rb-ai@360:ar:s4:label-crosses-line:حركة@272,314|line@271,315,2x3
+    «حركة» (272,314) crossed by a line sw=1.6 near (274,315)
+RED robotics/rb-ai@360:ar:s4:label-crosses-line:حركة@272,314|line@276,315,2x3
+    «حركة» (272,314) crossed by a line sw=1.6 near (278,315)
+RED robotics/rb-ai@360:ar:s4:label-crosses-line:حركة@272,314|line@280,315,2x3
+    «حركة» (272,314) crossed by a line sw=1.6 near (283,315)
+RED robotics/rb-ai@360:ar:s4:label-crosses-line:حركة@272,314|line@285,315,2x3
+    «حركة» (272,314) crossed by a line sw=1.6 near (287,315)
+RED robotics/rb-ai@360:ar:s4:label-crosses-line:حركة@272,314|line@289,315,2x3
+    «حركة» (272,314) crossed by a line sw=1.6 near (292,315)
+RED robotics/rb-ai@360:ar:s4:label-crosses-line:١@275,300|line@283,286,10x21
+    «١» (275,300) crossed by a line sw=13.7 near (283,307)
+RED robotics/rb-ai@360:ar:s4:label-crosses-line:٢@284,279|line@283,286,10x21
+    «٢» (284,279) crossed by a line sw=13.7 near (290,292)
+RED robotics/rb-ai@360:ar:s4:label-crosses-line:٢@284,279|line@289,266,4x20
+    «٢» (284,279) crossed by a line sw=12.4 near (293,285)
+RED robotics/rb-ai@360:ar:s4:label-crosses-label:نموذج واحد@152,253|VLA@170,265
+    «نموذج واحد» (152,253) ∩ «VLA» (170,265) by 21×3 px
+RED robotics/rb-safety@360:ar:s1:label-crosses-line:السلامة والتطبيقات والأخلاق@102,197|line@180,189,0x10
+    «السلامة والتطبيقات والأخلاق» (102,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety@360:ar:s1:label-crosses-label:أي دخول إلى منطقتها يعني تو…@84,560|حادثًا@168,576
+    «أي دخول إلى منطقتها يعني تو…» (84,560) ∩ «حادثًا» (168,576) by 25×3 px
+RED robotics/rb-safety@360:ar:s2:label-crosses-line:السلامة والتطبيقات والأخلاق@102,197|line@180,189,0x10
+    «السلامة والتطبيقات والأخلاق» (102,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety@360:ar:s3:label-crosses-line:السلامة والتطبيقات والأخلاق@102,197|line@180,189,0x10
+    «السلامة والتطبيقات والأخلاق» (102,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety@360:ar:s4:label-crosses-line:السلامة والتطبيقات والأخلاق@102,197|line@180,189,0x10
+    «السلامة والتطبيقات والأخلاق» (102,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety@360:ar:s4:label-crosses-line:٢@127,320|circle@81,321,54x54
+    «٢» (127,320) crossed by a circle sw=2.0 near (128,330)
+RED robotics/rb-safety@360:ar:s5:label-crosses-line:السلامة والتطبيقات والأخلاق@102,197|line@180,189,0x10
+    «السلامة والتطبيقات والأخلاق» (102,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety@360:ar:s5:label-crosses-label:والسؤال باقٍ@150,233|من المسؤول حين تخطئ الآلة؟@105,250
+    «والسؤال باقٍ» (150,233) ∩ «من المسؤول حين تخطئ الآلة؟» (105,250) by 61×3 px
+RED python/py-variables@360:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-variables@360:ar:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-variables@360:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-variables@360:ar:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-variables@360:ar:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-types@360:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-types@360:ar:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-types@360:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-types@360:ar:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-types@360:ar:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-operators@360:ar:s1:label-crosses-line:العمليات في بايثون@130,197|line@180,189,0x10
+    «العمليات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators@360:ar:s1:label-crosses-label:3.5@177,411|float@174,412
+    «3.5» (177,411) ∩ «float» (174,412) by 20×16 px
+RED python/py-operators@360:ar:s2:label-crosses-line:العمليات في بايثون@130,197|line@180,189,0x10
+    «العمليات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators@360:ar:s3:label-crosses-line:العمليات في بايثون@130,197|line@180,189,0x10
+    «العمليات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators@360:ar:s4:label-crosses-line:العمليات في بايثون@130,197|line@180,189,0x10
+    «العمليات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators@360:ar:s5:label-crosses-line:العمليات في بايثون@130,197|line@180,189,0x10
+    «العمليات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions@360:ar:s1:label-crosses-line:الشروط في بايثون@134,197|line@180,189,0x10
+    «الشروط في بايثون» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions@360:ar:s2:label-crosses-line:الشروط في بايثون@134,197|line@180,189,0x10
+    «الشروط في بايثون» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions@360:ar:s2:label-crosses-line:score@219,302|path@200,305,69x141
+    «score» (219,302) crossed by a path sw=2.0 near (219,318)
+RED python/py-conditions@360:ar:s2:label-crosses-line:grade@219,320|path@200,305,69x141
+    «grade» (219,320) crossed by a path sw=2.0 near (221,320)
+RED python/py-conditions@360:ar:s2:label-crosses-label:grade@223,464|"ممتاز"@218,477
+    «grade» (223,464) ∩ «"ممتاز"» (218,477) by 34×2 px
+RED python/py-conditions@360:ar:s3:label-crosses-line:الشروط في بايثون@134,197|line@180,189,0x10
+    «الشروط في بايثون» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions@360:ar:s4:label-crosses-line:الشروط في بايثون@134,197|line@180,189,0x10
+    «الشروط في بايثون» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions@360:ar:s4:label-crosses-line:1@56,365|line@60,380,0x114
+    «1» (56,365) crossed by a line sw=1.2 near (60,380)
+RED python/py-conditions@360:ar:s4:label-crosses-line:2@81,365|line@85,380,0x114
+    «2» (81,365) crossed by a line sw=1.2 near (85,380)
+RED python/py-conditions@360:ar:s4:label-crosses-line:if logged_in:@60,365|line@85,380,0x114
+    «if logged_in:» (60,365) crossed by a line sw=1.2 near (85,380)
+RED python/py-conditions@360:ar:s4:label-crosses-line:3@107,365|line@111,380,0x114
+    «3» (107,365) crossed by a line sw=1.2 near (111,380)
+RED python/py-conditions@360:ar:s4:label-crosses-line:if logged_in:@60,365|line@111,380,0x114
+    «if logged_in:» (60,365) crossed by a line sw=1.2 near (111,380)
+RED python/py-conditions@360:ar:s4:label-crosses-label:badge = "لا شيء"@50,356|1@56,365
+    «badge = "لا شيء"» (50,356) ∩ «1» (56,365) by 8×9 px
+RED python/py-conditions@360:ar:s4:label-crosses-label:badge = "لا شيء"@50,356|2@81,365
+    «badge = "لا شيء"» (50,356) ∩ «2» (81,365) by 8×9 px
+RED python/py-conditions@360:ar:s4:label-crosses-label:badge = "لا شيء"@50,356|3@107,365
+    «badge = "لا شيء"» (50,356) ∩ «3» (107,365) by 8×9 px
+RED python/py-conditions@360:ar:s4:label-crosses-label:badge = "لا شيء"@50,356|if logged_in:@60,365
+    «badge = "لا شيء"» (50,356) ∩ «if logged_in:» (60,365) by 71×9 px
+RED python/py-conditions@360:ar:s4:label-crosses-label:1@56,365|if logged_in:@60,365
+    «1» (56,365) ∩ «if logged_in:» (60,365) by 4×16 px
+RED python/py-conditions@360:ar:s4:label-crosses-label:2@81,365|if logged_in:@60,365
+    «2» (81,365) ∩ «if logged_in:» (60,365) by 8×16 px
+RED python/py-conditions@360:ar:s4:label-crosses-label:3@107,365|if logged_in:@60,365
+    «3» (107,365) ∩ «if logged_in:» (60,365) by 8×16 px
+RED python/py-conditions@360:ar:s5:label-crosses-line:الشروط في بايثون@134,197|line@180,189,0x10
+    «الشروط في بايثون» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions@360:ar:s5:label-crosses-label:label@165,464|"ناجح"@160,477
+    «label» (165,464) ∩ «"ناجح"» (160,477) by 30×2 px
+RED python/py-loops@360:ar:s1:label-crosses-line:الحلقات في بايثون@133,197|line@180,189,0x10
+    «الحلقات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops@360:ar:s1:label-crosses-line:تمر@78,422|line@49,430,262x0
+    «تمر» (78,422) crossed by a line sw=2.0 near (77,430)
+RED python/py-loops@360:ar:s1:label-crosses-line:قهوة@168,422|line@49,430,262x0
+    «قهوة» (168,422) crossed by a line sw=2.0 near (168,430)
+RED python/py-loops@360:ar:s1:label-crosses-line:هيل@262,422|line@49,430,262x0
+    «هيل» (262,422) crossed by a line sw=2.0 near (263,430)
+RED python/py-loops@360:ar:s2:label-crosses-line:الحلقات في بايثون@133,197|line@180,189,0x10
+    «الحلقات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops@360:ar:s3:label-crosses-line:الحلقات في بايثون@133,197|line@180,189,0x10
+    «الحلقات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops@360:ar:s3:label-crosses-line:مصباح الشرط@56,448|path@89,451,147x36
+    «مصباح الشرط» (56,448) crossed by a path sw=2.0 near (93,464)
+RED python/py-loops@360:ar:s4:label-crosses-line:الحلقات في بايثون@133,197|line@180,189,0x10
+    «الحلقات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops@360:ar:s4:label-crosses-line:a@65,425|line@57,434,246x0
+    «a» (65,425) crossed by a line sw=3.0 near (66,434)
+RED python/py-loops@360:ar:s4:label-crosses-line:b@112,425|line@57,434,246x0
+    «b» (112,425) crossed by a line sw=3.0 near (114,434)
+RED python/py-loops@360:ar:s4:label-crosses-line:c@161,425|line@57,434,246x0
+    «c» (161,425) crossed by a line sw=3.0 near (161,434)
+RED python/py-loops@360:ar:s4:label-crosses-line:d@208,425|line@57,434,246x0
+    «d» (208,425) crossed by a line sw=3.0 near (208,434)
+RED python/py-loops@360:ar:s4:label-crosses-line:e@256,425|line@57,434,246x0
+    «e» (256,425) crossed by a line sw=3.0 near (256,434)
+RED python/py-loops@360:ar:s4:label-crosses-line:d@208,425|circle@190,422,24x24
+    «d» (208,425) crossed by a circle sw=1.4 near (213,434)
+RED python/py-loops@360:ar:s5:label-crosses-line:الحلقات في بايثون@133,197|line@180,189,0x10
+    «الحلقات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops@360:ar:s5:label-crosses-line:قهوة@123,419|path@147,413,6x6
+    «قهوة» (123,419) crossed by a path sw=2.4 near (147,419)
+RED python/py-functions@360:ar:s1:label-crosses-line:الدوال في بايثون@137,197|line@180,189,0x10
+    «الدوال في بايثون» (137,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions@360:ar:s2:label-crosses-line:الدوال في بايثون@137,197|line@180,189,0x10
+    «الدوال في بايثون» (137,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions@360:ar:s3:label-crosses-line:الدوال في بايثون@137,197|line@180,189,0x10
+    «الدوال في بايثون» (137,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions@360:ar:s4:label-crosses-line:الدوال في بايثون@137,197|line@180,189,0x10
+    «الدوال في بايثون» (137,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions@360:ar:s5:label-crosses-line:الدوال في بايثون@137,197|line@180,189,0x10
+    «الدوال في بايثون» (137,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists@360:ar:s1:label-crosses-line:القوائم في بايثون@136,197|line@180,189,0x10
+    «القوائم في بايثون» (136,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists@360:ar:s2:label-crosses-line:القوائم في بايثون@136,197|line@180,189,0x10
+    «القوائم في بايثون» (136,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists@360:ar:s3:label-crosses-line:القوائم في بايثون@136,197|line@180,189,0x10
+    «القوائم في بايثون» (136,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists@360:ar:s3:label-crosses-label:last@50,377|len 3@38,391
+    «last» (50,377) ∩ «len 3» (38,391) by 17×2 px
+RED python/py-lists@360:ar:s4:label-crosses-line:القوائم في بايثون@136,197|line@180,189,0x10
+    «القوائم في بايثون» (136,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists@360:ar:s5:label-crosses-line:القوائم في بايثون@136,197|line@180,189,0x10
+    «القوائم في بايثون» (136,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists@360:ar:s5:label-crosses-label:قائمة تولد في سطر: الفهم با…@88,220|الرف كاملًا بعبارة واحدة@125,236
+    «قائمة تولد في سطر: الفهم با…» (88,220) ∩ «الرف كاملًا بعبارة واحدة» (125,236) by 109×4 px
+RED python/py-dicts@360:ar:s1:label-crosses-line:القواميس في بايثون@128,197|line@180,189,0x10
+    «القواميس في بايثون» (128,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts@360:ar:s2:label-crosses-line:القواميس في بايثون@128,197|line@180,189,0x10
+    «القواميس في بايثون» (128,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts@360:ar:s2:label-crosses-line:"الهاتف"@122,390|path@112,300,68x196
+    «"الهاتف"» (122,390) crossed by a path sw=2.0 near (130,390)
+RED python/py-dicts@360:ar:s2:label-crosses-line:"الرياض"@175,490|path@112,300,68x196
+    «"الرياض"» (175,490) crossed by a path sw=2.0 near (175,491)
+RED python/py-dicts@360:ar:s3:label-crosses-line:القواميس في بايثون@128,197|line@180,189,0x10
+    «القواميس في بايثون» (128,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts@360:ar:s3:label-crosses-line:⁦"—"⁩@290,334|path@271,300,19x161
+    «⁦"—"⁩» (290,334) crossed by a path sw=1.8 near (289,350)
+RED python/py-dicts@360:ar:s4:label-crosses-line:القواميس في بايثون@128,197|line@180,189,0x10
+    «القواميس في بايثون» (128,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts@360:ar:s5:label-crosses-line:القواميس في بايثون@128,197|line@180,189,0x10
+    «القواميس في بايثون» (128,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets@360:ar:s1:label-crosses-line:المجموعات في بايثون@122,197|line@180,189,0x10
+    «المجموعات في بايثون» (122,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets@360:ar:s2:label-crosses-line:المجموعات في بايثون@122,197|line@180,189,0x10
+    «المجموعات في بايثون» (122,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets@360:ar:s3:label-crosses-line:المجموعات في بايثون@122,197|line@180,189,0x10
+    «المجموعات في بايثون» (122,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets@360:ar:s3:label-crosses-line:s1@111,414|circle@93,413,102x102
+    «s1» (111,414) crossed by a circle sw=2.2 near (112,424)
+RED python/py-sets@360:ar:s3:label-crosses-line:s2@246,414|circle@177,413,102x102
+    «s2» (246,414) crossed by a circle sw=2.2 near (247,417)
+RED python/py-sets@360:ar:s4:label-crosses-line:المجموعات في بايثون@122,197|line@180,189,0x10
+    «المجموعات في بايثون» (122,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets@360:ar:s4:label-crosses-line:s1@111,414|circle@93,413,102x102
+    «s1» (111,414) crossed by a circle sw=2.2 near (112,424)
+RED python/py-sets@360:ar:s4:label-crosses-line:s2@246,414|circle@177,413,102x102
+    «s2» (246,414) crossed by a circle sw=2.2 near (247,417)
+RED python/py-sets@360:ar:s5:label-crosses-line:المجموعات في بايثون@122,197|line@180,189,0x10
+    «المجموعات في بايثون» (122,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples@360:ar:s1:label-crosses-line:الصفوف في بايثون@131,197|line@180,189,0x10
+    «الصفوف في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples@360:ar:s2:label-crosses-line:الصفوف في بايثون@131,197|line@180,189,0x10
+    «الصفوف في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples@360:ar:s3:label-crosses-line:الصفوف في بايثون@131,197|line@180,189,0x10
+    «الصفوف في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples@360:ar:s4:label-crosses-line:الصفوف في بايثون@131,197|line@180,189,0x10
+    «الصفوف في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples@360:ar:s5:label-crosses-line:الصفوف في بايثون@131,197|line@180,189,0x10
+    «الصفوف في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop@360:ar:s1:label-crosses-line:الكائنات في بايثون@133,197|line@180,189,0x10
+    «الكائنات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop@360:ar:s2:label-crosses-line:الكائنات في بايثون@133,197|line@180,189,0x10
+    «الكائنات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop@360:ar:s3:label-crosses-line:الكائنات في بايثون@133,197|line@180,189,0x10
+    «الكائنات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop@360:ar:s4:label-crosses-line:الكائنات في بايثون@133,197|line@180,189,0x10
+    «الكائنات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop@360:ar:s5:label-crosses-line:الكائنات في بايثون@133,197|line@180,189,0x10
+    «الكائنات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop@360:ar:s5:label-crosses-label:⁦super()⁩ ينادي الأب: بادئة…@95,220|بادئة الأب أولًا@147,236
+    «⁦super()⁩ ينادي الأب: بادئة…» (95,220) ∩ «بادئة الأب أولًا» (147,236) by 66×4 px
+RED python/py-modules@360:ar:s1:label-crosses-line:الوحدات في بايثون@131,197|line@180,189,0x10
+    «الوحدات في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules@360:ar:s2:label-crosses-line:الوحدات في بايثون@131,197|line@180,189,0x10
+    «الوحدات في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules@360:ar:s2:label-crosses-line:floor()@114,418|path@57,416,79x79
+    «floor()» (114,418) crossed by a path sw=2.0 near (115,418)
+RED python/py-modules@360:ar:s2:label-crosses-line:sin()@119,439|path@57,416,79x79
+    «sin()» (119,439) crossed by a path sw=2.0 near (136,439)
+RED python/py-modules@360:ar:s2:label-crosses-line:رفّ مساحة الاسم@90,483|path@57,416,79x79
+    «رفّ مساحة الاسم» (90,483) crossed by a path sw=2.0 near (136,484)
+RED python/py-modules@360:ar:s2:label-crosses-label:math@235,355|module@262,355
+    «math» (235,355) ∩ «module» (262,355) by 5×16 px
+RED python/py-modules@360:ar:s3:label-crosses-line:الوحدات في بايثون@131,197|line@180,189,0x10
+    «الوحدات في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules@360:ar:s3:label-crosses-label:root@235,355|built-in sqrt@235,355
+    «root» (235,355) ∩ «built-in sqrt» (235,355) by 24×16 px
+RED python/py-modules@360:ar:s3:label-crosses-label:root@235,355|الاسم مباشرة@231,356
+    «root» (235,355) ∩ «الاسم مباشرة» (231,356) by 24×15 px
+RED python/py-modules@360:ar:s3:label-crosses-label:built-in sqrt@235,355|الاسم مباشرة@231,356
+    «built-in sqrt» (235,355) ∩ «الاسم مباشرة» (231,356) by 62×15 px
+RED python/py-modules@360:ar:s4:label-crosses-line:الوحدات في بايثون@131,197|line@180,189,0x10
+    «الوحدات في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules@360:ar:s4:label-crosses-label:__name__@58,436|"__main__"@91,436
+    «__name__» (58,436) ∩ «"__main__"» (91,436) by 29×16 px
+RED python/py-modules@360:ar:s5:label-crosses-line:الوحدات في بايثون@131,197|line@180,189,0x10
+    «الوحدات في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules@360:ar:s5:label-crosses-label:shop@235,355|package@258,355
+    «shop» (235,355) ∩ «package» (258,355) by 6×16 px
+RED python/py-files@360:ar:s1:label-crosses-line:الملفات في بايثون@133,197|line@180,189,0x10
+    «الملفات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files@360:ar:s2:label-crosses-line:الملفات في بايثون@133,197|line@180,189,0x10
+    «الملفات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files@360:ar:s3:label-crosses-line:الملفات في بايثون@133,197|line@180,189,0x10
+    «الملفات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files@360:ar:s3:label-crosses-line:⁦read()⁩@135,326|path@108,325,141x10
+    «⁦read()⁩» (135,326) crossed by a path sw=2.0 near (134,329)
+RED python/py-files@360:ar:s3:label-crosses-line:السطر الأول@53,346|path@108,355,141x52
+    «السطر الأول» (53,346) crossed by a path sw=2.0 near (108,355)
+RED python/py-files@360:ar:s3:label-crosses-line:السطر الثاني@53,367|path@108,379,118x95
+    «السطر الثاني» (53,367) crossed by a path sw=2.0 near (108,379)
+RED python/py-files@360:ar:s3:label-crosses-line:⁦readline()⁩@124,396|path@108,379,118x95
+    «⁦readline()⁩» (124,396) crossed by a path sw=2.0 near (127,397)
+RED python/py-files@360:ar:s4:label-crosses-line:الملفات في بايثون@133,197|line@180,189,0x10
+    «الملفات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files@360:ar:s5:label-crosses-line:الملفات في بايثون@133,197|line@180,189,0x10
+    «الملفات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files@360:ar:s5:label-crosses-line:B1@281,424|path@301,443,7x7
+    «B1» (281,424) crossed by a path sw=2.4 near (301,443)
+RED python/py-files@360:ar:s5:label-crosses-line:D8@302,425|path@301,443,7x7
+    «D8» (302,425) crossed by a path sw=2.4 near (301,443)
+RED python/py-files@360:ar:s5:label-crosses-line:A7@301,446|path@301,443,7x7
+    «A7» (301,446) crossed by a path sw=2.4 near (306,447)
+RED python/py-files@360:ar:s5:label-crosses-line:D8@281,446|path@301,443,7x7
+    «D8» (281,446) crossed by a path sw=2.4 near (301,450)
+RED python/py-files@360:ar:s5:label-crosses-label:D8@242,447|نص مشوه@246,464
+    «D8» (242,447) ∩ «نص مشوه» (246,464) by 16×2 px
+RED python/py-files@360:ar:s5:label-crosses-label:D8@281,446|نص مشوه@246,464
+    «D8» (281,446) ∩ «نص مشوه» (246,464) by 16×3 px
+RED python/py-exceptions@360:ar:s1:label-crosses-line:الاستثناءات في بايثون@124,197|line@180,189,0x10
+    «الاستثناءات في بايثون» (124,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions@360:ar:s1:label-crosses-label:الخطأ يوقف كل شيء: int("") …@95,220|ValueError فيتوقف البرنامج …@97,236
+    «الخطأ يوقف كل شيء: int("") …» (95,220) ∩ «ValueError فيتوقف البرنامج …» (97,236) by 167×4 px
+RED python/py-exceptions@360:ar:s2:label-crosses-line:الاستثناءات في بايثون@124,197|line@180,189,0x10
+    «الاستثناءات في بايثون» (124,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions@360:ar:s3:label-crosses-line:الاستثناءات في بايثون@124,197|line@180,189,0x10
+    «الاستثناءات في بايثون» (124,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions@360:ar:s4:label-crosses-line:الاستثناءات في بايثون@124,197|line@180,189,0x10
+    «الاستثناءات في بايثون» (124,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions@360:ar:s4:label-crosses-label:n = int(input())@139,373|الشيفرة الخطرة@142,386
+    «n = int(input())» (139,373) ∩ «الشيفرة الخطرة» (142,386) by 76×3 px
+RED python/py-exceptions@360:ar:s5:label-crosses-line:الاستثناءات في بايثون@124,197|line@180,189,0x10
+    «الاستثناءات في بايثون» (124,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-libraries@360:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-libraries@360:ar:s2:label-crosses-line:المكتبات في بايثون@130,197|line@180,189,0x10
+    «المكتبات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-libraries@360:ar:s3:label-crosses-line:المكتبات في بايثون@130,197|line@180,189,0x10
+    «المكتبات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-libraries@360:ar:s4:label-crosses-line:المكتبات في بايثون@130,197|line@180,189,0x10
+    «المكتبات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-libraries@360:ar:s5:label-crosses-line:المكتبات في بايثون@130,197|line@180,189,0x10
+    «المكتبات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED networking/nat@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/nat@360:en:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/nat@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/nat@360:en:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/nat@360:en:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-sensors@360:en:s1:label-crosses-line:1@171,252|line@67,257,118x30
+    «1» (171,252) crossed by a line sw=1.0 near (172,261)
+RED robotics/rb-sensors@360:en:s1:label-crosses-label:the encoder@251,228|wheel@268,241
+    «the encoder» (251,228) ∩ «wheel» (268,241) by 35×2 px
+RED robotics/rb-sensors@360:en:s1:label-crosses-label:0@281,315|ticks@273,329
+    «0» (281,315) ∩ «ticks» (273,329) by 8×4 px
+RED robotics/rb-sensors@360:en:s2:label-crosses-label:the encoder@251,228|wheel@268,241
+    «the encoder» (251,228) ∩ «wheel» (268,241) by 35×2 px
+RED robotics/rb-sensors@360:en:s2:label-crosses-label:0@281,315|ticks@273,329
+    «0» (281,315) ∩ «ticks» (273,329) by 8×4 px
+RED robotics/rb-sensors@360:en:s3:label-crosses-line:IMU@274,229|line@285,244,0x21
+    «IMU» (274,229) crossed by a line sw=4.0 near (285,245)
+RED robotics/rb-pid@360:en:s1:label-crosses-line:Closed-Loop Control & PID@92,197|line@180,189,0x10
+    «Closed-Loop Control & PID» (92,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid@360:en:s1:label-crosses-label:Closed-Loop Control & PID@92,197|four stations, one ring@117,212
+    «Closed-Loop Control & PID» (92,197) ∩ «four stations, one ring» (117,212) by 125×3 px
+RED robotics/rb-pid@360:en:s2:label-crosses-line:Closed-Loop Control & PID@92,197|line@180,189,0x10
+    «Closed-Loop Control & PID» (92,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid@360:en:s3:label-crosses-line:Closed-Loop Control & PID@92,197|line@180,189,0x10
+    «Closed-Loop Control & PID» (92,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid@360:en:s4:label-crosses-line:Closed-Loop Control & PID@92,197|line@180,189,0x10
+    «Closed-Loop Control & PID» (92,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid@360:en:s4:label-crosses-label:Closed-Loop Control & PID@92,197|a real simulation of the lo…@99,212
+    «Closed-Loop Control & PID» (92,197) ∩ «a real simulation of the lo…» (99,212) by 161×3 px
+RED robotics/rb-pid@360:en:s5:label-crosses-line:Closed-Loop Control & PID@92,197|line@180,189,0x10
+    «Closed-Loop Control & PID» (92,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-frames@360:en:s1:label-crosses-line:x@80,326|line@68,334,224x0
+    «x» (80,326) crossed by a line sw=5.0 near (79,334)
+RED robotics/rb-frames@360:en:s1:label-crosses-line:x@80,326|line@82,331,0x2
+    «x» (80,326) crossed by a line sw=1.5 near (82,334)
+RED robotics/rb-frames@360:en:s1:label-crosses-line:x@80,326|line@86,331,0x2
+    «x» (80,326) crossed by a line sw=1.5 near (86,334)
+RED robotics/rb-frames@360:en:s1:label-crosses-line:y@65,312|line@68,216,0x118
+    «y» (65,312) crossed by a line sw=5.0 near (68,311)
+RED robotics/rb-frames@360:en:s1:label-crosses-line:y@65,312|line@68,312,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,312)
+RED robotics/rb-frames@360:en:s1:label-crosses-line:y@65,312|line@68,316,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,316)
+RED robotics/rb-frames@360:en:s1:label-crosses-line:y@65,312|line@68,320,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,320)
+RED robotics/rb-frames@360:en:s1:label-crosses-line:y@65,312|line@68,324,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,324)
+RED robotics/rb-frames@360:en:s1:label-crosses-line:camera@142,298|polyline@121,281,99x22
+    «camera» (142,298) crossed by a polyline sw=1.6 near (142,298)
+RED robotics/rb-frames@360:en:s1:label-crosses-line:y@65,312|line@68,322,0x10
+    «y» (65,312) crossed by a line sw=1.6 near (68,326)
+RED robotics/rb-frames@360:en:s1:label-crosses-label:x@80,326|world@75,314
+    «x» (80,326) ∩ «world» (75,314) by 6×3 px
+RED robotics/rb-frames@360:en:s2:label-crosses-line:x@80,326|line@68,334,224x0
+    «x» (80,326) crossed by a line sw=5.0 near (79,334)
+RED robotics/rb-frames@360:en:s2:label-crosses-line:x@80,326|line@82,331,0x2
+    «x» (80,326) crossed by a line sw=1.5 near (82,334)
+RED robotics/rb-frames@360:en:s2:label-crosses-line:x@80,326|line@86,331,0x2
+    «x» (80,326) crossed by a line sw=1.5 near (86,334)
+RED robotics/rb-frames@360:en:s2:label-crosses-line:y@65,312|line@68,216,0x118
+    «y» (65,312) crossed by a line sw=5.0 near (68,311)
+RED robotics/rb-frames@360:en:s2:label-crosses-line:y@65,312|line@68,312,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,312)
+RED robotics/rb-frames@360:en:s2:label-crosses-line:y@65,312|line@68,316,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,316)
+RED robotics/rb-frames@360:en:s2:label-crosses-line:y@65,312|line@68,320,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,320)
+RED robotics/rb-frames@360:en:s2:label-crosses-line:y@65,312|line@68,324,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,324)
+RED robotics/rb-frames@360:en:s2:label-crosses-line:camera@142,298|polyline@121,281,99x22
+    «camera» (142,298) crossed by a polyline sw=1.6 near (142,298)
+RED robotics/rb-frames@360:en:s2:label-crosses-line:y@65,312|line@68,322,0x10
+    «y» (65,312) crossed by a line sw=1.6 near (68,326)
+RED robotics/rb-frames@360:en:s2:label-crosses-label:x@80,326|world@75,314
+    «x» (80,326) ∩ «world» (75,314) by 6×3 px
+RED robotics/rb-frames@360:en:s4:label-crosses-line:x@80,326|line@68,334,224x0
+    «x» (80,326) crossed by a line sw=5.0 near (79,334)
+RED robotics/rb-frames@360:en:s4:label-crosses-line:x@80,326|line@82,331,0x2
+    «x» (80,326) crossed by a line sw=1.5 near (82,334)
+RED robotics/rb-frames@360:en:s4:label-crosses-line:x@80,326|line@86,331,0x2
+    «x» (80,326) crossed by a line sw=1.5 near (86,334)
+RED robotics/rb-frames@360:en:s4:label-crosses-line:y@65,312|line@68,216,0x118
+    «y» (65,312) crossed by a line sw=5.0 near (68,311)
+RED robotics/rb-frames@360:en:s4:label-crosses-line:y@65,312|line@68,312,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,312)
+RED robotics/rb-frames@360:en:s4:label-crosses-line:y@65,312|line@68,316,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,316)
+RED robotics/rb-frames@360:en:s4:label-crosses-line:y@65,312|line@68,320,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,320)
+RED robotics/rb-frames@360:en:s4:label-crosses-line:y@65,312|line@68,324,2x0
+    «y» (65,312) crossed by a line sw=1.5 near (68,324)
+RED robotics/rb-frames@360:en:s4:label-crosses-line:y@65,312|line@68,322,0x10
+    «y» (65,312) crossed by a line sw=1.6 near (68,326)
+RED robotics/rb-frames@360:en:s4:label-crosses-label:x@80,326|world@75,314
+    «x» (80,326) ∩ «world» (75,314) by 6×3 px
+RED robotics/rb-kinematics@360:en:s1:label-crosses-line:DOF & Forward Kinematics@91,192|line@180,189,0x10
+    «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics@360:en:s2:label-crosses-line:DOF & Forward Kinematics@91,192|line@180,189,0x10
+    «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics@360:en:s3:label-crosses-line:DOF & Forward Kinematics@91,192|line@180,189,0x10
+    «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics@360:en:s4:label-crosses-line:DOF & Forward Kinematics@91,192|line@180,189,0x10
+    «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics@360:en:s4:label-crosses-line:x@200,386|path@156,394,48x19
+    «x» (200,386) crossed by a path sw=1.4 near (201,394)
+RED robotics/rb-kinematics@360:en:s4:label-crosses-line:y@177,363|line@180,378,0x13
+    «y» (177,363) crossed by a line sw=1.6 near (180,378)
+RED robotics/rb-kinematics@360:en:s5:label-crosses-line:DOF & Forward Kinematics@91,192|line@180,189,0x10
+    «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics@360:en:s5:label-crosses-line:R = 0.99 m@201,419|line@208,413,6x7
+    «R = 0.99 m» (201,419) crossed by a line sw=1.6 near (208,420)
+RED robotics/rb-kinematics@360:en:s5:label-crosses-line:R = 0.99 m@201,419|line@219,413,6x7
+    «R = 0.99 m» (201,419) crossed by a line sw=1.6 near (219,420)
+RED robotics/rb-kinematics@360:en:s6:label-crosses-line:DOF & Forward Kinematics@91,192|line@180,189,0x10
+    «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-ik@360:en:s1:label-crosses-line:Inverse Kinematics@116,190|line@180,189,0x10
+    «Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik@360:en:s2:label-crosses-line:Inverse Kinematics@116,190|line@180,189,0x10
+    «Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik@360:en:s3:label-crosses-line:Inverse Kinematics@116,190|line@180,189,0x10
+    «Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik@360:en:s4:label-crosses-line:Inverse Kinematics@116,190|line@180,189,0x10
+    «Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik@360:en:s4:label-crosses-line:drag me@290,372|circle@62,276,236x236
+    «drag me» (290,372) crossed by a circle sw=2.6 near (296,373)
+RED robotics/rb-ik@360:en:s5:label-crosses-line:Inverse Kinematics@116,190|line@180,189,0x10
+    «Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik@360:en:s5:label-crosses-line:⁦the ب path⁩@34,330|circle@43,258,136x136
+    «⁦the ب path⁩» (34,330) crossed by a circle sw=1.8 near (46,345)
+RED robotics/rb-localization@360:en:s1:label-crosses-line:Localization@141,190|line@180,189,0x10
+    «Localization» (141,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization@360:en:s1:label-crosses-line:1@116,338|line@110,356,140x0
+    «1» (116,338) crossed by a line sw=5.0 near (115,356)
+RED robotics/rb-localization@360:en:s1:label-crosses-line:2@236,338|line@110,356,140x0
+    «2» (236,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization@360:en:s1:label-crosses-line:3@236,252|line@110,251,140x0
+    «3» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization@360:en:s1:label-crosses-line:4@116,252|line@110,251,140x0
+    «4» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization@360:en:s1:label-crosses-line:3@236,252|line@237,269,1x3
+    «3» (236,252) crossed by a line sw=1.4 near (238,269)
+RED robotics/rb-localization@360:en:s1:label-crosses-line:1@116,338|line@120,341,3x2
+    «1» (116,338) crossed by a line sw=1.4 near (122,341)
+RED robotics/rb-localization@360:en:s2:label-crosses-line:Localization@141,190|line@180,189,0x10
+    «Localization» (141,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization@360:en:s2:label-crosses-line:1@116,338|line@110,356,140x0
+    «1» (116,338) crossed by a line sw=5.0 near (115,356)
+RED robotics/rb-localization@360:en:s2:label-crosses-line:2@236,338|line@110,356,140x0
+    «2» (236,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization@360:en:s2:label-crosses-line:3@236,252|line@110,251,140x0
+    «3» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization@360:en:s2:label-crosses-line:4@116,252|line@110,251,140x0
+    «4» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization@360:en:s2:label-crosses-line:3@236,252|line@237,269,1x3
+    «3» (236,252) crossed by a line sw=1.4 near (238,269)
+RED robotics/rb-localization@360:en:s2:label-crosses-line:1@116,338|line@120,341,3x2
+    «1» (116,338) crossed by a line sw=1.4 near (122,341)
+RED robotics/rb-localization@360:en:s3:label-crosses-line:Localization@141,190|line@180,189,0x10
+    «Localization» (141,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization@360:en:s3:label-crosses-line:1@116,338|line@110,356,140x0
+    «1» (116,338) crossed by a line sw=5.0 near (115,356)
+RED robotics/rb-localization@360:en:s3:label-crosses-line:2@236,338|line@110,356,140x0
+    «2» (236,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization@360:en:s3:label-crosses-line:3@236,252|line@110,251,140x0
+    «3» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization@360:en:s3:label-crosses-line:4@116,252|line@110,251,140x0
+    «4» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization@360:en:s3:label-crosses-line:3@236,252|line@238,266,2x3
+    «3» (236,252) crossed by a line sw=1.4 near (238,268)
+RED robotics/rb-localization@360:en:s3:label-crosses-line:4@116,252|line@116,264,3x0
+    «4» (116,252) crossed by a line sw=1.4 near (119,264)
+RED robotics/rb-localization@360:en:s3:label-crosses-line:ranging the landmarks weigh…@82,209|line@139,223,1x3
+    «ranging the landmarks weigh…» (82,209) crossed by a line sw=1.4 near (139,224)
+RED robotics/rb-localization@360:en:s3:label-crosses-line:1@116,338|line@114,342,3x1
+    «1» (116,338) crossed by a line sw=1.4 near (117,342)
+RED robotics/rb-localization@360:en:s3:label-crosses-line:1@116,338|line@120,311,37x35
+    «1» (116,338) crossed by a line sw=1.4 near (123,343)
+RED robotics/rb-localization@360:en:s3:label-crosses-line:2@236,338|line@157,311,84x35
+    «2» (236,338) crossed by a line sw=1.4 near (238,346)
+RED robotics/rb-localization@360:en:s3:label-crosses-line:3@236,252|line@157,261,84x50
+    «3» (236,252) crossed by a line sw=1.4 near (238,262)
+RED robotics/rb-localization@360:en:s3:label-crosses-line:4@116,252|line@120,261,37x50
+    «4» (116,252) crossed by a line sw=1.4 near (122,265)
+RED robotics/rb-localization@360:en:s4:label-crosses-line:Localization@141,190|line@180,189,0x10
+    «Localization» (141,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization@360:en:s4:label-crosses-line:1@116,338|line@110,356,140x0
+    «1» (116,338) crossed by a line sw=5.0 near (115,356)
+RED robotics/rb-localization@360:en:s4:label-crosses-line:2@236,338|line@110,356,140x0
+    «2» (236,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization@360:en:s4:label-crosses-line:3@236,252|line@110,251,140x0
+    «3» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization@360:en:s4:label-crosses-line:4@116,252|line@110,251,140x0
+    «4» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization@360:en:s4:label-crosses-line:3@236,252|line@238,266,2x3
+    «3» (236,252) crossed by a line sw=1.0 near (238,268)
+RED robotics/rb-localization@360:en:s4:label-crosses-line:4@116,252|line@116,264,3x0
+    «4» (116,252) crossed by a line sw=1.0 near (119,264)
+RED robotics/rb-localization@360:en:s4:label-crosses-line:the heavy are copied, the f…@73,218|line@122,226,1x3
+    «the heavy are copied, the f…» (73,218) crossed by a line sw=1.0 near (123,229)
+RED robotics/rb-localization@360:en:s4:label-crosses-line:the heavy are copied, the f…@73,218|line@139,223,1x3
+    «the heavy are copied, the f…» (73,218) crossed by a line sw=1.0 near (140,226)
+RED robotics/rb-localization@360:en:s4:label-crosses-line:1@116,338|line@114,342,3x1
+    «1» (116,338) crossed by a line sw=1.0 near (117,342)
+RED robotics/rb-localization@360:en:s5:label-crosses-line:Localization@141,190|line@180,189,0x10
+    «Localization» (141,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization@360:en:s5:label-crosses-line:1@116,338|line@110,356,140x0
+    «1» (116,338) crossed by a line sw=5.0 near (115,356)
+RED robotics/rb-localization@360:en:s5:label-crosses-line:2@236,338|line@110,356,140x0
+    «2» (236,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization@360:en:s5:label-crosses-line:3@236,252|line@110,251,140x0
+    «3» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization@360:en:s5:label-crosses-line:4@116,252|line@110,251,140x0
+    «4» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-planning@360:en:s1:label-crosses-line:A@86,325|circle@81,321,17x17
+    «A» (86,325) crossed by a circle sw=3.0 near (94,336)
+RED robotics/rb-planning@360:en:s1:label-crosses-line:B@266,209|circle@262,206,17x17
+    «B» (266,209) crossed by a circle sw=3.0 near (275,221)
+RED robotics/rb-planning@360:en:s1:label-crosses-line:A@86,325|line@90,214,181x115
+    «A» (86,325) crossed by a line sw=6.0 near (90,329)
+RED robotics/rb-planning@360:en:s1:label-crosses-line:B@266,209|line@90,214,181x115
+    «B» (266,209) crossed by a line sw=6.0 near (265,218)
+RED robotics/rb-planning@360:en:s2:label-crosses-line:A@86,325|circle@81,321,17x17
+    «A» (86,325) crossed by a circle sw=3.0 near (92,337)
+RED robotics/rb-planning@360:en:s2:label-crosses-line:B@266,209|circle@262,206,17x17
+    «B» (266,209) crossed by a circle sw=3.0 near (275,221)
+RED robotics/rb-planning@360:en:s3:label-crosses-line:A@86,325|circle@81,321,17x17
+    «A» (86,325) crossed by a circle sw=3.0 near (94,336)
+RED robotics/rb-planning@360:en:s3:label-crosses-line:B@266,209|circle@262,206,17x17
+    «B» (266,209) crossed by a circle sw=3.0 near (275,221)
+RED robotics/rb-planning@360:en:s4:label-crosses-line:A@86,325|circle@81,321,17x17
+    «A» (86,325) crossed by a circle sw=3.0 near (93,337)
+RED robotics/rb-planning@360:en:s4:label-crosses-line:B@266,209|circle@262,206,17x17
+    «B» (266,209) crossed by a circle sw=3.0 near (274,222)
+RED robotics/rb-planning@360:en:s4:label-crosses-line:A@86,325|polyline@90,214,181x115
+    «A» (86,325) crossed by a polyline sw=7.0 near (96,329)
+RED robotics/rb-planning@360:en:s4:label-crosses-line:B@266,209|polyline@90,214,181x115
+    «B» (266,209) crossed by a polyline sw=7.0 near (270,227)
+RED robotics/rb-planning@360:en:s4:label-crosses-line:A@86,325|line@90,329,2x0
+    «A» (86,325) crossed by a line sw=1.4 near (90,329)
+RED robotics/rb-planning@360:en:s5:label-crosses-line:A@86,325|circle@81,321,17x17
+    «A» (86,325) crossed by a circle sw=3.0 near (93,337)
+RED robotics/rb-planning@360:en:s5:label-crosses-line:B@266,209|circle@262,206,17x17
+    «B» (266,209) crossed by a circle sw=3.0 near (274,222)
+RED robotics/rb-planning@360:en:s5:label-crosses-line:A@86,325|polyline@90,214,181x115
+    «A» (86,325) crossed by a polyline sw=7.0 near (90,329)
+RED robotics/rb-planning@360:en:s5:label-crosses-line:B@266,209|polyline@90,214,181x115
+    «B» (266,209) crossed by a polyline sw=7.0 near (270,227)
+RED robotics/rb-ros@360:en:s1:label-crosses-line:ROS 2 & Simulation@117,197|line@180,189,0x10
+    «ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros@360:en:s2:label-crosses-line:ROS 2 & Simulation@117,197|line@180,189,0x10
+    «ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros@360:en:s3:label-crosses-line:ROS 2 & Simulation@117,197|line@180,189,0x10
+    «ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros@360:en:s4:label-crosses-line:ROS 2 & Simulation@117,197|line@180,189,0x10
+    «ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros@360:en:s5:label-crosses-line:ROS 2 & Simulation@117,197|line@180,189,0x10
+    «ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ai@360:en:s1:label-crosses-label:brittle: any change stops it@66,314|the line@73,303
+    «brittle: any change stops it» (66,314) ∩ «the line» (73,303) by 41×4 px
+RED robotics/rb-ai@360:en:s1:label-crosses-label:brittle: any change stops it@66,314|the bin@204,303
+    «brittle: any change stops it» (66,314) ∩ «the bin» (204,303) by 5×4 px
+RED robotics/rb-ai@360:en:s2:label-crosses-line:inside simulation@132,235|path@95,245,169x46
+    «inside simulation» (132,235) crossed by a path sw=4.0 near (221,251)
+RED robotics/rb-ai@360:en:s3:label-crosses-line:1@248,299|line@218,306,78x0
+    «1» (248,299) crossed by a line sw=2.5 near (248,306)
+RED robotics/rb-ai@360:en:s3:label-crosses-line:1@248,299|path@247,306,19x8
+    «1» (248,299) crossed by a path sw=1.4 near (248,306)
+RED robotics/rb-ai@360:en:s3:label-crosses-line:2@255,283|line@257,289,6x16
+    «2» (255,283) crossed by a line sw=11.1 near (261,295)
+RED robotics/rb-ai@360:en:s3:label-crosses-line:2@255,283|line@260,275,3x14
+    «2» (255,283) crossed by a line sw=10.5 near (262,282)
+RED robotics/rb-ai@360:en:s3:label-crosses-line:shadow@106,266|path@139,250,83x19
+    «shadow» (106,266) crossed by a path sw=1.8 near (139,269)
+RED robotics/rb-ai@360:en:s4:label-crosses-line:1@274,300|path@273,307,19x8
+    «1» (274,300) crossed by a path sw=1.4 near (275,307)
+RED robotics/rb-ai@360:en:s4:label-crosses-line:motion@264,314|path@273,307,19x8
+    «motion» (264,314) crossed by a path sw=1.4 near (289,315)
+RED robotics/rb-ai@360:en:s4:label-crosses-line:motion@264,314|line@263,315,40x0
+    «motion» (264,314) crossed by a line sw=2.0 near (264,315)
+RED robotics/rb-ai@360:en:s4:label-crosses-line:motion@264,314|line@262,315,2x3
+    «motion» (264,314) crossed by a line sw=1.6 near (265,315)
+RED robotics/rb-ai@360:en:s4:label-crosses-line:motion@264,314|line@267,315,2x3
+    «motion» (264,314) crossed by a line sw=1.6 near (269,315)
+RED robotics/rb-ai@360:en:s4:label-crosses-line:motion@264,314|line@271,315,2x3
+    «motion» (264,314) crossed by a line sw=1.6 near (274,315)
+RED robotics/rb-ai@360:en:s4:label-crosses-line:motion@264,314|line@276,315,2x3
+    «motion» (264,314) crossed by a line sw=1.6 near (278,315)
+RED robotics/rb-ai@360:en:s4:label-crosses-line:motion@264,314|line@280,315,2x3
+    «motion» (264,314) crossed by a line sw=1.6 near (283,315)
+RED robotics/rb-ai@360:en:s4:label-crosses-line:motion@264,314|line@285,315,2x3
+    «motion» (264,314) crossed by a line sw=1.6 near (287,315)
+RED robotics/rb-ai@360:en:s4:label-crosses-line:motion@264,314|line@289,315,2x3
+    «motion» (264,314) crossed by a line sw=1.6 near (292,315)
+RED robotics/rb-ai@360:en:s4:label-crosses-line:motion@264,314|line@294,315,2x3
+    «motion» (264,314) crossed by a line sw=1.6 near (296,315)
+RED robotics/rb-ai@360:en:s4:label-crosses-line:motion@264,314|line@298,315,2x3
+    «motion» (264,314) crossed by a line sw=1.6 near (301,315)
+RED robotics/rb-ai@360:en:s4:label-crosses-line:1@274,300|line@283,286,10x21
+    «1» (274,300) crossed by a line sw=13.7 near (283,307)
+RED robotics/rb-ai@360:en:s4:label-crosses-line:2@284,279|line@283,286,10x21
+    «2» (284,279) crossed by a line sw=13.7 near (290,292)
+RED robotics/rb-ai@360:en:s4:label-crosses-line:2@284,279|line@289,266,4x20
+    «2» (284,279) crossed by a line sw=12.4 near (293,285)
+RED robotics/rb-ai@360:en:s4:label-crosses-label:one model@150,253|VLA@170,265
+    «one model» (150,253) ∩ «VLA» (170,265) by 21×3 px
+RED robotics/rb-safety@360:en:s1:label-crosses-line:Safety, Applications & Ethi…@86,197|line@180,189,0x10
+    «Safety, Applications & Ethi…» (86,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety@360:en:s2:label-crosses-line:Safety, Applications & Ethi…@86,197|line@180,189,0x10
+    «Safety, Applications & Ethi…» (86,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety@360:en:s3:label-crosses-line:Safety, Applications & Ethi…@86,197|line@180,189,0x10
+    «Safety, Applications & Ethi…» (86,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety@360:en:s4:label-crosses-line:Safety, Applications & Ethi…@86,197|line@180,189,0x10
+    «Safety, Applications & Ethi…» (86,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety@360:en:s4:label-crosses-line:2@126,320|circle@81,321,54x54
+    «2» (126,320) crossed by a circle sw=2.0 near (126,329)
+RED robotics/rb-safety@360:en:s5:label-crosses-line:Safety, Applications & Ethi…@86,197|line@180,189,0x10
+    «Safety, Applications & Ethi…» (86,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-variables@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-variables@360:en:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-variables@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-variables@360:en:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-variables@360:en:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-types@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-types@360:en:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-types@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-types@360:en:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-types@360:en:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-operators@360:en:s1:label-crosses-line:Operators in Python@115,197|line@180,189,0x10
+    «Operators in Python» (115,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators@360:en:s1:label-crosses-label:3.5@177,411|float@174,412
+    «3.5» (177,411) ∩ «float» (174,412) by 20×16 px
+RED python/py-operators@360:en:s2:label-crosses-line:Operators in Python@115,197|line@180,189,0x10
+    «Operators in Python» (115,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators@360:en:s3:label-crosses-line:Operators in Python@115,197|line@180,189,0x10
+    «Operators in Python» (115,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators@360:en:s4:label-crosses-line:Operators in Python@115,197|line@180,189,0x10
+    «Operators in Python» (115,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators@360:en:s5:label-crosses-line:Operators in Python@115,197|line@180,189,0x10
+    «Operators in Python» (115,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions@360:en:s1:label-crosses-line:Conditions in Python@113,197|line@180,189,0x10
+    «Conditions in Python» (113,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions@360:en:s2:label-crosses-line:Conditions in Python@113,197|line@180,189,0x10
+    «Conditions in Python» (113,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions@360:en:s2:label-crosses-line:score@219,302|path@200,305,69x141
+    «score» (219,302) crossed by a path sw=2.0 near (219,318)
+RED python/py-conditions@360:en:s2:label-crosses-line:grade@219,320|path@200,305,69x141
+    «grade» (219,320) crossed by a path sw=2.0 near (221,320)
+RED python/py-conditions@360:en:s2:label-crosses-label:grade@223,464|"ممتاز"@218,477
+    «grade» (223,464) ∩ «"ممتاز"» (218,477) by 34×2 px
+RED python/py-conditions@360:en:s3:label-crosses-line:Conditions in Python@113,197|line@180,189,0x10
+    «Conditions in Python» (113,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions@360:en:s4:label-crosses-line:Conditions in Python@113,197|line@180,189,0x10
+    «Conditions in Python» (113,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions@360:en:s4:label-crosses-line:1@56,365|line@60,380,0x114
+    «1» (56,365) crossed by a line sw=1.2 near (60,380)
+RED python/py-conditions@360:en:s4:label-crosses-line:2@81,365|line@85,380,0x114
+    «2» (81,365) crossed by a line sw=1.2 near (85,380)
+RED python/py-conditions@360:en:s4:label-crosses-line:if logged_in:@60,365|line@85,380,0x114
+    «if logged_in:» (60,365) crossed by a line sw=1.2 near (85,380)
+RED python/py-conditions@360:en:s4:label-crosses-line:3@107,365|line@111,380,0x114
+    «3» (107,365) crossed by a line sw=1.2 near (111,380)
+RED python/py-conditions@360:en:s4:label-crosses-line:if logged_in:@60,365|line@111,380,0x114
+    «if logged_in:» (60,365) crossed by a line sw=1.2 near (111,380)
+RED python/py-conditions@360:en:s4:label-crosses-label:badge = "لا شيء"@50,356|1@56,365
+    «badge = "لا شيء"» (50,356) ∩ «1» (56,365) by 8×9 px
+RED python/py-conditions@360:en:s4:label-crosses-label:badge = "لا شيء"@50,356|2@81,365
+    «badge = "لا شيء"» (50,356) ∩ «2» (81,365) by 8×9 px
+RED python/py-conditions@360:en:s4:label-crosses-label:badge = "لا شيء"@50,356|3@107,365
+    «badge = "لا شيء"» (50,356) ∩ «3» (107,365) by 8×9 px
+RED python/py-conditions@360:en:s4:label-crosses-label:badge = "لا شيء"@50,356|if logged_in:@60,365
+    «badge = "لا شيء"» (50,356) ∩ «if logged_in:» (60,365) by 71×9 px
+RED python/py-conditions@360:en:s4:label-crosses-label:1@56,365|if logged_in:@60,365
+    «1» (56,365) ∩ «if logged_in:» (60,365) by 4×16 px
+RED python/py-conditions@360:en:s4:label-crosses-label:2@81,365|if logged_in:@60,365
+    «2» (81,365) ∩ «if logged_in:» (60,365) by 8×16 px
+RED python/py-conditions@360:en:s4:label-crosses-label:3@107,365|if logged_in:@60,365
+    «3» (107,365) ∩ «if logged_in:» (60,365) by 8×16 px
+RED python/py-conditions@360:en:s5:label-crosses-line:Conditions in Python@113,197|line@180,189,0x10
+    «Conditions in Python» (113,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions@360:en:s5:label-crosses-label:label@165,464|"ناجح"@160,477
+    «label» (165,464) ∩ «"ناجح"» (160,477) by 30×2 px
+RED python/py-loops@360:en:s1:label-crosses-line:Loops in Python@129,197|line@180,189,0x10
+    «Loops in Python» (129,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops@360:en:s1:label-crosses-line:تمر@78,422|line@49,430,262x0
+    «تمر» (78,422) crossed by a line sw=2.0 near (77,430)
+RED python/py-loops@360:en:s1:label-crosses-line:قهوة@168,422|line@49,430,262x0
+    «قهوة» (168,422) crossed by a line sw=2.0 near (168,430)
+RED python/py-loops@360:en:s1:label-crosses-line:هيل@262,422|line@49,430,262x0
+    «هيل» (262,422) crossed by a line sw=2.0 near (263,430)
+RED python/py-loops@360:en:s2:label-crosses-line:Loops in Python@129,197|line@180,189,0x10
+    «Loops in Python» (129,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops@360:en:s3:label-crosses-line:Loops in Python@129,197|line@180,189,0x10
+    «Loops in Python» (129,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops@360:en:s3:label-crosses-line:the condition lamp@34,448|line@30,454,10x0
+    «the condition lamp» (34,448) crossed by a line sw=1.5 near (35,454)
+RED python/py-loops@360:en:s3:label-crosses-line:the condition lamp@34,448|path@89,451,147x36
+    «the condition lamp» (34,448) crossed by a path sw=2.0 near (92,462)
+RED python/py-loops@360:en:s4:label-crosses-line:Loops in Python@129,197|line@180,189,0x10
+    «Loops in Python» (129,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops@360:en:s4:label-crosses-line:a@65,425|line@57,434,246x0
+    «a» (65,425) crossed by a line sw=3.0 near (66,434)
+RED python/py-loops@360:en:s4:label-crosses-line:b@112,425|line@57,434,246x0
+    «b» (112,425) crossed by a line sw=3.0 near (114,434)
+RED python/py-loops@360:en:s4:label-crosses-line:c@161,425|line@57,434,246x0
+    «c» (161,425) crossed by a line sw=3.0 near (161,434)
+RED python/py-loops@360:en:s4:label-crosses-line:d@208,425|line@57,434,246x0
+    «d» (208,425) crossed by a line sw=3.0 near (208,434)
+RED python/py-loops@360:en:s4:label-crosses-line:e@256,425|line@57,434,246x0
+    «e» (256,425) crossed by a line sw=3.0 near (256,434)
+RED python/py-loops@360:en:s4:label-crosses-line:d@208,425|circle@190,422,24x24
+    «d» (208,425) crossed by a circle sw=1.4 near (213,434)
+RED python/py-loops@360:en:s5:label-crosses-line:Loops in Python@129,197|line@180,189,0x10
+    «Loops in Python» (129,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops@360:en:s5:label-crosses-line:قهوة@123,419|path@147,413,6x6
+    «قهوة» (123,419) crossed by a path sw=2.4 near (147,419)
+RED python/py-functions@360:en:s1:label-crosses-line:Functions in Python@117,197|line@180,189,0x10
+    «Functions in Python» (117,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions@360:en:s2:label-crosses-line:Functions in Python@117,197|line@180,189,0x10
+    «Functions in Python» (117,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions@360:en:s3:label-crosses-line:Functions in Python@117,197|line@180,189,0x10
+    «Functions in Python» (117,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions@360:en:s4:label-crosses-line:Functions in Python@117,197|line@180,189,0x10
+    «Functions in Python» (117,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions@360:en:s5:label-crosses-line:Functions in Python@117,197|line@180,189,0x10
+    «Functions in Python» (117,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists@360:en:s1:label-crosses-line:Lists in Python@134,197|line@180,189,0x10
+    «Lists in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists@360:en:s2:label-crosses-line:Lists in Python@134,197|line@180,189,0x10
+    «Lists in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists@360:en:s3:label-crosses-line:Lists in Python@134,197|line@180,189,0x10
+    «Lists in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists@360:en:s3:label-crosses-label:last@50,377|len 3@38,391
+    «last» (50,377) ∩ «len 3» (38,391) by 17×2 px
+RED python/py-lists@360:en:s4:label-crosses-line:Lists in Python@134,197|line@180,189,0x10
+    «Lists in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists@360:en:s5:label-crosses-line:Lists in Python@134,197|line@180,189,0x10
+    «Lists in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts@360:en:s1:label-crosses-line:Dictionaries in Python@109,197|line@180,189,0x10
+    «Dictionaries in Python» (109,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts@360:en:s2:label-crosses-line:Dictionaries in Python@109,197|line@180,189,0x10
+    «Dictionaries in Python» (109,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts@360:en:s2:label-crosses-line:"phone"@120,390|path@112,300,68x196
+    «"phone"» (120,390) crossed by a path sw=2.0 near (130,390)
+RED python/py-dicts@360:en:s2:label-crosses-line:"الرياض"@175,490|path@112,300,68x196
+    «"الرياض"» (175,490) crossed by a path sw=2.0 near (175,491)
+RED python/py-dicts@360:en:s3:label-crosses-line:Dictionaries in Python@109,197|line@180,189,0x10
+    «Dictionaries in Python» (109,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts@360:en:s3:label-crosses-line:⁦"—"⁩@290,334|path@271,300,19x161
+    «⁦"—"⁩» (290,334) crossed by a path sw=1.8 near (289,350)
+RED python/py-dicts@360:en:s4:label-crosses-line:Dictionaries in Python@109,197|line@180,189,0x10
+    «Dictionaries in Python» (109,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts@360:en:s5:label-crosses-line:Dictionaries in Python@109,197|line@180,189,0x10
+    «Dictionaries in Python» (109,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets@360:en:s1:label-crosses-line:Sets in Python@134,197|line@180,189,0x10
+    «Sets in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets@360:en:s2:label-crosses-line:Sets in Python@134,197|line@180,189,0x10
+    «Sets in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets@360:en:s3:label-crosses-line:Sets in Python@134,197|line@180,189,0x10
+    «Sets in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets@360:en:s3:label-crosses-line:s1@111,414|circle@93,413,102x102
+    «s1» (111,414) crossed by a circle sw=2.2 near (112,424)
+RED python/py-sets@360:en:s3:label-crosses-line:s2@246,414|circle@177,413,102x102
+    «s2» (246,414) crossed by a circle sw=2.2 near (247,417)
+RED python/py-sets@360:en:s4:label-crosses-line:Sets in Python@134,197|line@180,189,0x10
+    «Sets in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets@360:en:s4:label-crosses-line:s1@111,414|circle@93,413,102x102
+    «s1» (111,414) crossed by a circle sw=2.2 near (112,424)
+RED python/py-sets@360:en:s4:label-crosses-line:s2@246,414|circle@177,413,102x102
+    «s2» (246,414) crossed by a circle sw=2.2 near (247,417)
+RED python/py-sets@360:en:s5:label-crosses-line:Sets in Python@134,197|line@180,189,0x10
+    «Sets in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples@360:en:s1:label-crosses-line:Tuples in Python@127,197|line@180,189,0x10
+    «Tuples in Python» (127,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples@360:en:s2:label-crosses-line:Tuples in Python@127,197|line@180,189,0x10
+    «Tuples in Python» (127,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples@360:en:s2:label-crosses-line:variables@50,306|path@103,297,8x65
+    «variables» (50,306) crossed by a path sw=2.0 near (104,306)
+RED python/py-tuples@360:en:s3:label-crosses-line:Tuples in Python@127,197|line@180,189,0x10
+    «Tuples in Python» (127,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples@360:en:s4:label-crosses-line:Tuples in Python@127,197|line@180,189,0x10
+    «Tuples in Python» (127,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples@360:en:s5:label-crosses-line:Tuples in Python@127,197|line@180,189,0x10
+    «Tuples in Python» (127,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop@360:en:s1:label-crosses-line:Objects & Classes in Python@90,197|line@180,189,0x10
+    «Objects & Classes in Python» (90,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop@360:en:s2:label-crosses-line:Objects & Classes in Python@90,197|line@180,189,0x10
+    «Objects & Classes in Python» (90,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop@360:en:s3:label-crosses-line:Objects & Classes in Python@90,197|line@180,189,0x10
+    «Objects & Classes in Python» (90,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop@360:en:s4:label-crosses-line:Objects & Classes in Python@90,197|line@180,189,0x10
+    «Objects & Classes in Python» (90,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop@360:en:s5:label-crosses-line:Objects & Classes in Python@90,197|line@180,189,0x10
+    «Objects & Classes in Python» (90,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules@360:en:s1:label-crosses-line:Modules in Python@121,197|line@180,189,0x10
+    «Modules in Python» (121,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules@360:en:s2:label-crosses-line:Modules in Python@121,197|line@180,189,0x10
+    «Modules in Python» (121,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules@360:en:s2:label-crosses-line:floor()@114,418|path@57,416,79x79
+    «floor()» (114,418) crossed by a path sw=2.0 near (115,418)
+RED python/py-modules@360:en:s2:label-crosses-line:sin()@119,439|path@57,416,79x79
+    «sin()» (119,439) crossed by a path sw=2.0 near (136,439)
+RED python/py-modules@360:en:s2:label-crosses-line:the namespace shelf@72,484|path@57,416,79x79
+    «the namespace shelf» (72,484) crossed by a path sw=2.0 near (136,486)
+RED python/py-modules@360:en:s2:label-crosses-label:math@235,355|module@262,355
+    «math» (235,355) ∩ «module» (262,355) by 5×16 px
+RED python/py-modules@360:en:s3:label-crosses-line:Modules in Python@121,197|line@180,189,0x10
+    «Modules in Python» (121,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules@360:en:s3:label-crosses-label:root@235,355|built-in sqrt@235,355
+    «root» (235,355) ∩ «built-in sqrt» (235,355) by 24×16 px
+RED python/py-modules@360:en:s3:label-crosses-label:root@235,355|the name directly@211,356
+    «root» (235,355) ∩ «the name directly» (211,356) by 24×15 px
+RED python/py-modules@360:en:s3:label-crosses-label:built-in sqrt@235,355|the name directly@211,356
+    «built-in sqrt» (235,355) ∩ «the name directly» (211,356) by 73×15 px
+RED python/py-modules@360:en:s4:label-crosses-line:Modules in Python@121,197|line@180,189,0x10
+    «Modules in Python» (121,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules@360:en:s4:label-crosses-label:__name__@58,436|"__main__"@91,436
+    «__name__» (58,436) ∩ «"__main__"» (91,436) by 29×16 px
+RED python/py-modules@360:en:s5:label-crosses-line:Modules in Python@121,197|line@180,189,0x10
+    «Modules in Python» (121,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules@360:en:s5:label-crosses-label:shop@235,355|package@258,355
+    «shop» (235,355) ∩ «package» (258,355) by 6×16 px
+RED python/py-files@360:en:s1:label-crosses-line:Files in Python@133,197|line@180,189,0x10
+    «Files in Python» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files@360:en:s2:label-crosses-line:Files in Python@133,197|line@180,189,0x10
+    «Files in Python» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files@360:en:s3:label-crosses-line:Files in Python@133,197|line@180,189,0x10
+    «Files in Python» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files@360:en:s3:label-crosses-line:read()@135,326|path@108,325,141x10
+    «read()» (135,326) crossed by a path sw=2.0 near (134,329)
+RED python/py-files@360:en:s3:label-crosses-line:السطر الأول@53,346|path@108,355,141x52
+    «السطر الأول» (53,346) crossed by a path sw=2.0 near (108,355)
+RED python/py-files@360:en:s3:label-crosses-line:السطر الثاني@53,367|path@108,379,118x95
+    «السطر الثاني» (53,367) crossed by a path sw=2.0 near (108,379)
+RED python/py-files@360:en:s3:label-crosses-line:readline()@124,396|path@108,379,118x95
+    «readline()» (124,396) crossed by a path sw=2.0 near (127,397)
+RED python/py-files@360:en:s4:label-crosses-line:Files in Python@133,197|line@180,189,0x10
+    «Files in Python» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files@360:en:s5:label-crosses-line:Files in Python@133,197|line@180,189,0x10
+    «Files in Python» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files@360:en:s5:label-crosses-line:B1@281,424|path@301,443,7x7
+    «B1» (281,424) crossed by a path sw=2.4 near (301,443)
+RED python/py-files@360:en:s5:label-crosses-line:D8@302,425|path@301,443,7x7
+    «D8» (302,425) crossed by a path sw=2.4 near (301,443)
+RED python/py-files@360:en:s5:label-crosses-line:A7@301,446|path@301,443,7x7
+    «A7» (301,446) crossed by a path sw=2.4 near (306,447)
+RED python/py-files@360:en:s5:label-crosses-line:D8@281,446|path@301,443,7x7
+    «D8» (281,446) crossed by a path sw=2.4 near (301,450)
+RED python/py-files@360:en:s5:label-crosses-label:AD@220,446|mangled text@232,464
+    «AD» (220,446) ∩ «mangled text» (232,464) by 10×3 px
+RED python/py-files@360:en:s5:label-crosses-label:D8@242,447|mangled text@232,464
+    «D8» (242,447) ∩ «mangled text» (232,464) by 20×2 px
+RED python/py-files@360:en:s5:label-crosses-label:D8@281,446|mangled text@232,464
+    «D8» (281,446) ∩ «mangled text» (232,464) by 21×3 px
+RED python/py-files@360:en:s5:label-crosses-label:A7@301,446|mangled text@232,464
+    «A7» (301,446) ∩ «mangled text» (232,464) by 10×2 px
+RED python/py-exceptions@360:en:s1:label-crosses-line:Exceptions in Python@112,197|line@180,189,0x10
+    «Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions@360:en:s2:label-crosses-line:Exceptions in Python@112,197|line@180,189,0x10
+    «Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions@360:en:s3:label-crosses-line:Exceptions in Python@112,197|line@180,189,0x10
+    «Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions@360:en:s4:label-crosses-line:Exceptions in Python@112,197|line@180,189,0x10
+    «Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions@360:en:s4:label-crosses-label:n = int(input())@139,373|the risky code@140,386
+    «n = int(input())» (139,373) ∩ «the risky code» (140,386) by 81×3 px
+RED python/py-exceptions@360:en:s5:label-crosses-line:Exceptions in Python@112,197|line@180,189,0x10
+    «Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-libraries@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-libraries@360:en:s2:label-crosses-line:Libraries in Python@119,197|line@180,189,0x10
+    «Libraries in Python» (119,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-libraries@360:en:s2:label-crosses-line:ships with the language, wo…@49,421|path@87,394,25x145
+    «ships with the language, wo…» (49,421) crossed by a path sw=2.0 near (89,422)
+RED python/py-libraries@360:en:s3:label-crosses-line:Libraries in Python@119,197|line@180,189,0x10
+    «Libraries in Python» (119,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-libraries@360:en:s4:label-crosses-line:Libraries in Python@119,197|line@180,189,0x10
+    «Libraries in Python» (119,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-libraries@360:en:s5:label-crosses-line:Libraries in Python@119,197|line@180,189,0x10
+    «Libraries in Python» (119,197) crossed by a line sw=1.5 near (180,198)

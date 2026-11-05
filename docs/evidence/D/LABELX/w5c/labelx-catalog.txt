@@ -1,0 +1,2738 @@
+LABELX fleet census — MERGED CATALOG (the three width passes joined; owner lanes per OWNERSHIP.md)
+FINISH-LINE item: «No label crosses a line or another label, at 1440, 390 and 360 (bbox ∩ polyline = ∅)»
+probe: VERBATIM fl18 model (occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px); REPORTS-ONLY — measure, fix nothing
+coverage: 45 concepts × 2 langs × 3 widths × every step — 1225 finding row(s) (+252 env rows disclosed: stage-missing/probe-error pages had no measurement; zero-finding pages bank no row by design — the fleet census records findings, not every frame)
+findings: 1225 row(s) — {'label-crosses-line': 1078, 'label-crosses-label': 147} | by width: {1440: 93, 390: 569, 360: 563}
+concepts with findings: 24 | by lane: {'UNASSIGNED': 294, 'w8b': 274, 'w3e': 256, 'w6d': 238, 'w1i': 138, 'w5b': 14, 'w5c': 11}
+
+## per-concept counts
+  robotics/rb-localization: 184 row(s) — owner w3e (hint: rb-localization ray-labels (159293f5))
+  robotics/rb-frames: 145 row(s) — owner w8b (hint: rb-frames phone-fit)
+  robotics/rb-ai: 100 row(s) — owner w8b (hint: FL63-AI-w8b)
+  python/py-conditions: 86 row(s) — owner UNASSIGNED (hint: pre-fleet history only)
+  python/py-loops: 76 row(s) — owner w6d (hint: — (a31d2e13 data fix))
+  robotics/rb-planning: 72 row(s) — owner w3e (hint: FL18-desktop + FL65-w3e)
+  python/py-files: 58 row(s) — owner w6d (hint: — (a31d2e13 data fix))
+  python/py-modules: 54 row(s) — owner w6d (hint: — (a31d2e13 data fix))
+  robotics/rb-kinematics: 50 row(s) — owner w6d (hint: FL63 hand-off: «rb-kinematics stays w5's» (w6d claim msg) — hint w5c lineage)
+  robotics/rb-ik: 40 row(s) — owner UNASSIGNED (hint: pre-fleet history only)
+  python/py-sets: 38 row(s) — owner w1i (hint: D15 (8ad19d74))
+  robotics/rb-pid: 35 row(s) — owner UNASSIGNED (hint: pre-fleet history only)
+  robotics/rb-safety: 35 row(s) — owner UNASSIGNED (hint: pre-fleet history only)
+  python/py-dicts: 33 row(s) — owner w1i (hint: D15 (14a7ee3d))
+  robotics/rb-sensors: 29 row(s) — owner w8b (hint: FL63-AI-w8b / rb-sensors phone-fit laws)
+  python/py-lists: 28 row(s) — owner UNASSIGNED (hint: pre-fleet history only)
+  python/py-oop: 27 row(s) — owner w1i (hint: D15-oop (c57fa07a))
+  python/py-tuples: 25 row(s) — owner UNASSIGNED (hint: pre-fleet history only)
+  python/py-operators: 24 row(s) — owner UNASSIGNED (hint: pre-fleet history only)
+  robotics/rb-ros: 21 row(s) — owner UNASSIGNED (hint: pre-fleet history only (cde7dc29 was a global FL63 pass))
+  python/py-exceptions: 20 row(s) — owner w1i (hint: D15 (051d4824))
+  python/py-functions: 20 row(s) — owner w1i (hint: D15 (afbdea88))
+  python/py-libraries: 14 row(s) — owner w5b (hint: py-libraries-s1-stage (72f4c07b))
+  robotics/rb-actuators: 11 row(s) — owner w5c (hint: FL63-w5c (this lane))
+
+## every crossing (concept · step · lang · width · kind · owner · detail)
+RED python/py-conditions s1 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الشروط في بايثون» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions s2 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الشروط في بايثون» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions s2 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «score» (219,302) crossed by a path sw=2.0 near (219,318)
+RED python/py-conditions s2 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «grade» (219,320) crossed by a path sw=2.0 near (221,320)
+RED python/py-conditions s2 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «grade» (223,464) ∩ «"ممتاز"» (218,477) by 34×2 px
+RED python/py-conditions s3 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الشروط في بايثون» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions s4 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الشروط في بايثون» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions s4 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «1» (56,365) crossed by a line sw=1.2 near (60,380)
+RED python/py-conditions s4 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «2» (81,365) crossed by a line sw=1.2 near (85,380)
+RED python/py-conditions s4 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «if logged_in:» (60,365) crossed by a line sw=1.2 near (85,380)
+RED python/py-conditions s4 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «3» (107,365) crossed by a line sw=1.2 near (111,380)
+RED python/py-conditions s4 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «if logged_in:» (60,365) crossed by a line sw=1.2 near (111,380)
+RED python/py-conditions s4 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «badge = "لا شيء"» (50,356) ∩ «1» (56,365) by 8×9 px
+RED python/py-conditions s4 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «badge = "لا شيء"» (50,356) ∩ «2» (81,365) by 8×9 px
+RED python/py-conditions s4 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «badge = "لا شيء"» (50,356) ∩ «3» (107,365) by 8×9 px
+RED python/py-conditions s4 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «badge = "لا شيء"» (50,356) ∩ «if logged_in:» (60,365) by 71×9 px
+RED python/py-conditions s4 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «1» (56,365) ∩ «if logged_in:» (60,365) by 4×16 px
+RED python/py-conditions s4 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «2» (81,365) ∩ «if logged_in:» (60,365) by 8×16 px
+RED python/py-conditions s4 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «3» (107,365) ∩ «if logged_in:» (60,365) by 8×16 px
+RED python/py-conditions s5 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الشروط في بايثون» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions s5 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «label» (165,464) ∩ «"ناجح"» (160,477) by 30×2 px
+RED python/py-conditions s1 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Conditions in Python» (113,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions s2 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Conditions in Python» (113,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions s2 en@360 [label-crosses-line] owner=UNASSIGNED
+    «score» (219,302) crossed by a path sw=2.0 near (219,318)
+RED python/py-conditions s2 en@360 [label-crosses-line] owner=UNASSIGNED
+    «grade» (219,320) crossed by a path sw=2.0 near (221,320)
+RED python/py-conditions s2 en@360 [label-crosses-label] owner=UNASSIGNED
+    «grade» (223,464) ∩ «"ممتاز"» (218,477) by 34×2 px
+RED python/py-conditions s3 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Conditions in Python» (113,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions s4 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Conditions in Python» (113,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions s4 en@360 [label-crosses-line] owner=UNASSIGNED
+    «1» (56,365) crossed by a line sw=1.2 near (60,380)
+RED python/py-conditions s4 en@360 [label-crosses-line] owner=UNASSIGNED
+    «2» (81,365) crossed by a line sw=1.2 near (85,380)
+RED python/py-conditions s4 en@360 [label-crosses-line] owner=UNASSIGNED
+    «if logged_in:» (60,365) crossed by a line sw=1.2 near (85,380)
+RED python/py-conditions s4 en@360 [label-crosses-line] owner=UNASSIGNED
+    «3» (107,365) crossed by a line sw=1.2 near (111,380)
+RED python/py-conditions s4 en@360 [label-crosses-line] owner=UNASSIGNED
+    «if logged_in:» (60,365) crossed by a line sw=1.2 near (111,380)
+RED python/py-conditions s4 en@360 [label-crosses-label] owner=UNASSIGNED
+    «badge = "لا شيء"» (50,356) ∩ «1» (56,365) by 8×9 px
+RED python/py-conditions s4 en@360 [label-crosses-label] owner=UNASSIGNED
+    «badge = "لا شيء"» (50,356) ∩ «2» (81,365) by 8×9 px
+RED python/py-conditions s4 en@360 [label-crosses-label] owner=UNASSIGNED
+    «badge = "لا شيء"» (50,356) ∩ «3» (107,365) by 8×9 px
+RED python/py-conditions s4 en@360 [label-crosses-label] owner=UNASSIGNED
+    «badge = "لا شيء"» (50,356) ∩ «if logged_in:» (60,365) by 71×9 px
+RED python/py-conditions s4 en@360 [label-crosses-label] owner=UNASSIGNED
+    «1» (56,365) ∩ «if logged_in:» (60,365) by 4×16 px
+RED python/py-conditions s4 en@360 [label-crosses-label] owner=UNASSIGNED
+    «2» (81,365) ∩ «if logged_in:» (60,365) by 8×16 px
+RED python/py-conditions s4 en@360 [label-crosses-label] owner=UNASSIGNED
+    «3» (107,365) ∩ «if logged_in:» (60,365) by 8×16 px
+RED python/py-conditions s5 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Conditions in Python» (113,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-conditions s5 en@360 [label-crosses-label] owner=UNASSIGNED
+    «label» (165,464) ∩ «"ناجح"» (160,477) by 30×2 px
+RED python/py-conditions s1 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «الشروط في بايثون» (142,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-conditions s2 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «الشروط في بايثون» (142,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-conditions s2 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «score» (238,314) crossed by a path sw=2.0 near (238,331)
+RED python/py-conditions s2 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «grade» (238,333) crossed by a path sw=2.0 near (242,334)
+RED python/py-conditions s2 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «grade» (243,491) ∩ «"ممتاز"» (236,506) by 35×3 px
+RED python/py-conditions s3 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «الشروط في بايثون» (142,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-conditions s4 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «الشروط في بايثون» (142,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-conditions s4 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «1» (59,383) crossed by a line sw=1.2 near (63,398)
+RED python/py-conditions s4 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «2» (87,383) crossed by a line sw=1.2 near (91,398)
+RED python/py-conditions s4 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «if logged_in:» (63,383) crossed by a line sw=1.2 near (91,398)
+RED python/py-conditions s4 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «3» (115,383) crossed by a line sw=1.2 near (119,398)
+RED python/py-conditions s4 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «if logged_in:» (63,383) crossed by a line sw=1.2 near (119,398)
+RED python/py-conditions s4 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «badge = "لا شيء"» (53,372) ∩ «1» (59,383) by 8×10 px
+RED python/py-conditions s4 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «badge = "لا شيء"» (53,372) ∩ «2» (87,383) by 8×10 px
+RED python/py-conditions s4 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «badge = "لا شيء"» (53,372) ∩ «3» (115,383) by 8×10 px
+RED python/py-conditions s4 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «badge = "لا شيء"» (53,372) ∩ «if logged_in:» (63,383) by 78×10 px
+RED python/py-conditions s4 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «1» (59,383) ∩ «if logged_in:» (63,383) by 4×18 px
+RED python/py-conditions s4 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «2» (87,383) ∩ «if logged_in:» (63,383) by 8×18 px
+RED python/py-conditions s4 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «3» (115,383) ∩ «if logged_in:» (63,383) by 8×18 px
+RED python/py-conditions s5 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «الشروط في بايثون» (142,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-conditions s5 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «label» (179,491) ∩ «"ناجح"» (171,506) by 31×3 px
+RED python/py-conditions s1 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Conditions in Python» (115,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-conditions s2 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Conditions in Python» (115,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-conditions s2 en@390 [label-crosses-line] owner=UNASSIGNED
+    «score» (238,314) crossed by a path sw=2.0 near (238,331)
+RED python/py-conditions s2 en@390 [label-crosses-line] owner=UNASSIGNED
+    «grade» (238,333) crossed by a path sw=2.0 near (242,334)
+RED python/py-conditions s2 en@390 [label-crosses-label] owner=UNASSIGNED
+    «grade» (243,491) ∩ «"ممتاز"» (236,506) by 35×3 px
+RED python/py-conditions s3 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Conditions in Python» (115,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-conditions s4 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Conditions in Python» (115,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-conditions s4 en@390 [label-crosses-line] owner=UNASSIGNED
+    «1» (59,383) crossed by a line sw=1.2 near (63,398)
+RED python/py-conditions s4 en@390 [label-crosses-line] owner=UNASSIGNED
+    «2» (87,383) crossed by a line sw=1.2 near (91,398)
+RED python/py-conditions s4 en@390 [label-crosses-line] owner=UNASSIGNED
+    «if logged_in:» (63,383) crossed by a line sw=1.2 near (91,398)
+RED python/py-conditions s4 en@390 [label-crosses-line] owner=UNASSIGNED
+    «3» (115,383) crossed by a line sw=1.2 near (119,398)
+RED python/py-conditions s4 en@390 [label-crosses-line] owner=UNASSIGNED
+    «if logged_in:» (63,383) crossed by a line sw=1.2 near (119,398)
+RED python/py-conditions s4 en@390 [label-crosses-label] owner=UNASSIGNED
+    «badge = "لا شيء"» (53,372) ∩ «1» (59,383) by 8×10 px
+RED python/py-conditions s4 en@390 [label-crosses-label] owner=UNASSIGNED
+    «badge = "لا شيء"» (53,372) ∩ «2» (87,383) by 8×10 px
+RED python/py-conditions s4 en@390 [label-crosses-label] owner=UNASSIGNED
+    «badge = "لا شيء"» (53,372) ∩ «3» (115,383) by 8×10 px
+RED python/py-conditions s4 en@390 [label-crosses-label] owner=UNASSIGNED
+    «badge = "لا شيء"» (53,372) ∩ «if logged_in:» (63,383) by 78×10 px
+RED python/py-conditions s4 en@390 [label-crosses-label] owner=UNASSIGNED
+    «1» (59,383) ∩ «if logged_in:» (63,383) by 4×18 px
+RED python/py-conditions s4 en@390 [label-crosses-label] owner=UNASSIGNED
+    «2» (87,383) ∩ «if logged_in:» (63,383) by 8×18 px
+RED python/py-conditions s4 en@390 [label-crosses-label] owner=UNASSIGNED
+    «3» (115,383) ∩ «if logged_in:» (63,383) by 8×18 px
+RED python/py-conditions s5 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Conditions in Python» (115,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-conditions s5 en@390 [label-crosses-label] owner=UNASSIGNED
+    «label» (179,491) ∩ «"ناجح"» (171,506) by 31×3 px
+RED python/py-conditions s2 en@1440 [label-crosses-label] owner=UNASSIGNED
+    «grade» (984,389) ∩ «"ممتاز"» (970,403) by 34×4 px
+RED python/py-conditions s4 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «if logged_in:» (338,375) crossed by a line sw=1.2 near (406,378)
+RED python/py-dicts s1 ar@360 [label-crosses-line] owner=w1i
+    «القواميس في بايثون» (128,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts s2 ar@360 [label-crosses-line] owner=w1i
+    «القواميس في بايثون» (128,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts s2 ar@360 [label-crosses-line] owner=w1i
+    «"الهاتف"» (122,390) crossed by a path sw=2.0 near (130,390)
+RED python/py-dicts s2 ar@360 [label-crosses-line] owner=w1i
+    «"الرياض"» (175,490) crossed by a path sw=2.0 near (175,491)
+RED python/py-dicts s3 ar@360 [label-crosses-line] owner=w1i
+    «القواميس في بايثون» (128,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts s3 ar@360 [label-crosses-line] owner=w1i
+    «⁦"—"⁩» (290,334) crossed by a path sw=1.8 near (289,350)
+RED python/py-dicts s4 ar@360 [label-crosses-line] owner=w1i
+    «القواميس في بايثون» (128,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts s5 ar@360 [label-crosses-line] owner=w1i
+    «القواميس في بايثون» (128,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts s1 en@360 [label-crosses-line] owner=w1i
+    «Dictionaries in Python» (109,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts s2 en@360 [label-crosses-line] owner=w1i
+    «Dictionaries in Python» (109,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts s2 en@360 [label-crosses-line] owner=w1i
+    «"phone"» (120,390) crossed by a path sw=2.0 near (130,390)
+RED python/py-dicts s2 en@360 [label-crosses-line] owner=w1i
+    «"الرياض"» (175,490) crossed by a path sw=2.0 near (175,491)
+RED python/py-dicts s3 en@360 [label-crosses-line] owner=w1i
+    «Dictionaries in Python» (109,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts s3 en@360 [label-crosses-line] owner=w1i
+    «⁦"—"⁩» (290,334) crossed by a path sw=1.8 near (289,350)
+RED python/py-dicts s4 en@360 [label-crosses-line] owner=w1i
+    «Dictionaries in Python» (109,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts s5 en@360 [label-crosses-line] owner=w1i
+    «Dictionaries in Python» (109,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-dicts s1 ar@390 [label-crosses-line] owner=w1i
+    «القواميس في بايثون» (135,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-dicts s2 ar@390 [label-crosses-line] owner=w1i
+    «القواميس في بايثون» (135,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-dicts s2 ar@390 [label-crosses-line] owner=w1i
+    «"الهاتف"» (132,410) crossed by a path sw=2.0 near (140,410)
+RED python/py-dicts s2 ar@390 [label-crosses-line] owner=w1i
+    «"الرياض"» (189,520) crossed by a path sw=2.0 near (189,521)
+RED python/py-dicts s3 ar@390 [label-crosses-line] owner=w1i
+    «القواميس في بايثون» (135,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-dicts s3 ar@390 [label-crosses-line] owner=w1i
+    «⁦"—"⁩» (314,349) crossed by a path sw=1.8 near (314,350)
+RED python/py-dicts s4 ar@390 [label-crosses-line] owner=w1i
+    «القواميس في بايثون» (135,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-dicts s5 ar@390 [label-crosses-line] owner=w1i
+    «القواميس في بايثون» (135,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-dicts s1 en@390 [label-crosses-line] owner=w1i
+    «Dictionaries in Python» (111,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-dicts s2 en@390 [label-crosses-line] owner=w1i
+    «Dictionaries in Python» (111,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-dicts s2 en@390 [label-crosses-line] owner=w1i
+    «"phone"» (130,410) crossed by a path sw=2.0 near (140,410)
+RED python/py-dicts s2 en@390 [label-crosses-line] owner=w1i
+    «"الرياض"» (189,520) crossed by a path sw=2.0 near (189,521)
+RED python/py-dicts s3 en@390 [label-crosses-line] owner=w1i
+    «Dictionaries in Python» (111,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-dicts s3 en@390 [label-crosses-line] owner=w1i
+    «⁦"—"⁩» (314,349) crossed by a path sw=1.8 near (314,350)
+RED python/py-dicts s4 en@390 [label-crosses-line] owner=w1i
+    «Dictionaries in Python» (111,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-dicts s5 en@390 [label-crosses-line] owner=w1i
+    «Dictionaries in Python» (111,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-dicts s2 en@1440 [label-crosses-line] owner=w1i
+    «city» (870,535) crossed by a path sw=2.0 near (872,545)
+RED python/py-exceptions s1 ar@360 [label-crosses-line] owner=w1i
+    «الاستثناءات في بايثون» (124,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions s1 ar@360 [label-crosses-label] owner=w1i
+    «الخطأ يوقف كل شيء: int("") …» (95,220) ∩ «ValueError فيتوقف البرنامج …» (97,236) by 167×4 px
+RED python/py-exceptions s2 ar@360 [label-crosses-line] owner=w1i
+    «الاستثناءات في بايثون» (124,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions s3 ar@360 [label-crosses-line] owner=w1i
+    «الاستثناءات في بايثون» (124,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions s4 ar@360 [label-crosses-line] owner=w1i
+    «الاستثناءات في بايثون» (124,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions s4 ar@360 [label-crosses-label] owner=w1i
+    «n = int(input())» (139,373) ∩ «الشيفرة الخطرة» (142,386) by 76×3 px
+RED python/py-exceptions s5 ar@360 [label-crosses-line] owner=w1i
+    «الاستثناءات في بايثون» (124,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions s1 en@360 [label-crosses-line] owner=w1i
+    «Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions s2 en@360 [label-crosses-line] owner=w1i
+    «Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions s3 en@360 [label-crosses-line] owner=w1i
+    «Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions s4 en@360 [label-crosses-line] owner=w1i
+    «Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions s4 en@360 [label-crosses-label] owner=w1i
+    «n = int(input())» (139,373) ∩ «the risky code» (140,386) by 81×3 px
+RED python/py-exceptions s5 en@360 [label-crosses-line] owner=w1i
+    «Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions s1 ar@390 [label-crosses-line] owner=w1i
+    «الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-exceptions s2 ar@390 [label-crosses-line] owner=w1i
+    «الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-exceptions s3 ar@390 [label-crosses-line] owner=w1i
+    «الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-exceptions s4 ar@390 [label-crosses-line] owner=w1i
+    «الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-exceptions s4 ar@390 [label-crosses-label] owner=w1i
+    «n = int(input())» (149,392) ∩ «الشيفرة الخطرة» (156,405) by 78×4 px
+RED python/py-exceptions s5 ar@390 [label-crosses-line] owner=w1i
+    «الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-exceptions s4 en@1440 [label-crosses-line] owner=w1i
+    «error lane» (635,539) crossed by a path sw=2.2 near (650,539)
+RED python/py-files s1 ar@360 [label-crosses-line] owner=w6d
+    «الملفات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files s2 ar@360 [label-crosses-line] owner=w6d
+    «الملفات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files s3 ar@360 [label-crosses-line] owner=w6d
+    «الملفات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files s3 ar@360 [label-crosses-line] owner=w6d
+    «⁦read()⁩» (135,326) crossed by a path sw=2.0 near (134,329)
+RED python/py-files s3 ar@360 [label-crosses-line] owner=w6d
+    «السطر الأول» (53,346) crossed by a path sw=2.0 near (108,355)
+RED python/py-files s3 ar@360 [label-crosses-line] owner=w6d
+    «السطر الثاني» (53,367) crossed by a path sw=2.0 near (108,379)
+RED python/py-files s3 ar@360 [label-crosses-line] owner=w6d
+    «⁦readline()⁩» (124,396) crossed by a path sw=2.0 near (127,397)
+RED python/py-files s4 ar@360 [label-crosses-line] owner=w6d
+    «الملفات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files s5 ar@360 [label-crosses-line] owner=w6d
+    «الملفات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files s5 ar@360 [label-crosses-line] owner=w6d
+    «B1» (281,424) crossed by a path sw=2.4 near (301,443)
+RED python/py-files s5 ar@360 [label-crosses-line] owner=w6d
+    «D8» (302,425) crossed by a path sw=2.4 near (301,443)
+RED python/py-files s5 ar@360 [label-crosses-line] owner=w6d
+    «A7» (301,446) crossed by a path sw=2.4 near (306,447)
+RED python/py-files s5 ar@360 [label-crosses-line] owner=w6d
+    «D8» (281,446) crossed by a path sw=2.4 near (301,450)
+RED python/py-files s5 ar@360 [label-crosses-label] owner=w6d
+    «D8» (242,447) ∩ «نص مشوه» (246,464) by 16×2 px
+RED python/py-files s5 ar@360 [label-crosses-label] owner=w6d
+    «D8» (281,446) ∩ «نص مشوه» (246,464) by 16×3 px
+RED python/py-files s1 en@360 [label-crosses-line] owner=w6d
+    «Files in Python» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files s2 en@360 [label-crosses-line] owner=w6d
+    «Files in Python» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files s3 en@360 [label-crosses-line] owner=w6d
+    «Files in Python» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files s3 en@360 [label-crosses-line] owner=w6d
+    «read()» (135,326) crossed by a path sw=2.0 near (134,329)
+RED python/py-files s3 en@360 [label-crosses-line] owner=w6d
+    «السطر الأول» (53,346) crossed by a path sw=2.0 near (108,355)
+RED python/py-files s3 en@360 [label-crosses-line] owner=w6d
+    «السطر الثاني» (53,367) crossed by a path sw=2.0 near (108,379)
+RED python/py-files s3 en@360 [label-crosses-line] owner=w6d
+    «readline()» (124,396) crossed by a path sw=2.0 near (127,397)
+RED python/py-files s4 en@360 [label-crosses-line] owner=w6d
+    «Files in Python» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files s5 en@360 [label-crosses-line] owner=w6d
+    «Files in Python» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files s5 en@360 [label-crosses-line] owner=w6d
+    «B1» (281,424) crossed by a path sw=2.4 near (301,443)
+RED python/py-files s5 en@360 [label-crosses-line] owner=w6d
+    «D8» (302,425) crossed by a path sw=2.4 near (301,443)
+RED python/py-files s5 en@360 [label-crosses-line] owner=w6d
+    «A7» (301,446) crossed by a path sw=2.4 near (306,447)
+RED python/py-files s5 en@360 [label-crosses-line] owner=w6d
+    «D8» (281,446) crossed by a path sw=2.4 near (301,450)
+RED python/py-files s5 en@360 [label-crosses-label] owner=w6d
+    «AD» (220,446) ∩ «mangled text» (232,464) by 10×3 px
+RED python/py-files s5 en@360 [label-crosses-label] owner=w6d
+    «D8» (242,447) ∩ «mangled text» (232,464) by 20×2 px
+RED python/py-files s5 en@360 [label-crosses-label] owner=w6d
+    «D8» (281,446) ∩ «mangled text» (232,464) by 21×3 px
+RED python/py-files s5 en@360 [label-crosses-label] owner=w6d
+    «A7» (301,446) ∩ «mangled text» (232,464) by 10×2 px
+RED python/py-files s1 ar@390 [label-crosses-line] owner=w6d
+    «الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files s2 ar@390 [label-crosses-line] owner=w6d
+    «الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files s3 ar@390 [label-crosses-line] owner=w6d
+    «الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files s3 ar@390 [label-crosses-line] owner=w6d
+    «⁦read()⁩» (145,340) crossed by a path sw=2.0 near (148,343)
+RED python/py-files s3 ar@390 [label-crosses-line] owner=w6d
+    «السطر الأول» (57,362) crossed by a path sw=2.0 near (117,371)
+RED python/py-files s3 ar@390 [label-crosses-line] owner=w6d
+    «السطر الثاني» (57,385) crossed by a path sw=2.0 near (117,398)
+RED python/py-files s3 ar@390 [label-crosses-line] owner=w6d
+    «⁦readline()⁩» (133,417) crossed by a path sw=2.0 near (137,418)
+RED python/py-files s4 ar@390 [label-crosses-line] owner=w6d
+    «الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files s5 ar@390 [label-crosses-line] owner=w6d
+    «الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files s5 ar@390 [label-crosses-line] owner=w6d
+    «B1» (306,447) crossed by a path sw=2.4 near (328,468)
+RED python/py-files s5 ar@390 [label-crosses-line] owner=w6d
+    «A7» (328,472) crossed by a path sw=2.4 near (333,473)
+RED python/py-files s5 ar@390 [label-crosses-line] owner=w6d
+    «D8» (329,448) crossed by a path sw=2.4 near (335,469)
+RED python/py-files s5 ar@390 [label-crosses-line] owner=w6d
+    «D8» (306,472) crossed by a path sw=2.4 near (328,475)
+RED python/py-files s5 ar@390 [label-crosses-label] owner=w6d
+    «D8» (263,472) ∩ «نص مشوه» (267,491) by 17×3 px
+RED python/py-files s5 ar@390 [label-crosses-label] owner=w6d
+    «A8» (285,473) ∩ «نص مشوه» (267,491) by 20×2 px
+RED python/py-files s5 ar@390 [label-crosses-label] owner=w6d
+    «D8» (306,472) ∩ «نص مشوه» (267,491) by 17×3 px
+RED python/py-files s1 en@390 [label-crosses-line] owner=w6d
+    «Files in Python» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files s2 en@390 [label-crosses-line] owner=w6d
+    «Files in Python» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files s3 en@390 [label-crosses-line] owner=w6d
+    «Files in Python» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files s3 en@390 [label-crosses-line] owner=w6d
+    «read()» (145,340) crossed by a path sw=2.0 near (148,343)
+RED python/py-files s3 en@390 [label-crosses-line] owner=w6d
+    «السطر الأول» (57,362) crossed by a path sw=2.0 near (117,371)
+RED python/py-files s3 en@390 [label-crosses-line] owner=w6d
+    «السطر الثاني» (57,385) crossed by a path sw=2.0 near (117,398)
+RED python/py-files s3 en@390 [label-crosses-line] owner=w6d
+    «readline()» (133,417) crossed by a path sw=2.0 near (137,418)
+RED python/py-files s3 en@1440 [label-crosses-line] owner=w6d
+    «السطر الأول» (359,492) crossed by a path sw=1.6 near (402,492)
+RED python/py-files s3 en@1440 [label-crosses-line] owner=w6d
+    «→ "السطر الأول / السطر الثا…» (491,429) crossed by a path sw=2.0 near (492,431)
+RED python/py-files s3 en@1440 [label-crosses-line] owner=w6d
+    «→ "السطر الأول"» (582,557) crossed by a path sw=2.0 near (585,572)
+RED python/py-functions s1 ar@360 [label-crosses-line] owner=w1i
+    «الدوال في بايثون» (137,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions s2 ar@360 [label-crosses-line] owner=w1i
+    «الدوال في بايثون» (137,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions s3 ar@360 [label-crosses-line] owner=w1i
+    «الدوال في بايثون» (137,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions s4 ar@360 [label-crosses-line] owner=w1i
+    «الدوال في بايثون» (137,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions s5 ar@360 [label-crosses-line] owner=w1i
+    «الدوال في بايثون» (137,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions s1 en@360 [label-crosses-line] owner=w1i
+    «Functions in Python» (117,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions s2 en@360 [label-crosses-line] owner=w1i
+    «Functions in Python» (117,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions s3 en@360 [label-crosses-line] owner=w1i
+    «Functions in Python» (117,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions s4 en@360 [label-crosses-line] owner=w1i
+    «Functions in Python» (117,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions s5 en@360 [label-crosses-line] owner=w1i
+    «Functions in Python» (117,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-functions s1 ar@390 [label-crosses-line] owner=w1i
+    «الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-functions s2 ar@390 [label-crosses-line] owner=w1i
+    «الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-functions s3 ar@390 [label-crosses-line] owner=w1i
+    «الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-functions s4 ar@390 [label-crosses-line] owner=w1i
+    «الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-functions s5 ar@390 [label-crosses-line] owner=w1i
+    «الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-functions s1 en@390 [label-crosses-line] owner=w1i
+    «Functions in Python» (119,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-functions s2 en@390 [label-crosses-line] owner=w1i
+    «Functions in Python» (119,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-functions s3 en@390 [label-crosses-line] owner=w1i
+    «Functions in Python» (119,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-functions s4 en@390 [label-crosses-line] owner=w1i
+    «Functions in Python» (119,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-functions s5 en@390 [label-crosses-line] owner=w1i
+    «Functions in Python» (119,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-libraries s2 ar@360 [label-crosses-line] owner=w5b
+    «المكتبات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-libraries s3 ar@360 [label-crosses-line] owner=w5b
+    «المكتبات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-libraries s4 ar@360 [label-crosses-line] owner=w5b
+    «المكتبات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-libraries s5 ar@360 [label-crosses-line] owner=w5b
+    «المكتبات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-libraries s2 en@360 [label-crosses-line] owner=w5b
+    «Libraries in Python» (119,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-libraries s2 en@360 [label-crosses-line] owner=w5b
+    «ships with the language, wo…» (49,421) crossed by a path sw=2.0 near (89,422)
+RED python/py-libraries s3 en@360 [label-crosses-line] owner=w5b
+    «Libraries in Python» (119,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-libraries s4 en@360 [label-crosses-line] owner=w5b
+    «Libraries in Python» (119,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-libraries s5 en@360 [label-crosses-line] owner=w5b
+    «Libraries in Python» (119,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-libraries s2 ar@390 [label-crosses-line] owner=w5b
+    «المكتبات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-libraries s3 ar@390 [label-crosses-line] owner=w5b
+    «المكتبات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-libraries s4 ar@390 [label-crosses-line] owner=w5b
+    «المكتبات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-libraries s5 ar@390 [label-crosses-line] owner=w5b
+    «المكتبات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-libraries s5 en@1440 [label-crosses-line] owner=w5b
+    «the community stands behind…» (614,715) crossed by a path sw=2.4 near (812,725)
+RED python/py-lists s1 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «القوائم في بايثون» (136,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists s2 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «القوائم في بايثون» (136,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists s3 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «القوائم في بايثون» (136,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists s3 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «last» (50,377) ∩ «len 3» (38,391) by 17×2 px
+RED python/py-lists s4 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «القوائم في بايثون» (136,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists s5 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «القوائم في بايثون» (136,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists s5 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «قائمة تولد في سطر: الفهم با…» (88,220) ∩ «الرف كاملًا بعبارة واحدة» (125,236) by 109×4 px
+RED python/py-lists s1 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Lists in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists s2 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Lists in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists s3 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Lists in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists s3 en@360 [label-crosses-label] owner=UNASSIGNED
+    «last» (50,377) ∩ «len 3» (38,391) by 17×2 px
+RED python/py-lists s4 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Lists in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists s5 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Lists in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-lists s1 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «القوائم في بايثون» (143,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-lists s2 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «القوائم في بايثون» (143,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-lists s3 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «القوائم في بايثون» (143,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-lists s3 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «last» (53,396) ∩ «len 3» (41,411) by 19×3 px
+RED python/py-lists s4 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «القوائم في بايثون» (143,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-lists s5 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «القوائم في بايثون» (143,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-lists s1 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Lists in Python» (139,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-lists s2 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Lists in Python» (139,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-lists s3 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Lists in Python» (139,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-lists s3 en@390 [label-crosses-label] owner=UNASSIGNED
+    «last» (53,396) ∩ «len 3» (41,411) by 19×3 px
+RED python/py-lists s4 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Lists in Python» (139,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-lists s5 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Lists in Python» (139,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-lists s4 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «قهوة» (636,447) crossed by a path sw=1.8 near (652,458)
+RED python/py-lists s4 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «هيل» (745,447) crossed by a path sw=1.8 near (759,458)
+RED python/py-lists s5 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «3» (626,514) crossed by a path sw=1.8 near (627,525)
+RED python/py-loops s1 ar@360 [label-crosses-line] owner=w6d
+    «الحلقات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops s1 ar@360 [label-crosses-line] owner=w6d
+    «تمر» (78,422) crossed by a line sw=2.0 near (77,430)
+RED python/py-loops s1 ar@360 [label-crosses-line] owner=w6d
+    «قهوة» (168,422) crossed by a line sw=2.0 near (168,430)
+RED python/py-loops s1 ar@360 [label-crosses-line] owner=w6d
+    «هيل» (262,422) crossed by a line sw=2.0 near (263,430)
+RED python/py-loops s2 ar@360 [label-crosses-line] owner=w6d
+    «الحلقات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops s3 ar@360 [label-crosses-line] owner=w6d
+    «الحلقات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops s3 ar@360 [label-crosses-line] owner=w6d
+    «مصباح الشرط» (56,448) crossed by a path sw=2.0 near (93,464)
+RED python/py-loops s4 ar@360 [label-crosses-line] owner=w6d
+    «الحلقات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops s4 ar@360 [label-crosses-line] owner=w6d
+    «a» (65,425) crossed by a line sw=3.0 near (66,434)
+RED python/py-loops s4 ar@360 [label-crosses-line] owner=w6d
+    «b» (112,425) crossed by a line sw=3.0 near (114,434)
+RED python/py-loops s4 ar@360 [label-crosses-line] owner=w6d
+    «c» (161,425) crossed by a line sw=3.0 near (161,434)
+RED python/py-loops s4 ar@360 [label-crosses-line] owner=w6d
+    «d» (208,425) crossed by a line sw=3.0 near (208,434)
+RED python/py-loops s4 ar@360 [label-crosses-line] owner=w6d
+    «e» (256,425) crossed by a line sw=3.0 near (256,434)
+RED python/py-loops s4 ar@360 [label-crosses-line] owner=w6d
+    «d» (208,425) crossed by a circle sw=1.4 near (213,434)
+RED python/py-loops s5 ar@360 [label-crosses-line] owner=w6d
+    «الحلقات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops s5 ar@360 [label-crosses-line] owner=w6d
+    «قهوة» (123,419) crossed by a path sw=2.4 near (147,419)
+RED python/py-loops s1 en@360 [label-crosses-line] owner=w6d
+    «Loops in Python» (129,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops s1 en@360 [label-crosses-line] owner=w6d
+    «تمر» (78,422) crossed by a line sw=2.0 near (77,430)
+RED python/py-loops s1 en@360 [label-crosses-line] owner=w6d
+    «قهوة» (168,422) crossed by a line sw=2.0 near (168,430)
+RED python/py-loops s1 en@360 [label-crosses-line] owner=w6d
+    «هيل» (262,422) crossed by a line sw=2.0 near (263,430)
+RED python/py-loops s2 en@360 [label-crosses-line] owner=w6d
+    «Loops in Python» (129,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops s3 en@360 [label-crosses-line] owner=w6d
+    «Loops in Python» (129,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops s3 en@360 [label-crosses-line] owner=w6d
+    «the condition lamp» (34,448) crossed by a line sw=1.5 near (35,454)
+RED python/py-loops s3 en@360 [label-crosses-line] owner=w6d
+    «the condition lamp» (34,448) crossed by a path sw=2.0 near (92,462)
+RED python/py-loops s4 en@360 [label-crosses-line] owner=w6d
+    «Loops in Python» (129,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops s4 en@360 [label-crosses-line] owner=w6d
+    «a» (65,425) crossed by a line sw=3.0 near (66,434)
+RED python/py-loops s4 en@360 [label-crosses-line] owner=w6d
+    «b» (112,425) crossed by a line sw=3.0 near (114,434)
+RED python/py-loops s4 en@360 [label-crosses-line] owner=w6d
+    «c» (161,425) crossed by a line sw=3.0 near (161,434)
+RED python/py-loops s4 en@360 [label-crosses-line] owner=w6d
+    «d» (208,425) crossed by a line sw=3.0 near (208,434)
+RED python/py-loops s4 en@360 [label-crosses-line] owner=w6d
+    «e» (256,425) crossed by a line sw=3.0 near (256,434)
+RED python/py-loops s4 en@360 [label-crosses-line] owner=w6d
+    «d» (208,425) crossed by a circle sw=1.4 near (213,434)
+RED python/py-loops s5 en@360 [label-crosses-line] owner=w6d
+    «Loops in Python» (129,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-loops s5 en@360 [label-crosses-line] owner=w6d
+    «قهوة» (123,419) crossed by a path sw=2.4 near (147,419)
+RED python/py-loops s1 ar@390 [label-crosses-line] owner=w6d
+    «الحلقات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-loops s1 ar@390 [label-crosses-line] owner=w6d
+    «تمر» (83,445) crossed by a line sw=2.0 near (85,454)
+RED python/py-loops s1 ar@390 [label-crosses-line] owner=w6d
+    «قهوة» (182,445) crossed by a line sw=2.0 near (182,454)
+RED python/py-loops s1 ar@390 [label-crosses-line] owner=w6d
+    «هيل» (285,445) crossed by a line sw=2.0 near (287,454)
+RED python/py-loops s2 ar@390 [label-crosses-line] owner=w6d
+    «الحلقات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-loops s3 ar@390 [label-crosses-line] owner=w6d
+    «الحلقات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-loops s3 ar@390 [label-crosses-line] owner=w6d
+    «مصباح الشرط» (60,473) crossed by a path sw=2.0 near (100,491)
+RED python/py-loops s4 ar@390 [label-crosses-line] owner=w6d
+    «الحلقات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-loops s4 ar@390 [label-crosses-line] owner=w6d
+    «a» (69,448) crossed by a line sw=3.0 near (70,458)
+RED python/py-loops s4 ar@390 [label-crosses-line] owner=w6d
+    «b» (121,448) crossed by a line sw=3.0 near (122,458)
+RED python/py-loops s4 ar@390 [label-crosses-line] owner=w6d
+    «c» (174,448) crossed by a line sw=3.0 near (174,458)
+RED python/py-loops s4 ar@390 [label-crosses-line] owner=w6d
+    «d» (225,448) crossed by a line sw=3.0 near (226,458)
+RED python/py-loops s4 ar@390 [label-crosses-line] owner=w6d
+    «e» (278,448) crossed by a line sw=3.0 near (278,458)
+RED python/py-loops s4 ar@390 [label-crosses-line] owner=w6d
+    «d» (225,448) crossed by a circle sw=1.4 near (232,458)
+RED python/py-loops s5 ar@390 [label-crosses-line] owner=w6d
+    «الحلقات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-loops s5 ar@390 [label-crosses-line] owner=w6d
+    «قهوة» (134,442) crossed by a path sw=2.4 near (158,442)
+RED python/py-loops s1 en@390 [label-crosses-line] owner=w6d
+    «Loops in Python» (134,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-loops s1 en@390 [label-crosses-line] owner=w6d
+    «تمر» (83,445) crossed by a line sw=2.0 near (85,454)
+RED python/py-loops s1 en@390 [label-crosses-line] owner=w6d
+    «قهوة» (182,445) crossed by a line sw=2.0 near (182,454)
+RED python/py-loops s1 en@390 [label-crosses-line] owner=w6d
+    «هيل» (285,445) crossed by a line sw=2.0 near (287,454)
+RED python/py-loops s2 en@390 [label-crosses-line] owner=w6d
+    «Loops in Python» (134,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-loops s3 en@390 [label-crosses-line] owner=w6d
+    «Loops in Python» (134,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-loops s3 en@390 [label-crosses-line] owner=w6d
+    «the condition lamp» (36,473) crossed by a line sw=1.5 near (38,480)
+RED python/py-loops s3 en@390 [label-crosses-line] owner=w6d
+    «the condition lamp» (36,473) crossed by a path sw=2.0 near (100,491)
+RED python/py-loops s4 en@390 [label-crosses-line] owner=w6d
+    «Loops in Python» (134,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-loops s4 en@390 [label-crosses-line] owner=w6d
+    «a» (69,448) crossed by a line sw=3.0 near (70,458)
+RED python/py-loops s4 en@390 [label-crosses-line] owner=w6d
+    «b» (121,448) crossed by a line sw=3.0 near (122,458)
+RED python/py-loops s4 en@390 [label-crosses-line] owner=w6d
+    «c» (174,448) crossed by a line sw=3.0 near (174,458)
+RED python/py-loops s4 en@390 [label-crosses-line] owner=w6d
+    «d» (225,448) crossed by a line sw=3.0 near (226,458)
+RED python/py-loops s4 en@390 [label-crosses-line] owner=w6d
+    «e» (278,448) crossed by a line sw=3.0 near (278,458)
+RED python/py-loops s4 en@390 [label-crosses-line] owner=w6d
+    «d» (225,448) crossed by a circle sw=1.4 near (232,458)
+RED python/py-loops s5 en@390 [label-crosses-line] owner=w6d
+    «Loops in Python» (134,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-loops s5 en@390 [label-crosses-line] owner=w6d
+    «قهوة» (134,442) crossed by a path sw=2.4 near (158,442)
+RED python/py-loops s1 en@1440 [label-crosses-line] owner=w6d
+    «تمر» (529,514) crossed by a line sw=2.0 near (529,525)
+RED python/py-loops s1 en@1440 [label-crosses-line] owner=w6d
+    «قهوة» (705,514) crossed by a line sw=2.0 near (707,525)
+RED python/py-loops s1 en@1440 [label-crosses-line] owner=w6d
+    «هيل» (886,514) crossed by a line sw=2.0 near (888,525)
+RED python/py-loops s2 en@1440 [label-crosses-line] owner=w6d
+    «the bound is excluded» (990,565) crossed by a line sw=2.2 near (1025,566)
+RED python/py-loops s3 en@1440 [label-crosses-line] owner=w6d
+    «the condition lamp» (441,588) crossed by a path sw=2.0 near (508,606)
+RED python/py-loops s4 en@1440 [label-crosses-line] owner=w6d
+    «a» (401,492) crossed by a line sw=3.0 near (402,502)
+RED python/py-loops s4 en@1440 [label-crosses-line] owner=w6d
+    «b» (547,492) crossed by a line sw=3.0 near (547,502)
+RED python/py-loops s4 en@1440 [label-crosses-line] owner=w6d
+    «c» (694,492) crossed by a line sw=3.0 near (695,502)
+RED python/py-loops s4 en@1440 [label-crosses-line] owner=w6d
+    «d» (839,492) crossed by a line sw=3.0 near (839,502)
+RED python/py-loops s4 en@1440 [label-crosses-line] owner=w6d
+    «e» (986,492) crossed by a line sw=3.0 near (987,502)
+RED python/py-modules s1 ar@360 [label-crosses-line] owner=w6d
+    «الوحدات في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules s2 ar@360 [label-crosses-line] owner=w6d
+    «الوحدات في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules s2 ar@360 [label-crosses-line] owner=w6d
+    «floor()» (114,418) crossed by a path sw=2.0 near (115,418)
+RED python/py-modules s2 ar@360 [label-crosses-line] owner=w6d
+    «sin()» (119,439) crossed by a path sw=2.0 near (136,439)
+RED python/py-modules s2 ar@360 [label-crosses-line] owner=w6d
+    «رفّ مساحة الاسم» (90,483) crossed by a path sw=2.0 near (136,484)
+RED python/py-modules s2 ar@360 [label-crosses-label] owner=w6d
+    «math» (235,355) ∩ «module» (262,355) by 5×16 px
+RED python/py-modules s3 ar@360 [label-crosses-line] owner=w6d
+    «الوحدات في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules s3 ar@360 [label-crosses-label] owner=w6d
+    «root» (235,355) ∩ «built-in sqrt» (235,355) by 24×16 px
+RED python/py-modules s3 ar@360 [label-crosses-label] owner=w6d
+    «root» (235,355) ∩ «الاسم مباشرة» (231,356) by 24×15 px
+RED python/py-modules s3 ar@360 [label-crosses-label] owner=w6d
+    «built-in sqrt» (235,355) ∩ «الاسم مباشرة» (231,356) by 62×15 px
+RED python/py-modules s4 ar@360 [label-crosses-line] owner=w6d
+    «الوحدات في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules s4 ar@360 [label-crosses-label] owner=w6d
+    «__name__» (58,436) ∩ «"__main__"» (91,436) by 29×16 px
+RED python/py-modules s5 ar@360 [label-crosses-line] owner=w6d
+    «الوحدات في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules s5 ar@360 [label-crosses-label] owner=w6d
+    «shop» (235,355) ∩ «package» (258,355) by 6×16 px
+RED python/py-modules s1 en@360 [label-crosses-line] owner=w6d
+    «Modules in Python» (121,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules s2 en@360 [label-crosses-line] owner=w6d
+    «Modules in Python» (121,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules s2 en@360 [label-crosses-line] owner=w6d
+    «floor()» (114,418) crossed by a path sw=2.0 near (115,418)
+RED python/py-modules s2 en@360 [label-crosses-line] owner=w6d
+    «sin()» (119,439) crossed by a path sw=2.0 near (136,439)
+RED python/py-modules s2 en@360 [label-crosses-line] owner=w6d
+    «the namespace shelf» (72,484) crossed by a path sw=2.0 near (136,486)
+RED python/py-modules s2 en@360 [label-crosses-label] owner=w6d
+    «math» (235,355) ∩ «module» (262,355) by 5×16 px
+RED python/py-modules s3 en@360 [label-crosses-line] owner=w6d
+    «Modules in Python» (121,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules s3 en@360 [label-crosses-label] owner=w6d
+    «root» (235,355) ∩ «built-in sqrt» (235,355) by 24×16 px
+RED python/py-modules s3 en@360 [label-crosses-label] owner=w6d
+    «root» (235,355) ∩ «the name directly» (211,356) by 24×15 px
+RED python/py-modules s3 en@360 [label-crosses-label] owner=w6d
+    «built-in sqrt» (235,355) ∩ «the name directly» (211,356) by 73×15 px
+RED python/py-modules s4 en@360 [label-crosses-line] owner=w6d
+    «Modules in Python» (121,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules s4 en@360 [label-crosses-label] owner=w6d
+    «__name__» (58,436) ∩ «"__main__"» (91,436) by 29×16 px
+RED python/py-modules s5 en@360 [label-crosses-line] owner=w6d
+    «Modules in Python» (121,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules s5 en@360 [label-crosses-label] owner=w6d
+    «shop» (235,355) ∩ «package» (258,355) by 6×16 px
+RED python/py-modules s1 ar@390 [label-crosses-line] owner=w6d
+    «الوحدات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-modules s2 ar@390 [label-crosses-line] owner=w6d
+    «الوحدات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-modules s2 ar@390 [label-crosses-line] owner=w6d
+    «floor()» (121,441) crossed by a path sw=2.0 near (123,441)
+RED python/py-modules s2 ar@390 [label-crosses-line] owner=w6d
+    «sin()» (127,464) crossed by a path sw=2.0 near (147,464)
+RED python/py-modules s2 ar@390 [label-crosses-line] owner=w6d
+    «رفّ مساحة الاسم» (96,512) crossed by a path sw=2.0 near (147,513)
+RED python/py-modules s3 ar@390 [label-crosses-line] owner=w6d
+    «الوحدات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-modules s3 ar@390 [label-crosses-label] owner=w6d
+    «root» (255,372) ∩ «built-in sqrt» (259,372) by 23×18 px
+RED python/py-modules s3 ar@390 [label-crosses-label] owner=w6d
+    «root» (255,372) ∩ «الاسم مباشرة» (252,372) by 27×17 px
+RED python/py-modules s3 ar@390 [label-crosses-label] owner=w6d
+    «built-in sqrt» (259,372) ∩ «الاسم مباشرة» (252,372) by 63×17 px
+RED python/py-modules s4 ar@390 [label-crosses-line] owner=w6d
+    «الوحدات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-modules s4 ar@390 [label-crosses-label] owner=w6d
+    «__name__» (62,460) ∩ «"__main__"» (97,460) by 32×18 px
+RED python/py-modules s5 ar@390 [label-crosses-line] owner=w6d
+    «الوحدات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-modules s5 ar@390 [label-crosses-label] owner=w6d
+    «shop» (255,372) ∩ «package» (280,372) by 6×18 px
+RED python/py-modules s1 en@390 [label-crosses-line] owner=w6d
+    «Modules in Python» (124,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-modules s2 en@390 [label-crosses-line] owner=w6d
+    «Modules in Python» (124,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-modules s2 en@390 [label-crosses-line] owner=w6d
+    «floor()» (121,441) crossed by a path sw=2.0 near (123,441)
+RED python/py-modules s2 en@390 [label-crosses-line] owner=w6d
+    «sin()» (127,464) crossed by a path sw=2.0 near (147,464)
+RED python/py-modules s2 en@390 [label-crosses-line] owner=w6d
+    «the namespace shelf» (76,514) crossed by a path sw=2.0 near (147,515)
+RED python/py-modules s3 en@390 [label-crosses-line] owner=w6d
+    «Modules in Python» (124,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-modules s3 en@390 [label-crosses-label] owner=w6d
+    «root» (255,372) ∩ «built-in sqrt» (259,372) by 23×18 px
+RED python/py-modules s3 en@390 [label-crosses-label] owner=w6d
+    «root» (255,372) ∩ «the name directly» (230,372) by 27×17 px
+RED python/py-modules s3 en@390 [label-crosses-label] owner=w6d
+    «built-in sqrt» (259,372) ∩ «the name directly» (230,372) by 76×17 px
+RED python/py-modules s4 en@390 [label-crosses-line] owner=w6d
+    «Modules in Python» (124,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-modules s4 en@390 [label-crosses-label] owner=w6d
+    «__name__» (62,460) ∩ «"__main__"» (97,460) by 32×18 px
+RED python/py-modules s5 en@390 [label-crosses-line] owner=w6d
+    «Modules in Python» (124,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-modules s5 en@390 [label-crosses-label] owner=w6d
+    «shop» (255,372) ∩ «package» (280,372) by 6×18 px
+RED python/py-oop s1 ar@360 [label-crosses-line] owner=w1i
+    «الكائنات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop s2 ar@360 [label-crosses-line] owner=w1i
+    «الكائنات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop s3 ar@360 [label-crosses-line] owner=w1i
+    «الكائنات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop s4 ar@360 [label-crosses-line] owner=w1i
+    «الكائنات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop s5 ar@360 [label-crosses-line] owner=w1i
+    «الكائنات في بايثون» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop s5 ar@360 [label-crosses-label] owner=w1i
+    «⁦super()⁩ ينادي الأب: بادئة…» (95,220) ∩ «بادئة الأب أولًا» (147,236) by 66×4 px
+RED python/py-oop s1 en@360 [label-crosses-line] owner=w1i
+    «Objects & Classes in Python» (90,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop s2 en@360 [label-crosses-line] owner=w1i
+    «Objects & Classes in Python» (90,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop s3 en@360 [label-crosses-line] owner=w1i
+    «Objects & Classes in Python» (90,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop s4 en@360 [label-crosses-line] owner=w1i
+    «Objects & Classes in Python» (90,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop s5 en@360 [label-crosses-line] owner=w1i
+    «Objects & Classes in Python» (90,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop s1 ar@390 [label-crosses-line] owner=w1i
+    «الكائنات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-oop s2 ar@390 [label-crosses-line] owner=w1i
+    «الكائنات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-oop s3 ar@390 [label-crosses-line] owner=w1i
+    «الكائنات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-oop s4 ar@390 [label-crosses-line] owner=w1i
+    «الكائنات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-oop s5 ar@390 [label-crosses-line] owner=w1i
+    «الكائنات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-oop s1 en@390 [label-crosses-line] owner=w1i
+    «Objects & Classes in Python» (89,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-oop s2 en@390 [label-crosses-line] owner=w1i
+    «Objects & Classes in Python» (89,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-oop s3 en@390 [label-crosses-line] owner=w1i
+    «Objects & Classes in Python» (89,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-oop s4 en@390 [label-crosses-line] owner=w1i
+    «Objects & Classes in Python» (89,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-oop s5 en@390 [label-crosses-line] owner=w1i
+    «Objects & Classes in Python» (89,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-oop s1 en@1440 [label-crosses-line] owner=w1i
+    «attributes» (564,396) crossed by a line sw=1.0 near (565,397)
+RED python/py-oop s1 en@1440 [label-crosses-line] owner=w1i
+    «battery» (529,484) crossed by a line sw=1.0 near (565,487)
+RED python/py-oop s1 en@1440 [label-crosses-line] owner=w1i
+    «attributes» (564,396) crossed by a line sw=1.0 near (617,397)
+RED python/py-oop s1 en@1440 [label-crosses-line] owner=w1i
+    «methods» (826,396) crossed by a line sw=1.0 near (875,397)
+RED python/py-oop s1 en@1440 [label-crosses-line] owner=w1i
+    «attributes» (564,396) crossed by a line sw=1.0 near (566,408)
+RED python/py-oop s1 en@1440 [label-crosses-line] owner=w1i
+    «methods» (826,396) crossed by a line sw=1.0 near (827,408)
+RED python/py-operators s1 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «العمليات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators s1 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «3.5» (177,411) ∩ «float» (174,412) by 20×16 px
+RED python/py-operators s2 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «العمليات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators s3 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «العمليات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators s4 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «العمليات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators s5 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «العمليات في بايثون» (130,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators s1 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Operators in Python» (115,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators s1 en@360 [label-crosses-label] owner=UNASSIGNED
+    «3.5» (177,411) ∩ «float» (174,412) by 20×16 px
+RED python/py-operators s2 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Operators in Python» (115,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators s3 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Operators in Python» (115,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators s4 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Operators in Python» (115,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators s5 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Operators in Python» (115,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators s1 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «العمليات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-operators s1 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «3.5» (191,434) ∩ «float» (188,434) by 23×18 px
+RED python/py-operators s2 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «العمليات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-operators s3 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «العمليات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-operators s4 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «العمليات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-operators s5 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «العمليات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-operators s1 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Operators in Python» (119,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-operators s1 en@390 [label-crosses-label] owner=UNASSIGNED
+    «3.5» (191,434) ∩ «float» (188,434) by 23×18 px
+RED python/py-operators s2 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Operators in Python» (119,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-operators s3 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Operators in Python» (119,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-operators s4 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Operators in Python» (119,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-operators s5 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Operators in Python» (119,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-sets s1 ar@360 [label-crosses-line] owner=w1i
+    «المجموعات في بايثون» (122,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets s2 ar@360 [label-crosses-line] owner=w1i
+    «المجموعات في بايثون» (122,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets s3 ar@360 [label-crosses-line] owner=w1i
+    «المجموعات في بايثون» (122,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets s3 ar@360 [label-crosses-line] owner=w1i
+    «s1» (111,414) crossed by a circle sw=2.2 near (112,424)
+RED python/py-sets s3 ar@360 [label-crosses-line] owner=w1i
+    «s2» (246,414) crossed by a circle sw=2.2 near (247,417)
+RED python/py-sets s4 ar@360 [label-crosses-line] owner=w1i
+    «المجموعات في بايثون» (122,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets s4 ar@360 [label-crosses-line] owner=w1i
+    «s1» (111,414) crossed by a circle sw=2.2 near (112,424)
+RED python/py-sets s4 ar@360 [label-crosses-line] owner=w1i
+    «s2» (246,414) crossed by a circle sw=2.2 near (247,417)
+RED python/py-sets s5 ar@360 [label-crosses-line] owner=w1i
+    «المجموعات في بايثون» (122,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets s1 en@360 [label-crosses-line] owner=w1i
+    «Sets in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets s2 en@360 [label-crosses-line] owner=w1i
+    «Sets in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets s3 en@360 [label-crosses-line] owner=w1i
+    «Sets in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets s3 en@360 [label-crosses-line] owner=w1i
+    «s1» (111,414) crossed by a circle sw=2.2 near (112,424)
+RED python/py-sets s3 en@360 [label-crosses-line] owner=w1i
+    «s2» (246,414) crossed by a circle sw=2.2 near (247,417)
+RED python/py-sets s4 en@360 [label-crosses-line] owner=w1i
+    «Sets in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets s4 en@360 [label-crosses-line] owner=w1i
+    «s1» (111,414) crossed by a circle sw=2.2 near (112,424)
+RED python/py-sets s4 en@360 [label-crosses-line] owner=w1i
+    «s2» (246,414) crossed by a circle sw=2.2 near (247,417)
+RED python/py-sets s5 en@360 [label-crosses-line] owner=w1i
+    «Sets in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets s1 ar@390 [label-crosses-line] owner=w1i
+    «المجموعات في بايثون» (128,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-sets s2 ar@390 [label-crosses-line] owner=w1i
+    «المجموعات في بايثون» (128,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-sets s3 ar@390 [label-crosses-line] owner=w1i
+    «المجموعات في بايثون» (128,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-sets s3 ar@390 [label-crosses-line] owner=w1i
+    «s1» (120,437) crossed by a circle sw=2.2 near (121,447)
+RED python/py-sets s3 ar@390 [label-crosses-line] owner=w1i
+    «s2» (269,437) crossed by a circle sw=2.2 near (269,439)
+RED python/py-sets s4 ar@390 [label-crosses-line] owner=w1i
+    «المجموعات في بايثون» (128,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-sets s4 ar@390 [label-crosses-line] owner=w1i
+    «s1» (120,437) crossed by a circle sw=2.2 near (121,447)
+RED python/py-sets s4 ar@390 [label-crosses-line] owner=w1i
+    «s2» (269,437) crossed by a circle sw=2.2 near (269,439)
+RED python/py-sets s5 ar@390 [label-crosses-line] owner=w1i
+    «المجموعات في بايثون» (128,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-sets s1 en@390 [label-crosses-line] owner=w1i
+    «Sets in Python» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-sets s2 en@390 [label-crosses-line] owner=w1i
+    «Sets in Python» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-sets s3 en@390 [label-crosses-line] owner=w1i
+    «Sets in Python» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-sets s3 en@390 [label-crosses-line] owner=w1i
+    «s1» (120,437) crossed by a circle sw=2.2 near (121,447)
+RED python/py-sets s3 en@390 [label-crosses-line] owner=w1i
+    «s2» (269,437) crossed by a circle sw=2.2 near (269,439)
+RED python/py-sets s4 en@390 [label-crosses-line] owner=w1i
+    «Sets in Python» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-sets s4 en@390 [label-crosses-line] owner=w1i
+    «s1» (120,437) crossed by a circle sw=2.2 near (121,447)
+RED python/py-sets s4 en@390 [label-crosses-line] owner=w1i
+    «s2» (269,437) crossed by a circle sw=2.2 near (269,439)
+RED python/py-sets s5 en@390 [label-crosses-line] owner=w1i
+    «Sets in Python» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-sets s3 en@1440 [label-crosses-line] owner=w1i
+    «s2» (871,417) crossed by a circle sw=2.2 near (888,418)
+RED python/py-sets s4 en@1440 [label-crosses-line] owner=w1i
+    «s2» (871,417) crossed by a circle sw=2.2 near (888,418)
+RED python/py-tuples s1 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الصفوف في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples s2 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الصفوف في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples s3 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الصفوف في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples s4 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الصفوف في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples s5 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الصفوف في بايثون» (131,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples s1 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Tuples in Python» (127,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples s2 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Tuples in Python» (127,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples s2 en@360 [label-crosses-line] owner=UNASSIGNED
+    «variables» (50,306) crossed by a path sw=2.0 near (104,306)
+RED python/py-tuples s3 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Tuples in Python» (127,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples s4 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Tuples in Python» (127,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples s5 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Tuples in Python» (127,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples s1 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «الصفوف في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-tuples s2 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «الصفوف في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-tuples s2 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «(10, 20, 30)» (265,349) crossed by a path sw=3.2 near (308,367)
+RED python/py-tuples s3 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «الصفوف في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-tuples s4 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «الصفوف في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-tuples s5 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «الصفوف في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-tuples s1 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Tuples in Python» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-tuples s2 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Tuples in Python» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-tuples s2 en@390 [label-crosses-line] owner=UNASSIGNED
+    «(10, 20, 30)» (265,349) crossed by a path sw=3.2 near (308,367)
+RED python/py-tuples s2 en@390 [label-crosses-line] owner=UNASSIGNED
+    «variables» (53,318) crossed by a path sw=2.0 near (111,318)
+RED python/py-tuples s3 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Tuples in Python» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-tuples s4 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Tuples in Python» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-tuples s5 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Tuples in Python» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-tuples s2 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «0» (525,479) crossed by a path sw=2.0 near (525,486)
+RED robotics/rb-actuators s1 en@1440 [label-crosses-line] owner=w5c
+    «Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-actuators s2 en@1440 [label-crosses-line] owner=w5c
+    «Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-actuators s2 en@1440 [label-crosses-line] owner=w5c
+    «N» (331,514) crossed by a path sw=20.0 near (339,507)
+RED robotics/rb-actuators s2 en@1440 [label-crosses-line] owner=w5c
+    «S» (548,514) crossed by a path sw=20.0 near (552,540)
+RED robotics/rb-actuators s3 en@1440 [label-crosses-line] owner=w5c
+    «Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-actuators s3 en@1440 [label-crosses-line] owner=w5c
+    «gear train» (257,551) crossed by a line sw=1.0 near (325,554)
+RED robotics/rb-actuators s3 en@1440 [label-crosses-line] owner=w5c
+    «potentiometer» (251,634) crossed by a line sw=1.0 near (329,635)
+RED robotics/rb-actuators s3 en@1440 [label-crosses-line] owner=w5c
+    «output shaft» (600,585) crossed by a line sw=1.0 near (617,588)
+RED robotics/rb-actuators s4 en@1440 [label-crosses-line] owner=w5c
+    «Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-actuators s5 en@1440 [label-crosses-line] owner=w5c
+    «Actuators & Motors» (622,205) crossed by a line sw=1.5 near (720,205)
+RED robotics/rb-actuators s5 en@1440 [label-crosses-line] owner=w5c
+    «camera joint — servo (SG90)» (269,513) crossed by a line sw=1.0 near (459,532)
+RED robotics/rb-ai s1 ar@360 [label-crosses-label] owner=w8b
+    «هشّة: أي تغيّر يوقفها» (90,314) ∩ «خط الإنتاج» (70,303) by 26×5 px
+RED robotics/rb-ai s3 ar@360 [label-crosses-line] owner=w8b
+    «١» (249,299) crossed by a line sw=2.5 near (249,306)
+RED robotics/rb-ai s3 ar@360 [label-crosses-line] owner=w8b
+    «١» (249,299) crossed by a path sw=1.4 near (249,306)
+RED robotics/rb-ai s3 ar@360 [label-crosses-line] owner=w8b
+    «٢» (255,283) crossed by a line sw=11.1 near (261,295)
+RED robotics/rb-ai s3 ar@360 [label-crosses-line] owner=w8b
+    «٢» (255,283) crossed by a line sw=10.5 near (262,282)
+RED robotics/rb-ai s3 ar@360 [label-crosses-line] owner=w8b
+    «ظلال» (116,266) crossed by a path sw=1.8 near (139,269)
+RED robotics/rb-ai s4 ar@360 [label-crosses-line] owner=w8b
+    «١» (275,300) crossed by a path sw=1.4 near (276,307)
+RED robotics/rb-ai s4 ar@360 [label-crosses-line] owner=w8b
+    «حركة» (272,314) crossed by a path sw=1.4 near (289,315)
+RED robotics/rb-ai s4 ar@360 [label-crosses-line] owner=w8b
+    «حركة» (272,314) crossed by a line sw=2.0 near (272,315)
+RED robotics/rb-ai s4 ar@360 [label-crosses-line] owner=w8b
+    «حركة» (272,314) crossed by a line sw=1.6 near (274,315)
+RED robotics/rb-ai s4 ar@360 [label-crosses-line] owner=w8b
+    «حركة» (272,314) crossed by a line sw=1.6 near (278,315)
+RED robotics/rb-ai s4 ar@360 [label-crosses-line] owner=w8b
+    «حركة» (272,314) crossed by a line sw=1.6 near (283,315)
+RED robotics/rb-ai s4 ar@360 [label-crosses-line] owner=w8b
+    «حركة» (272,314) crossed by a line sw=1.6 near (287,315)
+RED robotics/rb-ai s4 ar@360 [label-crosses-line] owner=w8b
+    «حركة» (272,314) crossed by a line sw=1.6 near (292,315)
+RED robotics/rb-ai s4 ar@360 [label-crosses-line] owner=w8b
+    «١» (275,300) crossed by a line sw=13.7 near (283,307)
+RED robotics/rb-ai s4 ar@360 [label-crosses-line] owner=w8b
+    «٢» (284,279) crossed by a line sw=13.7 near (290,292)
+RED robotics/rb-ai s4 ar@360 [label-crosses-line] owner=w8b
+    «٢» (284,279) crossed by a line sw=12.4 near (293,285)
+RED robotics/rb-ai s4 ar@360 [label-crosses-label] owner=w8b
+    «نموذج واحد» (152,253) ∩ «VLA» (170,265) by 21×3 px
+RED robotics/rb-ai s1 en@360 [label-crosses-label] owner=w8b
+    «brittle: any change stops it» (66,314) ∩ «the line» (73,303) by 41×4 px
+RED robotics/rb-ai s1 en@360 [label-crosses-label] owner=w8b
+    «brittle: any change stops it» (66,314) ∩ «the bin» (204,303) by 5×4 px
+RED robotics/rb-ai s2 en@360 [label-crosses-line] owner=w8b
+    «inside simulation» (132,235) crossed by a path sw=4.0 near (221,251)
+RED robotics/rb-ai s3 en@360 [label-crosses-line] owner=w8b
+    «1» (248,299) crossed by a line sw=2.5 near (248,306)
+RED robotics/rb-ai s3 en@360 [label-crosses-line] owner=w8b
+    «1» (248,299) crossed by a path sw=1.4 near (248,306)
+RED robotics/rb-ai s3 en@360 [label-crosses-line] owner=w8b
+    «2» (255,283) crossed by a line sw=11.1 near (261,295)
+RED robotics/rb-ai s3 en@360 [label-crosses-line] owner=w8b
+    «2» (255,283) crossed by a line sw=10.5 near (262,282)
+RED robotics/rb-ai s3 en@360 [label-crosses-line] owner=w8b
+    «shadow» (106,266) crossed by a path sw=1.8 near (139,269)
+RED robotics/rb-ai s4 en@360 [label-crosses-line] owner=w8b
+    «1» (274,300) crossed by a path sw=1.4 near (275,307)
+RED robotics/rb-ai s4 en@360 [label-crosses-line] owner=w8b
+    «motion» (264,314) crossed by a path sw=1.4 near (289,315)
+RED robotics/rb-ai s4 en@360 [label-crosses-line] owner=w8b
+    «motion» (264,314) crossed by a line sw=2.0 near (264,315)
+RED robotics/rb-ai s4 en@360 [label-crosses-line] owner=w8b
+    «motion» (264,314) crossed by a line sw=1.6 near (265,315)
+RED robotics/rb-ai s4 en@360 [label-crosses-line] owner=w8b
+    «motion» (264,314) crossed by a line sw=1.6 near (269,315)
+RED robotics/rb-ai s4 en@360 [label-crosses-line] owner=w8b
+    «motion» (264,314) crossed by a line sw=1.6 near (274,315)
+RED robotics/rb-ai s4 en@360 [label-crosses-line] owner=w8b
+    «motion» (264,314) crossed by a line sw=1.6 near (278,315)
+RED robotics/rb-ai s4 en@360 [label-crosses-line] owner=w8b
+    «motion» (264,314) crossed by a line sw=1.6 near (283,315)
+RED robotics/rb-ai s4 en@360 [label-crosses-line] owner=w8b
+    «motion» (264,314) crossed by a line sw=1.6 near (287,315)
+RED robotics/rb-ai s4 en@360 [label-crosses-line] owner=w8b
+    «motion» (264,314) crossed by a line sw=1.6 near (292,315)
+RED robotics/rb-ai s4 en@360 [label-crosses-line] owner=w8b
+    «motion» (264,314) crossed by a line sw=1.6 near (296,315)
+RED robotics/rb-ai s4 en@360 [label-crosses-line] owner=w8b
+    «motion» (264,314) crossed by a line sw=1.6 near (301,315)
+RED robotics/rb-ai s4 en@360 [label-crosses-line] owner=w8b
+    «1» (274,300) crossed by a line sw=13.7 near (283,307)
+RED robotics/rb-ai s4 en@360 [label-crosses-line] owner=w8b
+    «2» (284,279) crossed by a line sw=13.7 near (290,292)
+RED robotics/rb-ai s4 en@360 [label-crosses-line] owner=w8b
+    «2» (284,279) crossed by a line sw=12.4 near (293,285)
+RED robotics/rb-ai s4 en@360 [label-crosses-label] owner=w8b
+    «one model» (150,253) ∩ «VLA» (170,265) by 21×3 px
+RED robotics/rb-ai s1 ar@390 [label-crosses-label] owner=w8b
+    «هشّة: أي تغيّر يوقفها» (99,326) ∩ «خط الإنتاج» (75,314) by 26×6 px
+RED robotics/rb-ai s3 ar@390 [label-crosses-line] owner=w8b
+    «إضاءة» (70,263) crossed by a line sw=1.3 near (75,263)
+RED robotics/rb-ai s3 ar@390 [label-crosses-line] owner=w8b
+    «احتكاك» (70,306) crossed by a line sw=1.3 near (85,306)
+RED robotics/rb-ai s3 ar@390 [label-crosses-line] owner=w8b
+    «احتكاك» (70,306) crossed by a line sw=1.3 near (87,306)
+RED robotics/rb-ai s3 ar@390 [label-crosses-line] owner=w8b
+    «احتكاك» (70,306) crossed by a line sw=1.3 near (90,306)
+RED robotics/rb-ai s3 ar@390 [label-crosses-line] owner=w8b
+    «احتكاك» (70,306) crossed by a circle sw=1.3 near (102,306)
+RED robotics/rb-ai s3 ar@390 [label-crosses-line] owner=w8b
+    «إضاءة» (70,263) crossed by a path sw=1.1 near (82,263)
+RED robotics/rb-ai s3 ar@390 [label-crosses-line] owner=w8b
+    «ظلال» (124,273) crossed by a path sw=1.1 near (132,274)
+RED robotics/rb-ai s3 ar@390 [label-crosses-line] owner=w8b
+    «المحاكاة» (88,244) crossed by a path sw=1.1 near (89,261)
+RED robotics/rb-ai s3 ar@390 [label-crosses-line] owner=w8b
+    «١» (270,310) crossed by a line sw=2.5 near (270,317)
+RED robotics/rb-ai s3 ar@390 [label-crosses-line] owner=w8b
+    «١» (270,310) crossed by a path sw=1.4 near (271,317)
+RED robotics/rb-ai s3 ar@390 [label-crosses-line] owner=w8b
+    «٢» (277,292) crossed by a line sw=11.1 near (285,304)
+RED robotics/rb-ai s3 ar@390 [label-crosses-line] owner=w8b
+    «٢» (277,292) crossed by a line sw=10.5 near (284,289)
+RED robotics/rb-ai s3 ar@390 [label-crosses-line] owner=w8b
+    «ظلال» (124,273) crossed by a path sw=1.8 near (150,277)
+RED robotics/rb-ai s4 ar@390 [label-crosses-line] owner=w8b
+    «١» (299,311) crossed by a path sw=1.4 near (299,319)
+RED robotics/rb-ai s4 ar@390 [label-crosses-line] owner=w8b
+    «حركة» (297,326) crossed by a path sw=1.4 near (315,326)
+RED robotics/rb-ai s4 ar@390 [label-crosses-line] owner=w8b
+    «حركة» (297,326) crossed by a line sw=2.0 near (297,327)
+RED robotics/rb-ai s4 ar@390 [label-crosses-line] owner=w8b
+    «حركة» (297,326) crossed by a line sw=1.6 near (298,327)
+RED robotics/rb-ai s4 ar@390 [label-crosses-line] owner=w8b
+    «حركة» (297,326) crossed by a line sw=1.6 near (303,327)
+RED robotics/rb-ai s4 ar@390 [label-crosses-line] owner=w8b
+    «حركة» (297,326) crossed by a line sw=1.6 near (308,327)
+RED robotics/rb-ai s4 ar@390 [label-crosses-line] owner=w8b
+    «حركة» (297,326) crossed by a line sw=1.6 near (313,327)
+RED robotics/rb-ai s4 ar@390 [label-crosses-line] owner=w8b
+    «حركة» (297,326) crossed by a line sw=1.6 near (318,327)
+RED robotics/rb-ai s4 ar@390 [label-crosses-line] owner=w8b
+    «٢» (310,288) crossed by a line sw=13.7 near (316,301)
+RED robotics/rb-ai s4 ar@390 [label-crosses-line] owner=w8b
+    «٢» (310,288) crossed by a line sw=12.4 near (318,291)
+RED robotics/rb-ai s4 ar@390 [label-crosses-label] owner=w8b
+    «نموذج واحد» (164,259) ∩ «VLA» (184,272) by 24×5 px
+RED robotics/rb-ai s1 en@390 [label-crosses-label] owner=w8b
+    «brittle: any change stops it» (71,326) ∩ «the line» (78,314) by 43×6 px
+RED robotics/rb-ai s1 en@390 [label-crosses-label] owner=w8b
+    «brittle: any change stops it» (71,326) ∩ «the bin» (223,314) by 4×6 px
+RED robotics/rb-ai s2 en@390 [label-crosses-line] owner=w8b
+    «inside simulation» (142,239) crossed by a path sw=4.0 near (237,258)
+RED robotics/rb-ai s3 en@390 [label-crosses-line] owner=w8b
+    «light» (71,263) crossed by a line sw=1.3 near (75,263)
+RED robotics/rb-ai s3 en@390 [label-crosses-line] owner=w8b
+    «friction» (67,306) crossed by a line sw=1.3 near (85,306)
+RED robotics/rb-ai s3 en@390 [label-crosses-line] owner=w8b
+    «friction» (67,306) crossed by a line sw=1.3 near (87,306)
+RED robotics/rb-ai s3 en@390 [label-crosses-line] owner=w8b
+    «friction» (67,306) crossed by a line sw=1.3 near (90,306)
+RED robotics/rb-ai s3 en@390 [label-crosses-line] owner=w8b
+    «friction» (67,306) crossed by a circle sw=1.3 near (102,306)
+RED robotics/rb-ai s3 en@390 [label-crosses-line] owner=w8b
+    «light» (71,263) crossed by a path sw=1.1 near (82,263)
+RED robotics/rb-ai s3 en@390 [label-crosses-line] owner=w8b
+    «shadow» (115,273) crossed by a path sw=1.1 near (120,274)
+RED robotics/rb-ai s3 en@390 [label-crosses-line] owner=w8b
+    «SIM» (98,244) crossed by a path sw=1.1 near (99,261)
+RED robotics/rb-ai s3 en@390 [label-crosses-line] owner=w8b
+    «1» (270,310) crossed by a line sw=2.5 near (270,317)
+RED robotics/rb-ai s3 en@390 [label-crosses-line] owner=w8b
+    «1» (270,310) crossed by a path sw=1.4 near (271,317)
+RED robotics/rb-ai s3 en@390 [label-crosses-line] owner=w8b
+    «2» (277,292) crossed by a line sw=11.1 near (285,304)
+RED robotics/rb-ai s3 en@390 [label-crosses-line] owner=w8b
+    «2» (277,292) crossed by a line sw=10.5 near (285,294)
+RED robotics/rb-ai s3 en@390 [label-crosses-line] owner=w8b
+    «shadow» (115,273) crossed by a path sw=1.8 near (150,277)
+RED robotics/rb-ai s4 en@390 [label-crosses-line] owner=w8b
+    «1» (298,311) crossed by a path sw=1.4 near (299,319)
+RED robotics/rb-ai s4 en@390 [label-crosses-line] owner=w8b
+    «motion» (288,326) crossed by a path sw=1.4 near (315,326)
+RED robotics/rb-ai s4 en@390 [label-crosses-line] owner=w8b
+    «motion» (288,326) crossed by a line sw=2.0 near (288,327)
+RED robotics/rb-ai s4 en@390 [label-crosses-line] owner=w8b
+    «motion» (288,326) crossed by a line sw=1.6 near (288,327)
+RED robotics/rb-ai s4 en@390 [label-crosses-line] owner=w8b
+    «motion» (288,326) crossed by a line sw=1.6 near (293,327)
+RED robotics/rb-ai s4 en@390 [label-crosses-line] owner=w8b
+    «motion» (288,326) crossed by a line sw=1.6 near (298,327)
+RED robotics/rb-ai s4 en@390 [label-crosses-line] owner=w8b
+    «motion» (288,326) crossed by a line sw=1.6 near (303,327)
+RED robotics/rb-ai s4 en@390 [label-crosses-line] owner=w8b
+    «motion» (288,326) crossed by a line sw=1.6 near (308,327)
+RED robotics/rb-ai s4 en@390 [label-crosses-line] owner=w8b
+    «motion» (288,326) crossed by a line sw=1.6 near (313,327)
+RED robotics/rb-ai s4 en@390 [label-crosses-line] owner=w8b
+    «motion» (288,326) crossed by a line sw=1.6 near (318,327)
+RED robotics/rb-ai s4 en@390 [label-crosses-line] owner=w8b
+    «motion» (288,326) crossed by a line sw=1.6 near (322,327)
+RED robotics/rb-ai s4 en@390 [label-crosses-line] owner=w8b
+    «motion» (288,326) crossed by a line sw=1.6 near (327,327)
+RED robotics/rb-ai s4 en@390 [label-crosses-line] owner=w8b
+    «1» (298,311) crossed by a line sw=13.7 near (308,319)
+RED robotics/rb-ai s4 en@390 [label-crosses-line] owner=w8b
+    «2» (310,288) crossed by a line sw=13.7 near (316,301)
+RED robotics/rb-ai s4 en@390 [label-crosses-line] owner=w8b
+    «2» (310,288) crossed by a line sw=12.4 near (319,296)
+RED robotics/rb-ai s4 en@390 [label-crosses-label] owner=w8b
+    «one model» (164,259) ∩ «VLA» (184,272) by 24×5 px
+RED robotics/rb-ai s3 en@1440 [label-crosses-line] owner=w8b
+    «1» (970,562) crossed by a path sw=1.4 near (970,583)
+RED robotics/rb-frames s1 ar@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=5.0 near (79,334)
+RED robotics/rb-frames s1 ar@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=1.5 near (82,334)
+RED robotics/rb-frames s1 ar@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=1.5 near (86,334)
+RED robotics/rb-frames s1 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=5.0 near (68,311)
+RED robotics/rb-frames s1 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,312)
+RED robotics/rb-frames s1 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,316)
+RED robotics/rb-frames s1 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,320)
+RED robotics/rb-frames s1 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,324)
+RED robotics/rb-frames s1 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.6 near (68,326)
+RED robotics/rb-frames s1 ar@360 [label-crosses-label] owner=w8b
+    «x» (80,326) ∩ «العالم» (78,314) by 6×4 px
+RED robotics/rb-frames s2 ar@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=5.0 near (79,334)
+RED robotics/rb-frames s2 ar@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=1.5 near (82,334)
+RED robotics/rb-frames s2 ar@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=1.5 near (86,334)
+RED robotics/rb-frames s2 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=5.0 near (68,311)
+RED robotics/rb-frames s2 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,312)
+RED robotics/rb-frames s2 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,316)
+RED robotics/rb-frames s2 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,320)
+RED robotics/rb-frames s2 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,324)
+RED robotics/rb-frames s2 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.6 near (68,326)
+RED robotics/rb-frames s2 ar@360 [label-crosses-label] owner=w8b
+    «x» (80,326) ∩ «العالم» (78,314) by 6×4 px
+RED robotics/rb-frames s4 ar@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=5.0 near (79,334)
+RED robotics/rb-frames s4 ar@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=1.5 near (82,334)
+RED robotics/rb-frames s4 ar@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=1.5 near (86,334)
+RED robotics/rb-frames s4 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=5.0 near (68,311)
+RED robotics/rb-frames s4 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,312)
+RED robotics/rb-frames s4 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,316)
+RED robotics/rb-frames s4 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,320)
+RED robotics/rb-frames s4 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,324)
+RED robotics/rb-frames s4 ar@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.6 near (68,326)
+RED robotics/rb-frames s4 ar@360 [label-crosses-label] owner=w8b
+    «x» (80,326) ∩ «العالم» (78,314) by 6×4 px
+RED robotics/rb-frames s4 ar@360 [label-crosses-label] owner=w8b
+    «P» (253,233) ∩ «الكرة لم تتحرك سنتيمترًا» (182,219) by 8×2 px
+RED robotics/rb-frames s1 en@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=5.0 near (79,334)
+RED robotics/rb-frames s1 en@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=1.5 near (82,334)
+RED robotics/rb-frames s1 en@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=1.5 near (86,334)
+RED robotics/rb-frames s1 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=5.0 near (68,311)
+RED robotics/rb-frames s1 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,312)
+RED robotics/rb-frames s1 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,316)
+RED robotics/rb-frames s1 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,320)
+RED robotics/rb-frames s1 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,324)
+RED robotics/rb-frames s1 en@360 [label-crosses-line] owner=w8b
+    «camera» (142,298) crossed by a polyline sw=1.6 near (142,298)
+RED robotics/rb-frames s1 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.6 near (68,326)
+RED robotics/rb-frames s1 en@360 [label-crosses-label] owner=w8b
+    «x» (80,326) ∩ «world» (75,314) by 6×3 px
+RED robotics/rb-frames s2 en@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=5.0 near (79,334)
+RED robotics/rb-frames s2 en@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=1.5 near (82,334)
+RED robotics/rb-frames s2 en@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=1.5 near (86,334)
+RED robotics/rb-frames s2 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=5.0 near (68,311)
+RED robotics/rb-frames s2 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,312)
+RED robotics/rb-frames s2 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,316)
+RED robotics/rb-frames s2 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,320)
+RED robotics/rb-frames s2 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,324)
+RED robotics/rb-frames s2 en@360 [label-crosses-line] owner=w8b
+    «camera» (142,298) crossed by a polyline sw=1.6 near (142,298)
+RED robotics/rb-frames s2 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.6 near (68,326)
+RED robotics/rb-frames s2 en@360 [label-crosses-label] owner=w8b
+    «x» (80,326) ∩ «world» (75,314) by 6×3 px
+RED robotics/rb-frames s4 en@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=5.0 near (79,334)
+RED robotics/rb-frames s4 en@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=1.5 near (82,334)
+RED robotics/rb-frames s4 en@360 [label-crosses-line] owner=w8b
+    «x» (80,326) crossed by a line sw=1.5 near (86,334)
+RED robotics/rb-frames s4 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=5.0 near (68,311)
+RED robotics/rb-frames s4 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,312)
+RED robotics/rb-frames s4 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,316)
+RED robotics/rb-frames s4 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,320)
+RED robotics/rb-frames s4 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.5 near (68,324)
+RED robotics/rb-frames s4 en@360 [label-crosses-line] owner=w8b
+    «y» (65,312) crossed by a line sw=1.6 near (68,326)
+RED robotics/rb-frames s4 en@360 [label-crosses-label] owner=w8b
+    «x» (80,326) ∩ «world» (75,314) by 6×3 px
+RED robotics/rb-frames s1 ar@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=5.0 near (84,348)
+RED robotics/rb-frames s1 ar@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.5 near (87,348)
+RED robotics/rb-frames s1 ar@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.5 near (91,348)
+RED robotics/rb-frames s1 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=5.0 near (72,322)
+RED robotics/rb-frames s1 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,324)
+RED robotics/rb-frames s1 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,329)
+RED robotics/rb-frames s1 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,333)
+RED robotics/rb-frames s1 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,337)
+RED robotics/rb-frames s1 ar@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.6 near (85,348)
+RED robotics/rb-frames s1 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.6 near (72,341)
+RED robotics/rb-frames s1 ar@390 [label-crosses-label] owner=w8b
+    «x» (85,339) ∩ «العالم» (83,326) by 7×5 px
+RED robotics/rb-frames s2 ar@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=5.0 near (84,348)
+RED robotics/rb-frames s2 ar@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.5 near (87,348)
+RED robotics/rb-frames s2 ar@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.5 near (91,348)
+RED robotics/rb-frames s2 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=5.0 near (72,322)
+RED robotics/rb-frames s2 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,324)
+RED robotics/rb-frames s2 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,329)
+RED robotics/rb-frames s2 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,333)
+RED robotics/rb-frames s2 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,337)
+RED robotics/rb-frames s2 ar@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.6 near (85,348)
+RED robotics/rb-frames s2 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.6 near (72,341)
+RED robotics/rb-frames s2 ar@390 [label-crosses-label] owner=w8b
+    «x» (85,339) ∩ «العالم» (83,326) by 7×5 px
+RED robotics/rb-frames s4 ar@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=5.0 near (84,348)
+RED robotics/rb-frames s4 ar@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.5 near (87,348)
+RED robotics/rb-frames s4 ar@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.5 near (91,348)
+RED robotics/rb-frames s4 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=5.0 near (72,322)
+RED robotics/rb-frames s4 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,324)
+RED robotics/rb-frames s4 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,329)
+RED robotics/rb-frames s4 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,333)
+RED robotics/rb-frames s4 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,337)
+RED robotics/rb-frames s4 ar@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.6 near (85,348)
+RED robotics/rb-frames s4 ar@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.6 near (72,341)
+RED robotics/rb-frames s4 ar@390 [label-crosses-label] owner=w8b
+    «x» (85,339) ∩ «العالم» (83,326) by 7×5 px
+RED robotics/rb-frames s4 ar@390 [label-crosses-label] owner=w8b
+    «P» (275,237) ∩ «الكرة لم تتحرك سنتيمترًا» (199,222) by 9×3 px
+RED robotics/rb-frames s1 en@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=5.0 near (84,348)
+RED robotics/rb-frames s1 en@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.5 near (87,348)
+RED robotics/rb-frames s1 en@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.5 near (91,348)
+RED robotics/rb-frames s1 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=5.0 near (72,322)
+RED robotics/rb-frames s1 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,324)
+RED robotics/rb-frames s1 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,329)
+RED robotics/rb-frames s1 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,333)
+RED robotics/rb-frames s1 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,337)
+RED robotics/rb-frames s1 en@390 [label-crosses-line] owner=w8b
+    «camera» (154,308) crossed by a polyline sw=1.6 near (154,309)
+RED robotics/rb-frames s1 en@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.6 near (85,348)
+RED robotics/rb-frames s1 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.6 near (72,341)
+RED robotics/rb-frames s1 en@390 [label-crosses-label] owner=w8b
+    «x» (85,339) ∩ «world» (81,326) by 7×5 px
+RED robotics/rb-frames s2 en@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=5.0 near (84,348)
+RED robotics/rb-frames s2 en@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.5 near (87,348)
+RED robotics/rb-frames s2 en@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.5 near (91,348)
+RED robotics/rb-frames s2 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=5.0 near (72,322)
+RED robotics/rb-frames s2 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,324)
+RED robotics/rb-frames s2 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,329)
+RED robotics/rb-frames s2 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,333)
+RED robotics/rb-frames s2 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,337)
+RED robotics/rb-frames s2 en@390 [label-crosses-line] owner=w8b
+    «camera» (154,308) crossed by a polyline sw=1.6 near (154,309)
+RED robotics/rb-frames s2 en@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.6 near (85,348)
+RED robotics/rb-frames s2 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.6 near (72,341)
+RED robotics/rb-frames s2 en@390 [label-crosses-label] owner=w8b
+    «x» (85,339) ∩ «world» (81,326) by 7×5 px
+RED robotics/rb-frames s4 en@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=5.0 near (84,348)
+RED robotics/rb-frames s4 en@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.5 near (87,348)
+RED robotics/rb-frames s4 en@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.5 near (91,348)
+RED robotics/rb-frames s4 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=5.0 near (72,322)
+RED robotics/rb-frames s4 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,324)
+RED robotics/rb-frames s4 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,329)
+RED robotics/rb-frames s4 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,333)
+RED robotics/rb-frames s4 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.5 near (72,337)
+RED robotics/rb-frames s4 en@390 [label-crosses-line] owner=w8b
+    «x» (85,339) crossed by a line sw=1.6 near (85,348)
+RED robotics/rb-frames s4 en@390 [label-crosses-line] owner=w8b
+    «y» (69,323) crossed by a line sw=1.6 near (72,341)
+RED robotics/rb-frames s4 en@390 [label-crosses-label] owner=w8b
+    «x» (85,339) ∩ «world» (81,326) by 7×5 px
+RED robotics/rb-frames s4 en@390 [label-crosses-label] owner=w8b
+    «P» (275,237) ∩ «the ball never moved» (190,222) by 9×3 px
+RED robotics/rb-frames s1 en@1440 [label-crosses-line] owner=w8b
+    «x» (509,653) crossed by a line sw=5.0 near (508,660)
+RED robotics/rb-frames s1 en@1440 [label-crosses-line] owner=w8b
+    «x» (509,653) crossed by a line sw=1.5 near (511,660)
+RED robotics/rb-frames s1 en@1440 [label-crosses-line] owner=w8b
+    «y» (475,621) crossed by a line sw=5.0 near (477,619)
+RED robotics/rb-frames s1 en@1440 [label-crosses-line] owner=w8b
+    «y» (475,621) crossed by a line sw=1.5 near (477,626)
+RED robotics/rb-frames s2 en@1440 [label-crosses-line] owner=w8b
+    «x» (509,653) crossed by a line sw=5.0 near (508,660)
+RED robotics/rb-frames s2 en@1440 [label-crosses-line] owner=w8b
+    «x» (509,653) crossed by a line sw=1.5 near (511,660)
+RED robotics/rb-frames s2 en@1440 [label-crosses-line] owner=w8b
+    «y» (475,621) crossed by a line sw=5.0 near (477,619)
+RED robotics/rb-frames s2 en@1440 [label-crosses-line] owner=w8b
+    «y» (475,621) crossed by a line sw=1.5 near (477,626)
+RED robotics/rb-frames s4 en@1440 [label-crosses-line] owner=w8b
+    «x» (509,653) crossed by a line sw=5.0 near (508,660)
+RED robotics/rb-frames s4 en@1440 [label-crosses-line] owner=w8b
+    «x» (509,653) crossed by a line sw=1.5 near (511,660)
+RED robotics/rb-frames s4 en@1440 [label-crosses-line] owner=w8b
+    «y» (475,621) crossed by a line sw=5.0 near (477,619)
+RED robotics/rb-frames s4 en@1440 [label-crosses-line] owner=w8b
+    «y» (475,621) crossed by a line sw=1.5 near (477,626)
+RED robotics/rb-ik s1 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik s1 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «أسحب الهدف إلى أي نقطة» (117,214) ∩ «الذراع تحسب الزوايا التي تُ…» (75,231) by 126×2 px
+RED robotics/rb-ik s2 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik s2 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «⁦d = ٠.٤١ م⁩» (206,317) ∩ «⁦cos γ = (l١²+l٢²−d²)/(٢·l١…» (54,332) by 32×2 px
+RED robotics/rb-ik s3 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik s4 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik s4 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «اسحبني» (295,372) crossed by a circle sw=2.6 near (296,373)
+RED robotics/rb-ik s4 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «الثقب الداخلي — أقرب مما يظ…» (54,634) ∩ «⁦|l2 − l1| = ٠.١٠ م⁩» (54,650) by 85×3 px
+RED robotics/rb-ik s5 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الحركة العكسية» (140,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik s5 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «مسار حرف الباء» (29,330) crossed by a circle sw=1.8 near (46,345)
+RED robotics/rb-ik s5 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الهدف» (50,266) crossed by a path sw=12.0 near (78,288)
+RED robotics/rb-ik s1 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik s2 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik s3 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik s4 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik s4 en@360 [label-crosses-line] owner=UNASSIGNED
+    «drag me» (290,372) crossed by a circle sw=2.6 near (296,373)
+RED robotics/rb-ik s5 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Inverse Kinematics» (116,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-ik s5 en@360 [label-crosses-line] owner=UNASSIGNED
+    «⁦the ب path⁩» (34,330) crossed by a circle sw=1.8 near (46,345)
+RED robotics/rb-ik s1 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-ik s2 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-ik s2 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «⁦cos γ = (l١²+l٢²−d²)/(٢·l١…» (56,346) ∩ «⁦γ = acos(٠.٦٠) = ٥٢.٨°⁩» (56,362) by 125×2 px
+RED robotics/rb-ik s2 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «⁦γ = acos(٠.٦٠) = ٥٢.٨°⁩» (56,362) ∩ «⁦θ٢ = −(١٨٠° − γ) = −١٢٧.٢°⁩» (56,378) by 125×2 px
+RED robotics/rb-ik s3 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-ik s3 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «انقر على بطاقة لتقليب الحل …» (49,686) ∩ «الحلّال يختار بقاعدة: حدود …» (49,702) by 179×2 px
+RED robotics/rb-ik s4 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-ik s4 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «اسحبني» (323,390) crossed by a circle sw=2.6 near (322,391)
+RED robotics/rb-ik s5 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «الحركة العكسية» (147,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-ik s5 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «مسار حرف الباء» (30,344) crossed by a circle sw=1.8 near (48,361)
+RED robotics/rb-ik s1 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-ik s2 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-ik s2 en@390 [label-crosses-label] owner=UNASSIGNED
+    «⁦cos γ = (l1²+l2²−d²)/(2·l1…» (56,346) ∩ «⁦γ = acos(0.60) = 52.8°⁩» (56,362) by 137×2 px
+RED robotics/rb-ik s2 en@390 [label-crosses-label] owner=UNASSIGNED
+    «⁦γ = acos(0.60) = 52.8°⁩» (56,362) ∩ «⁦θ2 = −(180° − γ) = −127.2°⁩» (56,378) by 137×2 px
+RED robotics/rb-ik s3 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-ik s4 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-ik s4 en@390 [label-crosses-line] owner=UNASSIGNED
+    «drag me» (317,390) crossed by a circle sw=2.6 near (322,391)
+RED robotics/rb-ik s5 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Inverse Kinematics» (122,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-ik s5 en@390 [label-crosses-line] owner=UNASSIGNED
+    «⁦the ب path⁩» (36,344) crossed by a circle sw=1.8 near (48,361)
+RED robotics/rb-ik s2 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «⁦θ1 = 80.2°⁩» (484,594) crossed by a line sw=1.8 near (538,610)
+RED robotics/rb-ik s2 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «⁦l1 = 0.50 m⁩» (396,523) crossed by a line sw=11.0 near (467,544)
+RED robotics/rb-ik s4 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «drag me» (756,534) crossed by a circle sw=2.6 near (762,536)
+RED robotics/rb-kinematics s1 ar@360 [label-crosses-line] owner=w6d
+    «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics s2 ar@360 [label-crosses-line] owner=w6d
+    «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics s3 ar@360 [label-crosses-line] owner=w6d
+    «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics s3 ar@360 [label-crosses-label] owner=w6d
+    «من الإطار الأساسي، بالمتر» (119,650) ∩ «زوايا واحدة، وجواب واحد لا …» (102,666) by 121×3 px
+RED robotics/rb-kinematics s4 ar@360 [label-crosses-line] owner=w6d
+    «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics s4 ar@360 [label-crosses-line] owner=w6d
+    «x» (200,386) crossed by a path sw=1.4 near (201,394)
+RED robotics/rb-kinematics s4 ar@360 [label-crosses-line] owner=w6d
+    «y» (177,363) crossed by a line sw=1.6 near (180,378)
+RED robotics/rb-kinematics s4 ar@360 [label-crosses-label] owner=w6d
+    «كل مفصل يدير الوصلات التي ب…» (100,234) ∩ «نجمع الحدود واحدًا واحدًا ح…» (72,251) by 162×2 px
+RED robotics/rb-kinematics s5 ar@360 [label-crosses-line] owner=w6d
+    «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics s5 ar@360 [label-crosses-line] owner=w6d
+    «R = ٠.٩٩ م» (206,419) crossed by a line sw=1.6 near (208,420)
+RED robotics/rb-kinematics s5 ar@360 [label-crosses-line] owner=w6d
+    «R = ٠.٩٩ م» (206,419) crossed by a line sw=1.6 near (219,420)
+RED robotics/rb-kinematics s6 ar@360 [label-crosses-line] owner=w6d
+    «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics s1 en@360 [label-crosses-line] owner=w6d
+    «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics s2 en@360 [label-crosses-line] owner=w6d
+    «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics s3 en@360 [label-crosses-line] owner=w6d
+    «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics s4 en@360 [label-crosses-line] owner=w6d
+    «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics s4 en@360 [label-crosses-line] owner=w6d
+    «x» (200,386) crossed by a path sw=1.4 near (201,394)
+RED robotics/rb-kinematics s4 en@360 [label-crosses-line] owner=w6d
+    «y» (177,363) crossed by a line sw=1.6 near (180,378)
+RED robotics/rb-kinematics s5 en@360 [label-crosses-line] owner=w6d
+    «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics s5 en@360 [label-crosses-line] owner=w6d
+    «R = 0.99 m» (201,419) crossed by a line sw=1.6 near (208,420)
+RED robotics/rb-kinematics s5 en@360 [label-crosses-line] owner=w6d
+    «R = 0.99 m» (201,419) crossed by a line sw=1.6 near (219,420)
+RED robotics/rb-kinematics s6 en@360 [label-crosses-line] owner=w6d
+    «DOF & Forward Kinematics» (91,192) crossed by a line sw=1.5 near (180,194)
+RED robotics/rb-kinematics s1 ar@390 [label-crosses-line] owner=w6d
+    «درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)
+RED robotics/rb-kinematics s2 ar@390 [label-crosses-line] owner=w6d
+    «درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)
+RED robotics/rb-kinematics s3 ar@390 [label-crosses-line] owner=w6d
+    «درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)
+RED robotics/rb-kinematics s3 ar@390 [label-crosses-label] owner=w6d
+    «من الإطار الأساسي، بالمتر» (131,695) ∩ «زوايا واحدة، وجواب واحد لا …» (113,712) by 128×3 px
+RED robotics/rb-kinematics s4 ar@390 [label-crosses-line] owner=w6d
+    «درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)
+RED robotics/rb-kinematics s4 ar@390 [label-crosses-line] owner=w6d
+    «x» (218,405) crossed by a path sw=1.4 near (218,414)
+RED robotics/rb-kinematics s4 ar@390 [label-crosses-line] owner=w6d
+    «y» (191,380) crossed by a line sw=1.6 near (195,397)
+RED robotics/rb-kinematics s5 ar@390 [label-crosses-line] owner=w6d
+    «درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)
+RED robotics/rb-kinematics s5 ar@390 [label-crosses-line] owner=w6d
+    «R = ٠.٩٩ م» (225,442) crossed by a line sw=1.6 near (226,443)
+RED robotics/rb-kinematics s5 ar@390 [label-crosses-line] owner=w6d
+    «R = ٠.٩٩ م» (225,442) crossed by a line sw=1.6 near (238,443)
+RED robotics/rb-kinematics s6 ar@390 [label-crosses-line] owner=w6d
+    «درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)
+RED robotics/rb-kinematics s1 en@390 [label-crosses-line] owner=w6d
+    «DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)
+RED robotics/rb-kinematics s2 en@390 [label-crosses-line] owner=w6d
+    «DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)
+RED robotics/rb-kinematics s3 en@390 [label-crosses-line] owner=w6d
+    «DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)
+RED robotics/rb-kinematics s4 en@390 [label-crosses-line] owner=w6d
+    «DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)
+RED robotics/rb-kinematics s4 en@390 [label-crosses-line] owner=w6d
+    «x» (218,405) crossed by a path sw=1.4 near (218,414)
+RED robotics/rb-kinematics s4 en@390 [label-crosses-line] owner=w6d
+    «y» (191,380) crossed by a line sw=1.6 near (195,397)
+RED robotics/rb-kinematics s5 en@390 [label-crosses-line] owner=w6d
+    «DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)
+RED robotics/rb-kinematics s5 en@390 [label-crosses-line] owner=w6d
+    «R = 0.99 m» (220,442) crossed by a line sw=1.6 near (226,443)
+RED robotics/rb-kinematics s5 en@390 [label-crosses-line] owner=w6d
+    «R = 0.99 m» (220,442) crossed by a line sw=1.6 near (238,443)
+RED robotics/rb-kinematics s6 en@390 [label-crosses-line] owner=w6d
+    «DOF & Forward Kinematics» (95,193) crossed by a line sw=1.5 near (195,194)
+RED robotics/rb-kinematics s1 en@1440 [label-crosses-line] owner=w6d
+    «l1 = 0.42 m» (701,517) crossed by a line sw=11.9 near (755,538)
+RED robotics/rb-kinematics s1 en@1440 [label-crosses-line] owner=w6d
+    «l1 = 0.42 m» (701,517) crossed by a line sw=2.5 near (761,535)
+RED robotics/rb-kinematics s1 en@1440 [label-crosses-line] owner=w6d
+    «l1 = 0.42 m» (701,517) crossed by a line sw=10.5 near (770,525)
+RED robotics/rb-kinematics s1 en@1440 [label-crosses-line] owner=w6d
+    «l1 = 0.42 m» (701,517) crossed by a line sw=1.2 near (738,534)
+RED robotics/rb-kinematics s1 en@1440 [label-crosses-line] owner=w6d
+    «l1 = 0.42 m» (701,517) crossed by a line sw=1.2 near (760,520)
+RED robotics/rb-kinematics s4 en@1440 [label-crosses-line] owner=w6d
+    «x» (749,558) crossed by a path sw=1.4 near (750,570)
+RED robotics/rb-kinematics s4 en@1440 [label-crosses-line] owner=w6d
+    «y» (716,526) crossed by a line sw=1.6 near (720,547)
+RED robotics/rb-localization s1 ar@360 [label-crosses-line] owner=w3e
+    «تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization s1 ar@360 [label-crosses-line] owner=w3e
+    «١» (118,338) crossed by a line sw=5.0 near (117,356)
+RED robotics/rb-localization s1 ar@360 [label-crosses-line] owner=w3e
+    «٢» (237,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization s1 ar@360 [label-crosses-line] owner=w3e
+    «٣» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization s1 ar@360 [label-crosses-line] owner=w3e
+    «٤» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization s1 ar@360 [label-crosses-line] owner=w3e
+    «٣» (236,252) crossed by a line sw=1.4 near (238,269)
+RED robotics/rb-localization s1 ar@360 [label-crosses-line] owner=w3e
+    «١» (118,338) crossed by a line sw=1.4 near (121,342)
+RED robotics/rb-localization s2 ar@360 [label-crosses-line] owner=w3e
+    «تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization s2 ar@360 [label-crosses-line] owner=w3e
+    «١» (118,338) crossed by a line sw=5.0 near (117,356)
+RED robotics/rb-localization s2 ar@360 [label-crosses-line] owner=w3e
+    «٢» (237,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization s2 ar@360 [label-crosses-line] owner=w3e
+    «٣» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization s2 ar@360 [label-crosses-line] owner=w3e
+    «٤» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization s2 ar@360 [label-crosses-line] owner=w3e
+    «٣» (236,252) crossed by a line sw=1.4 near (238,269)
+RED robotics/rb-localization s2 ar@360 [label-crosses-line] owner=w3e
+    «١» (118,338) crossed by a line sw=1.4 near (121,342)
+RED robotics/rb-localization s3 ar@360 [label-crosses-line] owner=w3e
+    «تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization s3 ar@360 [label-crosses-line] owner=w3e
+    «١» (118,338) crossed by a line sw=5.0 near (117,356)
+RED robotics/rb-localization s3 ar@360 [label-crosses-line] owner=w3e
+    «٢» (237,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization s3 ar@360 [label-crosses-line] owner=w3e
+    «٣» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization s3 ar@360 [label-crosses-line] owner=w3e
+    «٤» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization s3 ar@360 [label-crosses-line] owner=w3e
+    «٣» (236,252) crossed by a line sw=1.4 near (238,268)
+RED robotics/rb-localization s3 ar@360 [label-crosses-line] owner=w3e
+    «قياس المسافات إلى المعالم ي…» (75,218) crossed by a line sw=1.4 near (221,236)
+RED robotics/rb-localization s3 ar@360 [label-crosses-line] owner=w3e
+    «٤» (116,252) crossed by a line sw=1.4 near (119,264)
+RED robotics/rb-localization s3 ar@360 [label-crosses-line] owner=w3e
+    «قياس المسافات إلى المعالم ي…» (75,218) crossed by a line sw=1.4 near (123,229)
+RED robotics/rb-localization s3 ar@360 [label-crosses-line] owner=w3e
+    «قياس المسافات إلى المعالم ي…» (75,218) crossed by a line sw=1.4 near (140,226)
+RED robotics/rb-localization s3 ar@360 [label-crosses-line] owner=w3e
+    «١» (118,338) crossed by a line sw=1.4 near (121,345)
+RED robotics/rb-localization s3 ar@360 [label-crosses-line] owner=w3e
+    «٢» (237,338) crossed by a line sw=1.4 near (238,346)
+RED robotics/rb-localization s3 ar@360 [label-crosses-line] owner=w3e
+    «٣» (236,252) crossed by a line sw=1.4 near (238,262)
+RED robotics/rb-localization s3 ar@360 [label-crosses-line] owner=w3e
+    «٤» (116,252) crossed by a line sw=1.4 near (122,265)
+RED robotics/rb-localization s4 ar@360 [label-crosses-line] owner=w3e
+    «تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization s4 ar@360 [label-crosses-line] owner=w3e
+    «١» (118,338) crossed by a line sw=5.0 near (117,356)
+RED robotics/rb-localization s4 ar@360 [label-crosses-line] owner=w3e
+    «٢» (237,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization s4 ar@360 [label-crosses-line] owner=w3e
+    «٣» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization s4 ar@360 [label-crosses-line] owner=w3e
+    «٤» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization s4 ar@360 [label-crosses-line] owner=w3e
+    «٣» (236,252) crossed by a line sw=1.0 near (238,268)
+RED robotics/rb-localization s4 ar@360 [label-crosses-line] owner=w3e
+    «الثقيل يُنسخ، والخافت يزول» (112,218) crossed by a line sw=1.0 near (221,234)
+RED robotics/rb-localization s4 ar@360 [label-crosses-line] owner=w3e
+    «٤» (116,252) crossed by a line sw=1.0 near (119,264)
+RED robotics/rb-localization s4 ar@360 [label-crosses-line] owner=w3e
+    «الثقيل يُنسخ، والخافت يزول» (112,218) crossed by a line sw=1.0 near (123,229)
+RED robotics/rb-localization s4 ar@360 [label-crosses-line] owner=w3e
+    «الثقيل يُنسخ، والخافت يزول» (112,218) crossed by a line sw=1.0 near (140,226)
+RED robotics/rb-localization s5 ar@360 [label-crosses-line] owner=w3e
+    «تحديد الموقع» (142,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization s5 ar@360 [label-crosses-line] owner=w3e
+    «١» (118,338) crossed by a line sw=5.0 near (117,356)
+RED robotics/rb-localization s5 ar@360 [label-crosses-line] owner=w3e
+    «٢» (237,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization s5 ar@360 [label-crosses-line] owner=w3e
+    «٣» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization s5 ar@360 [label-crosses-line] owner=w3e
+    «٤» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization s5 ar@360 [label-crosses-label] owner=w3e
+    «في الواقع» (160,656) ∩ «عقدة AMCL في حزمة nav2 بنظا…» (85,673) by 42×2 px
+RED robotics/rb-localization s1 en@360 [label-crosses-line] owner=w3e
+    «Localization» (141,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization s1 en@360 [label-crosses-line] owner=w3e
+    «1» (116,338) crossed by a line sw=5.0 near (115,356)
+RED robotics/rb-localization s1 en@360 [label-crosses-line] owner=w3e
+    «2» (236,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization s1 en@360 [label-crosses-line] owner=w3e
+    «3» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization s1 en@360 [label-crosses-line] owner=w3e
+    «4» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization s1 en@360 [label-crosses-line] owner=w3e
+    «3» (236,252) crossed by a line sw=1.4 near (238,269)
+RED robotics/rb-localization s1 en@360 [label-crosses-line] owner=w3e
+    «1» (116,338) crossed by a line sw=1.4 near (122,341)
+RED robotics/rb-localization s2 en@360 [label-crosses-line] owner=w3e
+    «Localization» (141,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization s2 en@360 [label-crosses-line] owner=w3e
+    «1» (116,338) crossed by a line sw=5.0 near (115,356)
+RED robotics/rb-localization s2 en@360 [label-crosses-line] owner=w3e
+    «2» (236,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization s2 en@360 [label-crosses-line] owner=w3e
+    «3» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization s2 en@360 [label-crosses-line] owner=w3e
+    «4» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization s2 en@360 [label-crosses-line] owner=w3e
+    «3» (236,252) crossed by a line sw=1.4 near (238,269)
+RED robotics/rb-localization s2 en@360 [label-crosses-line] owner=w3e
+    «1» (116,338) crossed by a line sw=1.4 near (122,341)
+RED robotics/rb-localization s3 en@360 [label-crosses-line] owner=w3e
+    «Localization» (141,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization s3 en@360 [label-crosses-line] owner=w3e
+    «1» (116,338) crossed by a line sw=5.0 near (115,356)
+RED robotics/rb-localization s3 en@360 [label-crosses-line] owner=w3e
+    «2» (236,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization s3 en@360 [label-crosses-line] owner=w3e
+    «3» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization s3 en@360 [label-crosses-line] owner=w3e
+    «4» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization s3 en@360 [label-crosses-line] owner=w3e
+    «3» (236,252) crossed by a line sw=1.4 near (238,268)
+RED robotics/rb-localization s3 en@360 [label-crosses-line] owner=w3e
+    «4» (116,252) crossed by a line sw=1.4 near (119,264)
+RED robotics/rb-localization s3 en@360 [label-crosses-line] owner=w3e
+    «ranging the landmarks weigh…» (82,209) crossed by a line sw=1.4 near (139,224)
+RED robotics/rb-localization s3 en@360 [label-crosses-line] owner=w3e
+    «1» (116,338) crossed by a line sw=1.4 near (117,342)
+RED robotics/rb-localization s3 en@360 [label-crosses-line] owner=w3e
+    «1» (116,338) crossed by a line sw=1.4 near (123,343)
+RED robotics/rb-localization s3 en@360 [label-crosses-line] owner=w3e
+    «2» (236,338) crossed by a line sw=1.4 near (238,346)
+RED robotics/rb-localization s3 en@360 [label-crosses-line] owner=w3e
+    «3» (236,252) crossed by a line sw=1.4 near (238,262)
+RED robotics/rb-localization s3 en@360 [label-crosses-line] owner=w3e
+    «4» (116,252) crossed by a line sw=1.4 near (122,265)
+RED robotics/rb-localization s4 en@360 [label-crosses-line] owner=w3e
+    «Localization» (141,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization s4 en@360 [label-crosses-line] owner=w3e
+    «1» (116,338) crossed by a line sw=5.0 near (115,356)
+RED robotics/rb-localization s4 en@360 [label-crosses-line] owner=w3e
+    «2» (236,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization s4 en@360 [label-crosses-line] owner=w3e
+    «3» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization s4 en@360 [label-crosses-line] owner=w3e
+    «4» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization s4 en@360 [label-crosses-line] owner=w3e
+    «3» (236,252) crossed by a line sw=1.0 near (238,268)
+RED robotics/rb-localization s4 en@360 [label-crosses-line] owner=w3e
+    «4» (116,252) crossed by a line sw=1.0 near (119,264)
+RED robotics/rb-localization s4 en@360 [label-crosses-line] owner=w3e
+    «the heavy are copied, the f…» (73,218) crossed by a line sw=1.0 near (123,229)
+RED robotics/rb-localization s4 en@360 [label-crosses-line] owner=w3e
+    «the heavy are copied, the f…» (73,218) crossed by a line sw=1.0 near (140,226)
+RED robotics/rb-localization s4 en@360 [label-crosses-line] owner=w3e
+    «1» (116,338) crossed by a line sw=1.0 near (117,342)
+RED robotics/rb-localization s5 en@360 [label-crosses-line] owner=w3e
+    «Localization» (141,190) crossed by a line sw=1.5 near (180,191)
+RED robotics/rb-localization s5 en@360 [label-crosses-line] owner=w3e
+    «1» (116,338) crossed by a line sw=5.0 near (115,356)
+RED robotics/rb-localization s5 en@360 [label-crosses-line] owner=w3e
+    «2» (236,338) crossed by a line sw=5.0 near (236,356)
+RED robotics/rb-localization s5 en@360 [label-crosses-line] owner=w3e
+    «3» (236,252) crossed by a line sw=5.0 near (245,251)
+RED robotics/rb-localization s5 en@360 [label-crosses-line] owner=w3e
+    «4» (116,252) crossed by a line sw=5.0 near (124,251)
+RED robotics/rb-localization s1 ar@390 [label-crosses-line] owner=w3e
+    «تحديد الموقع» (150,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-localization s1 ar@390 [label-crosses-line] owner=w3e
+    «١» (127,353) crossed by a line sw=5.0 near (126,373)
+RED robotics/rb-localization s1 ar@390 [label-crosses-line] owner=w3e
+    «٢» (258,353) crossed by a line sw=5.0 near (256,373)
+RED robotics/rb-localization s1 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=1.5 near (266,273)
+RED robotics/rb-localization s1 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=1.5 near (266,263)
+RED robotics/rb-localization s1 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=5.0 near (267,258)
+RED robotics/rb-localization s1 ar@390 [label-crosses-line] owner=w3e
+    «٤» (125,259) crossed by a line sw=5.0 near (134,258)
+RED robotics/rb-localization s1 ar@390 [label-crosses-line] owner=w3e
+    «١» (127,353) crossed by a line sw=1.4 near (130,357)
+RED robotics/rb-localization s2 ar@390 [label-crosses-line] owner=w3e
+    «تحديد الموقع» (150,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-localization s2 ar@390 [label-crosses-line] owner=w3e
+    «١» (127,353) crossed by a line sw=5.0 near (126,373)
+RED robotics/rb-localization s2 ar@390 [label-crosses-line] owner=w3e
+    «٢» (258,353) crossed by a line sw=5.0 near (256,373)
+RED robotics/rb-localization s2 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=1.5 near (266,273)
+RED robotics/rb-localization s2 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=1.5 near (266,263)
+RED robotics/rb-localization s2 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=5.0 near (267,258)
+RED robotics/rb-localization s2 ar@390 [label-crosses-line] owner=w3e
+    «٤» (125,259) crossed by a line sw=5.0 near (134,258)
+RED robotics/rb-localization s2 ar@390 [label-crosses-line] owner=w3e
+    «١» (127,353) crossed by a line sw=1.4 near (130,357)
+RED robotics/rb-localization s3 ar@390 [label-crosses-line] owner=w3e
+    «تحديد الموقع» (150,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-localization s3 ar@390 [label-crosses-line] owner=w3e
+    «١» (127,353) crossed by a line sw=5.0 near (126,373)
+RED robotics/rb-localization s3 ar@390 [label-crosses-line] owner=w3e
+    «٢» (258,353) crossed by a line sw=5.0 near (256,373)
+RED robotics/rb-localization s3 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=1.5 near (266,273)
+RED robotics/rb-localization s3 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=1.5 near (266,263)
+RED robotics/rb-localization s3 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=5.0 near (267,258)
+RED robotics/rb-localization s3 ar@390 [label-crosses-line] owner=w3e
+    «٤» (125,259) crossed by a line sw=5.0 near (134,258)
+RED robotics/rb-localization s3 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=1.4 near (259,276)
+RED robotics/rb-localization s3 ar@390 [label-crosses-line] owner=w3e
+    «قياس المسافات إلى المعالم ي…» (85,222) crossed by a line sw=1.4 near (240,241)
+RED robotics/rb-localization s3 ar@390 [label-crosses-line] owner=w3e
+    «٤» (125,259) crossed by a line sw=1.4 near (128,272)
+RED robotics/rb-localization s3 ar@390 [label-crosses-line] owner=w3e
+    «قياس المسافات إلى المعالم ي…» (85,222) crossed by a line sw=1.4 near (133,233)
+RED robotics/rb-localization s3 ar@390 [label-crosses-line] owner=w3e
+    «قياس المسافات إلى المعالم ي…» (85,222) crossed by a line sw=1.4 near (151,230)
+RED robotics/rb-localization s3 ar@390 [label-crosses-line] owner=w3e
+    «١» (127,353) crossed by a line sw=1.4 near (131,360)
+RED robotics/rb-localization s3 ar@390 [label-crosses-line] owner=w3e
+    «٢» (258,353) crossed by a line sw=1.4 near (259,361)
+RED robotics/rb-localization s3 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=1.4 near (259,270)
+RED robotics/rb-localization s3 ar@390 [label-crosses-line] owner=w3e
+    «٤» (125,259) crossed by a line sw=1.4 near (132,272)
+RED robotics/rb-localization s4 ar@390 [label-crosses-line] owner=w3e
+    «تحديد الموقع» (150,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-localization s4 ar@390 [label-crosses-line] owner=w3e
+    «١» (127,353) crossed by a line sw=5.0 near (126,373)
+RED robotics/rb-localization s4 ar@390 [label-crosses-line] owner=w3e
+    «٢» (258,353) crossed by a line sw=5.0 near (256,373)
+RED robotics/rb-localization s4 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=1.5 near (266,273)
+RED robotics/rb-localization s4 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=1.5 near (266,263)
+RED robotics/rb-localization s4 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=5.0 near (267,258)
+RED robotics/rb-localization s4 ar@390 [label-crosses-line] owner=w3e
+    «٤» (125,259) crossed by a line sw=5.0 near (134,258)
+RED robotics/rb-localization s4 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=1.0 near (259,276)
+RED robotics/rb-localization s4 ar@390 [label-crosses-line] owner=w3e
+    «الثقيل يُنسخ، والخافت يزول» (125,222) crossed by a line sw=1.0 near (240,239)
+RED robotics/rb-localization s4 ar@390 [label-crosses-line] owner=w3e
+    «٤» (125,259) crossed by a line sw=1.0 near (128,272)
+RED robotics/rb-localization s4 ar@390 [label-crosses-line] owner=w3e
+    «الثقيل يُنسخ، والخافت يزول» (125,222) crossed by a line sw=1.0 near (133,233)
+RED robotics/rb-localization s4 ar@390 [label-crosses-line] owner=w3e
+    «الثقيل يُنسخ، والخافت يزول» (125,222) crossed by a line sw=1.0 near (151,230)
+RED robotics/rb-localization s5 ar@390 [label-crosses-line] owner=w3e
+    «تحديد الموقع» (150,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-localization s5 ar@390 [label-crosses-line] owner=w3e
+    «١» (127,353) crossed by a line sw=5.0 near (126,373)
+RED robotics/rb-localization s5 ar@390 [label-crosses-line] owner=w3e
+    «٢» (258,353) crossed by a line sw=5.0 near (256,373)
+RED robotics/rb-localization s5 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=1.5 near (266,273)
+RED robotics/rb-localization s5 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=1.5 near (266,263)
+RED robotics/rb-localization s5 ar@390 [label-crosses-line] owner=w3e
+    «٣» (257,259) crossed by a line sw=5.0 near (267,258)
+RED robotics/rb-localization s5 ar@390 [label-crosses-line] owner=w3e
+    «٤» (125,259) crossed by a line sw=5.0 near (134,258)
+RED robotics/rb-localization s1 en@390 [label-crosses-line] owner=w3e
+    «Localization» (150,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-localization s1 en@390 [label-crosses-line] owner=w3e
+    «1» (125,353) crossed by a line sw=5.0 near (123,373)
+RED robotics/rb-localization s1 en@390 [label-crosses-line] owner=w3e
+    «2» (257,353) crossed by a line sw=5.0 near (256,373)
+RED robotics/rb-localization s1 en@390 [label-crosses-line] owner=w3e
+    «3» (257,259) crossed by a line sw=5.0 near (267,258)
+RED robotics/rb-localization s1 en@390 [label-crosses-line] owner=w3e
+    «4» (125,259) crossed by a line sw=5.0 near (134,258)
+RED robotics/rb-localization s1 en@390 [label-crosses-line] owner=w3e
+    «1» (125,353) crossed by a line sw=1.4 near (132,356)
+RED robotics/rb-localization s2 en@390 [label-crosses-line] owner=w3e
+    «Localization» (150,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-localization s2 en@390 [label-crosses-line] owner=w3e
+    «1» (125,353) crossed by a line sw=5.0 near (123,373)
+RED robotics/rb-localization s2 en@390 [label-crosses-line] owner=w3e
+    «2» (257,353) crossed by a line sw=5.0 near (256,373)
+RED robotics/rb-localization s2 en@390 [label-crosses-line] owner=w3e
+    «3» (257,259) crossed by a line sw=5.0 near (267,258)
+RED robotics/rb-localization s2 en@390 [label-crosses-line] owner=w3e
+    «4» (125,259) crossed by a line sw=5.0 near (134,258)
+RED robotics/rb-localization s2 en@390 [label-crosses-line] owner=w3e
+    «1» (125,353) crossed by a line sw=1.4 near (132,356)
+RED robotics/rb-localization s3 en@390 [label-crosses-line] owner=w3e
+    «Localization» (150,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-localization s3 en@390 [label-crosses-line] owner=w3e
+    «1» (125,353) crossed by a line sw=5.0 near (123,373)
+RED robotics/rb-localization s3 en@390 [label-crosses-line] owner=w3e
+    «2» (257,353) crossed by a line sw=5.0 near (256,373)
+RED robotics/rb-localization s3 en@390 [label-crosses-line] owner=w3e
+    «3» (257,259) crossed by a line sw=5.0 near (267,258)
+RED robotics/rb-localization s3 en@390 [label-crosses-line] owner=w3e
+    «4» (125,259) crossed by a line sw=5.0 near (134,258)
+RED robotics/rb-localization s3 en@390 [label-crosses-line] owner=w3e
+    «3» (257,259) crossed by a line sw=1.4 near (259,276)
+RED robotics/rb-localization s3 en@390 [label-crosses-line] owner=w3e
+    «4» (125,259) crossed by a line sw=1.4 near (128,272)
+RED robotics/rb-localization s3 en@390 [label-crosses-line] owner=w3e
+    «ranging the landmarks weigh…» (90,212) crossed by a line sw=1.4 near (151,230)
+RED robotics/rb-localization s3 en@390 [label-crosses-line] owner=w3e
+    «1» (125,353) crossed by a line sw=1.4 near (126,358)
+RED robotics/rb-localization s3 en@390 [label-crosses-line] owner=w3e
+    «1» (125,353) crossed by a line sw=1.4 near (133,359)
+RED robotics/rb-localization s3 en@390 [label-crosses-line] owner=w3e
+    «2» (257,353) crossed by a line sw=1.4 near (259,361)
+RED robotics/rb-localization s3 en@390 [label-crosses-line] owner=w3e
+    «3» (257,259) crossed by a line sw=1.4 near (259,270)
+RED robotics/rb-localization s3 en@390 [label-crosses-line] owner=w3e
+    «4» (125,259) crossed by a line sw=1.4 near (132,272)
+RED robotics/rb-localization s4 en@390 [label-crosses-line] owner=w3e
+    «Localization» (150,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-localization s4 en@390 [label-crosses-line] owner=w3e
+    «1» (125,353) crossed by a line sw=5.0 near (123,373)
+RED robotics/rb-localization s4 en@390 [label-crosses-line] owner=w3e
+    «2» (257,353) crossed by a line sw=5.0 near (256,373)
+RED robotics/rb-localization s4 en@390 [label-crosses-line] owner=w3e
+    «3» (257,259) crossed by a line sw=5.0 near (267,258)
+RED robotics/rb-localization s4 en@390 [label-crosses-line] owner=w3e
+    «4» (125,259) crossed by a line sw=5.0 near (134,258)
+RED robotics/rb-localization s4 en@390 [label-crosses-line] owner=w3e
+    «3» (257,259) crossed by a line sw=1.0 near (259,276)
+RED robotics/rb-localization s4 en@390 [label-crosses-line] owner=w3e
+    «the heavy are copied, the f…» (78,222) crossed by a line sw=1.0 near (240,239)
+RED robotics/rb-localization s4 en@390 [label-crosses-line] owner=w3e
+    «4» (125,259) crossed by a line sw=1.0 near (128,272)
+RED robotics/rb-localization s4 en@390 [label-crosses-line] owner=w3e
+    «the heavy are copied, the f…» (78,222) crossed by a line sw=1.0 near (133,233)
+RED robotics/rb-localization s4 en@390 [label-crosses-line] owner=w3e
+    «the heavy are copied, the f…» (78,222) crossed by a line sw=1.0 near (151,230)
+RED robotics/rb-localization s4 en@390 [label-crosses-line] owner=w3e
+    «1» (125,353) crossed by a line sw=1.0 near (126,358)
+RED robotics/rb-localization s5 en@390 [label-crosses-line] owner=w3e
+    «Localization» (150,191) crossed by a line sw=1.5 near (195,192)
+RED robotics/rb-localization s5 en@390 [label-crosses-line] owner=w3e
+    «1» (125,353) crossed by a line sw=5.0 near (123,373)
+RED robotics/rb-localization s5 en@390 [label-crosses-line] owner=w3e
+    «2» (257,353) crossed by a line sw=5.0 near (256,373)
+RED robotics/rb-localization s5 en@390 [label-crosses-line] owner=w3e
+    «3» (257,259) crossed by a line sw=5.0 near (267,258)
+RED robotics/rb-localization s5 en@390 [label-crosses-line] owner=w3e
+    «4» (125,259) crossed by a line sw=5.0 near (134,258)
+RED robotics/rb-localization s3 en@1440 [label-crosses-line] owner=w3e
+    «DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.4 near (351,753)
+RED robotics/rb-localization s3 en@1440 [label-crosses-line] owner=w3e
+    «1» (434,679) crossed by a line sw=1.4 near (445,686)
+RED robotics/rb-localization s3 en@1440 [label-crosses-line] owner=w3e
+    «2» (995,679) crossed by a line sw=1.4 near (997,689)
+RED robotics/rb-localization s3 en@1440 [label-crosses-line] owner=w3e
+    «3» (995,281) crossed by a line sw=1.4 near (997,294)
+RED robotics/rb-localization s3 en@1440 [label-crosses-line] owner=w3e
+    «4» (434,281) crossed by a line sw=1.4 near (444,297)
+RED robotics/rb-localization s4 en@1440 [label-crosses-line] owner=w3e
+    «DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.0 near (351,753)
+RED robotics/rb-pid s1 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «التحكم المغلق و PID» (121,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid s1 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «الهدف المطلوب» (74,286) crossed by a path sw=2.0 near (151,291)
+RED robotics/rb-pid s1 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «التحكم المغلق و PID» (121,197) ∩ «الحلقة المغلقة بأربع محطات» (111,212) by 118×3 px
+RED robotics/rb-pid s2 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «التحكم المغلق و PID» (121,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid s3 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «التحكم المغلق و PID» (121,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid s4 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «التحكم المغلق و PID» (121,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid s4 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «التحكم المغلق و PID» (121,197) ∩ «محاكاة حقيقية للحلقة» (126,212) by 107×3 px
+RED robotics/rb-pid s5 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «التحكم المغلق و PID» (121,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid s1 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Closed-Loop Control & PID» (92,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid s1 en@360 [label-crosses-label] owner=UNASSIGNED
+    «Closed-Loop Control & PID» (92,197) ∩ «four stations, one ring» (117,212) by 125×3 px
+RED robotics/rb-pid s2 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Closed-Loop Control & PID» (92,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid s3 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Closed-Loop Control & PID» (92,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid s4 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Closed-Loop Control & PID» (92,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid s4 en@360 [label-crosses-label] owner=UNASSIGNED
+    «Closed-Loop Control & PID» (92,197) ∩ «a real simulation of the lo…» (99,212) by 161×3 px
+RED robotics/rb-pid s5 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Closed-Loop Control & PID» (92,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-pid s1 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-pid s1 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «الهدف المطلوب» (80,296) crossed by a path sw=2.0 near (163,301)
+RED robotics/rb-pid s1 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «التحكم المغلق و PID» (127,198) ∩ «الحلقة المغلقة بأربع محطات» (122,215) by 137×4 px
+RED robotics/rb-pid s2 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-pid s3 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-pid s4 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-pid s4 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «التحكم المغلق و PID» (127,198) ∩ «محاكاة حقيقية للحلقة» (139,215) by 112×4 px
+RED robotics/rb-pid s4 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «١٠» (191,468) ∩ «الزمن · ث» (170,484) by 8×2 px
+RED robotics/rb-pid s5 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «التحكم المغلق و PID» (127,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-pid s1 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Closed-Loop Control & PID» (95,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-pid s1 en@390 [label-crosses-label] owner=UNASSIGNED
+    «Closed-Loop Control & PID» (95,198) ∩ «four stations, one ring» (126,215) by 139×3 px
+RED robotics/rb-pid s2 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Closed-Loop Control & PID» (95,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-pid s3 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Closed-Loop Control & PID» (95,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-pid s4 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Closed-Loop Control & PID» (95,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-pid s4 en@390 [label-crosses-label] owner=UNASSIGNED
+    «Closed-Loop Control & PID» (95,198) ∩ «a real simulation of the lo…» (108,215) by 175×3 px
+RED robotics/rb-pid s4 en@390 [label-crosses-label] owner=UNASSIGNED
+    «10» (187,468) ∩ «time · s» (172,484) by 16×2 px
+RED robotics/rb-pid s5 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Closed-Loop Control & PID» (95,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-pid s1 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «the command reaches the rob…» (950,501) crossed by a path sw=2.0 near (1125,501)
+RED robotics/rb-pid s1 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «the measurement rides home» (330,474) crossed by a path sw=2.0 near (343,492)
+RED robotics/rb-pid s2 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «the error gap» (907,507) crossed by a line sw=1.2 near (936,508)
+RED robotics/rb-planning s1 ar@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a circle sw=3.0 near (94,336)
+RED robotics/rb-planning s1 ar@360 [label-crosses-line] owner=w3e
+    «B» (266,209) crossed by a circle sw=3.0 near (275,221)
+RED robotics/rb-planning s1 ar@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a line sw=6.0 near (90,329)
+RED robotics/rb-planning s1 ar@360 [label-crosses-line] owner=w3e
+    «B» (266,209) crossed by a line sw=6.0 near (265,218)
+RED robotics/rb-planning s2 ar@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a circle sw=3.0 near (92,337)
+RED robotics/rb-planning s2 ar@360 [label-crosses-line] owner=w3e
+    «B» (266,209) crossed by a circle sw=3.0 near (275,221)
+RED robotics/rb-planning s3 ar@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a circle sw=3.0 near (94,336)
+RED robotics/rb-planning s3 ar@360 [label-crosses-line] owner=w3e
+    «B» (266,209) crossed by a circle sw=3.0 near (275,221)
+RED robotics/rb-planning s4 ar@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a circle sw=3.0 near (93,337)
+RED robotics/rb-planning s4 ar@360 [label-crosses-line] owner=w3e
+    «B» (266,209) crossed by a circle sw=3.0 near (274,222)
+RED robotics/rb-planning s4 ar@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a polyline sw=7.0 near (96,329)
+RED robotics/rb-planning s4 ar@360 [label-crosses-line] owner=w3e
+    «B» (266,209) crossed by a polyline sw=7.0 near (270,227)
+RED robotics/rb-planning s4 ar@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a line sw=1.4 near (90,329)
+RED robotics/rb-planning s5 ar@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a circle sw=3.0 near (93,337)
+RED robotics/rb-planning s5 ar@360 [label-crosses-line] owner=w3e
+    «B» (266,209) crossed by a circle sw=3.0 near (274,222)
+RED robotics/rb-planning s5 ar@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a polyline sw=7.0 near (90,329)
+RED robotics/rb-planning s5 ar@360 [label-crosses-line] owner=w3e
+    «B» (266,209) crossed by a polyline sw=7.0 near (270,227)
+RED robotics/rb-planning s1 en@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a circle sw=3.0 near (94,336)
+RED robotics/rb-planning s1 en@360 [label-crosses-line] owner=w3e
+    «B» (266,209) crossed by a circle sw=3.0 near (275,221)
+RED robotics/rb-planning s1 en@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a line sw=6.0 near (90,329)
+RED robotics/rb-planning s1 en@360 [label-crosses-line] owner=w3e
+    «B» (266,209) crossed by a line sw=6.0 near (265,218)
+RED robotics/rb-planning s2 en@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a circle sw=3.0 near (92,337)
+RED robotics/rb-planning s2 en@360 [label-crosses-line] owner=w3e
+    «B» (266,209) crossed by a circle sw=3.0 near (275,221)
+RED robotics/rb-planning s3 en@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a circle sw=3.0 near (94,336)
+RED robotics/rb-planning s3 en@360 [label-crosses-line] owner=w3e
+    «B» (266,209) crossed by a circle sw=3.0 near (275,221)
+RED robotics/rb-planning s4 en@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a circle sw=3.0 near (93,337)
+RED robotics/rb-planning s4 en@360 [label-crosses-line] owner=w3e
+    «B» (266,209) crossed by a circle sw=3.0 near (274,222)
+RED robotics/rb-planning s4 en@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a polyline sw=7.0 near (96,329)
+RED robotics/rb-planning s4 en@360 [label-crosses-line] owner=w3e
+    «B» (266,209) crossed by a polyline sw=7.0 near (270,227)
+RED robotics/rb-planning s4 en@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a line sw=1.4 near (90,329)
+RED robotics/rb-planning s5 en@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a circle sw=3.0 near (93,337)
+RED robotics/rb-planning s5 en@360 [label-crosses-line] owner=w3e
+    «B» (266,209) crossed by a circle sw=3.0 near (274,222)
+RED robotics/rb-planning s5 en@360 [label-crosses-line] owner=w3e
+    «A» (86,325) crossed by a polyline sw=7.0 near (90,329)
+RED robotics/rb-planning s5 en@360 [label-crosses-line] owner=w3e
+    «B» (266,209) crossed by a polyline sw=7.0 near (270,227)
+RED robotics/rb-planning s1 ar@390 [label-crosses-line] owner=w3e
+    «A» (91,337) crossed by a circle sw=3.0 near (100,351)
+RED robotics/rb-planning s1 ar@390 [label-crosses-line] owner=w3e
+    «B» (290,211) crossed by a circle sw=3.0 near (299,225)
+RED robotics/rb-planning s1 ar@390 [label-crosses-line] owner=w3e
+    «A» (91,337) crossed by a line sw=6.0 near (96,343)
+RED robotics/rb-planning s1 ar@390 [label-crosses-line] owner=w3e
+    «B» (290,211) crossed by a line sw=6.0 near (288,221)
+RED robotics/rb-planning s2 ar@390 [label-crosses-line] owner=w3e
+    «A» (91,337) crossed by a circle sw=3.0 near (99,352)
+RED robotics/rb-planning s2 ar@390 [label-crosses-line] owner=w3e
+    «B» (290,211) crossed by a circle sw=3.0 near (299,225)
+RED robotics/rb-planning s3 ar@390 [label-crosses-line] owner=w3e
+    «A» (91,337) crossed by a circle sw=3.0 near (100,351)
+RED robotics/rb-planning s3 ar@390 [label-crosses-line] owner=w3e
+    «B» (290,211) crossed by a circle sw=3.0 near (299,225)
+RED robotics/rb-planning s4 ar@390 [label-crosses-line] owner=w3e
+    «A» (91,337) crossed by a circle sw=3.0 near (100,352)
+RED robotics/rb-planning s4 ar@390 [label-crosses-line] owner=w3e
+    «B» (290,211) crossed by a circle sw=3.0 near (298,225)
+RED robotics/rb-planning s4 ar@390 [label-crosses-line] owner=w3e
+    «B» (290,211) crossed by a polyline sw=7.0 near (294,232)
+RED robotics/rb-planning s4 ar@390 [label-crosses-line] owner=w3e
+    «A» (91,337) crossed by a line sw=1.4 near (96,343)
+RED robotics/rb-planning s5 ar@390 [label-crosses-line] owner=w3e
+    «A» (91,337) crossed by a circle sw=3.0 near (100,352)
+RED robotics/rb-planning s5 ar@390 [label-crosses-line] owner=w3e
+    «B» (290,211) crossed by a circle sw=3.0 near (298,225)
+RED robotics/rb-planning s5 ar@390 [label-crosses-line] owner=w3e
+    «A» (91,337) crossed by a polyline sw=7.0 near (96,343)
+RED robotics/rb-planning s5 ar@390 [label-crosses-line] owner=w3e
+    «B» (290,211) crossed by a polyline sw=7.0 near (294,232)
+RED robotics/rb-planning s1 en@390 [label-crosses-line] owner=w3e
+    «A» (91,337) crossed by a circle sw=3.0 near (100,351)
+RED robotics/rb-planning s1 en@390 [label-crosses-line] owner=w3e
+    «B» (290,211) crossed by a circle sw=3.0 near (299,225)
+RED robotics/rb-planning s1 en@390 [label-crosses-line] owner=w3e
+    «A» (91,337) crossed by a line sw=6.0 near (96,343)
+RED robotics/rb-planning s1 en@390 [label-crosses-line] owner=w3e
+    «B» (290,211) crossed by a line sw=6.0 near (288,221)
+RED robotics/rb-planning s2 en@390 [label-crosses-line] owner=w3e
+    «A» (91,337) crossed by a circle sw=3.0 near (99,352)
+RED robotics/rb-planning s2 en@390 [label-crosses-line] owner=w3e
+    «B» (290,211) crossed by a circle sw=3.0 near (299,225)
+RED robotics/rb-planning s3 en@390 [label-crosses-line] owner=w3e
+    «A» (91,337) crossed by a circle sw=3.0 near (100,351)
+RED robotics/rb-planning s3 en@390 [label-crosses-line] owner=w3e
+    «B» (290,211) crossed by a circle sw=3.0 near (299,225)
+RED robotics/rb-planning s4 en@390 [label-crosses-line] owner=w3e
+    «A» (91,337) crossed by a circle sw=3.0 near (100,352)
+RED robotics/rb-planning s4 en@390 [label-crosses-line] owner=w3e
+    «B» (290,211) crossed by a circle sw=3.0 near (298,225)
+RED robotics/rb-planning s4 en@390 [label-crosses-line] owner=w3e
+    «B» (290,211) crossed by a polyline sw=7.0 near (294,232)
+RED robotics/rb-planning s4 en@390 [label-crosses-line] owner=w3e
+    «A» (91,337) crossed by a line sw=1.4 near (96,343)
+RED robotics/rb-planning s5 en@390 [label-crosses-line] owner=w3e
+    «A» (91,337) crossed by a circle sw=3.0 near (100,352)
+RED robotics/rb-planning s5 en@390 [label-crosses-line] owner=w3e
+    «B» (290,211) crossed by a circle sw=3.0 near (298,225)
+RED robotics/rb-planning s5 en@390 [label-crosses-line] owner=w3e
+    «A» (91,337) crossed by a polyline sw=7.0 near (96,343)
+RED robotics/rb-planning s5 en@390 [label-crosses-line] owner=w3e
+    «B» (290,211) crossed by a polyline sw=7.0 near (294,232)
+RED robotics/rb-planning s1 en@1440 [label-crosses-line] owner=w3e
+    «A» (398,681) crossed by a line sw=2.4 near (403,693)
+RED robotics/rb-planning s1 en@1440 [label-crosses-line] owner=w3e
+    «B» (1031,278) crossed by a line sw=2.4 near (1031,293)
+RED robotics/rb-planning s4 en@1440 [label-crosses-line] owner=w3e
+    «B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)
+RED robotics/rb-planning s4 en@1440 [label-crosses-line] owner=w3e
+    «A» (398,681) crossed by a line sw=1.4 near (406,693)
+RED robotics/rb-planning s5 en@1440 [label-crosses-line] owner=w3e
+    «A» (398,681) crossed by a polyline sw=2.4 near (403,693)
+RED robotics/rb-planning s5 en@1440 [label-crosses-line] owner=w3e
+    «B» (1031,278) crossed by a polyline sw=2.4 near (1037,297)
+RED robotics/rb-ros s1 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros s2 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros s3 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros s4 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros s4 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «بادلوا الحديد بمحاكي» (131,554) ∩ «العقد لا تشعر بالفرق» (132,571) by 96×2 px
+RED robotics/rb-ros s5 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros s1 en@360 [label-crosses-line] owner=UNASSIGNED
+    «ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros s2 en@360 [label-crosses-line] owner=UNASSIGNED
+    «ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros s3 en@360 [label-crosses-line] owner=UNASSIGNED
+    «ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros s4 en@360 [label-crosses-line] owner=UNASSIGNED
+    «ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros s5 en@360 [label-crosses-line] owner=UNASSIGNED
+    «ROS 2 & Simulation» (117,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-ros s1 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros s2 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros s3 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros s4 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros s5 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros s1 en@390 [label-crosses-line] owner=UNASSIGNED
+    «ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros s2 en@390 [label-crosses-line] owner=UNASSIGNED
+    «ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros s3 en@390 [label-crosses-line] owner=UNASSIGNED
+    «ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros s4 en@390 [label-crosses-line] owner=UNASSIGNED
+    «ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros s5 en@390 [label-crosses-line] owner=UNASSIGNED
+    «ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety s1 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «السلامة والتطبيقات والأخلاق» (102,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety s1 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «أي دخول إلى منطقتها يعني تو…» (84,560) ∩ «حادثًا» (168,576) by 25×3 px
+RED robotics/rb-safety s2 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «السلامة والتطبيقات والأخلاق» (102,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety s3 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «السلامة والتطبيقات والأخلاق» (102,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety s4 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «السلامة والتطبيقات والأخلاق» (102,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety s4 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «٢» (127,320) crossed by a circle sw=2.0 near (128,330)
+RED robotics/rb-safety s5 ar@360 [label-crosses-line] owner=UNASSIGNED
+    «السلامة والتطبيقات والأخلاق» (102,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety s5 ar@360 [label-crosses-label] owner=UNASSIGNED
+    «والسؤال باقٍ» (150,233) ∩ «من المسؤول حين تخطئ الآلة؟» (105,250) by 61×3 px
+RED robotics/rb-safety s1 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Safety, Applications & Ethi…» (86,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety s2 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Safety, Applications & Ethi…» (86,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety s3 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Safety, Applications & Ethi…» (86,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety s4 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Safety, Applications & Ethi…» (86,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety s4 en@360 [label-crosses-line] owner=UNASSIGNED
+    «2» (126,320) crossed by a circle sw=2.0 near (126,329)
+RED robotics/rb-safety s5 en@360 [label-crosses-line] owner=UNASSIGNED
+    «Safety, Applications & Ethi…» (86,197) crossed by a line sw=1.5 near (180,198)
+RED robotics/rb-safety s1 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety s2 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety s3 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety s4 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety s4 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «٢» (137,333) crossed by a circle sw=2.0 near (138,344)
+RED robotics/rb-safety s5 ar@390 [label-crosses-line] owner=UNASSIGNED
+    «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety s5 ar@390 [label-crosses-label] owner=UNASSIGNED
+    «والسؤال باقٍ» (163,238) ∩ «من المسؤول حين تخطئ الآلة؟» (115,256) by 64×4 px
+RED robotics/rb-safety s1 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety s2 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety s3 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety s4 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety s4 en@390 [label-crosses-line] owner=UNASSIGNED
+    «2» (136,333) crossed by a circle sw=2.0 near (136,342)
+RED robotics/rb-safety s5 en@390 [label-crosses-line] owner=UNASSIGNED
+    «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety s2 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «your hand nears — it slows,…» (522,719) crossed by a line sw=11.3 near (802,740)
+RED robotics/rb-safety s2 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «your hand nears — it slows,…» (522,719) crossed by a line sw=2.3 near (807,735)
+RED robotics/rb-safety s4 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «fast in open space, slowing…» (466,288) crossed by a circle sw=2.0 near (486,289)
+RED robotics/rb-safety s4 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «2» (454,317) crossed by a circle sw=2.0 near (454,319)
+RED robotics/rb-safety s4 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «fast in open space, slowing…» (466,288) crossed by a circle sw=2.0 near (588,308)
+RED robotics/rb-safety s4 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «fast in open space, slowing…» (466,288) crossed by a circle sw=2.4 near (721,291)
+RED robotics/rb-safety s4 en@1440 [label-crosses-line] owner=UNASSIGNED
+    «fast in open space, slowing…» (466,288) crossed by a line sw=2.4 near (712,301)
+RED robotics/rb-safety s4 en@1440 [label-crosses-label] owner=UNASSIGNED
+    «DWG RBT-14 · SAFETY» (206,748) ∩ «stop 50 cm · 30 cm» (405,737) by 9×7 px
+RED robotics/rb-sensors s1 ar@360 [label-crosses-line] owner=w8b
+    «١» (173,252) crossed by a line sw=1.0 near (174,260)
+RED robotics/rb-sensors s1 ar@360 [label-crosses-label] owner=w8b
+    «٠» (283,315) ∩ «نقرة» (277,329) by 4×4 px
+RED robotics/rb-sensors s2 ar@360 [label-crosses-label] owner=w8b
+    «٠» (283,315) ∩ «نقرة» (277,329) by 4×4 px
+RED robotics/rb-sensors s3 ar@360 [label-crosses-line] owner=w8b
+    «IMU» (274,229) crossed by a line sw=4.0 near (285,245)
+RED robotics/rb-sensors s1 en@360 [label-crosses-line] owner=w8b
+    «1» (171,252) crossed by a line sw=1.0 near (172,261)
+RED robotics/rb-sensors s1 en@360 [label-crosses-label] owner=w8b
+    «the encoder» (251,228) ∩ «wheel» (268,241) by 35×2 px
+RED robotics/rb-sensors s1 en@360 [label-crosses-label] owner=w8b
+    «0» (281,315) ∩ «ticks» (273,329) by 8×4 px
+RED robotics/rb-sensors s2 en@360 [label-crosses-label] owner=w8b
+    «the encoder» (251,228) ∩ «wheel» (268,241) by 35×2 px
+RED robotics/rb-sensors s2 en@360 [label-crosses-label] owner=w8b
+    «0» (281,315) ∩ «ticks» (273,329) by 8×4 px
+RED robotics/rb-sensors s3 en@360 [label-crosses-line] owner=w8b
+    «IMU» (274,229) crossed by a line sw=4.0 near (285,245)
+RED robotics/rb-sensors s1 ar@390 [label-crosses-line] owner=w8b
+    «الروبوت» (72,326) crossed by a line sw=5.0 near (71,346)
+RED robotics/rb-sensors s1 ar@390 [label-crosses-line] owner=w8b
+    «١» (187,258) crossed by a line sw=1.0 near (188,268)
+RED robotics/rb-sensors s1 ar@390 [label-crosses-label] owner=w8b
+    «٠» (308,327) ∩ «نقرة» (301,343) by 4×5 px
+RED robotics/rb-sensors s2 ar@390 [label-crosses-label] owner=w8b
+    «٠» (308,327) ∩ «نقرة» (301,343) by 4×5 px
+RED robotics/rb-sensors s3 ar@390 [label-crosses-line] owner=w8b
+    «IMU» (297,233) crossed by a line sw=4.0 near (310,252)
+RED robotics/rb-sensors s1 en@390 [label-crosses-line] owner=w8b
+    «the rover» (65,326) crossed by a line sw=5.0 near (64,346)
+RED robotics/rb-sensors s1 en@390 [label-crosses-line] owner=w8b
+    «the rover» (65,326) crossed by a line sw=1.0 near (113,326)
+RED robotics/rb-sensors s1 en@390 [label-crosses-line] owner=w8b
+    «1» (185,258) crossed by a line sw=1.0 near (186,268)
+RED robotics/rb-sensors s1 en@390 [label-crosses-label] owner=w8b
+    «the encoder» (274,232) ∩ «wheel» (292,246) by 37×4 px
+RED robotics/rb-sensors s1 en@390 [label-crosses-label] owner=w8b
+    «0» (306,327) ∩ «ticks» (296,343) by 9×5 px
+RED robotics/rb-sensors s2 en@390 [label-crosses-label] owner=w8b
+    «the encoder» (274,232) ∩ «wheel» (292,246) by 37×4 px
+RED robotics/rb-sensors s2 en@390 [label-crosses-label] owner=w8b
+    «0» (306,327) ∩ «ticks» (296,343) by 9×5 px
+RED robotics/rb-sensors s3 en@390 [label-crosses-line] owner=w8b
+    «IMU» (297,233) crossed by a line sw=4.0 near (310,252)
+RED robotics/rb-sensors s1 en@1440 [label-crosses-line] owner=w8b
+    «the rover» (514,580) crossed by a line sw=1.0 near (517,581)
+RED robotics/rb-sensors s1 en@1440 [label-crosses-line] owner=w8b
+    «the rover» (514,580) crossed by a line sw=1.0 near (530,582)
+RED robotics/rb-sensors s1 en@1440 [label-crosses-line] owner=w8b
+    «the rover» (514,580) crossed by a line sw=1.0 near (541,580)
+RED robotics/rb-sensors s1 en@1440 [label-crosses-line] owner=w8b
+    «the rover» (514,580) crossed by a line sw=1.0 near (552,582)
+RED robotics/rb-sensors s1 en@1440 [label-crosses-line] owner=w8b
+    «the rover» (514,580) crossed by a line sw=1.0 near (565,581)
+RED robotics/rb-sensors s4 en@1440 [label-crosses-label] owner=w8b
+    «DWG RBT-06 · SENSOR SUITE» (206,748) ∩ «the camera is wide, the ult…» (458,744) by 23×13 px
+
+## environment rows (never findings; disclosed)
+ENV [probe-error] networking/router-switch s5 ar@1440 Error: waitForTimeout: Page crashed
+ENV [probe-error] networking/tcp-udp s1 ar@1440 goto failed
+ENV [probe-error] networking/tcp-udp s2 ar@1440 goto failed
+ENV [probe-error] networking/tcp-udp s3 ar@1440 goto failed
+ENV [probe-error] networking/tcp-udp s4 ar@1440 goto failed
+ENV [probe-error] networking/tcp-udp s5 ar@1440 goto failed
+ENV [probe-error] networking/http-https s1 ar@1440 goto failed
+ENV [probe-error] networking/http-https s2 ar@1440 goto failed
+ENV [probe-error] networking/http-https s3 ar@1440 goto failed
+ENV [probe-error] networking/http-https s4 ar@1440 goto failed
+ENV [probe-error] networking/http-https s5 ar@1440 goto failed
+ENV [probe-error] networking/tls s1 ar@1440 goto failed
+ENV [probe-error] networking/tls s2 ar@1440 goto failed
+ENV [probe-error] networking/tls s3 ar@1440 goto failed
+ENV [probe-error] networking/tls s4 ar@1440 goto failed
+ENV [probe-error] networking/tls s5 ar@1440 goto failed
+ENV [probe-error] networking/firewall s1 ar@1440 goto failed
+ENV [probe-error] networking/firewall s2 ar@1440 goto failed
+ENV [probe-error] networking/firewall s3 ar@1440 goto failed
+ENV [probe-error] networking/firewall s4 ar@1440 goto failed
+ENV [probe-error] networking/firewall s5 ar@1440 goto failed
+ENV [probe-error] networking/vpn s1 ar@1440 goto failed
+ENV [probe-error] networking/vpn s2 ar@1440 goto failed
+ENV [probe-error] networking/vpn s3 ar@1440 goto failed
+ENV [probe-error] networking/vpn s4 ar@1440 goto failed
+ENV [probe-error] networking/vpn s5 ar@1440 goto failed
+ENV [probe-error] robotics/rb-see-think-act s1 ar@1440 goto failed
+ENV [probe-error] robotics/rb-see-think-act s2 ar@1440 goto failed
+ENV [probe-error] robotics/rb-see-think-act s3 ar@1440 goto failed
+ENV [probe-error] robotics/rb-see-think-act s4 ar@1440 goto failed
+ENV [probe-error] robotics/rb-see-think-act s5 ar@1440 goto failed
+ENV [probe-error] robotics/rb-actuators s1 ar@1440 goto failed
+ENV [probe-error] robotics/rb-actuators s2 ar@1440 goto failed
+ENV [probe-error] robotics/rb-actuators s3 ar@1440 goto failed
+ENV [probe-error] robotics/rb-actuators s4 ar@1440 goto failed
+ENV [probe-error] robotics/rb-actuators s5 ar@1440 goto failed
+ENV [probe-error] robotics/rb-sensors s1 ar@1440 goto failed
+ENV [probe-error] robotics/rb-sensors s2 ar@1440 goto failed
+ENV [probe-error] robotics/rb-sensors s3 ar@1440 goto failed
+ENV [probe-error] robotics/rb-sensors s4 ar@1440 goto failed
+ENV [probe-error] robotics/rb-sensors s5 ar@1440 goto failed
+ENV [probe-error] robotics/rb-pid s1 ar@1440 goto failed
+ENV [probe-error] robotics/rb-pid s2 ar@1440 goto failed
+ENV [probe-error] robotics/rb-pid s3 ar@1440 goto failed
+ENV [probe-error] robotics/rb-pid s4 ar@1440 goto failed
+ENV [probe-error] robotics/rb-pid s5 ar@1440 goto failed
+ENV [probe-error] robotics/rb-fsm s1 ar@1440 goto failed
+ENV [probe-error] robotics/rb-fsm s2 ar@1440 goto failed
+ENV [probe-error] robotics/rb-fsm s3 ar@1440 goto failed
+ENV [probe-error] robotics/rb-fsm s4 ar@1440 goto failed
+ENV [probe-error] robotics/rb-fsm s5 ar@1440 goto failed
+ENV [probe-error] robotics/rb-frames s1 ar@1440 goto failed
+ENV [probe-error] robotics/rb-frames s2 ar@1440 goto failed
+ENV [probe-error] robotics/rb-frames s3 ar@1440 goto failed
+ENV [probe-error] robotics/rb-frames s4 ar@1440 goto failed
+ENV [probe-error] robotics/rb-frames s5 ar@1440 goto failed
+ENV [probe-error] robotics/rb-kinematics s1 ar@1440 goto failed
+ENV [probe-error] robotics/rb-kinematics s2 ar@1440 goto failed
+ENV [probe-error] robotics/rb-kinematics s3 ar@1440 goto failed
+ENV [probe-error] robotics/rb-kinematics s4 ar@1440 goto failed
+ENV [probe-error] robotics/rb-kinematics s5 ar@1440 goto failed
+ENV [probe-error] robotics/rb-kinematics s6 ar@1440 goto failed
+ENV [probe-error] robotics/rb-ik s1 ar@1440 goto failed
+ENV [probe-error] robotics/rb-ik s2 ar@1440 goto failed
+ENV [probe-error] robotics/rb-ik s3 ar@1440 goto failed
+ENV [probe-error] robotics/rb-ik s4 ar@1440 goto failed
+ENV [probe-error] robotics/rb-ik s5 ar@1440 goto failed
+ENV [probe-error] robotics/rb-localization s1 ar@1440 goto failed
+ENV [probe-error] robotics/rb-localization s2 ar@1440 goto failed
+ENV [probe-error] robotics/rb-localization s3 ar@1440 goto failed
+ENV [probe-error] robotics/rb-localization s4 ar@1440 goto failed
+ENV [probe-error] robotics/rb-localization s5 ar@1440 goto failed
+ENV [probe-error] robotics/rb-slam s1 ar@1440 goto failed
+ENV [probe-error] robotics/rb-slam s2 ar@1440 goto failed
+ENV [probe-error] robotics/rb-slam s3 ar@1440 goto failed
+ENV [probe-error] robotics/rb-slam s4 ar@1440 goto failed
+ENV [probe-error] robotics/rb-slam s5 ar@1440 goto failed
+ENV [probe-error] robotics/rb-planning s1 ar@1440 goto failed
+ENV [probe-error] robotics/rb-planning s2 ar@1440 goto failed
+ENV [probe-error] robotics/rb-planning s3 ar@1440 goto failed
+ENV [probe-error] robotics/rb-planning s4 ar@1440 goto failed
+ENV [probe-error] robotics/rb-planning s5 ar@1440 goto failed
+ENV [probe-error] robotics/rb-vision s1 ar@1440 goto failed
+ENV [probe-error] robotics/rb-vision s2 ar@1440 goto failed
+ENV [probe-error] robotics/rb-vision s3 ar@1440 goto failed
+ENV [probe-error] robotics/rb-vision s4 ar@1440 goto failed
+ENV [probe-error] robotics/rb-vision s5 ar@1440 goto failed
+ENV [probe-error] robotics/rb-ros s1 ar@1440 goto failed
+ENV [probe-error] robotics/rb-ros s2 ar@1440 goto failed
+ENV [probe-error] robotics/rb-ros s3 ar@1440 goto failed
+ENV [probe-error] robotics/rb-ros s4 ar@1440 goto failed
+ENV [probe-error] robotics/rb-ros s5 ar@1440 goto failed
+ENV [probe-error] robotics/rb-ai s1 ar@1440 goto failed
+ENV [probe-error] robotics/rb-ai s2 ar@1440 goto failed
+ENV [probe-error] robotics/rb-ai s3 ar@1440 goto failed
+ENV [probe-error] robotics/rb-ai s4 ar@1440 goto failed
+ENV [probe-error] robotics/rb-ai s5 ar@1440 goto failed
+ENV [probe-error] robotics/rb-safety s1 ar@1440 goto failed
+ENV [probe-error] robotics/rb-safety s2 ar@1440 goto failed
+ENV [probe-error] robotics/rb-safety s3 ar@1440 goto failed
+ENV [probe-error] robotics/rb-safety s4 ar@1440 goto failed
+ENV [probe-error] robotics/rb-safety s5 ar@1440 goto failed
+ENV [probe-error] python/py-variables s1 ar@1440 goto failed
+ENV [probe-error] python/py-variables s2 ar@1440 goto failed
+ENV [probe-error] python/py-variables s3 ar@1440 goto failed
+ENV [probe-error] python/py-variables s4 ar@1440 goto failed
+ENV [probe-error] python/py-variables s5 ar@1440 goto failed
+ENV [probe-error] python/py-types s1 ar@1440 goto failed
+ENV [probe-error] python/py-types s2 ar@1440 goto failed
+ENV [probe-error] python/py-types s3 ar@1440 goto failed
+ENV [probe-error] python/py-types s4 ar@1440 goto failed
+ENV [probe-error] python/py-types s5 ar@1440 goto failed
+ENV [probe-error] python/py-operators s1 ar@1440 goto failed
+ENV [probe-error] python/py-operators s2 ar@1440 goto failed
+ENV [probe-error] python/py-operators s3 ar@1440 goto failed
+ENV [probe-error] python/py-operators s4 ar@1440 goto failed
+ENV [probe-error] python/py-operators s5 ar@1440 goto failed
+ENV [probe-error] python/py-conditions s1 ar@1440 goto failed
+ENV [probe-error] python/py-conditions s2 ar@1440 goto failed
+ENV [probe-error] python/py-conditions s3 ar@1440 goto failed
+ENV [probe-error] python/py-conditions s4 ar@1440 goto failed
+ENV [probe-error] python/py-conditions s5 ar@1440 goto failed
+ENV [probe-error] python/py-loops s1 ar@1440 goto failed
+ENV [probe-error] python/py-loops s2 ar@1440 goto failed
+ENV [probe-error] python/py-loops s3 ar@1440 goto failed
+ENV [probe-error] python/py-loops s4 ar@1440 goto failed
+ENV [probe-error] python/py-loops s5 ar@1440 goto failed
+ENV [probe-error] python/py-functions s1 ar@1440 goto failed
+ENV [probe-error] python/py-functions s2 ar@1440 goto failed
+ENV [probe-error] python/py-functions s3 ar@1440 goto failed
+ENV [probe-error] python/py-functions s4 ar@1440 goto failed
+ENV [probe-error] python/py-functions s5 ar@1440 goto failed
+ENV [probe-error] python/py-lists s1 ar@1440 goto failed
+ENV [probe-error] python/py-lists s2 ar@1440 goto failed
+ENV [probe-error] python/py-lists s3 ar@1440 goto failed
+ENV [probe-error] python/py-lists s4 ar@1440 goto failed
+ENV [probe-error] python/py-lists s5 ar@1440 goto failed
+ENV [probe-error] python/py-dicts s1 ar@1440 goto failed
+ENV [probe-error] python/py-dicts s2 ar@1440 goto failed
+ENV [probe-error] python/py-dicts s3 ar@1440 goto failed
+ENV [probe-error] python/py-dicts s4 ar@1440 goto failed
+ENV [probe-error] python/py-dicts s5 ar@1440 goto failed
+ENV [probe-error] python/py-sets s1 ar@1440 goto failed
+ENV [probe-error] python/py-sets s2 ar@1440 goto failed
+ENV [probe-error] python/py-sets s3 ar@1440 goto failed
+ENV [probe-error] python/py-sets s4 ar@1440 goto failed
+ENV [probe-error] python/py-sets s5 ar@1440 goto failed
+ENV [probe-error] python/py-tuples s1 ar@1440 goto failed
+ENV [probe-error] python/py-tuples s2 ar@1440 goto failed
+ENV [probe-error] python/py-tuples s3 ar@1440 goto failed
+ENV [probe-error] python/py-tuples s4 ar@1440 goto failed
+ENV [probe-error] python/py-tuples s5 ar@1440 goto failed
+ENV [probe-error] python/py-oop s1 ar@1440 goto failed
+ENV [probe-error] python/py-oop s2 ar@1440 goto failed
+ENV [probe-error] python/py-oop s3 ar@1440 goto failed
+ENV [probe-error] python/py-oop s4 ar@1440 goto failed
+ENV [probe-error] python/py-oop s5 ar@1440 goto failed
+ENV [probe-error] python/py-modules s1 ar@1440 goto failed
+ENV [probe-error] python/py-modules s2 ar@1440 goto failed
+ENV [probe-error] python/py-modules s3 ar@1440 goto failed
+ENV [probe-error] python/py-modules s4 ar@1440 goto failed
+ENV [probe-error] python/py-modules s5 ar@1440 goto failed
+ENV [probe-error] python/py-files s1 ar@1440 goto failed
+ENV [probe-error] python/py-files s2 ar@1440 goto failed
+ENV [probe-error] python/py-files s3 ar@1440 goto failed
+ENV [probe-error] python/py-files s4 ar@1440 goto failed
+ENV [probe-error] python/py-files s5 ar@1440 goto failed
+ENV [probe-error] python/py-exceptions s1 ar@1440 goto failed
+ENV [probe-error] python/py-exceptions s2 ar@1440 goto failed
+ENV [probe-error] python/py-exceptions s3 ar@1440 goto failed
+ENV [probe-error] python/py-exceptions s4 ar@1440 goto failed
+ENV [probe-error] python/py-exceptions s5 ar@1440 goto failed
+ENV [probe-error] python/py-libraries s1 ar@1440 goto failed
+ENV [probe-error] python/py-libraries s2 ar@1440 goto failed
+ENV [probe-error] python/py-libraries s3 ar@1440 goto failed
+ENV [probe-error] python/py-libraries s4 ar@1440 goto failed
+ENV [probe-error] python/py-libraries s5 ar@1440 goto failed
+ENV [stage-missing] networking/nat s1 ar@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s2 ar@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s3 ar@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s4 ar@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s5 ar@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s1 ar@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s2 ar@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s3 ar@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s4 ar@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s5 ar@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s1 ar@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s2 ar@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s3 ar@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s4 ar@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s5 ar@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-libraries s1 ar@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s1 en@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s2 en@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s3 en@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s4 en@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s5 en@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s1 en@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s2 en@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s3 en@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s4 en@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s5 en@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s1 en@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s2 en@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s3 en@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s4 en@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s5 en@390 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [probe-error] python/py-files s4 en@390 Error: waitForTimeout: Page crashed
+ENV [probe-error] python/py-files s5 en@390 goto failed
+ENV [probe-error] python/py-exceptions s1 en@390 goto failed
+ENV [probe-error] python/py-exceptions s2 en@390 goto failed
+ENV [probe-error] python/py-exceptions s3 en@390 goto failed
+ENV [probe-error] python/py-exceptions s4 en@390 goto failed
+ENV [probe-error] python/py-exceptions s5 en@390 goto failed
+ENV [probe-error] python/py-libraries s1 en@390 goto failed
+ENV [probe-error] python/py-libraries s2 en@390 goto failed
+ENV [probe-error] python/py-libraries s3 en@390 goto failed
+ENV [probe-error] python/py-libraries s4 en@390 goto failed
+ENV [probe-error] python/py-libraries s5 en@390 goto failed
+ENV [stage-missing] networking/nat s1 ar@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s2 ar@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s3 ar@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s4 ar@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s5 ar@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s1 ar@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s2 ar@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s3 ar@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s4 ar@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s5 ar@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s1 ar@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s2 ar@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s3 ar@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s4 ar@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s5 ar@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-libraries s1 ar@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s1 en@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s2 en@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s3 en@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s4 en@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] networking/nat s5 en@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s1 en@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s2 en@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s3 en@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s4 en@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-variables s5 en@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s1 en@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s2 en@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s3 en@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s4 en@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-types s5 en@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+ENV [stage-missing] python/py-libraries s1 en@360 no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)

@@ -1,5 +1,9 @@
 # REPORTS — build agent → Director (newest first)
 
+## 2026-11-05T2045Z — w6d: FL65 rb-sensors phone-fit EVIDENCE (Director 21:15 SPEED ORDER, evidence only) — law born RED 20/20 → GREEN 20/20 on tip, 20 AR+EN PNGs 390/360, VIEWED
+
+- The law `rb-sensors-phone-fit` was born RED 20/20 by the FL63 lane (`docs/evidence/D/FL63/rb-sensors/fit-law-red-both.txt`, census-oracle numbers) and is wired in test:ci; re-run **GREEN 20/20 today on the tip ec441a45 standalone** (`fit-law-green-fl65tip.txt` + `census-green-sensors.json`: clipPx 0, svgOver ≤ −9.8 on every row). 20 frames (AR+EN × 390+360 × s1..s5) opened literal — whole stage in band + narration + controls on every frame (`docs/evidence/D/FL65-RBFIT/frames-sensors/`, `VIEWED-sensors-phone-fit.md`). Fix = w8b's FL63 layout (never a shrink); no src bytes; one build before push; no MD5SUMS. rb-actuators next, same cadence. — w6d
+
 ## 2026-11-05T1950Z — w8b: FL65 PYTHON PHONE-FIT item 1 of 11 — py-conditions born RED 8/8 → GREEN 8/8, compact 390×230 redraw of the census steps, wired, frames opened literal (Director 19:02 queue; claim docs/team/claims/FL65-py-phone-fit-w8b.md)
 
 - **The rows**: w0b's remeasure census (7e7136a9) lists py-conditions s1+s3 × 360/390 × AR+EN = **8 rows RED** in the d18-fit tall-svg class — the authored 390×680 portrait canvas renders 592.8/540.5 css tall on the bounded 240/184 u band, clip 353/357, svgOver 352.8/356.5, byte-stable since census 1. Claim filed FIRST (1922Z, before any src byte): the 11 py concepts (py-oop/py-functions excluded per the order; py-types/py-variables already OK), worst-first = alphabetical among the identical-worst 8-row signatures (the census gives ONE uniform class — the tie is disclosed), py-libraries (s3-only) last.

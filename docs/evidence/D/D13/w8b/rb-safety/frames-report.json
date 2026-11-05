@@ -1,0 +1,567 @@
+{
+ "generatedAt": "2026-11-05T17:14:10.410Z",
+ "base": "http://127.0.0.1:35425",
+ "concepts": {
+  "rb-safety": {
+   "guided": [
+    {
+     "vw": 1440,
+     "lang": "ar",
+     "step": 1,
+     "name": "d13-rb-safety-s1-ar-1440.png",
+     "url": "http://127.0.0.1:35425/ar/robotics/rb-safety?step=1",
+     "fonts": "loaded",
+     "probe": {
+      "stage": true,
+      "texts": [
+       "DWG RBT-14 · SAFETY",
+       "السلامة والتطبيقات والأخلاق",
+       "أسرع وأقوى من أي إنسان — والسياج شرط تشغيل لا يقبل النقاش",
+       "١",
+       "٢",
+       "خطر — ممنوع الاقتراب",
+       "خطر — ممنوع الاقتراب",
+       "الذراع الصناعية",
+       "العامل",
+       "أي دخول إلى منطقتها يعني توقفًا فوريًا أو حادثًا"
+      ],
+      "brief": [
+       "الروبوتات · 6 دقائق",
+       "الروبوتات في المصنع والمستشفى والبيت",
+       "الصورة الذهنية للروبوت الصناعي ثابتة منذ أونيميت: ذراع ضخمة خلف سياج، أسرع وأقوى من أي إنسان، وأي دخول إلى منطقتها يعني توقفًا فوريًا أو حادثًا. هذه الذراع شريك مثالي في الخط الإنتاج طالما بقيت خلف السياج: لا تتعب ولا تتردد ولا تمل. المشكلة أن كثيرًا من المهام تحتاج إنسانًا وروبوتًا في المكان نفسه: التجميع الدقيق، والتغذية اليدوية للقطع، والمستشفيات والمختبرات.",
+       "لهذا وُلد الروبوت التعاوني: ذراع بحدود قوة مقننة في مفاصلها تتوقف لحظة لمسها أي شيء غير متوقع، تعمل بلا سياج إلى جانب العامل، وتُعلَّم بإمساكها باليد وتحريكها على المسار المطلوب — كما عُلّم روبوت باكستر العاملين عام 2012. لكن انتبهوا للمصطلح: لا يوجد «روبوت آمن» بمعزل عن استعماله؛ المعيار ISO 10218 ومعياره التكميلي TS 15066 يقولان شيئًا واحدًا: السلامة صفة للتطبيق كله في مكان عمله، لا للآلة وحدها في الكتالوج.",
+       "والقواعد العملية للتعايش نوعان: حدود القوة والضغط في التصميم نفسه، ومراقبة السرعة والمسافة — الروبوت يبقى سريعًا في فراغه ثم يبطئ ويقف كلما اقتربتم، كزميل متأني لا كآلة عمياء. ونسخة 2025 من المعيار تؤكد الفكرة نفسها: صمّموا التطبيق كله بسلامة وقيسوا المخاطر في المكان لا على الورق. أما قوانين أسيموف الثلاثة فهي أدب جميل لا هندسة — الهندسة معايير وأرقام واختبارات، والأخلاق سؤال مستمر: من المسؤول حين تخطئ الآلة؟",
+       "افتح الدرس التفاعلي المُتحرّك على منصة ديب وير — تقنية تُرى، لا تُقرأ فحسب."
+      ]
+     }
+    },
+    {
+     "vw": 1440,
+     "lang": "ar",
+     "step": 2,
+     "name": "d13-rb-safety-s2-ar-1440.png",
+     "url": "http://127.0.0.1:35425/ar/robotics/rb-safety?step=2",
+     "fonts": "loaded",
+     "probe": {
+      "stage": true,
+      "texts": [
+       "DWG RBT-14 · SAFETY",
+       "السلامة والتطبيقات والأخلاق",
+       "حدود قوة في المفاصل وتوقف لحظة اللمس — هكذا صار التعاون ممكن",
+       "منطقة تعاون",
+       "منطقة تعاون",
+       "١",
+       "٢",
+       "تقترب يدك فيبطئ ثم يقف — زميل متأني لا آلة عمياء"
+      ],
+      "brief": [
+       "الروبوتات · 6 دقائق",
+       "الروبوتات في المصنع والمستشفى والبيت",
+       "الصورة الذهنية للروبوت الصناعي ثابتة منذ أونيميت: ذراع ضخمة خلف سياج، أسرع وأقوى من أي إنسان، وأي دخول إلى منطقتها يعني توقفًا فوريًا أو حادثًا. هذه الذراع شريك مثالي في الخط الإنتاج طالما بقيت خلف السياج: لا تتعب ولا تتردد ولا تمل. المشكلة أن كثيرًا من المهام تحتاج إنسانًا وروبوتًا في المكان نفسه: التجميع الدقيق، والتغذية اليدوية للقطع، والمستشفيات والمختبرات.",
+       "لهذا وُلد الروبوت التعاوني: ذراع بحدود قوة مقننة في مفاصلها تتوقف لحظة لمسها أي شيء غير متوقع، تعمل بلا سياج إلى جانب العامل، وتُعلَّم بإمساكها باليد وتحريكها على المسار المطلوب — كما عُلّم روبوت باكستر العاملين عام 2012. لكن انتبهوا للمصطلح: لا يوجد «روبوت آمن» بمعزل عن استعماله؛ المعيار ISO 10218 ومعياره التكميلي TS 15066 يقولان شيئًا واحدًا: السلامة صفة للتطبيق كله في مكان عمله، لا للآلة وحدها في الكتالوج.",
+       "والقواعد العملية للتعايش نوعان: حدود القوة والضغط في التصميم نفسه، ومراقبة السرعة والمسافة — الروبوت يبقى سريعًا في فراغه ثم يبطئ ويقف كلما اقتربتم، كزميل متأني لا كآلة عمياء. ونسخة 2025 من المعيار تؤكد الفكرة نفسها: صمّموا التطبيق كله بسلامة وقيسوا المخاطر في المكان لا على الورق. أما قوانين أسيموف الثلاثة فهي أدب جميل لا هندسة — الهندسة معايير وأرقام واختبارات، والأخلاق سؤال مستمر: من المسؤول حين تخطئ الآلة؟",
+       "افتح الدرس التفاعلي المُتحرّك على منصة ديب وير — تقنية تُرى، لا تُقرأ فحسب."
+      ]
+     }
+    },
+    {
+     "vw": 1440,
+     "lang": "ar",
+     "step": 3,
+     "name": "d13-rb-safety-s3-ar-1440.png",
+     "url": "http://127.0.0.1:35425/ar/robotics/rb-safety?step=3",
+     "fonts": "loaded",
+     "probe": {
+      "stage": true,
+      "texts": [
+       "DWG RBT-14 · SAFETY",
+       "السلامة والتطبيقات والأخلاق",
+       "ISO 10218 وTS 15066: قيسوا المهمة كاملة في مكانها لا على الو",
+       "شهادة السلامة",
+       "ISO 10218",
+       "ISO 10218",
+       "TS 15066",
+       "TS 15066",
+       "نسخة 2025: السلامة تُقاس في مكان العمل لا على الورق",
+       "معتمد",
+       "الشهادة تُمنح للتطبيق كله لا للآلة وحدها",
+       "الشهادة تُمنح للتطبيق كله لا للآلة وحدها",
+       "لا يوجد «روبوت آمن» بمعزل عن استعماله"
+      ],
+      "brief": [
+       "الروبوتات · 6 دقائق",
+       "الروبوتات في المصنع والمستشفى والبيت",
+       "الصورة الذهنية للروبوت الصناعي ثابتة منذ أونيميت: ذراع ضخمة خلف سياج، أسرع وأقوى من أي إنسان، وأي دخول إلى منطقتها يعني توقفًا فوريًا أو حادثًا. هذه الذراع شريك مثالي في الخط الإنتاج طالما بقيت خلف السياج: لا تتعب ولا تتردد ولا تمل. المشكلة أن كثيرًا من المهام تحتاج إنسانًا وروبوتًا في المكان نفسه: التجميع الدقيق، والتغذية اليدوية للقطع، والمستشفيات والمختبرات.",
+       "لهذا وُلد الروبوت التعاوني: ذراع بحدود قوة مقننة في مفاصلها تتوقف لحظة لمسها أي شيء غير متوقع، تعمل بلا سياج إلى جانب العامل، وتُعلَّم بإمساكها باليد وتحريكها على المسار المطلوب — كما عُلّم روبوت باكستر العاملين عام 2012. لكن انتبهوا للمصطلح: لا يوجد «روبوت آمن» بمعزل عن استعماله؛ المعيار ISO 10218 ومعياره التكميلي TS 15066 يقولان شيئًا واحدًا: السلامة صفة للتطبيق كله في مكان عمله، لا للآلة وحدها في الكتالوج.",
+       "والقواعد العملية للتعايش نوعان: حدود القوة والضغط في التصميم نفسه، ومراقبة السرعة والمسافة — الروبوت يبقى سريعًا في فراغه ثم يبطئ ويقف كلما اقتربتم، كزميل متأني لا كآلة عمياء. ونسخة 2025 من المعيار تؤكد الفكرة نفسها: صمّموا التطبيق كله بسلامة وقيسوا المخاطر في المكان لا على الورق. أما قوانين أسيموف الثلاثة فهي أدب جميل لا هندسة — الهندسة معايير وأرقام واختبارات، والأخلاق سؤال مستمر: من المسؤول حين تخطئ الآلة؟",
+       "افتح الدرس التفاعلي المُتحرّك على منصة ديب وير — تقنية تُرى، لا تُقرأ فحسب."
+      ]
+     }
+    },
+    {
+     "vw": 1440,
+     "lang": "ar",
+     "step": 4,
+     "name": "d13-rb-safety-s4-ar-1440.png",
+     "url": "http://127.0.0.1:35425/ar/robotics/rb-safety?step=4",
+     "fonts": "loaded",
+     "probe": {
+      "stage": true,
+      "texts": [
+       "DWG RBT-14 · SAFETY",
+       "السلامة والتطبيقات والأخلاق",
+       "سريع في الفراغ، يبطئ عند اقترابكم، ويقف عند الاقتراب الكامل",
+       "١",
+       "٢",
+       "تحذير ٩٠ سم · ٦٠ سم",
+       "تحذير ٩٠ سم · ٦٠ سم",
+       "توقف ٥٠ سم · ٣٠ سم",
+       "توقف ٥٠ سم · ٣٠ سم",
+       "سرعة الروبوت",
+       "سريع",
+       "المسافة عن الروبوت",
+       "0.70 m · 1.00 m/s",
+       "0.70 m · 1.00 m/s",
+       "مراقبة السرعة والمسافة: التعايش بالأرقام"
+      ],
+      "brief": [
+       "الروبوتات · 6 دقائق",
+       "الروبوتات في المصنع والمستشفى والبيت",
+       "الصورة الذهنية للروبوت الصناعي ثابتة منذ أونيميت: ذراع ضخمة خلف سياج، أسرع وأقوى من أي إنسان، وأي دخول إلى منطقتها يعني توقفًا فوريًا أو حادثًا. هذه الذراع شريك مثالي في الخط الإنتاج طالما بقيت خلف السياج: لا تتعب ولا تتردد ولا تمل. المشكلة أن كثيرًا من المهام تحتاج إنسانًا وروبوتًا في المكان نفسه: التجميع الدقيق، والتغذية اليدوية للقطع، والمستشفيات والمختبرات.",
+       "لهذا وُلد الروبوت التعاوني: ذراع بحدود قوة مقننة في مفاصلها تتوقف لحظة لمسها أي شيء غير متوقع، تعمل بلا سياج إلى جانب العامل، وتُعلَّم بإمساكها باليد وتحريكها على المسار المطلوب — كما عُلّم روبوت باكستر العاملين عام 2012. لكن انتبهوا للمصطلح: لا يوجد «روبوت آمن» بمعزل عن استعماله؛ المعيار ISO 10218 ومعياره التكميلي TS 15066 يقولان شيئًا واحدًا: السلامة صفة للتطبيق كله في مكان عمله، لا للآلة وحدها في الكتالوج.",
+       "والقواعد العملية للتعايش نوعان: حدود القوة والضغط في التصميم نفسه، ومراقبة السرعة والمسافة — الروبوت يبقى سريعًا في فراغه ثم يبطئ ويقف كلما اقتربتم، كزميل متأني لا كآلة عمياء. ونسخة 2025 من المعيار تؤكد الفكرة نفسها: صمّموا التطبيق كله بسلامة وقيسوا المخاطر في المكان لا على الورق. أما قوانين أسيموف الثلاثة فهي أدب جميل لا هندسة — الهندسة معايير وأرقام واختبارات، والأخلاق سؤال مستمر: من المسؤول حين تخطئ الآلة؟",
+       "افتح الدرس التفاعلي المُتحرّك على منصة ديب وير — تقنية تُرى، لا تُقرأ فحسب."
+      ]
+     }
+    },
+    {
+     "vw": 1440,
+     "lang": "ar",
+     "step": 5,
+     "name": "d13-rb-safety-s5-ar-1440.png",
+     "url": "http://127.0.0.1:35425/ar/robotics/rb-safety?step=5",
+     "fonts": "loaded",
+     "probe": {
+      "stage": true,
+      "texts": [
+       "DWG RBT-14 · SAFETY",
+       "السلامة والتطبيقات والأخلاق",
+       "أسيموف أدب لا هندسة — والسؤال باقٍ: من المسؤول حين تخطئ الآل",
+       "الوظائف؟",
+       "الوظائف؟",
+       "المسؤولية؟",
+       "المسؤولية؟",
+       "الخصوصية؟",
+       "الخصوصية؟",
+       "السلامة صفة للتطبيق كله لا للآلة",
+       "السلامة صفة للتطبيق كله لا للآلة"
+      ],
+      "brief": [
+       "الروبوتات · 6 دقائق",
+       "الروبوتات في المصنع والمستشفى والبيت",
+       "الصورة الذهنية للروبوت الصناعي ثابتة منذ أونيميت: ذراع ضخمة خلف سياج، أسرع وأقوى من أي إنسان، وأي دخول إلى منطقتها يعني توقفًا فوريًا أو حادثًا. هذه الذراع شريك مثالي في الخط الإنتاج طالما بقيت خلف السياج: لا تتعب ولا تتردد ولا تمل. المشكلة أن كثيرًا من المهام تحتاج إنسانًا وروبوتًا في المكان نفسه: التجميع الدقيق، والتغذية اليدوية للقطع، والمستشفيات والمختبرات.",
+       "لهذا وُلد الروبوت التعاوني: ذراع بحدود قوة مقننة في مفاصلها تتوقف لحظة لمسها أي شيء غير متوقع، تعمل بلا سياج إلى جانب العامل، وتُعلَّم بإمساكها باليد وتحريكها على المسار المطلوب — كما عُلّم روبوت باكستر العاملين عام 2012. لكن انتبهوا للمصطلح: لا يوجد «روبوت آمن» بمعزل عن استعماله؛ المعيار ISO 10218 ومعياره التكميلي TS 15066 يقولان شيئًا واحدًا: السلامة صفة للتطبيق كله في مكان عمله، لا للآلة وحدها في الكتالوج.",
+       "والقواعد العملية للتعايش نوعان: حدود القوة والضغط في التصميم نفسه، ومراقبة السرعة والمسافة — الروبوت يبقى سريعًا في فراغه ثم يبطئ ويقف كلما اقتربتم، كزميل متأني لا كآلة عمياء. ونسخة 2025 من المعيار تؤكد الفكرة نفسها: صمّموا التطبيق كله بسلامة وقيسوا المخاطر في المكان لا على الورق. أما قوانين أسيموف الثلاثة فهي أدب جميل لا هندسة — الهندسة معايير وأرقام واختبارات، والأخلاق سؤال مستمر: من المسؤول حين تخطئ الآلة؟",
+       "افتح الدرس التفاعلي المُتحرّك على منصة ديب وير — تقنية تُرى، لا تُقرأ فحسب."
+      ]
+     }
+    },
+    {
+     "vw": 1440,
+     "lang": "en",
+     "step": 1,
+     "name": "d13-rb-safety-s1-en-1440.png",
+     "url": "http://127.0.0.1:35425/en/robotics/rb-safety?step=1",
+     "fonts": "loaded",
+     "probe": {
+      "stage": true,
+      "texts": [
+       "DWG RBT-14 · SAFETY",
+       "Safety, Applications & Ethics",
+       "faster and stronger than any human — the fence is non-negoti",
+       "1",
+       "2",
+       "danger — keep out",
+       "danger — keep out",
+       "industrial arm",
+       "worker",
+       "any entry into its zone means an instant stop or an accident"
+      ],
+      "brief": [
+       "Robotics · 6 minutes",
+       "Robots in the factory, hospital, and home",
+       "The mental image of the industrial robot has been fixed since Unimate: a huge arm behind a fence, faster and stronger than any human, where any entry into its zone means an instant stop or an accident. That arm is the perfect partner on the production line as long as it stays behind the fence: it never tires, hesitates or bores. The trouble is that many tasks need a human and a robot in the same place: fine assembly, hand-feeding parts, hospitals and labs.",
+       "So the collaborative robot (cobot) was born: an arm with force limits rated into its joints that stops the instant it touches anything unexpected, working fenceless beside the operator, and taught by holding it by hand and moving it along the wanted path — the way Baxter trained workers in 2012. But watch the term: there is no \"safe robot\" apart from its use; ISO 10218 and its companion TS 15066 say one thing — safety is a property of the whole application in its workplace, not of the machine alone in a catalog.",
+       "The practical rules of coexistence are two: force and pressure limits designed into the machine itself, and speed-and-separation monitoring — the robot stays fast in its empty space, then slows and stops as you approach, like a considerate colleague rather than a blind machine. And the 2025 edition of the standard confirms the same idea: design the whole application safe and measure the risk in the place, not on paper. As for Asimov's Three Laws, they are beautiful literature, not engineering — engineering is standards, numbers and tests, and ethics is the standing question: who is responsible when the machine errs?",
+       "Open the interactive animated lesson on DeepWire — technology you see, not just read."
+      ]
+     }
+    },
+    {
+     "vw": 1440,
+     "lang": "en",
+     "step": 2,
+     "name": "d13-rb-safety-s2-en-1440.png",
+     "url": "http://127.0.0.1:35425/en/robotics/rb-safety?step=2",
+     "fonts": "loaded",
+     "probe": {
+      "stage": true,
+      "texts": [
+       "DWG RBT-14 · SAFETY",
+       "Safety, Applications & Ethics",
+       "force limits in the joints, a stop at first touch — collabor",
+       "collaborative zone",
+       "collaborative zone",
+       "1",
+       "2",
+       "your hand nears — it slows, then stops: a considerate collea"
+      ],
+      "brief": [
+       "Robotics · 6 minutes",
+       "Robots in the factory, hospital, and home",
+       "The mental image of the industrial robot has been fixed since Unimate: a huge arm behind a fence, faster and stronger than any human, where any entry into its zone means an instant stop or an accident. That arm is the perfect partner on the production line as long as it stays behind the fence: it never tires, hesitates or bores. The trouble is that many tasks need a human and a robot in the same place: fine assembly, hand-feeding parts, hospitals and labs.",
+       "So the collaborative robot (cobot) was born: an arm with force limits rated into its joints that stops the instant it touches anything unexpected, working fenceless beside the operator, and taught by holding it by hand and moving it along the wanted path — the way Baxter trained workers in 2012. But watch the term: there is no \"safe robot\" apart from its use; ISO 10218 and its companion TS 15066 say one thing — safety is a property of the whole application in its workplace, not of the machine alone in a catalog.",
+       "The practical rules of coexistence are two: force and pressure limits designed into the machine itself, and speed-and-separation monitoring — the robot stays fast in its empty space, then slows and stops as you approach, like a considerate colleague rather than a blind machine. And the 2025 edition of the standard confirms the same idea: design the whole application safe and measure the risk in the place, not on paper. As for Asimov's Three Laws, they are beautiful literature, not engineering — engineering is standards, numbers and tests, and ethics is the standing question: who is responsible when the machine errs?",
+       "Open the interactive animated lesson on DeepWire — technology you see, not just read."
+      ]
+     }
+    },
+    {
+     "vw": 1440,
+     "lang": "en",
+     "step": 3,
+     "name": "d13-rb-safety-s3-en-1440.png",
+     "url": "http://127.0.0.1:35425/en/robotics/rb-safety?step=3",
+     "fonts": "loaded",
+     "probe": {
+      "stage": true,
+      "texts": [
+       "DWG RBT-14 · SAFETY",
+       "Safety, Applications & Ethics",
+       "ISO 10218 & TS 15066: measure the whole task in its place, n",
+       "the safety certificate",
+       "ISO 10218",
+       "ISO 10218",
+       "TS 15066",
+       "TS 15066",
+       "the 2025 edition: measured in the workplace",
+       "certified",
+       "the certificate goes to the whole application",
+       "the certificate goes to the whole application",
+       "there is no safe robot apart from its use"
+      ],
+      "brief": [
+       "Robotics · 6 minutes",
+       "Robots in the factory, hospital, and home",
+       "The mental image of the industrial robot has been fixed since Unimate: a huge arm behind a fence, faster and stronger than any human, where any entry into its zone means an instant stop or an accident. That arm is the perfect partner on the production line as long as it stays behind the fence: it never tires, hesitates or bores. The trouble is that many tasks need a human and a robot in the same place: fine assembly, hand-feeding parts, hospitals and labs.",
+       "So the collaborative robot (cobot) was born: an arm with force limits rated into its joints that stops the instant it touches anything unexpected, working fenceless beside the operator, and taught by holding it by hand and moving it along the wanted path — the way Baxter trained workers in 2012. But watch the term: there is no \"safe robot\" apart from its use; ISO 10218 and its companion TS 15066 say one thing — safety is a property of the whole application in its workplace, not of the machine alone in a catalog.",
+       "The practical rules of coexistence are two: force and pressure limits designed into the machine itself, and speed-and-separation monitoring — the robot stays fast in its empty space, then slows and stops as you approach, like a considerate colleague rather than a blind machine. And the 2025 edition of the standard confirms the same idea: design the whole application safe and measure the risk in the place, not on paper. As for Asimov's Three Laws, they are beautiful literature, not engineering — engineering is standards, numbers and tests, and ethics is the standing question: who is responsible when the machine errs?",
+       "Open the interactive animated lesson on DeepWire — technology you see, not just read."
+      ]
+     }
+    },
+    {
+     "vw": 1440,
+     "lang": "en",
+     "step": 4,
+     "name": "d13-rb-safety-s4-en-1440.png",
+     "url": "http://127.0.0.1:35425/en/robotics/rb-safety?step=4",
+     "fonts": "loaded",
+     "probe": {
+      "stage": true,
+      "texts": [
+       "DWG RBT-14 · SAFETY",
+       "Safety, Applications & Ethics",
+       "fast in open space, slowing as you approach, stopping at ful",
+       "1",
+       "2",
+       "warning 90 cm · 60 cm",
+       "warning 90 cm · 60 cm",
+       "stop 50 cm · 30 cm",
+       "stop 50 cm · 30 cm",
+       "robot speed",
+       "fast",
+       "separation",
+       "0.70 m · 1.00 m/s",
+       "0.70 m · 1.00 m/s",
+       "speed-and-separation monitoring: coexistence by numbers"
+      ],
+      "brief": [
+       "Robotics · 6 minutes",
+       "Robots in the factory, hospital, and home",
+       "The mental image of the industrial robot has been fixed since Unimate: a huge arm behind a fence, faster and stronger than any human, where any entry into its zone means an instant stop or an accident. That arm is the perfect partner on the production line as long as it stays behind the fence: it never tires, hesitates or bores. The trouble is that many tasks need a human and a robot in the same place: fine assembly, hand-feeding parts, hospitals and labs.",
+       "So the collaborative robot (cobot) was born: an arm with force limits rated into its joints that stops the instant it touches anything unexpected, working fenceless beside the operator, and taught by holding it by hand and moving it along the wanted path — the way Baxter trained workers in 2012. But watch the term: there is no \"safe robot\" apart from its use; ISO 10218 and its companion TS 15066 say one thing — safety is a property of the whole application in its workplace, not of the machine alone in a catalog.",
+       "The practical rules of coexistence are two: force and pressure limits designed into the machine itself, and speed-and-separation monitoring — the robot stays fast in its empty space, then slows and stops as you approach, like a considerate colleague rather than a blind machine. And the 2025 edition of the standard confirms the same idea: design the whole application safe and measure the risk in the place, not on paper. As for Asimov's Three Laws, they are beautiful literature, not engineering — engineering is standards, numbers and tests, and ethics is the standing question: who is responsible when the machine errs?",
+       "Open the interactive animated lesson on DeepWire — technology you see, not just read."
+      ]
+     }
+    },
+    {
+     "vw": 1440,
+     "lang": "en",
+     "step": 5,
+     "name": "d13-rb-safety-s5-en-1440.png",
+     "url": "http://127.0.0.1:35425/en/robotics/rb-safety?step=5",
+     "fonts": "loaded",
+     "probe": {
+      "stage": true,
+      "texts": [
+       "DWG RBT-14 · SAFETY",
+       "Safety, Applications & Ethics",
+       "Asimov is literature, not engineering — the ethics question ",
+       "jobs?",
+       "jobs?",
+       "accountability?",
+       "accountability?",
+       "privacy?",
+       "privacy?",
+       "safety is a property of the application",
+       "safety is a property of the application"
+      ],
+      "brief": [
+       "Robotics · 6 minutes",
+       "Robots in the factory, hospital, and home",
+       "The mental image of the industrial robot has been fixed since Unimate: a huge arm behind a fence, faster and stronger than any human, where any entry into its zone means an instant stop or an accident. That arm is the perfect partner on the production line as long as it stays behind the fence: it never tires, hesitates or bores. The trouble is that many tasks need a human and a robot in the same place: fine assembly, hand-feeding parts, hospitals and labs.",
+       "So the collaborative robot (cobot) was born: an arm with force limits rated into its joints that stops the instant it touches anything unexpected, working fenceless beside the operator, and taught by holding it by hand and moving it along the wanted path — the way Baxter trained workers in 2012. But watch the term: there is no \"safe robot\" apart from its use; ISO 10218 and its companion TS 15066 say one thing — safety is a property of the whole application in its workplace, not of the machine alone in a catalog.",
+       "The practical rules of coexistence are two: force and pressure limits designed into the machine itself, and speed-and-separation monitoring — the robot stays fast in its empty space, then slows and stops as you approach, like a considerate colleague rather than a blind machine. And the 2025 edition of the standard confirms the same idea: design the whole application safe and measure the risk in the place, not on paper. As for Asimov's Three Laws, they are beautiful literature, not engineering — engineering is standards, numbers and tests, and ethics is the standing question: who is responsible when the machine errs?",
+       "Open the interactive animated lesson on DeepWire — technology you see, not just read."
+      ]
+     }
+    },
+    {
+     "vw": 390,
+     "lang": "ar",
+     "step": 1,
+     "name": "d13-rb-safety-s1-ar-390.png",
+     "url": "http://127.0.0.1:35425/ar/robotics/rb-safety?step=1",
+     "fonts": "loaded",
+     "probe": {
+      "stage": true,
+      "texts": [
+       "DWG RBT-14 · SAFETY",
+       "السلامة والتطبيقات والأخلاق",
+       "أسرع وأقوى من أي إنسان",
+       "والسياج شرط تشغيل لا يقبل النقاش",
+       "خطر — ممنوع الاقتراب",
+       "خطر — ممنوع الاقتراب",
+       "١",
+       "٢",
+       "الذراع الصناعية",
+       "أي دخول إلى منطقتها يعني توقفًا فوريًا أو",
+       "حادثًا"
+      ],
+      "brief": [
+       "الروبوتات · 6 دقائق",
+       "الروبوتات في المصنع والمستشفى والبيت",
+       "الصورة الذهنية للروبوت الصناعي ثابتة منذ أونيميت: ذراع ضخمة خلف سياج، أسرع وأقوى من أي إنسان، وأي دخول إلى منطقتها يعني توقفًا فوريًا أو حادثًا. هذه الذراع شريك مثالي في الخط الإنتاج طالما بقيت خلف السياج: لا تتعب ولا تتردد ولا تمل. المشكلة أن كثيرًا من المهام تحتاج إنسانًا وروبوتًا في المكان نفسه: التجميع الدقيق، والتغذية اليدوية للقطع، والمستشفيات والمختبرات.",
+       "لهذا وُلد الروبوت التعاوني: ذراع بحدود قوة مقننة في مفاصلها تتوقف لحظة لمسها أي شيء غير متوقع، تعمل بلا سياج إلى جانب العامل، وتُعلَّم بإمساكها باليد وتحريكها على المسار المطلوب — كما عُلّم روبوت باكستر العاملين عام 2012. لكن انتبهوا للمصطلح: لا يوجد «روبوت آمن» بمعزل عن استعماله؛ المعيار ISO 10218 ومعياره التكميلي TS 15066 يقولان شيئًا واحدًا: السلامة صفة للتطبيق كله في مكان عمله، لا للآلة وحدها في الكتالوج.",
+       "والقواعد العملية للتعايش نوعان: حدود القوة والضغط في التصميم نفسه، ومراقبة السرعة والمسافة — الروبوت يبقى سريعًا في فراغه ثم يبطئ ويقف كلما اقتربتم، كزميل متأني لا كآلة عمياء. ونسخة 2025 من المعيار تؤكد الفكرة نفسها: صمّموا التطبيق كله بسلامة وقيسوا المخاطر في المكان لا على الورق. أما قوانين أسيموف الثلاثة فهي أدب جميل لا هندسة — الهندسة معايير وأرقام واختبارات، والأخلاق سؤال مستمر: من المسؤول حين تخطئ الآلة؟",
+       "افتح الدرس التفاعلي المُتحرّك على منصة ديب وير — تقنية تُرى، لا تُقرأ فحسب."
+      ]
+     }
+    },
+    {
+     "vw": 390,
+     "lang": "ar",
+     "step": 2,
+     "name": "d13-rb-safety-s2-ar-390.png",
+     "url": "http://127.0.0.1:35425/ar/robotics/rb-safety?step=2",
+     "fonts": "loaded",
+     "probe": {
+      "stage": true,
+      "texts": [
+       "DWG RBT-14 · SAFETY",
+       "السلامة والتطبيقات والأخلاق",
+       "حدود قوة في المفاصل وتوقف لحظة اللمس",
+       "هكذا صار التعاون ممكنًا",
+       "منطقة تعاون",
+       "منطقة تعاون",
+       "١",
+       "٢",
+       "تقترب يدك فيبطئ ثم يقف",
+       "زميل متأني لا آلة عمياء"
+      ],
+      "brief": [
+       "الروبوتات · 6 دقائق",
+       "الروبوتات في المصنع والمستشفى والبيت",
+       "الصورة الذهنية للروبوت الصناعي ثابتة منذ أونيميت: ذراع ضخمة خلف سياج، أسرع وأقوى من أي إنسان، وأي دخول إلى منطقتها يعني توقفًا فوريًا أو حادثًا. هذه الذراع شريك مثالي في الخط الإنتاج طالما بقيت خلف السياج: لا تتعب ولا تتردد ولا تمل. المشكلة أن كثيرًا من المهام تحتاج إنسانًا وروبوتًا في المكان نفسه: التجميع الدقيق، والتغذية اليدوية للقطع، والمستشفيات والمختبرات.",
+       "لهذا وُلد الروبوت التعاوني: ذراع بحدود قوة مقننة في مفاصلها تتوقف لحظة لمسها أي شيء غير متوقع، تعمل بلا سياج إلى جانب العامل، وتُعلَّم بإمساكها باليد وتحريكها على المسار المطلوب — كما عُلّم روبوت باكستر العاملين عام 2012. لكن انتبهوا للمصطلح: لا يوجد «روبوت آمن» بمعزل عن استعماله؛ المعيار ISO 10218 ومعياره التكميلي TS 15066 يقولان شيئًا واحدًا: السلامة صفة للتطبيق كله في مكان عمله، لا للآلة وحدها في الكتالوج.",
+       "والقواعد العملية للتعايش نوعان: حدود القوة والضغط في التصميم نفسه، ومراقبة السرعة والمسافة — الروبوت يبقى سريعًا في فراغه ثم يبطئ ويقف كلما اقتربتم، كزميل متأني لا كآلة عمياء. ونسخة 2025 من المعيار تؤكد الفكرة نفسها: صمّموا التطبيق كله بسلامة وقيسوا المخاطر في المكان لا على الورق. أما قوانين أسيموف الثلاثة فهي أدب جميل لا هندسة — الهندسة معايير وأرقام واختبارات، والأخلاق سؤال مستمر: من المسؤول حين تخطئ الآلة؟",
+       "افتح الدرس التفاعلي المُتحرّك على منصة ديب وير — تقنية تُرى، لا تُقرأ فحسب."
+      ]
+     }
+    },
+    {
+     "vw": 390,
+     "lang": "ar",
+     "step": 3,
+     "name": "d13-rb-safety-s3-ar-390.png",
+     "url": "http://127.0.0.1:35425/ar/robotics/rb-safety?step=3",
+     "fonts": "loaded",
+     "probe": {
+      "stage": true,
+      "texts": [
+       "DWG RBT-14 · SAFETY",
+       "السلامة والتطبيقات والأخلاق",
+       "ISO 10218 وTS 15066",
+       "قيسوا المهمة كاملة في مكانها لا على الورق",
+       "شهادة السلامة",
+       "ISO 10218",
+       "ISO 10218",
+       "TS 15066",
+       "TS 15066",
+       "نسخة 2025",
+       "السلامة تُقاس في مكان العمل لا على الورق",
+       "معتمد",
+       "الشهادة تُمنح للتطبيق كله لا للآلة وحدها",
+       "الشهادة تُمنح للتطبيق كله لا للآلة وحدها",
+       "لا يوجد «روبوت آمن» بمعزل عن استعماله"
+      ],
+      "brief": [
+       "الروبوتات · 6 دقائق",
+       "الروبوتات في المصنع والمستشفى والبيت",
+       "الصورة الذهنية للروبوت الصناعي ثابتة منذ أونيميت: ذراع ضخمة خلف سياج، أسرع وأقوى من أي إنسان، وأي دخول إلى منطقتها يعني توقفًا فوريًا أو حادثًا. هذه الذراع شريك مثالي في الخط الإنتاج طالما بقيت خلف السياج: لا تتعب ولا تتردد ولا تمل. المشكلة أن كثيرًا من المهام تحتاج إنسانًا وروبوتًا في المكان نفسه: التجميع الدقيق، والتغذية اليدوية للقطع، والمستشفيات والمختبرات.",
+       "لهذا وُلد الروبوت التعاوني: ذراع بحدود قوة مقننة في مفاصلها تتوقف لحظة لمسها أي شيء غير متوقع، تعمل بلا سياج إلى جانب العامل، وتُعلَّم بإمساكها باليد وتحريكها على المسار المطلوب — كما عُلّم روبوت باكستر العاملين عام 2012. لكن انتبهوا للمصطلح: لا يوجد «روبوت آمن» بمعزل عن استعماله؛ المعيار ISO 10218 ومعياره التكميلي TS 15066 يقولان شيئًا واحدًا: السلامة صفة للتطبيق كله في مكان عمله، لا للآلة وحدها في الكتالوج.",
+       "والقواعد العملية للتعايش نوعان: حدود القوة والضغط في التصميم نفسه، ومراقبة السرعة والمسافة — الروبوت يبقى سريعًا في فراغه ثم يبطئ ويقف كلما اقتربتم، كزميل متأني لا كآلة عمياء. ونسخة 2025 من المعيار تؤكد الفكرة نفسها: صمّموا التطبيق كله بسلامة وقيسوا المخاطر في المكان لا على الورق. أما قوانين أسيموف الثلاثة فهي أدب جميل لا هندسة — الهندسة معايير وأرقام واختبارات، والأخلاق سؤال مستمر: من المسؤول حين تخطئ الآلة؟",
+       "افتح الدرس التفاعلي المُتحرّك على منصة ديب وير — تقنية تُرى، لا تُقرأ فحسب."
+      ]
+     }
+    },
+    {
+     "vw": 390,
+     "lang": "ar",
+     "step": 4,
+     "name": "d13-rb-safety-s4-ar-390.png",
+     "url": "http://127.0.0.1:35425/ar/robotics/rb-safety?step=4",
+     "fonts": "loaded",
+     "probe": {
+      "stage": true,
+      "texts": [
+       "DWG RBT-14 · SAFETY",
+       "السلامة والتطبيقات والأخلاق",
+       "سريع في الفراغ، يبطئ عند اقترابكم، ويقف",
+       "عند الاقتراب الكامل",
+       "١",
+       "٢",
+       "تحذير ٩٠ سم · ٦٠ سم",
+       "تحذير ٩٠ سم · ٦٠ سم",
+       "توقف ٥٠ سم · ٣٠ سم",
+       "توقف ٥٠ سم · ٣٠ سم",
+       "سرعة الروبوت",
+       "سريع",
+       "0.70 m · 1.00 m/s",
+       "0.70 m · 1.00 m/s",
+       "المسافة عن الروبوت",
+       "مراقبة السرعة والمسافة",
+       "التعايش بالأرقام"
+      ],
+      "brief": [
+       "الروبوتات · 6 دقائق",
+       "الروبوتات في المصنع والمستشفى والبيت",
+       "الصورة الذهنية للروبوت الصناعي ثابتة منذ أونيميت: ذراع ضخمة خلف سياج، أسرع وأقوى من أي إنسان، وأي دخول إلى منطقتها يعني توقفًا فوريًا أو حادثًا. هذه الذراع شريك مثالي في الخط الإنتاج طالما بقيت خلف السياج: لا تتعب ولا تتردد ولا تمل. المشكلة أن كثيرًا من المهام تحتاج إنسانًا وروبوتًا في المكان نفسه: التجميع الدقيق، والتغذية اليدوية للقطع، والمستشفيات والمختبرات.",
+       "لهذا وُلد الروبوت التعاوني: ذراع بحدود قوة مقننة في مفاصلها تتوقف لحظة لمسها أي شيء غير متوقع، تعمل بلا سياج إلى جانب العامل، وتُعلَّم بإمساكها باليد وتحريكها على المسار المطلوب — كما عُلّم روبوت باكستر العاملين عام 2012. لكن انتبهوا للمصطلح: لا يوجد «روبوت آمن» بمعزل عن استعماله؛ المعيار ISO 10218 ومعياره التكميلي TS 15066 يقولان شيئًا واحدًا: السلامة صفة للتطبيق كله في مكان عمله، لا للآلة وحدها في الكتالوج.",
+       "والقواعد العملية للتعايش نوعان: حدود القوة والضغط في التصميم نفسه، ومراقبة السرعة والمسافة — الروبوت يبقى سريعًا في فراغه ثم يبطئ ويقف كلما اقتربتم، كزميل متأني لا كآلة عمياء. ونسخة 2025 من المعيار تؤكد الفكرة نفسها: صمّموا التطبيق كله بسلامة وقيسوا المخاطر في المكان لا على الورق. أما قوانين أسيموف الثلاثة فهي أدب جميل لا هندسة — الهندسة معايير وأرقام واختبارات، والأخلاق سؤال مستمر: من المسؤول حين تخطئ الآلة؟",
+       "افتح الدرس التفاعلي المُتحرّك على منصة ديب وير — تقنية تُرى، لا تُقرأ فحسب."
+      ]
+     }
+    },
+    {
+     "vw": 390,
+     "lang": "ar",
+     "step": 5,
+     "name": "d13-rb-safety-s5-ar-390.png",
+     "url": "http://127.0.0.1:35425/ar/robotics/rb-safety?step=5",
+     "fonts": "loaded",
+     "probe": {
+      "stage": true,
+      "texts": [
+       "DWG RBT-14 · SAFETY",
+       "السلامة والتطبيقات والأخلاق",
+       "أسيموف أدب لا هندسة",
+       "والسؤال باقٍ",
+       "من المسؤول حين تخطئ الآلة؟",
+       "الوظائف؟",
+       "الوظائف؟",
+       "المسؤولية؟",
+       "المسؤولية؟",
+       "الخصوصية؟",
+       "الخصوصية؟",
+       "السلامة صفة للتطبيق كله لا للآلة",
+       "السلامة صفة للتطبيق كله لا للآلة"
+      ],
+      "brief": [
+       "الروبوتات · 6 دقائق",
+       "الروبوتات في المصنع والمستشفى والبيت",
+       "الصورة الذهنية للروبوت الصناعي ثابتة منذ أونيميت: ذراع ضخمة خلف سياج، أسرع وأقوى من أي إنسان، وأي دخول إلى منطقتها يعني توقفًا فوريًا أو حادثًا. هذه الذراع شريك مثالي في الخط الإنتاج طالما بقيت خلف السياج: لا تتعب ولا تتردد ولا تمل. المشكلة أن كثيرًا من المهام تحتاج إنسانًا وروبوتًا في المكان نفسه: التجميع الدقيق، والتغذية اليدوية للقطع، والمستشفيات والمختبرات.",
+       "لهذا وُلد الروبوت التعاوني: ذراع بحدود قوة مقننة في مفاصلها تتوقف لحظة لمسها أي شيء غير متوقع، تعمل بلا سياج إلى جانب العامل، وتُعلَّم بإمساكها باليد وتحريكها على المسار المطلوب — كما عُلّم روبوت باكستر العاملين عام 2012. لكن انتبهوا للمصطلح: لا يوجد «روبوت آمن» بمعزل عن استعماله؛ المعيار ISO 10218 ومعياره التكميلي TS 15066 يقولان شيئًا واحدًا: السلامة صفة للتطبيق كله في مكان عمله، لا للآلة وحدها في الكتالوج.",
+       "والقواعد العملية للتعايش نوعان: حدود القوة والضغط في التصميم نفسه، ومراقبة السرعة والمسافة — الروبوت يبقى سريعًا في فراغه ثم يبطئ ويقف كلما اقتربتم، كزميل متأني لا كآلة عمياء. ونسخة 2025 من المعيار تؤكد الفكرة نفسها: صمّموا التطبيق كله بسلامة وقيسوا المخاطر في المكان لا على الورق. أما قوانين أسيموف الثلاثة فهي أدب جميل لا هندسة — الهندسة معايير وأرقام واختبارات، والأخلاق سؤال مستمر: من المسؤول حين تخطئ الآلة؟",
+       "افتح الدرس التفاعلي المُتحرّك على منصة ديب وير — تقنية تُرى، لا تُقرأ فحسب."
+      ]
+     }
+    }
+   ],
+   "loop": {
+    "url": "http://127.0.0.1:35425/ar/robotics/rb-safety?mode=loop",
+    "fonts": "loaded",
+    "box": {
+     "w": 1078,
+     "h": 606.4
+    },
+    "texts": [
+     "خلف السياج: سرعة كاملة دائمًا",
+     "بلا سياج: يبطئ ثم يستأنف",
+     "السلامة صفة للتطبيق",
+     "السلامة صفة للتطبيق"
+    ],
+    "frames": [
+     {
+      "name": "d13-rb-safety-loop-0-ar-1440.png",
+      "t": 0.35
+     },
+     {
+      "name": "d13-rb-safety-loop-1-ar-1440.png",
+      "t": 1.85
+     },
+     {
+      "name": "d13-rb-safety-loop-2-ar-1440.png",
+      "t": 3.35
+     },
+     {
+      "name": "d13-rb-safety-loop-3-ar-1440.png",
+      "t": 4.85
+     },
+     {
+      "name": "d13-rb-safety-loop-4-ar-1440.png",
+      "t": 6.35
+     },
+     {
+      "name": "d13-rb-safety-loop-5-ar-1440.png",
+      "t": 7.85
+     },
+     {
+      "name": "d13-rb-safety-loop-6-ar-1440.png",
+      "t": 9.35
+     },
+     {
+      "name": "d13-rb-safety-loop-7-ar-1440.png",
+      "t": 10.85
+     }
+    ]
+   },
+   "arLatin1440": [
+    "DWG RBT-14 · SAFETY",
+    "ISO 10218 وTS 15066: قيسوا المهمة كاملة في مكانها لا على الو",
+    "ISO 10218",
+    "TS 15066",
+    "0.70 m · 1.00 m/s"
+   ],
+   "arLatin390": [
+    "DWG RBT-14 · SAFETY",
+    "ISO 10218 وTS 15066",
+    "ISO 10218",
+    "TS 15066",
+    "0.70 m · 1.00 m/s"
+   ]
+  }
+ }
+}

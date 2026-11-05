@@ -1,0 +1,14 @@
+# D17 census — RED rows (banked before any fix)
+tip f4c12cd · 2026-11-05T23:34:33.423Z · ALLOW.size=679 · 45 concepts · 993 rows · 12 RED
+RED rb-ik s1 ar [worked-digit] ascii=0 arabicIndic=9 numeralAwareRed=false
+RED rb-ik s4 ar [worked-digit] ascii=0 arabicIndic=9 numeralAwareRed=false
+RED rb-planning s2 ar [ar-latin-vs-allow] f = g + h | h. | g = 1 | h = 17 | f = 18 | g = 10 | h = 10 | f = 20 | A* | h = 0.
+RED rb-planning s3 ar [ar-latin-vs-allow] A*
+RED rb-planning s5 ar [ar-latin-vs-allow] A* | A*: 24
+RED py-operators s4 ar [ar-latin-vs-allow] False ← 0 · "" · [] · True ← "hi" · 1
+RED dns s4 ar [ar-latin-vs-allow] 93.184.216.34 ← example.com
+RED firewall s4 ar [ar-latin-vs-allow] 93.184.216.34 ← :443 · conn 1
+RED router-switch s4 ar [ar-latin-vs-allow] LAN ← 192.168.1.0/24 | WAN ← 0.0.0.0/0
+RED tcp-udp s2 ar [ar-latin-vs-allow] ESTABLISHED | SYN seq=1000 | SYN-ACK seq=2000 ack=1001 | ACK ack=2001
+RED tcp-udp s3 ar [ar-latin-vs-allow] seq=1000 | seq=2000
+RED vpn s1 ar [ar-latin-vs-allow] GET /report · 10.0.1.20 ← 10.0.5.7

@@ -1,0 +1,5 @@
+# vpn-band-fit green — 2026-11-05T20:26:33.058Z
+contract: at 390 the vpn band svg fits the bounded .dw-stage-frame window at rest (box inside, clipPx <= 1) AND the fixed title box holds the whole 16 px title AND the svg top is lang-independent (|EN-AR| <= 1 px, s1..s5) — the NET-390 header class
+slices: VPN_BF_VW=* VPN_BF_LOC=* VPN_BF_STEPS=*
+ROW COUNT: 15 rows, 0 red
+failures: 0

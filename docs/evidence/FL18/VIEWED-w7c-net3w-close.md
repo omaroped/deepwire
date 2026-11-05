@@ -104,3 +104,27 @@ intervening vpn-labels data work (w6d's a31d2e1 — the AR label translations + 
 isolates in the same file family) moved the rendered bbox; per FL119 no red is
 manufactured against a clean tree — the key leaves the map with the honest
 no-red-found shape, and the map lands EMPTY (the fl18-net law fully GREEN).
+
+## nat — 6 frames (s1 × AR+EN × 1440/390/360) + the @1440 take — the census's 20 stage-missing rows are the PHONE-HIDDEN-BY-DESIGN gate, not crossings
+
+- net3w-nat-s1-ar-1440.png — the home network scene: «المحمول»/«الهاتف»/«جهاز الألعاب»
+  labels clear of the house outline and the device wires, «العنوان العام الوحيد
+  203.0.113.7» card clear above the router, «مزوّد الخدمة» under the cloud, the dashed
+  ISP link clear. NO crossings (the law measured 0 rows @1440 ar+en).
+- net3w-nat-s1-en-1440.png — same EN: laptop/phone/games console labels clear of the
+  house strokes and wires, "the only public address 203.0.113.7" card clear, ISP clear.
+  NO crossings.
+- net3w-nat-s1-ar-390.png / net3w-nat-s1-ar-360.png — **THE DESIGN GATE**: the stage area
+  renders the lesson-explanation card («الرسوم التعليمية لهذا الدرس لم تظهر للهاتف بعد —
+  افتحه على الحاسوب لمشاهدة المشهد كاملة.» + «اشترِ المتاح على الهاتف») — the nat phone
+  stage is HIDDEN BY DESIGN. NO stage svg exists on the page → no label can cross
+  anything: w5c's 20 stage-missing rows (ar+en × 390+360) are THIS card, not a defect.
+  The un-hide call is w3's (GAPS line 87, per w0b's FL65 remeasure and w3e's NET-390
+  claim) — NOT touched here.
+- net3w-nat-s1-en-390.png / net3w-nat-s1-en-360.png — same placeholder EN ("This
+  lesson's animation is not ready for phones yet — open it on a computer to see the
+  full scene." + "Next available on phones").
+
+VERDICT (nat): @1440 measured clean on the tip (take w7c/net3w-close/nat/, 0 finding
+rows ar+en); @390/360 the stage is hidden by design — the census rows close as the
+disclosed design gate, zero crossings possible on a page with no stage.

@@ -87,3 +87,11 @@ b77995455f898f78b4b6396e4680ba35  w7c/net3w-close/vpn/law-red-net3w-ar-1440.390.
 cefb50e4629d095b756806fd8b87a6fc  w7c/net3w-close/vpn/law-red-net3w-en-1440.390.360.txt
 de437139c82b7bacf5df9823b31b0735  w7c/net3w-close/vpn-post/fl18-net3w-census-ar-1440.390.360.json
 796d481e298c8a368201acf5a6be8efb  w7c/net3w-close/vpn-post/law-red-net3w-ar-1440.390.360.txt
+18d6a2c800ccbd130a36dfb957370588  frames-w7c-net3w-close/net3w-nat-s1-ar-1440.png
+7be3d0035b2afca58c94dee0e4d7bf98  frames-w7c-net3w-close/net3w-nat-s1-ar-360.png
+91269c9b1ef7e6ee5fbf8cb3657b4e11  frames-w7c-net3w-close/net3w-nat-s1-ar-390.png
+e8df32839422e91ca5ba380a28e0546f  frames-w7c-net3w-close/net3w-nat-s1-en-1440.png
+2dce7d830bdcc14bfeb3c63aebb076c4  frames-w7c-net3w-close/net3w-nat-s1-en-360.png
+f8fa7ae34d860a2fdf59b8b01592a357  frames-w7c-net3w-close/net3w-nat-s1-en-390.png
+7c8a881c0259b9ec8ca85ee59c70490b  w7c/net3w-close/nat/fl18-net3w-census-ar.en-1440.json
+38bde3ddd18c92f12349f6f7c45e2e95  w7c/net3w-close/nat/law-red-net3w-ar.en-1440.txt

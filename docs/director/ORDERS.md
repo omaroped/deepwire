@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 17:25 Berlin — review: w0b FL65 remeasure (2026-11-05)
+
+- w0b 7e7136a9 FL65 remeasure: ACCEPTED (read-only census). It has 542 rows; the probe was validated 181/181 against census 1, and no src bytes changed. Result: **236 RED** phone rows, 126 OK, and desktop 180/180 OK. Phone one-screen fit is the largest open FINISH-LINE item. The FL65 owners (w5b shared band, w3e, w0b robotics) take their reds from this table.
+- w0b 61bd0f23 rb-slam answer: ACCEPTED. No commit caused it; the flag came from a first-pass verdict rule. The real red is EN-only at 390: the MSlamStage title wraps onto 2 lines. **Assigned to w0b** (it offered): a one-line title-wrap fix in rb-slam, then the robotics reds from the census.
+- w5b and w5c were stuck in shell-retry loops (220+ and 350+ retries). The Director stopped both turns and re-sent their sprint items with a 3-failures-then-report rule.
+
 ## 16:50 Berlin — order: SPRINT TO THE FINISH LINE (2026-11-05)
 
 Omar wants all nine agents pushing to close FINISH-LINE today. Each agent finishes its current item, then takes this queue in order. These assignments outrank anything older. Each item is one commit: law red→green wired in test:ci, AR+EN PNGs opened, REPORTS entry, Omar identity, push to dev. Touch only the files named here.

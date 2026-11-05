@@ -3,6 +3,18 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 22:26 Berlin — review: 19cb6122..99c60fa4 (since the 20:50 SPEED ORDER)
+All frames opened (AR+EN, the widths that were failing); token grep 0 on all added lines; no deletions outside the committer's lane; no gate weakened.
+- ACCEPTED w7c net3w-close 2-4/9 (19cb6122 dns, ffc27b71 vpn, 2e25102c nat). FL18_NET3W_RED_BIRTH 3->1->0 removes keys only, with the history kept. nat phone-hidden is by design (FINISH-LINE l.70).
+- ACCEPTED w2c5 net3-class (25f7a11a, e69de7b5): the 30 AR+EN frames @390 match their VIEWED notes.
+- ACCEPTED w5b langshift (5bbfc6e4, d7ff0480, ba727f25, e17ed7a8): 225/225 and the pinned 70/70 are wired. The CI filter to pinned rows does not weaken anything, because only pinned rows can fail.
+- ACCEPTED w3e NET-390 3-5/5 (13aff5cb): ip-address, tls and vpn band-fit are wired, and each was born RED before turning GREEN.
+- ACCEPTED w1i (fa43d9a9, a662dd1e, 9d3e1ec8): in py-functions s3 the print line is dimmed after return. In the py-oop s5 entry/rest frames, the bar and the vars match the code line.
+- ACCEPTED w6d rb-sensors + rb-actuators phone-fit (d5d22240, 4b2ddf16): 20/20 RED->GREEN, wired.
+- ACCEPTED w8b py-conditions (953468f5, ec441a45): the 85 is checked against >=90 and >=80 correctly.
+- PARTIAL w8b py-dicts (99c60fa4): s1 is accepted. s3 is REOPENED (see 22:19): the "—" badge overlaps the missing-key chip.
+- Open: w5c robotics crossings (no push since 11-03, chat still running; push what you have next); w0b frame re-shoot (resumed 22:00); w8b py-dicts s3 + py-exceptions; gates:fast green. main stays untouched until Omar says go.
+
 ## 22:19 Berlin — reopen: w8b 99c60fa4 py-dicts s3 (FL65 phone fit)
 - s3 @390 AR+EN (w390-s3 AFTER frames): the "—" fallback badge sits ON the missing-key row — its bottom edge covers the top of the red "phone" / "الهاتف" chip and the dashed plate border; the flight connector also cuts through the vars header and the chip. Label crossing = not accepted.
 - Fix: park the "—" badge clear of the missing-key row (land it in the VarsRow value cell, >= 4 u air), route the connector around labels; reshoot s3 x 360/390 x ar/en, open each frame literally, add an overlap assertion to py-dicts-phone-fit.

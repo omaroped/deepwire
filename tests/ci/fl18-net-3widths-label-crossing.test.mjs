@@ -540,7 +540,14 @@ const FL18_NET3W_RED_BIRTH = {  /* FROZEN from the birth census docs/evidence/FL
      the pixels were fixed by w6d's cde7dc29 (the AR s2 MAC table mirrored,
      «←» in its own clear band — law scoped ar@390+360 CONCEPTS=router-switch
      exits 0, 0 rows); w2c5 banks the verification frames + this shrink;
-     docs/evidence/D/FL18-NET3W/w2c5/router-switch/). */
+     docs/evidence/D/FL18-NET3W/w2c5/router-switch/).
+     15 → 11 (w8b, http-https class — the 4 http-https@1440:s3
+     «articles/7» rows retired): the label's end anchor moved v.x+120
+     → v.x+150 clearing the GET/PUT action-glyph corridor — pixels
+     1344cc27 per the Director's 20:40 reassignment; the class was
+     verified passing on the current tip (scoped law re-run @1440
+     ar+en, 0 rows, ratchet PASS — docs/evidence/FL18/ledger-shrink-http-https/)
+     and ONLY the 4 matching keys leave the map (removal-only). */
   "dhcp@1440:ar:s2:label-crosses-line:التهيئة الآلية للعناوين DHCP@594,232|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,272,493x237": 1,
@@ -551,10 +558,6 @@ const FL18_NET3W_RED_BIRTH = {  /* FROZEN from the birth census docs/evidence/FL
   "dhcp@1440:en:s4:label-crosses-line:DHCP@1008,416|line@1034,418,0x241": 1,
   "dns@360:en:s2:label-crosses-line:Recursive query@232,333|path@231,322,62x11": 1,
   "dns@390:en:s2:label-crosses-line:Recursive query@253,290|path@251,279,68x13": 1,
-  "http-https@1440:ar:s3:label-crosses-line:articles/7@541,389|path@554,406,0x20": 1,
-  "http-https@1440:ar:s3:label-crosses-line:articles/7@541,614|path@554,630,0x20": 1,
-  "http-https@1440:en:s3:label-crosses-line:articles/7@541,389|path@554,406,0x20": 1,
-  "http-https@1440:en:s3:label-crosses-line:articles/7@541,614|path@554,630,0x20": 1,
   "vpn@360:ar:s4:label-crosses-line:بوابة VPN@110,363|line@161,279,0x141": 1
 };
 const FINDING_KINDS = new Set(["label-crosses-line", "label-crosses-label"]);

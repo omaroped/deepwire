@@ -1,0 +1,4 @@
+LABELX chrome-tick law (390 x rb-kinematics s1,2,3 ar) — 3 failure row(s)
+RED robotics/rb-kinematics s1 ar@390 [tick-crosses-label] «درجات الحرية والحركة الأمام…» (103,193) crossed by the chrome tick sw=1.5 near (195,194)
+RED robotics/rb-kinematics s2 ar@390 [tick-crosses-label] «درجات الحرية والحركة الأمام…» (103,193) crossed by the chrome tick sw=1.5 near (195,194)
+RED robotics/rb-kinematics s3 ar@390 [tick-crosses-label] «درجات الحرية والحركة الأمام…» (103,193) crossed by the chrome tick sw=1.5 near (195,194)

@@ -1,0 +1,121 @@
+LABELX chrome-tick law — BORN RED bank (w5b, pre-fix tip, standalone BUILD_ID 00:36, final probe; shard matrix = 7 concepts x 3 widths x ar+en x every step, one shard per (concept,width[,lang,step]) in this sandbox)
+PROVENANCE DISCLOSURE: the rb-actuators 390/360 shards re-banked on the post-fix build (02:37) after the probe's chrome-stage distinction landed — their pages are the MStage phone compositions (no chrome ticks render there), so the verdict (0 rows, vacuous) is fix-invariant; every shard that COULD carry a chrome-tick row (all dw-stage-svg stages) was banked on the pre-fix build.
+shards: 30, banked rows total: 87
+  law-red-rb-actuators-1440.txt: 2
+  law-red-rb-actuators-360.txt: 0
+  law-red-rb-actuators-390.txt: 0
+  law-red-rb-ik-1440.txt: 0
+  law-red-rb-ik-360.txt: 10
+  law-red-rb-ik-390.txt: 10
+  law-red-rb-localization-1440.txt: 1
+  law-red-rb-localization-360.txt: 0
+  law-red-rb-localization-390.txt: 0
+  law-red-rb-pid-1440.txt: 0
+  law-red-rb-pid-360.txt: 0
+  law-red-rb-pid-390.txt: 0
+  law-red-rb-ros-1440.txt: 0
+  law-red-rb-ros-360.txt: 10
+  law-red-rb-ros-390.txt: 10
+  law-red-rb-safety-1440.txt: 0
+  law-red-rb-safety-360.txt: 10
+  law-red-rb-safety-390.txt: 10
+  law-red-rk-1440-s1,2,3-ar.txt: 0
+  law-red-rk-1440-s1,2,3-en.txt: 0
+  law-red-rk-1440-s4,5,6-ar.txt: 0
+  law-red-rk-1440-s4,5,6-en.txt: 0
+  law-red-rk-360-s1,2,3-ar.txt: 3
+  law-red-rk-360-s1,2,3-en.txt: 3
+  law-red-rk-360-s4,5,6-ar.txt: 3
+  law-red-rk-360-s4,5,6-en.txt: 3
+  law-red-rk-390-s1,2,3-ar.txt: 3
+  law-red-rk-390-s1,2,3-en.txt: 3
+  law-red-rk-390-s4,5,6-ar.txt: 3
+  law-red-rk-390-s4,5,6-en.txt: 3
+
+RED robotics/rb-actuators s5 ar@1440 [tick-crosses-label] «لا عائلة تفوز دائمًا — والر…» (572,756) crossed by the chrome tick sw=1.5 near (720,774)
+RED robotics/rb-actuators s5 en@1440 [tick-crosses-label] «no family always wins — a r…» (540,756) crossed by the chrome tick sw=1.5 near (720,774)
+RED robotics/rb-ik s1 ar@360 [tick-crosses-label] «الحركة العكسية» (138,190) crossed by the chrome tick sw=1.5 near (180,191)
+RED robotics/rb-ik s2 ar@360 [tick-crosses-label] «الحركة العكسية» (138,190) crossed by the chrome tick sw=1.5 near (180,191)
+RED robotics/rb-ik s3 ar@360 [tick-crosses-label] «الحركة العكسية» (138,190) crossed by the chrome tick sw=1.5 near (180,191)
+RED robotics/rb-ik s4 ar@360 [tick-crosses-label] «الحركة العكسية» (138,190) crossed by the chrome tick sw=1.5 near (180,191)
+RED robotics/rb-ik s5 ar@360 [tick-crosses-label] «الحركة العكسية» (138,190) crossed by the chrome tick sw=1.5 near (180,191)
+RED robotics/rb-ik s1 en@360 [tick-crosses-label] «Inverse Kinematics» (115,190) crossed by the chrome tick sw=1.5 near (180,191)
+RED robotics/rb-ik s2 en@360 [tick-crosses-label] «Inverse Kinematics» (115,190) crossed by the chrome tick sw=1.5 near (180,191)
+RED robotics/rb-ik s3 en@360 [tick-crosses-label] «Inverse Kinematics» (115,190) crossed by the chrome tick sw=1.5 near (180,191)
+RED robotics/rb-ik s4 en@360 [tick-crosses-label] «Inverse Kinematics» (115,190) crossed by the chrome tick sw=1.5 near (180,191)
+RED robotics/rb-ik s5 en@360 [tick-crosses-label] «Inverse Kinematics» (115,190) crossed by the chrome tick sw=1.5 near (180,191)
+RED robotics/rb-ik s1 ar@390 [tick-crosses-label] «الحركة العكسية» (148,191) crossed by the chrome tick sw=1.5 near (195,192)
+RED robotics/rb-ik s2 ar@390 [tick-crosses-label] «الحركة العكسية» (148,191) crossed by the chrome tick sw=1.5 near (195,192)
+RED robotics/rb-ik s3 ar@390 [tick-crosses-label] «الحركة العكسية» (148,191) crossed by the chrome tick sw=1.5 near (195,192)
+RED robotics/rb-ik s4 ar@390 [tick-crosses-label] «الحركة العكسية» (148,191) crossed by the chrome tick sw=1.5 near (195,192)
+RED robotics/rb-ik s5 ar@390 [tick-crosses-label] «الحركة العكسية» (148,191) crossed by the chrome tick sw=1.5 near (195,192)
+RED robotics/rb-ik s1 en@390 [tick-crosses-label] «Inverse Kinematics» (124,191) crossed by the chrome tick sw=1.5 near (195,192)
+RED robotics/rb-ik s2 en@390 [tick-crosses-label] «Inverse Kinematics» (124,191) crossed by the chrome tick sw=1.5 near (195,192)
+RED robotics/rb-ik s3 en@390 [tick-crosses-label] «Inverse Kinematics» (124,191) crossed by the chrome tick sw=1.5 near (195,192)
+RED robotics/rb-ik s4 en@390 [tick-crosses-label] «Inverse Kinematics» (124,191) crossed by the chrome tick sw=1.5 near (195,192)
+RED robotics/rb-ik s5 en@390 [tick-crosses-label] «Inverse Kinematics» (124,191) crossed by the chrome tick sw=1.5 near (195,192)
+RED robotics/rb-localization s5 ar@1440 [tick-crosses-label] «في الواقع: عقدة AMCL في حزم…» (719,756) crossed by the chrome tick sw=1.5 near (720,774)
+RED robotics/rb-ros s1 ar@360 [tick-crosses-label] «نظام ROS 2 والمحاكاة» (115,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-ros s2 ar@360 [tick-crosses-label] «نظام ROS 2 والمحاكاة» (115,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-ros s3 ar@360 [tick-crosses-label] «نظام ROS 2 والمحاكاة» (115,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-ros s4 ar@360 [tick-crosses-label] «نظام ROS 2 والمحاكاة» (115,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-ros s5 ar@360 [tick-crosses-label] «نظام ROS 2 والمحاكاة» (115,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-ros s1 en@360 [tick-crosses-label] «ROS 2 & Simulation» (115,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-ros s2 en@360 [tick-crosses-label] «ROS 2 & Simulation» (115,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-ros s3 en@360 [tick-crosses-label] «ROS 2 & Simulation» (115,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-ros s4 en@360 [tick-crosses-label] «ROS 2 & Simulation» (115,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-ros s5 en@360 [tick-crosses-label] «ROS 2 & Simulation» (115,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-ros s1 ar@390 [tick-crosses-label] «نظام ROS 2 والمحاكاة» (124,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-ros s2 ar@390 [tick-crosses-label] «نظام ROS 2 والمحاكاة» (124,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-ros s3 ar@390 [tick-crosses-label] «نظام ROS 2 والمحاكاة» (124,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-ros s4 ar@390 [tick-crosses-label] «نظام ROS 2 والمحاكاة» (124,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-ros s5 ar@390 [tick-crosses-label] «نظام ROS 2 والمحاكاة» (124,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-ros s1 en@390 [tick-crosses-label] «ROS 2 & Simulation» (123,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-ros s2 en@390 [tick-crosses-label] «ROS 2 & Simulation» (123,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-ros s3 en@390 [tick-crosses-label] «ROS 2 & Simulation» (123,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-ros s4 en@390 [tick-crosses-label] «ROS 2 & Simulation» (123,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-ros s5 en@390 [tick-crosses-label] «ROS 2 & Simulation» (123,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-safety s1 ar@360 [tick-crosses-label] «السلامة والتطبيقات والأخلاق» (100,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-safety s2 ar@360 [tick-crosses-label] «السلامة والتطبيقات والأخلاق» (100,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-safety s3 ar@360 [tick-crosses-label] «السلامة والتطبيقات والأخلاق» (100,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-safety s4 ar@360 [tick-crosses-label] «السلامة والتطبيقات والأخلاق» (100,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-safety s5 ar@360 [tick-crosses-label] «السلامة والتطبيقات والأخلاق» (100,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-safety s1 en@360 [tick-crosses-label] «Safety, Applications & Ethi…» (83,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-safety s2 en@360 [tick-crosses-label] «Safety, Applications & Ethi…» (83,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-safety s3 en@360 [tick-crosses-label] «Safety, Applications & Ethi…» (83,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-safety s4 en@360 [tick-crosses-label] «Safety, Applications & Ethi…» (83,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-safety s5 en@360 [tick-crosses-label] «Safety, Applications & Ethi…» (83,197) crossed by the chrome tick sw=1.5 near (180,198)
+RED robotics/rb-safety s1 ar@390 [tick-crosses-label] «السلامة والتطبيقات والأخلاق» (107,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-safety s2 ar@390 [tick-crosses-label] «السلامة والتطبيقات والأخلاق» (107,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-safety s3 ar@390 [tick-crosses-label] «السلامة والتطبيقات والأخلاق» (107,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-safety s4 ar@390 [tick-crosses-label] «السلامة والتطبيقات والأخلاق» (107,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-safety s5 ar@390 [tick-crosses-label] «السلامة والتطبيقات والأخلاق» (107,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-safety s1 en@390 [tick-crosses-label] «Safety, Applications & Ethi…» (89,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-safety s2 en@390 [tick-crosses-label] «Safety, Applications & Ethi…» (89,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-safety s3 en@390 [tick-crosses-label] «Safety, Applications & Ethi…» (89,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-safety s4 en@390 [tick-crosses-label] «Safety, Applications & Ethi…» (89,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-safety s5 en@390 [tick-crosses-label] «Safety, Applications & Ethi…» (89,198) crossed by the chrome tick sw=1.5 near (195,200)
+RED robotics/rb-kinematics s1 ar@360 [tick-crosses-label] «درجات الحرية والحركة الأمام…» (96,192) crossed by the chrome tick sw=1.5 near (180,194)
+RED robotics/rb-kinematics s2 ar@360 [tick-crosses-label] «درجات الحرية والحركة الأمام…» (96,192) crossed by the chrome tick sw=1.5 near (180,194)
+RED robotics/rb-kinematics s3 ar@360 [tick-crosses-label] «درجات الحرية والحركة الأمام…» (96,192) crossed by the chrome tick sw=1.5 near (180,194)
+RED robotics/rb-kinematics s1 en@360 [tick-crosses-label] «DOF & Forward Kinematics» (90,192) crossed by the chrome tick sw=1.5 near (180,194)
+RED robotics/rb-kinematics s2 en@360 [tick-crosses-label] «DOF & Forward Kinematics» (90,192) crossed by the chrome tick sw=1.5 near (180,194)
+RED robotics/rb-kinematics s3 en@360 [tick-crosses-label] «DOF & Forward Kinematics» (90,192) crossed by the chrome tick sw=1.5 near (180,194)
+RED robotics/rb-kinematics s4 ar@360 [tick-crosses-label] «درجات الحرية والحركة الأمام…» (96,192) crossed by the chrome tick sw=1.5 near (180,194)
+RED robotics/rb-kinematics s5 ar@360 [tick-crosses-label] «درجات الحرية والحركة الأمام…» (96,192) crossed by the chrome tick sw=1.5 near (180,194)
+RED robotics/rb-kinematics s6 ar@360 [tick-crosses-label] «درجات الحرية والحركة الأمام…» (96,192) crossed by the chrome tick sw=1.5 near (180,194)
+RED robotics/rb-kinematics s4 en@360 [tick-crosses-label] «DOF & Forward Kinematics» (90,192) crossed by the chrome tick sw=1.5 near (180,194)
+RED robotics/rb-kinematics s5 en@360 [tick-crosses-label] «DOF & Forward Kinematics» (90,192) crossed by the chrome tick sw=1.5 near (180,194)
+RED robotics/rb-kinematics s6 en@360 [tick-crosses-label] «DOF & Forward Kinematics» (90,192) crossed by the chrome tick sw=1.5 near (180,194)
+RED robotics/rb-kinematics s1 ar@390 [tick-crosses-label] «درجات الحرية والحركة الأمام…» (103,193) crossed by the chrome tick sw=1.5 near (195,194)
+RED robotics/rb-kinematics s2 ar@390 [tick-crosses-label] «درجات الحرية والحركة الأمام…» (103,193) crossed by the chrome tick sw=1.5 near (195,194)
+RED robotics/rb-kinematics s3 ar@390 [tick-crosses-label] «درجات الحرية والحركة الأمام…» (103,193) crossed by the chrome tick sw=1.5 near (195,194)
+RED robotics/rb-kinematics s1 en@390 [tick-crosses-label] «DOF & Forward Kinematics» (96,193) crossed by the chrome tick sw=1.5 near (195,194)
+RED robotics/rb-kinematics s2 en@390 [tick-crosses-label] «DOF & Forward Kinematics» (96,193) crossed by the chrome tick sw=1.5 near (195,194)
+RED robotics/rb-kinematics s3 en@390 [tick-crosses-label] «DOF & Forward Kinematics» (96,193) crossed by the chrome tick sw=1.5 near (195,194)
+RED robotics/rb-kinematics s4 ar@390 [tick-crosses-label] «درجات الحرية والحركة الأمام…» (103,193) crossed by the chrome tick sw=1.5 near (195,194)
+RED robotics/rb-kinematics s5 ar@390 [tick-crosses-label] «درجات الحرية والحركة الأمام…» (103,193) crossed by the chrome tick sw=1.5 near (195,194)
+RED robotics/rb-kinematics s6 ar@390 [tick-crosses-label] «درجات الحرية والحركة الأمام…» (103,193) crossed by the chrome tick sw=1.5 near (195,194)
+RED robotics/rb-kinematics s4 en@390 [tick-crosses-label] «DOF & Forward Kinematics» (96,193) crossed by the chrome tick sw=1.5 near (195,194)
+RED robotics/rb-kinematics s5 en@390 [tick-crosses-label] «DOF & Forward Kinematics» (96,193) crossed by the chrome tick sw=1.5 near (195,194)
+RED robotics/rb-kinematics s6 en@390 [tick-crosses-label] «DOF & Forward Kinematics» (96,193) crossed by the chrome tick sw=1.5 near (195,194)

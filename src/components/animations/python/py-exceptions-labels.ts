@@ -70,7 +70,14 @@ export const PY_EXCEPTIONS_SCENE_LABELS: Record<"ar" | "en", PyExceptionsLabels>
     title: "Exceptions in Python",
     s1Hint: "the error halts everything: int(\"\") raises ValueError and the whole program stops",
     s2Hint: "the try / except net: the dangerous line is sheltered, the error lands in the net, the program continues",
-    s3Hint: "catch the specific type: every error carries its name — ValueError, KeyError",
+    /* the 0257 reopen: the EN hints must render FULLY in the two hint
+       lines (the AR always did). s1 fits at the 44 wrap as-is; s3's
+       rendering tightened — the old line 2 («its name — ValueError,
+       KeyError and friends», 43 wide glyphs) crossed the right corner
+       bracket at 360 (dx −2.3 px, the title-card-air law); the same
+       claims (every error carries its name · ValueError · KeyError ·
+       and friends) in a bracket-safe two-line rendering: */
+    s3Hint: "catch the specific type: every error carries its own name (ValueError, KeyError…)",
     s4Hint: "else and finally: the success path and the always-exit path",
     s5Hint: "raise broadcasts your error: the condition caught the impossible and fires the exception on purpose",
     haltEverything: "everything halted",

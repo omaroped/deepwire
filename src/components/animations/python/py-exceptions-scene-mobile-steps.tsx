@@ -48,27 +48,32 @@ import type { PyExceptionsLabels } from "./py-exceptions-labels";
 import { PyCodePanel } from "./py-code-panel";
 import { CodeTspan } from "../scene-text";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
-import { wrapHintLines as wrapLines } from "./py-hint-wrap";
 
 const INK2 = "var(--ink-2)", INK3 = "var(--ink-3)", INKAN = "var(--ink-3)";
 const STAGE = "var(--stage-ink)";
 
-/* greedy wrap at 36 chars — <= 2 lines above the geometry band; the
-   narrower wrap keeps the AR line-1 clear of the stage's top corner
-   brackets (the title-card-air obstacle the 40-char wrap crossed) */
-/* the WIDTH-AWARE balanced 2-line wrap (see py-operators-scene-mobile-steps
-   for the full note): the greedy char-count wrap dropped the EN hints'
-   third line — content loss; the balanced width-aware split keeps EVERY
-   word on stage, AR widths included */
-const estW = (s: string): number => {
-  let w = 0;
-  for (const c of s) w += /[\u0600-\u06FF\u0750-\u077F]/.test(c) ? 8.6 : 6.4;
-  return w;
+/* per-script wrap budget — the Arabic rendering is denser per char and
+   keeps the accepted 36 (the w8b bracket lesson); the Latin rendering
+   needs 44 so the EN hint's FULL sentence fits its two lines (the
+   Director's 02:57 reopen — the EN caption was cut at "…and the whole").
+   <= 2 lines above the geometry band; the narrower AR wrap keeps the AR
+   line-1 clear of the stage's top corner brackets */
+const wrapLines = (s: string): string[] => {
+  const budget = /[\u0600-\u06FF]/.test(s) ? 36 : 44;
+  if (s.length <= budget) return [s];
+  const out: string[] = [];
+  let cur = "";
+  for (const w of s.split(" ")) {
+    const cand = cur ? `${cur} ${w}` : w;
+    if (cand.length > budget && cur) { out.push(cur); cur = w; } else { cur = cand; }
+  }
+  if (cur) out.push(cur);
+  return out;
 };
 
 function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? [17, 37] : [26];
+  const ys = lines.length >= 2 ? [18, 36] : [26];
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
 }
 
@@ -89,25 +94,25 @@ export function PyExceptionsHaltFit({ labels: L }: { labels: PyExceptionsLabels 
         <Hint text={L.s1Hint} />
         {/* the program timeline — alive then dead (compressed card) */}
         <Fade delay={0.25} y={10}>
-          <rect x={16} y={48} width={358} height={56} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-          <motion.line x1={64} y1={68} x2={326} y2={68} stroke={GREEN} strokeWidth={3} strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: (186 - 64) / (326 - 64) }} transition={{ delay: 0.6, duration: 1.2, ease: "linear" }} />
-          <line x1={186} y1={68} x2={326} y2={68} stroke={INK3} strokeWidth={2} strokeDasharray="3 7" opacity={0.5} />
+          <rect x={16} y={46} width={358} height={50} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+          <motion.line x1={64} y1={62} x2={326} y2={62} stroke={GREEN} strokeWidth={3} strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: (186 - 64) / (326 - 64) }} transition={{ delay: 0.6, duration: 1.2, ease: "linear" }} />
+          <line x1={186} y1={62} x2={326} y2={62} stroke={INK3} strokeWidth={2} strokeDasharray="3 7" opacity={0.5} />
           {STOPS.map((s, i) => (
             <motion.g key={s.t} initial={{ opacity: 0 }} animate={{ opacity: s.ok === null ? 0.4 : 1 }} transition={{ delay: 0.7 + i * 0.3, duration: 0.3 }}>
-              <circle cx={s.x} cy={68} r={5} fill={s.ok === true ? GREEN : s.ok === false ? DANGER : INK3} />
-              <Lbl x={s.x} y={96} size={16} fill={s.ok === false ? DANGER : INK3}>{s.t}</Lbl>
+              <circle cx={s.x} cy={62} r={5} fill={s.ok === true ? GREEN : s.ok === false ? DANGER : INK3} />
+              <Lbl x={s.x} y={84} size={16} fill={s.ok === false ? DANGER : INK3}>{s.t}</Lbl>
             </motion.g>
           ))}
         </Fade>
         {/* the boom marker */}
-        <Pop x={186} y={68} delay={1.8}>
-          <circle cx={186} cy={68} r={15} fill={DANGER} opacity={0.18} />
-          <Cross x={186} y={68} size={18} />
+        <Pop x={186} y={62} delay={1.8}>
+          <circle cx={186} cy={62} r={15} fill={DANGER} opacity={0.18} />
+          <Cross x={186} y={62} size={18} />
         </Pop>
         {/* D15-line: the line that halts everything, bar on it;
             the traceback header rides as the panel's right tag */}
         <Fade delay={0.5} y={-4}>
-          <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0} lines={[
+          <PyCodePanel x={16} y={101} w={358} lineNumbers={false} size={16} active={0} lines={[
             <text key="halt-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
               <tspan fill={VIOLET}>n</tspan>
               <tspan fill={INK2}> = </tspan>
@@ -117,19 +122,21 @@ export function PyExceptionsHaltFit({ labels: L }: { labels: PyExceptionsLabels 
             </text>,
           ]} />
         </Fade>
-        <Lbl x={366} y={132} size={16} weight={700} anchor="end" fill={DANGER}>{L.traceback}</Lbl>
+        <Lbl x={366} y={150} size={16} weight={700} anchor="end" fill={DANGER}>{L.traceback}</Lbl>
         {/* the stage dims — everything halts */}
         <motion.rect x={14} y={46} width={362} height={136} fill="var(--stage-bg)" initial={{ opacity: 0 }} animate={{ opacity: 0.45 }} transition={{ delay: 2.75, duration: 0.4 }} />
         {/* the falling error ball — no net below */}
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 1, 0], x: [186, 180, 180, 180], y: [68, 110, 130, 146] }}
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 1, 0], x: [186, 184, 184, 184], y: [62, 104, 124, 150] }}
           transition={{ delay: 1.9, duration: 0.9, times: [0, 0.35, 0.7, 1], ease: "easeIn", opacity: { delay: 1.9, duration: 0.9, times: [0, 0.08, 0.9, 0.98, 1] } }}>
           <ErrorDot />
         </motion.g>
-        {/* impact + the two verdicts flanking it */}
-        <Ripple x={180} y={146} delay={2.8} />
-        <Fade delay={2.95}><Chip x={86} y={146} label={L.haltEverything} color={DANGER} fontSize={16} h={26} /></Fade>
-        <Fade delay={2.95}><Lbl x={266} y={146} size={16} weight={700} fill={DANGER}>{L.noNet}</Lbl></Fade>
-        <Fade delay={2.9}><Cross x={356} y={146} size={16} color={DANGER} /></Fade>
+        {/* impact + the two verdicts flanking it; the cross rides the
+            impact point (the error lands on the mark) so the traceback
+            tag can own the row's right end clear of the band */}
+        <Ripple x={184} y={150} delay={2.8} />
+        <Fade delay={2.95}><Chip x={84} y={150} label={L.haltEverything} color={DANGER} fontSize={16} h={26} /></Fade>
+        <Fade delay={2.95}><Lbl x={252} y={150} size={16} weight={700} fill={DANGER}>{L.noNet}</Lbl></Fade>
+        <Fade delay={2.9}><Cross x={184} y={150} size={16} color={DANGER} /></Fade>
         {/* the traceback's machine line types itself out (the bottom row) */}
         <Fade delay={2.9} y={8}>
           <TypeLine id="mtb-2" x={40} y={172} text="ValueError: invalid literal for int()" w={312} delay={3.5} size={16} />

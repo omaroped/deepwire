@@ -107,7 +107,7 @@ const CHIP_CARRIER_NO_TABLE = new Set(["py-variables"]);
 /* AUTO-DERIVED from the 16 accepted concepts' AR narrations (2026-10-30,
    dev tip 7813d94) — the frozen §8 vocabulary.
    May only GROW; each added token needs a reviewable diff. */
-const ALLOW_FLOOR = 691; // 194 frozen + 333 D17 + 43 py-dicts/py-functions + 89 py-types..py-lists + 20 w3 http-https + 12 w7c D17-rbpy (the rb-planning/py-operators isolate spans ar-latin-census already freezes); may only grow
+const ALLOW_FLOOR = 696; // 194 frozen + 333 D17 + 43 py-dicts/py-functions + 89 py-types..py-lists + 20 w3 http-https + 12 w7c D17-rbpy (the rb-planning/py-operators isolate spans ar-latin-census already freezes) + 5 w2c5 D17-net-remain (the networking ←-span tokens ar-latin-census already freezes); may only grow
 const ALLOW = new Set(["a", "A", "AMCL", "AMR", "AprilTag", "Arduino", "ArduPilot", "ArUco", "b", "B", "ball", "base", "BehaviorTree.CPP", "BNO055", "Boost.MSM", "Bosch", "Boston", "BYJ-48", "came_from", "camera", "CAN-bus", "Canny", "Cartographer", "Cascaded", "cmd_vel", "CNC", "Cobot", "cos", "cos(q1+q2", "cos(q1+q2+q3", "costmap", "d", "D", "data2", "DC", "Deadlock", "DeepWire", "delay", "Dijkstra", "Domain", "driver", "Drivers", "DSP", "Dynamics", "Dynamixel", "e", "Encoder", "f", "fiducial", "Figure", "FreeRTOS", "FSM", "g", "Gazebo", "General", "GenICam", "geometry_msgs/TransformStamped", "geometry_msgs/Twist", "GigE", "GMapping", "Google", "Guard", "Gx", "Gy", "Gym", "h", "H-Bridge", "HFSM", "Hz", "I", "IEEE", "image", "image_raw", "IMU", "Integrator", "Interrupt", "Interrupts", "iRobot", "Isaac", "ISO", "k", "Kd", "KDL", "kHz", "Ki", "Kp", "l1", "l1+l2", "l2", "L298N", "l3", "Laser", "Latency", "LiDAR", "list.copy", "lookupTransform", "Motor", "Motors", "MoveIt", "MPU-6050", "N20", "name", "nav2", "Nav2", "nav2_msgs", "NEMA", "NVIDIA", "odom", "Odometry", "OpenCV", "OpenVLA", "ORB", "P", "P-only", "PEP", "PID", "pid_controller", "planner", "Potentiometer", "PPO", "PWM", "PX4", "Python", "q1", "r", "R(q1", "R(q2", "R(q3", "Randomization", "rclcpp", "rclpy", "RL", "RLlib", "Robots", "Roomba", "ROS", "ros2", "ros2_control", "RT-2", "RT-DETR", "run", "S", "SAC", "Safety", "Scanners", "sensor_msgs/Imu", "sensor_msgs/LaserScan", "SG90", "SICK", "SIFT", "Sim", "Sim-to-Real", "Skipped", "SLAM", "SMACH", "snake_case", "Sobel", "SSM", "Stable-Baselines3", "Stepper", "Steps", "STM32", "t", "T", "T_base_camera", "T_camera_ball", "T_world_ball", "T_world_base", "tf", "TF", "tf2", "Timer", "TMC2209", "Transformers", "TS", "TurtleBot", "TurtleBot3", "u", "Unimate", "Universal", "UR5", "user_name", "V", "Velodyne", "Vision", "Visual", "VLA", "Webots", "Windup", "world", "x", "y", "YOLOv8", "Ziegler-Nichols"]);
 
 /* D17 extension (2026-10-30): the tokens of the networking (13) and python
@@ -633,6 +633,20 @@ for (const t of [
   "f = 20",
   "h = 0.",
   "False ← 0 · \"\" · [] · True ← \"hi\" · 1",
+  /* w2c5 D17-net-remain (Director IM 01:00; w7c's census 0dfb6023 routed the
+     4 networking rows dns s4 / firewall s4 / router-switch s4 / vpn s1): the
+     FIVE ←-span tokens the census law ALREADY freezes verbatim in
+     tests/ci/ar-latin-census.test.mjs's ALLOW (696-floor lineage, D17-era
+     scene census) — teaching-text ALLOW was stale against it, w7c's
+     Amendment-2 class. Zero copy/scene/mirror edits: the tokens are the
+     accepted on-stage literals (an A-record answer, a conntrack row, the
+     router-switch routing table split by the | divider, a proxy-log flow
+     line) — code output, not prose to gloss. May only GROW. */
+  "93.184.216.34 ← example.com",
+  "93.184.216.34 ← :443 · conn 1",
+  "LAN ← 192.168.1.0/24",
+  "WAN ← 0.0.0.0/0",
+  "GET /report · 10.0.1.20 ← 10.0.5.7",
 ]) ALLOW.add(t);
 
 /* ============================================================

@@ -1,4 +1,4 @@
-# py-exceptions-phone-fit green — 2026-11-06T10:03:21.822Z
+# py-exceptions-phone-fit green — 2026-11-06T12:48:12.158Z
 contract: the py-exceptions stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × s1..s5 (the FL65 d18-fit tall-svg class, w0b census 7e7136a9)
 slices: PF_VW=* PF_LOC=* PF_STEPS=*
 ROW COUNT: 20 rows, 0 red

@@ -1,0 +1,11 @@
+✗ s2-ar-390: highlight sits on line 0 ("try:  n = int("")") while n = "0" (expected line 1: except line)
+✗ s2-ar-360: highlight sits on line 0 ("try:  n = int("")") while n = "0" (expected line 1: except line)
+✗ s2-en-390: highlight sits on line 0 ("try:  n = int("")") while n = "0" (expected line 1: except line)
+✗ s2-en-360: highlight sits on line 0 ("try:  n = int("")") while n = "0" (expected line 1: except line)
+
+============================================================
+FAIL: py-exceptions-s2-active-line (4/4 failures):
+  - s2-ar-390: active line 0 ("try:  n = int("")") with n="0"
+  - s2-ar-360: active line 0 ("try:  n = int("")") with n="0"
+  - s2-en-390: active line 0 ("try:  n = int("")") with n="0"
+  - s2-en-360: active line 0 ("try:  n = int("")") with n="0"

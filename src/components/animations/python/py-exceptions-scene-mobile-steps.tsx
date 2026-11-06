@@ -254,7 +254,7 @@ export function PyExceptionsNetFit({ labels: L, stepT }: { labels: PyExceptionsL
         {/* D15-line: the shared panel — the bar rides the except row once
             the catch lands (stepT), exactly like the desktop net step */}
         <PyCodePanel x={16} y={48} w={358} lineNumbers={false} size={16}
-          active={win(u, 0.62, 0.1) > 0 ? 1 : 0} lines={[
+          active={1} lines={[
           <text key="try-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
             <tspan fill={AMBER}>try</tspan><tspan fill={INK2}>:</tspan><tspan fill={CYAN}>  n = int(</tspan><tspan fill={GREEN}>""</tspan><tspan fill={CYAN}>)</tspan>
           </text>,

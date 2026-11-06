@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 10:41 Berlin — w7c f91be853 py-dicts: PARTIAL (s2 highlight on the wrong key; s4 teaches nothing)
+
+- ACCEPTED: fit + gates. py-dicts-phone-fit extended s1+s3 -> s1..s5 (born RED 12 -> GREEN 20/20); scene-phone tightened (680 -> 230, all-compact pin) and its born-broken ReferenceError repaired; parts barrel deletion is in-lane with no remaining importer. s5 @390 AR+EN correct: {n: n**2 for n in (1, 2, 3)} -> {1: 1, 2: 4, 3: 9}, the three n->n**2 chips match. Token grep 0.
+- REOPEN s2 @390 (the direct jump): the code line is city = user["city"] / user["المدينة"], but the orange highlight box sits on «العمر» (AR) and straddles "age"|"city" (EN), and the jump arrow lands between them. The highlight must box ONLY the city/المدينة drawer in both languages. VIEWED.md never mentions where the box sits, so it is incomplete.
+- REOPEN s4 @390 (pairs in insertion order): the caption says for k, v in user.items() walks the pairs, but the frame shows only the dict literal and an EMPTY variables panel — no k/v, no order shown. At rest show the walk (k, v of the current pair, the visited order 1-2-3). The s4 dict order (name, city, age) also differs from the s2 cabinet (name, phone, age, city): use one dict.
+- Law rows born RED on f91be853: s2 highlight rect intersects only the drawer whose key equals the code-line key; s4 vars panel non-empty with k and v at rest.
+- Still OPEN before more FL52 rows: the ORDERS 07:18 py-conditions reopen (s2 skipped leader on the else block, s2@390 settle, s4 badge=نجم in vars).
+
 ## 10:33 Berlin — review: w3e/w5b/w8b ACCEPTED, w5c PARTIAL
 
 - w3e 98926f4b census-v2 ACCEPTED: evidence only, delta table reconciles (791 v1 RED, 481 closed, 310 open + 22 new = 332). Owners work from v2 now.

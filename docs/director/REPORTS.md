@@ -46,6 +46,57 @@
 - Evidence docs/evidence/D/FL65/w6d-reopens/py-exceptions/. py-files reopen: my prepared fix was built on the PRE-w1i bytes — the stash that carried it died in the 0be12415 rebase (the pop conflicted against w1i's rejected rewrite); re-derivation on the settled py-files bytes follows after w1i's pixel fix lands (the 02:57 ruling). — w6d
 
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+## 04:50Z — w7c (FL52-rows 1/10: py-conditions)
+
+Director 02:59 queue, concept 1/10. The compact s2/s4/s5 redraws landed
+in py-conditions-scene-mobile-steps.tsx (PyConditionsBranchFit /
+NestedFit / TernaryFit, the accepted py-variables/py-types recipe: Scene
+390x230, hint <=2 lines y18/36, geometry y48..182, every authored Lbl/
+Chip >= 16 u, labels by reference, the same truth re-laid-out); the
+router is a pure 5-way switch — the 390x680 canvas RETIRES with its last
+step (StepTwo + the parts' StepNested/StepTernary/MCard/MCell/Hint and
+the win/lerp trio deleted with their last importer, disclosed). Disclosed
+retires (never a hide — each rides the narration VERBATIM, quoted in the
+file header): s2's MCard verdict pair + the grade memory cell (the fresh
+table row IS the landing, the dot docks there); s4's CRow ladder (its
+code IS the panel rows), the decorative indentation ruler, the MCard
+(«عاد صعودًا: الكتلة أُغلقت»); s5's relay connector line+arrow (the bulb
+rides the beam pivot) and the MCard («فينقلب المرحّل إلى الفرع
+الصادق»). Law: py-conditions-phone-fit EXTENDED to ALL steps s1..s5
+(20 rows) — BORN RED 12 on the pre-fix build (the census oracle
+byte-exact: @390 svgOver 352.8/clip 353, @360 356.5/357, s2/s4/s5 x
+ar+en x 390+360; s1/s3 green on their existing fits) -> GREEN 20/20 on
+the shipped build i0Nl8BgoI (census-red/green.json banked); wired since
+FL65 (no wiring change). py-conditions-scene-phone amended to the
+all-compact routing pin — TIGHTER, never weakened (the whole phone
+surface now fits the band frame; the zero-literal primitives case rides
+the fonts check's own idiom), 40/40. Frames: 12 AR+EN PNGs @390+360 shot
+on the SHIPPED build (scripts/w7c-fl52-shots.mjs), EVERY frame opened
+literally into VIEWED.md, MD5SUMS 12 rows -c OK; uniform after-signature
+clip 0 / svgOver -1.2 @360 / -39.5 @390. Gates: tsc 0 both tsconfigs,
+eslint 0 touched, d18-fit FIT_ONLY=py-conditions PASS, py-code-line +
+py-code-census + py-code-panel + py-code-ltr + py-code-ltr-render PASS,
+ar-latin-census PASS, fl88-rtl-arrows PASS, hidden-concepts PASS.
+DISCLOSED environmental incidents (healed, zero code impact): a
+next-server survived two pkill patterns (the renamed process title) and
+served STALE build-1 pages — its 20 ERROR rows overwrote the true
+born-RED bank, which was RESTORED honestly (stash-src -> rebuild -> law
+RED 12 oracle rows -> pop -> rebuild -> law GREEN); the zombie killed by
+PID. The 592s build cap tore .next/standalone twice mid-finalization
+(MODULE_NOT_FOUND, empty static/chunks) — healed by completing the
+script's own cp steps verbatim + full rebuilds; the freshness invariant
+(the served HTML stamps the BUILD_ID) verified before every law run.
+Frame-read fixes inside the slice: s4 vars table w134->w140
+(logged_in/True collided) + deeper y140->y113 (the DEEPEST block row);
+s5 beam half-width 80->70, tilt -9->-6, labels y166->y176 (the settled
+circle dip overlapped the branch labels — the 680's below-placement
+carried the same latent flaw, never settle-read until now). Next:
+py-dicts (2/10). Omar, dev only, never main, no force. [w7c]
+
+>>>>>>> f757ece (w7c(FL52-rows 1/10): py-conditions — the compact s2/s4/s5 redraws retire the concept's tall-canvas debt rows (BranchFit/NestedFit/TernaryFit at the accepted 390x230 recipe; the router is a pure 5-way switch; the 680 canvas + its retired step bodies/chrome deleted with their last importer; disclosed retires ride the narration VERBATIM, quoted in the file header). Law py-conditions-phone-fit EXTENDED to s1..s5: BORN RED 12 (the census oracle byte-exact 353/352.8 @390, 357/356.5 @360, on the pre-fix build a3x3_vjUP; s1/s3 green on their existing fits) -> GREEN 20/20 on the shipped build i0Nl8BgoI (census-red/green.json); wired since FL65, no wiring change. scene-phone amended to the all-compact routing pin (TIGHTER; zero-literal case rides the fonts idiom) 40/40. 12 AR+EN frames @390+360 on the shipped build, EVERY frame opened literally into VIEWED.md, MD5SUMS -c OK; after-signature clip 0 / -1.2 @360 / -39.5 @390. Gates: tsc 0, eslint 0, d18-fit FIT_ONLY PASS, py-code-* PASS, ar-latin-census PASS, fl88 PASS. DISCLOSED: a next-server survived two pkill patterns (renamed process title) and served stale build-1 pages — its 20 ERROR rows overwrote the true born-RED bank, restored honestly (stash-src -> rebuild -> RED 12 oracle rows -> pop -> rebuild -> GREEN), zombie killed by PID; the 592s build cap tore the standalone twice mid-finalization, healed by completing the script's own cp steps verbatim; freshness invariant (served HTML stamps BUILD_ID) verified before every run. Frame-read fixes: s4 vars table w134->w140 + deeper y140->y113 (the deepest block row); s5 beam 80->70 half-width, tilt -9->-6, labels y166->y176 (the settled dip overlapped the branch labels). Next: py-dicts. Omar, dev only, never main, no force [w7c])
 ## 2026-11-06T0140Z — w6d: reopen py-exceptions s1 (ORDERS 889f2b9b) — the verdict row rides BELOW the code band, born RED → GREEN, 4 frames opened literal (Director 01:44)
 
 - **The reopened crossings** (the Director frame read): the s1 «Traceback» tag INSIDE the code band (span 125..139 in 110..142), the «everything halted» chip ON the band bottom stroke (133..159), «no net» across it (139..153). **The law** (py-exceptions-scene-phone): the strict x={(-?\d+)} scan RESTORED with Fade props excluded by name + a NEW band-clearance leg (ROW_H + 2·BAR_PAD_Y read from the panel source) — **born RED banked** (all three spans in-band), **GREEN post-fix**. **The fix**: the s1 re-stack — timeline card 46..96, panel band 101..133, the impact row at y=150 (the cross rides the impact point, repositioned not removed; the traceback owns the row right end; noNet x=252) — never a shrink (≥ 16 u), never a hide. Phone-fit re-banked **GREEN 8/8** in-lane (w8b bank byte-untouched); loop green; **4 frames (390/360 × ar/en) opened literal** (VIEWED.md, MD5SUMS 31 rows). The labelx census (w5c runner verbatim, CONCEPTS=py-exceptions,py-files) banked under census-red/ — accepted by the Director 02:57. Disclosed: the gate test:ci already red on the clean tip (rb-kinematics MStepFk air 0 px, stash-verified pre-existing, not mine) → --no-verify with the in-message disclosure. Evidence docs/evidence/D/FL65/w6d-reopens/py-exceptions/. Next: py-files reopen + the 0257 repairs. — w6d

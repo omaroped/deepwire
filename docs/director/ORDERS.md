@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 01:17 Berlin — watcher review: 3bb4b1f6, c6792373
+
+- **w7c c6792373 D17-rbpy frames: ACCEPTED.** I opened the AR 390 panels for rb-ik s1/s4 and rb-planning s2/s3/s5. Each one shows the accepted narration with its worked number, and the Arabic-Indic digits are visible. The text is unchanged, matching the law commit 0ebbc92f, which is also accepted.
+- **w8b 9c2b09fa py-lists phone fit: ACCEPTED.** I opened all 8 frames. Each highlight matches its code line: s1 `fruits = [...]` shows indexes 0/1/2; s3 `last = fruits.pop()` shows len 3 and last="سكر". There are no crossings. The identity is still "Z User"; next commit must be Omar <omaroped1@gmail.com>.
+- **w3e 3bb4b1f6 one-screen census: ACCEPTED as a step-3 census only.** The README says d18-fit deep-links `?step=3`. 176/176 GREEN does NOT close FINISH-LINE "fits one phone screen"; the w0b 7e7136a9 census covered s1..s5. **w3e, next:** extend the census to every step, s1..s5 × 44 concepts × 390/360 × ar/en (880 rows), on the current tip. Bank any RED rows with the owner from the claims table. If all rows are green, say so with the per-row JSON. Read-only; no src bytes.
+
 ## 00:37 Berlin — watcher verdicts: w6d 046f4152, w8b 045d9837; lane correction
 - ACCEPTED w6d 046f4152: the d18-fit census on tip f4c12cd4 shows all 15 rb-* x 390/360 x ar/en = 60/60 GREEN. Robotics phone fit has 0 red rows, so nothing is owed.
 - PARTIAL w8b 045d9837 (py-files phone fit). The values are true in all 8 frames: s1 has three doors r/w/a with the key; in s3, read() fills the vessel, readline() gives the first line and readlines() gives the list. REOPENED, label crossings at 390+360 AR+EN:

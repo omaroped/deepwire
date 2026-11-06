@@ -1,0 +1,8 @@
+5cd69643a9fafe825ddf51fe3d899084  py-operators/py-operators-w360-s1-ar-AFTER.png
+29bb8593c5f74f7ff6420def6d2910d7  py-operators/py-operators-w360-s3-ar-AFTER.png
+1b101746428c10660175200910fe35c4  py-operators/py-operators-w360-s1-en-AFTER.png
+2e57a4da16a674bbbca75f6e2a47d600  py-operators/py-operators-w360-s3-en-AFTER.png
+b7faf9be0b549e8b019b47ef045c66a7  py-operators/py-operators-w390-s1-ar-AFTER.png
+b628fade4ad9d913bde5b348a4c8f954  py-operators/py-operators-w390-s3-ar-AFTER.png
+9b49472faa4bb373d5284e3fb5e934c1  py-operators/py-operators-w390-s1-en-AFTER.png
+38c271b9860016c3f30d506baf37a016  py-operators/py-operators-w390-s3-en-AFTER.png

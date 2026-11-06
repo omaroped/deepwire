@@ -23,6 +23,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Check, Cross, Aura } from "../shared";
 import { Stamp, Dot, clamp01, q2, smooth } from "./py-operators-kit";
+import { PyOperatorsArithFit, PyOperatorsPowerFit } from "./py-operators-scene-mobile-steps";
 import type { PyOperatorsLabels } from "./py-operators-labels";
 import { PyCodePanel, PyVarsTable } from "./py-code-panel"; /* D15-line: the running line + bar + the bindings table, same machinery as desktop */
 import { Hint, MCard, wrapLines, asg, StepParens } from "./py-operators-scene-mobile-parts";
@@ -40,12 +41,15 @@ const INK3 = "var(--ink-3)";
 export function PyOperatorsMobileScene({ step, stepT = 0, labels: L }: {
   step: number; stepT: number; labels: PyOperatorsLabels;
 }) {
+  /* FL65-w8b: the census-red steps s1 + s3 ride the compact
+     390x230 bounded-fit redraws (the FL27/w7c pattern) — the
+     680 canvas keeps the uncensus'd s2/s4/s5 until their own order. */
+  if (step === 0) return <PyOperatorsArithFit labels={L} />;
+  if (step === 2) return <PyOperatorsPowerFit labels={L} stepT={stepT} />;
   return (
     <Scene title={L.title} dwg="DWG PY-03 · OPERATORS" accentVar={ACC} w={390} h={680}>
       <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
-      {step === 0 ? <StepArith labels={L} /> : null}
       {step === 1 ? <StepFloor labels={L} /> : null}
-      {step === 2 ? <StepPower labels={L} stepT={stepT} /> : null}
       {step === 3 ? <StepLogic labels={L} /> : null}
       {step === 4 ? <StepParens labels={L} /> : null}
     </Scene>
@@ -56,40 +60,6 @@ const ARITH = [
   { y: 166, op: "+", res: "9", c: GREEN, at: 0.3 }, { y: 210, op: "-", res: "5", c: AMBER, at: 0.55 },
   { y: 254, op: "*", res: "14", c: VIOLET, at: 0.8 }, { y: 298, op: "/", res: "3.5", c: DANGER, at: 1.05 },
 ];
-
-function StepArith({ labels: L }: { labels: PyOperatorsLabels }) {
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s1Hint} />
-      <PyCodePanel x={16} y={110} w={218} lineNumbers={false} size={16} active={0}
-        lines={[asg("r", ["a", "var"], [" / ", "op"], ["b", "var"])]} />
-      <PyVarsTable x={246} y={110} w={128} size={16} titleSize={16} title={L.varsTitle}
-        rows={[{ name: "a", value: "7" }, { name: "b", value: "2" }, { name: "r", value: "3.5", fresh: true }]} />
-      {ARITH.map((t) => (
-        <g key={t.op}>
-          <motion.rect x={16} y={t.y - 21} width={226} height={42} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: t.at, ...EASE }} />
-          <motion.g initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: [-24, -6, 0] }} transition={{ delay: t.at + 0.15, duration: 0.5, times: [0, 0.7, 1], ease: "linear", opacity: { delay: t.at + 0.15, duration: 0.2 } }}>
-            <Lbl x={48} y={t.y + 1} size={17} weight={700} fill={CYAN}>7</Lbl>
-          </motion.g>
-          <motion.g initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: [24, 6, 0] }} transition={{ delay: t.at + 0.15, duration: 0.5, times: [0, 0.7, 1], ease: "linear", opacity: { delay: t.at + 0.15, duration: 0.2 } }}>
-            <Lbl x={128} y={t.y + 1} size={17} weight={700} fill={CYAN}>2</Lbl>
-          </motion.g>
-          <motion.g initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: [0.4, 1.4, 1] }} transition={{ delay: t.at + 0.45, duration: 0.55, times: [0, 0.5, 1], ease: "linear" }} style={{ transformOrigin: `88px ${t.y}px` }}>
-            <Lbl x={88} y={t.y + 1} size={18} weight={800} fill={t.c}>{t.op}</Lbl>
-          </motion.g>
-          <Stamp at={t.at + 0.8} ox={204} oy={t.y} from={0.6}>
-            <Lbl x={160} y={t.y + 1} size={16} fill={INK2}>=</Lbl>
-            <rect x={172} y={t.y - 16} width={64} height={32} rx={9} fill="var(--panel)" stroke={t.c} strokeWidth={1.8} /><Lbl x={204} y={t.y + 1} size={17} weight={800} fill={t.c}>{t.res}</Lbl>
-          </Stamp>
-        </g>
-      ))}
-      <Stamp at={2.05} ox={204} oy={298} from={0.6}><Chip x={204} y={298} label="float" color={DANGER} fontSize={16} h={26} /></Stamp>
-      <MCard>
-        <Lbl x={195} y={478} size={16} weight={700} fill={ACC}>{L.resultSlot}</Lbl>
-      </MCard>
-    </motion.g>
-  );
-}
 
 const DROP_D = 3.6;
 const dropTimes = (s: number): number[] => {
@@ -159,47 +129,6 @@ function climberPose(t: number): [number, number] {
   }
   const y = rungY(lvl) - 10 + (rungY(Math.min(lvl + 1, 6)) - rungY(lvl)) * smooth(u);
   return [q2(74 - 12 * Math.sin(Math.PI * u)), q2(y)];
-}
-
-function StepPower({ labels: L, stepT }: { labels: PyOperatorsLabels; stepT: number }) {
-  const t = clamp01(stepT);
-  const pose = climberPose(t);
-  const gates = [
-    { y: 228, expr: "7 == 7", op: "==", ok: true, res: "True", at: 1.7 }, { y: 280, expr: "7 < 3", op: "<", ok: false, res: "False", at: 2.25 },
-  ];
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s3Hint} />
-      <PyCodePanel x={16} y={110} w={218} lineNumbers={false} size={16} active={t < 0.5 ? 0 : 1}
-        lines={[asg("x", ["2", "lit"], [" ** ", "op"], ["10", "lit"]), asg("ok", ["7", "lit"], [" >= ", "op"], ["7", "lit"])]} />
-      <PyVarsTable x={246} y={110} w={128} size={16} titleSize={16} title={L.varsTitle}
-        rows={t < 0.5 ? [{ name: "x", value: "1024", fresh: true }] : [{ name: "x", value: "1024" }, { name: "ok", value: "True", fresh: true }]} />
-      <motion.path d="M 36 178 L 36 322" fill="none" stroke={VIOLET} strokeWidth={2} strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: clamp01(t * 5) }} transition={{ duration: 0 }} />
-      <motion.path d="M 112 178 L 112 322" fill="none" stroke={VIOLET} strokeWidth={2} strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: clamp01(t * 5) }} transition={{ duration: 0 }} />
-      {RUNGS.map((v, i) => {
-        const y = rungY(i), s = 0.2 + i * 0.075;
-        return (
-          <g key={v}>
-            <motion.path d={`M 36 ${y} L 112 ${y}`} fill="none" stroke={i === 3 ? ACC : VIOLET} strokeWidth={i === 3 ? 3 : 2.4} strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: clamp01((t - s) / 0.1) }} transition={{ duration: 0 }} />
-            <Lbl x={120} y={y + 1} size={16} anchor="start" fill={INK2} opacity={clamp01((t - s) / 0.07)}>{v}</Lbl>
-          </g>
-        );
-      })}
-      <g transform={`translate(${pose[0]} ${pose[1]})`}>
-        <Aura x={0} y={0} r={16} color={ACC} pulse={false} />
-        <circle cx={0} cy={0} r={9} fill={ACC} className="dw-glow-python" />
-      </g>
-      {gates.map((r) => (
-        <g key={r.op}>
-          <Lbl x={252} y={r.y + 1} size={16} weight={700} anchor="end" fill="var(--stage-ink)">{r.expr}</Lbl>
-          <Stamp at={r.at} ox={278} oy={r.y} from={0.6}><Chip x={278} y={r.y} label={r.op} color={VIOLET} fontSize={16} h={26} /></Stamp>
-          <motion.path d={`M 300 ${r.y} L 318 ${r.y}`} fill="none" stroke={INK3} strokeWidth={1.6} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: r.at + 0.35, duration: 0.35, ease: "linear" }} />
-          <Stamp at={r.at + 0.7} ox={336} oy={r.y}><Chip x={336} y={r.y} label={r.res} color={r.ok ? GREEN : DANGER} fontSize={16} h={26} /></Stamp>
-          <Stamp at={r.at + 0.95} ox={372} oy={r.y} from={0.3}>{r.ok ? <Check x={372} y={r.y} size={16} color={GREEN} /> : <Cross x={372} y={r.y} size={16} color={DANGER} />}</Stamp>
-        </g>
-      ))}
-    </motion.g>
-  );
 }
 
 function StepLogic({ labels: L }: { labels: PyOperatorsLabels }) {

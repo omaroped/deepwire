@@ -1,0 +1,187 @@
+"use client";
+
+/* ============================================================
+   Py-operators scene — MOBILE STEPS — FL65-w8b COMPACT REDRAW
+   (Director 19:02; claim docs/team/claims/FL65-py-phone-fit-w8b.md).
+   The D14 390x680 canvas rendered s1+s3 at 592.8/540.5 css tall on
+   the bounded 240/184 u band — clip 353/357, svgOver 352.8/356.5
+   (the d18-fit tall-svg class, 8 census rows RED).
+
+   THE FIX PATTERN IS W7C'S (py-variables FL52 + py-libraries FL27):
+   the census-red steps re-authored at 390x230 (rendered 200.5/182.8 px
+   — the whole svg INSIDE the band, the accepted py-libraries-s1
+   signature): hint <= 2 lines at y 18/36, geometry y 48..182 above
+   the DWG plate (top 186), every Lbl size / Chip fontSize >= 16 u,
+   labels by reference (PyOperatorsLabels; zero inline bilingual), the
+   SAME truth re-laid-out.
+
+   s1 (arith): the running line (bar on it), the a/b/r §8 rows (the
+   phone-local VarsRow idiom in one data-dw-vars group + the float
+   tag on r), and the FOUR operation rows compressed to h24 rects
+   (7 op 2 = result — the operands/op/result stamps keep their beats).
+   Disclosed retire: the MCard's resultSlot caption (EVERY row's
+   result slot IS the caption's subject; the narration card carries
+   the teaching).
+   s3 (power): the two running lines (bar flips at the halfway beat),
+   the x/ok §8 rows, and the power ladder re-laid HORIZONTAL (the 7
+   rung powers 2..1024 as wire chips — the vertical 24 u pitch could
+   not fit 7 labelled rungs beside the program; the same sequence,
+   same ACC highlight on 1024, the climber keeps its HOP_W beats as a
+   hop along the wire), then the two comparison gates side by side
+   (7 == 7 -> True, 7 < 3 -> False — stamps + checks kept).
+   Steps 2/4/5 (the uncensus'd s2/s4/s5) stay on the 680 composition.
+   File budget <= 400 (W6-P6.1).
+   ============================================================ */
+
+import React from "react";
+import { motion } from "framer-motion";
+import { Scene, Lbl, Chip, Check, Cross, Aura } from "../shared";
+import type { PyOperatorsLabels } from "./py-operators-labels";
+import { PyCodePanel } from "./py-code-panel";
+import { Stamp } from "./py-operators-kit";
+import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+
+const ACC = "var(--mod-python)", CYAN = "var(--net-cyan)", GREEN = "var(--net-green)";
+const AMBER = "var(--net-amber)", VIOLET = "var(--net-violet)", DANGER = "var(--danger)";
+const INK2 = "var(--ink-2)", INK3 = "var(--ink-3)";
+const STAGE = "var(--stage-ink)";
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const smooth = (u: number) => u * u * (3 - 2 * u);
+
+/* greedy wrap at 36 chars — <= 2 lines, clear of the corner brackets */
+const wrapLines = (s: string): string[] => {
+  if (s.length <= 36) return [s];
+  const out: string[] = [];
+  let cur = "";
+  for (const w of s.split(" ")) {
+    const cand = cur ? `${cur} ${w}` : w;
+    if (cand.length > 36 && cur) { out.push(cur); cur = w; } else { cur = cand; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+
+function Hint({ text }: { text: string }) {
+  const lines = wrapLines(text).slice(0, 2);
+  const ys = lines.length >= 2 ? [18, 36] : [26];
+  return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
+}
+
+/* ---------- s1 (census rows 1..4): arithmetic, redrawn ---------- */
+
+const ARITH = [
+  { op: "+", res: "9", c: GREEN, at: 0.3 }, { op: "-", res: "5", c: AMBER, at: 0.55 },
+  { op: "*", res: "14", c: VIOLET, at: 0.8 }, { op: "/", res: "3.5", c: DANGER, at: 1.05 },
+];
+
+export function PyOperatorsArithFit({ labels: L }: { labels: PyOperatorsLabels }) {
+  return (
+    <Scene title={L.title} dwg="DWG PY-03 · OPERATORS" accentVar={ACC} w={390} h={230}>
+      <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
+        <Hint text={L.s1Hint} />
+        {/* D15-line: the running line (the bar ON it) */}
+        <PyCodePanel x={16} y={52} w={358} lineNumbers={false} size={16} active={0}
+          lines={[[["r", VIOLET], [" = ", INK2], ["a", "var"], [" / ", "op"], ["b", "var"]]]} />
+        {/* the a/b/r §8 rows (one data-dw-vars group) + the float tag */}
+        <g data-dw-vars="true">
+          <rect x={246} y={56} width={128} height={82} rx={10} fill="var(--panel)" stroke={INK3} strokeWidth={1} opacity={0.98} />
+          <Lbl x={262} y={72} size={16} weight={700} anchor="start" fill={INK2}>{L.varsTitle}</Lbl>
+          {[["a", "7", false], ["b", "2", false], ["r", "3.5", true]].map(([nm, v, fresh], i) => (
+            <g key={nm as string}>
+              {fresh ? <rect x={250} y={84 + i * 18} width={3} height={14} rx={1.5} fill={GREEN} /> : null}
+              <Lbl x={262} y={90 + i * 18} size={16} anchor="start" fill={STAGE}>{nm as string}</Lbl>
+              <Lbl x={360} y={90 + i * 18} size={16} anchor="end" fill={fresh ? GREEN : INK2}>{v as string}</Lbl>
+            </g>
+          ))}
+        </g>
+        <Lbl x={360} y={152} size={16} anchor="end" fill={DANGER}>float</Lbl>
+        {/* the four operation rows (7 op 2 = result) */}
+        {ARITH.map((t, i) => {
+          const y = 104 + i * 26;
+          return (
+            <g key={t.op}>
+              <motion.rect x={16} y={y - 12} width={224} height={24} rx={8} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: t.at, ...EASE }} />
+              <motion.g initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: [-18, -5, 0] }} transition={{ delay: t.at + 0.15, duration: 0.5, times: [0, 0.7, 1], ease: "linear", opacity: { delay: t.at + 0.15, duration: 0.2 } }}>
+                <Lbl x={44} y={y + 1} size={17} weight={700} fill={CYAN}>7</Lbl>
+              </motion.g>
+              <motion.g initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: [0.4, 1.4, 1] }} transition={{ delay: t.at + 0.45, duration: 0.55, times: [0, 0.5, 1], ease: "linear" }} style={{ transformOrigin: `72px ${y}px` }}>
+                <Lbl x={72} y={y + 1} size={18} weight={800} fill={t.c}>{t.op}</Lbl>
+              </motion.g>
+              <motion.g initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: [18, 5, 0] }} transition={{ delay: t.at + 0.15, duration: 0.5, times: [0, 0.7, 1], ease: "linear", opacity: { delay: t.at + 0.15, duration: 0.2 } }}>
+                <Lbl x={100} y={y + 1} size={17} weight={700} fill={CYAN}>2</Lbl>
+              </motion.g>
+              <Stamp at={t.at + 0.8} ox={190} oy={y} from={0.6}>
+                <Lbl x={158} y={y + 1} size={16} fill={INK2}>=</Lbl>
+                <rect x={170} y={y - 12} width={56} height={24} rx={8} fill="var(--panel)" stroke={t.c} strokeWidth={1.8} />
+                <Lbl x={198} y={y + 1} size={17} weight={800} fill={t.c}>{t.res}</Lbl>
+              </Stamp>
+            </g>
+          );
+        })}
+      </motion.g>
+    </Scene>
+  );
+}
+
+/* ---------- s3 (census rows 5..8): power, redrawn ---------- */
+
+const RUNGS = ["2", "4", "8", "16", "64", "256", "1024"]; /* 7 of 10 — the wire pitch */
+const HOP_W: Array<[number, number]> = [[0.3, 0.38], [0.42, 0.5], [0.54, 0.62]];
+const smoothHop = (u: number) => smooth(clamp01(u));
+
+export function PyOperatorsPowerFit({ labels: L, stepT = 1 }: { labels: PyOperatorsLabels; stepT?: number }) {
+  const t = clamp01(stepT);
+  /* the climber's level + hop progress along the horizontal wire */
+  let lvl = 0, hu = 0;
+  for (let k = 0; k < 3; k++) {
+    if (t >= HOP_W[k][1]) lvl = k + 1;
+    else if (t >= HOP_W[k][0]) { lvl = k; hu = clamp01((t - HOP_W[k][0]) / (HOP_W[k][1] - HOP_W[k][0])); }
+  }
+  const hx = 40 + (lvl + smoothHop(hu)) * 50;
+  const hy = 128 - 10 * Math.sin(Math.min(1, hu) * Math.PI);
+  return (
+    <Scene title={L.title} dwg="DWG PY-03 · OPERATORS" accentVar={ACC} w={390} h={230}>
+      <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
+        <Hint text={L.s3Hint} />
+        {/* D15-line: the two running lines (the bar flips at halfway) */}
+        <PyCodePanel x={16} y={52} w={218} lineNumbers={false} size={16} active={t < 0.5 ? 0 : 1}
+          lines={[[["x", VIOLET], [" = ", INK2], ["2", "lit"], [" ** ", "op"], ["10", "lit"]],
+                  [["ok", VIOLET], [" = ", INK2], ["7", "lit"], [" >= ", "op"], ["7", "lit"]]]} />
+        {/* the x/ok §8 rows (one data-dw-vars group) */}
+        <g data-dw-vars="true">
+          <rect x={246} y={56} width={128} height={60} rx={10} fill="var(--panel)" stroke={INK3} strokeWidth={1} opacity={0.98} />
+          <Lbl x={262} y={72} size={16} weight={700} anchor="start" fill={INK2}>{L.varsTitle}</Lbl>
+          <Lbl x={262} y={92} size={16} anchor="start" fill={STAGE}>x</Lbl>
+          <Lbl x={360} y={92} size={16} anchor="end" fill={INK2}>1024</Lbl>
+          <Lbl x={262} y={110} size={16} anchor="start" fill={STAGE}>ok</Lbl>
+          <Lbl x={360} y={110} size={16} anchor="end" fill={t < 0.5 ? INK2 : GREEN}>True</Lbl>
+        </g>
+        {/* the power wire (the ladder re-laid horizontal): 2 .. 1024 */}
+        <line x1={20} y1={140} x2={368} y2={140} stroke={INK3} strokeWidth={2} />
+        {RUNGS.map((v, i) => (
+          <g key={v}>
+            <rect x={18 + i * 50} y={128} width={44} height={24} rx={8} fill={i === 6 ? ACC : "var(--card)"} opacity={i === 6 ? 0.14 : 1} />
+            <rect x={18 + i * 50} y={128} width={44} height={24} rx={8} fill="none" stroke={i === 6 ? ACC : "var(--hairline)"} strokeWidth={i === 6 ? 2.4 : 1.6} />
+            <Lbl x={40 + i * 50} y={144} size={16} weight={i === 6 ? 800 : 600} fill={i === 6 ? ACC : INK2}>{v}</Lbl>
+          </g>
+        ))}
+        {/* the hopper (the climber keeps its HOP_W beats) */}
+        <g transform={`translate(${hx} ${hy})`}>
+          <Aura x={0} y={0} r={14} color={ACC} pulse={false} />
+          <circle cx={0} cy={0} r={8} fill={ACC} className="dw-glow-python" />
+        </g>
+        {/* the two comparison gates, side by side */}
+        {([[{ expr: "7 == 7", op: "==", ok: true, res: "True", at: 1.7, x0: 16 },
+           { expr: "7 < 3", op: "<", ok: false, res: "False", at: 2.25, x0: 196 }]][0]).map((r) => (
+          <g key={r.op}>
+            <Lbl x={r.x0 + 44} y={172} size={16} weight={700} anchor="end" fill={STAGE}>{r.expr}</Lbl>
+            <Stamp at={r.at} ox={r.x0 + 84} oy={172} from={0.6}><Chip x={r.x0 + 84} y={172} label={r.op} color={VIOLET} fontSize={16} h={24} /></Stamp>
+            <motion.path d={`M ${r.x0 + 102} 172 L ${r.x0 + 118} 172`} fill="none" stroke={INK3} strokeWidth={1.6} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: r.at + 0.35, duration: 0.35, ease: "linear" }} />
+            <Stamp at={r.at + 0.7} ox={r.x0 + 134} oy={172}><Chip x={r.x0 + 134} y={172} label={r.res} color={r.ok ? GREEN : DANGER} fontSize={16} h={24} /></Stamp>
+            <Stamp at={r.at + 0.95} ox={r.x0 + 164} oy={172} from={0.3}>{r.ok ? <Check x={r.x0 + 164} y={172} size={16} color={GREEN} /> : <Cross x={r.x0 + 164} y={172} size={16} color={DANGER} />}</Stamp>
+          </g>
+        ))}
+      </motion.g>
+    </Scene>
+  );
+}

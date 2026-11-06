@@ -37,6 +37,9 @@ const mobSrc = readFileSync(join(ROOT, PY, "py-operators-scene-mobile.tsx"), "ut
    parts file stays under the SAME authored-at-phone checks (B) and the
    file budget (E) — coverage follows the code, never shrinks */
 const mobPartsSrc = readFileSync(join(ROOT, PY, "py-operators-scene-mobile-parts.tsx"), "utf8");
+/* FL65-w8b: the census-red steps s1+s3 live in the compact bounded-fit
+   steps file (the FL27/w7c pattern) — the same phone laws scan the union */
+const mobStepsSrc = readFileSync(join(ROOT, PY, "py-operators-scene-mobile-steps.tsx"), "utf8");
 
 /* ============================================================
    A. the SSR-safe narrow branch
@@ -51,7 +54,12 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
 
 ok("the mobile composition renders the 390×680 Scene",
   mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
-for (const [tag, src] of [["mobile", mobSrc], ["mobile-parts", mobPartsSrc]]) {
+/* FL65-w8b: the census-red s1+s3 ride the compact 390×230 bounded-fit
+   redraw (the FL27/w7c pattern) — the whole body fits the band frame */
+ok("the census-red steps ride the compact 390×230 bounded-fit redraw (routed)",
+  mobStepsSrc.includes("w={390}") && mobStepsSrc.includes("h={230}")
+  && mobSrc.includes("PyOperatorsArithFit") && mobSrc.includes("PyOperatorsPowerFit"));
+for (const [tag, src] of [["mobile", mobSrc], ["mobile-parts", mobPartsSrc], ["mobile-steps", mobStepsSrc]]) {
   const sizes = [...src.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   const fonts = [...src.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   ok(`[${tag}] every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);

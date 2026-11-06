@@ -57,6 +57,21 @@ for (const vp of viewports) {
     await ctx.addInitScript(SEED);
     const page = await ctx.newPage();
 
+    // Helper: seek to the end of step animation (stepT ~ 0.98)
+    const seekStepEnd = async (stepIdx) => {
+      await page.waitForSelector('[role="group"] button', { timeout: 15000 });
+      const buttons = await page.$$('[role="group"] button');
+      if (buttons[stepIdx]) {
+        const box = await buttons[stepIdx].boundingBox();
+        if (box) {
+          const isRtl = await page.evaluate(() => document.documentElement.dir === "rtl");
+          const clickX = isRtl ? (box.x + 4) : (box.x + box.width - 4);
+          await page.mouse.click(clickX, box.y + box.height / 2);
+          await page.waitForTimeout(500);
+        }
+      }
+    };
+
     // --- S2: Open vs closed cells + legend ---
     {
       const key = `rbplan-${loc}-${vp.name}-s2-cells-legend`;
@@ -64,15 +79,16 @@ for (const vp of viewports) {
       try {
         await page.goto(`${BASE}/${loc}/robotics/rb-planning?step=2`, { waitUntil: "load", timeout: 45000 });
         await page.waitForSelector('[role="dialog"]', { timeout: 20000 });
-        await page.waitForTimeout(1000);
+        await page.evaluate(() => document.fonts.ready);
+        await seekStepEnd(1);
 
         const data = await page.evaluate(() => {
           const closed = Array.from(document.querySelectorAll('[data-kind="closed-cell"]'));
           const open = Array.from(document.querySelectorAll('[data-kind="open-cell"]'));
           const closedFill = closed[0]?.getAttribute("fill") || closed[0]?.style.fill;
           const openFill = open[0]?.getAttribute("fill") || open[0]?.style.fill;
-          const closedLegend = document.querySelector('[data-kind="closed-legend"]');
-          const openLegend = document.querySelector('[data-kind="open-legend"]');
+          const closedLegend = document.querySelector('[data-kind="closed-legend"]') || document.querySelector('[data-kind="closed-legend-stage"]');
+          const openLegend = document.querySelector('[data-kind="open-legend"]') || document.querySelector('[data-kind="open-legend-stage"]');
           return {
             closedCount: closed.length,
             openCount: open.length,
@@ -83,7 +99,7 @@ for (const vp of viewports) {
           };
         });
 
-        const ok = data.closedCount > 0 &&
+        const ok = data.closedCount >= 20 &&
                    data.openCount > 0 &&
                    data.closedFill &&
                    data.openFill &&
@@ -103,29 +119,36 @@ for (const vp of viewports) {
       }
     }
 
-    // --- S3: Found path element exists ---
+    // --- S3: Found path element exists and has path length > 0 at final state ---
     {
       const key = `rbplan-${loc}-${vp.name}-s3-found-path`;
       rows++;
       try {
         await page.goto(`${BASE}/${loc}/robotics/rb-planning?step=3`, { waitUntil: "load", timeout: 45000 });
         await page.waitForSelector('[role="dialog"]', { timeout: 20000 });
-        await page.waitForTimeout(1000);
+        await page.evaluate(() => document.fonts.ready);
+        await seekStepEnd(2);
 
         const data = await page.evaluate(() => {
           const pathEl = document.querySelector('[data-kind="found-path"]');
-          const pathCells = document.querySelectorAll('[data-kind="path-cell"]');
+          const rawPts = (pathEl?.getAttribute("points") || "").trim();
+          const pairs = rawPts ? rawPts.split(/\s+/).map(p => p.split(",").map(Number)) : [];
+          let geomLen = 0;
+          for (let i = 1; i < pairs.length; i++) {
+            geomLen += Math.hypot(pairs[i][0] - pairs[i-1][0], pairs[i][1] - pairs[i-1][1]);
+          }
           return {
             hasFoundPath: !!pathEl,
-            pathPoints: pathEl?.getAttribute("points") || pathEl?.getAttribute("d") || "",
-            pathCellCount: pathCells.length,
+            pointCount: pairs.length,
+            geomLen,
           };
         });
 
-        const ok = data.hasFoundPath && (data.pathPoints.length > 0 || data.pathCellCount > 0);
+        // Final state must have multiple points (full path has 25 points) and length > 100 px
+        const ok = data.hasFoundPath && data.pointCount >= 20 && data.geomLen > 100;
         if (!ok) {
-          redRows.push(`${key}: foundPath=${data.hasFoundPath}, pointsLen=${data.pathPoints.length}, cells=${data.pathCellCount}`);
-          expect(key, false, `— missing found-path element`);
+          redRows.push(`${key}: foundPath=${data.hasFoundPath}, pointCount=${data.pointCount}, geomLen=${data.geomLen.toFixed(1)}`);
+          expect(key, false, `— missing or 0-length found-path element (points=${data.pointCount}, len=${data.geomLen.toFixed(1)})`);
         } else {
           expect(key, true);
         }
@@ -142,7 +165,8 @@ for (const vp of viewports) {
       try {
         await page.goto(`${BASE}/${loc}/robotics/rb-planning?step=5`, { waitUntil: "load", timeout: 45000 });
         await page.waitForSelector('[role="dialog"]', { timeout: 20000 });
-        await page.waitForTimeout(1000);
+        await page.evaluate(() => document.fonts.ready);
+        await seekStepEnd(4);
 
         const check = await page.evaluate(() => {
           // Greedy line or polyline
@@ -150,19 +174,15 @@ for (const vp of viewports) {
                          document.querySelector('[data-kind="greedy-line"]') ||
                          document.querySelector('line[stroke="var(--danger)"]');
 
-          const hitMarker = document.querySelector('[data-kind="greedy-hit"]') ||
-                            document.querySelector('circle[stroke="var(--danger)"]');
+          const hitMarker = document.querySelector('[data-kind="greedy-hit"]');
 
           if (!lineEl) {
             return { ok: false, reason: "greedy line/polyline element not found" };
           }
 
-          // Read line or polyline endpoint
-          let x1, y1, x2, y2;
-          const targetX = lineEl.getAttribute("data-target-x");
-          if (targetX) {
-            x2 = parseFloat(targetX);
-          } else if (lineEl.tagName.toLowerCase() === "polyline") {
+          // Read polyline endpoints
+          let x1 = 0, y1 = 0, x2 = 0, y2 = 0;
+          if (lineEl.tagName.toLowerCase() === "polyline") {
             const pts = (lineEl.getAttribute("points") || "").trim().split(/[\s,]+/);
             if (pts.length >= 4) {
               x1 = parseFloat(pts[0]);
@@ -177,17 +197,15 @@ for (const vp of viewports) {
             y2 = parseFloat(lineEl.getAttribute("y2") || "0");
           }
 
-          // Also check hit marker cx if line is at rest (stepT=0)
-          const hitCx = hitMarker ? parseFloat(hitMarker.getAttribute("cx") || "0") : null;
-          const finalX = (x2 && x2 > x1) ? x2 : (hitCx ?? x2);
+          const hitOp = hitMarker ? parseFloat(hitMarker.getAttribute("opacity") || "1") : 0;
 
           return {
             ok: true,
             hasLine: !!lineEl,
             hasHitMarker: !!hitMarker,
+            hitOp,
             x1, y1, x2, y2,
-            hitCx,
-            finalX,
+            finalX: x2,
           };
         });
 
@@ -197,13 +215,19 @@ for (const vp of viewports) {
         } else {
           // Wall B entrance in screen coordinates (viewBox 960x540, col 3 left boundary is x=1.5m -> 326.25 px)
           const wallEntranceScreenX = 326.25;
-          const penetrates = check.finalX > wallEntranceScreenX + 1.0;
-          if (penetrates) {
+          const reachesWall = Math.abs(check.finalX - wallEntranceScreenX) <= 1.5;
+          const penetrates = check.finalX > wallEntranceScreenX + 0.5;
+          const hasHit = check.hasHitMarker && check.hitOp >= 0.8;
+
+          if (!reachesWall && !penetrates) {
+            redRows.push(`${key}: greedy line did not reach wall at final state (finalX=${check.finalX}, expected ${wallEntranceScreenX})`);
+            expect(key, false, `— greedy line did not reach wall (finalX=${check.finalX} < ${wallEntranceScreenX})`);
+          } else if (penetrates) {
             redRows.push(`${key}: greedy line penetrates past wall entrance ${wallEntranceScreenX} (finalX=${check.finalX})`);
             expect(key, false, `— greedy line intersects wall rect (finalX=${check.finalX} > ${wallEntranceScreenX})`);
-          } else if (!check.hasLine) {
-            redRows.push(`${key}: missing greedy line element`);
-            expect(key, false, `— missing greedy line element`);
+          } else if (!hasHit) {
+            redRows.push(`${key}: greedy hit marker missing or invisible (op=${check.hitOp})`);
+            expect(key, false, `— greedy hit marker missing or invisible`);
           } else {
             expect(key, true);
           }

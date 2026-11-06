@@ -233,16 +233,24 @@ export function MStepExpand({ labels: L, stepT }: { labels: RbPlanningLabels; st
           <CellRect key={`op${i}`} c={o.cell.c} r={o.cell.r} fill={AMBER} opacity={0.45} stroke={AMBER} strokeWidth={1.5} kind="open-cell" />
         ))}
         {sel ? <CellRect c={sel.cell.c} r={sel.cell.r} fill="none" stroke={AMBER} strokeWidth={5} inset={1.5} /> : null}
+        {/* on-stage visible legend for open vs closed cells */}
+        <g data-kind="stage-legend">
+          <rect x={18} y={75} width={146} height={96} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={2} opacity={0.92} />
+          <rect data-kind="closed-legend-stage" x={28} y={92} width={20} height={20} rx={5} fill={GREEN} opacity={0.8} stroke={GREEN} strokeWidth={2} />
+          <Lbl x={56} y={103} size={22} weight={700} anchor="start" fill={GREEN}>{fillTpl(L.closedLegend, { n: fmtCount(st.closedCells.length, L.lang) })}</Lbl>
+          <rect data-kind="open-legend-stage" x={28} y={132} width={20} height={20} rx={5} fill={AMBER} opacity={0.8} stroke={AMBER} strokeWidth={2} />
+          <Lbl x={56} y={143} size={22} weight={700} anchor="start" fill={AMBER}>{fillTpl(L.openLegend, { n: fmtCount(st.openCells.length, L.lang) })}</Lbl>
+        </g>
         <MStageBadges labels={L} />
       </MStage>
       <MPanel>
         <PCapHead labels={L} />
-        <MHint text={L.s2Hint} />
-        {/* the legend — the replay's LIVE open/closed counts */}
+        {/* the legend — the replay's LIVE open/closed counts, docked at top of panel */}
         <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1">
           <span data-kind="closed-legend"><MSwatch color={GREEN} label={fillTpl(L.closedLegend, { n: fmtCount(st.closedCells.length, L.lang) })} /></span>
           <span data-kind="open-legend"><MSwatch color={AMBER} label={fillTpl(L.openLegend, { n: fmtCount(st.openCells.length, L.lang) })} /></span>
         </div>
+        <MHint text={L.s2Hint} />
         {/* the ONE selected cell's readout (the desktop's on-cell g/h pair) */}
         <p dir="auto" className="text-[13px] font-bold leading-snug text-[var(--ink)]">{L.mCellTitle}</p>
         <MRow label={L.mRowG} value={sel ? fmtCount(sel.g, L.lang) : "—"} />

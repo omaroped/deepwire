@@ -1,0 +1,35 @@
+GATE REOPEN 11:02 — rb-vision-phone-fit restored to test:ci, my law as pure append
+Order: ORDERS.md 2026-11-06 11:02 Berlin — e58d574b REPLACED the test:ci tail
+(bun tests/ci/rb-vision-phone-fit.test.mjs) with the law instead of appending.
+
+EVIDENCE (this tree, tip 2f8472e1 + this fix):
+
+1. grep -c per name in package.json (test:ci is a single script line, so -c
+   counts the line once per name):
+     rb-vision-phone-fit.test.mjs           -> 1
+     rb-kinematics-label-crossing.test.mjs  -> 1
+   combined occurrences (grep -oE | wc -l)  -> 2   (= the Director's "grep -c of both names = 2")
+
+2. Tail order — rb-vision restored BEFORE my law, my law a pure append:
+     ... bun tests/ci/py-libraries-line-phone.test.mjs
+       && bun tests/ci/rb-vision-phone-fit.test.mjs
+       && node tests/ci/rb-kinematics-label-crossing.test.mjs
+
+3. Byte-exact pure-append proof (node check):
+     NEW test:ci === OLD test:ci (git show e58d574b^:package.json) + " && " +
+     "node tests/ci/rb-kinematics-label-crossing.test.mjs"  ->  TRUE
+     i.e. the net package.json delta vs e58d574b^ is exactly one appended tail
+     entry; nothing removed, nothing reordered.
+
+4. Test status on this tree (fresh clone, bun install + npx playwright
+   install chromium — env-only, not committed):
+     node tests/ci/rb-kinematics-label-crossing.test.mjs -> law: GREEN — 0 rows, exit 0
+       (standalone reused; one build served both law runs, provenance disclosed)
+     bun tests/ci/rb-vision-phone-fit.test.mjs -> PASS — 20 rows (w0b's fix
+       landed on tip; not RED anymore, restored gate is green immediately)
+
+5. Both names verified present in the same test:ci line; JSON parses
+   (node JSON.parse OK). No other package.json byte touched.
+
+Discipline note kept: before committing package.json — git pull --rebase
+(Already up to date on 2f8472e1) and diff the test:ci line, additions only.

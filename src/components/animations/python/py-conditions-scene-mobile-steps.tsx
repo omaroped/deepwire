@@ -260,8 +260,8 @@ const SEG_F = [
   { a: 0, b: 0.16, from: 0, to: 0 }, { a: 0.16, b: 0.32, from: 0, to: 1 }, { a: 0.32, b: 0.5, from: 1, to: 1 },
   { a: 0.5, b: 0.64, from: 1, to: 2 }, { a: 0.64, b: 0.86, from: 2, to: 2 }, { a: 0.86, b: 1.001, from: 2, to: 0 },
 ];
-/* the dive lanes: the dot rides the panel's own indent (row starts) */
-const LANES_F = [36, 52, 68], ROWS_F = [61, 87, 113];
+/* the dive lanes: the dot rides the panel's own indent (row starts in gutter) */
+const LANES_F = [26, 46, 66], ROWS_F = [61, 87, 113];
 
 export function PyConditionsNestedFit({ labels: L, stepT }: { labels: PyConditionsLabels; stepT: number }) {
   const t = clamp01L(stepT);
@@ -274,7 +274,7 @@ export function PyConditionsNestedFit({ labels: L, stepT }: { labels: PyConditio
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
         <Hint text={L.s4Hint} />
         {/* D15-line machinery: the whole nested program — the bar sits on line 2 at rest */}
-        <PyCodePanel x={16} y={48} w={218} lineNumbers={false} size={16} active={2} lines={[
+        <PyCodePanel x={16} y={48} w={218} lineNumbers={false} size={16} active={2} padX={24} lines={[
           [["if ", "var(--net-amber)"], ["logged_in", CYAN], [":", "var(--ink-2)"]],
           [...IND1, ["if ", "var(--net-amber)"], ["score >= 90", CYAN], [":", "var(--ink-2)"]],
           [...IND2, ...PY_CONDITIONS_SCENE_T8],
@@ -289,12 +289,12 @@ export function PyConditionsNestedFit({ labels: L, stepT }: { labels: PyConditio
           ]} />
         {/* nested blocks light per depth */}
         <g opacity={1}>
-          <GlowRect x={22} y={76} w={188} h={48} color={GREEN} />
+          <GlowRect x={22} y={76} w={196} h={48} color={GREEN} />
         </g>
         <g opacity={0.8}>
-          <GlowRect x={22} y={102} w={188} h={22} color={GREEN} tint={0.2} />
+          <GlowRect x={22} y={102} w={196} h={22} color={GREEN} tint={0.2} />
         </g>
-        <Lbl x={196} y={113} size={16} fill={ACC}>{L.deeper}</Lbl>
+        <Lbl x={184} y={113} size={16} fill={ACC}>{L.deeper}</Lbl>
         {/* the badge value stamps below the table */}
         <g opacity={1}>
           <Lbl x={308} y={164} size={18} weight={800} fill={GREEN}>{PY_CONDITIONS_SCENE_X2.trim()}</Lbl>

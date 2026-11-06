@@ -278,7 +278,7 @@ function StepChain({ labels: L }: { labels: PyConditionsLabels }) {
 
 /* ---------- Step 4: a condition within a condition (stepT dive) ---------- */
 
-const LANES = [124, 184, 244];
+const LANES = [118, 178, 238];
 const ROWS_Y = [176, 230, 284];
 const SEG = [
   { a: 0, b: 0.16, from: 0, to: 0 },

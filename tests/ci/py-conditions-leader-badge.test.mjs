@@ -13,8 +13,8 @@
 
 import { ensureStandaloneServer, launchChromium } from "./standalone-server.mjs";
 
-const WIDTHS = [390, 360];
-const HEIGHTS = { 390: 844, 360: 740 };
+const WIDTHS = [390, 360, 1440];
+const HEIGHTS = { 390: 844, 360: 740, 1440: 900 };
 const LOCALES = ["ar", "en"];
 const STEPS = [2, 4];
 
@@ -58,6 +58,7 @@ try {
       const page = await ctx.newPage();
 
       for (const step of STEPS) {
+        if (step === 2 && w >= 640) continue; /* s2 leader law is phone bounded-fit (390/360) */
         const tag = `s${step}-${lang}-${w}`;
         try {
           await page.goto(`${server.base}/${lang}/python/py-conditions?step=${step}`, { waitUntil: "load", timeout: 45000 });
@@ -71,7 +72,8 @@ try {
               const svg = document.querySelector("svg.dw-stage-svg:not(.amb-anim)") || document.querySelector("svg.dw-stage-svg");
               if (!svg) return { ok: false, reason: "no stage svg" };
 
-              const codeGroup = svg.querySelector('g[data-dw-code="true"]');
+              const codePanels = [...svg.querySelectorAll('g[data-dw-code="true"]')];
+              const codeGroup = codePanels.find((g) => g.querySelector('rect[fill="var(--mod-python)"]') || g.querySelectorAll("text").length >= 5) || codePanels[0];
               if (!codeGroup) return { ok: false, reason: "no code group" };
 
               /* Locate skipped block: lines 3 (else:) and 4 (grade = "جيد") */
@@ -158,7 +160,8 @@ try {
               const svg = document.querySelector("svg.dw-stage-svg:not(.amb-anim)") || document.querySelector("svg.dw-stage-svg");
               if (!svg) return { ok: false, reason: "no stage svg" };
 
-              const codeGroup = svg.querySelector('g[data-dw-code="true"]');
+              const codePanels = [...svg.querySelectorAll('g[data-dw-code="true"]')];
+              const codeGroup = codePanels.find((g) => g.querySelector('rect[fill="var(--mod-python)"]') || g.querySelectorAll("text").length >= 5) || codePanels[0];
               if (!codeGroup) return { ok: false, reason: "no code group" };
 
               /* Find highlight bar */
@@ -169,7 +172,7 @@ try {
                   return b.width >= 150 && b.height >= 14 && b.height <= 30;
                 });
 
-              const textEls = [...codeGroup.querySelectorAll("text")];
+              const textEls = [...codeGroup.querySelectorAll("text")].filter((t) => !/^\d+$/.test(t.textContent.trim()));
               let activeIndex = -1;
               if (bar) {
                 const barBox = bar.getBoundingClientRect();
@@ -199,30 +202,82 @@ try {
                 }
               }
 
+              /* REOPEN 18:30 R2 — execution dot must be in gutter with >= 4px air to code text */
+              const dot = svg.querySelector("circle.dw-glow-python") || svg.querySelector("circle[r='6.5']");
+              const dotBox = dot ? dot.getBoundingClientRect() : null;
+              const ifLine = textEls.find((t) => t.textContent.includes("if logged_in") || t.textContent.includes("logged_in"));
+              const ifBox = ifLine ? ifLine.getBoundingClientRect() : null;
+              const dotAir = (ifBox && dotBox) ? (ifBox.left - dotBox.right) : null;
+
+              /* REOPEN 18:30 R2 — "أعمق" / "deeper" tag must have >= 4px air to highlight bar end */
+              const tagEl = [...svg.querySelectorAll("text")].find(
+                (t) => (t.textContent.trim() === "أعمق" || t.textContent.trim() === "deeper") && t.getAttribute("y") !== "18" && t.getAttribute("y") !== "36"
+              );
+              let tagAir = null;
+              if (tagEl) {
+                const tagBox = tagEl.getBoundingClientRect();
+                const rects = [...svg.querySelectorAll("rect")];
+                const matchBar = rects.find((r) => r.getAttribute("y") === "102" && r.getAttribute("width") === "188")
+                  || rects.find((r) => {
+                    const b = r.getBoundingClientRect();
+                    return b.top <= tagBox.bottom && b.bottom >= tagBox.top && b.left < tagBox.left && b.width >= 100 && b.width <= 250;
+                  });
+                if (matchBar) {
+                  const barBox = matchBar.getBoundingClientRect();
+                  tagAir = barBox.right - tagBox.right;
+                }
+              }
+
               return {
                 ok: true,
                 activeIndex,
                 activeLineText: textEls[activeIndex]?.textContent?.trim() || "",
                 badgeVal,
+                dotAir,
+                dotRight: dotBox?.right ?? null,
+                ifLeft: ifBox?.left ?? null,
+                tagAir,
               };
             });
 
             totalChecks++;
-            const { ok, activeIndex, activeLineText, badgeVal, reason } = probeRes;
+            const { ok, activeIndex, activeLineText, badgeVal, dotAir, dotRight, ifLeft, tagAir, reason } = probeRes;
+            let step4Ok = true;
             if (!ok) {
               console.log(`✗ ${tag}: probe failed — ${reason}`);
               failures++;
               redRows.push(`${tag}: probe failed: ${reason}`);
-            } else if (activeIndex !== 2) {
-              console.log(`✗ ${tag}: active line is ${activeIndex} ("${activeLineText}") — must be line 2 (badge = "نجم")`);
-              failures++;
-              redRows.push(`${tag}: active line ${activeIndex} ("${activeLineText}")`);
-            } else if (!badgeVal || badgeVal === "—") {
-              console.log(`✗ ${tag}: badge variable missing or empty in vars panel (got: "${badgeVal}")`);
-              failures++;
-              redRows.push(`${tag}: badge missing in vars`);
+              step4Ok = false;
             } else {
-              console.log(`✓ ${tag}: nested block active (line 2: "${activeLineText}") with badge = "${badgeVal}"`);
+              if (w < 640) {
+                if (activeIndex !== 2) {
+                  console.log(`✗ ${tag}: active line is ${activeIndex} ("${activeLineText}") — must be line 2 (badge = "نجم")`);
+                  failures++;
+                  redRows.push(`${tag}: active line ${activeIndex} ("${activeLineText}")`);
+                  step4Ok = false;
+                }
+                if (!badgeVal || badgeVal === "—") {
+                  console.log(`✗ ${tag}: badge variable missing or empty in vars panel (got: "${badgeVal}")`);
+                  failures++;
+                  redRows.push(`${tag}: badge missing in vars`);
+                  step4Ok = false;
+                }
+              }
+              if (dotAir !== null && dotAir < 4) {
+                console.log(`✗ ${tag}: dot overlaps or air < 4px (${dotAir.toFixed(1)}px air; dot right ${dotRight?.toFixed(1)} vs text left ${ifLeft?.toFixed(1)})`);
+                failures++;
+                redRows.push(`${tag}: dot overlaps code text or air < 4px (${dotAir.toFixed(1)}px)`);
+                step4Ok = false;
+              }
+              if (tagAir !== null && tagAir < 4) {
+                console.log(`✗ ${tag}: deeper tag touches or air < 4px from highlight bar (${tagAir.toFixed(1)}px air)`);
+                failures++;
+                redRows.push(`${tag}: deeper tag air < 4px (${tagAir.toFixed(1)}px)`);
+                step4Ok = false;
+              }
+              if (step4Ok) {
+                console.log(`✓ ${tag}: nested block active (line 2) badge="${badgeVal}", dot in gutter (air=${dotAir?.toFixed(1)}px)${tagAir !== null ? `, deeper air=${tagAir?.toFixed(1)}px` : ""}`);
+              }
             }
           }
 

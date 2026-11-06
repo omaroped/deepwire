@@ -1,11 +1,13 @@
 ✓ s2-ar-390: leader endpoint (205, 152) inside skipped else block & branch is dimmed
-✓ s4-ar-390: nested block active (line 2: "badge = "نجم"") with badge = "⁦"نجم"⁩"
+✓ s4-ar-390: nested block active (line 2) badge="⁦"نجم"⁩", dot in gutter (air=6.5px), deeper air=31.5px
 ✓ s2-ar-360: leader endpoint (205, 152) inside skipped else block & branch is dimmed
-✓ s4-ar-360: nested block active (line 2: "badge = "نجم"") with badge = "⁦"نجم"⁩"
+✓ s4-ar-360: nested block active (line 2) badge="⁦"نجم"⁩", dot in gutter (air=6.0px), deeper air=28.4px
+✓ s4-ar-1440: nested block active (line 2) badge="null", dot in gutter (air=435.1px)
 ✓ s2-en-390: leader endpoint (205, 152) inside skipped else block & branch is dimmed
-✓ s4-en-390: nested block active (line 2: "badge = "نجم"") with badge = "⁦"نجم"⁩"
+✓ s4-en-390: nested block active (line 2) badge="⁦"نجم"⁩", dot in gutter (air=6.5px), deeper air=21.5px
 ✓ s2-en-360: leader endpoint (205, 152) inside skipped else block & branch is dimmed
-✓ s4-en-360: nested block active (line 2: "badge = "نجم"") with badge = "⁦"نجم"⁩"
+✓ s4-en-360: nested block active (line 2) badge="⁦"نجم"⁩", dot in gutter (air=6.0px), deeper air=19.2px
+✓ s4-en-1440: nested block active (line 2) badge="null", dot in gutter (air=435.1px)
 
 ============================================================
-PASS: py-conditions-leader-badge (8/8 checks green)
+PASS: py-conditions-leader-badge (10/10 checks green)

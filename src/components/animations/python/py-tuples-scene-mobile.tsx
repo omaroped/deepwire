@@ -76,29 +76,29 @@ function StepFreeze({ labels: L }: { labels: PyTuplesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s1Hint} />
-      {/* Upper band: Code panel + Vars table side-by-side (y=44..102) */}
-      <PyCodePanel x={16} y={44} w={196} lineNumbers={false} size={16} active={0}
+      {/* Upper band: Code panel + Vars table side-by-side (y=48..104) */}
+      <PyCodePanel x={16} y={48} w={196} lineNumbers={false} size={16} active={0}
         lines={[[["t", VIOLET], [" = (", INK2], ["10, 20, 30", CYAN], [")", INK2]]]} />
-      <PyVarsTable x={218} y={44} w={156} rowH={18} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={218} y={48} w={156} rowH={16} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "t", value: "(10, 20, 30)" }]} />
-      {/* Seal band (y=108..144): wraps the row, clasp + wax seal inside */}
-      <motion.rect x={44} y={108} width={302} height={36} rx={9} fill="var(--card)" stroke={CYAN} strokeWidth={2.4}
+      {/* Seal band (y=110..142): wraps the row, clasp + wax seal inside */}
+      <motion.rect x={44} y={110} width={302} height={32} rx={9} fill="var(--card)" stroke={CYAN} strokeWidth={2.4}
         initial={{ pathLength: 0, fillOpacity: 0 }} animate={{ pathLength: 1, fillOpacity: 1 }}
         transition={{ pathLength: { delay: 0.35, duration: 0.7, ease: "linear" }, fillOpacity: { delay: 0.6, duration: 0.4 } }} />
       {["10", "20", "30"].map((v, i) => (
         <Fade key={v} delay={0.25 + i * 0.25} dy={8}>
-          <TupleCell x={111 + i * 84} y={126} value={v} w={72} h={28} size={16} />
+          <TupleCell x={111 + i * 84} y={126} value={v} w={72} h={26} size={16} />
         </Fade>
       ))}
-      <Fade delay={1.2}><rect x={324} y={113} width={22} height={26} rx={4} fill="var(--panel)" stroke={CYAN} strokeWidth={1.4} /></Fade>
+      <Fade delay={1.2}><rect x={324} y={114} width={22} height={24} rx={4} fill="var(--panel)" stroke={CYAN} strokeWidth={1.4} /></Fade>
       <Stamp x={335} y={126} delay={1.35} from={1.5}><WaxSeal x={335} y={126} r={8} color={AMBER} /></Stamp>
       <Stamp x={335} y={126} delay={1.55}><Check x={335} y={126} size={16} color={GREEN} /></Stamp>
-      {/* Mutation attempt lane (y=154..180): chip, cross, label in separate x slots */}
-      <Flight xs={[225, 225, 237, 80]} ys={[170, 150, 166, 166]} times={[0, 0.42, 0.68, 1]} delay={1.9} dur={1.15} hold>
-        <Chip x={0} y={0} label="t[0] = 99" color={DANGER} fontSize={16} h={24} />
+      {/* Mutation attempt lane (y=154..176): chip, cross, label in separate x slots */}
+      <Flight xs={[225, 225, 237, 80]} ys={[164, 150, 164, 164]} times={[0, 0.42, 0.68, 1]} delay={1.9} dur={1.15} hold>
+        <Chip x={0} y={0} label="t[0] = 99" color={DANGER} fontSize={16} h={22} />
       </Flight>
-      <Stamp x={160} y={166} delay={2.55}><Cross x={160} y={166} size={16} color={DANGER} /></Stamp>
-      <Fade delay={2.75}><Lbl x={250} y={166} size={16} weight={700} fill={DANGER}>{L.mutationRejected}</Lbl></Fade>
+      <Stamp x={160} y={164} delay={2.55}><Cross x={160} y={164} size={16} color={DANGER} /></Stamp>
+      <Fade delay={2.75}><Lbl x={250} y={164} size={16} weight={700} fill={DANGER}>{L.mutationRejected}</Lbl></Fade>
     </motion.g>
   );
 }
@@ -108,11 +108,11 @@ function StepRead({ labels: L }: { labels: PyTuplesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s2Hint} />
-      {/* Upper band: read code panel on left, vars table on right (y=44..100) */}
-      <PyCodePanel x={16} y={44} w={180} lineNumbers={false} size={16} active={0}
+      {/* Upper band: read code panel on left, vars table on right (y=48..104) */}
+      <PyCodePanel x={16} y={48} w={180} lineNumbers={false} size={16} active={0}
         lines={[[["t", VIOLET], ["[0]", CYAN], [" → ", "var(--ink-3)"]]]} />
-      <Stamp x={146} y={58} delay={1.35} from={1.4}><Lbl x={146} y={58} size={16} weight={800} fill={GREEN}>10</Lbl></Stamp>
-      <PyVarsTable x={208} y={44} w={166} rowH={18} size={16} titleSize={16} title={L.varsTitle}
+      <Stamp x={146} y={62} delay={1.35} from={1.4}><Lbl x={146} y={62} size={16} weight={800} fill={GREEN}>10</Lbl></Stamp>
+      <PyVarsTable x={208} y={48} w={166} rowH={16} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "t", value: "(10, 20, 30)" }]} />
 
       {/* Tuple strip + index rail (y=116..150) */}
@@ -127,7 +127,7 @@ function StepRead({ labels: L }: { labels: PyTuplesLabels }) {
       </Fade>
 
       {/* Read arrow down from below code panel into cell 0 */}
-      <motion.path d="M 111 80 L 111 106" fill="none" stroke={GREEN} strokeWidth={2}
+      <motion.path d="M 111 78 L 111 106" fill="none" stroke={GREEN} strokeWidth={2}
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.75, duration: 0.5, ease: "linear" }} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.15 }}>{arrowHead(111, 108, 90, GREEN)}</motion.g>
       <motion.rect x={75} y={110} width={72} height={28} rx={8} fill="none" stroke={GREEN} strokeWidth={2.4}

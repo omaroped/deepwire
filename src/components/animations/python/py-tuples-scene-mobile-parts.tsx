@@ -51,22 +51,13 @@ const wrapLines = (s: string): string[] => {
 
 export function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? [15, 31] : [20];
+  const ys = lines.length >= 2 ? [18, 38] : [24];
   return (
     <>
       {lines.map((ln, i) => (
-        <text
-          key={i}
-          x={195}
-          y={ys[i]}
-          className="svg-lbl"
-          fontSize={12.5}
-          textAnchor="middle"
-          dominantBaseline="middle"
-          fill={INK2}
-        >
+        <Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>
           {ln}
-        </text>
+        </Lbl>
       ))}
     </>
   );
@@ -155,46 +146,46 @@ export function StepSwap({ labels: L, stepT }: { labels: PyTuplesLabels; stepT: 
   const u = clamp01(stepT);
   const draw = clamp01(u * 1.1);
   const dotOp = Math.min(clamp01((u - 0.05) * 14), clamp01((0.96 - u) * 14));
-  /* Dedicated flight lane at y=178, with 26px air from box bottom (152) and 40px from box values (138) */
+  /* Flight lane at y=170, with 7.5px air below arrow line (152) and 5.5px air above DWG plate (186) */
   const x5 = q2(105 + 180 * u);
-  const y5 = q2(178 - 4 * Math.sin(Math.PI * u));
+  const y5 = q2(170 - 1.5 * Math.sin(Math.PI * u));
   const x9 = q2(285 - 180 * u);
-  const y9 = q2(178 + 4 * Math.sin(Math.PI * u));
+  const y9 = q2(170 + 1.5 * Math.sin(Math.PI * u));
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s4Hint} />
-      {/* Upper band: side-by-side code panel + vars table (y=40..118) */}
-      <PyCodePanel x={16} y={40} w={186} lineNumbers={false} size={16} active={0}
+      {/* Upper band: side-by-side code panel + vars table (y=44..122) */}
+      <PyCodePanel x={16} y={44} w={186} lineNumbers={false} size={16} active={0}
         lines={[[["a", VIOLET], [", ", INK2], ["b", CYAN], [" = ", INK2], ["b", CYAN], [", ", INK2], ["a", VIOLET]]]} />
-      <PyVarsTable x={212} y={40} w={162} rowH={19} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={212} y={44} w={162} rowH={19} size={16} titleSize={16} title={L.varsTitle}
         rows={[
           { name: "a", value: u >= 0.97 ? "9" : "5", fresh: u >= 0.97 },
           { name: "b", value: u >= 0.97 ? "5" : "9", fresh: u >= 0.97 },
         ]} />
-      {/* Swap boxes band (y=124..152) — 6px air below vars table */}
+      {/* Swap boxes band (y=126..146) — 4px air below vars table */}
       <Fade delay={0.35} dy={8}>
-        <rect x={45} y={124} width={120} height={28} rx={8} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
-        <Lbl x={65} y={138} size={16} weight={700} fill={CYAN}>a</Lbl>
+        <rect x={45} y={126} width={120} height={20} rx={6} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
+        <Lbl x={65} y={136} size={16} weight={700} fill={CYAN}>a</Lbl>
       </Fade>
       <Fade delay={0.6} dy={8}>
-        <rect x={225} y={124} width={120} height={28} rx={8} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <Lbl x={245} y={138} size={16} weight={700} fill={AMBER}>b</Lbl>
+        <rect x={225} y={126} width={120} height={20} rx={6} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
+        <Lbl x={245} y={136} size={16} weight={700} fill={AMBER}>b</Lbl>
       </Fade>
-      {/* Box values at rest inside their boxes (y=138, safe inside y=124..152) */}
-      <SwapValue x={125} y={138} u={u} out="5" outColor={CYAN} inc="9" inColor={AMBER} size={16} />
-      <SwapValue x={305} y={138} u={u} out="9" outColor={AMBER} inc="5" inColor={CYAN} size={16} />
+      {/* Box values at rest inside their boxes (y=136, safe inside y=126..146) */}
+      <SwapValue x={125} y={136} u={u} out="5" outColor={CYAN} inc="9" inColor={AMBER} size={16} />
+      <SwapValue x={305} y={136} u={u} out="9" outColor={AMBER} inc="5" inColor={CYAN} size={16} />
 
-      {/* Arrow line at y=160 (8px air below box bottom 152) */}
-      <motion.path d="M 105 160 L 285 160" fill="none" stroke={VIOLET} strokeWidth={2.2} pathLength={draw} opacity={draw > 0 ? 1 : 0} />
-      <g opacity={clamp01((draw - 0.9) / 0.1)}>{arrowHead(285, 160, 0, VIOLET)}</g>
+      {/* Arrow line at y=152 (6px air below box bottom 146) */}
+      <motion.path d="M 105 152 L 285 152" fill="none" stroke={VIOLET} strokeWidth={2.2} pathLength={draw} opacity={draw > 0 ? 1 : 0} />
+      <g opacity={clamp01((draw - 0.9) / 0.1)}>{arrowHead(285, 152, 0, VIOLET)}</g>
 
-      {/* Flight lane at y=178 (18px air below arrow line, 40px from values) */}
+      {/* Flight lane at y=170 (7.5px air below arrow line, 5.5px air above DWG plate) */}
       <g opacity={dotOp} transform={`translate(${x5} ${y5})`}><MDot label="5" color={CYAN} /></g>
       <g opacity={dotOp} transform={`translate(${x9} ${y9})`}><MDot label="9" color={AMBER} /></g>
       {u >= 0.97 ? (
         <motion.g key="verdict" initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.25, ease: CURVE.standard }}
-          style={{ transformOrigin: "195px 178px" }}>
-          <Check x={195} y={178} size={16} color={GREEN} />
+          style={{ transformOrigin: "195px 170px" }}>
+          <Check x={195} y={170} size={16} color={GREEN} />
         </motion.g>
       ) : null}
     </motion.g>
@@ -215,40 +206,40 @@ export function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
             <tspan fill={CYAN}>)</tspan><tspan fill={INK2}>: </tspan><tspan fill={CYAN}>79</tspan><tspan fill={INK2}>{"}"}</tspan>
           </text>,
         ]} />
-      {/* Vars table at y=78..130 */}
-      <PyVarsTable x={16} y={78} w={358} rowH={16} size={16} titleSize={16} title={L.varsTitle}
+      {/* Vars table at y=76..132 */}
+      <PyVarsTable x={16} y={76} w={358} rowH={16} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "distances", value: `{(${q(PY_TUPLES_SCENE_T4)}, ${q(PY_TUPLES_SCENE_T5)}): 79}`, fresh: true,
           valueNode: <PyLitValue open="{(" close="): 79}" items={[q(PY_TUPLES_SCENE_T4), q(PY_TUPLES_SCENE_T5)]} /> }]} />
 
-      {/* Band A: Hash gate & Dict drawer (y=134..166) */}
-      <Fade delay={0.4}><Lbl x={60} y={150} size={16} weight={700} fill={GREEN}>{L.frozen} ✓</Lbl></Fade>
+      {/* Band A: Hash gate & Dict drawer (y=134..160) */}
+      <Fade delay={0.4}><Lbl x={60} y={147} size={16} weight={700} fill={GREEN}>{L.frozen} ✓</Lbl></Fade>
 
       <Fade delay={0.5}>
-        <rect x={130} y={134} width={80} height={32} rx={8} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <Lbl x={154} y={150} size={16} weight={800} fill={AMBER}>hash()</Lbl>
+        <rect x={130} y={134} width={80} height={26} rx={8} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
+        <Lbl x={154} y={147} size={16} weight={800} fill={AMBER}>hash()</Lbl>
       </Fade>
-      <Stamp x={190} y={150} delay={1.6} from={1.5}><WaxSeal x={190} y={150} r={8} color={AMBER} /></Stamp>
+      <Stamp x={190} y={147} delay={1.6} from={1.5}><WaxSeal x={190} y={147} r={8} color={AMBER} /></Stamp>
 
       <Fade delay={0.6} dx={20}>
-        <rect x={220} y={134} width={154} height={32} rx={8} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
+        <rect x={220} y={134} width={154} height={26} rx={8} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
       </Fade>
-      <Stamp x={272} y={150} delay={2.5} from={1.3}>
+      <Stamp x={272} y={147} delay={2.5} from={1.3}>
         <g data-dw-code="true">
-          <Lbl x={272} y={150} size={16} weight={700} fill={VIOLET}>
+          <Lbl x={272} y={147} size={16} weight={700} fill={VIOLET}>
             (<CodeTspan text={PY_TUPLES_SCENE_T4} />, <CodeTspan text={PY_TUPLES_SCENE_T5} />)
           </Lbl>
         </g>
       </Stamp>
-      <Stamp x={352} y={150} delay={2.75} from={1.3}>
-        <Lbl x={352} y={150} size={16} weight={800} fill={GREEN}>79</Lbl>
+      <Stamp x={352} y={147} delay={2.75} from={1.3}>
+        <Lbl x={352} y={147} size={16} weight={800} fill={GREEN}>79</Lbl>
       </Stamp>
 
-      {/* Band B: List rejection (y=174..194, clear of DWG plate at x <= 134) */}
-      <Flight xs={[200, 208, 208, 204, 200]} ys={[182, 176, 176, 180, 182]} times={[0, 0.3, 0.5, 0.72, 1]} delay={2.85} dur={1.15} hold>
-        <Chip x={0} y={0} label="list" color={DANGER} fontSize={16} h={22} />
+      {/* Band B: List rejection (y=164..184, 4px air below Band A bottom 160, clear of DWG plate at x <= 152) */}
+      <Flight xs={[220, 226, 226, 222, 220]} ys={[174, 174, 174, 174, 174]} times={[0, 0.3, 0.5, 0.72, 1]} delay={2.85} dur={1.15} hold>
+        <Chip x={0} y={0} label="list" color={DANGER} fontSize={16} h={20} />
       </Flight>
-      <Stamp x={250} y={182} delay={3.6}><Cross x={250} y={182} size={16} color={DANGER} /></Stamp>
-      <Fade delay={3.8}><Lbl x={315} y={182} size={16} weight={700} fill={DANGER}>unhashable</Lbl></Fade>
+      <Stamp x={258} y={174} delay={3.6}><Cross x={258} y={174} size={16} color={DANGER} /></Stamp>
+      <Fade delay={3.8}><Lbl x={315} y={174} size={16} weight={700} fill={DANGER}>unhashable</Lbl></Fade>
     </motion.g>
   );
 }

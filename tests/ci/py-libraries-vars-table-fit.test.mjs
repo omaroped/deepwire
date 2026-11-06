@@ -178,6 +178,54 @@ try {
               }
             }
 
+            // 5. Check caption / hint lines: no pairwise overprint and no corner bracket crossing
+            const stageSvg = document.querySelector("svg.dw-stage-svg:not(.amb-anim)") || document.querySelector("svg.dw-stage-svg");
+            if (stageSvg) {
+              const svgBox = stageSvg.getBoundingClientRect();
+              const codePanel = document.querySelector('g[data-dw-code="true"]');
+              const hintTexts = [...stageSvg.querySelectorAll("text")].filter((t) => {
+                if (varsGroup.contains(t)) return false;
+                if (codePanel && codePanel.contains(t)) return false;
+                const b = t.getBoundingClientRect();
+                const relY = (b.top - svgBox.top) * (230 / svgBox.height);
+                return relY < 48 && t.textContent.trim().length > 0;
+              }).map((t) => ({
+                text: t.textContent.trim(),
+                box: t.getBoundingClientRect(),
+              }));
+
+              hintTexts.sort((a, b) => a.box.top - b.box.top);
+
+              // Pairwise overprint check
+              for (let i = 0; i < hintTexts.length - 1; i++) {
+                const t1 = hintTexts[i];
+                const t2 = hintTexts[i + 1];
+                const vAir = t2.box.top - t1.box.bottom;
+                if (vAir < 0.5) {
+                  errors.push(`caption-overprint: line ${i} («${t1.text}») and line ${i + 1} («${t2.text}») overprint (v-air ${vAir.toFixed(1)}px < 1px)`);
+                }
+              }
+
+              // Corner bracket crossing check
+              const bracketPaths = [...stageSvg.querySelectorAll("path")].filter((p) => {
+                const d = p.getAttribute("d") || "";
+                return d.includes("14 14") || d.includes("20 20");
+              });
+
+              const intersects = (r1, r2, air = 0.5) =>
+                !(r1.right <= r2.left - air || r1.left >= r2.right + air || r1.bottom <= r2.top - air || r1.top >= r2.bottom + air);
+
+              for (const t of hintTexts) {
+                for (const bp of bracketPaths) {
+                  const bBox = bp.getBoundingClientRect();
+                  if (bBox.top < svgBox.top + 45 && intersects(t.box, bBox, 0.5)) {
+                    errors.push(`caption-bracket-crossing: text «${t.text}» intersects corner bracket path`);
+                    break;
+                  }
+                }
+              }
+            }
+
             return errors;
           }, s);
 

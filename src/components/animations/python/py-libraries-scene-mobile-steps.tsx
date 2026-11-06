@@ -38,9 +38,8 @@ const VIOLET = "var(--net-violet)";
 const INK2 = "var(--ink-2)";
 const INK3 = "var(--ink-3)";
 
-/* greedy wrap — the width is a prop: s4/s5 wrap tighter so no line
-   crosses the BlueprintFrame corner brackets */
-const wrapLines = (s: string, wrap = 40): string[] => {
+/* greedy wrap — wrap budget ensures text stays strictly inside 42..348 and clear of brackets */
+const wrapLines = (s: string, wrap = 34): string[] => {
   if (s.length <= wrap) return [s];
   const out: string[] = [];
   let cur = "";
@@ -52,10 +51,14 @@ const wrapLines = (s: string, wrap = 40): string[] => {
   return out;
 };
 
-/* the hint lane: 3 lines max — fits comfortably above y 44 */
-function Hint({ text, wrap = 40 }: { text: string; wrap?: number }) {
-  const lines = wrapLines(text, wrap).slice(0, 3);
-  const ys = lines.length === 3 ? [12, 23, 34] : lines.length === 2 ? [16, 29] : [22];
+/* the hint lane:
+   - compact (s4/s5): 2 lines max at ys [11, 35], pitch 24 u, real air >= 3 px, clear of corner brackets
+   - standard (s1..s3): up to 3 lines at ys [19, 36, 52], clear of content at y 65 */
+function Hint({ text, wrap = 34, compact = false }: { text: string; wrap?: number; compact?: boolean }) {
+  const lines = wrapLines(text, wrap).slice(0, compact ? 2 : 3);
+  const ys = compact
+    ? (lines.length === 2 ? [11, 35] : [23])
+    : (lines.length === 3 ? [19, 36, 52] : lines.length === 2 ? [19, 36] : [27]);
   return <>{lines.map((ln, i) => <Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>)}</>;
 }
 
@@ -85,7 +88,7 @@ function StepShoulders({ labels: L, stepT }: { labels: PyLibrariesLabels; stepT:
   const landed = u >= 0.97;
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s1Hint} />
+      <Hint text={L.s1Hint} wrap={42} />
       {/* the running import + the bindings table (the D15-line census) */}
       <PyCodePanel x={16} y={65} w={150} lineNumbers={false} size={16} active={0} lines={[
         [["import ", AMBER], ["requests", ACC]],
@@ -207,7 +210,7 @@ const GCODE: Array<Array<[string, string]>> = [
 function StepGiantsC({ labels: L }: { labels: PyLibrariesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s4Hint} wrap={42} />
+      <Hint text={L.s4Hint} compact />
       {/* variables table LEFT: all 3 modules bound with pitch 22, inside table box */}
       <PyVarsTable x={16} y={46} w={174} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
         { name: "requests", value: "module" }, { name: "np", value: "module", fresh: true }, { name: "pd", value: "module" },
@@ -242,13 +245,13 @@ function StepCommunityC({ labels: L }: { labels: PyLibrariesLabels }) {
   const note = wrapLines(L.starsNote, 22).slice(0, 3);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s5Hint} wrap={42} />
+      <Hint text={L.s5Hint} compact />
       {/* the bindings table LEFT, the running import RIGHT — the note
           and the constellation fill the right column below it */}
       <PyVarsTable x={16} y={46} w={160} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
         { name: "requests", value: "module" }, { name: "np", value: "module", fresh: true },
       ]} />
-      <PyCodePanel x={184} y={44} w={190} lineNumbers={false} size={16} rowH={22} active={0} lines={[
+      <PyCodePanel x={184} y={46} w={190} lineNumbers={false} size={16} rowH={22} active={0} lines={[
         [["import ", AMBER], ["numpy ", ACC], ["as ", AMBER], ["np", CYAN]],
       ]} />
       {/* the starsNote teaching SURVIVES (the 05:59 order) */}

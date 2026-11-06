@@ -1,9 +1,15 @@
-# py-libraries line+vars phone law red — 2026-11-06T12:20:58.831Z
+# py-libraries line+vars phone law red — 2026-11-06T17:10:23.201Z
 contract: the running line (highlight bar row == census) AND the variables table (exact census rows) are on the phone stage — 390+360 x AR+EN x s1..s5, zero interaction (D15-line, red map 89bc6901)
 contract 05:59: no clip by the bounded frame, no content overlap (>= 1 px max-axis air), the s1 hint renders COMPLETE, L.reachCap visible — born RED on 09ccbb0d, then GREEN
 slices: PF_VW=* PF_LOC=* PF_STEPS=*
-ROW COUNT: 40 rows, 4 red
-s5 ar 390 pixels: overlap: text "مئات آلاف المكتبات" x rect(160,40) air -1.6px
-s5 ar 360 pixels: overlap: text "مئات آلاف المكتبات" x rect(146,37) air -1.7px
-s5 en 390 pixels: overlap: text "hundreds of thousands" x rect(160,40) air -1.6px
-s5 en 360 pixels: overlap: text "hundreds of thousands" x rect(146,37) air -1.7px
+ROW COUNT: 40 rows, 10 red
+s4 ar 390 pixels: clip: text (71,-2..269,16) outside the visible band (svg 340x201, innerBottom 201) | overlap: text "و pandas تختصر عملًا" x text "import numpy as np" air 0.3px
+s5 ar 390 pixels: clip: text (92,-2..250,16) outside the visible band (svg 340x201, innerBottom 201) | overlap: text "المكتبات تترابط خلف برنا" x rect(160,38) air -0.6px | text "المكتبات تترابط خلف " x text "import numpy as np" air -0.6px
+s4 ar 360 pixels: clip: text (65,-2..245,14) outside the visible band (svg 310x183, innerBottom 183) | overlap: text "و pandas تختصر عملًا" x text "import numpy as np" air 0.7px
+s5 ar 360 pixels: clip: text (84,-2..227,14) outside the visible band (svg 310x183, innerBottom 183) | overlap: text "المكتبات تترابط خلف برنا" x rect(146,35) air 0.1px | text "المكتبات تترابط خلف " x text "import numpy as np" air -0.1px
+s1 en 390 pixels: hint: the top block [Standing on the shoulders of others: the shoulder-staircase …] ≠ the s1Hint label («Standing on the shoulders of others: the shoulder-staircase …»)
+s4 en 390 pixels: clip: text (58,-2..283,16) outside the visible band (svg 340x201, innerBottom 201) | overlap: text "numpy, pandas in one" x text "import numpy as np" air 0.3px
+s5 en 390 pixels: clip: text (60,-2..280,16) outside the visible band (svg 340x201, innerBottom 201) | overlap: text "thousands of libraries i" x rect(160,38) air -0.6px | text "thousands of librari" x text "import numpy as np" air -0.6px
+s1 en 360 pixels: hint: the top block [Standing on the shoulders of others: the shoulder-staircase …] ≠ the s1Hint label («Standing on the shoulders of others: the shoulder-staircase …»)
+s4 en 360 pixels: clip: text (52,-2..258,14) outside the visible band (svg 310x183, innerBottom 183) | overlap: text "numpy, pandas in one" x text "import numpy as np" air 0.7px
+s5 en 360 pixels: clip: text (54,-2..256,14) outside the visible band (svg 310x183, innerBottom 183) | overlap: text "thousands of libraries i" x rect(146,35) air 0.1px | text "thousands of librari" x text "import numpy as np" air -0.1px

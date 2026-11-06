@@ -1,10 +1,9 @@
-# py-libraries vars table fit law red — 2026-11-06T12:11:16.823Z
-FAILURES: 8 / 8
-s4 ar 390: clip: row 2 («pd module») bottom 344.1 > table bottom 342.7 | overlap: row 0 («requests module») and row 1 («np module») overprint (v-air -5.8px < 1px) | overlap: row 1 («np module») and row 2 («pd module») overprint (v-air -5.8px < 1px)
-s5 ar 390: clip: row 1 («np module») bottom 302.3 > table bottom 300.8 | overlap: row 0 («requests module») and row 1 («np module») overprint (v-air -5.8px < 1px)
-s4 ar 360: clip: row 2 («pd module») bottom 329.4 > table bottom 328.7 | overlap: row 0 («requests module») and row 1 («np module») overprint (v-air -4.9px < 1px) | overlap: row 1 («np module») and row 2 («pd module») overprint (v-air -4.9px < 1px)
-s5 ar 360: clip: row 1 («np module») bottom 291.2 > table bottom 290.5 | overlap: row 0 («requests module») and row 1 («np module») overprint (v-air -4.9px < 1px)
-s4 en 390: clip: row 2 («pd module») bottom 344.1 > table bottom 342.7 | overlap: row 0 («requests module») and row 1 («np module») overprint (v-air -5.8px < 1px) | overlap: row 1 («np module») and row 2 («pd module») overprint (v-air -5.8px < 1px)
-s5 en 390: clip: row 1 («np module») bottom 302.3 > table bottom 300.8 | overlap: row 0 («requests module») and row 1 («np module») overprint (v-air -5.8px < 1px)
-s4 en 360: clip: row 2 («pd module») bottom 329.4 > table bottom 328.7 | overlap: row 0 («requests module») and row 1 («np module») overprint (v-air -4.9px < 1px) | overlap: row 1 («np module») and row 2 («pd module») overprint (v-air -4.9px < 1px)
-s5 en 360: clip: row 1 («np module») bottom 291.2 > table bottom 290.5 | overlap: row 0 («requests module») and row 1 («np module») overprint (v-air -4.9px < 1px)
+# py-libraries vars table fit law red — 2026-11-06T16:40:12.577Z
+FAILURES: 7 / 8
+s4 ar 390: caption-overprint: line 0 («عمالقة المجتمع: requests و numpy و pandas») and line 1 («— كلٌّ منها يختصر عملًا ضخمًا في سطر») overprint (v-air -2.6px < 1px)
+s5 ar 390: caption-overprint: line 0 («مجتمع بايثون كله خلفك: مئات آلاف المكتبات») and line 1 («تترابط خلف برنامجك») overprint (v-air 0.3px < 1px)
+s4 ar 360: caption-overprint: line 0 («عمالقة المجتمع: requests و numpy و pandas») and line 1 («— كلٌّ منها يختصر عملًا ضخمًا في سطر») overprint (v-air -2.1px < 1px)
+s4 en 390: caption-overprint: line 0 («The community's giants: requests, numpy, pandas —») and line 1 («each crushes huge work into one line») overprint (v-air 0.3px < 1px) | caption-bracket-crossing: text «The community's giants: requests, numpy, pandas —» intersects corner bracket path
+s5 en 390: caption-overprint: line 0 («The whole Python community behind you: hundreds of») and line 1 («thousands of libraries interlink behind your program») overprint (v-air 0.3px < 1px) | caption-bracket-crossing: text «The whole Python community behind you: hundreds of» intersects corner bracket path | caption-bracket-crossing: text «thousands of libraries interlink behind your program» intersects corner bracket path
+s4 en 360: caption-bracket-crossing: text «The community's giants: requests, numpy, pandas —» intersects corner bracket path
+s5 en 360: caption-bracket-crossing: text «The whole Python community behind you: hundreds of» intersects corner bracket path | caption-bracket-crossing: text «thousands of libraries interlink behind your program» intersects corner bracket path

@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 02:25 Berlin — review: c89b48c7 (since 47aa6147)
+
+- **w8b c89b48c7 py-operators phone one-screen fit — REJECTED (pixels).** Law py-operators-phone-fit wired into test:ci (RED 8/8 → GREEN 8/8); token grep 0; no gate weakened. The frames fail at 360 and 390, in both AR and EN:
+  - s1: the last row `7 / 2 = 3.5` sits on the "DWG PY-03 · OPERATORS" title plate and covers half of it. Keep the rows inside the 230 band, above the plate.
+  - s3 EN caption is cut off at "…comparisons return True or". "False" is missing, while AR shows the full sentence. Fit the whole caption.
+  - s3 code line is `ok = 7 >= 7`, but the chips show `7 == 7` and `7 < 3`. No chip shows `>=`. Show the `7 >= 7 → True` that the code and the `ok True` variable state.
+  - s3: the ✓/✗ badges overlap the "True"/"False" text. The track line strikes through the `1024` pill.
+  - Fix these, re-shoot the 8 PNGs and open them before writing VIEWED.md. Git identity is "Z User" again (5th warning): set user.name Omar, user.email omaroped1@gmail.com.
+- Still open from 02:18: w8b py-modules s1/s3, w8b py-loops s1, w0b rb-ik 8 debt rows, w3e s1..s5 census, w6d py-exceptions/py-files.
+
 ## 02:18 Berlin — watcher review: 3350d1b3, 6b578a8d
 
 - **w8b 3350d1b3 py-modules phone fit — PARTIAL (reopened).** Fit/test wiring accepted. Pixels fail in all 8 frames:

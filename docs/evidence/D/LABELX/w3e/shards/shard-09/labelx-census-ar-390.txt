@@ -1,0 +1,75 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 7 concepts · langs=ar · viewports=390x844
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T04:03:53.086Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=18 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-09/shots)
+rows: 34 total · 34 geometry finding row(s) across 4 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED robotics/rb-sensors@390:ar:s1:label-crosses-line:الروبوت@72,326|line@39,346,211x0
+    «الروبوت» (72,326) crossed by a line sw=5.0 near (71,346)
+RED robotics/rb-sensors@390:ar:s1:label-crosses-line:١@187,258|line@71,264,130x33
+    «١» (187,258) crossed by a line sw=1.0 near (188,268)
+RED robotics/rb-sensors@390:ar:s1:label-crosses-label:٠@308,327|نقرة@301,343
+    «٠» (308,327) ∩ «نقرة» (301,343) by 4×5 px
+RED robotics/rb-sensors@390:ar:s2:label-crosses-label:٠@308,327|نقرة@301,343
+    «٠» (308,327) ∩ «نقرة» (301,343) by 4×5 px
+RED robotics/rb-sensors@390:ar:s3:label-crosses-line:IMU@297,233|line@310,250,0x23
+    «IMU» (297,233) crossed by a line sw=4.0 near (310,252)
+RED robotics/rb-planning@390:ar:s1:label-crosses-line:A@92,338|circle@85,333,21x21
+    «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+RED robotics/rb-planning@390:ar:s1:label-crosses-line:B@290,212|circle@284,206,21x21
+    «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+RED robotics/rb-planning@390:ar:s1:label-crosses-line:A@92,338|line@96,217,198x126
+    «A» (92,338) crossed by a line sw=6.0 near (96,343)
+RED robotics/rb-planning@390:ar:s1:label-crosses-line:B@290,212|line@96,217,198x126
+    «B» (290,212) crossed by a line sw=6.0 near (288,221)
+RED robotics/rb-planning@390:ar:s2:label-crosses-line:A@92,338|circle@85,333,21x21
+    «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+RED robotics/rb-planning@390:ar:s2:label-crosses-line:B@290,212|circle@284,206,21x21
+    «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+RED robotics/rb-planning@390:ar:s3:label-crosses-line:A@92,338|circle@85,333,21x21
+    «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+RED robotics/rb-planning@390:ar:s3:label-crosses-line:B@290,212|circle@284,206,21x21
+    «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+RED robotics/rb-planning@390:ar:s4:label-crosses-line:A@92,338|circle@85,333,21x21
+    «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+RED robotics/rb-planning@390:ar:s4:label-crosses-line:B@290,212|circle@284,206,21x21
+    «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+RED robotics/rb-planning@390:ar:s4:label-crosses-line:B@290,212|polyline@96,217,198x126
+    «B» (290,212) crossed by a polyline sw=7.0 near (294,229)
+RED robotics/rb-planning@390:ar:s4:label-crosses-line:A@92,338|line@96,343,2x0
+    «A» (92,338) crossed by a line sw=1.4 near (96,343)
+RED robotics/rb-planning@390:ar:s5:label-crosses-line:A@92,338|circle@85,333,21x21
+    «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+RED robotics/rb-planning@390:ar:s5:label-crosses-line:B@290,212|circle@284,206,21x21
+    «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+RED robotics/rb-planning@390:ar:s5:label-crosses-line:A@92,338|polyline@96,217,198x126
+    «A» (92,338) crossed by a polyline sw=7.0 near (96,343)
+RED robotics/rb-planning@390:ar:s5:label-crosses-line:B@290,212|polyline@96,217,198x126
+    «B» (290,212) crossed by a polyline sw=7.0 near (294,229)
+RED robotics/rb-ros@390:ar:s1:label-crosses-line:نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10
+    «نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros@390:ar:s2:label-crosses-line:نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10
+    «نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros@390:ar:s3:label-crosses-line:نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10
+    «نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros@390:ar:s4:label-crosses-line:نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10
+    «نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros@390:ar:s5:label-crosses-line:نظام ROS 2 والمحاكاة@120,198|line@195,189,0x10
+    «نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety@390:ar:s1:label-crosses-line:السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10
+    «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety@390:ar:s2:label-crosses-line:السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10
+    «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety@390:ar:s3:label-crosses-line:السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10
+    «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety@390:ar:s4:label-crosses-line:السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10
+    «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety@390:ar:s4:label-crosses-label:١@114,319|توقف ٥٠ سم · ٣٠ سم@64,315
+    «١» (114,319) ∩ «توقف ٥٠ سم · ٣٠ سم» (64,315) by 4×14 px
+RED robotics/rb-safety@390:ar:s4:label-crosses-label:٢@137,319|توقف ٥٠ سم · ٣٠ سم@64,315
+    «٢» (137,319) ∩ «توقف ٥٠ سم · ٣٠ سم» (64,315) by 7×14 px
+RED robotics/rb-safety@390:ar:s5:label-crosses-line:السلامة والتطبيقات والأخلاق@105,198|line@195,189,0x10
+    «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety@390:ar:s5:label-crosses-label:والسؤال باقٍ@163,238|من المسؤول حين تخطئ الآلة؟@115,256
+    «والسؤال باقٍ» (163,238) ∩ «من المسؤول حين تخطئ الآلة؟» (115,256) by 64×4 px

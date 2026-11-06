@@ -1,0 +1,433 @@
+{
+ "scope": {
+  "langs": [
+   "ar"
+  ],
+  "vws": [
+   360
+  ],
+  "concepts": 8
+ },
+ "rows": [
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 360,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الهدف المطلوب» (71,231) crossed by a path sw=2.4 near (139,234)",
+   "sig": "الهدف المطلوب@71,231|path@116,229,129x11"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 360,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الهدف المطلوب» (71,231) crossed by a line sw=3.4 near (71,230)",
+   "sig": "الهدف المطلوب@71,231|line@71,226,0x19"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 360,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«المتحكم» (240,224) ∩ «PID» (251,238) by 22×2 px",
+   "sig": "المتحكم@240,224|PID@251,238"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 360,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«فجوة الخطأ» (236,286) crossed by a line sw=2.0 near (260,286)",
+   "sig": "فجوة الخطأ@236,286|line@260,275,0x32"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«نيوتن» (283,305) crossed by a path sw=2.4 near (284,322)",
+   "sig": "نيوتن@283,305|path@85,322,209x17"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«٢٠» (305,284) ∩ «الزمن · ث» (281,297) by 10×4 px",
+   "sig": "٢٠@305,284|الزمن · ث@281,297"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«P» (289,318) ∩ «I» (291,330) by 6×4 px",
+   "sig": "P@289,318|I@291,330"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«I» (291,330) ∩ «D» (289,343) by 6×4 px",
+   "sig": "I@291,330|D@289,343"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الكاميرا» (242,236) crossed by a line sw=1.3 near (248,251)",
+   "sig": "الكاميرا@242,236|line@220,250,28x31"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الكاميرا» (242,236) crossed by a line sw=1.3 near (248,251)",
+   "sig": "الكاميرا@242,236|line@230,250,19x22"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«الكاميرا» (242,236) ∩ «P» (253,235) by 8×14 px",
+   "sig": "الكاميرا@242,236|P@253,235"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 360,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)",
+   "sig": "درجات الحرية والحركة الأمام…@101,192|line@180,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 360,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)",
+   "sig": "درجات الحرية والحركة الأمام…@101,192|line@180,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)",
+   "sig": "درجات الحرية والحركة الأمام…@101,192|line@180,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«١» (157,361) crossed by a line sw=2.0 near (156,363)",
+   "sig": "١@157,361|line@143,347,17x20"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)",
+   "sig": "درجات الحرية والحركة الأمام…@101,192|line@180,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«x» (200,386) crossed by a path sw=1.4 near (201,394)",
+   "sig": "x@200,386|path@156,394,48x19"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (177,363) crossed by a line sw=1.6 near (180,378)",
+   "sig": "y@177,363|line@180,378,0x13"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«كل مفصل يدير الوصلات التي ب…» (100,234) ∩ «نجمع الحدود واحدًا واحدًا ح…» (72,251) by 162×2 px",
+   "sig": "كل مفصل يدير الوصلات التي ب…@100,234|نجمع الحدود واحدًا واحدًا ح…@72,251"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 360,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)",
+   "sig": "درجات الحرية والحركة الأمام…@101,192|line@180,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 360,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«R = ٠.٩٩ م» (206,410) crossed by a line sw=2.0 near (208,413)",
+   "sig": "R = ٠.٩٩ م@206,410|line@131,413,99x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 360,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«R = ٠.٩٩ م» (206,410) crossed by a line sw=1.6 near (213,413)",
+   "sig": "R = ٠.٩٩ م@206,410|line@208,413,6x7"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 360,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«R = ٠.٩٩ م» (206,410) crossed by a line sw=1.6 near (225,413)",
+   "sig": "R = ٠.٩٩ م@206,410|line@219,413,6x7"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 360,
+   "lang": "ar",
+   "step": 6,
+   "kind": "label-crosses-line",
+   "detail": "«درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)",
+   "sig": "درجات الحرية والحركة الأمام…@101,192|line@180,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 360,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 360,
+   "lang": "ar",
+   "step": 2,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 360,
+   "lang": "ar",
+   "step": 5,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 360,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«١» (98,319) crossed by a line sw=1.4 near (102,323)",
+   "sig": "١@98,319|line@100,322,3x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 360,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«١» (98,319) crossed by a line sw=1.4 near (102,323)",
+   "sig": "١@98,319|line@100,322,3x2"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (256,205) crossed by a line sw=1.4 near (259,222)",
+   "sig": "٣@256,205|line@257,221,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٤» (96,205) crossed by a line sw=1.4 near (99,219)",
+   "sig": "٤@96,205|line@95,219,4x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«١» (98,319) crossed by a line sw=1.6 near (101,327)",
+   "sig": "١@98,319|line@100,281,49x47"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (257,319) crossed by a line sw=1.6 near (257,327)",
+   "sig": "٢@257,319|line@149,281,111x47"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (256,205) crossed by a line sw=1.6 near (257,217)",
+   "sig": "٣@256,205|line@149,215,111x67"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٤» (96,205) crossed by a line sw=1.6 near (103,219)",
+   "sig": "٤@96,205|line@100,215,49x67"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«٣» (256,205) crossed by a line sw=1.0 near (259,222)",
+   "sig": "٣@256,205|line@257,221,2x3"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«٤» (96,205) crossed by a line sw=1.0 near (99,219)",
+   "sig": "٤@96,205|line@95,219,4x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (254,285) crossed by a line sw=11.1 near (261,296)",
+   "sig": "٢@254,285|line@257,289,6x16"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (284,281) crossed by a line sw=13.7 near (289,294)",
+   "sig": "٢@284,281|line@283,286,10x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (284,281) crossed by a line sw=12.4 near (292,281)",
+   "sig": "٢@284,281|line@289,266,4x20"
+  }
+ ]
+}

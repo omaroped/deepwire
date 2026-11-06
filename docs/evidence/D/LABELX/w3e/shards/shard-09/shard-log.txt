@@ -1,0 +1,65 @@
+shard 9 robotics-b ar@390 start 2026-11-06T04:00:29.656Z
+knobs: CONCEPTS=rb-planning,rb-ros,rb-safety,rb-see-think-act,rb-sensors,rb-slam,rb-vision LABELX_LANG=ar LABELX_WIDTHS=390
+runner: docs/evidence/D/LABELX/w5c/labelx-census.mjs (byte-verbatim, env-driven)
+build: k8FSkBGP4WU_UhHewT1yl
+
+✓ labelx: the whole fleet enumerated (fail-closed floor 45 concepts)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (7 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@390 robotics/rb-see-think-act: done
+  RED robotics/rb-sensors s1 ar@390 [label-crosses-line] «الروبوت» (72,326) crossed by a line sw=5.0 near (71,346)
+  RED robotics/rb-sensors s1 ar@390 [label-crosses-line] «١» (187,258) crossed by a line sw=1.0 near (188,268)
+  RED robotics/rb-sensors s1 ar@390 [label-crosses-label] «٠» (308,327) ∩ «نقرة» (301,343) by 4×5 px
+  RED robotics/rb-sensors s2 ar@390 [label-crosses-label] «٠» (308,327) ∩ «نقرة» (301,343) by 4×5 px
+  RED robotics/rb-sensors s3 ar@390 [label-crosses-line] «IMU» (297,233) crossed by a line sw=4.0 near (310,252)
+  · ar@390 robotics/rb-sensors: done
+  [skip] probe rb-slam s1 hung >30s — ar@390 page skipped, browser relaunched
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed
+… reusing the current standalone build
+  · ar@390 robotics/rb-slam: done
+  RED robotics/rb-planning s1 ar@390 [label-crosses-line] «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+  RED robotics/rb-planning s1 ar@390 [label-crosses-line] «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+  RED robotics/rb-planning s1 ar@390 [label-crosses-line] «A» (92,338) crossed by a line sw=6.0 near (96,343)
+  RED robotics/rb-planning s1 ar@390 [label-crosses-line] «B» (290,212) crossed by a line sw=6.0 near (288,221)
+  RED robotics/rb-planning s2 ar@390 [label-crosses-line] «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+  RED robotics/rb-planning s2 ar@390 [label-crosses-line] «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+  RED robotics/rb-planning s3 ar@390 [label-crosses-line] «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+  RED robotics/rb-planning s3 ar@390 [label-crosses-line] «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+  RED robotics/rb-planning s4 ar@390 [label-crosses-line] «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+  RED robotics/rb-planning s4 ar@390 [label-crosses-line] «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+  RED robotics/rb-planning s4 ar@390 [label-crosses-line] «B» (290,212) crossed by a polyline sw=7.0 near (294,229)
+  RED robotics/rb-planning s4 ar@390 [label-crosses-line] «A» (92,338) crossed by a line sw=1.4 near (96,343)
+  RED robotics/rb-planning s5 ar@390 [label-crosses-line] «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+  RED robotics/rb-planning s5 ar@390 [label-crosses-line] «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+  RED robotics/rb-planning s5 ar@390 [label-crosses-line] «A» (92,338) crossed by a polyline sw=7.0 near (96,343)
+  RED robotics/rb-planning s5 ar@390 [label-crosses-line] «B» (290,212) crossed by a polyline sw=7.0 near (294,229)
+  · ar@390 robotics/rb-planning: done
+  · ar@390 robotics/rb-vision: done
+  RED robotics/rb-ros s1 ar@390 [label-crosses-line] «نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-ros s2 ar@390 [label-crosses-line] «نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-ros s3 ar@390 [label-crosses-line] «نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-ros s4 ar@390 [label-crosses-line] «نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-ros s5 ar@390 [label-crosses-line] «نظام ROS 2 والمحاكاة» (120,198) crossed by a line sw=1.5 near (195,200)
+  · ar@390 robotics/rb-ros: done
+  RED robotics/rb-safety s1 ar@390 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-safety s2 ar@390 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-safety s3 ar@390 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-safety s4 ar@390 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-safety s4 ar@390 [label-crosses-label] «١» (114,319) ∩ «توقف ٥٠ سم · ٣٠ سم» (64,315) by 4×14 px
+  RED robotics/rb-safety s4 ar@390 [label-crosses-label] «٢» (137,319) ∩ «توقف ٥٠ سم · ٣٠ سم» (64,315) by 7×14 px
+  RED robotics/rb-safety s5 ar@390 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (105,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-safety s5 ar@390 [label-crosses-label] «والسؤال باقٍ» (163,238) ∩ «من المسؤول حين تخطئ الآلة؟» (115,256) by 64×4 px
+  · ar@390 robotics/rb-safety: done
+  census rows → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-09/labelx-census-ar-390.json
+  catalog → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-09/labelx-census-ar-390.txt
+  label-crosses-line: 29
+  label-crosses-label: 5
+labelx-census: 7 concepts × 390 px × ar — 34 finding row(s) — 1 hung op(s) skipped-with-reason at the 30s bound — 18 finding frame(s) in /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-09/shots
+labelx-census: reports-only run complete (findings never fail this exit; the catalog owns the debt)
+
+[driver] end 2026-11-06T04:03:53.127Z elapsed 203s childExit 0/null json=labelx-census-ar-390.json

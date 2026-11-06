@@ -1,0 +1,373 @@
+{
+ "scope": {
+  "langs": [
+   "en"
+  ],
+  "vws": [
+   390
+  ],
+  "concepts": 7
+ },
+ "rows": [
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«the rover» (65,326) crossed by a line sw=5.0 near (64,346)",
+   "sig": "the rover@65,326|line@39,346,211x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«the rover» (65,326) crossed by a line sw=1.0 near (113,326)",
+   "sig": "the rover@65,326|line@71,297,70x49"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«1» (185,258) crossed by a line sw=1.0 near (186,268)",
+   "sig": "1@185,258|line@71,264,130x33"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«the encoder» (274,232) ∩ «wheel» (292,246) by 37×4 px",
+   "sig": "the encoder@274,232|wheel@292,246"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«0» (306,327) ∩ «ticks» (296,343) by 9×5 px",
+   "sig": "0@306,327|ticks@296,343"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«the encoder» (274,232) ∩ «wheel» (292,246) by 37×4 px",
+   "sig": "the encoder@274,232|wheel@292,246"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«0» (306,327) ∩ «ticks» (296,343) by 9×5 px",
+   "sig": "0@306,327|ticks@296,343"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«IMU» (297,233) crossed by a line sw=4.0 near (310,252)",
+   "sig": "IMU@297,233|line@310,250,0x23"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«A» (92,338) crossed by a circle sw=3.0 near (100,353)",
+   "sig": "A@92,338|circle@85,333,21x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,212) crossed by a circle sw=3.0 near (298,227)",
+   "sig": "B@290,212|circle@284,206,21x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«A» (92,338) crossed by a line sw=6.0 near (96,343)",
+   "sig": "A@92,338|line@96,217,198x126"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,212) crossed by a line sw=6.0 near (288,221)",
+   "sig": "B@290,212|line@96,217,198x126"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«A» (92,338) crossed by a circle sw=3.0 near (100,353)",
+   "sig": "A@92,338|circle@85,333,21x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,212) crossed by a circle sw=3.0 near (298,227)",
+   "sig": "B@290,212|circle@284,206,21x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«A» (92,338) crossed by a circle sw=3.0 near (100,353)",
+   "sig": "A@92,338|circle@85,333,21x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,212) crossed by a circle sw=3.0 near (298,227)",
+   "sig": "B@290,212|circle@284,206,21x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«A» (92,338) crossed by a circle sw=3.0 near (100,353)",
+   "sig": "A@92,338|circle@85,333,21x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,212) crossed by a circle sw=3.0 near (298,227)",
+   "sig": "B@290,212|circle@284,206,21x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,212) crossed by a polyline sw=7.0 near (294,229)",
+   "sig": "B@290,212|polyline@96,217,198x126"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«A» (92,338) crossed by a line sw=1.4 near (96,343)",
+   "sig": "A@92,338|line@96,343,2x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«A» (92,338) crossed by a circle sw=3.0 near (100,353)",
+   "sig": "A@92,338|circle@85,333,21x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,212) crossed by a circle sw=3.0 near (298,227)",
+   "sig": "B@290,212|circle@284,206,21x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«A» (92,338) crossed by a polyline sw=7.0 near (96,343)",
+   "sig": "A@92,338|polyline@96,217,198x126"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«B» (290,212) crossed by a polyline sw=7.0 near (294,229)",
+   "sig": "B@290,212|polyline@96,217,198x126"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "ROS 2 & Simulation@121,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "ROS 2 & Simulation@121,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "ROS 2 & Simulation@121,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "ROS 2 & Simulation@121,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "ROS 2 & Simulation@121,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Safety, Applications & Ethi…@85,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Safety, Applications & Ethi…@85,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Safety, Applications & Ethi…@85,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Safety, Applications & Ethi…@85,198|line@195,189,0x10"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«1» (112,319) ∩ «stop 50 cm · 30 cm» (64,315) by 8×14 px",
+   "sig": "1@112,319|stop 50 cm · 30 cm@64,315"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«2» (136,319) ∩ «stop 50 cm · 30 cm» (64,315) by 8×14 px",
+   "sig": "2@136,319|stop 50 cm · 30 cm@64,315"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Safety, Applications & Ethi…@85,198|line@195,189,0x10"
+  }
+ ]
+}

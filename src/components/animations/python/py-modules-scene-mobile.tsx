@@ -22,7 +22,8 @@ import { Scene, Lbl, Chip, Check, Cross, Aura } from "../shared";
 import type { PyModulesLabels } from "./py-modules-labels";
 import { PyCodePanel } from "./py-code-panel"; /* D15-line: the running line + bar, same machinery as desktop */
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
-import { Hint, MCard, Fade, Stamp, Flight, arrowHead, FileGlyph, MCrate, MRow, MVars, MDoor, MFlap, StepFromImport, StepPackages } from "./py-modules-scene-mobile-parts";
+import { Hint, MCard, Fade, Stamp, Flight, arrowHead, FileGlyph, MCrate, MRow, MVars, MDoor, MFlap, StepPackages } from "./py-modules-scene-mobile-parts";
+import { PyModulesFileFit, PyModulesFromFit } from "./py-modules-scene-mobile-steps";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";
@@ -36,12 +37,15 @@ const STAGE = "var(--stage-ink)";
 export function PyModulesMobileScene({ step, stepT = 0, labels: L }: {
   step: number; stepT: number; labels: PyModulesLabels;
 }) {
+  /* FL65-w8b: the census-red steps s1 + s3 ride the compact
+     390x230 bounded-fit redraws (the FL27/w7c pattern) — the
+     680 canvas keeps the uncensus'd s2/s4/s5 until their own order. */
+  if (step === 0) return <PyModulesFileFit labels={L} />;
+  if (step === 2) return <PyModulesFromFit labels={L} />;
   return (
     <Scene title={L.title} dwg="DWG PY-12 · MODULES" accentVar={ACC} w={390} h={680}>
       <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
-      {step === 0 ? <StepFileToModule labels={L} /> : null}
       {step === 1 ? <StepImport labels={L} /> : null}
-      {step === 2 ? <StepFromImport labels={L} stepT={stepT} /> : null}
       {step === 3 ? <StepMainGuard labels={L} /> : null}
       {step === 4 ? <StepPackages labels={L} /> : null}
     </Scene>
@@ -49,50 +53,6 @@ export function PyModulesMobileScene({ step, stepT = 0, labels: L }: {
 }
 
 /* ---------- step 1: the file becomes a module ---------- */
-function StepFileToModule({ labels: L }: { labels: PyModulesLabels }) {
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s1Hint} />
-      {/* D15-line: the line that makes the file a module runs here */}
-      <Fade delay={0.15}>
-        <PyCodePanel x={16} y={118} w={358} lineNumbers={false} size={16} active={0} lines={[
-          <text key="import-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
-            <tspan fill={AMBER} fontWeight={700}>import</tspan><tspan fill={CYAN} fontWeight={600}> mytools</tspan>
-          </text>,
-        ]} />
-      </Fade>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [0, 0, 90, 150], scaleX: [1, 1, 0.5, 0.16] }} transition={{ delay: 0.3, duration: 1.9, times: [0, 0.2, 0.5, 1], ease: "linear" }} style={{ transformOrigin: "74px 260px" }}>
-        <FileGlyph x={34} y={200} w={80} h={120} />
-      </motion.g>
-      <Fade delay={0.35}><Chip x={74} y={348} label={L.fileChip} color={CYAN} fontSize={16} h={28} /></Fade>
-      <motion.path d="M 122 260 L 196 260" fill="none" stroke={ACC} strokeWidth={2.6} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.0, duration: 0.5, ease: "linear" }} />
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.45, duration: 0.1 }}>{arrowHead(202, 260, 0, ACC)}</motion.g>
-      <Fade delay={1.2}><Lbl x={160} y={238} size={16} weight={700} fill={ACC}>import</Lbl></Fade>
-      {/* the crate stamps in; the plate relabels (D14-py) */}
-      <motion.g initial={{ opacity: 0, scale: 1.18, rotate: -3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ delay: 2.0, duration: 0.45, ease: CURVE.standard }} style={{ transformOrigin: "288px 260px" }}>
-        <Aura x={288} y={260} r={110} color={ACC} pulse={false} />
-        <MCrate x={198} y={196} w={180} h={128} label="" />
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0, 0] }} transition={{ delay: 2.2, duration: 1.3, times: [0, 0.12, 0.52, 0.56, 1] }}>
-          <Lbl x={288} y={196.5} size={16} weight={800} fill="var(--card)">{L.fileChip}</Lbl></motion.g>
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }} transition={{ delay: 2.2, duration: 1.3, times: [0, 0.54, 0.62, 1] }}>
-          <Lbl x={288} y={196.5} size={16} weight={800} fill="var(--card)">{L.moduleChip}</Lbl></motion.g>
-        {["greet()", "helper()"].map((nm, i) => (
-          <Stamp key={nm} x={288} y={252 + i * 36} delay={2.55 + i * 0.25} from={1.5}><MRow x={214} y={252 + i * 36} w={148} label={nm} color={GREEN} /></Stamp>
-        ))}
-      </motion.g>
-      <Stamp x={362} y={214} delay={3.35}><Check x={362} y={214} size={16} color={GREEN} /></Stamp>
-      <Fade delay={3.55}><Lbl x={288} y={352} size={16} fill={INK2}>{L.wholeModule}</Lbl></Fade>
-      <MCard>
-        <Lbl x={195} y={478} size={16} weight={700} fill={CYAN}>{L.fileChip}{L.flowArrow}{L.moduleChip}</Lbl>
-        <g data-dw-code="true"><Lbl x={195} y={516} size={16} fill={STAGE}><tspan fill={CYAN}>{L.fileChip}</tspan><tspan fill={INK2}> → </tspan><tspan fill={ACC} fontWeight={800}>{L.moduleChip}</tspan></Lbl></g>
-        <Lbl x={195} y={554} size={16} weight={700} fill={GREEN}>{L.wholeModule} ✓</Lbl>
-        <g data-dw-code="true"><Lbl x={195} y={592} size={16} fill={INK2}><tspan fill={GREEN}>greet()</tspan><tspan fill={INK2}> · </tspan><tspan fill={GREEN}>helper()</tspan></Lbl></g>
-      </MCard>
-    </motion.g>
-  );
-}
-
-/* ---------- step 2: import fetches the whole module ---------- */
 function StepImport({ labels: L }: { labels: PyModulesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>

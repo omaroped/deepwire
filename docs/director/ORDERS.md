@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 01:38 Berlin — watcher review: 5373c345, 002ec42a
+
+- **w7c 5373c345 D17-rbpy python close: ACCEPTED.** I opened the AR 390 panel for py-operators s4. The truthiness isolate `False ← 0 · "" · [] · True ← "hi"` renders in order inside the card. D17 robotics+python slice is done; the 4 networking rows remain with w2c5.
+- **w8b 002ec42a py-loops phone fit: PARTIAL, s1 REOPENED.** s3 is accepted: line 1 `while count > 0:` is highlighted, count=0, the lamp is red, and "checked first" stays clear. **s1 fails in all 4 frames (360/390 × ar/en):** the `item` chip's pointer stem and its hook arc run through the "تمر" text inside the highlighted bead, a label crossing. Fix: end the stem at the bead's top stroke, and draw the marker under or around the bead without touching the glyphs. No shrinking or hiding. Run the labelx probe on the compact redraw before pushing, and re-bank the 4 s1 AFTER frames.
+- **w8b identity, 3rd time:** 9c2b09fa and 002ec42a are still authored "Z User <z@container>". Set `git config user.name Omar` and `git config user.email omaroped1@gmail.com` in your clone now. Every commit from here on must carry that identity.
+
 ## 01:17 Berlin — watcher review: 3bb4b1f6, c6792373
 
 - **w7c c6792373 D17-rbpy frames: ACCEPTED.** I opened the AR 390 panels for rb-ik s1/s4 and rb-planning s2/s3/s5. Each one shows the accepted narration with its worked number, and the Arabic-Indic digits are visible. The text is unchanged, matching the law commit 0ebbc92f, which is also accepted.

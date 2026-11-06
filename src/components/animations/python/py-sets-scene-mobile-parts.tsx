@@ -130,8 +130,8 @@ export function StepUnion({ labels: L }: { labels: PySetsLabels }) {
         </Pop>
       ))}
       <Fade delay={1.9}>
-        <Lbl x={118} y={302} size={16} weight={700} fill={CYAN}>s1</Lbl>
-        <Lbl x={288} y={302} size={16} weight={700} fill={VIOLET}>s2</Lbl>
+        <Lbl x={150} y={314} size={16} weight={700} fill={CYAN}>s1</Lbl>
+        <Lbl x={255} y={314} size={16} weight={700} fill={VIOLET}>s2</Lbl>
       </Fade>
       <MarkPop x={312} y={126} delay={3.5} size={18} />
       <MCard>
@@ -188,8 +188,8 @@ export function StepIntersection({ labels: L }: { labels: PySetsLabels }) {
         </motion.g>
       ))}
       <Fade delay={1.9}>
-        <Lbl x={118} y={302} size={16} weight={700} fill={CYAN}>s1</Lbl>
-        <Lbl x={288} y={302} size={16} weight={700} fill={VIOLET}>s2</Lbl>
+        <Lbl x={150} y={314} size={16} weight={700} fill={CYAN}>s1</Lbl>
+        <Lbl x={255} y={314} size={16} weight={700} fill={VIOLET}>s2</Lbl>
       </Fade>
       <MarkPop x={300} y={126} delay={2.8} size={18} />
       <MCard>

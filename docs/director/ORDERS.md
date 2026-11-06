@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-11-06 18:20 — agy/labelx 893382ec py-tuples REOPENED (R2)
+- s3 AR 360: swap boxes cut off by the stage bottom; s4 AR 360: hash() chip and "frozen" cut off.
+- s3 EN 390: 5/9 chips sit on box borders; purple line crosses box a's value.
+- No law change: the census still cannot see clipped or overlapping shapes. Extend it first (RED on these frames), then fix, GREEN, frames.
+- Also: rb-safety s4 reopened 18:00 (gripper touches the cart); rb planning eda4148a and kinematics 15e2e275 accepted on agy/rb.
+
 ## 2026-11-06 17:45 — agy lanes review 3
 - 14:12–17:16: all three agy workers were down (killed with the Director's shell); resumed 17:16, now detached (setsid).
 - agy/py 67a8bdde py-dicts s4 (chips + k/v vars fit) ACCEPTED; d2f355a0 py-exceptions s2 (caption fits, net + ball shown) ACCEPTED. Laws extended, not weakened.

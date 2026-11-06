@@ -24,11 +24,15 @@
  *    detectBox), no hand-authored edge matrix survives in the lane
  *    files, and the scene owns the SSR-safe narrow branch.
  * D. L6 + PHONE 390: the EN labels carry no Arabic-Indic digits; the
- *    authored composition renders the 390×680 Scene, draws the grid
- *    from the kit's geometry tables, nothing authored under 16 u
- *    (the vt stage scale lands 16 u at ≈12.7 px @360 / ≈13.9 px @390
- *    — the lead's 14:25Z law: ≥12 px rendered at BOTH 360 AND 390),
- *    literal coordinates inside the arena.
+ *    authored composition owns the 390×228 first-view band (AMENDED
+ *    2026-11-06, w0b, Director 08:30 — the old 390×680 portrait pin
+ *    WAS the tall-canvas debt the w3e all-steps census disclosed and
+ *    the born-RED rb-vision-phone-fit law retired; every other D
+ *    check byte-kept), draws the grid from the kit's geometry
+ *    tables, nothing authored under 16 u (the band scale lands 16 u
+ *    at ≈12.7 px @360 / ≈13.9 px @390 — the lead's 14:25Z law:
+ *    ≥12 px rendered at BOTH 360 AND 390), literal coordinates
+ *    inside the band.
  * E. FILE BUDGET: every rb-vision file ≤ 400 lines.
  */
 import { readFileSync } from "node:fs";
@@ -165,8 +169,8 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
     ok(`rb-vision EN label ${name} carries no Arabic-Indic digits`, noArabicDigits(L));
   }
 }
-ok("the mobile composition renders the 390×680 Scene",
-  mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
+ok("the mobile composition owns the 390×228 first-view band (rb-vision-phone-fit)",
+  mobSrc.includes('viewBox="0 0 390 228"') && mobSrc.includes("MPanel"));
 ok(`the phone pitch fits the arena (${PIX_COLS} cols × ${M_PITCH} px = ${PIX_COLS * M_PITCH} ≤ 390) and is the phone twin of the desktop pitch`,
   PIX_COLS * M_PITCH <= 390 && M_PITCH < PITCH);
 ok("the phone grid draws the kit's PIX data through its own geometry",
@@ -179,7 +183,7 @@ ok("the phone grid draws the kit's PIX data through its own geometry",
   const xs = [...mobSrc.matchAll(/(?:^|[^.\w])x=\{(\d+)\}/g)].map((m) => Number(m[1]));
   const ys = [...mobSrc.matchAll(/(?:^|[^.\w])y=\{(\d+)\}/g)].map((m) => Number(m[1]));
   ok(`all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
-  ok(`all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
+  ok(`all ${ys.length} literal y coordinates inside 0..228`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 228));
 }
 
 /* ============================================================

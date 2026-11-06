@@ -43,14 +43,14 @@ const DANGER = "var(--danger)";
 const INK2 = "var(--ink-2)";
 const STAGE = "var(--stage-ink)";
 
-/* greedy wrap at 40 chars — lines stay ≤ 333 px inside the 358 px stage */
+/* greedy wrap at 32 chars — lines stay <= 2, clear of corner brackets */
 const wrapLines = (s: string): string[] => {
-  if (s.length <= 40) return [s];
+  if (s.length <= 32) return [s];
   const out: string[] = [];
   let cur = "";
   for (const w of s.split(" ")) {
     const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 40 && cur) { out.push(cur); cur = w; } else { cur = cand; }
+    if (cand.length > 32 && cur) { out.push(cur); cur = w; } else { cur = cand; }
   }
   if (cur) out.push(cur);
   return out;
@@ -59,9 +59,9 @@ const wrapLines = (s: string): string[] => {
 export function PyTuplesMobileScene({ step, stepT = 0, labels: L }: {
   step: number; stepT: number; labels: PyTuplesLabels;
 }) {
+  /* phone composition: bounded 390x230 fit (the w={390} h={680} canvas retired) */
   return (
-    <Scene title={L.title} dwg="DWG PY-10 · TUPLES" accentVar={ACC} w={390} h={680}>
-      <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
+    <Scene title={L.title} dwg="DWG PY-10 · TUPLES" accentVar={ACC} w={390} h={230}>
       {step === 0 ? <StepFreeze labels={L} /> : null}
       {step === 1 ? <StepRead labels={L} /> : null}
       {step === 2 ? <StepPack labels={L} /> : null}
@@ -76,36 +76,29 @@ function StepFreeze({ labels: L }: { labels: PyTuplesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s1Hint} />
-      {/* D15-line: the freeze line runs (the bar ON it) + the t table —
-          side-by-side upper band clears the seal band below */}
-      <PyCodePanel x={16} y={104} w={196} lineNumbers={false} size={16} active={0}
+      {/* Upper band: Code panel + Vars table side-by-side (y=44..102) */}
+      <PyCodePanel x={16} y={44} w={196} lineNumbers={false} size={16} active={0}
         lines={[[["t", VIOLET], [" = (", INK2], ["10, 20, 30", CYAN], [")", INK2]]]} />
-      <PyVarsTable x={220} y={104} w={154} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={218} y={44} w={156} rowH={18} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "t", value: "(10, 20, 30)" }]} />
-      {/* the seal band wraps the row (draws itself); clasp + wax seal shut it — separate band */}
-      <motion.rect x={44} y={190} width={302} height={72} rx={14} fill="var(--card)" stroke={CYAN} strokeWidth={2.6}
+      {/* Seal band (y=108..144): wraps the row, clasp + wax seal inside */}
+      <motion.rect x={44} y={108} width={302} height={36} rx={9} fill="var(--card)" stroke={CYAN} strokeWidth={2.4}
         initial={{ pathLength: 0, fillOpacity: 0 }} animate={{ pathLength: 1, fillOpacity: 1 }}
         transition={{ pathLength: { delay: 0.35, duration: 0.7, ease: "linear" }, fillOpacity: { delay: 0.6, duration: 0.4 } }} />
       {["10", "20", "30"].map((v, i) => (
-        <Fade key={v} delay={0.25 + i * 0.25} dy={14}>
-          <TupleCell x={111 + i * 84} y={226} value={v} w={76} h={52} size={16} />
+        <Fade key={v} delay={0.25 + i * 0.25} dy={8}>
+          <TupleCell x={111 + i * 84} y={126} value={v} w={72} h={28} size={16} />
         </Fade>
       ))}
-      <Fade delay={1.2}><rect x={322} y={176} width={26} height={28} rx={6} fill="var(--panel)" stroke={CYAN} strokeWidth={1.6} /></Fade>
-      <Stamp x={335} y={190} delay={1.35} from={1.6}><WaxSeal x={335} y={190} r={13} color={AMBER} /></Stamp>
-      <Stamp x={335} y={190} delay={1.55}><Check x={335} y={190} size={16} color={GREEN} /></Stamp>
-      {/* the mutation attempt — the chip BOUNCES off the sealed band */}
-      <Flight xs={[225, 225, 237, 231]} ys={[396, 302, 316, 310]} times={[0, 0.42, 0.68, 1]} delay={1.9} dur={1.15} hold>
-        <Chip x={0} y={0} label="t[0] = 99" color={DANGER} fontSize={16} h={28} />
+      <Fade delay={1.2}><rect x={324} y={113} width={22} height={26} rx={4} fill="var(--panel)" stroke={CYAN} strokeWidth={1.4} /></Fade>
+      <Stamp x={335} y={126} delay={1.35} from={1.5}><WaxSeal x={335} y={126} r={8} color={AMBER} /></Stamp>
+      <Stamp x={335} y={126} delay={1.55}><Check x={335} y={126} size={16} color={GREEN} /></Stamp>
+      {/* Mutation attempt lane (y=154..180): chip, cross, label in separate x slots */}
+      <Flight xs={[225, 225, 237, 80]} ys={[170, 150, 166, 166]} times={[0, 0.42, 0.68, 1]} delay={1.9} dur={1.15} hold>
+        <Chip x={0} y={0} label="t[0] = 99" color={DANGER} fontSize={16} h={24} />
       </Flight>
-      <Stamp x={195} y={336} delay={2.55}><Cross x={195} y={336} size={16} color={DANGER} /></Stamp>
-      <Fade delay={2.75}><Lbl x={262} y={336} size={16} weight={700} fill={DANGER}>{L.mutationRejected}</Lbl></Fade>
-      <MCard>
-        <Lbl x={195} y={478} size={16} weight={700} fill={CYAN}>{L.iceLock}</Lbl>
-        <g data-dw-code="true"><Lbl x={195} y={516} size={16} fill={STAGE}><tspan fill={VIOLET} fontWeight={700}>t</tspan><tspan fill={INK2}> = (</tspan>
-          <tspan fill={CYAN} fontWeight={600}>10, 20, 30</tspan><tspan fill={INK2}>)</tspan></Lbl></g>
-        <Lbl x={195} y={566} size={16} weight={700} fill={GREEN}>{L.frozen} ✓</Lbl>
-      </MCard>
+      <Stamp x={160} y={166} delay={2.55}><Cross x={160} y={166} size={16} color={DANGER} /></Stamp>
+      <Fade delay={2.75}><Lbl x={250} y={166} size={16} weight={700} fill={DANGER}>{L.mutationRejected}</Lbl></Fade>
     </motion.g>
   );
 }
@@ -115,46 +108,38 @@ function StepRead({ labels: L }: { labels: PyTuplesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s2Hint} />
-      {/* D15-line: the read AND the rejected write run — TWO panels, the
-          bar ON each row (the law's read+write set), the write keeps its
-          danger edge; the 10 stamp rides inside the read panel below the
-          row (the desktop idiom); the fake MCode band retires */}
-      <PyCodePanel x={16} y={110} w={178} lineNumbers={false} size={16} active={0}
+      {/* Upper band: read code panel on left, vars table on right (y=44..100) */}
+      <PyCodePanel x={16} y={44} w={180} lineNumbers={false} size={16} active={0}
         lines={[[["t", VIOLET], ["[0]", CYAN], [" → ", "var(--ink-3)"]]]} />
-      <PyCodePanel x={206} y={110} w={168} lineNumbers={false} size={16} active={0} stroke={DANGER}
-        lines={[[["t", VIOLET], ["[0]", CYAN], [" = ", INK2], ["99", DANGER]]]} />
-      <Stamp x={140} y={139} delay={1.35} from={1.4}><Lbl x={140} y={139} size={16} weight={800} fill={GREEN}>10</Lbl></Stamp>
-      <PyVarsTable x={178} y={150} w={196} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+      <Stamp x={146} y={58} delay={1.35} from={1.4}><Lbl x={146} y={58} size={16} weight={800} fill={GREEN}>10</Lbl></Stamp>
+      <PyVarsTable x={208} y={44} w={166} rowH={18} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "t", value: "(10, 20, 30)" }]} />
-      {/* the frozen strip + index rail — the group SHAKES on the write attempt */}
-      <Fade delay={0.3} dy={12}>
+
+      {/* Tuple strip + index rail (y=116..150) */}
+      <Fade delay={0.3} dy={8}>
         <motion.g animate={{ x: [0, -3, 3, -3, 3, 0] }}
           transition={{ delay: 2.05, duration: 0.66, times: [0, 0.18, 0.36, 0.54, 0.72, 1], ease: "linear" }}>
-          <MStrip x={195} y={248} items={["10", "20", "30"]} glazed />
+          <MStrip x={195} y={124} items={["10", "20", "30"]} glazed={false} h={28} w={68} />
           {["0", "1", "2"].map((n, i) => (
-            <Stamp key={n} x={111 + i * 84} y={302} delay={0.55 + i * 0.25}><Lbl x={111 + i * 84} y={302} size={16} weight={700} fill={CYAN}>{n}</Lbl></Stamp>
+            <Stamp key={n} x={111 + i * 84} y={144} delay={0.55 + i * 0.25}><Lbl x={111 + i * 84} y={144} size={16} weight={700} fill={CYAN}>{n}</Lbl></Stamp>
           ))}
         </motion.g>
       </Fade>
-      {/* the read arrow draws down into cell 0; the cell flashes green */}
-      <motion.path d="M 100 142 C 96 180 102 208 109 224" fill="none" stroke={GREEN} strokeWidth={2}
+
+      {/* Read arrow down from below code panel into cell 0 */}
+      <motion.path d="M 111 80 L 111 106" fill="none" stroke={GREEN} strokeWidth={2}
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.75, duration: 0.5, ease: "linear" }} />
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.15 }}>{arrowHead(111, 227, 95, GREEN)}</motion.g>
-      <motion.rect x={73} y={222} width={76} height={52} rx={8} fill="none" stroke={GREEN} strokeWidth={2.4}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.15 }}>{arrowHead(111, 108, 90, GREEN)}</motion.g>
+      <motion.rect x={75} y={110} width={72} height={28} rx={8} fill="none" stroke={GREEN} strokeWidth={2.4}
         initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1, 0] }} transition={{ delay: 1.3, duration: 0.9, times: [0, 0.25, 0.45, 0.75, 1] }} />
-      {/* the write attempt: shock ring + Cross over cell 0 */}
-      <motion.circle cx={111} cy={248} r={20} fill="none" stroke={DANGER} strokeWidth={2}
-        initial={{ opacity: 0.7, r: 20 }} animate={{ opacity: 0, r: 48 }} transition={{ delay: 2.15, duration: 0.6, ease: "linear" }} />
-      <Stamp x={111} y={204} delay={2.4}><Cross x={111} y={204} size={17} color={DANGER} /></Stamp>
-      <MCard>
-        <Lbl x={195} y={478} size={16} weight={700} fill={ACC}>{L.readByIndex}</Lbl>
-        <g data-dw-code="true"><Lbl x={195} y={516} size={16} fill={STAGE}><tspan fill={VIOLET} fontWeight={700}>t</tspan>
-          <tspan fill={CYAN} fontWeight={600}>[0]</tspan><tspan fill="var(--ink-3)"> → </tspan><tspan fill={GREEN} fontWeight={800}>10</tspan></Lbl></g>
-        <g data-dw-code="true"><Lbl x={195} y={554} size={16} fill={STAGE}><tspan fill={VIOLET} fontWeight={700}>t</tspan>
-          <tspan fill={CYAN} fontWeight={600}>[0]</tspan><tspan fill={INK2}> = </tspan><tspan fill={DANGER} fontWeight={800}>99</tspan>
-          <tspan fill={DANGER}> → {L.mutationRejected}</tspan></Lbl></g>
-        <Lbl x={195} y={592} size={16} fill={INK2}>{L.staysUnchanged}</Lbl>
-      </MCard>
+
+      {/* Write attempt lane (y=154..186): danger panel + cross + label */}
+      <PyCodePanel x={16} y={154} w={196} lineNumbers={false} size={16} active={0} stroke={DANGER}
+        lines={[[["t", VIOLET], ["[0]", CYAN], [" = ", INK2], ["99", DANGER]]]} />
+      <motion.circle cx={111} cy={124} r={14} fill="none" stroke={DANGER} strokeWidth={2}
+        initial={{ opacity: 0.7, r: 14 }} animate={{ opacity: 0, r: 30 }} transition={{ delay: 2.15, duration: 0.6, ease: "linear" }} />
+      <Stamp x={230} y={170} delay={2.4}><Cross x={230} y={170} size={16} color={DANGER} /></Stamp>
+      <Fade delay={2.6}><Lbl x={295} y={170} size={16} weight={700} fill={DANGER}>{L.mutationRejected}</Lbl></Fade>
     </motion.g>
   );
 }

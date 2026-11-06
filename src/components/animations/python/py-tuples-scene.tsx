@@ -81,7 +81,7 @@ function StepFreeze({ labels: L }: { labels: PyTuplesLabels }) {
       </Fade>
 
       {/* the seal band wraps around the row (draws itself) */}
-      <motion.rect x={318} y={176} width={328} height={68} rx={14} fill="var(--card)" stroke={CYAN} strokeWidth={2.6}
+      <motion.rect x={318} y={176} width={342} height={68} rx={14} fill="var(--card)" stroke={CYAN} strokeWidth={2.6}
         initial={{ pathLength: 0, fillOpacity: 0 }} animate={{ pathLength: 1, fillOpacity: 1 }}
         transition={{ pathLength: { delay: 0.35, duration: 0.7, ease: "linear" }, fillOpacity: { delay: 0.6, duration: 0.4 } }} />
 
@@ -283,9 +283,9 @@ function StepSwap({ labels: L, stepT }: { labels: PyTuplesLabels; stepT: number 
   const dotOp = Math.min(clamp01((u - 0.05) * 14), clamp01((0.96 - u) * 14));
   /* the X-crossing: both dots airborne on one beat, paths mirrored */
   const x5 = q2(390 + 180 * u);
-  const y5 = q2(292 - 34 * Math.sin(Math.PI * u));
+  const y5 = q2(246 - 40 * Math.sin(Math.PI * u));
   const x9 = q2(570 - 180 * u);
-  const y9 = q2(292 + 34 * Math.sin(Math.PI * u));
+  const y9 = q2(334 + 40 * Math.sin(Math.PI * u));
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill={INK2}>{L.s4Hint}</Lbl>

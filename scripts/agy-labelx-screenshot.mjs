@@ -62,8 +62,8 @@ async function main() {
           new Promise((r) => setTimeout(r, 4000)),
         ])).catch(() => {});
 
-        // Try clicking the step button as well to ensure state is selected
-        const btn = await page.$(`button[aria-label*="${stepNum} من"], button[aria-label*="Step ${stepNum} of"], button[aria-label*="${stepNum}"]`);
+        // Step button selector using ^= to avoid matching "من 5" on step 1
+        const btn = await page.$(`button[aria-label^="الخطوة ${stepNum} من"], button[aria-label^="Step ${stepNum} of"]`);
         if (btn) await btn.click().catch(() => {});
 
         // Wait until stage animation has settled

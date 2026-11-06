@@ -45,6 +45,8 @@ function probe(optsArg) {
     out.findings.push({ kind: "stage-missing", detail: "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)", sig: "stage" });
     return out;
   }
+  const frame = stage.closest(".dw-stage-frame") || document.querySelector(".dw-stage-frame") || stage;
+  const fr = frame ? frame.getBoundingClientRect() : stage.getBoundingClientRect();
 
   const vis = (el, minBox = 1.5) => {
     let eff = 1, node = el;
@@ -146,6 +148,73 @@ function probe(optsArg) {
           "label-crosses-label",
           `«${trim(texts[i].str)}» (${ri(a.x)},${ri(a.y)}) ∩ «${trim(texts[j].str)}» (${ri(b.x)},${ri(b.y)}) by ${ox.toFixed(0)}×${oy.toFixed(0)} px`,
           `${trim(texts[i].str)}@${ri(a.x)},${ri(a.y)}|${trim(texts[j].str)}@${ri(b.x)},${ri(b.y)}`
+        );
+      }
+    }
+  }
+
+  // (a) shape-crosses-shape: cards/chips/tables/badges whose boxes intersect when not parent/child
+  const shapes = [];
+  for (const el of stage.querySelectorAll("rect, circle")) {
+    if (el.closest("defs") || el.closest('[aria-hidden="true"]') || el.getAttribute("pointer-events") === "none") continue;
+    const r = vis(el, 4);
+    if (!r) continue;
+    if (r.width >= fr.width * 0.95 && r.height >= fr.height * 0.95) continue;
+    const fill = (el.getAttribute("fill") || "").toLowerCase();
+    if (fill.startsWith("url(#dw-") || fill === "var(--stage-bg)") continue;
+    shapes.push({ el, r, tag: el.tagName.toLowerCase() });
+  }
+
+  for (let i = 0; i < shapes.length; i++) {
+    for (let j = i + 1; j < shapes.length; j++) {
+      const a = shapes[i], b = shapes[j];
+      if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+      if (a.el.parentElement === b.el.parentElement) continue;
+      const ca = a.el.closest("[data-dw-code], [data-dw-vars]");
+      const cb = b.el.closest("[data-dw-code], [data-dw-vars]");
+      if (ca && ca === cb) continue;
+
+      const ox = Math.min(a.r.right, b.r.right) - Math.max(a.r.x, b.r.x);
+      const oy = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.y, b.r.y);
+      if (ox > 1 && oy > 1) {
+        const bInA = b.r.x >= a.r.x - 0.5 && b.r.right <= a.r.right + 0.5 && b.r.y >= a.r.y - 0.5 && b.r.bottom <= a.r.bottom + 0.5;
+        const aInB = a.r.x >= b.r.x - 0.5 && a.r.right <= b.r.right + 0.5 && a.r.y >= b.r.y - 0.5 && a.r.bottom <= b.r.bottom + 0.5;
+        if (!bInA && !aInB) {
+          push(
+            "shape-crosses-shape",
+            `${a.tag} (${ri(a.r.x)},${ri(a.r.y)} ${ri(a.r.width)}x${ri(a.r.height)}) ∩ ${b.tag} (${ri(b.r.x)},${ri(b.r.y)} ${ri(b.r.width)}x${ri(b.r.height)}) by ${ox.toFixed(0)}×${oy.toFixed(0)} px`,
+            `${a.tag}@${ri(a.r.x)},${ri(a.r.y)}|${b.tag}@${ri(b.r.x)},${ri(b.r.y)}`
+          );
+        }
+      }
+    }
+  }
+
+  // (b) element-leaves-stage: any content element whose box leaves the stage frame
+  if (fr && fr.width > 20 && fr.height > 20) {
+    for (const el of stage.querySelectorAll("rect, text, circle, ellipse, path")) {
+      if (el.closest("defs") || el.closest('[aria-hidden="true"]') || el.getAttribute("pointer-events") === "none") continue;
+      const r = vis(el, 2);
+      if (!r) continue;
+      if (el.tagName.toLowerCase() === "rect" && r.width >= fr.width * 0.95 && r.height >= fr.height * 0.95) continue;
+      const fill = (el.getAttribute("fill") || "").toLowerCase();
+      if (fill.startsWith("url(#dw-") || fill === "var(--stage-bg)") continue;
+
+      const TOL = 2.5;
+      const leavesBottom = r.bottom > fr.bottom + TOL;
+      const leavesTop = r.top < fr.top - TOL;
+      const leavesLeft = r.left < fr.left - TOL;
+      const leavesRight = r.right > fr.right + TOL;
+      if (leavesBottom || leavesTop || leavesLeft || leavesRight) {
+        const edge = leavesBottom ? `bottom ${ri(r.bottom)} > frameBottom ${ri(fr.bottom)}` :
+                     leavesTop ? `top ${ri(r.top)} < frameTop ${ri(fr.top)}` :
+                     leavesRight ? `right ${ri(r.right)} > frameRight ${ri(fr.right)}` :
+                     `left ${ri(r.left)} < frameLeft ${ri(fr.left)}`;
+        const str = el.textContent ? ` «${trim(el.textContent.trim())}»` : "";
+        push(
+          "element-leaves-stage",
+          `${el.tagName.toLowerCase()}${str} (${ri(r.x)},${ri(r.y)} ${ri(r.width)}x${ri(r.height)}) leaves stage frame: ${edge}`,
+          `${el.tagName.toLowerCase()}@${ri(r.x)},${ri(r.y)}|${edge}`
         );
       }
     }
@@ -279,9 +348,14 @@ async function main() {
         ])).catch(() => {});
         await page.waitForTimeout(SETTLE_MS);
 
+        const btn = await page.$(`button[aria-label^="الخطوة ${step} من"], button[aria-label^="Step ${step} of"]`);
+        if (btn) await btn.click().catch(() => {});
+
         let m = await page.evaluate(probe);
         if (m.findings.length === 1 && m.findings[0].kind === "stage-missing") {
           await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+          const retryBtn = await page.$(`button[aria-label^="الخطوة ${step} من"], button[aria-label^="Step ${step} of"]`);
+          if (retryBtn) await retryBtn.click().catch(() => {});
           await page.waitForTimeout(SETTLE_MS + 800);
           m = await page.evaluate(probe);
         }
@@ -297,7 +371,7 @@ async function main() {
             detail: f.detail,
             sig: f.sig,
           });
-          if (f.kind === "label-crosses-line" || f.kind === "label-crosses-label") {
+          if (f.kind === "label-crosses-line" || f.kind === "label-crosses-label" || f.kind === "shape-crosses-shape" || f.kind === "element-leaves-stage") {
             console.log(`  RED ${course}/${id} s${step} ${lang}@${W.tag} [${f.kind}] ${f.detail}`);
           }
         }
@@ -327,7 +401,7 @@ async function main() {
   await Promise.all(workers);
   await browser.close();
 
-  const findingRows = rows.filter((r) => r.kind === "label-crosses-line" || r.kind === "label-crosses-label");
+  const findingRows = rows.filter((r) => r.kind === "label-crosses-line" || r.kind === "label-crosses-label" || r.kind === "shape-crosses-shape" || r.kind === "element-leaves-stage");
   const stageMissingRows = rows.filter((r) => r.kind === "stage-missing");
   const probeErrorRows = rows.filter((r) => r.kind === "probe-error");
 

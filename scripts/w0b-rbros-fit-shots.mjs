@@ -21,6 +21,12 @@ mkdirSync(FRAMES, { recursive: true });
 const VWS = [[390, 844], [360, 740]];
 const LANGS = ["ar", "en"];
 const STEPS = [1, 2, 3, 4, 5];
+/* fix-round slice knobs (driver-only; unset = the full 20-frame matrix):
+   DW_VWS=390,360 DW_LOCS=ar,en DW_STEPS=3 */
+const pick = (env, all) => { const v = (process.env[env] ?? "").split(",").map((s) => s.trim()).filter(Boolean); return v.length ? all.filter((x) => v.includes(String(x[0] ?? x))) : all; };
+const VWS_F = pick("DW_VWS", VWS);
+const LANGS_F = pick("DW_LOCS", LANGS);
+const STEPS_F = pick("DW_STEPS", STEPS);
 
 const TERMS = { version: "beta-1", hash: "p1aceh0lder-d0tn0t-5h1p-bef0re-c0unse1", acceptedAt: "2026-10-30T00:00:00.000Z" };
 const SEED = `try { localStorage.setItem("deepwire-terms-v1", ${JSON.stringify(JSON.stringify(TERMS))}); } catch {}`;
@@ -62,12 +68,12 @@ const PROBE = () => {
 };
 
 const report = [];
-for (const [w, h] of VWS) {
-  for (const lang of LANGS) {
+for (const [w, h] of VWS_F) {
+  for (const lang of LANGS_F) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: "block" });
     await ctx.addInitScript(SEED);
     const page = await ctx.newPage();
-    for (const step of STEPS) {
+    for (const step of STEPS_F) {
       const name = `rbros-fit-${w}-${lang}-s${step}.png`;
       await page.goto(`${BASE}/${lang}/robotics/rb-ros?step=${step}`, { waitUntil: "domcontentloaded", timeout: 45000 });
       await page.waitForSelector("svg", { timeout: 20000 }).catch(() => {});

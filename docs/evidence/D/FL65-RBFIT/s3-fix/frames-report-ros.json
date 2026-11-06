@@ -1,0 +1,190 @@
+[
+ {
+  "name": "rbros-fit-390-ar-s3.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 3,
+  "fonts": "loaded",
+  "md5": "32d728e743b9bc14bef77f228a576717",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "نظام ROS 2 والمحاكاة",
+    "DWG RBT-04 · ROS GRAPH",
+    "الصورة تجري إلى المخطِّط، فأوامر السرعة إلى المشغّل، فتدور العجلات",
+    "/image",
+    "٣٠ هرتز",
+    "/cmd_vel",
+    "٢٠ هرتز",
+    "على الحديد: ٣٠ صورة و٢٠ أمر سرعة كل ثانية — الرسم أبطأ لتراه عينك"
+   ],
+   "texts": [
+    "/camera",
+    "/planner",
+    "/image",
+    "/image",
+    "/planner",
+    "/driver",
+    "/cmd_vel",
+    "/cmd_vel",
+    "العقد تتكلم، ولا أحد يدخل داخل جاره",
+    "العقد تتكلم، ولا أحد يدخل داخل جاره"
+   ]
+  }
+ },
+ {
+  "name": "rbros-fit-390-en-s3.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 3,
+  "fonts": "loaded",
+  "md5": "94614488558f5833aca539bf8ea01733",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "ROS 2 & Simulation",
+    "DWG RBT-04 · ROS GRAPH",
+    "an image runs to the planner, speed commands to the driver, the wheels turn",
+    "/image",
+    "30 Hz",
+    "/cmd_vel",
+    "20 Hz",
+    "on metal: 30 images and 20 speed commands every second — the drawing runs slower so your eye can follow"
+   ],
+   "texts": [
+    "/camera",
+    "/planner",
+    "/image",
+    "/image",
+    "/planner",
+    "/driver",
+    "/cmd_vel",
+    "/cmd_vel",
+    "nodes talk, nobody reaches inside",
+    "nodes talk, nobody reaches inside"
+   ]
+  }
+ },
+ {
+  "name": "rbros-fit-360-ar-s3.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 3,
+  "fonts": "loaded",
+  "md5": "a2f5d97b53e9fa181d6e705f6ce5adc8",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "نظام ROS 2 والمحاكاة",
+    "DWG RBT-04 · ROS GRAPH",
+    "الصورة تجري إلى المخطِّط، فأوامر السرعة إلى المشغّل، فتدور العجلات",
+    "/image",
+    "٣٠ هرتز",
+    "/cmd_vel",
+    "٢٠ هرتز",
+    "على الحديد: ٣٠ صورة و٢٠ أمر سرعة كل ثانية — الرسم أبطأ لتراه عينك"
+   ],
+   "texts": [
+    "/camera",
+    "/planner",
+    "/image",
+    "/image",
+    "/planner",
+    "/driver",
+    "/cmd_vel",
+    "/cmd_vel",
+    "العقد تتكلم، ولا أحد يدخل داخل جاره",
+    "العقد تتكلم، ولا أحد يدخل داخل جاره"
+   ]
+  }
+ },
+ {
+  "name": "rbros-fit-360-en-s3.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 3,
+  "fonts": "loaded",
+  "md5": "aa76a12d6de1fa130ac0260d856fc596",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "ROS 2 & Simulation",
+    "DWG RBT-04 · ROS GRAPH",
+    "an image runs to the planner, speed commands to the driver, the wheels turn",
+    "/image",
+    "30 Hz",
+    "/cmd_vel",
+    "20 Hz",
+    "on metal: 30 images and 20 speed commands every second — the drawing runs slower so your eye can follow"
+   ],
+   "texts": [
+    "/camera",
+    "/planner",
+    "/image",
+    "/image",
+    "/planner",
+    "/driver",
+    "/cmd_vel",
+    "/cmd_vel",
+    "nodes talk, nobody reaches inside",
+    "nodes talk, nobody reaches inside"
+   ]
+  }
+ }
+]

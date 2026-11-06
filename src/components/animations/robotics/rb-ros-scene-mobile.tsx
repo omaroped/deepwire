@@ -225,11 +225,19 @@ export function MStepFlow({ labels: L, stepT }: { labels: RbRosLabels; stepT: nu
       <RoStage ariaLabel={L.title}>
         <MPipes stepT={stepT} flow />
         {/* the driver's wheel turns while commands land — parked on the
-            /driver column (M_DRIVER_X), the node that turns it */}
+            /driver column (M_DRIVER_X), the node that turns it. ORDERS
+            04:17 reopen: on the 196 lane the wide talk chip's right end
+            reached the wheel (390, both langs) — the wheel keeps the
+            column and lifts into the free pocket between the two pipe
+            bands (planner chip bottom 84 / driver chip top 140), the
+            stem ties it to the driver that turns it. Same x, same r,
+            same spin; nothing shrunk, nothing hidden. */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.4 }}>
+          <line x1={M_DRIVER_X} y1={112 + 14} x2={M_DRIVER_X} y2={140 - 2}
+            stroke={AMBER} strokeWidth={1.6} opacity={0.5} />
           <motion.g animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 2.4, ease: "linear" }}
-            style={{ transformOrigin: `${M_DRIVER_X}px 196px` }}>
-            <NodeWheelIcon x={M_DRIVER_X} y={196} />
+            style={{ transformOrigin: `${M_DRIVER_X}px 112px` }}>
+            <NodeWheelIcon x={M_DRIVER_X} y={112} />
           </motion.g>
         </motion.g>
         <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.7, ...EASE }}>

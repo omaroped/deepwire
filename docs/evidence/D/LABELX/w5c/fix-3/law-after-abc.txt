@@ -1,0 +1,17 @@
+LABELX law (classes A+B+C) — 15 chunked runs on the FINAL build (see after-frames-build.json); every chunk GREEN 0 rows:
+  law-after-1440-rb-actuators.txt: LABELX class-A law — 0 failure row(s)
+  law-after-1440-rb-ai.txt: LABELX class-A law — 0 failure row(s)
+  law-after-1440-rb-frames.txt: LABELX class-A law — 0 failure row(s)
+  law-after-1440-rb-localization.txt: LABELX class-A law — 0 failure row(s)
+  law-after-1440-rb-planning.txt: LABELX class-A law — 0 failure row(s)
+  law-after-360-rb-actuators.txt: LABELX class-A law — 0 failure row(s)
+  law-after-360-rb-ai.txt: LABELX class-A law — 0 failure row(s)
+  law-after-360-rb-frames.txt: LABELX class-A law — 0 failure row(s)
+  law-after-360-rb-localization.txt: LABELX class-A law — 0 failure row(s)
+  law-after-360-rb-planning.txt: LABELX class-A law — 0 failure row(s)
+  law-after-390-rb-actuators.txt: LABELX class-A law — 0 failure row(s)
+  law-after-390-rb-ai.txt: LABELX class-A law — 0 failure row(s)
+  law-after-390-rb-frames.txt: LABELX class-A law — 0 failure row(s)
+  law-after-390-rb-localization.txt: LABELX class-A law — 0 failure row(s)
+  law-after-390-rb-planning.txt: LABELX class-A law — 0 failure row(s)
+  law-after-abc.txt: LABELX law (classes A+B+C) — 15 chunked runs on the FINAL build (see after-frames-build.json); every chunk GREEN 0 rows:

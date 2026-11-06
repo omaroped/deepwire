@@ -1,0 +1,52 @@
+shard 2 robotics-a en@1440 start 2026-11-06T03:32:13.747Z
+knobs: CONCEPTS=rb-actuators,rb-ai,rb-frames,rb-fsm,rb-ik,rb-kinematics,rb-localization,rb-pid LABELX_LANG=en LABELX_WIDTHS=1440
+runner: docs/evidence/D/LABELX/w5c/labelx-census.mjs (byte-verbatim, env-driven)
+build: k8FSkBGP4WU_UhHewT1yl
+
+✓ labelx: the whole fleet enumerated (fail-closed floor 45 concepts)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (8 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · en@1440 robotics/rb-actuators: done
+  RED robotics/rb-pid s1 en@1440 [label-crosses-line] «the command reaches the rob…» (950,501) crossed by a path sw=2.0 near (1125,501)
+  RED robotics/rb-pid s1 en@1440 [label-crosses-line] «the measurement rides home» (330,474) crossed by a path sw=2.0 near (343,492)
+  RED robotics/rb-pid s2 en@1440 [label-crosses-line] «the error gap» (907,507) crossed by a line sw=1.2 near (936,508)
+  · en@1440 robotics/rb-pid: done
+  [skip] fonts rb-fsm s1 hung >30s — en@1440 page skipped, browser relaunched
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed
+… reusing the current standalone build
+  · en@1440 robotics/rb-fsm: done
+  · en@1440 robotics/rb-frames: done
+  RED robotics/rb-kinematics s1 en@1440 [label-crosses-line] «l1 = 0.42 m» (685,510) crossed by a line sw=1.2 near (748,526)
+  RED robotics/rb-kinematics s1 en@1440 [label-crosses-line] «2» (806,531) crossed by a line sw=1.2 near (816,545)
+  RED robotics/rb-kinematics s1 en@1440 [label-crosses-label] «1» (684,524) ∩ «l1 = 0.42 m» (685,510) by 10×3 px
+  RED robotics/rb-kinematics s3 en@1440 [label-crosses-line] «1» (684,524) crossed by a line sw=2.0 near (684,525)
+  RED robotics/rb-kinematics s4 en@1440 [label-crosses-line] «x» (749,558) crossed by a path sw=1.4 near (750,570)
+  RED robotics/rb-kinematics s4 en@1440 [label-crosses-line] «y» (716,526) crossed by a line sw=1.6 near (720,547)
+  · en@1440 robotics/rb-kinematics: done
+  RED robotics/rb-ik s2 en@1440 [label-crosses-line] «⁦θ1 = 80.2°⁩» (484,594) crossed by a line sw=1.8 near (538,610)
+  RED robotics/rb-ik s2 en@1440 [label-crosses-line] «⁦l1 = 0.50 m⁩» (396,523) crossed by a line sw=11.0 near (467,544)
+  RED robotics/rb-ik s4 en@1440 [label-crosses-line] «drag me» (756,534) crossed by a circle sw=2.6 near (762,536)
+  · en@1440 robotics/rb-ik: done
+  RED robotics/rb-localization s3 en@1440 [label-crosses-line] «ranging the landmarks weigh…» (849,210) crossed by a line sw=1.4 near (953,211)
+  RED robotics/rb-localization s3 en@1440 [label-crosses-line] «DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.4 near (351,753)
+  RED robotics/rb-localization s3 en@1440 [label-crosses-line] «ranging the landmarks weigh…» (849,210) crossed by a line sw=1.4 near (912,212)
+  RED robotics/rb-localization s3 en@1440 [label-crosses-line] «1» (434,679) crossed by a line sw=1.4 near (445,686)
+  RED robotics/rb-localization s3 en@1440 [label-crosses-line] «2» (995,679) crossed by a line sw=1.4 near (997,689)
+  RED robotics/rb-localization s3 en@1440 [label-crosses-line] «3» (995,281) crossed by a line sw=1.4 near (997,294)
+  RED robotics/rb-localization s3 en@1440 [label-crosses-line] «4» (434,281) crossed by a line sw=1.4 near (444,297)
+  RED robotics/rb-localization s4 en@1440 [label-crosses-line] «DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.0 near (351,753)
+  · en@1440 robotics/rb-localization: done
+  · en@1440 robotics/rb-ai: done
+  census rows → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-02/labelx-census-en-1440.json
+  catalog → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-02/labelx-census-en-1440.txt
+  label-crosses-line: 19
+  label-crosses-label: 1
+labelx-census: 8 concepts × 1440 px × en — 20 finding row(s) — 1 hung op(s) skipped-with-reason at the 30s bound — 9 finding frame(s) in /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-02/shots
+labelx-census: reports-only run complete (findings never fail this exit; the catalog owns the debt)
+
+[driver] end 2026-11-06T03:36:16.290Z elapsed 243s childExit 0/null json=labelx-census-en-1440.json

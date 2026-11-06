@@ -1,0 +1,30 @@
+[
+ {
+  "name": "rbik-desktop-1440-ar-s2.png",
+  "lang": "ar",
+  "w": 1440,
+  "step": 2,
+  "md5": "21b3f0d9dfcbcf170c7887a1d4998a7d"
+ },
+ {
+  "name": "rbik-desktop-1440-ar-s4.png",
+  "lang": "ar",
+  "w": 1440,
+  "step": 4,
+  "md5": "21b74eaca1c35663c2560f8f69798a0c"
+ },
+ {
+  "name": "rbik-desktop-1440-en-s2.png",
+  "lang": "en",
+  "w": 1440,
+  "step": 2,
+  "md5": "9c293a1a597183335eac609a3a9ced7c"
+ },
+ {
+  "name": "rbik-desktop-1440-en-s4.png",
+  "lang": "en",
+  "w": 1440,
+  "step": 4,
+  "md5": "26c9a067b5e1728a0f7dd914d6a0aa0a"
+ }
+]

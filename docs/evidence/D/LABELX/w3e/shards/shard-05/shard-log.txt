@@ -1,0 +1,75 @@
+shard 5 robotics-a ar@360 start 2026-11-06T03:44:51.170Z
+knobs: CONCEPTS=rb-actuators,rb-ai,rb-frames,rb-fsm,rb-ik,rb-kinematics,rb-localization,rb-pid LABELX_LANG=ar LABELX_WIDTHS=360
+runner: docs/evidence/D/LABELX/w5c/labelx-census.mjs (byte-verbatim, env-driven)
+build: k8FSkBGP4WU_UhHewT1yl
+
+✓ labelx: the whole fleet enumerated (fail-closed floor 45 concepts)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (8 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@360 robotics/rb-actuators: done
+  RED robotics/rb-pid s1 ar@360 [label-crosses-line] «الهدف المطلوب» (71,231) crossed by a path sw=2.4 near (139,234)
+  RED robotics/rb-pid s1 ar@360 [label-crosses-line] «الهدف المطلوب» (71,231) crossed by a line sw=3.4 near (71,230)
+  RED robotics/rb-pid s1 ar@360 [label-crosses-label] «المتحكم» (240,224) ∩ «PID» (251,238) by 22×2 px
+  RED robotics/rb-pid s2 ar@360 [label-crosses-line] «فجوة الخطأ» (236,286) crossed by a line sw=2.0 near (260,286)
+  RED robotics/rb-pid s3 ar@360 [label-crosses-line] «نيوتن» (283,305) crossed by a path sw=2.4 near (284,322)
+  RED robotics/rb-pid s4 ar@360 [label-crosses-label] «٢٠» (305,284) ∩ «الزمن · ث» (281,297) by 10×4 px
+  RED robotics/rb-pid s4 ar@360 [label-crosses-label] «P» (289,318) ∩ «I» (291,330) by 6×4 px
+  RED robotics/rb-pid s4 ar@360 [label-crosses-label] «I» (291,330) ∩ «D» (289,343) by 6×4 px
+  · ar@360 robotics/rb-pid: done
+  [skip] fonts rb-fsm s2 hung >30s — ar@360 page skipped, browser relaunched
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed
+… reusing the current standalone build
+  · ar@360 robotics/rb-fsm: done
+  RED robotics/rb-frames s4 ar@360 [label-crosses-line] «الكاميرا» (242,236) crossed by a line sw=1.3 near (248,251)
+  RED robotics/rb-frames s4 ar@360 [label-crosses-line] «الكاميرا» (242,236) crossed by a line sw=1.3 near (248,251)
+  RED robotics/rb-frames s4 ar@360 [label-crosses-label] «الكاميرا» (242,236) ∩ «P» (253,235) by 8×14 px
+  · ar@360 robotics/rb-frames: done
+  RED robotics/rb-kinematics s1 ar@360 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+  RED robotics/rb-kinematics s2 ar@360 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+  RED robotics/rb-kinematics s3 ar@360 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+  RED robotics/rb-kinematics s3 ar@360 [label-crosses-line] «١» (157,361) crossed by a line sw=2.0 near (156,363)
+  RED robotics/rb-kinematics s4 ar@360 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+  RED robotics/rb-kinematics s4 ar@360 [label-crosses-line] «x» (200,386) crossed by a path sw=1.4 near (201,394)
+  RED robotics/rb-kinematics s4 ar@360 [label-crosses-line] «y» (177,363) crossed by a line sw=1.6 near (180,378)
+  RED robotics/rb-kinematics s4 ar@360 [label-crosses-label] «كل مفصل يدير الوصلات التي ب…» (100,234) ∩ «نجمع الحدود واحدًا واحدًا ح…» (72,251) by 162×2 px
+  RED robotics/rb-kinematics s5 ar@360 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+  RED robotics/rb-kinematics s5 ar@360 [label-crosses-line] «R = ٠.٩٩ م» (206,410) crossed by a line sw=2.0 near (208,413)
+  RED robotics/rb-kinematics s5 ar@360 [label-crosses-line] «R = ٠.٩٩ م» (206,410) crossed by a line sw=1.6 near (213,413)
+  RED robotics/rb-kinematics s5 ar@360 [label-crosses-line] «R = ٠.٩٩ م» (206,410) crossed by a line sw=1.6 near (225,413)
+  RED robotics/rb-kinematics s6 ar@360 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,192) crossed by a line sw=1.5 near (180,194)
+  · ar@360 robotics/rb-kinematics: done
+  RED robotics/rb-ik s1 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED robotics/rb-ik s2 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED robotics/rb-ik s3 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED robotics/rb-ik s4 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED robotics/rb-ik s5 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  · ar@360 robotics/rb-ik: done
+  RED robotics/rb-localization s1 ar@360 [label-crosses-line] «١» (98,319) crossed by a line sw=1.4 near (102,323)
+  RED robotics/rb-localization s2 ar@360 [label-crosses-line] «١» (98,319) crossed by a line sw=1.4 near (102,323)
+  RED robotics/rb-localization s3 ar@360 [label-crosses-line] «٣» (256,205) crossed by a line sw=1.4 near (259,222)
+  RED robotics/rb-localization s3 ar@360 [label-crosses-line] «٤» (96,205) crossed by a line sw=1.4 near (99,219)
+  RED robotics/rb-localization s3 ar@360 [label-crosses-line] «١» (98,319) crossed by a line sw=1.6 near (101,327)
+  RED robotics/rb-localization s3 ar@360 [label-crosses-line] «٢» (257,319) crossed by a line sw=1.6 near (257,327)
+  RED robotics/rb-localization s3 ar@360 [label-crosses-line] «٣» (256,205) crossed by a line sw=1.6 near (257,217)
+  RED robotics/rb-localization s3 ar@360 [label-crosses-line] «٤» (96,205) crossed by a line sw=1.6 near (103,219)
+  RED robotics/rb-localization s4 ar@360 [label-crosses-line] «٣» (256,205) crossed by a line sw=1.0 near (259,222)
+  RED robotics/rb-localization s4 ar@360 [label-crosses-line] «٤» (96,205) crossed by a line sw=1.0 near (99,219)
+  · ar@360 robotics/rb-localization: done
+  RED robotics/rb-ai s3 ar@360 [label-crosses-line] «٢» (254,285) crossed by a line sw=11.1 near (261,296)
+  RED robotics/rb-ai s4 ar@360 [label-crosses-line] «٢» (284,281) crossed by a line sw=13.7 near (289,294)
+  RED robotics/rb-ai s4 ar@360 [label-crosses-line] «٢» (284,281) crossed by a line sw=12.4 near (292,281)
+  · ar@360 robotics/rb-ai: done
+  census rows → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-05/labelx-census-ar-360.json
+  catalog → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-05/labelx-census-ar-360.txt
+  label-crosses-line: 31
+  label-crosses-label: 6
+  stage-missing: 5
+labelx-census: 8 concepts × 360 px × ar — 37 finding row(s) — 1 hung op(s) skipped-with-reason at the 30s bound — 22 finding frame(s) in /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-05/shots
+labelx-census: reports-only run complete (findings never fail this exit; the catalog owns the debt)
+
+[driver] end 2026-11-06T03:49:07.424Z elapsed 256s childExit 0/null json=labelx-census-ar-360.json

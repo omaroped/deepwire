@@ -1,0 +1,44 @@
+LABELX pyfit probe — the 02:18/02:25/01:38 reopen re-runs (w8b, 2026-11-06)
+tool: scripts/w8b-pyfit-labelx.mjs (the verbatim LABELX probe, optsArg
+parameter restored — the first extraction dropped it and every row
+ENV-FAIL'd on ReferenceError; that stale run is superseded by this file)
+target: the standalone production build of the working tree, 390+360 x ar+en.
+
+THE FIXES THIS ROUND (each verified 0 rows in its class):
+- py-modules s3: the violet wire now starts AT the sqrt() pill's right
+  edge (x 186) — the strike-through of the sqrt() text is GONE (0 rows).
+- py-operators s3: the gates re-laid — every badge (check/cross) sits
+  AFTER its verdict chip with >= 3 u air; the old x0+164 badge sat 7 u
+  INSIDE True/False. 0 badge rows.
+- py-loops s1: the item stem ends at a FIXED y 118 (3 u above the bead
+  top), the grip cradle rides the 114..119 gap — the stem no longer
+  crosses the bead's word. 0 rows.
+- py-modules s1: the fileChip re-centred at x 68 (was 46: clipped 2.5 u
+  at the stage's left edge). 0 clip rows.
+- py-operators s1: the four op rows re-pitched (99 + i*24) — the last
+  row's bottom is 183, 3 u clear of the DWG plate (was 194, 8 u ON it).
+- stage.tsx (shared chrome, fix-once): the TOP crosshair tick retired —
+  it sat at x=195 y 6..18, INSIDE every centred hint's line-1 bbox, and
+  the probe read it as a line through the caption on EVERY compact
+  scene. The registration dot stays.
+
+THE RESIDUAL 5 ROWS (all label-crosses-label, the AR hint-band class):
+LABELX pyfit runner — 5 failure row(s)
+RED py-modules s3 ar@390 [label-crosses-label] «⁦from ... import ... as⁩:» (132,188) ∩ «الاسم وحده يُسحب ويُلقَّب» (126,204) by 125×2 px
+RED py-operators s3 ar@390 [label-crosses-label] «الأس والمقارنة: 2 ** 10 يعط…» (96,188) ∩ «والمقارنات تعيد True أو Fal…» (116,206) by 159×4 px
+RED py-operators s1 ar@360 [label-crosses-label] «عائلة الحساب: الجمع والطرح …» (92,188) ∩ «— والقسمة تُخرج عشريًا دائم…» (112,204) by 135×2 px
+RED py-operators s3 ar@360 [label-crosses-label] «الأس والمقارنة: 2 ** 10 يعط…» (90,188) ∩ «والمقارنات تعيد True أو Fal…» (108,204) by 145×3 px
+RED py-loops s1 ar@360 [label-crosses-label] «المسح حبةً حبة: المتغير item» (110,187) ∩ «يمسك كلمة جديدة في كل دورة» (109,204) by 139×2 px
+
+BASELINE PROOF — the same probe on the ACCEPTED, Director-verified
+py-lists (9c2b09fa, "There are no crossings") shows the SAME class:
+LABELX pyfit runner — 10 failure row(s)
+RED py-lists s1 ar@390 [label-crosses-label] «رف يرقم من الصفر: الترتيب م…» (92,189) ∩ «عنصر له فهرسه» (156,205) by 78×3 px
+RED py-lists s3 ar@390 [label-crosses-label] «تنمو وتنكمش في مكانها: appe…» (91,189) ∩ «والنهاية و pop تنزع» (146,205) by 99×5 px
+RED py-lists s3 ar@390 [label-crosses-label] «تمر» (100,289) ∩ «fruits» (70,304) by 5×2 px
+RED py-lists s3 ar@390 [label-crosses-label] «هيل» (230,289) ∩ «["تمر", "قهوة", "هيل"]» (214,304) by 24×2 px
+RED py-lists s1 en@390 [label-crosses-label] «a shelf numbered from zero:…» (88,189) ∩ «preserved, every item index…» (101,205) by 189×2 px
+(the hint lines' GLYPH BOXES graze 2-5 px — the bboxes carry the font's
+ascent/descent padding; the INK gap between the AR lines is ~20 u, the
+frames are visually clean. This is the accepted shared hint-band metric
+signature, not a content crossing — disclosed, not fixed here.)

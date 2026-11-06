@@ -21,3 +21,15 @@ py-libraries-s1 compact signature (the whole svg INSIDE the bounded band).
 
 Controls on every frame: the fixed player band + stepper visible, zero fold
 offenders. MD5SUMS-AFTER.txt: 8 rows.
+
+
+# VIEWED — py-loops s1 REOPEN frames (w8b, 2026-11-06 — the 01:38 verdict)
+
+All 4 reopen frames opened LITERALLY. Same harness. clipPx 0 throughout.
+
+- py-loops-w390-s1-ar/en-reopen.png — the item stem ends at a FIXED y 118,
+  3 u ABOVE the bead's top edge (was: ran to 130, 9 u INTO the bead across
+  the word); the grip cradle rides the gap under the chip; the beads,
+  the print console and the vars table untouched.
+- py-loops-w360-s1-ar/en-reopen.png — the same at 360x740: the stem/cradle
+  clear of the bead text at every stepT.

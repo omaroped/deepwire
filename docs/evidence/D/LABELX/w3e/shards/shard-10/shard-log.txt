@@ -1,0 +1,67 @@
+shard 10 robotics-b en@390 start 2026-11-06T04:03:55.639Z
+knobs: CONCEPTS=rb-planning,rb-ros,rb-safety,rb-see-think-act,rb-sensors,rb-slam,rb-vision LABELX_LANG=en LABELX_WIDTHS=390
+runner: docs/evidence/D/LABELX/w5c/labelx-census.mjs (byte-verbatim, env-driven)
+build: k8FSkBGP4WU_UhHewT1yl
+
+✓ labelx: the whole fleet enumerated (fail-closed floor 45 concepts)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (7 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · en@390 robotics/rb-see-think-act: done
+  RED robotics/rb-sensors s1 en@390 [label-crosses-line] «the rover» (65,326) crossed by a line sw=5.0 near (64,346)
+  RED robotics/rb-sensors s1 en@390 [label-crosses-line] «the rover» (65,326) crossed by a line sw=1.0 near (113,326)
+  RED robotics/rb-sensors s1 en@390 [label-crosses-line] «1» (185,258) crossed by a line sw=1.0 near (186,268)
+  RED robotics/rb-sensors s1 en@390 [label-crosses-label] «the encoder» (274,232) ∩ «wheel» (292,246) by 37×4 px
+  RED robotics/rb-sensors s1 en@390 [label-crosses-label] «0» (306,327) ∩ «ticks» (296,343) by 9×5 px
+  RED robotics/rb-sensors s2 en@390 [label-crosses-label] «the encoder» (274,232) ∩ «wheel» (292,246) by 37×4 px
+  RED robotics/rb-sensors s2 en@390 [label-crosses-label] «0» (306,327) ∩ «ticks» (296,343) by 9×5 px
+  RED robotics/rb-sensors s3 en@390 [label-crosses-line] «IMU» (297,233) crossed by a line sw=4.0 near (310,252)
+  · en@390 robotics/rb-sensors: done
+  [skip] fonts rb-slam s2 hung >30s — en@390 page skipped, browser relaunched
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed
+… reusing the current standalone build
+  · en@390 robotics/rb-slam: done
+  RED robotics/rb-planning s1 en@390 [label-crosses-line] «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+  RED robotics/rb-planning s1 en@390 [label-crosses-line] «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+  RED robotics/rb-planning s1 en@390 [label-crosses-line] «A» (92,338) crossed by a line sw=6.0 near (96,343)
+  RED robotics/rb-planning s1 en@390 [label-crosses-line] «B» (290,212) crossed by a line sw=6.0 near (288,221)
+  RED robotics/rb-planning s2 en@390 [label-crosses-line] «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+  RED robotics/rb-planning s2 en@390 [label-crosses-line] «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+  RED robotics/rb-planning s3 en@390 [label-crosses-line] «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+  RED robotics/rb-planning s3 en@390 [label-crosses-line] «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+  RED robotics/rb-planning s4 en@390 [label-crosses-line] «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+  RED robotics/rb-planning s4 en@390 [label-crosses-line] «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+  RED robotics/rb-planning s4 en@390 [label-crosses-line] «B» (290,212) crossed by a polyline sw=7.0 near (294,229)
+  RED robotics/rb-planning s4 en@390 [label-crosses-line] «A» (92,338) crossed by a line sw=1.4 near (96,343)
+  RED robotics/rb-planning s5 en@390 [label-crosses-line] «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+  RED robotics/rb-planning s5 en@390 [label-crosses-line] «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+  RED robotics/rb-planning s5 en@390 [label-crosses-line] «A» (92,338) crossed by a polyline sw=7.0 near (96,343)
+  RED robotics/rb-planning s5 en@390 [label-crosses-line] «B» (290,212) crossed by a polyline sw=7.0 near (294,229)
+  · en@390 robotics/rb-planning: done
+  · en@390 robotics/rb-vision: done
+  RED robotics/rb-ros s1 en@390 [label-crosses-line] «ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-ros s2 en@390 [label-crosses-line] «ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-ros s3 en@390 [label-crosses-line] «ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-ros s4 en@390 [label-crosses-line] «ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-ros s5 en@390 [label-crosses-line] «ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)
+  · en@390 robotics/rb-ros: done
+  RED robotics/rb-safety s1 en@390 [label-crosses-line] «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-safety s2 en@390 [label-crosses-line] «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-safety s3 en@390 [label-crosses-line] «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-safety s4 en@390 [label-crosses-line] «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+  RED robotics/rb-safety s4 en@390 [label-crosses-label] «1» (112,319) ∩ «stop 50 cm · 30 cm» (64,315) by 8×14 px
+  RED robotics/rb-safety s4 en@390 [label-crosses-label] «2» (136,319) ∩ «stop 50 cm · 30 cm» (64,315) by 8×14 px
+  RED robotics/rb-safety s5 en@390 [label-crosses-line] «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+  · en@390 robotics/rb-safety: done
+  census rows → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-10/labelx-census-en-390.json
+  catalog → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-10/labelx-census-en-390.txt
+  label-crosses-line: 30
+  label-crosses-label: 6
+labelx-census: 7 concepts × 390 px × en — 36 finding row(s) — 1 hung op(s) skipped-with-reason at the 30s bound — 18 finding frame(s) in /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-10/shots
+labelx-census: reports-only run complete (findings never fail this exit; the catalog owns the debt)
+
+[driver] end 2026-11-06T04:07:35.384Z elapsed 220s childExit 0/null json=labelx-census-en-390.json

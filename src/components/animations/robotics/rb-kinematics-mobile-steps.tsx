@@ -174,10 +174,15 @@ export function MStepFk({ labels: L, stepT }: { labels: RbKinematicsLabels; step
           );
         })}
         {/* LABELX: 576/598/618 -> 575/599/622 — the AR descender boxes
-            overlapped the next line by ~3 px at both phone widths */}
-        <Lbl x={195} y={575} size={17} weight={800} fill={ACC}>{fmtPt(tip, L.lang, L.unitM)}</Lbl>
-        <Lbl x={195} y={599} size={16} fill="var(--ink-3)">{L.toolPosM}</Lbl>
-        <Lbl x={195} y={622} size={16} fill="var(--ink-2)">{L.oneAnswer}</Lbl>
+            overlapped the next line by ~3 px at both phone widths.
+            Round 2 (the rb-kinematics node law's air check caught the
+            overshoot): 575/599/622 -> 572/595/618 — the descender-safe
+            23 u pair gaps are KEPT (no AR graze returns) and the
+            oneAnswer line's box bottom clears the card's bottom border
+            by exactly the law's 4 px again. */}
+        <Lbl x={195} y={572} size={17} weight={800} fill={ACC}>{fmtPt(tip, L.lang, L.unitM)}</Lbl>
+        <Lbl x={195} y={595} size={16} fill="var(--ink-3)">{L.toolPosM}</Lbl>
+        <Lbl x={195} y={618} size={16} fill="var(--ink-2)">{L.oneAnswer}</Lbl>
       </Panel>
     </motion.g>
   );

@@ -1,0 +1,11 @@
+… reusing the current standalone build
+✓ D1 390x844 ar rb-ik: one finger pans the stage
+✓ D1-neg 390x844 ar rb-ik: touch-action stays pan-y
+✓ D1 390x844 en rb-ik: one finger pans the stage
+✓ D1-neg 390x844 en rb-ik: touch-action stays pan-y
+✓ D1 844x390 ar rb-ik: one finger pans the stage
+✓ D1-neg 844x390 ar rb-ik: touch-action stays pan-y
+✓ D1 844x390 en rb-ik: one finger pans the stage
+✓ D1-neg 844x390 en rb-ik: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS

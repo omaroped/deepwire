@@ -33,3 +33,13 @@ TOTAL COVERAGE: 90/90 pages measured clean (84 in the full run + 6 retries).
 The law's own 20 birth frames (all nat — the only pages that produced frames) are banked
 here + MD5SUMS.txt (20/20) and read literally into VIEWED.md. No crossing frames exist —
 no finding rows, no before/after pairs.
+
+## POST-CHROME-TICK RE-VERIFICATION (same day, the 10695dd7 tip)
+w5b's chrome-tick commit c861e3a7 (the shared stage.tsx top/bottom ticks re-anchored,
+fleet-wide) landed AFTER the census above measured the pre-chrome tree — the FULL probe
+was re-run on the rebased tip: **0 finding rows again**, same profile (the 20 nat
+stage-missing probe-errors, 6 hung ops). The 6 hung holes (ports s3 ar@1440, dns s3 en@1440,
+dns s2 ar@390, dns s2 en@390, dns s4 ar@360, ip-address s3 en@360) ALL re-measured scoped →
+0 rows each → 90/90 pages clean on the chrome-tick tree too. Evidence in
+re-verify-chrome-tick/ (census json + catalog + 6 retry logs). The frozen map stays EMPTY;
+the corpus holds across both tree states.

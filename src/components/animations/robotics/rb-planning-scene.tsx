@@ -58,7 +58,7 @@ import {
 import { manhattan } from "@/lib/planning/astar";
 import {
   ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, INK3, VIEW,
-  clamp01, lerp, smooth, StageGrid, CellRect, WorldPath, fillTpl, fmtCount,
+  clamp01, lerp, smooth, StageGrid, StageBadges, CellRect, WorldPath, fillTpl, fmtCount,
 } from "./rb-planning-scene-parts";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
@@ -182,8 +182,15 @@ export function RbPlanningScene({ step, stepT = 0, labels }: GuidedSceneProps<Rb
 /* ---------- Step 1: the map is known — why not walk straight? ---------- */
 
 function StepMap({ labels: L }: { labels: RbPlanningLabels }) {
-  const a = VIEW.toScreen(START_W);
-  const b = VIEW.toScreen(GOAL_W);
+  /* LABELX: the ghost pulls BOTH ends back 0.4 of a cell along its own
+     heading — the same ring-edge rule the route ink obeys; the bare
+     endpoint used to sit in the «A» letter's box */
+  const gdx = GOAL_W.x - START_W.x;
+  const gdy = GOAL_W.y - START_W.y;
+  const gl = Math.hypot(gdx, gdy) || 1;
+  const pull = 0.4 * RES;
+  const a = VIEW.toScreen({ x: START_W.x + (gdx / gl) * pull, y: START_W.y + (gdy / gl) * pull });
+  const b = VIEW.toScreen({ x: GOAL_W.x - (gdx / gl) * pull, y: GOAL_W.y - (gdy / gl) * pull });
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <StageGrid labels={L} />
@@ -195,6 +202,7 @@ function StepMap({ labels: L }: { labels: RbPlanningLabels }) {
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, ...EASE }}>
         <Chip x={610} y={516} label={L.ghostQ} color={DANGER} fontSize={14} h={30} />
       </motion.g>
+      <StageBadges labels={L} />
     </motion.g>
   );
 }
@@ -263,6 +271,7 @@ function StepExpand({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: num
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, ...EASE }}>
         <Chip x={870} y={216} label={L.ghLegend} color={AMBER} fontSize={14} h={30} />
       </motion.g>
+      <StageBadges labels={L} />
     </motion.g>
   );
 }
@@ -293,6 +302,7 @@ function StepPath({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: numbe
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, ...EASE }}>
         <Note x={784} y={224} w={156} title={L.pathNote} lines={[L.pathNoteBody]} color={VIOLET} size={14} />
       </motion.g>
+      <StageBadges labels={L} />
     </motion.g>
   );
 }
@@ -330,6 +340,7 @@ function StepDrive({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: numb
       <Lbl x={870} y={184} size={14} weight={700} fill={ACC}>
         {fillTpl(L.travelledLbl, { d: fmtLen(s, L.lang) })}
       </Lbl>
+      <StageBadges labels={L} />
     </motion.g>
   );
 }
@@ -374,6 +385,7 @@ function StepGreedy({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: num
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, ...EASE }}>
         <Note x={784} y={120} w={156} title={L.nav2Title} lines={[L.nav2Body]} color={CYAN} size={14} />
       </motion.g>
+      <StageBadges labels={L} />
     </motion.g>
   );
 }

@@ -1,0 +1,50 @@
+shard 8 robotics-b en@1440 start 2026-11-06T03:57:07.223Z
+knobs: CONCEPTS=rb-planning,rb-ros,rb-safety,rb-see-think-act,rb-sensors,rb-slam,rb-vision LABELX_LANG=en LABELX_WIDTHS=1440
+runner: docs/evidence/D/LABELX/w5c/labelx-census.mjs (byte-verbatim, env-driven)
+build: k8FSkBGP4WU_UhHewT1yl
+
+✓ labelx: the whole fleet enumerated (fail-closed floor 45 concepts)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (7 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · en@1440 robotics/rb-see-think-act: done
+  RED robotics/rb-sensors s1 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (517,581)
+  RED robotics/rb-sensors s1 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (530,582)
+  RED robotics/rb-sensors s1 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (541,580)
+  RED robotics/rb-sensors s1 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (552,582)
+  RED robotics/rb-sensors s1 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (565,581)
+  RED robotics/rb-sensors s4 en@1440 [label-crosses-label] «DWG RBT-06 · SENSOR SUITE» (206,748) ∩ «the camera is wide, the ult…» (458,744) by 23×13 px
+  · en@1440 robotics/rb-sensors: done
+  [skip] probe rb-slam s1 hung >30s — en@1440 page skipped, browser relaunched
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed
+… reusing the current standalone build
+  · en@1440 robotics/rb-slam: done
+  RED robotics/rb-planning s1 en@1440 [label-crosses-line] «A» (398,681) crossed by a line sw=2.4 near (403,693)
+  RED robotics/rb-planning s1 en@1440 [label-crosses-line] «B» (1031,278) crossed by a line sw=2.4 near (1031,293)
+  RED robotics/rb-planning s4 en@1440 [label-crosses-line] «A» (398,681) crossed by a line sw=1.4 near (406,693)
+  · en@1440 robotics/rb-planning: done
+  · en@1440 robotics/rb-vision: done
+  · en@1440 robotics/rb-ros: done
+  RED robotics/rb-safety s2 en@1440 [label-crosses-line] «your hand nears — it slows,…» (522,719) crossed by a line sw=11.3 near (802,740)
+  RED robotics/rb-safety s2 en@1440 [label-crosses-line] «your hand nears — it slows,…» (522,719) crossed by a line sw=2.3 near (807,735)
+  RED robotics/rb-safety s2 en@1440 [label-crosses-label] «2» (747,729) ∩ «your hand nears — it slows,…» (522,719) by 11×8 px
+  RED robotics/rb-safety s4 en@1440 [label-crosses-line] «fast in open space, slowing…» (466,288) crossed by a circle sw=2.0 near (486,289)
+  RED robotics/rb-safety s4 en@1440 [label-crosses-line] «1» (408,299) crossed by a circle sw=2.0 near (409,301)
+  RED robotics/rb-safety s4 en@1440 [label-crosses-line] «2» (454,299) crossed by a circle sw=2.0 near (454,319)
+  RED robotics/rb-safety s4 en@1440 [label-crosses-line] «fast in open space, slowing…» (466,288) crossed by a circle sw=2.0 near (588,308)
+  RED robotics/rb-safety s4 en@1440 [label-crosses-line] «fast in open space, slowing…» (466,288) crossed by a circle sw=2.4 near (721,291)
+  RED robotics/rb-safety s4 en@1440 [label-crosses-line] «fast in open space, slowing…» (466,288) crossed by a line sw=2.4 near (712,301)
+  RED robotics/rb-safety s4 en@1440 [label-crosses-label] «DWG RBT-14 · SAFETY» (206,748) ∩ «stop 50 cm · 30 cm» (405,737) by 9×7 px
+  · en@1440 robotics/rb-safety: done
+  census rows → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-08/labelx-census-en-1440.json
+  catalog → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-08/labelx-census-en-1440.txt
+  label-crosses-line: 16
+  label-crosses-label: 3
+labelx-census: 7 concepts × 1440 px × en — 19 finding row(s) — 1 hung op(s) skipped-with-reason at the 30s bound — 6 finding frame(s) in /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-08/shots
+labelx-census: reports-only run complete (findings never fail this exit; the catalog owns the debt)
+
+[driver] end 2026-11-06T04:00:29.564Z elapsed 202s childExit 0/null json=labelx-census-en-1440.json

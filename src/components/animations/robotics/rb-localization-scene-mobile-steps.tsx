@@ -28,7 +28,7 @@ import {
 import { LANDMARKS } from "@/lib/localization/scenario";
 import { MStage, MPanel, MHint, MRow, MSwatch, MPill } from "./rb-mobile-stage";
 import {
-  MCapHead, MNote, MStageRoom,
+  MCapHead, MNote, MStageRoom, MLandmarks,
   G, R, CYC, CYC_EST, SPREAD0,
   mSenseTicks, mResampleTicks, mCycleTicks, repeatTrail,
 } from "./rb-localization-scene-mobile";
@@ -90,6 +90,7 @@ export function MStepSense({ labels: L, stepT }: { labels: RbLocalizationLabels;
           <LandmarkPulse key={lm.id} view={VIEW} pos={lm} delay={0.7 + i * 0.4} />
         ))}
         <MobileRobotGlyph pose={G.truth1} view={VIEW} />
+        <MLandmarks lang={L.lang} />
       </MStage>
       <MPanel>
         <MCapHead title={L.title} />
@@ -131,6 +132,7 @@ export function MStepResample({ labels: L, stepT }: { labels: RbLocalizationLabe
         <BeliefEllipse view={VIEW} cx={est.x} cy={est.y} sxx={est.sxx} syy={est.syy} sxy={est.sxy} />
         <circle cx={estS.x} cy={estS.y} r={5} fill={VIOLET} className="dw-glow-robotics" />
         <MobileRobotGlyph pose={G.truth1} view={VIEW} />
+        <MLandmarks lang={L.lang} />
       </MStage>
       <MPanel>
         <MCapHead title={L.title} />
@@ -192,6 +194,7 @@ export function MStepRepeat({ labels: L, stepT }: { labels: RbLocalizationLabels
         {/* the mini error plot: uniform → moved → first fix → 4 cycles
             (title in the panel — the 40 u floor keeps in-svg text off) */}
         <MErrorPlot vals={R.fullErrSeries} idx={idx} color={CYAN} />
+        <MLandmarks lang={L.lang} />
       </MStage>
       <MPanel>
         <MCapHead title={L.title} />

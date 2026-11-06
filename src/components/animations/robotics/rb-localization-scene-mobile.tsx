@@ -230,17 +230,35 @@ export function MLandmark({ id, pos, lang }: { id: number; pos: WorldPt; lang: "
   const s = VIEW.toScreen(pos);
   return (
     <g>
-      <circle cx={s.x} cy={s.y} r={26} fill={AMBER} opacity={0.2} />
-      <circle cx={s.x} cy={s.y} r={17} fill={AMBER} stroke="var(--ink)" strokeWidth={2} />
+      {/* LABELX fix (the probe's first real measurements): the bare 40 u
+          digit sat ON the beacon centre, and the tick cloud (sw 1.4),
+          the sense rays (sw 1.6), the belief ellipse / resample ticks
+          (sw 1.0) and the pulse rings ALL painted across its box (the
+          law's s1..s5 phone classes). The digit now rides an OPAQUE
+          CARD PLATE with the amber beacon ring — the accepted ray-label
+          pill idiom — and the landmarks render LAST (MLandmarks below),
+          so paint-order occlusion keeps every stroke under the plate.
+          The plate stroke clears the digit's box by >= 2.5 u on every
+          side; the amber ring carries the beacon identity. */}
+      <rect x={s.x - 18} y={s.y - 30} width={36} height={61} rx={10} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
       <Lbl x={s.x} y={s.y + 1} size={MFONT} weight={700} fill="var(--ink)">{arDigits(String(id), lang)}</Lbl>
     </g>
   );
 }
 
 export function MStageRoom({ lang }: { lang: "ar" | "en" }) {
+  /* the WALLS only — the landmarks ride MLandmarks, rendered AFTER the
+     clouds/rays/ellipses in every step composition (paint order) */
   return (
     <g>
       <Room walls={WALLS} view={VIEW} />
+    </g>
+  );
+}
+
+export function MLandmarks({ lang }: { lang: "ar" | "en" }) {
+  return (
+    <g>
       {LANDMARKS.map((lm) => (
         <MLandmark key={lm.id} id={lm.id} pos={lm} lang={lang} />
       ))}
@@ -277,6 +295,7 @@ export function MStepWhere({ labels: L }: { labels: RbLocalizationLabels }) {
           <circle cx={r0.x} cy={r0.y - 40} r={34} fill="var(--card)" stroke={ACC} strokeWidth={3} />
           <Lbl x={r0.x} y={r0.y - 39} size={MFONT} weight={800} fill={ACC}>{L.qChip}</Lbl>
         </motion.g>
+        <MLandmarks lang={L.lang} />
       </MStage>
       <MPanel>
         <MCapHead title={L.title} />
@@ -305,6 +324,7 @@ export function MStepMove({ labels: L, stepT }: { labels: RbLocalizationLabels; 
         <TickCloud view={VIEW} ticks={mMoveTicks(stepT)} delay={0.2} />
         {/* the true robot glides truth0→truth1; the kit draws its trail */}
         <MobileRobotGlyph pose={pose} view={VIEW} trail={legTrail(G.truth0, pose)} />
+        <MLandmarks lang={L.lang} />
       </MStage>
       <MPanel>
         <MCapHead title={L.title} />

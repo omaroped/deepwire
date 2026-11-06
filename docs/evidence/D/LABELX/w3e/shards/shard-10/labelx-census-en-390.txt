@@ -1,0 +1,79 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 7 concepts · langs=en · viewports=390x844
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T04:07:35.328Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=18 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-10/shots)
+rows: 36 total · 36 geometry finding row(s) across 4 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED robotics/rb-sensors@390:en:s1:label-crosses-line:the rover@65,326|line@39,346,211x0
+    «the rover» (65,326) crossed by a line sw=5.0 near (64,346)
+RED robotics/rb-sensors@390:en:s1:label-crosses-line:the rover@65,326|line@71,297,70x49
+    «the rover» (65,326) crossed by a line sw=1.0 near (113,326)
+RED robotics/rb-sensors@390:en:s1:label-crosses-line:1@185,258|line@71,264,130x33
+    «1» (185,258) crossed by a line sw=1.0 near (186,268)
+RED robotics/rb-sensors@390:en:s1:label-crosses-label:the encoder@274,232|wheel@292,246
+    «the encoder» (274,232) ∩ «wheel» (292,246) by 37×4 px
+RED robotics/rb-sensors@390:en:s1:label-crosses-label:0@306,327|ticks@296,343
+    «0» (306,327) ∩ «ticks» (296,343) by 9×5 px
+RED robotics/rb-sensors@390:en:s2:label-crosses-label:the encoder@274,232|wheel@292,246
+    «the encoder» (274,232) ∩ «wheel» (292,246) by 37×4 px
+RED robotics/rb-sensors@390:en:s2:label-crosses-label:0@306,327|ticks@296,343
+    «0» (306,327) ∩ «ticks» (296,343) by 9×5 px
+RED robotics/rb-sensors@390:en:s3:label-crosses-line:IMU@297,233|line@310,250,0x23
+    «IMU» (297,233) crossed by a line sw=4.0 near (310,252)
+RED robotics/rb-planning@390:en:s1:label-crosses-line:A@92,338|circle@85,333,21x21
+    «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+RED robotics/rb-planning@390:en:s1:label-crosses-line:B@290,212|circle@284,206,21x21
+    «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+RED robotics/rb-planning@390:en:s1:label-crosses-line:A@92,338|line@96,217,198x126
+    «A» (92,338) crossed by a line sw=6.0 near (96,343)
+RED robotics/rb-planning@390:en:s1:label-crosses-line:B@290,212|line@96,217,198x126
+    «B» (290,212) crossed by a line sw=6.0 near (288,221)
+RED robotics/rb-planning@390:en:s2:label-crosses-line:A@92,338|circle@85,333,21x21
+    «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+RED robotics/rb-planning@390:en:s2:label-crosses-line:B@290,212|circle@284,206,21x21
+    «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+RED robotics/rb-planning@390:en:s3:label-crosses-line:A@92,338|circle@85,333,21x21
+    «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+RED robotics/rb-planning@390:en:s3:label-crosses-line:B@290,212|circle@284,206,21x21
+    «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+RED robotics/rb-planning@390:en:s4:label-crosses-line:A@92,338|circle@85,333,21x21
+    «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+RED robotics/rb-planning@390:en:s4:label-crosses-line:B@290,212|circle@284,206,21x21
+    «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+RED robotics/rb-planning@390:en:s4:label-crosses-line:B@290,212|polyline@96,217,198x126
+    «B» (290,212) crossed by a polyline sw=7.0 near (294,229)
+RED robotics/rb-planning@390:en:s4:label-crosses-line:A@92,338|line@96,343,2x0
+    «A» (92,338) crossed by a line sw=1.4 near (96,343)
+RED robotics/rb-planning@390:en:s5:label-crosses-line:A@92,338|circle@85,333,21x21
+    «A» (92,338) crossed by a circle sw=3.0 near (100,353)
+RED robotics/rb-planning@390:en:s5:label-crosses-line:B@290,212|circle@284,206,21x21
+    «B» (290,212) crossed by a circle sw=3.0 near (298,227)
+RED robotics/rb-planning@390:en:s5:label-crosses-line:A@92,338|polyline@96,217,198x126
+    «A» (92,338) crossed by a polyline sw=7.0 near (96,343)
+RED robotics/rb-planning@390:en:s5:label-crosses-line:B@290,212|polyline@96,217,198x126
+    «B» (290,212) crossed by a polyline sw=7.0 near (294,229)
+RED robotics/rb-ros@390:en:s1:label-crosses-line:ROS 2 & Simulation@121,198|line@195,189,0x10
+    «ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros@390:en:s2:label-crosses-line:ROS 2 & Simulation@121,198|line@195,189,0x10
+    «ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros@390:en:s3:label-crosses-line:ROS 2 & Simulation@121,198|line@195,189,0x10
+    «ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros@390:en:s4:label-crosses-line:ROS 2 & Simulation@121,198|line@195,189,0x10
+    «ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-ros@390:en:s5:label-crosses-line:ROS 2 & Simulation@121,198|line@195,189,0x10
+    «ROS 2 & Simulation» (121,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety@390:en:s1:label-crosses-line:Safety, Applications & Ethi…@85,198|line@195,189,0x10
+    «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety@390:en:s2:label-crosses-line:Safety, Applications & Ethi…@85,198|line@195,189,0x10
+    «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety@390:en:s3:label-crosses-line:Safety, Applications & Ethi…@85,198|line@195,189,0x10
+    «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety@390:en:s4:label-crosses-line:Safety, Applications & Ethi…@85,198|line@195,189,0x10
+    «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)
+RED robotics/rb-safety@390:en:s4:label-crosses-label:1@112,319|stop 50 cm · 30 cm@64,315
+    «1» (112,319) ∩ «stop 50 cm · 30 cm» (64,315) by 8×14 px
+RED robotics/rb-safety@390:en:s4:label-crosses-label:2@136,319|stop 50 cm · 30 cm@64,315
+    «2» (136,319) ∩ «stop 50 cm · 30 cm» (64,315) by 8×14 px
+RED robotics/rb-safety@390:en:s5:label-crosses-line:Safety, Applications & Ethi…@85,198|line@195,189,0x10
+    «Safety, Applications & Ethi…» (85,198) crossed by a line sw=1.5 near (195,200)

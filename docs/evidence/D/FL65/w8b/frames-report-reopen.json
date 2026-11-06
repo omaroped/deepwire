@@ -1,0 +1,94 @@
+{
+ "tag": "reopen",
+ "base": "http://localhost:3012",
+ "frames": [
+  {
+   "id": "py-modules",
+   "lang": "ar",
+   "w": 360,
+   "step": 1,
+   "clipPx": 0,
+   "svgOver": -1.2,
+   "svgH": 182.8,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-modules/py-modules-w360-s1-ar-reopen.png"
+  },
+  {
+   "id": "py-modules",
+   "lang": "ar",
+   "w": 360,
+   "step": 3,
+   "clipPx": 0,
+   "svgOver": -1.2,
+   "svgH": 182.8,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-modules/py-modules-w360-s3-ar-reopen.png"
+  },
+  {
+   "id": "py-modules",
+   "lang": "en",
+   "w": 360,
+   "step": 1,
+   "clipPx": 0,
+   "svgOver": -1.2,
+   "svgH": 182.8,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-modules/py-modules-w360-s1-en-reopen.png"
+  },
+  {
+   "id": "py-modules",
+   "lang": "en",
+   "w": 360,
+   "step": 3,
+   "clipPx": 0,
+   "svgOver": -1.2,
+   "svgH": 182.8,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-modules/py-modules-w360-s3-en-reopen.png"
+  },
+  {
+   "id": "py-modules",
+   "lang": "ar",
+   "w": 390,
+   "step": 1,
+   "clipPx": 0,
+   "svgOver": -39.5,
+   "svgH": 200.5,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-modules/py-modules-w390-s1-ar-reopen.png"
+  },
+  {
+   "id": "py-modules",
+   "lang": "ar",
+   "w": 390,
+   "step": 3,
+   "clipPx": 0,
+   "svgOver": -39.5,
+   "svgH": 200.5,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-modules/py-modules-w390-s3-ar-reopen.png"
+  },
+  {
+   "id": "py-modules",
+   "lang": "en",
+   "w": 390,
+   "step": 1,
+   "clipPx": 0,
+   "svgOver": -39.5,
+   "svgH": 200.5,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-modules/py-modules-w390-s1-en-reopen.png"
+  },
+  {
+   "id": "py-modules",
+   "lang": "en",
+   "w": 390,
+   "step": 3,
+   "clipPx": 0,
+   "svgOver": -39.5,
+   "svgH": 200.5,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-modules/py-modules-w390-s3-en-reopen.png"
+  }
+ ]
+}

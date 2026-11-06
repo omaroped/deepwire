@@ -28,7 +28,9 @@
    not fit 7 labelled rungs beside the program; the same sequence,
    same ACC highlight on 1024, the climber keeps its HOP_W beats as a
    hop along the wire), then the two comparison gates side by side
-   (7 == 7 -> True, 7 < 3 -> False — stamps + checks kept).
+   (the code's own 7 >= 7 -> True first, then 7 < 3 -> False — the
+   desktop's third == gate retires disclosed; stamps + checks kept,
+   the badges clear of their verdict chips).
    Steps 2/4/5 (the uncensus'd s2/s4/s5) stay on the 680 composition.
    File budget <= 400 (W6-P6.1).
    ============================================================ */
@@ -40,6 +42,7 @@ import type { PyOperatorsLabels } from "./py-operators-labels";
 import { PyCodePanel } from "./py-code-panel";
 import { Stamp } from "./py-operators-kit";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { wrapHintLines as wrapLines } from "./py-hint-wrap";
 
 const ACC = "var(--mod-python)", CYAN = "var(--net-cyan)", GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)", VIOLET = "var(--net-violet)", DANGER = "var(--danger)";
@@ -48,22 +51,24 @@ const STAGE = "var(--stage-ink)";
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const smooth = (u: number) => u * u * (3 - 2 * u);
 
-/* greedy wrap at 36 chars — <= 2 lines, clear of the corner brackets */
-const wrapLines = (s: string): string[] => {
-  if (s.length <= 36) return [s];
-  const out: string[] = [];
-  let cur = "";
-  for (const w of s.split(" ")) {
-    const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 36 && cur) { out.push(cur); cur = w; } else { cur = cand; }
-  }
-  if (cur) out.push(cur);
-  return out;
+/* the WIDTH-AWARE balanced 2-line wrap — the greedy char-count wrap
+   dropped the EN hints' third line (content loss, the 02:18 + 02:25
+   reopens: py-modules s1 lost «importing makes it a module»,
+   py-operators s3 was cut right before «False»); the balanced split
+   keeps EVERY word on stage in exactly 2 lines, balanced on the
+   RENDERED width (an Arabic glyph renders ~8.6 u at 16 u, a Latin one
+   ~6.4 — the 90a2ccf8 lesson: a char-count wrap let a 40-char AR line
+   cross the top corner brackets). Single line only when it renders
+   <= ~300 u (a Plex-rendered line <= ~330 u, centred clear of the brackets at 26/364). */
+const estW = (s: string): number => {
+  let w = 0;
+  for (const c of s) w += /[\u0600-\u06FF\u0750-\u077F]/.test(c) ? 8.6 : 6.4;
+  return w;
 };
 
 function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? [18, 36] : [26];
+  const ys = lines.length >= 2 ? [17, 37] : [26];
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
 }
 
@@ -79,25 +84,30 @@ export function PyOperatorsArithFit({ labels: L }: { labels: PyOperatorsLabels }
     <Scene title={L.title} dwg="DWG PY-03 · OPERATORS" accentVar={ACC} w={390} h={230}>
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
         <Hint text={L.s1Hint} />
-        {/* D15-line: the running line (the bar ON it) */}
+        {/* D15-line: the running line (the bar ON it) — the hint band
+            (ys 17/37) clears the card top 52 by >= 4.7 px and the four
+            rows below keep the band 87..183 clear of the DWG plate
+            (the 02:25 reopen: row 4 sat ON the plate at 194) */}
         <PyCodePanel x={16} y={52} w={358} lineNumbers={false} size={16} active={0}
           lines={[[["r", VIOLET], [" = ", INK2], ["a", "var"], [" / ", "op"], ["b", "var"]]]} />
         {/* the a/b/r §8 rows (one data-dw-vars group) + the float tag */}
         <g data-dw-vars="true">
-          <rect x={246} y={56} width={128} height={82} rx={10} fill="var(--panel)" stroke={INK3} strokeWidth={1} opacity={0.98} />
-          <Lbl x={262} y={72} size={16} weight={700} anchor="start" fill={INK2}>{L.varsTitle}</Lbl>
+          <rect x={246} y={54} width={128} height={88} rx={10} fill="var(--panel)" stroke={INK3} strokeWidth={1} opacity={0.98} />
+          <Lbl x={262} y={68} size={16} weight={700} anchor="start" fill={INK2}>{L.varsTitle}</Lbl>
           {[["a", "7", false], ["b", "2", false], ["r", "3.5", true]].map(([nm, v, fresh], i) => (
             <g key={nm as string}>
-              {fresh ? <rect x={250} y={84 + i * 18} width={3} height={14} rx={1.5} fill={GREEN} /> : null}
-              <Lbl x={262} y={90 + i * 18} size={16} anchor="start" fill={STAGE}>{nm as string}</Lbl>
-              <Lbl x={360} y={90 + i * 18} size={16} anchor="end" fill={fresh ? GREEN : INK2}>{v as string}</Lbl>
+              {fresh ? <rect x={250} y={82 + i * 21} width={3} height={14} rx={1.5} fill={GREEN} /> : null}
+              <Lbl x={262} y={88 + i * 21} size={16} anchor="start" fill={STAGE}>{nm as string}</Lbl>
+              <Lbl x={360} y={88 + i * 21} size={16} anchor="end" fill={fresh ? GREEN : INK2}>{v as string}</Lbl>
             </g>
           ))}
         </g>
-        <Lbl x={360} y={152} size={16} anchor="end" fill={DANGER}>float</Lbl>
-        {/* the four operation rows (7 op 2 = result) */}
+        <Lbl x={360} y={154} size={16} anchor="end" fill={DANGER}>float</Lbl>
+        {/* the four operation rows (7 op 2 = result) — pitch 24 (the
+            rows ride edge to edge, the hairline strokes separate them),
+            the last row bottom 182, 4 u air above the DWG plate (186) */}
         {ARITH.map((t, i) => {
-          const y = 104 + i * 26;
+          const y = 99 + i * 24;
           return (
             <g key={t.op}>
               <motion.rect x={16} y={y - 12} width={224} height={24} rx={8} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: t.at, ...EASE }} />
@@ -149,12 +159,12 @@ export function PyOperatorsPowerFit({ labels: L, stepT = 1 }: { labels: PyOperat
                   [["ok", VIOLET], [" = ", INK2], ["7", "lit"], [" >= ", "op"], ["7", "lit"]]]} />
         {/* the x/ok §8 rows (one data-dw-vars group) */}
         <g data-dw-vars="true">
-          <rect x={246} y={56} width={128} height={60} rx={10} fill="var(--panel)" stroke={INK3} strokeWidth={1} opacity={0.98} />
-          <Lbl x={262} y={72} size={16} weight={700} anchor="start" fill={INK2}>{L.varsTitle}</Lbl>
-          <Lbl x={262} y={92} size={16} anchor="start" fill={STAGE}>x</Lbl>
-          <Lbl x={360} y={92} size={16} anchor="end" fill={INK2}>1024</Lbl>
-          <Lbl x={262} y={110} size={16} anchor="start" fill={STAGE}>ok</Lbl>
-          <Lbl x={360} y={110} size={16} anchor="end" fill={t < 0.5 ? INK2 : GREEN}>True</Lbl>
+          <rect x={246} y={54} width={128} height={68} rx={10} fill="var(--panel)" stroke={INK3} strokeWidth={1} opacity={0.98} />
+          <Lbl x={262} y={68} size={16} weight={700} anchor="start" fill={INK2}>{L.varsTitle}</Lbl>
+          <Lbl x={262} y={88} size={16} anchor="start" fill={STAGE}>x</Lbl>
+          <Lbl x={360} y={88} size={16} anchor="end" fill={INK2}>1024</Lbl>
+          <Lbl x={262} y={109} size={16} anchor="start" fill={STAGE}>ok</Lbl>
+          <Lbl x={360} y={109} size={16} anchor="end" fill={t < 0.5 ? INK2 : GREEN}>True</Lbl>
         </g>
         {/* the power wire (the ladder re-laid horizontal): 2 .. 1024 */}
         <line x1={20} y1={140} x2={368} y2={140} stroke={INK3} strokeWidth={2} />
@@ -170,15 +180,22 @@ export function PyOperatorsPowerFit({ labels: L, stepT = 1 }: { labels: PyOperat
           <Aura x={0} y={0} r={14} color={ACC} pulse={false} />
           <circle cx={0} cy={0} r={8} fill={ACC} className="dw-glow-python" />
         </g>
-        {/* the two comparison gates, side by side */}
-        {([[{ expr: "7 == 7", op: "==", ok: true, res: "True", at: 1.7, x0: 16 },
-           { expr: "7 < 3", op: "<", ok: false, res: "False", at: 2.25, x0: 196 }]][0]).map((r) => (
+        {/* the two comparison gates, side by side — THE CODE'S OWN
+            COMPARISON FIRST (the 02:25 reopen: the ok = 7 >= 7 line's
+            gate must read 7 >= 7 -> True like the code; the desktop's
+            third == gate retires disclosed — the narration card names
+            == verbatim). The row re-lays at y 170 with each badge AFTER
+            its verdict chip (>= 3 u air): the old x0+164 badge sat
+            7 u INSIDE the True/False chip (the 02:25 cover). The
+            connector stubs retire — the row had 12 spare units, the
+            chips ride adjacent, the flow reads through adjacency. */}
+        {([[{ expr: "7 >= 7", op: ">=", ok: true, res: "True", at: 1.7, xExpr: 64, xOp: 90, xRes: 142, xB: 182 },
+           { expr: "7 < 3", op: "<", ok: false, res: "False", at: 2.25, xExpr: 246, xOp: 270, xRes: 324, xB: 365.5 }]][0]).map((r) => (
           <g key={r.op}>
-            <Lbl x={r.x0 + 44} y={172} size={16} weight={700} anchor="end" fill={STAGE}>{r.expr}</Lbl>
-            <Stamp at={r.at} ox={r.x0 + 84} oy={172} from={0.6}><Chip x={r.x0 + 84} y={172} label={r.op} color={VIOLET} fontSize={16} h={24} /></Stamp>
-            <motion.path d={`M ${r.x0 + 102} 172 L ${r.x0 + 118} 172`} fill="none" stroke={INK3} strokeWidth={1.6} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: r.at + 0.35, duration: 0.35, ease: "linear" }} />
-            <Stamp at={r.at + 0.7} ox={r.x0 + 134} oy={172}><Chip x={r.x0 + 134} y={172} label={r.res} color={r.ok ? GREEN : DANGER} fontSize={16} h={24} /></Stamp>
-            <Stamp at={r.at + 0.95} ox={r.x0 + 164} oy={172} from={0.3}>{r.ok ? <Check x={r.x0 + 164} y={172} size={16} color={GREEN} /> : <Cross x={r.x0 + 164} y={172} size={16} color={DANGER} />}</Stamp>
+            <Lbl x={r.xExpr} y={170} size={16} weight={700} anchor="end" fill={STAGE}>{r.expr}</Lbl>
+            <Stamp at={r.at} ox={r.xOp} oy={170} from={0.6}><Chip x={r.xOp} y={170} label={r.op} color={VIOLET} fontSize={16} h={24} /></Stamp>
+            <Stamp at={r.at + 0.7} ox={r.xRes} oy={170}><Chip x={r.xRes} y={170} label={r.res} color={r.ok ? GREEN : DANGER} fontSize={16} h={24} /></Stamp>
+            <Stamp at={r.at + 0.95} ox={r.xB} oy={170} from={0.3}>{r.ok ? <Check x={r.xB} y={170} size={16} color={GREEN} /> : <Cross x={r.xB} y={170} size={16} color={DANGER} />}</Stamp>
           </g>
         ))}
       </motion.g>

@@ -40,7 +40,7 @@ export const PY_OPERATORS_SCENE_LABELS: Record<"ar" | "en", PyOperatorsLabels> =
   },
   en: {
     title: "Operators in Python",
-    s1Hint: "the arithmetic family: add, subtract, multiply — and division always yields a decimal",
+    s1Hint: "the arithmetic family — division alone always yields a decimal",
     s2Hint: "floor and remainder: 7 // 2 gives 3, and 7 % 2 gives 1",
     floorHint: "seven apples on pair-plates — three plates, one apple left",
     s3Hint: "power and comparison: 2 ** 10 gives 1024; comparisons return True or False",

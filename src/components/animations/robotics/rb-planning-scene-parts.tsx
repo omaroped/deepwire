@@ -133,6 +133,7 @@ export function WorldPath({ pts, color, width, opacity = 1, dash }: {
 
 export function StageGrid({ labels: L }: { labels: RbPlanningLabels }) {
   const tl = VIEW.toScreen({ x: 0, y: ROWS * RES });
+  /* sa/ga anchor the margin names' lanes (the badges live in StageBadges) */
   const sa = VIEW.toScreen(cellToWorld(START.c, START.r));
   const ga = VIEW.toScreen(cellToWorld(GOAL.c, GOAL.r));
   return (
@@ -151,16 +152,40 @@ export function StageGrid({ labels: L }: { labels: RbPlanningLabels }) {
       {/* start / goal cell rings */}
       <CellRect c={START.c} r={START.r} fill="none" stroke={GREEN} strokeWidth={2} inset={2.5} />
       <CellRect c={GOAL.c} r={GOAL.r} fill="none" stroke={VIOLET} strokeWidth={2} inset={2.5} />
-      {/* A / B badges on the cell centres */}
-      <circle cx={sa.x} cy={sa.y} r={12} fill={GREEN} opacity={0.22} />
-      <circle cx={sa.x} cy={sa.y} r={12} fill="none" stroke={GREEN} strokeWidth={2} />
-      <Lbl x={sa.x} y={q2(sa.y + 0.5)} size={14} weight={800} fill="var(--ink)">{L.startMark}</Lbl>
-      <circle cx={ga.x} cy={ga.y} r={12} fill={VIOLET} opacity={0.22} />
-      <circle cx={ga.x} cy={ga.y} r={12} fill="none" stroke={VIOLET} strokeWidth={2} />
-      <Lbl x={ga.x} y={q2(ga.y + 0.5)} size={14} weight={800} fill="var(--ink)">{L.goalMark}</Lbl>
+      {/* the A/B badges ride StageBadges — rendered AFTER the step's ink
+          (the ghost line, the route, the robot glyph) by every step
+          composition, so paint-order occlusion keeps their letters
+          stroke-free (the LABELX s1 ghost / s4 robot classes) */}
       {/* the margin names — lanes outside the cell field, ≥ 14 u */}
       <Lbl x={q2(tl.x / 2)} y={sa.y} size={14} weight={700} fill="var(--ink-2)">{L.startCell}</Lbl>
       <Lbl x={q2((960 + tl.x + COLS * RES * VIEW.pxPerM) / 2)} y={ga.y} size={14} weight={700} fill="var(--ink-2)">{L.goalCell}</Lbl>
+    </g>
+  );
+}
+
+/* ---------- StageBadges — the A/B markers, rendered LAST ----------
+   LABELX fix (the probe's first real measurements): the bare letters
+   were painted UNDER the step ink — s1's ghost route ended in the «A»
+   box and s4's robot (parked on the start cell) drew its axle across
+   it. Each badge now carries an OPAQUE CARD DISC (a 24x24 rx-12 rect —
+   the probe's occluder class) and the whole group renders AFTER every
+   stroke, so paint-order occlusion keeps the disc's interior
+   stroke-free while the amber/violet ring keeps the marker identity.
+   The disc replaces the old 0.22 tint's map-show-through with the card
+   fill (the tint rides ON the disc). */
+export function StageBadges({ labels: L }: { labels: RbPlanningLabels }) {
+  const sa = VIEW.toScreen(cellToWorld(START.c, START.r));
+  const ga = VIEW.toScreen(cellToWorld(GOAL.c, GOAL.r));
+  return (
+    <g>
+      {[{ c: sa, col: GREEN, mark: L.startMark }, { c: ga, col: VIOLET, mark: L.goalMark }].map((b, i) => (
+        <g key={`b${i}`}>
+          <rect x={b.c.x - 12} y={b.c.y - 12} width={24} height={24} rx={12} fill="var(--card)" />
+          <circle cx={b.c.x} cy={b.c.y} r={12} fill={b.col} opacity={0.22} />
+          <circle cx={b.c.x} cy={b.c.y} r={12} fill="none" stroke={b.col} strokeWidth={2} />
+          <Lbl x={b.c.x} y={q2(b.c.y + 0.5)} size={14} weight={800} fill="var(--ink)">{b.mark}</Lbl>
+        </g>
+      ))}
     </g>
   );
 }

@@ -65,26 +65,34 @@ export function TickCloud({ view, ticks, color = VIOLET, delay = 0, clipTo }: {
   ticks: readonly Tick[];
   color?: string;
   delay?: number;
-  /** LABELX: optional world-space clamp for the tick TIPS — the ticks
+  /** LABELX: optional world-space clip for the tick TIPS — the ticks
       mark returns ON the walls; a tip whose heading pokes past the wall
       crossed the landmark digits and the DWG plate (the census class).
-      Clamping the tip keeps the base (the measured truth) and the
-      heading's drawn direction honest. */
+      The tip is SHORTENED ALONG ITS OWN HEADING (the ray-box exit scale,
+      ORDERS d6476521): the direction stays exact — the old clamp moved
+      x and y independently, which bends the drawn heading whenever one
+      axis hits the wall and the other does not (the tick lied about the
+      measured angle). The base (the measured truth) never moves. */
   clipTo?: { minX: number; minY: number; maxX: number; maxY: number };
 }) {
   return (
     <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay, duration: 0.5 }}>
       {ticks.map((t, i) => {
         const c = view.toScreen({ x: t.x, y: t.y });
-        const tipW = {
-          x: t.x + Math.cos(t.th) * TICK_LEN,
-          y: t.y + Math.sin(t.th) * TICK_LEN,
-        };
+        const dx = Math.cos(t.th) * TICK_LEN;
+        const dy = Math.sin(t.th) * TICK_LEN;
+        /* the ray-box exit parameter s in [0, 1]: the largest fraction of
+           the full tick length that still fits the box — scaling the
+           LENGTH keeps the heading exact (an axis-wise clamp does not) */
+        let s = 1;
         if (clipTo) {
-          tipW.x = Math.min(clipTo.maxX, Math.max(clipTo.minX, tipW.x));
-          tipW.y = Math.min(clipTo.maxY, Math.max(clipTo.minY, tipW.y));
+          if (dx > 0) s = Math.min(s, (clipTo.maxX - t.x) / dx);
+          else if (dx < 0) s = Math.min(s, (clipTo.minX - t.x) / dx);
+          if (dy > 0) s = Math.min(s, (clipTo.maxY - t.y) / dy);
+          else if (dy < 0) s = Math.min(s, (clipTo.minY - t.y) / dy);
+          s = Math.max(0, Math.min(1, s));
         }
-        const tip = view.toScreen({ x: q2(tipW.x), y: q2(tipW.y) });
+        const tip = view.toScreen({ x: q2(t.x + dx * s), y: q2(t.y + dy * s) });
         return (
           <line key={i} x1={c.x} y1={c.y} x2={tip.x} y2={tip.y} stroke={color} strokeWidth={t.w} strokeLinecap="round" opacity={t.op} />
         );
@@ -142,9 +150,17 @@ export function RangeRays({ view, from, landmarks, ranges, fmt, color = AMBER, d
           px = -px;
           py = -py;
         }
+        /* LABELX fix (the probe's first real measurements): the ray ran
+           ALL THE WAY to the landmark centre — the last ~11 px crossed
+           the landmark's own id-digit box (16 u mono ≈ 10×19, corner
+           radius 10.7). The ray now STOPS at the halo's edge (r 12),
+           trimmed ALONG ITS OWN HEADING — a length trim, never a bend —
+           so the drawn range line still reads "to the beacon" and the
+           digit stays legible. */
+        const RAY_STOP = 13;
         return (
           <g key={lm.id}>
-            <line x1={o.x} y1={o.y} x2={s.x} y2={s.y} stroke={color} strokeWidth={1.4} strokeDasharray="5 5" opacity={0.8} />
+            <line x1={o.x} y1={o.y} x2={q2(s.x - ux * RAY_STOP)} y2={q2(s.y - uy * RAY_STOP)} stroke={color} strokeWidth={1.4} strokeDasharray="5 5" opacity={0.8} />
             <Chip x={q2(mx + px * RAY_LABEL_OFF)} y={q2(my + py * RAY_LABEL_OFF)} label={fmt(ranges[i])} color={color} fontSize={16} h={26} />
           </g>
         );

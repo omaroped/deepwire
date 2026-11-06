@@ -1,0 +1,8 @@
+… reusing the current standalone build
+· rb-ros s1 ar@390 1 row(s)
+· rb-ros s2 ar@390 1 row(s)
+· rb-ros s3 ar@390 1 row(s)
+· rb-ros s4 ar@390 1 row(s)
+· rb-ros s5 ar@390 1 row(s)
+· rb-ros s1 en@390 1 row(s)
+· rb-ros s2 en@390 1 row(s)

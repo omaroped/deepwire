@@ -131,6 +131,7 @@ export function Arm2({ pose, color, opacity = 1, ghost = false, oy, sc, ox }: { 
    label inside the viewBox at the clamp's bottom reach */
 export function TargetHandle({
   tgt, setTgt, color, labels, sc, oy, ox, vw = 960, vh = 540, labelClamp, labelDy = 34, clampXMax,
+  labelSide = "below",
 }: {
   tgt: WorldPt;
   setTgt: (w: WorldPt) => void;
@@ -145,6 +146,11 @@ export function TargetHandle({
   /** the drag-me label's offset below the handle (the small mobile ring
    *  passes 46 so the label clears the base dot and link at rest) */
   labelDy?: number;
+  /** "below" (default — the s1 idiom) or "right": beside-below the handle
+   *  (anchor start at x+26, baseline y+34) — the s4 rest target sits past
+   *  the ring's rightmost point, so the below label crossed the outer
+   *  arc; the right-below seat clears it by ~36 u (ORDERS 04:17 debt) */
+  labelSide?: "below" | "right";
   /** the right drag extent in world metres (the centred mobile band passes
    *  1.12 so the handle can ride the reach edge yet never leave the band) */
   clampXMax?: number;
@@ -175,7 +181,11 @@ export function TargetHandle({
       <circle cx={p.x} cy={p.y} r={22} fill="transparent" />
       <circle cx={p.x} cy={p.y} r={16} fill="none" stroke={color} strokeWidth={1.6} strokeDasharray="3 4" opacity={0.9} />
       <circle cx={p.x} cy={p.y} r={6.5} fill={color} className="dw-glow-robotics" />
-      <Lbl x={p.x} y={Math.min(p.y + labelDy, labelClamp ?? Number.POSITIVE_INFINITY)} size={16} anchor="middle" fill="var(--ink-3)">{labels.dragMe}</Lbl>
+      {labelSide === "right" ? (
+        <Lbl x={p.x + 26} y={Math.min(p.y + 34, labelClamp ?? Number.POSITIVE_INFINITY)} size={16} anchor="start" fill="var(--ink-3)">{labels.dragMe}</Lbl>
+      ) : (
+        <Lbl x={p.x} y={Math.min(p.y + labelDy, labelClamp ?? Number.POSITIVE_INFINITY)} size={16} anchor="middle" fill="var(--ink-3)">{labels.dragMe}</Lbl>
+      )}
     </g>
   );
 }

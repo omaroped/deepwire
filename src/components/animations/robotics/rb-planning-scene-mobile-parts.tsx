@@ -129,16 +129,37 @@ export function MStageGrid({ labels: L }: { labels: RbPlanningLabels }) {
         strokeWidth={3}
         opacity={0.8}
       />
-      {/* A / B badges: ring + the letter ON the ring centre. LABELX:
-          the letter drops to 33 u (still >= 12.3 css px at 360) and
-          rides the centre — the 38 u box clipped the ring stroke; the
-          corner clearance to the r 30 ring's ink is now ~3.5 u */}
-      <circle cx={sa.x} cy={sa.y} r={30} fill={GREEN} opacity={0.22} />
-      <circle cx={sa.x} cy={sa.y} r={30} fill="none" stroke={GREEN} strokeWidth={3} />
-      <Lbl x={sa.x} y={sa.y + 11} size={33} weight={800} fill="var(--ink)">{L.startMark}</Lbl>
-      <circle cx={ga.x} cy={ga.y} r={30} fill={VIOLET} opacity={0.22} />
-      <circle cx={ga.x} cy={ga.y} r={30} fill="none" stroke={VIOLET} strokeWidth={3} />
-      <Lbl x={ga.x} y={ga.y + 11} size={33} weight={800} fill="var(--ink)">{L.goalMark}</Lbl>
+      {/* the A/B badges ride MStageBadges — rendered AFTER the step's
+          ink by every step composition (paint-order occlusion; the
+          LABELX phone classes: the ring/ghost/route/robot all crossed
+          the bare letter box) */}
+    </g>
+  );
+}
+
+/* ---------- MStageBadges — the A/B markers, rendered LAST ----------
+   LABELX fix (the probe's first phone measurements): the bare 33 u
+   letter sat low in the r-30 ring (the ring's bottom arc crossed its
+   box), and the ghost line, the route polyline and the parked robot
+   all drew across it. Each badge now carries an OPAQUE CARD DISC (a
+   64x64 rx-32 rect — the probe's occluder class) and the group renders
+   AFTER every stroke; the ring grows to r 32 so its ink clears the
+   centred letter's box by ~2 u (the old y+11 letter put the ring's
+   bottom arc INSIDE the box). The disc replaces the 0.22 tint's
+   map-show-through with the card fill (the tint rides ON the disc). */
+export function MStageBadges({ labels: L }: { labels: RbPlanningLabels }) {
+  const sa = VIEW.toScreen(START_W);
+  const ga = VIEW.toScreen(GOAL_W);
+  return (
+    <g>
+      {[{ c: sa, col: GREEN, mark: L.startMark }, { c: ga, col: VIOLET, mark: L.goalMark }].map((b, i) => (
+        <g key={`b${i}`}>
+          <rect x={b.c.x - 32} y={b.c.y - 32} width={64} height={64} rx={32} fill="var(--card)" />
+          <circle cx={b.c.x} cy={b.c.y} r={32} fill={b.col} opacity={0.22} />
+          <circle cx={b.c.x} cy={b.c.y} r={32} fill="none" stroke={b.col} strokeWidth={3} />
+          <Lbl x={b.c.x} y={b.c.y} size={33} weight={800} fill="var(--ink)">{b.mark}</Lbl>
+        </g>
+      ))}
     </g>
   );
 }
@@ -177,6 +198,7 @@ export function MStepMap({ labels: L }: { labels: RbPlanningLabels }) {
         <MStageGrid labels={L} />
         {/* the greedy question — the straight line, ghosted (phone stroke) */}
         <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={DANGER} strokeWidth={6} strokeDasharray="18 14" opacity={0.5} />
+        <MStageBadges labels={L} />
       </MStage>
       <MPanel>
         <PCapHead labels={L} />
@@ -211,6 +233,7 @@ export function MStepExpand({ labels: L, stepT }: { labels: RbPlanningLabels; st
           <CellRect key={`op${i}`} c={o.cell.c} r={o.cell.r} fill={AMBER} opacity={0.24} />
         ))}
         {sel ? <CellRect c={sel.cell.c} r={sel.cell.r} fill="none" stroke={AMBER} strokeWidth={5} inset={1.5} /> : null}
+        <MStageBadges labels={L} />
       </MStage>
       <MPanel>
         <PCapHead labels={L} />

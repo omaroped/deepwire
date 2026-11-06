@@ -1,0 +1,226 @@
+{
+ "tag": "libs-c",
+ "base": "http://127.0.0.1:3100",
+ "frames": [
+  {
+   "id": "py-libraries",
+   "lang": "ar",
+   "w": 360,
+   "step": 1,
+   "clipPx": 0,
+   "svgOver": -1.2,
+   "svgH": 182.8,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w360-s1-ar-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "ar",
+   "w": 360,
+   "step": 2,
+   "clipPx": 357,
+   "svgOver": 356.5,
+   "svgH": 540.5,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w360-s2-ar-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "ar",
+   "w": 360,
+   "step": 3,
+   "clipPx": 357,
+   "svgOver": 356.5,
+   "svgH": 540.5,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w360-s3-ar-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "ar",
+   "w": 360,
+   "step": 4,
+   "clipPx": 357,
+   "svgOver": 356.5,
+   "svgH": 540.5,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w360-s4-ar-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "ar",
+   "w": 360,
+   "step": 5,
+   "clipPx": 357,
+   "svgOver": 356.5,
+   "svgH": 540.5,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w360-s5-ar-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "en",
+   "w": 360,
+   "step": 1,
+   "clipPx": 0,
+   "svgOver": -1.2,
+   "svgH": 182.8,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w360-s1-en-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "en",
+   "w": 360,
+   "step": 2,
+   "clipPx": 357,
+   "svgOver": 356.5,
+   "svgH": 540.5,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w360-s2-en-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "en",
+   "w": 360,
+   "step": 3,
+   "clipPx": 357,
+   "svgOver": 356.5,
+   "svgH": 540.5,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w360-s3-en-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "en",
+   "w": 360,
+   "step": 4,
+   "clipPx": 357,
+   "svgOver": 356.5,
+   "svgH": 540.5,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w360-s4-en-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "en",
+   "w": 360,
+   "step": 5,
+   "clipPx": 357,
+   "svgOver": 356.5,
+   "svgH": 540.5,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w360-s5-en-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "ar",
+   "w": 390,
+   "step": 1,
+   "clipPx": 0,
+   "svgOver": -39.5,
+   "svgH": 200.5,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w390-s1-ar-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "ar",
+   "w": 390,
+   "step": 2,
+   "clipPx": 353,
+   "svgOver": 352.8,
+   "svgH": 592.8,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w390-s2-ar-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "ar",
+   "w": 390,
+   "step": 3,
+   "clipPx": 353,
+   "svgOver": 352.8,
+   "svgH": 592.8,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w390-s3-ar-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "ar",
+   "w": 390,
+   "step": 4,
+   "clipPx": 353,
+   "svgOver": 352.8,
+   "svgH": 592.8,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w390-s4-ar-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "ar",
+   "w": 390,
+   "step": 5,
+   "clipPx": 353,
+   "svgOver": 352.8,
+   "svgH": 592.8,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w390-s5-ar-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "en",
+   "w": 390,
+   "step": 1,
+   "clipPx": 0,
+   "svgOver": -39.5,
+   "svgH": 200.5,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w390-s1-en-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "en",
+   "w": 390,
+   "step": 2,
+   "clipPx": 353,
+   "svgOver": 352.8,
+   "svgH": 592.8,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w390-s2-en-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "en",
+   "w": 390,
+   "step": 3,
+   "clipPx": 353,
+   "svgOver": 352.8,
+   "svgH": 592.8,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w390-s3-en-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "en",
+   "w": 390,
+   "step": 4,
+   "clipPx": 353,
+   "svgOver": 352.8,
+   "svgH": 592.8,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w390-s4-en-libs-c.png"
+  },
+  {
+   "id": "py-libraries",
+   "lang": "en",
+   "w": 390,
+   "step": 5,
+   "clipPx": 353,
+   "svgOver": 352.8,
+   "svgH": 592.8,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-libraries/py-libraries-w390-s5-en-libs-c.png"
+  }
+ ]
+}

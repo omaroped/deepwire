@@ -1,0 +1,733 @@
+{
+ "scope": {
+  "langs": [
+   "ar"
+  ],
+  "vws": [
+   390
+  ],
+  "concepts": 8
+ },
+ "rows": [
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الشروط في بايثون» (142,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الشروط في بايثون@142,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«score» (238,314) crossed by a path sw=2.0 near (238,331)",
+   "sig": "score@238,314|path@217,317,76x155"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«grade» (238,333) crossed by a path sw=2.0 near (242,334)",
+   "sig": "grade@238,333|path@217,317,76x155"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«grade» (243,491) ∩ «\"ممتاز\"» (236,506) by 35×3 px",
+   "sig": "grade@243,491|\"ممتاز\"@236,506"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الشروط في بايثون» (142,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الشروط في بايثون@142,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«1» (59,383) crossed by a line sw=1.2 near (63,398)",
+   "sig": "1@59,383|line@63,398,0x126"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«2» (87,383) crossed by a line sw=1.2 near (91,398)",
+   "sig": "2@87,383|line@91,398,0x126"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«if logged_in:» (63,383) crossed by a line sw=1.2 near (91,398)",
+   "sig": "if logged_in:@63,383|line@91,398,0x126"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«3» (115,383) crossed by a line sw=1.2 near (119,398)",
+   "sig": "3@115,383|line@119,398,0x126"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«if logged_in:» (63,383) crossed by a line sw=1.2 near (119,398)",
+   "sig": "if logged_in:@63,383|line@119,398,0x126"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«badge = \"لا شيء\"» (53,372) ∩ «1» (59,383) by 8×10 px",
+   "sig": "badge = \"لا شيء\"@53,372|1@59,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«badge = \"لا شيء\"» (53,372) ∩ «2» (87,383) by 8×10 px",
+   "sig": "badge = \"لا شيء\"@53,372|2@87,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«badge = \"لا شيء\"» (53,372) ∩ «3» (115,383) by 8×10 px",
+   "sig": "badge = \"لا شيء\"@53,372|3@115,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«badge = \"لا شيء\"» (53,372) ∩ «if logged_in:» (63,383) by 78×10 px",
+   "sig": "badge = \"لا شيء\"@53,372|if logged_in:@63,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«1» (59,383) ∩ «if logged_in:» (63,383) by 4×18 px",
+   "sig": "1@59,383|if logged_in:@63,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«2» (87,383) ∩ «if logged_in:» (63,383) by 8×18 px",
+   "sig": "2@87,383|if logged_in:@63,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«3» (115,383) ∩ «if logged_in:» (63,383) by 8×18 px",
+   "sig": "3@115,383|if logged_in:@63,383"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الشروط في بايثون» (142,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الشروط في بايثون@142,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«label» (179,491) ∩ «\"ناجح\"» (171,506) by 31×3 px",
+   "sig": "label@179,491|\"ناجح\"@171,506"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الحلقات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الحلقات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الحلقات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الحلقات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«a» (69,448) crossed by a line sw=3.0 near (70,458)",
+   "sig": "a@69,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«b» (121,448) crossed by a line sw=3.0 near (122,458)",
+   "sig": "b@121,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«c» (174,448) crossed by a line sw=3.0 near (174,458)",
+   "sig": "c@174,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«d» (225,448) crossed by a line sw=3.0 near (226,458)",
+   "sig": "d@225,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«e» (278,448) crossed by a line sw=3.0 near (278,458)",
+   "sig": "e@278,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«d» (225,448) crossed by a circle sw=1.4 near (232,458)",
+   "sig": "d@225,448|circle@205,445,26x26"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الحلقات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الحلقات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«قهوة» (134,442) crossed by a path sw=2.4 near (158,442)",
+   "sig": "قهوة@134,442|path@158,435,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-functions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الدوال في بايثون@145,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-functions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الدوال في بايثون@145,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-functions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الدوال في بايثون@145,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-functions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الدوال في بايثون@145,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-functions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الدوال في بايثون@145,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«القوائم في بايثون» (143,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "القوائم في بايثون@143,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«القوائم في بايثون» (143,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "القوائم في بايثون@143,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«القوائم في بايثون» (143,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "القوائم في بايثون@143,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«القواميس في بايثون» (135,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "القواميس في بايثون@135,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«\"الهاتف\"» (132,410) crossed by a path sw=2.0 near (140,410)",
+   "sig": "\"الهاتف\"@132,410|path@121,311,74x214"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«\"الرياض\"» (189,520) crossed by a path sw=2.0 near (189,521)",
+   "sig": "\"الرياض\"@189,520|path@121,311,74x214"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«القواميس في بايثون» (135,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "القواميس في بايثون@135,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«القواميس في بايثون» (135,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "القواميس في بايثون@135,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الملفات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«data.txt» (263,548) crossed by a circle sw=1.2 near (304,549)",
+   "sig": "data.txt@263,548|circle@252,484,70x70"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«data.txt» (263,548) crossed by a line sw=2.4 near (269,549)",
+   "sig": "data.txt@263,548|line@264,532,15x26"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الملفات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الملفات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«B1» (306,505) crossed by a path sw=2.4 near (328,510)",
+   "sig": "B1@306,505|path@328,510,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«D8» (329,506) crossed by a path sw=2.4 near (330,511)",
+   "sig": "D8@329,506|path@328,510,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«85» (264,506) ∩ «نص مشوه» (267,494) by 16×7 px",
+   "sig": "85@264,506|نص مشوه@267,494"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«D8» (284,505) ∩ «نص مشوه» (267,494) by 23×8 px",
+   "sig": "D8@284,505|نص مشوه@267,494"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«B1» (306,505) ∩ «نص مشوه» (267,494) by 17×8 px",
+   "sig": "B1@306,505|نص مشوه@267,494"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الاستثناءات في بايثون@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الاستثناءات في بايثون@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«n = int(input())» (149,392) ∩ «الشيفرة الخطرة» (156,405) by 78×4 px",
+   "sig": "n = int(input())@149,392|الشيفرة الخطرة@156,405"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الاستثناءات في بايثون@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«المكتبات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "المكتبات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«المكتبات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "المكتبات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«المكتبات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "المكتبات في بايثون@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«المكتبات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "المكتبات في بايثون@138,198|line@195,189,0x10"
+  }
+ ]
+}

@@ -146,7 +146,12 @@ function StepGeometry({ labels: L }: { labels: RbIkLabels }) {
   /* the labels ride the outward link normals (23:50 #4: never on the link) */
   const n1 = outwardNormal(BASE, elbow, GEO_TGT);
   const n2 = outwardNormal(elbow, GEO_TGT, BASE);
-  const l1p = w2s({ x: (BASE.x + elbow.x) / 2 + n1.x * 0.075, y: (BASE.y + elbow.y) / 2 + n1.y * 0.075 }, view.oy, view.sc, view.ox);
+  /* l1 rides a fatter 0.12 normal: at 0.075 the bbox right edge sat ~1 px
+     from the l1 link's padded stroke (sw 11) — a ±1 px text-bbox wobble
+     flipped the frozen crossing key run to run (ORDERS 04:17 debt). At
+     0.12 the edge clears the padded axis by ~11 px at the 1.123 render
+     scale; l2 keeps 0.075 (never fired). */
+  const l1p = w2s({ x: (BASE.x + elbow.x) / 2 + n1.x * 0.12, y: (BASE.y + elbow.y) / 2 + n1.y * 0.12 }, view.oy, view.sc, view.ox);
   const l2p = w2s({ x: (elbow.x + GEO_TGT.x) / 2 + n2.x * 0.075, y: (elbow.y + GEO_TGT.y) / 2 + n2.y * 0.075 }, view.oy, view.sc, view.ox);
   const rArc = 0.11 * view.sc;
   const law = [
@@ -166,7 +171,13 @@ function StepGeometry({ labels: L }: { labels: RbIkLabels }) {
         <Lbl x={l1p.x} y={l1p.y} size={12.5} weight={700} fill={CYAN}>{`\u2066l1 = ${fmtM(ARM.l1, L.lang, L.unitM)}\u2069`}</Lbl>
         <Lbl x={l2p.x} y={l2p.y} size={12.5} weight={700} fill={GREEN}>{`\u2066l2 = ${fmtM(ARM.l2, L.lang, L.unitM)}\u2069`}</Lbl>
         <path d={`M ${b.x + rArc} ${b.y} A ${rArc} ${rArc} 0 0 0 ${b.x + rArc * Math.cos(up.a1)} ${b.y - rArc * Math.sin(up.a1)}`} fill="none" stroke={CYAN} strokeWidth={1.8} />
-        <Lbl x={b.x + (rArc + 30) * Math.cos(up.a1 / 2)} y={b.y - (rArc + 30) * Math.sin(up.a1 / 2)} size={11.5} fill={CYAN}>{`\u2066θ1 = ${num(`${GEO.th1.toFixed(1)}°`, L.lang)}\u2069`}</Lbl>
+        {/* θ1 seat: the ride point sat ON the dashed base→target diagonal
+            (the bbox corner caught it — a frozen crossing whose key wobbled
+            ±1 px run to run). The corridor between the padded l1 link (left)
+            and the dashed line (right) is closed at the ride height; the
+            seat lifts +2.5/−12.9 u into the only gap — ≥10 px off both
+            strokes, above the arc top, at the 1.123 render scale. */}
+        <Lbl x={b.x + (rArc + 30) * Math.cos(up.a1 / 2) + 2.5} y={b.y - (rArc + 30) * Math.sin(up.a1 / 2) - 12.9} size={11.5} fill={CYAN}>{`\u2066θ1 = ${num(`${GEO.th1.toFixed(1)}°`, L.lang)}\u2069`}</Lbl>
         <Arm2 pose={up} color={ACC} oy={view.oy} sc={view.sc} ox={view.ox} />
         <circle cx={t.x} cy={t.y} r={6} fill={AMBER} className="dw-glow-robotics" />
       </motion.g>
@@ -279,7 +290,10 @@ function StepUnreachable({ labels: L }: { labels: RbIkLabels }) {
       <Annulus breachOuter={out} breachInner={hole} />
       <Arm2 pose={fb} color={ACC} />
       {bad ? <DimLine x1={tp.x} y1={tp.y} x2={t.x} y2={t.y} color={DANGER} /> : null}
-      <TargetHandle tgt={tgt} setTgt={setTgt} color={AMBER} labels={L} />
+      {/* labelSide right: the below seat crossed the DANGER outer ring at
+          rest (the frozen drag-me rows); the right-below seat clears the
+          arc by ~48 px, the DimLine by 13 px, the readout panel by 32 px */}
+      <TargetHandle tgt={tgt} setTgt={setTgt} color={AMBER} labels={L} labelSide="right" />
       {bad ? <Cross x={t.x} y={t.y - 26} size={17} color={DANGER} /> : <Check x={t.x} y={t.y - 26} size={15} color={GREEN} />}
 
       <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4, ...EASE }}>

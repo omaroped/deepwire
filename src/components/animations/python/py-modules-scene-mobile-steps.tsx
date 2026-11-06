@@ -41,26 +41,24 @@ import { PyCodePanel } from "./py-code-panel";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, Fade } from "./py-modules-kit";
 import { FileGlyph, MCrate, MRow, Stamp } from "./py-modules-scene-mobile-parts";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
+import { wrapHintLines as wrapLines } from "./py-hint-wrap";
 
 const INK2 = "var(--ink-2)", INK3 = "var(--ink-3)";
 const STAGE = "var(--stage-ink)";
 
-/* greedy wrap at 36 chars — <= 2 lines, clear of the corner brackets */
-const wrapLines = (s: string): string[] => {
-  if (s.length <= 36) return [s];
-  const out: string[] = [];
-  let cur = "";
-  for (const w of s.split(" ")) {
-    const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 36 && cur) { out.push(cur); cur = w; } else { cur = cand; }
-  }
-  if (cur) out.push(cur);
-  return out;
+/* the WIDTH-AWARE balanced 2-line wrap (see py-operators-scene-mobile-steps
+   for the full note): the greedy char-count wrap dropped the EN s1 hint's
+   third clause — the 02:18 reopen's «wrong order» was that loss; the
+   balanced width-aware split keeps EVERY word on stage, AR widths included */
+const estW = (s: string): number => {
+  let w = 0;
+  for (const c of s) w += /[\u0600-\u06FF\u0750-\u077F]/.test(c) ? 8.6 : 6.4;
+  return w;
 };
 
 function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? [18, 36] : [26];
+  const ys = lines.length >= 2 ? [17, 37] : [26];
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
 }
 
@@ -88,7 +86,10 @@ export function PyModulesFileFit({ labels: L }: { labels: PyModulesLabels }) {
         <Hint text={L.s1Hint} />
         {/* D15-line: the line that makes the file a module runs here */}
         <Fade delay={0.15}>
-          <PyCodePanel x={16} y={52} w={358} lineNumbers={false} size={16} active={0} lines={[
+          {/* w 200: the crate's header pill (the 02:18 reopen — it must
+              NAME the module) rides y 78..106; at w 358 the pill overlapped
+              the panel's bottom strip — at 200 the two clear each other */}
+          <PyCodePanel x={16} y={52} w={200} lineNumbers={false} size={16} active={0} lines={[
             <text key="import-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
               <tspan fill={AMBER} fontWeight={700}>import</tspan><tspan fill={CYAN} fontWeight={600}> mytools</tspan>
             </text>,
@@ -98,17 +99,13 @@ export function PyModulesFileFit({ labels: L }: { labels: PyModulesLabels }) {
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [0, 0, 70, 112], scaleX: [1, 1, 0.5, 0.16] }} transition={{ delay: 0.3, duration: 1.9, times: [0, 0.2, 0.5, 1], ease: "linear" }} style={{ transformOrigin: "52px 120px" }}>
           <FileGlyph x={24} y={104} w={56} h={72} />
         </motion.g>
-        <Fade delay={0.35}><Chip x={46} y={158} label={L.fileChip} color={CYAN} fontSize={16} h={26} /></Fade>
+        <Fade delay={0.35}><Chip x={68} y={158} label={L.fileChip} color={CYAN} fontSize={16} h={26} /></Fade>
         <motion.path d="M 118 124 L 196 124" fill="none" stroke={ACC} strokeWidth={2.6} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.0, duration: 0.5, ease: "linear" }} />
         <Fade delay={1.2}><Lbl x={156} y={112} size={16} weight={700} fill={ACC}>import</Lbl></Fade>
         {/* the crate stamps in; the plate relabels (D14-py) */}
         <motion.g initial={{ opacity: 0, scale: 1.12, rotate: -3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ delay: 2.0, duration: 0.45, ease: CURVE.standard }} style={{ transformOrigin: "290px 130px" }}>
           <Aura x={290} y={130} r={80} color={ACC} pulse={false} />
-          <MCrate x={200} y={92} w={174} h={90} label="" />
-          <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0, 0] }} transition={{ delay: 2.2, duration: 1.3, times: [0, 0.12, 0.52, 0.56, 1] }}>
-            <Lbl x={287} y={116} size={16} weight={800} fill="var(--card)">{L.fileChip}</Lbl></motion.g>
-          <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }} transition={{ delay: 2.2, duration: 1.3, times: [0, 0.54, 0.62, 1] }}>
-            <Lbl x={287} y={116} size={16} weight={800} fill="var(--card)">{L.moduleChip}</Lbl></motion.g>
+          <MCrate x={200} y={92} w={174} h={90} label={L.moduleChip} />
           {["greet()", "helper()"].map((nm, i) => (
             <Stamp key={nm} x={287} y={142 + i * 26} delay={2.55 + i * 0.25} from={1.5}><MRow x={222} y={142 + i * 26} w={130} h={22} label={nm} color={GREEN} /></Stamp>
           ))}
@@ -146,17 +143,17 @@ export function PyModulesFromFit({ labels: L }: { labels: PyModulesLabels }) {
         {/* the direct-name card: the tag flips sqrt -> root in place */}
         <Fade delay={0.45}>
           <rect x={214} y={92} width={160} height={58} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={2} />
-          <Lbl x={294} y={110} size={16} weight={700} fill={VIOLET}>{L.directName}</Lbl>
+          <Lbl x={224} y={110} size={16} weight={700} anchor="start" fill={VIOLET}>{L.directName}</Lbl>
         </Fade>
         <rect x={250} y={120} width={88} height={26} rx={9} fill="var(--panel)" stroke={VIOLET} strokeWidth={2} />
         <Lbl x={294} y={138} size={16} weight={700} fill={VIOLET}>root</Lbl>
         {/* the flyer: sqrt leaves the crate and lands as root */}
-        <motion.path d="M 108 142 L 230 128 L 250 132" fill="none" stroke={VIOLET} strokeWidth={2} strokeDasharray="6 5" opacity={0.8} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.1, duration: 0.7, ease: "linear" }} />
-        <motion.g initial={{ opacity: 0, x: 100, y: 142 }} animate={{ opacity: [0, 1, 1, 0], x: [100, 180, 250, 294], y: [142, 132, 128, 130] }}
+        <motion.path d="M 186 142 L 230 130 L 250 132" fill="none" stroke={VIOLET} strokeWidth={2} strokeDasharray="6 5" opacity={0.8} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.1, duration: 0.7, ease: "linear" }} />
+        <motion.g initial={{ opacity: 0, x: 150, y: 142 }} animate={{ opacity: [0, 1, 1, 0], x: [150, 200, 250, 294], y: [142, 134, 130, 130] }}
           transition={{ delay: 1.1, duration: 0.9, times: [0, 0.3, 0.8, 1], ease: "linear", opacity: { delay: 1.1, duration: 0.9, times: [0, 0.06, 0.9, 1] } }}>
           <Chip x={0} y={0} label="sqrt" color={GREEN} fontSize={16} h={26} />
         </motion.g>
-        <Stamp x={366} y={100} delay={2.4}><Check x={366} y={100} size={16} color={GREEN} /></Stamp>
+        <Stamp x={362} y={132} delay={2.4}><Check x={362} y={132} size={16} color={GREEN} /></Stamp>
         {/* the ROOT §8 row (the alias binding) */}
         <Fade delay={1.6}>
           <VarsRow y={170} name="root" value="built-in sqrt" />

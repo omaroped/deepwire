@@ -276,7 +276,7 @@ export function MStepUnreachable({ labels: L }: { labels: RbIkLabels }) {
         <Annulus breachOuter={out} breachInner={hole} oy={OYM} sc={SM} ox={OXM} />
         <Arm2 pose={fb} color={ACC} oy={OYM} sc={SM} ox={OXM} />
         {bad ? <DimLine x1={tp.x} y1={tp.y} x2={t.x} y2={t.y} color={DANGER} /> : null}
-        <TargetHandle tgt={tgt} setTgt={setTgt} color={AMBER} labels={L} oy={OYM} sc={SM} ox={OXM} vw={390} vh={228} labelClamp={222} labelDy={46} clampXMax={1.12} />
+        <TargetHandle tgt={tgt} setTgt={setTgt} color={AMBER} labels={L} oy={OYM} sc={SM} ox={OXM} vw={390} vh={228} labelClamp={222} labelDy={46} clampXMax={1.12} labelSide="right" />
         {bad ? <Cross x={t.x} y={Math.max(14, t.y - 28)} size={16} color={DANGER} /> : <Check x={t.x} y={Math.max(14, t.y - 28)} size={16} color={GREEN} />}
       </IkStage>
       <MPanel>
@@ -337,7 +337,11 @@ export function MStepMotion({ labels: L, stepT }: { labels: RbIkLabels; stepT: n
         <Lbl x={51} y={214} size={16} fill={CYAN}>{L.lang === "en" ? `⁦${L.pathLabel}⁩` : L.pathLabel}</Lbl>
         <Arm2 pose={cur.pose} color={ACC} oy={S5M.oy} sc={S5M.sc} ox={S5M.ox} />
         <circle cx={t.x} cy={t.y} r={6} fill={AMBER} className="dw-glow-robotics" />
-        <Chip x={t.x} y={Math.max(14, t.y - 36)} label={L.target} color={AMBER} fontSize={16} h={28} />
+        {/* chip lifted 36 -> 48: at -36 the text box grazed the path's
+            12 u understroke top (padded reach 60.75 vs text bottom ~62);
+            at -48 the box clears it by ~11 u and the hairline by ~4.5 u
+            (ORDERS 04:17 debt row) */}
+        <Chip x={t.x} y={Math.max(14, t.y - 48)} label={L.target} color={AMBER} fontSize={16} h={28} />
         {plots.map((p, i) => {
           const bx = boxes[i];
           const lo = Math.min(0, ...p.vals);

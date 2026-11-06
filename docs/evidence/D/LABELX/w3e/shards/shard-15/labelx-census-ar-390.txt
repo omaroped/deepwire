@@ -1,0 +1,151 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 8 concepts · langs=ar · viewports=390x844
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T04:27:30.529Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=39 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-15/shots)
+rows: 72 total · 60 geometry finding row(s) across 8 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED python/py-conditions@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-conditions@390:ar:s2:label-crosses-line:الشروط في بايثون@142,198|line@195,189,0x10
+    «الشروط في بايثون» (142,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-conditions@390:ar:s2:label-crosses-line:score@238,314|path@217,317,76x155
+    «score» (238,314) crossed by a path sw=2.0 near (238,331)
+RED python/py-conditions@390:ar:s2:label-crosses-line:grade@238,333|path@217,317,76x155
+    «grade» (238,333) crossed by a path sw=2.0 near (242,334)
+RED python/py-conditions@390:ar:s2:label-crosses-label:grade@243,491|"ممتاز"@236,506
+    «grade» (243,491) ∩ «"ممتاز"» (236,506) by 35×3 px
+RED python/py-conditions@390:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-conditions@390:ar:s4:label-crosses-line:الشروط في بايثون@142,198|line@195,189,0x10
+    «الشروط في بايثون» (142,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-conditions@390:ar:s4:label-crosses-line:1@59,383|line@63,398,0x126
+    «1» (59,383) crossed by a line sw=1.2 near (63,398)
+RED python/py-conditions@390:ar:s4:label-crosses-line:2@87,383|line@91,398,0x126
+    «2» (87,383) crossed by a line sw=1.2 near (91,398)
+RED python/py-conditions@390:ar:s4:label-crosses-line:if logged_in:@63,383|line@91,398,0x126
+    «if logged_in:» (63,383) crossed by a line sw=1.2 near (91,398)
+RED python/py-conditions@390:ar:s4:label-crosses-line:3@115,383|line@119,398,0x126
+    «3» (115,383) crossed by a line sw=1.2 near (119,398)
+RED python/py-conditions@390:ar:s4:label-crosses-line:if logged_in:@63,383|line@119,398,0x126
+    «if logged_in:» (63,383) crossed by a line sw=1.2 near (119,398)
+RED python/py-conditions@390:ar:s4:label-crosses-label:badge = "لا شيء"@53,372|1@59,383
+    «badge = "لا شيء"» (53,372) ∩ «1» (59,383) by 8×10 px
+RED python/py-conditions@390:ar:s4:label-crosses-label:badge = "لا شيء"@53,372|2@87,383
+    «badge = "لا شيء"» (53,372) ∩ «2» (87,383) by 8×10 px
+RED python/py-conditions@390:ar:s4:label-crosses-label:badge = "لا شيء"@53,372|3@115,383
+    «badge = "لا شيء"» (53,372) ∩ «3» (115,383) by 8×10 px
+RED python/py-conditions@390:ar:s4:label-crosses-label:badge = "لا شيء"@53,372|if logged_in:@63,383
+    «badge = "لا شيء"» (53,372) ∩ «if logged_in:» (63,383) by 78×10 px
+RED python/py-conditions@390:ar:s4:label-crosses-label:1@59,383|if logged_in:@63,383
+    «1» (59,383) ∩ «if logged_in:» (63,383) by 4×18 px
+RED python/py-conditions@390:ar:s4:label-crosses-label:2@87,383|if logged_in:@63,383
+    «2» (87,383) ∩ «if logged_in:» (63,383) by 8×18 px
+RED python/py-conditions@390:ar:s4:label-crosses-label:3@115,383|if logged_in:@63,383
+    «3» (115,383) ∩ «if logged_in:» (63,383) by 8×18 px
+RED python/py-conditions@390:ar:s5:label-crosses-line:الشروط في بايثون@142,198|line@195,189,0x10
+    «الشروط في بايثون» (142,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-conditions@390:ar:s5:label-crosses-label:label@179,491|"ناجح"@171,506
+    «label» (179,491) ∩ «"ناجح"» (171,506) by 31×3 px
+RED python/py-loops@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-loops@390:ar:s2:label-crosses-line:الحلقات في بايثون@140,198|line@195,189,0x10
+    «الحلقات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-loops@390:ar:s4:label-crosses-line:الحلقات في بايثون@140,198|line@195,189,0x10
+    «الحلقات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-loops@390:ar:s4:label-crosses-line:a@69,448|line@60,458,270x0
+    «a» (69,448) crossed by a line sw=3.0 near (70,458)
+RED python/py-loops@390:ar:s4:label-crosses-line:b@121,448|line@60,458,270x0
+    «b» (121,448) crossed by a line sw=3.0 near (122,458)
+RED python/py-loops@390:ar:s4:label-crosses-line:c@174,448|line@60,458,270x0
+    «c» (174,448) crossed by a line sw=3.0 near (174,458)
+RED python/py-loops@390:ar:s4:label-crosses-line:d@225,448|line@60,458,270x0
+    «d» (225,448) crossed by a line sw=3.0 near (226,458)
+RED python/py-loops@390:ar:s4:label-crosses-line:e@278,448|line@60,458,270x0
+    «e» (278,448) crossed by a line sw=3.0 near (278,458)
+RED python/py-loops@390:ar:s4:label-crosses-line:d@225,448|circle@205,445,26x26
+    «d» (225,448) crossed by a circle sw=1.4 near (232,458)
+RED python/py-loops@390:ar:s5:label-crosses-line:الحلقات في بايثون@140,198|line@195,189,0x10
+    «الحلقات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-loops@390:ar:s5:label-crosses-line:قهوة@134,442|path@158,435,7x7
+    «قهوة» (134,442) crossed by a path sw=2.4 near (158,442)
+RED python/py-functions@390:ar:s1:label-crosses-line:الدوال في بايثون@145,198|line@195,189,0x10
+    «الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-functions@390:ar:s2:label-crosses-line:الدوال في بايثون@145,198|line@195,189,0x10
+    «الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-functions@390:ar:s3:label-crosses-line:الدوال في بايثون@145,198|line@195,189,0x10
+    «الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-functions@390:ar:s4:label-crosses-line:الدوال في بايثون@145,198|line@195,189,0x10
+    «الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-functions@390:ar:s5:label-crosses-line:الدوال في بايثون@145,198|line@195,189,0x10
+    «الدوال في بايثون» (145,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-lists@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-lists@390:ar:s2:label-crosses-line:القوائم في بايثون@143,198|line@195,189,0x10
+    «القوائم في بايثون» (143,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-lists@390:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-lists@390:ar:s4:label-crosses-line:القوائم في بايثون@143,198|line@195,189,0x10
+    «القوائم في بايثون» (143,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-lists@390:ar:s5:label-crosses-line:القوائم في بايثون@143,198|line@195,189,0x10
+    «القوائم في بايثون» (143,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-dicts@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-dicts@390:ar:s2:label-crosses-line:القواميس في بايثون@135,198|line@195,189,0x10
+    «القواميس في بايثون» (135,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-dicts@390:ar:s2:label-crosses-line:"الهاتف"@132,410|path@121,311,74x214
+    «"الهاتف"» (132,410) crossed by a path sw=2.0 near (140,410)
+RED python/py-dicts@390:ar:s2:label-crosses-line:"الرياض"@189,520|path@121,311,74x214
+    «"الرياض"» (189,520) crossed by a path sw=2.0 near (189,521)
+RED python/py-dicts@390:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-dicts@390:ar:s4:label-crosses-line:القواميس في بايثون@135,198|line@195,189,0x10
+    «القواميس في بايثون» (135,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-dicts@390:ar:s5:label-crosses-line:القواميس في بايثون@135,198|line@195,189,0x10
+    «القواميس في بايثون» (135,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-files@390:ar:s2:label-crosses-line:الملفات في بايثون@140,198|line@195,189,0x10
+    «الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files@390:ar:s2:label-crosses-line:data.txt@263,548|circle@252,484,70x70
+    «data.txt» (263,548) crossed by a circle sw=1.2 near (304,549)
+RED python/py-files@390:ar:s2:label-crosses-line:data.txt@263,548|line@264,532,15x26
+    «data.txt» (263,548) crossed by a line sw=2.4 near (269,549)
+RED python/py-files@390:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-files@390:ar:s4:label-crosses-line:الملفات في بايثون@140,198|line@195,189,0x10
+    «الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files@390:ar:s5:label-crosses-line:الملفات في بايثون@140,198|line@195,189,0x10
+    «الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files@390:ar:s5:label-crosses-line:B1@306,505|path@328,510,7x7
+    «B1» (306,505) crossed by a path sw=2.4 near (328,510)
+RED python/py-files@390:ar:s5:label-crosses-line:D8@329,506|path@328,510,7x7
+    «D8» (329,506) crossed by a path sw=2.4 near (330,511)
+RED python/py-files@390:ar:s5:label-crosses-label:85@264,506|نص مشوه@267,494
+    «85» (264,506) ∩ «نص مشوه» (267,494) by 16×7 px
+RED python/py-files@390:ar:s5:label-crosses-label:D8@284,505|نص مشوه@267,494
+    «D8» (284,505) ∩ «نص مشوه» (267,494) by 23×8 px
+RED python/py-files@390:ar:s5:label-crosses-label:B1@306,505|نص مشوه@267,494
+    «B1» (306,505) ∩ «نص مشوه» (267,494) by 17×8 px
+RED python/py-exceptions@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@390:ar:s2:label-crosses-line:الاستثناءات في بايثون@131,198|line@195,189,0x10
+    «الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-exceptions@390:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@390:ar:s4:label-crosses-line:الاستثناءات في بايثون@131,198|line@195,189,0x10
+    «الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-exceptions@390:ar:s4:label-crosses-label:n = int(input())@149,392|الشيفرة الخطرة@156,405
+    «n = int(input())» (149,392) ∩ «الشيفرة الخطرة» (156,405) by 78×4 px
+RED python/py-exceptions@390:ar:s5:label-crosses-line:الاستثناءات في بايثون@131,198|line@195,189,0x10
+    «الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-libraries@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-libraries@390:ar:s2:label-crosses-line:المكتبات في بايثون@138,198|line@195,189,0x10
+    «المكتبات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-libraries@390:ar:s3:label-crosses-line:المكتبات في بايثون@138,198|line@195,189,0x10
+    «المكتبات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-libraries@390:ar:s4:label-crosses-line:المكتبات في بايثون@138,198|line@195,189,0x10
+    «المكتبات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-libraries@390:ar:s5:label-crosses-line:المكتبات في بايثون@138,198|line@195,189,0x10
+    «المكتبات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)

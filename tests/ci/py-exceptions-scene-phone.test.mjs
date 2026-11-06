@@ -73,14 +73,20 @@ const phoneSrc = `${mobSrc}\n${mobPartsSrc}\n${mobStepsSrc}`;
   const fonts = [...phoneSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   ok(`every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
   ok(`every authored chip fontSize ≥ 16 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 16);
-  /* FL65 reopen (Director 01:44, ORDERS 889f2b9b): the strict coordinate
-     scan is RESTORED — the w8b weakening to (\d+) silently ignored every
-     negative literal, which is how gates rot. The Fade slide-in motion
-     props (y={-6}/y={-4}, the Q3 false positive) are excluded BY NAME —
-     the <Fade> open tags are stripped before the scan — instead of
-     weakening the whole scan. Every other literal x/y must sit inside
-     the canvas. */
-  const scanSrc = phoneSrc.replace(/<Fade\b[^>]*\/?>/g, "");
+  /* FL65 reopen (Director 01:44; ORDERS 02:57 precision note): the strict
+     coordinate scan is RESTORED — the w8b weakening to (\d+) silently
+     ignored every negative literal, which is how gates rot. THE
+     EXCLUSION LIST IS FADE PROPS ONLY, NAMED HERE EXPLICITLY (the
+     Director: any wider exclusion is gate weakening):
+       - the Fade slide-in offset y={-6}  (py-exceptions-scene-mobile.tsx
+         s2/s5, py-exceptions-scene-mobile-parts.tsx s2/s4/s5)
+       - the Fade slide-in offset y={-4}  (py-exceptions-scene-mobile-steps.tsx s1)
+     The scan strips exactly these two prop patterns from <Fade> open
+     tags — any OTHER x/y literal anywhere (including any other prop on
+     a Fade tag) still fails the bounds law. */
+  const scanSrc = phoneSrc
+    .replace(/(<Fade\b[^>]*?)\s+y=\{-6\}/g, "$1")
+    .replace(/(<Fade\b[^>]*?)\s+y=\{-4\}/g, "$1");
   const xs = [...scanSrc.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
   const ys = [...scanSrc.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
   ok(`all ${xs.length} literal x coordinates inside 0..390 (Fade props excluded by name)`,

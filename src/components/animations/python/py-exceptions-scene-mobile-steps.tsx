@@ -52,16 +52,20 @@ import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 const INK2 = "var(--ink-2)", INK3 = "var(--ink-3)", INKAN = "var(--ink-3)";
 const STAGE = "var(--stage-ink)";
 
-/* greedy wrap at 36 chars — <= 2 lines above the geometry band; the
-   narrower wrap keeps the AR line-1 clear of the stage's top corner
-   brackets (the title-card-air obstacle the 40-char wrap crossed) */
+/* per-script wrap budget — the Arabic rendering is denser per char and
+   keeps the accepted 36 (the w8b bracket lesson); the Latin rendering
+   needs 44 so the EN hint's FULL sentence fits its two lines (the
+   Director's 02:57 reopen — the EN caption was cut at "…and the whole").
+   <= 2 lines above the geometry band; the narrower AR wrap keeps the AR
+   line-1 clear of the stage's top corner brackets */
 const wrapLines = (s: string): string[] => {
-  if (s.length <= 36) return [s];
+  const budget = /[\u0600-\u06FF]/.test(s) ? 36 : 44;
+  if (s.length <= budget) return [s];
   const out: string[] = [];
   let cur = "";
   for (const w of s.split(" ")) {
     const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 36 && cur) { out.push(cur); cur = w; } else { cur = cand; }
+    if (cand.length > budget && cur) { out.push(cur); cur = w; } else { cur = cand; }
   }
   if (cur) out.push(cur);
   return out;

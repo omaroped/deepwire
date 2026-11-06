@@ -1,0 +1,15 @@
+… reusing the current standalone build
+· rb-ik s1 ar@1440 0 row(s)
+· rb-ik s2 ar@1440 0 row(s)
+· rb-ik s3 ar@1440 0 row(s)
+· rb-ik s4 ar@1440 0 row(s)
+· rb-ik s5 ar@1440 0 row(s)
+· rb-ik s1 en@1440 0 row(s)
+· rb-ik s2 en@1440 0 row(s)
+· rb-ik s3 en@1440 0 row(s)
+· rb-ik s4 en@1440 0 row(s)
+· rb-ik s5 en@1440 0 row(s)
+LABELX chrome-tick law (1440 x rb-ik) — 0 failure row(s)
+
+
+law: GREEN — 0 rows, exit 0

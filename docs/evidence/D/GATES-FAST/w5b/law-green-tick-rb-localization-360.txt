@@ -1,0 +1,15 @@
+… reusing the current standalone build
+· rb-localization s1 ar@360 0 row(s)
+· rb-localization s2 ar@360 0 row(s)
+· rb-localization s3 ar@360 0 row(s)
+· rb-localization s4 ar@360 0 row(s)
+· rb-localization s5 ar@360 0 row(s)
+· rb-localization s1 en@360 0 row(s)
+· rb-localization s2 en@360 0 row(s)
+· rb-localization s3 en@360 0 row(s)
+· rb-localization s4 en@360 0 row(s)
+· rb-localization s5 en@360 0 row(s)
+LABELX chrome-tick law (360 x rb-localization) — 0 failure row(s)
+
+
+law: GREEN — 0 rows, exit 0

@@ -837,9 +837,17 @@ html[data-focus] svg.dw-stage-svg {
   background-color: var(--card);
   padding: 1rem; /* p-4 */
   text-align: start;
+  /* The hover lift/shadow animates — but `all` also transitioned the
+     :focus-visible outline 0->2px, so the ring was INVISIBLE at the tab
+     stop for the ~200 ms the a11y-chrome law samples (14-15 no-ring
+     stops, GATES-FAST w5b bank). The transition is scoped to the four
+     properties the hover actually moves; the focus outline is instant.
+     Nothing hidden, nothing shrunk — the same ring, without the delay. */
   transition:
-    all 0.2s
-    cubic-bezier(0.4, 0, 0.2, 1);
+    background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    translate 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .dw-card-btn:hover {
   translate: 0 -0.25rem; /* hover:-translate-y-1 */

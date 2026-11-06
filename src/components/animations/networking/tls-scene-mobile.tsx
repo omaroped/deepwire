@@ -34,7 +34,7 @@ export {
 } from "./tls-scene-mobile-steps";
 
 /** Phone chrome for the tls scene: 16 px title header (one line, both
- * languages - the DWG tag stays on the desktop composition),
+ * languages - the DWG tag (DWG NET-13 · TLS 1.3) stays on the desktop composition),
  * then the active M-step (stage SVG over teaching panel). */
 export function MTlsStage({ labels: L, children }: { labels: TlsLabels; children: ReactNode }) {
   return (

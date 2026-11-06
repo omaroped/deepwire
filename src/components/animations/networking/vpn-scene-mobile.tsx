@@ -52,7 +52,7 @@ export function MStepMap({ labels: L }: { labels: VpnLabels }) {
 }
 
 /** Phone chrome for the vpn scene: 16 px title header (one line, both
- * languages - the DWG tag stays on the desktop composition),
+ * languages - the DWG tag (DWG NET-15 · VPN) stays on the desktop composition),
  * then the active M-step (stage SVG over teaching panel). */
 export function MVpnStage({ labels: L, children }: { labels: VpnLabels; children: ReactNode }) {
   return (

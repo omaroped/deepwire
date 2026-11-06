@@ -34,7 +34,7 @@ export {
   MStepWhy, MStepScale, MStepWellKnown, MStepSocket, MStepDispatch, PROGRAMS,
 } from "./ports-scene-mobile-steps";
 
-/** Phone chrome for the ports scene: 16 px title header + DWG tag,
+/** Phone chrome for the ports scene: 16 px title header + DWG tag (DWG NET-03 · PORTS),
  *  then the active M-step (stage SVG over teaching panel). */
 export function MPortsStage({ labels: L, children }: { labels: PortsLabels; children: ReactNode }) {
   return (

@@ -1,0 +1,22 @@
+# VIEWED — py-libraries D15-line phone frames (libs-e, the shipped composition, all 20 PNG opened literally)
+
+- w390 s1 ar: compact 230 body — bar on «import requests», المتغيرات «requests = module» fresh, the shelf bar (the reachCap chip lands with the climb), on-giants'-shoulders tag, lone coder + the 3-card staircase + the climbing dot, DWG plate in view.
+- w390 s2 ar: bar on «print(math.sqrt(16))» (row 2, import math above), math = module fresh, the stdlib shelf below.
+- w390 s3 ar: bar on «import requests», requests = module fresh, PyPI cloud + downloading bar below.
+- w390 s4 ar: bar on «import numpy as np», rows requests/np(module fresh)/pd (pd at the fold), the giants' cards below.
+- w390 s5 ar: bar on «import numpy as np», rows requests/np fresh, the community stars below (the note band retired — it duplicated the hint's teaching).
+- w390 s1 en: bar + variables requests row + the shelf + "on giants' shoulders" + lone coder + staircase.
+- w390 s2 en: bar on print(math.sqrt(16)) + math = module fresh + the shelf.
+- w390 s3 en: bar + requests = module fresh + PyPI + downloading.
+- w390 s4 en: bar + the three bindings (pd at the fold) + the giants.
+- w390 s5 en: bar + requests/np fresh + the stars.
+- w360 s1 ar: the whole 230 body fits the 360 band — bar + requests/module + shelf + tag + coder + stairs + plate, nothing clipped.
+- w360 s2 ar: bar on print(math.sqrt(16)) + math row fresh in first view.
+- w360 s3 ar: bar + requests/module fresh; PyPI cloud at the fold.
+- w360 s4 ar: bar + requests/np rows in first view (pd just below).
+- w360 s5 ar: bar + requests/np rows fully in view; stars below.
+- w360 s1 en: bar + variables + shelf + tag + lone coder, whole body in view.
+- w360 s2 en: bar + math row in first view.
+- w360 s3 en: bar + requests row; the cloud at the fold.
+- w360 s4 en: bar + requests/np rows.
+- w360 s5 en: bar + requests/np rows; stars below.

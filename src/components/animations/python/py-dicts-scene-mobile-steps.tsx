@@ -234,58 +234,48 @@ function MKeyChipFly({ w, label, color = CYAN }: { w: number; label: string; col
    390x230 — the 680 canvas retired; the disclosed retires ride the
    narration VERBATIM (quoted in the router header). */
 
-const CELL_F = [21, 109, 197, 285], SCAN_T_F = [1.0, 1.69, 2.43]; /* the s2 scan geometry, compressed */
+const JUMP_X = [16, 140, 264];
 
-/* ---------- s2 (FL52-rows): the direct jump vs the list scan ---------- */
+/* ---------- s2 (FL52-rows): direct jump by key ---------- */
 
 export function PyDictsJumpFit({ labels: L }: { labels: PyDictsLabels }) {
   const T = pyDictsTexts(L.lang);
-  const cells = [T.T1, T.T7, T.T11, T.T10];
-  const hot = T.T5.find((d) => d.hot) ?? T.T5[0];
+  const drawers = [
+    { k: T.T9, rawK: L.lang === "ar" ? "الاسم" : "name", v: T.T3[0].v },
+    { k: T.T10, rawK: L.lang === "ar" ? "المدينة" : "city", v: T.T3[1].v },
+    { k: T.T11, rawK: L.lang === "ar" ? "العمر" : "age", v: T.T3[2].v },
+  ];
+  const hot = drawers[1]; /* city / المدينة */
   return (
     <Scene title={L.title} dwg="DWG PY-08 · DICTS" accentVar={ACC} w={390} h={230}>
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
         <Hint text={L.s2Hint} />
         {/* D15-line: the hash-lookup row RUNS (bar on it) */}
-        <PyCodePanel x={16} y={52} w={358} lineNumbers={false} size={16} active={0}
+        <PyCodePanel x={16} y={50} w={358} lineNumbers={false} size={16} active={0}
           lines={[<text key="hash-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
             <tspan fill={VIOLET}>city</tspan><tspan fill={INK2}>{" = "}</tspan><tspan fill={VIOLET}>user</tspan>
             <CodeTspan text={T.X4} fill={CYAN} />
           </text>]} />
         {/* the §8 binding row: the jump lands the value (fresh) */}
-        {/* the §8 title chrome retires here (disclosed): the census
-            pairs a row by its baseline — the inline title read as the
-            value slot; the name=value row IS the display */}
-        <VarsRow y={100} name="city" value={hot.v}
+        <VarsRow y={94} name="city" value={hot.v}
           valueNode={<CodeTspan text={hot.v} fill={GREEN} />} />
-        {/* the parallel list scan: 4 cells, the amber scanner, the misses */}
-        {cells.map((c, i) => (
-          <Fade key={c} delay={0.5 + i * 0.1}>
-            <rect x={CELL_F[i]} y={118} width={84} height={34} rx={9} fill={CARD} stroke={INK3} strokeWidth={1.6} />
-            <Lbl x={CELL_F[i] + 42} y={135} size={16} weight={600} fill={INK2}>{c}</Lbl>
-          </Fade>
+        {/* the 3 cabinet drawers in one dict (name, city, age) */}
+        {drawers.map((d, i) => (
+          <g key={d.rawK} data-dw-drawer={d.rawK}>
+            <rect x={JUMP_X[i]} y={118} width={110} height={36} rx={9} fill={CARD} stroke={INK3} strokeWidth={1.6} />
+            <rect x={JUMP_X[i] + 8} y={126} width={42} height={20} rx={6} fill={VIOLET} />
+            <Lbl x={JUMP_X[i] + 29} y={136.5} size={16} weight={700} fill={CARD}>{d.k.replace(/^"|"$/g, "")}</Lbl>
+            <Lbl x={JUMP_X[i] + 102} y={136.5} size={16} weight={600} anchor="end" fill={INK2}>{d.v}</Lbl>
+          </g>
         ))}
-        <motion.rect x={17} y={114} width={92} height={42} rx={9} fill="none" stroke={AMBER} strokeWidth={2.2}
-          initial={{ opacity: 0 }} animate={{ opacity: 1, x: [0, 88, 176, 264] }}
-          transition={{ delay: 1.0, duration: 2.3, times: [0, 0.3, 0.62, 0.9], ease: "linear", opacity: { delay: 1.0, duration: 0.2 } }} />
-        {[0, 1, 2].map((i) => (
-          <motion.rect key={`miss-${i}`} x={CELL_F[i]} y={118} width={84} height={34} rx={9} fill={AMBER}
-            initial={{ opacity: 0 }} animate={{ opacity: [0, 0.16, 0] }} transition={{ delay: SCAN_T_F[i], duration: 0.5, times: [0, 0.35, 1] }} />
-        ))}
-        <motion.rect x={CELL_F[3]} y={118} width={84} height={34} rx={9} fill={GREEN}
-          initial={{ opacity: 0 }} animate={{ opacity: [0, 0.16, 0.16] }} transition={{ delay: 3.07, duration: 0.5, times: [0, 0.35, 1] }} />
-        <Pop x={344} y={170} delay={3.35}><Check x={344} y={170} size={16} color={GREEN} /></Pop>
-        {/* the race counters: the list needed 4 scans, the dict one probe */}
-        <Fade delay={0.5}><Lbl x={78} y={170} size={16} fill={INK2}>list</Lbl></Fade>
-        <Fade delay={0.5}><Lbl x={170} y={170} size={16} fill={INK2}>4 scans</Lbl></Fade>
-        <Fade delay={0.35}><Lbl x={280} y={170} size={16} weight={700} fill={GREEN}>dict</Lbl></Fade>
-        {/* the key chip flies the DIRECT jump: code row -> the fresh value */}
-        <motion.path d="M 258 64 L 284 82 L 300 96" fill="none" stroke={GREEN} strokeWidth={1.8} opacity={0.6}
-          initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.0, duration: 0.6, ease: "linear" }} />
-        <motion.g initial={{ opacity: 0, x: 258, y: 64 }} animate={{ opacity: [0, 1, 1, 0], x: [258, 284, 300, 300], y: [64, 82, 96, 96] }}
-          transition={{ delay: 1.0, duration: 0.85, times: [0, 0.5, 1, 1], ease: "linear", opacity: { delay: 1.0, duration: 0.85, times: [0, 0.08, 0.9, 1] } }}>
-          <MKeyChipFly w={Math.round(0.52 * 16 * T.X4.length) + 26} label={T.X4} color={GREEN} />
-        </motion.g>
+        {/* orange highlight box: boxes ONLY the city/المدينة drawer */}
+        <rect x={136} y={114} width={118} height={44} rx={11} fill="none" stroke={ACC} strokeWidth={2.4}
+          data-dw-highlight="true" />
+        <Check x={242} y={122} size={16} color={GREEN} />
+        {/* the jump arrow lands directly on the city drawer */}
+        <motion.path d="M 195 72 L 195 114" fill="none" stroke={GREEN} strokeWidth={2}
+          initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.4, duration: 0.5, ease: "linear" }} />
+        <Fade delay={0.35}><Lbl x={195} y={174} size={16} weight={700} fill={GREEN}>{L.directJump}</Lbl></Fade>
       </motion.g>
     </Scene>
   );
@@ -298,59 +288,33 @@ export function PyDictsOrderFit({ labels: L, stepT }: { labels: PyDictsLabels; s
   const T = pyDictsTexts(L.lang);
   const pairs = T.T8;
   const keys = [T.T9, T.T10, T.T11];
-  const landed = pairs.filter((_, i) => u >= i * 0.25 + 0.16);
+  const cur = Math.min(2, Math.floor(u * 3));
   return (
     <Scene title={L.title} dwg="DWG PY-08 · DICTS" accentVar={ACC} w={390} h={230}>
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
         <Hint text={L.s4Hint} />
-        {/* D15-line: the rebuilt-cabinet lines RUN (bar on line 1, the
-            wrapped statement continues on row 2) */}
-        <PyCodePanel x={16} y={52} w={358} lineNumbers={false} size={16} active={0} contFrom={0}
-          lines={[<text key="rebuild-1" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
-            <tspan fill={VIOLET}>user</tspan><tspan fill={INK2}>{" = {"}</tspan>
-            <CodeTspan text={T.T9} fill={GREEN} /><tspan fill={INK2}>{": …,"}</tspan>
-          </text>,
-          <text key="rebuild-2" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
-            <CodeTspan text={T.T10} fill={GREEN} /><tspan fill={INK2}>{": …, "}</tspan>
-            <CodeTspan text={T.T11} fill={GREEN} /><tspan fill={INK2}>{": … }"}</tspan>
+        {/* D15-line: the for-loop row RUNS */}
+        <PyCodePanel x={16} y={50} w={358} lineNumbers={false} size={16} active={0}
+          lines={[<text key="order-loop" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
+            <tspan fill={AMBER}>for </tspan><tspan fill={VIOLET}>k</tspan><tspan fill={INK2}>, </tspan><tspan fill={VIOLET}>v</tspan>
+            <tspan fill={AMBER}> in </tspan><tspan fill={VIOLET}>user</tspan><tspan fill={CYAN}>.items()</tspan><tspan fill={INK2}>:</tspan>
           </text>]} />
-        {/* D15 §8: user grows pair by pair in insertion order — ONE
-            growing row (the chips fly into it; the drawers + slots +
-            per-pair stamps retire: the row IS the ordered state) */}
-        <PyVarsTable x={16} y={118} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
-          rows={landed.length ? [{
-            name: "user",
-            value: `{${landed.map((p, k) => `${keys[k]}: ${p.v}`).join(", ")}}`,
-            valueNode: (
-              <>
-                {landed.map((p, k) => (
-                  <React.Fragment key={p.k}>
-                    {k === 0 ? "{" : ", "}
-                    <CodeTspan text={keys[k]} fill={GREEN} />{": "}<CodeTspan text={p.v} fill={CYAN} />
-                    {k === landed.length - 1 ? "}" : ""}
-                  </React.Fragment>
-                ))}
-              </>
-            ),
-            fresh: u < 0.78,
-          }] : []} />
-        {/* every frame a pure function of stepT: pair k's chip flies from
-            the code row into the growing row */}
-        {pairs.map((p, i) => {
-          const f = win(u, i * 0.25 + 0.1, 0.08);
-          if (f <= 0 || f >= 1) return null;
-          const fx = lerp(200, 195, f);
-          const fy = lerp(88, 152, f);
-          return (
-            <g key={`fly-${p.k}`} opacity={1} transform={`translate(${fx} ${fy})`}>
-              <g data-dw-code="true" transform="translate(-40 -13)">
-                <rect x={0} width={80} height={26} rx={13} y={13} fill={CARD} stroke={GREEN} strokeWidth={1.6} className="dw-glow-python" />
-                <Lbl x={0} y={13.5} size={16} weight={700} fill={GREEN}>{keys[i]}</Lbl>
-              </g>
-            </g>
-          );
-        })}
-        <g opacity={win(u, 0.86, 0.06)}><Check x={76} y={169} size={16} color={GREEN} /></g>
+        {/* D15 §8: variables panel showing k and v at rest & during walk */}
+        <PyVarsTable x={16} y={80} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+          rows={[
+            { name: "k", value: keys[cur], valueNode: <CodeTspan text={keys[cur]} fill={GREEN} />, fresh: true },
+            { name: "v", value: pairs[cur].v, valueNode: <CodeTspan text={pairs[cur].v} fill={CYAN} />, fresh: true },
+          ]} />
+        {/* visited drawers in insertion order 1-2-3 */}
+        {pairs.map((p, i) => (
+          <g key={p.k}>
+            <rect x={JUMP_X[i]} y={148} width={110} height={30} rx={9} fill={CARD} stroke={i === cur ? ACC : INK3} strokeWidth={i === cur ? 2 : 1.4} />
+            <rect x={JUMP_X[i] + 6} y={154} width={18} height={18} rx={9} fill={i === cur ? ACC : INK2} />
+            <Lbl x={JUMP_X[i] + 15} y={163.5} size={16} weight={700} fill={CARD}>{String(p.n)}</Lbl>
+            <Lbl x={JUMP_X[i] + 52} y={163.5} size={16} weight={700} fill={VIOLET}>{keys[i].replace(/^"|"$/g, "")}</Lbl>
+            <Lbl x={JUMP_X[i] + 102} y={163.5} size={16} weight={600} anchor="end" fill={INK2}>{p.v}</Lbl>
+          </g>
+        ))}
       </motion.g>
     </Scene>
   );

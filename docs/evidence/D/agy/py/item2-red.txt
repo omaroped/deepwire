@@ -1,0 +1,19 @@
+✗ s2-ar-390: highlight box straddles multiple drawers: [الاسم, الهاتف, unknown, الاسم, الهاتف] (must box ONLY المدينة)
+✗ s4-ar-390: vars panel empty or missing k/v at rest (lines: ["المتغيرات"])
+✗ s2-ar-360: highlight box straddles multiple drawers: [الاسم, الهاتف, الاسم, الاسم, الهاتف] (must box ONLY المدينة)
+✗ s4-ar-360: vars panel empty or missing k/v at rest (lines: ["المتغيرات"])
+✗ s2-en-390: highlight box straddles multiple drawers: [name, phone, unknown, name, phone] (must box ONLY city)
+✗ s4-en-390: vars panel empty or missing k/v at rest (lines: ["variables"])
+✗ s2-en-360: highlight box straddles multiple drawers: [name, phone, unknown, name, phone] (must box ONLY city)
+✗ s4-en-360: vars panel empty or missing k/v at rest (lines: ["variables"])
+
+============================================================
+FAIL: py-dicts-jump-vars-fit (8/8 failures):
+  - s2-ar-390: highlight straddles [الاسم, الهاتف, unknown, الاسم, الهاتف]
+  - s4-ar-390: missing k or v in vars at rest (lines: ["المتغيرات"])
+  - s2-ar-360: highlight straddles [الاسم, الهاتف, الاسم, الاسم, الهاتف]
+  - s4-ar-360: missing k or v in vars at rest (lines: ["المتغيرات"])
+  - s2-en-390: highlight straddles [name, phone, unknown, name, phone]
+  - s4-en-390: missing k or v in vars at rest (lines: ["variables"])
+  - s2-en-360: highlight straddles [name, phone, unknown, name, phone]
+  - s4-en-360: missing k or v in vars at rest (lines: ["variables"])

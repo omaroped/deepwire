@@ -1,0 +1,8 @@
+LABELX pyfit runner — 7 failure row(s)
+RED py-exceptions s1 ar@390 [label-crosses-label] «الخطأ يوقف كل شيء: int("") …» (103,189) ∩ «ValueError فيتوقف البرنامج …» (106,204) by 179×5 px
+RED py-files s1 ar@390 [label-crosses-label] «ثلاثة أبواب للملف: r للقراء…» (97,189) ∩ «و a للإلحاق» (166,205) by 58×2 px
+RED py-files s3 ar@390 [label-crosses-label] «ثلاث درجات للقراءة: ⁦read()…» (109,189) ∩ «⁦readline()⁩ سطر، ⁦readline…» (97,205) by 172×2 px
+RED py-exceptions s1 en@390 [label-crosses-label] «the error halts everything:…» (72,189) ∩ «ValueError and the whole pr…» (69,205) by 246×2 px
+RED py-files s1 en@390 [label-crosses-label] «three doors to a file: r to…» (88,189) ∩ «write, a to append» (139,205) by 113×2 px
+RED py-files s3 en@390 [label-crosses-label] «three grades of reading: re…» (89,189) ∩ «readline() one line, readli…» (83,205) by 212×2 px
+RED py-exceptions s1 ar@360 [label-crosses-label] «الخطأ يوقف كل شيء: int("") …» (95,189) ∩ «ValueError فيتوقف البرنامج …» (97,201) by 167×7 px

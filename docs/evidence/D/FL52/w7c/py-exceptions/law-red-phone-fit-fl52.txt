@@ -1,0 +1,17 @@
+# py-exceptions-phone-fit red — 2026-11-06T02:52:42.054Z
+contract: the py-exceptions stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × s1..s5 (the FL65 d18-fit tall-svg class, w0b census 7e7136a9)
+slices: PF_VW=* PF_LOC=* PF_STEPS=*
+ROW COUNT: 20 rows, 12 red
+failures: 12
+pye-ar-390-s2: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+pye-ar-390-s4: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+pye-ar-390-s5: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+pye-en-390-s2: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+pye-en-390-s4: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+pye-en-390-s5: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+pye-ar-360-s2: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+pye-ar-360-s4: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+pye-ar-360-s5: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+pye-en-360-s2: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+pye-en-360-s4: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+pye-en-360-s5: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)

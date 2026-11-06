@@ -1,0 +1,15 @@
+… reusing the current standalone build
+· rb-safety s1 ar@1440 0 row(s)
+· rb-safety s2 ar@1440 0 row(s)
+· rb-safety s3 ar@1440 0 row(s)
+· rb-safety s4 ar@1440 0 row(s)
+· rb-safety s5 ar@1440 0 row(s)
+· rb-safety s1 en@1440 0 row(s)
+· rb-safety s2 en@1440 0 row(s)
+· rb-safety s3 en@1440 0 row(s)
+· rb-safety s4 en@1440 0 row(s)
+· rb-safety s5 en@1440 0 row(s)
+LABELX chrome-tick law (1440 x rb-safety) — 0 failure row(s)
+
+
+law: GREEN — 0 rows, exit 0

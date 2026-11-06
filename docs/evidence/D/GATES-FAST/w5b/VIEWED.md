@@ -11,3 +11,19 @@
   (4 walk failures) and the GREEN re-run, verbatim law output.
 - law-red-labelx-chrome-tick-rbik.txt / -probe.txt — fix B's born-RED bank
   (the deterministic STAGE-MISSING rows + the single-group probe row).
+
+## Fix B — labelx-chrome-tick stage selector (opened literal)
+
+- frames-after/tick-band-rb-ik-ar-390.png — the accepted MStage band
+  (viewBox 390x228, chrome-less): stage present, 0 tick groups; the class
+  the patched law measures as vacuously clean. Opened at 100%.
+- frames-after/tick-band-rb-ik-en-390.png — the same band, EN. Opened.
+- frames-after/tick-band-rb-ros-ar-390.png — the ROS node band, AR. Opened.
+- frames-after/tick-band-rb-ros-en-390.png — the node band, EN. Opened.
+- law-red-labelx-chrome-tick-mergedtip.txt — born-RED on the merged tip:
+  the deterministic STAGE-MISSING row (the fixed VB allow-list could not
+  see the accepted band).
+- law-green-tick-*.txt (24 shards) — the full-matrix GREEN re-bank: 7
+  chrome-tick concepts x 390/360/1440 x ar+en x all steps; every shard a
+  complete law run, exit 0 (rb-kinematics step-split s123/s456 per width —
+  the 680-canvas pages are the slowest in this sandbox).

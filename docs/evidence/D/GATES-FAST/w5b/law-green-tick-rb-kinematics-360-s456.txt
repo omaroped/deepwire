@@ -1,0 +1,11 @@
+… reusing the current standalone build
+· rb-kinematics s4 ar@360 0 row(s)
+· rb-kinematics s5 ar@360 0 row(s)
+· rb-kinematics s6 ar@360 0 row(s)
+· rb-kinematics s4 en@360 0 row(s)
+· rb-kinematics s5 en@360 0 row(s)
+· rb-kinematics s6 en@360 0 row(s)
+LABELX chrome-tick law (360 x rb-kinematics s4,5,6) — 0 failure row(s)
+
+
+law: GREEN — 0 rows, exit 0

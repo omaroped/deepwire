@@ -140,8 +140,21 @@ function PROBE() {
     seen.add(k);
     out.findings.push({ kind, detail, sig });
   };
-  const VB = new Set(["0 0 960 540", "0 0 390 680"]);
-  const stages = [...document.querySelectorAll("svg")].filter((s) => VB.has((s.getAttribute("viewBox") || "").replace(/\s+/g, " ")));
+  /* the scene stage = the big AUTHOR canvas on the page. The accepted
+     stage viewBoxes were the BlueprintFrame desktop 960x540 and the
+     390x680 phone canvas; the FL65 MStage re-authors added the 390-wide
+     phone bands (rb-ik / rb-ros at 390x228, chrome-less by design). A
+     fixed allow-list goes stale on every accepted band re-author — the
+     GATES-FAST w5b bank caught exactly that (deterministic STAGE-MISSING
+     on the accepted bands, born RED). Size-gated instead: a scene stage
+     is >= 300x200 viewBox units and renders > 80 px (icons/chips are far
+     smaller). Fail-closed unchanged: no candidate = STAGE-MISSING red. */
+  const isStageVb = (vb) => {
+    const m = /^(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)$/.exec(vb);
+    if (!m) return false;
+    return Number(m[3]) - Number(m[1]) >= 300 && Number(m[4]) - Number(m[2]) >= 200;
+  };
+  const stages = [...document.querySelectorAll("svg")].filter((s) => isStageVb((s.getAttribute("viewBox") || "").replace(/\s+/g, " ")));
   const stage = stages.find((s) => (s.getBoundingClientRect().width || 0) > 80);
   if (!stage) {
     out.findings.push({ kind: "stage-missing", detail: "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)", sig: "stage" });

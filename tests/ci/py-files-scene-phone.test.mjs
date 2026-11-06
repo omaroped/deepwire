@@ -83,6 +83,46 @@ ok("the mobile file imports the typed labels (no inline catalog)",
    ============================================================ */
 
 /* ============================================================
+   F. FL65-reopens2 — the s1 door-band crossing pins (ORDERS 00:37,
+   the watcher's frame reads; re-verified LIVE on the tip by the
+   born-RED labelx bank docs/evidence/D/FL65/w8b/reopens2/
+   labelx-born-red.txt: mode∩caption ×6, the KeyCard glyph ON the
+   append caption ×6). The compact band under the D15 grid is
+   ~144..186 above the DWG plate (top 186): the two 16 u text lanes
+   (mode + caption) need a >= 20 u pitch (the Plex glyph boxes
+   measure ±10 u at 16 u — the born-RED probe's own numbers), the
+   caption box must clear the plate, the mode lane must clear the
+   vars table, and the key must NOT fly the door band. LAYOUT ONLY
+   — no text shrunk (both lanes stay 16 u, the captions keep their
+   verbatim strings), nothing hidden: the key glyph is re-seated
+   INSIDE the panel band beside the mode argument it names, the
+   lamp beat keeps the r→w→a tour, the decorative door-card rects
+   retire (disclosed — the stroked cards are what the captions
+   crossed).
+   ============================================================ */
+{
+  const modeY = Number((mobStepsSrc.match(/x=\{d\.x\} y=\{(\d+)\} size=\{16\} weight=\{800\}/) || [])[1]);
+  const capY = Number((mobStepsSrc.match(/x=\{d\.x\} y=\{(\d+)\} size=\{16\} fill=\{d\.c\}>\{d\.cap\}/) || [])[1]);
+  const tableY = Number((mobStepsSrc.match(/<PyVarsTable x=\{16\} y=\{(\d+)\}/) || [])[1]);
+  const panelY = Number((mobStepsSrc.match(/<PyCodePanel x=\{16\} y=\{(\d+)\}/) || [])[1]);
+  const tableH = 1 * 20 + 40; /* PyVarsTable: rows.length * rowH + 40 — the s1 call passes rowH 20 and ONE census row */
+  ok("s1 door-band geometry readable (mode/caption/table/panel ys)", Number.isFinite(modeY) && Number.isFinite(capY) && Number.isFinite(tableY) && Number.isFinite(panelY));
+  ok(`s1 mode∩caption pitch >= 20 u (capY ${capY} − modeY ${modeY})`, Number.isFinite(modeY) && Number.isFinite(capY) && capY - modeY >= 20);
+  ok(`s1 mode lane clears the vars table (modeY ${modeY} − 10 >= tableY ${tableY} + ${tableH})`, Number.isFinite(modeY) && Number.isFinite(tableY) && modeY - 10 >= tableY + tableH);
+  ok(`s1 caption box clears the DWG plate top 186 (capY ${capY} + 10 <= 185)`, Number.isFinite(capY) && capY + 10 <= 185);
+  ok("s1 the key does not fly the door band (the y-keyframe flight retired)", !mobStepsSrc.includes("y: [210,"));
+  {
+    const seat = mobStepsSrc.match(/translate\((\d+) (\d+)\)/);
+    ok("s1 the key is seated inside the panel band beside the mode argument",
+      !!seat && Number(seat[2]) >= panelY && Number(seat[2]) + 12 <= panelY + 32 && Number(seat[1]) >= 280);
+  }
+  ok("s1 the three door captions remain on stage (anti-hide: doorRead/doorWrite/doorAppend)",
+    mobStepsSrc.includes("L.doorRead") && mobStepsSrc.includes("L.doorWrite") && mobStepsSrc.includes("L.doorAppend"));
+  ok("s1 the three mode letters remain (anti-hide: readMode/writeMode/appendMode)",
+    mobStepsSrc.includes("L.readMode") && mobStepsSrc.includes("L.writeMode") && mobStepsSrc.includes("L.appendMode"));
+}
+
+/* ============================================================
    E. file budget
    ============================================================ */
 

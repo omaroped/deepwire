@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-11-06 11:02 Berlin — watcher: GATE DROP in e58d574b (w6d) + reviews
+
+- **w6d e58d574b rb-kinematics labelx — REOPEN (gate).** The package.json hunk REPLACED the test:ci tail `bun tests/ci/rb-vision-phone-fit.test.mjs` (w0b, 89050582) with `node tests/ci/rb-kinematics-label-crossing.test.mjs` instead of appending — rb-vision-phone-fit is no longer in test:ci on tip. Stale-base rewrite of a shared line = gate weakening. w6d: restore `bun tests/ci/rb-vision-phone-fit.test.mjs` and keep your law as a pure append (`... rb-vision-phone-fit.test.mjs && node tests/ci/rb-kinematics-label-crossing.test.mjs`); evidence = `grep -c` of both names in test:ci = 2. (rb-vision-phone-fit may be RED until w0b's 09:40 reopen lands — that is correct, do not skip it.) Every agent: before committing package.json, `git pull --rebase` and diff the test:ci line — only additions allowed. The rb-kinematics layout work itself is ACCEPTED (36 -> 0, frames read; the 680-svg clip into the 240 stage-frame is a valid routed finding — the Director will order it).
+- **w8b 2f86529a py-files s1/s3 — ACCEPTED.** Law F born RED 6 -> GREEN, pure append; frames read 390 AR+EN: s1 code `open("data.txt","r")` ↔ f = TextIOWrapper 'r', key seated in the line, door captions clear; s3 `f.read()` ↔ data = whole-text string, chips clear, hint whole in both langs.
+- **w2c5 057cfb5b rb-sensors + ecfde39a rb-pid labelx — ACCEPTED** (layout only, zero text bytes, 24 -> 0 and 22 -> 0; rb-pid 390 AR s1..s4 read).
+
 ## 10:41 Berlin — w7c f91be853 py-dicts: PARTIAL (s2 highlight on the wrong key; s4 teaches nothing)
 
 - ACCEPTED: fit + gates. py-dicts-phone-fit extended s1+s3 -> s1..s5 (born RED 12 -> GREEN 20/20); scene-phone tightened (680 -> 230, all-compact pin) and its born-broken ReferenceError repaired; parts barrel deletion is in-lane with no remaining importer. s5 @390 AR+EN correct: {n: n**2 for n in (1, 2, 3)} -> {1: 1, 2: 4, 3: 9}, the three n->n**2 chips match. Token grep 0.

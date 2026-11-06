@@ -73,10 +73,49 @@ const phoneSrc = `${mobSrc}\n${mobPartsSrc}\n${mobStepsSrc}`;
   const fonts = [...phoneSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   ok(`every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
   ok(`every authored chip fontSize ≥ 16 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 16);
-  const xs = [...phoneSrc.matchAll(/(?:^|[^.\w])x=\{(\d+)\}/g)].map((m) => Number(m[1]));
-  const ys = [...phoneSrc.matchAll(/(?:^|[^.\w])y=\{(\d+)\}/g)].map((m) => Number(m[1]));
-  ok(`all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
-  ok(`all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
+  /* FL65 reopen (Director 01:44, ORDERS 889f2b9b): the strict coordinate
+     scan is RESTORED — the w8b weakening to (\d+) silently ignored every
+     negative literal, which is how gates rot. The Fade slide-in motion
+     props (y={-6}/y={-4}, the Q3 false positive) are excluded BY NAME —
+     the <Fade> open tags are stripped before the scan — instead of
+     weakening the whole scan. Every other literal x/y must sit inside
+     the canvas. */
+  const scanSrc = phoneSrc.replace(/<Fade\b[^>]*\/?>/g, "");
+  const xs = [...scanSrc.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
+  const ys = [...scanSrc.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
+  ok(`all ${xs.length} literal x coordinates inside 0..390 (Fade props excluded by name)`,
+    xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
+  ok(`all ${ys.length} literal y coordinates inside 0..680 (Fade props excluded by name)`,
+    ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
+}
+/* FL65 reopen (Director 01:44): the s1 verdict row must ride BELOW the
+   code band. The PyCodePanel at (16, y) with 1 line is ROW_H + 2·BAR_PAD_Y
+   tall (read from the panel source — the band arithmetic is the panel's,
+   not re-authored here); the s1 compact redraw re-homed L.traceback as
+   the panel's "right tag" INSIDE that band and parked the
+   everything-halted chip + the no-net verdict ON its bottom stroke —
+   the frame-read class the Director reopened. The law pins: the
+   traceback tag, the verdict chip (its full h body) and the no-net label
+   each miss the band entirely. */
+{
+  const panelSrc = readFileSync(join(ROOT, PY, "py-code-panel.tsx"), "utf8");
+  const rowH = Number((panelSrc.match(/const ROW_H = (\d+)/) || [])[1]);
+  const padY = Number((panelSrc.match(/const BAR_PAD_Y = (\d+)/) || [])[1]);
+  const bandY = Number((mobStepsSrc.match(/<PyCodePanel x=\{16\} y=\{(\d+)\}/) || [])[1]);
+  const traceY = Number((mobStepsSrc.match(/<Lbl x=\{366\} y=\{(\d+)\} size=\{16\} weight=\{700\} anchor="end" fill=\{DANGER\}>\{L\.traceback\}/) || [])[1]);
+  const chipY = Number((mobStepsSrc.match(/<Chip x=\{(\d+)\} y=\{(\d+)\} label=\{L\.haltEverything\} color=\{DANGER\} fontSize=\{16\} h=\{26\}/) || [])[2]);
+  const noNetY = Number((mobStepsSrc.match(/<Lbl x=\{(\d+)\} y=\{(\d+)\} size=\{16\} weight=\{700\} fill=\{DANGER\}>\{L\.noNet\}/) || [])[2]);
+  ok("the s1 code-band arithmetic is readable (panel ROW_H/BAR_PAD_Y/band y)", rowH > 0 && padY > 0 && Number.isFinite(bandY));
+  ok("the s1 verdict geometry is readable (traceback/chip/noNet pinned)", Number.isFinite(traceY) && Number.isFinite(chipY) && Number.isFinite(noNetY));
+  if (rowH > 0 && padY > 0 && Number.isFinite(bandY)) {
+    const bandTop = bandY, bandBot = bandY + rowH + 2 * padY;
+    const miss = (name, top, bot) =>
+      ok(`s1 ${name} misses the code band ${bandTop}..${bandBot} (span ${top}..${bot})`,
+        Number.isFinite(top) && Number.isFinite(bot) && (bot <= bandTop - 0.75 || top >= bandBot + 0.75));
+    miss("traceback tag", traceY - 7, traceY + 7);
+    miss("everything-halted chip body", chipY - 13, chipY + 13);
+    miss("no-net label", noNetY - 7, noNetY + 7);
+  }
 }
 ok("the running lines ride the D15 shared panel (the accepted conversion)",
   mobSrc.includes("PyCodePanel") && mobSrc.includes('data-dw-code="true"'));

@@ -1,0 +1,51 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 1 concepts · langs=ar,en · viewports=390x844,360x740
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T01:25:36.101Z — selftest 4/4 PASS; hungSkips=2 fontsCapped=0 shots=18 (docs/evidence/D/FL65/w6d-reopens/py-exceptions/probe-green/shots)
+rows: 22 total · 16 geometry finding row(s) across 1 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED python/py-exceptions@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@390:ar:s2:label-crosses-line:الاستثناءات في بايثون@131,198|line@195,189,0x10
+    «الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-exceptions@390:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@390:ar:s4:label-crosses-line:الاستثناءات في بايثون@131,198|line@195,189,0x10
+    «الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-exceptions@390:ar:s4:label-crosses-label:n = int(input())@149,392|الشيفرة الخطرة@156,405
+    «n = int(input())» (149,392) ∩ «الشيفرة الخطرة» (156,405) by 78×4 px
+RED python/py-exceptions@390:ar:s5:label-crosses-line:الاستثناءات في بايثون@131,198|line@195,189,0x10
+    «الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-exceptions@390:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@390:en:s2:label-crosses-line:Exceptions in Python@114,198|line@195,189,0x10
+    «Exceptions in Python» (114,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-exceptions@390:en:s4:label-crosses-line:Exceptions in Python@114,198|line@195,189,0x10
+    «Exceptions in Python» (114,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-exceptions@390:en:s4:label-crosses-label:n = int(input())@149,392|the risky code@151,405
+    «n = int(input())» (149,392) ∩ «the risky code» (151,405) by 88×4 px
+RED python/py-exceptions@390:en:s5:label-crosses-line:Exceptions in Python@114,198|line@195,189,0x10
+    «Exceptions in Python» (114,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-exceptions@360:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@360:ar:s2:label-crosses-line:الاستثناءات في بايثون@124,197|line@180,189,0x10
+    «الاستثناءات في بايثون» (124,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions@360:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@360:ar:s4:label-crosses-line:الاستثناءات في بايثون@124,197|line@180,189,0x10
+    «الاستثناءات في بايثون» (124,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions@360:ar:s4:label-crosses-label:n = int(input())@139,373|الشيفرة الخطرة@142,386
+    «n = int(input())» (139,373) ∩ «الشيفرة الخطرة» (142,386) by 76×3 px
+RED python/py-exceptions@360:ar:s5:label-crosses-line:الاستثناءات في بايثون@124,197|line@180,189,0x10
+    «الاستثناءات في بايثون» (124,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@360:en:s2:label-crosses-line:Exceptions in Python@112,197|line@180,189,0x10
+    «Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions@360:en:s4:label-crosses-line:Exceptions in Python@112,197|line@180,189,0x10
+    «Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions@360:en:s4:label-crosses-label:n = int(input())@139,373|the risky code@140,386
+    «n = int(input())» (139,373) ∩ «the risky code» (140,386) by 81×3 px
+RED python/py-exceptions@360:en:s5:label-crosses-line:Exceptions in Python@112,197|line@180,189,0x10
+    «Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)

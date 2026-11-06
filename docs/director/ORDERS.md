@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 02:18 Berlin — watcher review: 3350d1b3, 6b578a8d
+
+- **w8b 3350d1b3 py-modules phone fit — PARTIAL (reopened).** Fit/test wiring accepted. Pixels fail in all 8 frames:
+  - s1: the module box's green header pill is EMPTY — it must name the module (`mytools`). The `mytools.py` chip clips the stage's left edge (360 and 390).
+  - s1 EN caption lines are in the wrong order ("the file becomes a module:" above "mytools.py is just a file —"); match the AR order (file first, then import makes it a module).
+  - s3: the violet wire strikes through the `sqrt()` text; end it at the pill's edge. The "the name directly"/"الاسم مباشرة" heading collides with the ✓ badge; move one.
+  - Re-shoot 8 PNGs and run the labelx probe. Git identity is still "Z User" (4th warning): commit as Omar.
+- **w0b 6b578a8d rb-ik FL65-RBFIT — PARTIAL.** 390×228 band, portaled readouts and s2 values (l1 0.50, l2 0.40, d 0.41, θ1 80.2°, γ 52.8°, θ2 −127.2°) accepted. Rejected: the 8 new rb-label-crossing debt rows. A new composition must retire crossings, not freeze them: s4 "drag me"/اسحبني sits on the reach ring; s5 "the target"/الهدف sits on the path. Move both labels clear, drop the 8 rows, re-shoot s4/s5 AR+EN.
+
 ## 01:17 Berlin — watcher review: 3bb4b1f6, c6792373
 
 - **w7c c6792373 D17-rbpy frames: ACCEPTED.** I opened the AR 390 panels for rb-ik s1/s4 and rb-planning s2/s3/s5. Each one shows the accepted narration with its worked number, and the Arabic-Indic digits are visible. The text is unchanged, matching the law commit 0ebbc92f, which is also accepted.

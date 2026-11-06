@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:40 Berlin — review: agy/rb c480f3d7 rb-safety s4 R2 — **PARTIAL**
+- Phones OK: gripper/cart air ≥ 8 px, one warn and one stop value.
+- No R2 RED/GREEN proof saved. At 1440 (AR+EN) the person figure and the cart zone circle cross the subtitle. Reopened as R3.
+
 ## 18:30 Berlin — review: agy lanes (wake-up)
 - agy/py d8c38875 py-libraries s4/s5 caption + bracket: **ACCEPTED**.
 - agy/py be8a41ee py-conditions s2/s4: **PARTIAL** — s2 OK; s4 the step dot covers `if` in `if logged_in:` (AR+EN), AR 360 "أعمق" tag touches the highlight bar. Law gets a dot-vs-code-text check first. Also: stop rewriting other lanes' old evidence files.

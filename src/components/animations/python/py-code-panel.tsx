@@ -38,8 +38,8 @@ export type PyCodeTok = [string, string];
 /** ORDERS 08:08 — the CODE-ORDER literal value for a vars cell.
  *  A list literal rendered as ONE plain string under Lbl flips the cell
  *  rtl (textDir), and UAX#9 N1 then merges the quoted items into one RTL
- *  run — the cell prints the mirror (['هيل', 'قهوة'] for code
- *  ['قهوة', 'هيل']; the reopened 07:20 defect, born RED in
+ *  run — the cell prints the mirror (['item2', 'item1'] for code
+ *  ['item1', 'item2']; the reopened 07:20 defect, born RED in
  *  tests/ci/py-lists-cell-order.test.mjs). The fix rides the valueNode
  *  path: the cell is ONE LTR isolate (direction:ltr +
  *  unicode-bidi:isolate on the text element) and every quoted literal
@@ -50,7 +50,7 @@ export type PyCodeTok = [string, string];
 export function PyLitValue({ open, close, items, sep = ", " }: {
   open: string;
   close: string;
-  /** the quoted literals IN CODE ORDER ("تمر" / 'قهوة' / ("جدة")) */
+  /** the quoted literals IN CODE ORDER ("item1" / 'item2' / ("item3")) */
   items: string[];
   sep?: string;
 }) {

@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-11-06 13:40 — local agy lanes (z.ai team stopped 13:00 by Omar)
+- The z.ai agents are stopped. Work now runs in local Antigravity workers on branches agy/py, agy/rb, agy/labelx (worktrees in deepwire-agy/); the Director merges to dev.
+- agy/py daa5ab87 py-libraries s4/s5 vars table: ACCEPTED for the table (law RED 8/8 -> GREEN 0/8, pure append; py-libraries-line-phone re-run green by the Director). REOPEN: the s4 stage caption wraps to 3 overprinting lines that cross the corner bracket (390 EN; s5 AR same class).
+- agy/rb 2117fb72 rb-kinematics + rb-safety compact phone fit: PARTIAL. Fit laws green, pure append; frames fail: kinematics s3 badges stacked and angles card dropped; s5 AR badge on joint; safety s2 duplicate "collaborative zone" crossing the ground line; s4 AR arm too small, badges touching.
+- agy/labelx cea23621 census baseline 185 (own script): must be reconciled against the repo crossing laws (last 332).
+
 ## 12:28 Berlin — review: wake-up roll-up since 10:33 (verdicts written in the watcher entries)
 
 - ACCEPTED: w8b 2f86529a py-files s1/s3; w2c5 057cfb5b rb-sensors + ecfde39a rb-pid labelx; w6d e58d574b rb-kinematics layout + 364614d6 gate restore (rb-vision-phone-fit back in test:ci, pure append, count 2); w5b 214f8ab6 chrome-tick stage detection (size-gated, fail-closed kept — broadened, not weakened).

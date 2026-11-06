@@ -1,0 +1,19 @@
+✗ s2-ar-390: leader endpoint (332, 168) lies outside skipped block box [16..234, 126..178]
+✗ s4-ar-390: active line is -1 ("") — must be line 2 (badge = "نجم")
+✗ s2-ar-360: leader endpoint (332, 168) lies outside skipped block box [16..234, 126..178]
+✗ s4-ar-360: active line is -1 ("") — must be line 2 (badge = "نجم")
+✗ s2-en-390: leader endpoint (332, 168) lies outside skipped block box [16..234, 126..178]
+✗ s4-en-390: active line is -1 ("") — must be line 2 (badge = "نجم")
+✗ s2-en-360: leader endpoint (332, 168) lies outside skipped block box [16..234, 126..178]
+✗ s4-en-360: active line is -1 ("") — must be line 2 (badge = "نجم")
+
+============================================================
+FAIL: py-conditions-leader-badge (8/8 failures):
+  - s2-ar-390: leader endpoint (332, 168) outside skipped box
+  - s4-ar-390: active line -1 ("")
+  - s2-ar-360: leader endpoint (332, 168) outside skipped box
+  - s4-ar-360: active line -1 ("")
+  - s2-en-390: leader endpoint (332, 168) outside skipped box
+  - s4-en-390: active line -1 ("")
+  - s2-en-360: leader endpoint (332, 168) outside skipped box
+  - s4-en-360: active line -1 ("")

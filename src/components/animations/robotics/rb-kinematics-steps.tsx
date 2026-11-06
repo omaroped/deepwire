@@ -30,6 +30,13 @@ export function StepMeet({ labels: L }: { labels: RbKinematicsLabels }) {
   const tip = VIEW.toScreen(joints[3]);
   const wrist = VIEW.toScreen(joints[2]);
   const mid1 = VIEW.toScreen({ x: joints[1].x / 2, y: joints[1].y / 2 });
+  /* LABELX (w6d, the 6d798b18 census s1 row): the «link» callout used to
+     target link 1's midpoint — its lane line passed through the joint-2
+     number badge's digit em box (the badge rides out beside the elbow).
+     The callout now targets LINK 2's midpoint (the same teaching — a
+     stiff rod, it never bends) and its lane passes clear above the
+     badge box. */
+  const mid2 = VIEW.toScreen({ x: (joints[1].x + joints[2].x) / 2, y: (joints[1].y + joints[2].y) / 2 });
   const plate = { x: VIEW.toScreen({ x: 0, y: 0 }).x + 24, y: VIEW.toScreen({ x: 0, y: 0 }).y + 16 };
   /* the l1 dimension: offset along the link's outward normal (metres) */
   const n = { x: -Math.sin(REST_Q[0]), y: Math.cos(REST_Q[0]) };
@@ -40,7 +47,7 @@ export function StepMeet({ labels: L }: { labels: RbKinematicsLabels }) {
   const callouts = [
     { y: 210, label: L.gripper, to: tip },
     { y: 262, label: L.joint, to: wrist },
-    { y: 314, label: L.link, to: mid1 },
+    { y: 314, label: L.link, to: mid2 },
     { y: 366, label: L.basePlate, to: plate },
   ];
   return (
@@ -50,8 +57,12 @@ export function StepMeet({ labels: L }: { labels: RbKinematicsLabels }) {
         <DimLine x1={da.x} y1={da.y} x2={db.x} y2={db.y} color={CYAN} />
         {/* LABELX: the metre text rides the SCENE, 20 u further along the
             link's outward normal — the DimLine's own mid-offset box
-            grazed the line's samples (the census l1 class) */}
-        <Lbl x={(da.x + db.x) / 2 + n.x * 20} y={(da.y + db.y) / 2 - n.y * 20} size={12.5} weight={700} fill={CYAN}>{`l1 = ${fmtM(LINKS[0], L.lang, L.unitM)}`}</Lbl>
+            grazed the line's samples (the census l1 class). ROUND 2
+            (the tip re-probe on 52a2a6e6): 20 -> 32 — the wide em box's
+            upper-right corner still grazed the diagonal run + the db
+            end tick + (en) the joint-1 badge digit's box. 32 u clears
+            the run, the tick and the badge (re-probed GREEN). */}
+        <Lbl x={(da.x + db.x) / 2 + n.x * 32} y={(da.y + db.y) / 2 - n.y * 32} size={12.5} weight={700} fill={CYAN}>{`l1 = ${fmtM(LINKS[0], L.lang, L.unitM)}`}</Lbl>
       </motion.g>
       {/* the story lands on the computed tip */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.5 }}>

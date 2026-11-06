@@ -140,8 +140,14 @@ export function StepFk({ labels: L, stepT }: { labels: RbKinematicsLabels; stepT
         <circle cx={tp.x} cy={tp.y} r={3} fill={CYAN} />
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.4 }}>
-        <line x1={298} y1={262} x2={448} y2={300} stroke={CYAN} strokeWidth={2} />
-        <path d={`M 448 300 L 433 294 L 440 306 Z`} fill={CYAN} />
+        {/* LABELX (w6d, the 52a2a6e6 tip re-probe): the leader used to end
+            at (448,300) — the joint-1 badge digit's em box top-left corner
+            (the badge rides out beside the joint; the em box pokes past
+            the disc). The tip now stops 20 px short of that box on the
+            same approach line; the arrowhead keeps its shape. The
+            drawn-through-the-disc class is retired on both canvases. */}
+        <line x1={298} y1={262} x2={430} y2={290} stroke={CYAN} strokeWidth={2} />
+        <path d={`M 430 290 L 415 284 L 422 296 Z`} fill={CYAN} />
         <Chip x={352} y={236} label={L.anglesIn} color={CYAN} fontSize={12.5} h={28} />
       </motion.g>
       <motion.g

@@ -88,7 +88,16 @@ export function Hint({ text }: { text: string }) {
   const lines = text.split(/: | — /).flatMap(wrap).slice(0, 3);
   /* D18 (vt rerun): the title band sits at y 24 — the hint lines start at
      y 54 so the 16 u boxes clear it at both 390 (0.843) and 360 (0.764). */
-  const ys = lines.length >= 3 ? [54, 75, 96] : lines.length === 2 ? [60, 82] : [64];
+  /* LABELX (w6d, the 52a2a6e6 tip re-probe): the 3-line AR hint at 360
+     self-overlapped — the AR em boxes measure ~22-23 u tall at the 360
+     render (the 2 px label∩label census row on s4), tighter than the
+     21 u pitch. The 3-line pitch widens 21 -> 24 (52/76/100): the AR
+     boxes clear (gap >= 1 u — the >2 px overlap tolerance never fires),
+     line 1 keeps its air below the title band (y 24), line 3 stays
+     inside the authored 40..100 hint band the wired s4/s6 hint-air
+     laws collect (52/77/102 had put line 3 outside it — caught by the
+     born-RED discipline before push). */
+  const ys = lines.length >= 3 ? [52, 76, 100] : lines.length === 2 ? [60, 82] : [64];
   return (
     <>
       {lines.map((ln, i) => (

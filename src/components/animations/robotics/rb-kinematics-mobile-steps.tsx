@@ -132,8 +132,15 @@ export function MStepFk({ labels: L, stepT }: { labels: RbKinematicsLabels; step
             (the pause at stepT 0 included). rb-kinematics.test.mjs section N
             re-derives the badge from the mobile MVIEW constants + the kit
             geometry and holds both tips >= 16 px — born RED, green after this. */}
-        <line x1={148} y1={205} x2={169.29} y2={230.21} stroke={CYAN} strokeWidth={2} />
-        <path d="M 169.29 230.21 L 160.4 224.63 L 165.28 220.51 Z" fill={CYAN} />
+        {/* LABELX (w6d, the 52a2a6e6 tip re-probe): the tuned tip (169.29, 230.21)
+            cleared the DISC rim but the rendered digit's em box pokes past it —
+            the badge candidate algorithm parks the badge up-left of the joint
+            and the tip landed 2.6 px off the digit's box corner. The tip now
+            stops at (158, 216.5) on the same approach line: 35.7 px worst-case
+            from the section-N derived badge centre (>= 16 kept) and 7.8 px
+            clear of the measured digit box. */}
+        <line x1={148} y1={205} x2={158} y2={216.5} stroke={CYAN} strokeWidth={2} />
+        <path d="M 158 216.5 L 149.1 210.9 L 154 206.8 Z" fill={CYAN} />
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.5 }}>
         {/* the planned tip trajectory draws itself (world metres → MVIEW) */}
@@ -319,8 +326,15 @@ export function MStepWorkspace({ labels: L, stepT }: { labels: RbKinematicsLabel
          would render under the 12 px law at phone width */}
       <DimLine x1={base.x} y1={base.y + 56} x2={rimR.x} y2={base.y + 56} color={GREEN} />
       {/* LABELX: 44 -> 32 — the DimLine end-tick (6x8) rose into the
-          label box; the dome arc and dots stay clear above */}
-      <MixedLbl x={(base.x + rimR.x) / 2} y={base.y + 32} size={16} fill={GREEN} text={`R = ${fmtM(REACH.outer, L.lang, L.unitM)}`} />
+          label box; the dome arc and dots stay clear above. ROUND 2
+          (the 52a2a6e6 tip re-probe): 32 -> 80 — at 32 the box's TOP
+          crossed the glyph's ground line (base.y+24) and the two hatch
+          strokes under the base; the corridor between the hatching
+          (bottom base.y+33) and the dim run (base.y+56) is narrower
+          than the em box, so the label now rides BELOW the dimension
+          run (centre base.y+80, clear of the run, its end ticks and
+          the hatching alike — re-probed GREEN at both phone widths). */}
+      <MixedLbl x={(base.x + rimR.x) / 2} y={base.y + 80} size={16} fill={GREEN} text={`R = ${fmtM(REACH.outer, L.lang, L.unitM)}`} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, ...EASE }}>
         <Chip x={100} y={150} label={L.reachRing} color={GREEN} fontSize={16} h={26} />
       </motion.g>

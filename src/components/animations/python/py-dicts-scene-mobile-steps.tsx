@@ -294,27 +294,31 @@ export function PyDictsOrderFit({ labels: L, stepT }: { labels: PyDictsLabels; s
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
         <Hint text={L.s4Hint} />
         {/* D15-line: the for-loop row RUNS */}
-        <PyCodePanel x={16} y={50} w={358} lineNumbers={false} size={16} active={0}
-          lines={[<text key="order-loop" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
+        <PyCodePanel x={16} y={46} w={358} lineNumbers={false} size={15} active={0}
+          lines={[<text key="order-loop" className="svg-lbl" fontSize={15} dominantBaseline="middle" fill={STAGE}>
             <tspan fill={AMBER}>for </tspan><tspan fill={VIOLET}>k</tspan><tspan fill={INK2}>, </tspan><tspan fill={VIOLET}>v</tspan>
             <tspan fill={AMBER}> in </tspan><tspan fill={VIOLET}>user</tspan><tspan fill={CYAN}>.items()</tspan><tspan fill={INK2}>:</tspan>
           </text>]} />
-        {/* D15 §8: variables panel showing k and v at rest & during walk */}
-        <PyVarsTable x={16} y={80} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+        {/* D15 §8: variables panel showing k and v at rest & during walk (left column) */}
+        <PyVarsTable x={16} y={88} w={158} rowH={22} size={13.5} titleSize={13} title={L.varsTitle}
           rows={[
             { name: "k", value: keys[cur], valueNode: <CodeTspan text={keys[cur]} fill={GREEN} />, fresh: true },
             { name: "v", value: pairs[cur].v, valueNode: <CodeTspan text={pairs[cur].v} fill={CYAN} />, fresh: true },
           ]} />
-        {/* visited drawers in insertion order 1-2-3 */}
-        {pairs.map((p, i) => (
-          <g key={p.k}>
-            <rect x={JUMP_X[i]} y={148} width={110} height={30} rx={9} fill={CARD} stroke={i === cur ? ACC : INK3} strokeWidth={i === cur ? 2 : 1.4} />
-            <rect x={JUMP_X[i] + 6} y={154} width={18} height={18} rx={9} fill={i === cur ? ACC : INK2} />
-            <Lbl x={JUMP_X[i] + 15} y={163.5} size={16} weight={700} fill={CARD}>{String(p.n)}</Lbl>
-            <Lbl x={JUMP_X[i] + 52} y={163.5} size={16} weight={700} fill={VIOLET}>{keys[i].replace(/^"|"$/g, "")}</Lbl>
-            <Lbl x={JUMP_X[i] + 102} y={163.5} size={16} weight={600} anchor="end" fill={INK2}>{p.v}</Lbl>
-          </g>
-        ))}
+        {/* visited drawers in insertion order 1-2-3 (right column: 3 stacked drawers, generous air) */}
+        {pairs.map((p, i) => {
+          const dy = 88 + i * 28;
+          return (
+            <g key={p.k} data-dw-chip="true">
+              <rect x={184} y={dy} width={190} height={26} rx={8} fill={CARD}
+                stroke={i === cur ? ACC : INK3} strokeWidth={i === cur ? 2 : 1.4} />
+              <rect x={190} y={dy + 4} width={18} height={18} rx={9} fill={i === cur ? ACC : INK2} />
+              <Lbl x={199} y={dy + 13} size={12} weight={700} fill={CARD}>{String(p.n)}</Lbl>
+              <Lbl x={246} y={dy + 13} size={13} weight={700} anchor="middle" fill={VIOLET}>{keys[i].replace(/^"|"$/g, "")}</Lbl>
+              <Lbl x={330} y={dy + 13} size={13} weight={600} anchor="middle" fill={INK2}>{p.v}</Lbl>
+            </g>
+          );
+        })}
       </motion.g>
     </Scene>
   );

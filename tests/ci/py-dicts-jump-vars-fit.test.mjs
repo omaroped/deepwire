@@ -162,7 +162,12 @@ try {
           }
 
           if (step === 4) {
-            /* S4 Probe: Variables panel non-empty with k and v variables at rest */
+            /* S4 Probe:
+               1. Variables panel non-empty with k and v variables at rest
+               2. Both k and v rows fully visible, separated by >= 1px air (not overlapping)
+               3. Variables table not cut/overlapped by chips row (>= 1px air)
+               4. Every chip label (key, value, badge) fully visible with >= 1px air (no text overprint)
+            */
             const probeRes = await page.evaluate(() => {
               const svg = document.querySelector("svg.dw-stage-svg:not(.amb-anim)") || document.querySelector("svg.dw-stage-svg");
               if (!svg) return { ok: false, reason: "no stage svg" };
@@ -170,57 +175,112 @@ try {
               const varsG = svg.querySelector('g[data-dw-vars="true"]');
               if (!varsG) return { ok: false, reason: "no vars group (g[data-dw-vars])" };
 
-              /* Extract text content inside vars panel */
-              const textNodes = [...varsG.querySelectorAll("text")];
-              const textLines = textNodes.map((t) => t.textContent.trim()).filter(Boolean);
+              const intersects = (r1, r2, air = 1) =>
+                !(r1.right <= r2.left - air || r1.left >= r2.right + air || r1.bottom <= r2.top - air || r1.top >= r2.bottom + air);
 
-              /* Look for k and v variables */
-              /* In PyVarsTable, rows have name and value */
-              let kVal = null;
-              let vVal = null;
+              /* A. k and v rows in vars panel */
+              const kLabel = [...varsG.querySelectorAll("text")].find((t) => t.textContent.trim() === "k");
+              const vLabel = [...varsG.querySelectorAll("text")].find((t) => t.textContent.trim() === "v");
+              if (!kLabel || !vLabel) return { ok: false, reason: "missing k or v label element" };
 
-              /* Search for k and v bindings */
-              for (let i = 0; i < textLines.length; i++) {
-                const line = textLines[i];
-                if (line === "k" || line.startsWith("k ") || line.startsWith("k=")) {
-                  kVal = textLines[i + 1] || line;
+              const kBox = kLabel.getBoundingClientRect();
+              const vBox = vLabel.getBoundingClientRect();
+
+              /* Check k and v rows do not overlap vertically (>= 1px air) */
+              if (intersects(kBox, vBox, 1)) {
+                return { ok: false, reason: "k row and v row overlap or have < 1px air" };
+              }
+
+              /* Find the value nodes for k and v */
+              const varsTexts = [...varsG.querySelectorAll("text")].filter((t) => t !== kLabel && t !== vLabel && t.textContent.trim() !== "المتغيرات" && t.textContent.trim() !== "Variables");
+              const kValue = varsTexts.find((t) => Math.abs(t.getBoundingClientRect().top - kBox.top) < 10);
+              const vValue = varsTexts.find((t) => Math.abs(t.getBoundingClientRect().top - vBox.top) < 10);
+              if (!kValue) return { ok: false, reason: "missing k value element" };
+              if (!vValue) return { ok: false, reason: "missing v value element" };
+
+              const kValBox = kValue.getBoundingClientRect();
+              const vValBox = vValue.getBoundingClientRect();
+
+              if (intersects(kValBox, vValBox, 1)) {
+                return { ok: false, reason: "k value and v value overlap or have < 1px air" };
+              }
+
+              /* B. Variables table rect vs chips row */
+              const varsRect = varsG.querySelector("rect");
+              const varsTableBox = varsRect ? varsRect.getBoundingClientRect() : varsG.getBoundingClientRect();
+
+              /* Find chips: rects in g[data-dw-chip] or card rects */
+              const chipGroups = [...svg.querySelectorAll('g[data-dw-chip="true"]')];
+              let chipRects = [];
+              if (chipGroups.length >= 3) {
+                chipRects = chipGroups.map((g) => g.querySelector("rect")).filter(Boolean);
+              } else {
+                chipRects = [...svg.querySelectorAll("rect")].filter((r) => {
+                  if (varsG.contains(r)) return false;
+                  const b = r.getBoundingClientRect();
+                  return b.width >= 80 && b.width <= 210 && b.height >= 20 && b.height <= 60;
+                });
+              }
+
+              if (chipRects.length < 3) {
+                return { ok: false, reason: `found only ${chipRects.length} chip rects, expected 3` };
+              }
+
+              /* Check if any chip intersects vars table or k/v rows */
+              for (let i = 0; i < chipRects.length; i++) {
+                const cb = chipRects[i].getBoundingClientRect();
+                if (intersects(varsTableBox, cb, 1)) {
+                  return { ok: false, reason: `chip ${i + 1} intersects variables table (cut by chips row)` };
                 }
-                if (line === "v" || line.startsWith("v ") || line.startsWith("v=")) {
-                  vVal = textLines[i + 1] || line;
+                if (intersects(vBox, cb, 1) || intersects(vValBox, cb, 1)) {
+                  return { ok: false, reason: `chip ${i + 1} cuts/hides v row` };
+                }
+                if (intersects(kBox, cb, 1) || intersects(kValBox, cb, 1)) {
+                  return { ok: false, reason: `chip ${i + 1} cuts/hides k row` };
                 }
               }
 
-              /* Also check attributes or code labels */
-              const codeLbls = [...varsG.querySelectorAll('[data-dw-code="true"]')].map((el) => el.textContent.trim());
-              const fullText = varsG.textContent || "";
+              /* C. Every chip label: no overprint inside chips */
+              for (let i = 0; i < chipRects.length; i++) {
+                const cb = chipRects[i].getBoundingClientRect();
+                const textsInChip = [...svg.querySelectorAll("text")].filter((t) => {
+                  if (varsG.contains(t)) return false;
+                  const tb = t.getBoundingClientRect();
+                  const cx = tb.left + tb.width / 2;
+                  const cy = tb.top + tb.height / 2;
+                  return cx >= cb.left - 5 && cx <= cb.right + 5 && cy >= cb.top - 5 && cy <= cb.bottom + 5;
+                });
+
+                for (let a = 0; a < textsInChip.length; a++) {
+                  for (let b = a + 1; b < textsInChip.length; b++) {
+                    const t1 = textsInChip[a];
+                    const t2 = textsInChip[b];
+                    const b1 = t1.getBoundingClientRect();
+                    const b2 = t2.getBoundingClientRect();
+                    if (intersects(b1, b2, 1)) {
+                      return {
+                        ok: false,
+                        reason: `chip ${i + 1} text overprints («${t1.textContent.trim()}» and «${t2.textContent.trim()}» overlap)`
+                      };
+                    }
+                  }
+                }
+              }
 
               return {
                 ok: true,
-                textLines,
-                fullText,
-                kVal,
-                vVal,
+                chipCount: chipRects.length,
               };
             });
 
             totalChecks++;
-            const { ok, textLines, fullText, kVal, vVal, reason } = probeRes;
+            const { ok, reason } = probeRes;
             if (!ok) {
-              console.log(`✗ ${tag}: vars probe failed — ${reason}`);
+              console.log(`✗ ${tag}: probe failed — ${reason}`);
               failures++;
               redRows.push(`${tag}: ${reason}`);
             } else {
-              /* Check that k and v exist and are non-empty */
-              const hasK = (kVal && kVal !== "—") || /k\s*[:=]\s*[^—\s]+/.test(fullText) || (textLines.includes("k") && textLines.length > 2);
-              const hasV = (vVal && vVal !== "—") || /v\s*[:=]\s*[^—\s]+/.test(fullText) || (textLines.includes("v") && textLines.length > 3);
-
-              if (!hasK || !hasV) {
-                console.log(`✗ ${tag}: vars panel empty or missing k/v at rest (lines: ${JSON.stringify(textLines)})`);
-                failures++;
-                redRows.push(`${tag}: missing k or v in vars at rest (lines: ${JSON.stringify(textLines)})`);
-              } else {
-                console.log(`✓ ${tag}: vars panel non-empty with k and v at rest`);
-              }
+              console.log(`✓ ${tag}: vars table and chip labels fit with >= 1px air`);
             }
           }
 

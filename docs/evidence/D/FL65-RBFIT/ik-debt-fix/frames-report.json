@@ -1,0 +1,322 @@
+[
+ {
+  "name": "rbik-fit-390-ar-s4.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 4,
+  "fonts": "loaded",
+  "md5": "396f69ad8eef286e2375c75c3533d583",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الحركة العكسية",
+    "DWG RBT-08 · INVERSE KIN",
+    "اسحب الهدف خارج الدائرة الكبرى أو داخل الثقب الصغير — لا زوايا تصل",
+    "لا حلّ — خارج المدى",
+    "المسافة d",
+    "١.٠٦ م",
+    "أقصى مدى",
+    "٠.٩٠ م",
+    "أدنى مدى",
+    "٠.١٠ م",
+    "الثقب الداخلي — أقرب مما يظنه المبتدئون: ⁦|l2 − l1| = ٠.١٠ م⁩",
+    "⁦|l2 − l1| = ٠.١٠ م⁩"
+   ],
+   "texts": [
+    "اسحبني"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-390-ar-s5.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 5,
+  "fonts": "loaded",
+  "md5": "5a91000505ed5e709f6220d233c5289a",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الحركة العكسية",
+    "DWG RBT-08 · INVERSE KIN",
+    "الهدف يركض على حرف الباء والذراع تلاحقه: الحلّال الحقيقي في كل إطار"
+   ],
+   "texts": [
+    "مسار حرف الباء",
+    "الهدف",
+    "الهدف",
+    "θ1 · درجة",
+    "θ2 · درجة",
+    "d · م"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-390-en-s4.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 4,
+  "fonts": "loaded",
+  "md5": "d8e8f535610eeee2535bd127c3ed7449",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Inverse Kinematics",
+    "DWG RBT-08 · INVERSE KIN",
+    "drag the target outside the big circle or into the small hole — no angles reach",
+    "no solution — out of reach",
+    "distance d",
+    "1.06 m",
+    "max reach",
+    "0.90 m",
+    "min reach",
+    "0.10 m",
+    "the inner hole — closer than beginners think: ⁦|l2 − l1| = 0.10 m⁩",
+    "⁦|l2 − l1| = 0.10 m⁩"
+   ],
+   "texts": [
+    "drag me"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-390-en-s5.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 5,
+  "fonts": "loaded",
+  "md5": "1e15b7d79a0a314b56b823d27e58109f",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Inverse Kinematics",
+    "DWG RBT-08 · INVERSE KIN",
+    "the target runs the ب stroke and the arm tracks it: the real solver, every frame"
+   ],
+   "texts": [
+    "⁦the ب path⁩",
+    "the target",
+    "the target",
+    "θ1 · deg",
+    "θ2 · deg",
+    "d · m"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-360-ar-s4.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 4,
+  "fonts": "loaded",
+  "md5": "26b95964ca8b230344dec628ba474634",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الحركة العكسية",
+    "DWG RBT-08 · INVERSE KIN",
+    "اسحب الهدف خارج الدائرة الكبرى أو داخل الثقب الصغير — لا زوايا تصل",
+    "لا حلّ — خارج المدى",
+    "المسافة d",
+    "١.٠٦ م",
+    "أقصى مدى",
+    "٠.٩٠ م",
+    "أدنى مدى",
+    "٠.١٠ م",
+    "الثقب الداخلي — أقرب مما يظنه المبتدئون: ⁦|l2 − l1| = ٠.١٠ م⁩",
+    "⁦|l2 − l1| = ٠.١٠ م⁩"
+   ],
+   "texts": [
+    "اسحبني"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-360-ar-s5.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 5,
+  "fonts": "loaded",
+  "md5": "edd746837fe78395db975a84617bb630",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الحركة العكسية",
+    "DWG RBT-08 · INVERSE KIN",
+    "الهدف يركض على حرف الباء والذراع تلاحقه: الحلّال الحقيقي في كل إطار"
+   ],
+   "texts": [
+    "مسار حرف الباء",
+    "الهدف",
+    "الهدف",
+    "θ1 · درجة",
+    "θ2 · درجة",
+    "d · م"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-360-en-s4.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 4,
+  "fonts": "loaded",
+  "md5": "2827b5ad32d6d4df074bc49639f3f259",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Inverse Kinematics",
+    "DWG RBT-08 · INVERSE KIN",
+    "drag the target outside the big circle or into the small hole — no angles reach",
+    "no solution — out of reach",
+    "distance d",
+    "1.06 m",
+    "max reach",
+    "0.90 m",
+    "min reach",
+    "0.10 m",
+    "the inner hole — closer than beginners think: ⁦|l2 − l1| = 0.10 m⁩",
+    "⁦|l2 − l1| = 0.10 m⁩"
+   ],
+   "texts": [
+    "drag me"
+   ]
+  }
+ },
+ {
+  "name": "rbik-fit-360-en-s5.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 5,
+  "fonts": "loaded",
+  "md5": "623a3acb2881dcad0777161350664c8d",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Inverse Kinematics",
+    "DWG RBT-08 · INVERSE KIN",
+    "the target runs the ب stroke and the arm tracks it: the real solver, every frame"
+   ],
+   "texts": [
+    "⁦the ب path⁩",
+    "the target",
+    "the target",
+    "θ1 · deg",
+    "θ2 · deg",
+    "d · m"
+   ]
+  }
+ }
+]

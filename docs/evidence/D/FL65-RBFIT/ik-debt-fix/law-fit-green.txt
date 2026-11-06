@@ -1,0 +1,23 @@
+… reusing the current standalone build
+✓ rbik-ar-390-s1
+✓ rbik-ar-390-s2
+✓ rbik-ar-390-s3
+✓ rbik-ar-390-s4
+✓ rbik-ar-390-s5
+✓ rbik-en-390-s1
+✓ rbik-en-390-s2
+✓ rbik-en-390-s3
+✓ rbik-en-390-s4
+✓ rbik-en-390-s5
+✓ rbik-ar-360-s1
+✓ rbik-ar-360-s2
+✓ rbik-ar-360-s3
+✓ rbik-ar-360-s4
+✓ rbik-ar-360-s5
+✓ rbik-en-360-s1
+✓ rbik-en-360-s2
+✓ rbik-en-360-s3
+✓ rbik-en-360-s4
+✓ rbik-en-360-s5
+
+rb-ik-phone-fit: PASS — 20 rows — docs/evidence/D/FL65-RBFIT/law-green-both.txt

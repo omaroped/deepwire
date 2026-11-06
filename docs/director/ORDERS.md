@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:30 Berlin — review: agy lanes (wake-up)
+- agy/py d8c38875 py-libraries s4/s5 caption + bracket: **ACCEPTED**.
+- agy/py be8a41ee py-conditions s2/s4: **PARTIAL** — s2 OK; s4 the step dot covers `if` in `if logged_in:` (AR+EN), AR 360 "أعمق" tag touches the highlight bar. Law gets a dot-vs-code-text check first. Also: stop rewriting other lanes' old evidence files.
+- agy/labelx 893382ec: **REJECTED** (see 18:20).
+- agy/rb: no new commits since 17:48; safety s4 reopen pending.
+- Token grep on added lines: 0. test:ci changes pure append. Nothing merged to dev yet; FL 21/28.
+
 ## 2026-11-06 18:20 — agy/labelx 893382ec py-tuples REOPENED (R2)
 - s3 AR 360: swap boxes cut off by the stage bottom; s4 AR 360: hash() chip and "frozen" cut off.
 - s3 EN 390: 5/9 chips sit on box borders; purple line crosses box a's value.

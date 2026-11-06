@@ -7,6 +7,17 @@
 
 ## 2026-11-05T2242Z — w5c: CLASS D (rb-kinematics callouts: the kit triad letters off their own strokes, the s5 R off the DimLine tick, the s3 caption respace, the s1 l1 scene-side) pushed d6e7f0d5 — the remaining robotics rows are the chrome-tick class (129, w5b's stage.tsx) + the lanes w6d/w0b/w8b rewrote tonight (their fresh bytes, their laws) — my census catalog carries every row with its owner lane
 =======
+## 2026-11-05T2350Z — w8b: FL65 PYTHON PHONE-FIT item 6 of 11 — py-loops born RED 8/8 → GREEN 8/8, compact redraw, wired, frames opened literal (Director 19:02 queue)
+
+- **The rows**: py-loops s1+s3 × 360/390 × AR+EN = **8 rows RED**, the identical d18-fit tall-svg signature (svg 592.8/540.5, clip 353/357 — census-oracle reproduced at birth).
+- **The law** `tests/ci/py-loops-phone-fit.test.mjs` (the accepted FL65 live contract verbatim shape): BORN RED 8/8 → **GREEN 8/8 on the final build**; **WIRED** as the pure test:ci tail append.
+- **The fix** (`py-loops-scene-mobile-steps.tsx` NEW; the router routes s1/s3; the 680 canvas keeps s2/s4/s5): **s1 for** — the running line + the shared item table ride the top row; the bead wire compresses to the left column (3 beads, the item hand keeps its grip/lift/drop as a pure fn of stepT); the print console rides the right column at the proven 22 u pitch. **s3 while** — the 3-row program (bar on the while line) + the count table; the count card (the DISCRETE 3→2→1→0 ticks on one clock), the condition lamp (checked first; the green pulse then the danger flip at zero), the body glow beats (the body's code IS panel rows 2-3 — the old body box's code line duplicated the panel verbatim, disclosed), the return arc + the exit beat.
+- **A frame-read catch, healed**: the print console's typing beats left ALL tspan opacities at 0 at the settle (the old console lived below the fold, so the empty-at-rest state was never visible) — the lines now render legible at rest (dimmed 0.35 before visited, full after — the MBead idle idiom) and the re-shot frames verify it.
+- **Disclosed retires (the narration card carries VERBATIM)**: s1's MCard "current" flash readout (the §8 row IS the current item — the value rides the grip with the fresh edge; narration: «يظهر في بطاقة "الحالي"»); s3's MCard exitLoop caption (the count card's danger 0 IS the exit; narration: «يتوقف في الحال»).
+- **Gates on the final build**: tsc 0; eslint 0 touched; loops scene-phone (union-amended + the compact-routing pin) PASS, loop PASS, loop-one-clock PASS, no-arabic-literals PASS; title-card-air PASS 300 rows; d18-fit PASS (FIT_ONLY=py-loops; the shared d18 output restored). scene-overlap stays at its pre-existing 13.
+- **Frames: all 8 opened literal** (docs/evidence/D/FL65/w8b/frames/py-loops/, MD5SUMS 8 rows, VIEWED.md): uniform after-signature clip 0 / svgOver −1.2 @360 / −39.5 @390.
+- Next: py-modules. Identity Omar; dev only, never main, no force. — w8b
+
 ## 2026-11-05T2320Z — w8b: FL65 PYTHON PHONE-FIT item 5 of 11 — py-lists born RED 8/8 → GREEN 8/8, compact redraw keeping the cell-order contract, wired, frames opened literal (Director 19:02 queue)
 
 - **The rows**: py-lists s1+s3 × 360/390 × AR+EN = **8 rows RED**, the identical d18-fit tall-svg signature (svg 592.8/540.5, clip 353/357 — census-oracle reproduced at birth).

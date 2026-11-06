@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-11-06 17:45 — agy lanes review 3
+- 14:12–17:16: all three agy workers were down (killed with the Director's shell); resumed 17:16, now detached (setsid).
+- agy/py 67a8bdde py-dicts s4 (chips + k/v vars fit) ACCEPTED; d2f355a0 py-exceptions s2 (caption fits, net + ball shown) ACCEPTED. Laws extended, not weakened.
+- agy/labelx 4c582d4a evidence re-shot at full size (780x1688 / 720x1480 / 2880x1800): ACCEPTED as evidence. dhcp, py-sets, py-modules ACCEPTED. REOPENED: py-tuples s3/s4 (scene boxes overprint the vars table after the y 150 -> 340 move), py-lists s3 (popped chip over the code card), py-oop s4 AR (class card clipped by the stage frame). The census must also catch shape overlaps and out-of-frame boxes.
+- agy/rb: no commits since 13:48 (working on the 14:00 reopens).
+
 ## 2026-11-06 14:00 — agy lanes review 2
 - agy/py 7ef1b213 py-dicts: s2 highlight ACCEPTED; s4 REOPENED (AR 390: chip 2 text overprints, k/v vars cut by the chips row, v row hidden). 11d2f7cb py-exceptions: s2 line ACCEPTED, parts barrel deletion ACCEPTED (no importers); caption cut mid-sentence and the net/ball the caption names is missing — REOPENED.
 - agy/rb 4727b28e rb-planning: REJECTED — s3 frame draws no path, s5 has no greedy line at the wall, s2 has no legend; frames likely shot before the animation ended.

@@ -120,9 +120,13 @@ export function MStepRing({ labels: L }: { labels: RbPidLabels }) {
       <MStage ariaLabel={L.title}>
         {/* the four edges (clockwise ring — the desktop paths verbatim) */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.7 }}>
-          <path d="M 280 172 C 400 128 560 128 682 168" fill="none" stroke={CYAN} strokeWidth={2.4} />
-          {arrowHead(688, 170, 17, CYAN)}
-          <path d="M 800 220 C 856 262 856 318 796 356" fill="none" stroke={ACC} strokeWidth={2.4} />
+          {/* the setpoint edge ends 12 u BEFORE the controller box (the old
+              end (682,168) sat inside the box/label — the born-RED s1 en
+              row, a borderline sample on the box's left edge) */}
+          <path d="M 280 172 C 400 128 540 128 598 162" fill="none" stroke={CYAN} strokeWidth={2.4} />
+          {arrowHead(604, 163, 20, CYAN)}
+          {/* the command edge starts 6 u below the grown box's bottom (234) */}
+          <path d="M 810 240 C 862 268 856 318 796 356" fill="none" stroke={ACC} strokeWidth={2.4} />
           {arrowHead(794, 357, 148, ACC)}
           <path d="M 688 384 C 560 428 400 428 244 388" fill="none" stroke={ACC} strokeWidth={2.4} />
           {arrowHead(242, 387, 194, ACC)}
@@ -131,18 +135,26 @@ export function MStepRing({ labels: L }: { labels: RbPidLabels }) {
         </motion.g>
 
         {/* target card (top-left) */}
+        {/* the target card grows to 300 u so the AR name's 258.8 u box fits
+            FULLY inside (the old 250 u card let the box poke out past the
+            card's opaque cover, unoccluding the setpoint edge's samples
+            under it — the born-RED s1 ar+en rows); the flag slides left so
+            it stays clear of the name; the name centres on the card */}
         <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, ...EASE }}>
-          <rect x={100} y={104} width={250} height={110} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.6} />
-          <line x1={140} y1={128} x2={140} y2={186} stroke={GREEN} strokeWidth={3.4} strokeLinecap="round" />
-          <path d="M 140 128 L 178 143 L 140 158 Z" fill={GREEN} />
-          <Lbl x={270} y={172} size={MFONT} weight={700} fill={GREEN}>{L.stTarget}</Lbl>
+          <rect x={90} y={104} width={300} height={110} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.6} />
+          <line x1={104} y1={128} x2={104} y2={186} stroke={GREEN} strokeWidth={3.4} strokeLinecap="round" />
+          <path d="M 104 128 L 142 143 L 104 158 Z" fill={GREEN} />
+          <Lbl x={240} y={172} size={MFONT} weight={700} fill={GREEN}>{L.stTarget}</Lbl>
         </motion.g>
 
         {/* controller box (top-right) */}
         <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-          <rect x={610} y={104} width={250} height={110} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2.6} />
-          <Lbl x={735} y={150} size={MFONT} weight={700} fill={ACC}>{L.stController}</Lbl>
-          <Lbl x={735} y={196} size={MFONT} fill="var(--ink-2)">PID</Lbl>
+          {/* the box grows to 130 u and the two lines pitch 46 -> 64: the AR
+              em boxes (53 u) overlapped 7.2 u at 46 (the born-RED ar@360
+              «المتحكم»/«PID» pair) */}
+          <rect x={610} y={104} width={250} height={130} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2.6} />
+          <Lbl x={735} y={142} size={MFONT} weight={700} fill={ACC}>{L.stController}</Lbl>
+          <Lbl x={735} y={206} size={MFONT} fill="var(--ink-2)">PID</Lbl>
         </motion.g>
 
         {/* rover (right) — nudges right on every command arrival */}
@@ -171,9 +183,9 @@ export function MStepRing({ labels: L }: { labels: RbPidLabels }) {
         </motion.g>
 
         {/* two loop cycles on the same path: command out, measurement home */}
-        {dot(0.3, [[280, 172], [480, 140], [682, 168]], CYAN)}
+        {dot(0.3, [[280, 172], [480, 140], [598, 162]], CYAN)}
         {dot(1.4, [[195, 332], [440, 252], [686, 206]], GREEN)}
-        {dot(2.3, [[280, 172], [480, 140], [682, 168]], CYAN)}
+        {dot(2.3, [[280, 172], [480, 140], [598, 162]], CYAN)}
         {dot(3.4, [[195, 332], [440, 252], [686, 206]], GREEN)}
       </MStage>
       <MPanel>
@@ -217,13 +229,18 @@ export function MStepError({ labels: L, stepT }: { labels: RbPidLabels; stepT: n
         <line x1={MGAUGE.x} y1={MGAUGE.spY} x2={MGAUGE.x + MGAUGE.w} y2={MGAUGE.spY} stroke={GREEN} strokeWidth={3} strokeDasharray="10 8" />
         <rect x={MGAUGE.x} y={barY} width={MGAUGE.w} height={MGAUGE.barH} rx={10} fill={CYAN} opacity={0.85} />
 
-        {/* the bracketed gap — the error itself, labelled at 40 u */}
+        {/* the bracketed gap — the error itself. The label leaves the
+            bracket's side (any 40 u label centred near x=730 crosses the
+            bracket's own vertical line — the born-RED s2 rows at all three
+            widths) for a static seat ABOVE the setpoint line at the
+            bracket's x: the bracket hangs DOWN from spY for every stepT,
+            so 244 clears it for both langs */}
         <g stroke={DANGER} strokeWidth={2}>
           <line x1={730} y1={MGAUGE.spY} x2={730} y2={barY + MGAUGE.barH / 2} />
           <line x1={722} y1={MGAUGE.spY} x2={738} y2={MGAUGE.spY} />
           <line x1={722} y1={barY + MGAUGE.barH / 2} x2={738} y2={barY + MGAUGE.barH / 2} />
         </g>
-        <Lbl x={748} y={midY + 14} size={MFONT} weight={600} fill={DANGER}>{L.gapLabel}</Lbl>
+        <Lbl x={730} y={244} size={MFONT} weight={600} fill={DANGER}>{L.gapLabel}</Lbl>
       </MStage>
       <MPanel>
         <MCapHead title={L.title} />

@@ -1,0 +1,64 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-sensors s1 ar@1440 [label-crosses-line] «الروبوت» (521,580) crossed by a line sw=1.0 near (530,582)
+  RED rb-sensors s1 ar@1440 [label-crosses-line] «الروبوت» (521,580) crossed by a line sw=1.0 near (541,580)
+  RED rb-sensors s1 ar@1440 [label-crosses-line] «الروبوت» (521,580) crossed by a line sw=1.0 near (552,582)
+  · ar@1440 rb-sensors: done
+  RED rb-sensors s1 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (517,581)
+  RED rb-sensors s1 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (530,582)
+  RED rb-sensors s1 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (541,580)
+  RED rb-sensors s1 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (552,582)
+  RED rb-sensors s1 en@1440 [label-crosses-line] «the rover» (514,580) crossed by a line sw=1.0 near (565,581)
+  RED rb-sensors s4 en@1440 [label-crosses-label] «DWG RBT-06 · SENSOR SUITE» (206,748) ∩ «the camera is wide, the ult…» (458,744) by 23×13 px
+  [skip] fonts rb-sensors s5 hung >30s — en@1440 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  · en@1440 rb-sensors: done
+⊘ chromium not launchable here (TimeoutError: launch: Timeout 30000ms exceeded.) — browser phase skipped, environment not code
+rb-label-crossing: ⊘ browser died at launch — pass skipped
+  RED rb-sensors s1 en@390 [label-crosses-line] «the rover» (65,326) crossed by a line sw=5.0 near (64,346)
+  RED rb-sensors s1 en@390 [label-crosses-line] «the rover» (65,326) crossed by a line sw=1.0 near (113,326)
+  RED rb-sensors s1 en@390 [label-crosses-line] «1» (185,258) crossed by a line sw=1.0 near (186,268)
+  RED rb-sensors s1 en@390 [label-crosses-label] «the encoder» (274,232) ∩ «wheel» (292,246) by 37×4 px
+  RED rb-sensors s1 en@390 [label-crosses-label] «0» (306,327) ∩ «ticks» (296,343) by 9×5 px
+  RED rb-sensors s2 en@390 [label-crosses-label] «the encoder» (274,232) ∩ «wheel» (292,246) by 37×4 px
+  RED rb-sensors s2 en@390 [label-crosses-label] «0» (306,327) ∩ «ticks» (296,343) by 9×5 px
+  RED rb-sensors s3 en@390 [label-crosses-line] «IMU» (297,233) crossed by a line sw=4.0 near (310,252)
+  · en@390 rb-sensors: done
+  RED rb-sensors s1 ar@360 [label-crosses-line] «١» (173,252) crossed by a line sw=1.0 near (174,260)
+  RED rb-sensors s1 ar@360 [label-crosses-label] «٠» (283,315) ∩ «نقرة» (277,329) by 4×4 px
+  RED rb-sensors s2 ar@360 [label-crosses-label] «٠» (283,315) ∩ «نقرة» (277,329) by 4×4 px
+  RED rb-sensors s3 ar@360 [label-crosses-line] «IMU» (274,229) crossed by a line sw=4.0 near (285,245)
+  · ar@360 rb-sensors: done
+  [skip] fonts rb-sensors s1 hung >30s — en@360 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  RED rb-sensors s2 en@360 [label-crosses-label] «the encoder» (251,228) ∩ «wheel» (268,241) by 35×2 px
+  RED rb-sensors s2 en@360 [label-crosses-label] «0» (281,315) ∩ «ticks» (273,329) by 8×4 px
+  RED rb-sensors s3 en@360 [label-crosses-line] «IMU» (274,229) crossed by a line sw=4.0 near (285,245)
+  · en@360 rb-sensors: done
+✗ RB ratchet: no new failing sites outside the frozen birth list (784 keys) — got false, want true
+  NEW rb-sensors@1440:en:s4:label-crosses-label:DWG RBT-06 · SENSOR SUITE@206,748|the camera is wide, the ult…@458,744
+  NEW rb-sensors@390:en:s1:label-crosses-line:the rover@65,326|line@39,346,211x0
+  NEW rb-sensors@390:en:s1:label-crosses-line:the rover@65,326|line@71,297,70x49
+  NEW rb-sensors@390:en:s1:label-crosses-line:1@185,258|line@71,264,130x33
+  NEW rb-sensors@390:en:s1:label-crosses-label:the encoder@274,232|wheel@292,246
+  NEW rb-sensors@390:en:s1:label-crosses-label:0@306,327|ticks@296,343
+  NEW rb-sensors@390:en:s2:label-crosses-label:the encoder@274,232|wheel@292,246
+  NEW rb-sensors@390:en:s2:label-crosses-label:0@306,327|ticks@296,343
+  NEW rb-sensors@390:en:s3:label-crosses-line:IMU@297,233|line@310,250,0x23
+  NEW rb-sensors@360:ar:s1:label-crosses-line:١@173,252|line@67,257,118x30
+  NEW rb-sensors@360:ar:s1:label-crosses-label:٠@283,315|نقرة@277,329
+  NEW rb-sensors@360:ar:s2:label-crosses-label:٠@283,315|نقرة@277,329
+✓ RB ratchet: every key's red count only shrank
+  shots dir (evidence): /tmp/dw-fl1rb-shots-xcmjA7
+  catalog rows → docs/evidence/D/LABELX/w2c5/rb-sensors-labelx/law-red.json
+  label-crosses-line: 15
+  label-crosses-label: 9
+rb-label-crossing: 1 concepts × 1440/390/360 px × ar+en — 24 finding row(s) across 1 concepts (worst: rb-sensors = 24) — 2 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27) — 11 birth frame(s) in /tmp/dw-fl1rb-shots-xcmjA7
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

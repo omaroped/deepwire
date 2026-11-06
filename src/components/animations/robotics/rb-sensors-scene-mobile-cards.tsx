@@ -90,16 +90,29 @@ function MCardTitle({
    own revs (revs · 360° = ω·t) and the register is the module's count */
 export function MWheelCard({ lang, revs, ticks, title, unit }: { lang: "ar" | "en"; revs: number; ticks: number; title: string; unit: string }) {
   const cx = CARD_CX;
-  const cy = 310; /* was 296 — the wrapped title's second line needs the ink air */
+  /* cy 310 -> 322 + r 80 -> 76: the ticks' painted tips (round caps,
+     the sw=6 index tick worst at cy-77.1) must clear the wrapped
+     title's second line below (box bottom 235.3) AND the rim/ticks
+     must clear the tick count's box above (top 404.1) — 322/76 is the
+     only seat that satisfies both (the born-RED «wheel»/tick rows) */
+  const cy = 322;
   return (
     <MCard>
-      <MCardTitle title={title} y={180} yWrap={[162, 202]} />
+      {/* the wrap pitch 40 -> 52 (yWrap [162,214]): the two 38 u lines'
+          em boxes overlapped 11 u at pitch 40 (the born-RED
+          «the encoder»/«wheel» rows) — 52 u seats line 2 clear; the
+          wheel rim moves 310 -> 318 so the rim + spokes keep >= 2.7 u
+          off line 2's box */}
+      <MCardTitle title={title} y={180} yWrap={[162, 214]} />
       {/* the wheel drawing itself is kit-owned per LAW §8 (was inline ticks) */}
-      <ZoomWheel cx={cx} cy={cy} r={80} angleDeg={revs * 360} />
+      <ZoomWheel cx={cx} cy={cy} r={76} angleDeg={revs * 360} />
       <Lbl x={cx} y={438} size={44} weight={800} fill={ACC}>
         {numIn(lang, String(Math.max(0, Math.floor(ticks))))}
       </Lbl>
-      <Lbl x={cx} y={478} size={38} fill="var(--ink-2)">
+      {/* the unit drops 478 -> 492: at pitch 40 the count's 56.8 u box
+          and the unit's 51 u box overlapped 12.9 u (the born-RED
+          «0»/«ticks» + «٠»/«نقرة» rows); 492 seats them disjoint */}
+      <Lbl x={cx} y={492} size={38} fill="var(--ink-2)">
         {unit}
       </Lbl>
     </MCard>
@@ -127,8 +140,12 @@ export function MTriadCard({ lang, th, title }: { lang: "ar" | "en"; th: number;
   return (
     <MCard>
       <MCardTitle title={title} y={166} fill={VIOLET} />
-      {zoom(248, 0, true)}
-      {zoom(368, th, false)}
+      {/* both triads drop 12 u (248/368 -> 260/380, the 120 u pitch
+          kept): the faint triad's up-arm tip reached y=184, 3.3 u into
+          the title's box (the born-RED s3 «IMU» rows) — at 260 the
+          tip is 196, ~5 u clear; the readout at 466 keeps its air */}
+      {zoom(260, 0, true)}
+      {zoom(380, th, false)}
       <Lbl x={CARD_CX} y={466} size={40} weight={800} fill={VIOLET}>
         {fmtAngle(th, lang)}
       </Lbl>

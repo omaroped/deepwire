@@ -25,7 +25,7 @@
  * Slices via PF_VW= PF_LOC= PF_STEPS= (driver knobs only — the unset
  * default runs the full 8-row matrix; the detector math never changes).
  * Census JSON via PF_OUT=<path>. Evidence dir:
- * docs/evidence/D/FL65/w8b/py-dicts/.
+ * docs/evidence/D/FL52/w7c/py-dicts/.
  *
  * Census-oracle (the w0b before-data this law must reproduce at birth):
  *   390 s1/s3 ar+en 353/352.8 | 360 s1/s3 ar+en 357/356.5 (the uniform class)
@@ -39,6 +39,14 @@
  * BORN RED, UNWIRED (this commit): package.json untouched; the law
  * wires at the END of test:ci only after it is green.
  *
+ * FL52-rows-w7c (Director IM 02:59): the law EXTENDS to ALL steps
+ * s1..s5 — the w3e D18-ONESCREEN allsteps census (4eccd8e) banked the
+ * remaining en@360 debtTallComp rows (the tall 390x680 canvas class,
+ * svg 310x540.5 scrolling inside the bounded 184 u frame) on the steps
+ * the compact fits do not route yet. The extension was BORN RED on the
+ * pre-fix tip (the uncensus'd steps red, the census oracle reproduced);
+ * the compact 390x230 redraws retire them. Evidence:
+ * docs/evidence/D/FL52/w7c/py-dicts/.
  * Run: AUDIT_BASE_URL=http://127.0.0.1:PORT bun tests/ci/py-dicts-phone-fit.test.mjs
  */
 import { launchChromium } from "./standalone-server.mjs";
@@ -63,7 +71,7 @@ const VIEWPORTS = [
   { width: 360, height: 740 },
 ];
 const LOCALES = ["ar", "en"];
-const STEPS = [1, 3];
+const STEPS = [1, 2, 3, 4, 5];
 
 const vws = VIEWPORTS.filter((v) => !process.env.PF_VW || process.env.PF_VW.split(",").map(Number).includes(v.width));
 const locs = LOCALES.filter((l) => !process.env.PF_LOC || process.env.PF_LOC.split(",").includes(l));
@@ -155,20 +163,20 @@ if (process.env.PF_OUT) {
   fs.writeFileSync(process.env.PF_OUT, JSON.stringify({ counted: rows, redRows: redRows.length, rows: census.rows }, null, 1) + "\n");
   console.log(`census → ${process.env.PF_OUT}`);
 }
-const outDir = path.join(repo, "docs/evidence/D/FL65/w8b/py-dicts");
+const outDir = path.join(repo, "docs/evidence/D/FL52/w7c/py-dicts");
 fs.mkdirSync(outDir, { recursive: true });
-const tag = process.env.PF_TAG || "both";
+const tag = process.env.PF_TAG || "fl52";
 const verdict = failures ? "red" : "green";
 fs.writeFileSync(path.join(outDir, `law-${verdict}-phone-fit-${tag}.txt`), [
   `# py-dicts-phone-fit ${verdict} — ${new Date().toISOString()}`,
-  `contract: the py-dicts stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × s1+s3 (the FL65 d18-fit tall-svg class, w0b census 7e7136a9)`,
+  `contract: the py-dicts stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × s1..s5 (the FL65 d18-fit tall-svg class, w0b census 7e7136a9)`,
   `slices: PF_VW=${process.env.PF_VW || "*"} PF_LOC=${process.env.PF_LOC || "*"} PF_STEPS=${process.env.PF_STEPS || "*"}`,
   `ROW COUNT: ${rows} rows, ${redRows.length} red`,
   `failures: ${failures}`,
   ...redRows,
   "",
 ].join("\n"));
-console.log(`\npy-dicts-phone-fit: ${failures === 0 ? "PASS" : `FAIL (${failures} rows red)`} — ${rows} rows — docs/evidence/D/FL65/w8b/py-dicts/law-${verdict}-phone-fit-${tag}.txt`);
+console.log(`\npy-dicts-phone-fit: ${failures === 0 ? "PASS" : `FAIL (${failures} rows red)`} — ${rows} rows — docs/evidence/D/FL52/w7c/py-dicts/law-${verdict}-phone-fit-${tag}.txt`);
 await server.stop();
 await browser.close();
 process.exitCode = failures ? 1 : 0;

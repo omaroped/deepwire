@@ -62,7 +62,7 @@ for (const cell of CELLS) {
     await page.goto(`${BASE}/${cell.loc}/python/${CONCEPT}?step=${cell.step}`, { waitUntil: "load", timeout: 45000 });
     await page.waitForSelector('[role="dialog"]', { timeout: 20000 });
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(2400);
+    await page.waitForTimeout(Number(process.env.FL52_SETTLE || 2400));
     const geom = await page.evaluate(GEOM);
     const shot = join(OUT, `${cell.tag}.png`);
     await page.screenshot({ path: shot });

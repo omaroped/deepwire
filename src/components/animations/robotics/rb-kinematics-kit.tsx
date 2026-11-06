@@ -139,9 +139,15 @@ export function Triad({ x, y, len = 20, gap = 4, labels = false }: { x: number; 
         /* D18 (14:05 evidence rerun): 9 u rendered 7.2–7.8 px on the phone
            card (textsize findings); 16 u renders 13.5 px at 390 and
            12.2 px at 360. */
+        /* LABELX (w6d, the 52a2a6e6 tip re-probe): the x letter's box sat
+           ON the pedestal's top-right corner (x+len+10 = the corner x)
+           and the y letter's box bottom touched the y arm's own top
+           (y−len−9 vs the arm top y−len). +20 / −16 clear both, and the
+           first rotation arc + link-1 capsule stay clear (the s4 class,
+           both canvases share this Triad). */
         <g className="svg-lbl" fontSize={16} fill="var(--ink-3)" textAnchor="middle">
-          <text x={x + len + 10} y={y} dominantBaseline="central">x</text>
-          <text x={x} y={y - len - 9} dominantBaseline="central">y</text>
+          <text x={x + len + 20} y={y} dominantBaseline="central">x</text>
+          <text x={x} y={y - len - 16} dominantBaseline="central">y</text>
         </g>
       ) : null}
     </g>

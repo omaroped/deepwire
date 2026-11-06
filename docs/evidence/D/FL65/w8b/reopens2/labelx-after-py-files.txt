@@ -1,0 +1,5 @@
+LABELX pyfit runner — 4 failure row(s)
+RED py-files s1 ar@390 [label-crosses-label] «ثلاثة أبواب للملف: r للقراء…» (115,189) ∩ «للكتابة و a للإلحاق» (148,205) by 94×2 px
+RED py-files s3 ar@390 [label-crosses-label] «ثلاث درجات للقراءة: ⁦read()…» (109,189) ∩ «⁦readline()⁩ سطر، ⁦readline…» (113,205) by 165×2 px
+RED py-files s1 en@390 [label-crosses-label] «three doors to a file: r to…» (88,189) ∩ «write, a to append» (139,205) by 113×2 px
+RED py-files s3 en@390 [label-crosses-label] «three grades of reading: re…» (89,189) ∩ «readline() one line, readli…» (83,205) by 212×2 px

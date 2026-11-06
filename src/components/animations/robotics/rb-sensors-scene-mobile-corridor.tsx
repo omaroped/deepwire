@@ -89,7 +89,14 @@ export function Beacon({ label }: { label: string }) {
   return (
     <g>
       <circle cx={s.x} cy={s.y} r={22} fill={AMBER} opacity={0.28} stroke={AMBER} strokeWidth={2.5} />
-      <Lbl x={s.x} y={s.y + 0.5} size={38} weight={800} fill="var(--ink)">
+      {/* the numeral rides ABOVE the corridor's top wall (box
+          120..171.1 vs wall y=179.5): on s0 the lidar fan sweeps the
+          whole interior at the landmark's x (the born-RED s1 «1» row)
+          and no interior seat clears 11 rays — above the wall the fan
+          cannot reach; the stem ties the numeral to its disc (the
+          w0b rb-ros stem precedent), the disc stays ON the landmark */}
+      <line x1={s.x} y1={s.y - 64} x2={s.x} y2={s.y - 23.5} stroke={AMBER} strokeWidth={1.5} opacity={0.8} />
+      <Lbl x={s.x} y={s.y - 88} size={38} weight={800} fill="var(--ink)">
         {label}
       </Lbl>
     </g>

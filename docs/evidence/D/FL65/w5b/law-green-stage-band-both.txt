@@ -1,4 +1,4 @@
-# fl65-stage-band green — 2026-11-05T19:15:10.379Z
+# fl65-stage-band green — 2026-11-06T09:17:46.530Z
 contract: the stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × s1+s3 @360 (the FL65 shared band class, w0b census 7e7136a9)
 slices: FL_VW=* FL_LOC=* FL_STEPS=* FL_IDS=*
 ROW COUNT: 56 rows, 0 red

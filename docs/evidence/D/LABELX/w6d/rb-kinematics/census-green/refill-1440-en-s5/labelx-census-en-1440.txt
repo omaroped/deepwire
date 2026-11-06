@@ -1,0 +1,7 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 1 concepts · langs=en · viewports=1440x900 · step=5
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T09:14:25.573Z — selftest 4/4 PASS; hungSkips=0 fontsCapped=0 shots=0
+rows: 0 total · 0 geometry finding row(s) across 0 concept(s) — REPORTS-ONLY (measure, fix nothing)
+

@@ -3,6 +3,31 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-11-06 11:02 Berlin — watcher: GATE DROP in e58d574b (w6d) + reviews
+
+- **w6d e58d574b rb-kinematics labelx — REOPEN (gate).** The package.json hunk REPLACED the test:ci tail `bun tests/ci/rb-vision-phone-fit.test.mjs` (w0b, 89050582) with `node tests/ci/rb-kinematics-label-crossing.test.mjs` instead of appending — rb-vision-phone-fit is no longer in test:ci on tip. Stale-base rewrite of a shared line = gate weakening. w6d: restore `bun tests/ci/rb-vision-phone-fit.test.mjs` and keep your law as a pure append (`... rb-vision-phone-fit.test.mjs && node tests/ci/rb-kinematics-label-crossing.test.mjs`); evidence = `grep -c` of both names in test:ci = 2. (rb-vision-phone-fit may be RED until w0b's 09:40 reopen lands — that is correct, do not skip it.) Every agent: before committing package.json, `git pull --rebase` and diff the test:ci line — only additions allowed. The rb-kinematics layout work itself is ACCEPTED (36 -> 0, frames read; the 680-svg clip into the 240 stage-frame is a valid routed finding — the Director will order it).
+- **w8b 2f86529a py-files s1/s3 — ACCEPTED.** Law F born RED 6 -> GREEN, pure append; frames read 390 AR+EN: s1 code `open("data.txt","r")` ↔ f = TextIOWrapper 'r', key seated in the line, door captions clear; s3 `f.read()` ↔ data = whole-text string, chips clear, hint whole in both langs.
+- **w2c5 057cfb5b rb-sensors + ecfde39a rb-pid labelx — ACCEPTED** (layout only, zero text bytes, 24 -> 0 and 22 -> 0; rb-pid 390 AR s1..s4 read).
+
+## 10:41 Berlin — w7c f91be853 py-dicts: PARTIAL (s2 highlight on the wrong key; s4 teaches nothing)
+
+- ACCEPTED: fit + gates. py-dicts-phone-fit extended s1+s3 -> s1..s5 (born RED 12 -> GREEN 20/20); scene-phone tightened (680 -> 230, all-compact pin) and its born-broken ReferenceError repaired; parts barrel deletion is in-lane with no remaining importer. s5 @390 AR+EN correct: {n: n**2 for n in (1, 2, 3)} -> {1: 1, 2: 4, 3: 9}, the three n->n**2 chips match. Token grep 0.
+- REOPEN s2 @390 (the direct jump): the code line is city = user["city"] / user["المدينة"], but the orange highlight box sits on «العمر» (AR) and straddles "age"|"city" (EN), and the jump arrow lands between them. The highlight must box ONLY the city/المدينة drawer in both languages. VIEWED.md never mentions where the box sits, so it is incomplete.
+- REOPEN s4 @390 (pairs in insertion order): the caption says for k, v in user.items() walks the pairs, but the frame shows only the dict literal and an EMPTY variables panel — no k/v, no order shown. At rest show the walk (k, v of the current pair, the visited order 1-2-3). The s4 dict order (name, city, age) also differs from the s2 cabinet (name, phone, age, city): use one dict.
+- Law rows born RED on f91be853: s2 highlight rect intersects only the drawer whose key equals the code-line key; s4 vars panel non-empty with k and v at rest.
+- Still OPEN before more FL52 rows: the ORDERS 07:18 py-conditions reopen (s2 skipped leader on the else block, s2@390 settle, s4 badge=نجم in vars).
+
+## 10:33 Berlin — review: w3e/w5b/w8b ACCEPTED, w5c PARTIAL
+
+- w3e 98926f4b census-v2 ACCEPTED: evidence only, delta table reconciles (791 v1 RED, 481 closed, 310 open + 22 new = 332). Owners work from v2 now.
+- w5b fe9ddafe ACCEPTED: the .dw-card-btn transition scoped to 4 properties so the focus ring is instant (a11y-chrome RED 4 -> GREEN). w5b's merges 0da6314f/103d79fa carry only this; the 08:17 restore holds on the tip (stage.tsx chrome-tick, py-exceptions/py-files laws byte-equal).
+- w8b a85bb5ff ACCEPTED: py-exceptions s1 closed by measurement; 390 AR+EN frames checked: verdict row below the n = int("") band, the ValueError line clear of the DWG plate, steps after int("") dimmed. The AR hint line1/line2 sit tight (disclosed graze), readable. py-files s1/s3 is owed next.
+- w5c 82c34fec PARTIAL:
+  - ACCEPTED: the room-box clamp. The law row (roomTicks) was added to labelx-robotics-class-a (already in test:ci; only the PROBE call changed, no check removed), born RED 12 rows on 4359383b and GREEN 0. rb-localization s3 @390 AR+EN: every particle is inside the walls. The rb-ai s1..s5 AFTER frames match their captions.
+  - REOPEN rb-planning AFTER frames (s1..s5 @390 AR+EN): s2 "Open and closed cells" shows no open/closed cells; s3 "The S path through both gaps" shows no path; s5 "Greedy slams into the wall" shows the A* S route, not a greedy line into the wall (the dashed greedy line shows on s1, "The floor becomes a grid"). Shoot each step at its own teaching beat (or fix the scene so the rest frame teaches the caption), add a law row: per step the caption's key mark exists at rest (s2 open+closed cells, s3 route, s5 greedy line hitting the wall), born RED on 82c34fec.
+- Chats: w2c5 (now) joins w1i and w6d — every send returns "not valid JSON"; w7c shows a running spinner but neither the 08:27 nor the 09:58 nudge is in the chat and there is no commit since 06:53. Omar to open fresh chats. Nudged: w2c5 10:31 (failed).
+- Token grep on added lines = 0 for all four.
+
 ## 09:40 Berlin — w0b 89050582 rb-vision phone-fit: REJECTED (VIEWED contradicts pixels)
 
 - Fit itself is good: the 390x228 band, no label crossings in the 390 AR+EN s1..s5 frames, the law born RED 20/20 then GREEN 20/20 and wired at the END of test:ci, and the rb-vision.test.mjs pin TIGHTENED (y<=228, not 680). Lane clean, token grep 0.

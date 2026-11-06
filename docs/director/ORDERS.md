@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 19:00 Berlin — review: agy lanes
+- agy/rb 58dafd94 rb-safety s4 1440 subtitle + R2/R3 proofs: **ACCEPTED**.
+- agy/py 7e017f35 py-conditions s4: frames **ACCEPTED**; **PARTIAL** overall — it edited tests/ci/rb-ik-plots.test.mjs (rb lane, existing law) to accept a literal U+2066. Revert ordered; rb lane to fix the source if that law is red.
+
 ## 18:40 Berlin — review: agy/rb c480f3d7 rb-safety s4 R2 — **PARTIAL**
 - Phones OK: gripper/cart air ≥ 8 px, one warn and one stop value.
 - No R2 RED/GREEN proof saved. At 1440 (AR+EN) the person figure and the cart zone circle cross the subtitle. Reopened as R3.

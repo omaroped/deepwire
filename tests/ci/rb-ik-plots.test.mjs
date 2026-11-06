@@ -106,12 +106,12 @@ ok("mobile plots: title lane above the curve top by construction",
   for (const [f, src] of all) {
     /* the law arrays are DATA: their bare lines pass when the file wraps
        them at the render site (\u2066${line}) — the isolate is applied there */
-    const wrapsAtRender = /(\\u2066|\u2066)\$\{/.test(src);
+    const wrapsAtRender = /\\u2066\$\{/.test(src);
     for (const line of src.split("\n")) {
       if (!FORMULA.test(line) || !line.includes("`")) continue;
       formulaLines++;
       ok(`rb-ik ${f}: formula line carries the LRI...PDI isolate (or rides the render wrap)`,
-        line.includes("\\u2066") || line.includes("\u2066") || wrapsAtRender);
+        line.includes("\\u2066") || wrapsAtRender);
     }
   }
   ok(`the law binds actual formula lines (${formulaLines} found)`, formulaLines >= 8);

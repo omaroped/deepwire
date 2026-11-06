@@ -32,7 +32,7 @@ import type { GuidedSceneProps } from "../registry";
 import type { RbVisionLabels } from "./rb-vision-scene-labels";
 
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
-import { RbVisionMobileScene } from "./rb-vision-scene-mobile";
+import { RbVisionMobileScene, MVStepPixels, MVStepEdges, MVStepFeatures, MVStepDetect, MVStepDecide } from "./rb-vision-scene-mobile";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import {
@@ -71,7 +71,19 @@ export function RbVisionScene({ step, stepT = 0, labels }: GuidedSceneProps<RbVi
      matchMedia flips (useNarrowViewport). */
   const narrow = useNarrowViewport(640);
   if (narrow) {
-    return <RbVisionMobileScene step={step} stepT={stepT} labels={L} />;
+    /* FL65-RBVISION: the mobile composition owns its 390×228 stage svg
+       (VisionStage — the band BOTH phone vps give) + the MPanel card
+       portaled to the narration; the old 390×680 Scene (tall-svg class,
+       svgOver 352.8/356.5) is retired here. */
+    return (
+      <RbVisionMobileScene labels={L}>
+        {step === 0 ? <MVStepPixels labels={L} /> : null}
+        {step === 1 ? <MVStepEdges labels={L} /> : null}
+        {step === 2 ? <MVStepFeatures labels={L} /> : null}
+        {step === 3 ? <MVStepDetect labels={L} /> : null}
+        {step === 4 ? <MVStepDecide labels={L} /> : null}
+      </RbVisionMobileScene>
+    );
   }
   return (
     <Scene title={L.title} dwg="DWG RBT-12 · VISION" accentVar={ACC}>

@@ -1,5 +1,5 @@
-# d18-fit green — 2026-11-03T14:00:31.305Z
-concepts: 1 (FIT_ONLY=rb-ai)
+# d18-fit green — 2026-11-06T08:23:43.761Z
+concepts: 1 (FIT_ONLY=rb-vision)
 locales: ar+en
 failures: 0
 

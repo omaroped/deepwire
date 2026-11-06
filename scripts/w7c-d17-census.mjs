@@ -64,6 +64,17 @@ const ALLOW = new Set([
   ...stringsBetween("for (const t of [", "]) ALLOW.add(t);"),
 ]);
 
+/* the law's CURRENT AR worked-digit class, extracted from the law source —
+   the census tracks the law (banking probe): the pre-amendment law used
+   ASCII \d; the w7c D17-rbpy amendment widened it to [\d\u0660-\u0669].
+   The PRE-fix bank (census/) was produced against the then-ASCII law and
+   stays byte-frozen; AFTER runs evaluate rows the way the law does NOW. */
+const arDigitMatch = lawSrc.match(
+  /\.filter\(\(i\) => !\/(.+?)\/.test\(workedSpan\(bare\(ar\[i\]\.narration\), "ar"\)\)\)/,
+);
+if (!arDigitMatch) throw new Error("cannot extract the law's AR digit class");
+const AR_DIGIT_RE = new RegExp(arDigitMatch[1]);
+
 /* ---------- the 45 concepts ---------- */
 const COURSES = ["robotics", "python", "networking"];
 const concepts = [];
@@ -114,7 +125,7 @@ for (const { mod, cid } of concepts) {
       const w = workedSpan(n, lang);
       const ascii = [...w].filter((c) => /\d/.test(c)).length;
       const arIndic = [...w].filter((c) => /[\u0660-\u0669]/.test(c)).length;
-      const lawRed = ascii === 0; /* the law's check today is ASCII \d */
+      const lawRed = !AR_DIGIT_RE.test(w); /* the law's CURRENT check */
       const numAwareRed = ascii + arIndic === 0;
       note({
         concept: cid, module: mod, step: i + 1, lang,
@@ -167,7 +178,7 @@ const json = {
 };
 fs.writeFileSync(path.join(OUT, "w7c-d17-census.json"), JSON.stringify(json, null, 2));
 const redTxt = [
-  `# D17 census — RED rows (banked before any fix)`,
+  `# D17 census — RED rows (banking probe; the law is the arbiter)`,
   `tip ${tip} · ${stamp} · ALLOW.size=${ALLOW.size} · ${concepts.length} concepts · ${rows.length} rows · ${redCount} RED`,
   ...red.map((r) => `RED ${r.concept} s${r.step} ${r.lang} [${r.check}] ${r.detail}`),
 ].join("\n");

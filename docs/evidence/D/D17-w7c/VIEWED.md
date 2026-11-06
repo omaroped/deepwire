@@ -89,3 +89,36 @@ accepted d17-shots driver verbatim, OUT re-pointed to this lane dir). Viewports 
 - cardBox h2 titles read "" during shots (the title probe raced the mount) — harmless: the
   crops/panels carry the full card pixels, read above from the pixels.
 - The py-operators s4 frame rides the python push (next commit).
+
+## py-operators (changed step s4: the truthiness-line isolate row)
+
+- py-operators-s4-ar-390-panel-after.png — AR phone, card «المنطق والصدقية»: الفكرة span
+  (and تصدق إذا صدق الطرفان…) + تحتها السطر ⁦False ← 0 · "" · [] · True ← "hi" · 1⁩ — THE
+  EXACT isolate the law now ALLOWs, rendered in the card; خطأ شائع (القائمة الفارغة ⁦[]⁩ أو
+  النص الفارغ ⁦""⁩) + في الواقع (⁦if items:⁩); 4/5 stepper, RTL intact.
+- py-operators-s4-ar-1440-panel-after.png — AR desktop, the gates stage: and/or/not gates
+  with the truth dots, verdicts False ⊗ / True ✓ / False ⊗, المتغيرات panel (p True / q
+  False / a False / o True / n False), وthe stage's own truthiness line in its LTR stage
+  form 0 · "" · [] → False · "hi" · 1 → True — the narration's ⁦←⁩ span is the RTL reading
+  of this line; BOTH forms are frozen census tokens (the → form was already in the law's
+  ALLOW; the ← form joins in this slice).
+- py-operators-s4-en-390-panel-after.png — EN phone, "Logic and truthiness": "The idea: and
+  is true when both sides are true, or is true when either side is, and not flips the
+  value. On stage truth dots flow through the gates: True and False comes out False…".
+- py-operators-s4-en-1440-panel-after.png — EN desktop: "truthiness: a non-zero, non-empty
+  value counts as True" + the line 0 · "" · [] → False · "hi" · 1 → True under the gates;
+  variables panel mirrors المتغيرات.
+
+## Disclosures (python take)
+
+- The FIRST py-operators take (4 frames) is DISCARDED — it was served by a dying socket:
+  the pkill of the previous standalone left the port half-held, the fresh server failed
+  EADDRINUSE (/tmp d17-server2.log), and the shots caught the error boundary («حدث خطأ غير
+  متوقع») ×2 + a pre-hydration overview shell ×1 + error ×1. Root cause environmental
+  (port lifecycle), NOT the page: the port was freed (ss verified), the fresh server
+  started clean on build MXRXIQt8PfPOcjI9N5J2w of the CURRENT rebased tip, and the
+  re-shot take (4 frames above) replaced it — takes-replace precedent, disclosed. The
+  discarded frames were never committed.
+- Freshness: python take on BUILD_ID MXRXIQt8PfPOcjI9N5J2w (the rebased tip incl. w8b
+  py-lists + w3e census); robotics take on T2S8wpWZeRKa7sRS2rx-3 (its tip) — both builds
+  clean `bun run build` exit 0, py-operators narrations byte-identical across both tips.

@@ -36,4 +36,4 @@
    literally into VIEWED.md + MD5SUMS.
 4. **Pushes**: per course — pre-work bank, robotics, python.
 
-Status: in-progress. dev only, never main, no force, identity Omar.
+Status: done — robotics (rb-ik s1/s4, rb-planning s2/s3/s5) + python (py-operators s4) GREEN and framed (VIEWED.md, MD5SUMS-frames-robotics.txt / -python.txt); the after-census (census-after/) leaves exactly the 7 networking rows RED for w2c5. Zero copy/scene/geometry edits across the whole slice. dev only, never main, no force, identity Omar.

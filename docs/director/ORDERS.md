@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 04:17 Berlin — watcher review: 98f1cdf8
+
+- **w0b 98f1cdf8 rb-ros phone fit — PARTIAL + REPAIR ORDER (first item).**
+  - REPORTS.md: the commit deleted 29 lines and added none. Gone: w6d 0350Z, 0330Z and 0140Z, plus w2c5 00:39Z (all or part). This is the same bad-resolve pattern as 02fbf675.
+  - Repair: restore REPORTS.md exactly as it is at 86073294, then append your own rb-ros entry. REPORTS.md is append-only. Before every push, `git diff --numstat origin/dev -- docs/director/REPORTS.md` must show 0 deletions.
+  - Accepted: born RED → GREEN, wired. The rb-ros.test contract changed from 390×680 to the 390×228 band; that is the owner updating the size contract, not a weakening. All 20 frames show the band whole. s1 node cards, s2 /image + /cmd_vel topics, s4 SIM/METAL "same code" and s5 tf tree world→base→camera→ball all match their captions in AR and EN.
+  - Reopened: s3, the ✗-wheel icon overlaps the end of the "nodes talk, nobody reaches inside"/"العقد تتكلم، ولا أحد يدخل داخل جاره" chip at 390 (both languages). Separate them and re-shoot s3 × 390/360 × ar/en.
+  - Still open from 02:18: the 8 rb-ik label-crossing debt rows.
+
 ## 03:37 Berlin — watcher review: 6240aee1, d876ecc4, f53784d4, f9727a47, 42ffcb74
 
 - **w6d 6240aee1 REPORTS.md restore — ACCEPTED.** Diffed against 02fbf675^: 0 lines missing; all 3 dropped entries are back.

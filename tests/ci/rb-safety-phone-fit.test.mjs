@@ -70,6 +70,17 @@ const MEASURE = (step) => {
     }
     out.minBadgeDist = minBadgeDist;
     out.badgeCount = badgePositions.length;
+
+    // Gripper to mobile robot cart air gap (Director REOPEN 18:00 R2)
+    const cart = svg.querySelector('[data-kind="cart-robot"]') || svg.querySelector('rect[fill="var(--mod-robotics)"][stroke="var(--ink)"]')?.parentElement;
+    const gripper = svg.querySelector('[data-kind="gripper"]');
+    if (cart && gripper) {
+      const cr = cart.getBoundingClientRect();
+      const gr = gripper.getBoundingClientRect();
+      const overlap = !(gr.right <= cr.left || gr.left >= cr.right || gr.bottom <= cr.top || gr.top >= cr.bottom);
+      const gapX = cr.left - gr.right;
+      out.gripperCartGap = overlap ? -Math.max(gr.right - cr.left, cr.right - gr.left) : gapX;
+    }
   }
 
   return out;
@@ -132,6 +143,10 @@ for (const vp of vws) {
           if (step === 4 && m.badgeCount >= 2 && m.minBadgeDist < 29) {
             ok = false;
             why.push(`arm badges touch/overlap: min dist ${m.minBadgeDist.toFixed(1)} < 29 px (air < 1 px)`);
+          }
+          if (step === 4 && m.gripperCartGap !== undefined && m.gripperCartGap < 8) {
+            ok = false;
+            why.push(`gripper touches/overlaps cart: air ${m.gripperCartGap.toFixed(1)} < 8 px`);
           }
         }
         if (!ok) {

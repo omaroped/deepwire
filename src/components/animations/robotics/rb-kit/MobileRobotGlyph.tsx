@@ -111,7 +111,7 @@ export function MobileRobotGlyph({
         })()}
 
       {/* the robot itself (local frame: +x = forward) */}
-      <g transform={`translate(${p.x} ${p.y}) rotate(${deg})`}>
+      <g data-kind="cart-robot" transform={`translate(${p.x} ${p.y}) rotate(${deg})`}>
         <rect x={-L / 2} y={-W / 2} width={L} height={W} rx={q2(0.06 * px)} fill={BODY} stroke={INK} strokeWidth={1.6} opacity={0.95} />
         {/* drive wheels: dark bars on both sides */}
         {[-1, 1].map((s) => (

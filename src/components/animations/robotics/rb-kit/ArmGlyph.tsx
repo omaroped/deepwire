@@ -314,7 +314,7 @@ export function ArmGlyph({
       })()}
 
       {/* ---- two-finger parallel gripper at the tool ---- */}
-      <g transform={`translate(${tip.x} ${tip.y}) rotate(${q2(-toolTh * (180 / Math.PI))})`}>
+      <g data-kind="gripper" transform={`translate(${tip.x} ${tip.y}) rotate(${q2(-toolTh * (180 / Math.PI))})`}>
         <rect x={-3} y={-7} width={7} height={14} rx={2} fill={INK} opacity={0.85} />
         {[-1, 1].map((s) => (
           <g key={`f${s}`}>

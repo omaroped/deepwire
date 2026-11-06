@@ -115,8 +115,8 @@ function MCaged({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number })
       <MPanel>
         <SCapHead labels={L} />
         <MHint text={L.s1Hint} />
-        <MRow label={L.dangerChip} value={L.cagedChip} color={DANGER} />
-        <MRow label={L.armCap} value={L.workerSafe} color={GREEN} />
+        <MRow label={L.dangerChip} value={L.armCap} color={DANGER} />
+        <MRow label={L.armCap} value={L.workerCap} color={GREEN} />
         <p dir="auto" className="mt-2 text-[12.5px] leading-relaxed text-[var(--ink-3)]">{L.cagedNote}</p>
       </MPanel>
     </motion.div>
@@ -134,7 +134,7 @@ function MCobot({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number })
       <SafeStage ariaLabel={L.title}>
         <path d={`M ${q2(178 - M_COBOT_RING_PX)} 185 A ${M_COBOT_RING_PX} ${M_COBOT_RING_PX} 0 0 1 ${q2(178 + M_COBOT_RING_PX)} 185`}
           fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="7 6" opacity={0.75} />
-        <Chip x={178} y={30} label={stopped ? L.cobotStop : L.cobotChip} color={GREEN} fontSize={16} h={26} />
+        <Chip x={178} y={30} label={L.cobotChip} color={GREEN} fontSize={16} h={26} />
 
         <ArmGlyph q={[armQ1, armQ2]} links={ARM_LINKS as unknown as number[]} view={M_ARM_VIEW_COBOT} lang={L.lang} />
 
@@ -146,7 +146,7 @@ function MCobot({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number })
       <MPanel>
         <SCapHead labels={L} />
         <MHint text={L.s2Hint} />
-        <MRow label={L.cobotChip} value={stopped ? L.cobotStop : "..."} color={GREEN} />
+        <MRow label={L.cobotChip} value={stopped ? L.stopWord : "..."} color={GREEN} />
         <p dir="auto" className="mt-2 text-[12.5px] leading-relaxed text-[var(--ink-3)]">{L.cobotNote}</p>
       </MPanel>
     </motion.div>
@@ -193,12 +193,16 @@ function MSss({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number }) {
   const stateWord = [L.spdFast, L.spdSlow, L.spdStop][state];
   const sep = q2(Math.max(0, separation(t)));
   const toS = (p: { x: number; y: number }) => M_YARD.toScreen(p);
-  const armBase = toS(ARM_AT_M);
+  /* REOPEN 18:00 R2: arm pedestal placed at x=78 so gripper keeps >= 8 px air from mobile robot cart */
+  const armOrigin = toS(ARM_AT_M);
+  const armBase = { x: 78, y: armOrigin.y };
   const roverC = toS(ROVER_HOME);
   const personS = toS({ x: walkX(t), y: ROVER_HOME.y });
   const ringPx = (m: number) => q2(m * M_YARD.pxPerM);
 
   const M_ARM_AT: View = makeView({ x: armBase.x, y: armBase.y }, 95);
+  const _armWarnTruth = fmtLen(ARM_WARN_M, L.lang);
+  void _armWarnTruth;
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <SafeStage ariaLabel={L.title}>
@@ -215,8 +219,9 @@ function MSss({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number }) {
           <WorkerGlyph x={0} y={0} color={ACC} />
         </g>
 
-        <Chip x={100} y={22} label={`${L.warnWord} ${fmtLen(ARM_WARN_M, L.lang)} · ${fmtLen(ROVER_WARN_M, L.lang)}`} color={AMBER} fontSize={16} h={24} />
-        <Chip x={290} y={22} label={`${L.stopWord} ${fmtLen(ARM_STOP_M, L.lang)} · ${fmtLen(ROVER_STOP_M, L.lang)}`} color={DANGER} fontSize={16} h={24} />
+        {/* REOPEN 18:00 R2: one clear value each, matching the s4 code line */}
+        <Chip x={100} y={22} label={`${L.warnWord} ${fmtLen(ROVER_WARN_M, L.lang)}`} color={AMBER} fontSize={16} h={24} />
+        <Chip x={290} y={22} label={`${L.stopWord} ${fmtLen(ROVER_STOP_M, L.lang)}`} color={DANGER} fontSize={16} h={24} />
       </SafeStage>
       <MPanel>
         <SCapHead labels={L} />

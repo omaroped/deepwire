@@ -52,12 +52,10 @@ const wrapLines = (s: string, wrap = 40): string[] => {
   return out;
 };
 
-/* the hint lane: 3 lines max at y 18/35/52 — the title-card-air law
-   measures its floor against the first code card (y64) and the
-   stage top; the 2-line locale rides [18, 35] */
+/* the hint lane: 3 lines max — fits comfortably above y 44 */
 function Hint({ text, wrap = 40 }: { text: string; wrap?: number }) {
   const lines = wrapLines(text, wrap).slice(0, 3);
-  const ys = lines.length === 3 ? [19, 36, 52] : lines.length === 2 ? [19, 36] : [27];
+  const ys = lines.length === 3 ? [12, 23, 34] : lines.length === 2 ? [16, 29] : [22];
   return <>{lines.map((ln, i) => <Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>)}</>;
 }
 
@@ -209,22 +207,24 @@ const GCODE: Array<Array<[string, string]>> = [
 function StepGiantsC({ labels: L }: { labels: PyLibrariesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s4Hint} wrap={36} />
-      {/* the aliased import RUNS (bar on it) + the three bindings */}
-      <PyCodePanel x={16} y={66} w={178} lineNumbers={false} size={16} active={0} lines={[
-        [["import ", AMBER], ["numpy ", ACC], ["as ", AMBER], ["np", CYAN]],
-      ]} />
-      <PyVarsTable x={16} y={100} w={160} rowH={14} size={16} titleSize={16} title={L.varsTitle} rows={[
+      <Hint text={L.s4Hint} wrap={42} />
+      {/* variables table LEFT: all 3 modules bound with pitch 22, inside table box */}
+      <PyVarsTable x={16} y={46} w={174} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
         { name: "requests", value: "module" }, { name: "np", value: "module", fresh: true }, { name: "pd", value: "module" },
       ]} />
-      {/* the three one-liner cards — every giant's code line ON screen */}
-      {[76, 110, 144].map((y, k) => (
+      {/* cumulative imports RIGHT: active on numpy, showing pandas to match pd in vars */}
+      <PyCodePanel x={198} y={46} w={176} lineNumbers={false} size={16} rowH={20} active={0} lines={[
+        [["import ", AMBER], ["numpy", GREEN], [" as ", AMBER], ["np", CYAN]],
+        [["import ", AMBER], ["pandas", VIOLET], [" as ", AMBER], ["pd", CYAN]],
+      ]} />
+      {/* the three one-liner cards below the code panel on the right */}
+      {[96, 126, 156].map((y, k) => (
         <motion.g key={k} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: k * 0.25, duration: 0.45, ease: CURVE.standard }}>
-          <rect x={198} y={y} width={176} height={30} rx={11} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+          <rect x={198} y={y} width={176} height={26} rx={9} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
           <g data-dw-code="true">
-            <Lbl x={282} y={y + 19} size={16} fill="var(--stage-ink)">{GCODE[k].map((p, i) => (<tspan key={i} fill={p[1]}>{p[0]}</tspan>))}</Lbl>
+            <Lbl x={276} y={y + 16} size={16} fill="var(--stage-ink)">{GCODE[k].map((p, i) => (<tspan key={i} fill={p[1]}>{p[0]}</tspan>))}</Lbl>
           </g>
-          <Stamp x={356} y={y + 10} delay={2.2 + k * 0.2}><Check x={356} y={y + 10} size={16} color={GREEN} /></Stamp>
+          <Stamp x={360} y={y + 8} delay={2.2 + k * 0.2}><Check x={360} y={y + 8} size={16} color={GREEN} /></Stamp>
         </motion.g>
       ))}
     </motion.g>
@@ -233,26 +233,26 @@ function StepGiantsC({ labels: L }: { labels: PyLibrariesLabels }) {
 
 /* ---------- s5: the community constellation (compact) ---------- */
 
-const STARS: Array<[number, number]> = [[190, 164], [224, 160], [262, 166], [296, 161], [330, 164], [358, 168]];
-const HUB: [number, number] = [96, 160];
+const STARS: Array<[number, number]> = [[190, 154], [224, 148], [262, 156], [296, 150], [330, 154], [358, 158]];
+const HUB: [number, number] = [96, 159];
 
 function StepCommunityC({ labels: L }: { labels: PyLibrariesLabels }) {
-  /* the EN note measures ~7.9 u/char live: wrap 21 keeps every line
-     inside the right column (the panel owns x180..374 at y64..96) */
-  const note = wrapLines(L.starsNote, 21).slice(0, 3);
+  /* the EN note measures ~7.9 u/char live: wrap 22 keeps every line
+     inside the right column (the panel owns x184..374 at y44..72) */
+  const note = wrapLines(L.starsNote, 22).slice(0, 3);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s5Hint} wrap={38} />
+      <Hint text={L.s5Hint} wrap={42} />
       {/* the bindings table LEFT, the running import RIGHT — the note
           and the constellation fill the right column below it */}
-      <PyVarsTable x={16} y={66} w={160} rowH={14} size={16} titleSize={16} title={L.varsTitle} rows={[
+      <PyVarsTable x={16} y={46} w={160} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
         { name: "requests", value: "module" }, { name: "np", value: "module", fresh: true },
       ]} />
-      <PyCodePanel x={180} y={66} w={194} lineNumbers={false} size={16} active={0} lines={[
+      <PyCodePanel x={184} y={44} w={190} lineNumbers={false} size={16} rowH={22} active={0} lines={[
         [["import ", AMBER], ["numpy ", ACC], ["as ", AMBER], ["np", CYAN]],
       ]} />
       {/* the starsNote teaching SURVIVES (the 05:59 order) */}
-      {note.map((ln, i) => <Lbl key={i} x={277} y={114 + i * 17} size={16} weight={700} fill={ACC}>{ln}</Lbl>)}
+      {note.map((ln, i) => <Lbl key={i} x={279} y={96 + i * 16} size={16} weight={700} fill={ACC}>{ln}</Lbl>)}
       {/* the network: every star plugs into the program card */}
       {STARS.map(([sx, sy], i) => (
         <motion.line key={i} x1={sx} y1={sy} x2={HUB[0]} y2={HUB[1]} stroke={INK3} strokeWidth={1.3}
@@ -263,11 +263,10 @@ function StepCommunityC({ labels: L }: { labels: PyLibrariesLabels }) {
           <g transform={`translate(${sx} ${sy})`}><StarGlyph color={i % 2 ? ACC : CYAN} /></g>
         </motion.g>
       ))}
-      {/* the program card glows under the table (the communityTag retires:
-          its live 167 u cannot sit inside any 140 u card at 16 u) */}
-      <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15, duration: 0.45, ease: CURVE.standard }} style={{ transformOrigin: "96px 160px" }}>
-        <rect x={26} y={138} width={140} height={44} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2} className="dw-glow-python" />
-        <Lbl x={96} y={160} size={16} weight={700} fill={ACC}>{L.progCard}</Lbl>
+      {/* the program card glows under the table with clearance */}
+      <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15, duration: 0.45, ease: CURVE.standard }} style={{ transformOrigin: "96px 159px" }}>
+        <rect x={26} y={138} width={140} height={42} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2} className="dw-glow-python" />
+        <Lbl x={96} y={159} size={16} weight={700} fill={ACC}>{L.progCard}</Lbl>
       </motion.g>
     </motion.g>
   );

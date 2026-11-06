@@ -1,9 +1,9 @@
-# py-libraries line+vars phone law red — 2026-11-06T07:10:45.299Z
+# py-libraries line+vars phone law red — 2026-11-06T12:20:58.831Z
 contract: the running line (highlight bar row == census) AND the variables table (exact census rows) are on the phone stage — 390+360 x AR+EN x s1..s5, zero interaction (D15-line, red map 89bc6901)
 contract 05:59: no clip by the bounded frame, no content overlap (>= 1 px max-axis air), the s1 hint renders COMPLETE, L.reachCap visible — born RED on 09ccbb0d, then GREEN
 slices: PF_VW=* PF_LOC=* PF_STEPS=*
 ROW COUNT: 40 rows, 4 red
-s1 ar 390 pixels: overlap: text "requests" x rect(14,136) air 0.3px | text "module" x rect(14,136) air 0.3px
-s1 ar 360 pixels: overlap: text "requests" x rect(13,124) air 0.9px | text "module" x rect(13,124) air 0.9px
-s1 en 390 pixels: overlap: text "requests" x rect(14,136) air 0.3px | text "module" x rect(14,136) air 0.3px
-s1 en 360 pixels: overlap: text "requests" x rect(13,124) air 0.9px | text "module" x rect(13,124) air 0.9px
+s5 ar 390 pixels: overlap: text "مئات آلاف المكتبات" x rect(160,40) air -1.6px
+s5 ar 360 pixels: overlap: text "مئات آلاف المكتبات" x rect(146,37) air -1.7px
+s5 en 390 pixels: overlap: text "hundreds of thousands" x rect(160,40) air -1.6px
+s5 en 360 pixels: overlap: text "hundreds of thousands" x rect(146,37) air -1.7px

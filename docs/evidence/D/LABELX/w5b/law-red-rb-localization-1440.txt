@@ -1,0 +1,2 @@
+LABELX chrome-tick law (1440 x rb-localization) — 1 failure row(s)
+RED robotics/rb-localization s5 ar@1440 [tick-crosses-label] «في الواقع: عقدة AMCL في حزم…» (719,756) crossed by the chrome tick sw=1.5 near (720,774)

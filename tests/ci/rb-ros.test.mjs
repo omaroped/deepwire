@@ -223,7 +223,8 @@ ok("positive control: the detector fires at the obstacle centre (a law that can 
 
 const M_PATH = join(ROOT, "src/components/animations/robotics/rb-ros-scene-mobile.tsx");
 const msrc = readFileSync(M_PATH, "utf8");
-ok("the mobile composition renders the 390×680 Scene", msrc.includes("w={390}") && msrc.includes("h={680}"));
+ok("the mobile composition renders the 390×228 band (the FL65-RBFIT phone-fit contract; the old 390×680 portrait left with the rb-ik 6b578a8d band pattern — w0b, the scene owner)",
+  msrc.includes('viewBox="0 0 390 228"'));
 ok("the phone pipes are the SAME TopicPipe engine (one engine, no copy)",
   msrc.includes("TopicPipe") && msrc.includes('from "./rb-ros-kit"'));
 ok("the phone robot is the rb-kit MobileRobotGlyph (one kit)",

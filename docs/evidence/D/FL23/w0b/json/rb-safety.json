@@ -1,0 +1,27 @@
+{
+ "id": "rb-safety",
+ "course": "robotics",
+ "url": "http://localhost:3000/ar/robotics/rb-safety?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/rb-safety-f0.png",
+  "/tmp/loopcensus/shots/rb-safety-f1.png",
+  "/tmp/loopcensus/shots/rb-safety-f2.png",
+  "/tmp/loopcensus/shots/rb-safety-f3.png",
+  "/tmp/loopcensus/shots/rb-safety-f4.png",
+  "/tmp/loopcensus/shots/rb-safety-f5.png",
+  "/tmp/loopcensus/shots/rb-safety-f6.png",
+  "/tmp/loopcensus/shots/rb-safety-f7.png"
+ ],
+ "error": null,
+ "animCount": 11,
+ "durDistinct": [
+  12
+ ],
+ "durFreq": {
+  "12": 11
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2.02,
+ "cycle": 12
+}

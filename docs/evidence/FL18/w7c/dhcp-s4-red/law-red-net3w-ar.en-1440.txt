@@ -1,0 +1,11 @@
+FL18 net-3widths law-red — FINISH-LINE line 18, NETWORKING @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: course=networking langs=ar,en viewports=1440x900
+probe: VERBATIM extraction of tests/ci/fl18-desktop-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-03T21:09:27.944Z — selftest 4/4 PASS; hungSkips=0 fontsCapped=0 shots=2 (/tmp/w7c-shots-dhcp-s4-red)
+rows: 2 total · 2 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
+
+RED networking/dhcp@1440:ar:s4:label-crosses-line:DHCP@1008,416|line@1034,418,0x241
+    «DHCP» (1008,416) crossed by a line sw=1.4 near (1034,418)
+RED networking/dhcp@1440:en:s4:label-crosses-line:DHCP@1008,416|line@1034,418,0x241
+    «DHCP» (1008,416) crossed by a line sw=1.4 near (1034,418)

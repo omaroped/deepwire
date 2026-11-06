@@ -1,0 +1,9 @@
+fcf6b26cf9db5244aecdb5e22a101760  census-svgstar-360-before.json
+113f24396a1666b717c52daeb7ea9ec1  census-svgstar-360-after.json
+d0f8b790af648b2b66eb04d5658fa640  census-svgstar-360.md
+152ae9afcbe79bb1d95f2fda955fde84  frames/svgstar-before-slam-360-ar-s1.png
+5e007c22963e1ca871340f95e8ac73f4  frames/svgstar-before-slam-360-en-s1.png
+152ae9afcbe79bb1d95f2fda955fde84  frames/svgstar-after-slam-360-ar-s1.png
+7e5812fcb5f8f7e4c526e31f80b33465  frames/svgstar-after-slam-360-en-s1.png
+ccdd52f8b7d87a6d5c1a99c34ab88d00  frames/svgstar-after-docked-slam-360-ar-s1.png
+5329ea03d7abad5043bf9a4e4c59ac2c  frames/svgstar-after-docked-slam-360-en-s1.png

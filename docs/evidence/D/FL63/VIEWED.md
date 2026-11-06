@@ -10,7 +10,7 @@ L1 (stepper: next LEFT of prev, icons mirrored) and L2 (progress: step-1 segment
 
 - `red-birth/law-red-raw.txt` — full run, **54 FAILURES**, exit 1. L1/L2/L3 all green (no regression from the L4 addition).
 - `red-birth/l4-census-red.json` — the measured census (every concept × step × viewport, with the flagged strings).
-- 27 rowed concept-steps × 2 viewports = 54 rows across 18 concepts: router-switch@2/@4, subnetting@2/@3, mac-address@1/@3/@4, dns@2/@4, vpn@1/@2, firewall@4, py-dicts@1/@3, py-exceptions@4, py-files@2, py-functions@2, py-lists@3, py-modules@1, py-operators@4, py-sets@5, py-variables@5, rb-actuators@2/@3/@4, rb-ros@5, **rb-kinematics@6**.
+- 27 rowed concept-steps × 2 viewports = 54 rows across 18 of 45 concepts: router-switch@2/@4, subnetting@2/@3, mac-address@1/@3/@4, dns@2/@4, vpn@1/@2, firewall@4, py-dicts@1/@3, py-exceptions@4, py-files@2, py-functions@2, py-lists@3, py-modules@1, py-operators@4, py-sets@5, py-variables@5, rb-actuators@2/@3/@4, rb-ros@5, **rb-kinematics@6**.
 
 ## Correction to the claim (nat)
 
@@ -29,7 +29,7 @@ The after shots (all at 390 shown here; 360 pairs sit beside them, same reading)
 
 - `after/router-switch-390-ar.png` — s2: the mirrored MAC table. The card now sits left (the topology mirrored, x' = 960 − x), the header reads «العنوان ← المنفذ» with العنوان rightmost, and every row reads **MAC (right, the RTL start) → ← → port (left)**: 3C:5A:B4 ← 1 … E2:8F:44 ← 5. The narration below tells the same five rows in the same order. The before pair (`before/router-switch-390-ar.png`) shows the LTR form: header «العنوان → المنفذ» and rows «→ 1 … → 5» with the arrow pointing back at the reader's start.
 - `after/mac-address-390-ar.png` — s4: the hop chips read «الإطار: MAC الهاتف ← MAC الحاسوب», «MAC الهاتف ← MAC الموجِّه», «MAC الموجِّه ← MAC البوابة» and the table rows «MAC الحاسوب ← منفذ 5» — source right, arrow forward-left, destination left — now CONSISTENT with the scene's own narration prose, which already used the ← form.
-- `after/subnetting-390-ar.png` / `after/dns-390-ar.png` / `after/py-dicts-390-ar.png` — the pages render clean after the label-tree edits; the flipped readouts (borrowedRange «/26 ← /24», questionsValue «3 ← 2 ← 1», recordValue «93.184.216.34 ← example.com», dicts «غير موجود ← بديل») live in panel rows below the folded narration card in these frames — the law's census is the exhaustive per-step verifier (all 44 concepts × every step × both viewports), these shots are the human spot-check that nothing broke.
+- `after/subnetting-390-ar.png` / `after/dns-390-ar.png` / `after/py-dicts-390-ar.png` — the pages render clean after the label-tree edits; the flipped readouts (borrowedRange «/26 ← /24», questionsValue «3 ← 2 ← 1», recordValue «93.184.216.34 ← example.com», dicts «غير موجود ← بديل») live in panel rows below the folded narration card in these frames — the law's census is the exhaustive per-step verifier (all 44 of 45 concepts × every step × both viewports), these shots are the human spot-check that nothing broke.
 
 ## What the law now enforces (the line-63 legs)
 
@@ -40,7 +40,7 @@ The after shots (all at 390 shown here; 360 pairs sit beside them, same reading)
 
 ---
 
-## Round 2 (2026-11-01T2340Z) — the REOPENED frames (ORDERS 22:00): the readout rows IN the pixels, AR 390 + EN 390 for all 5 concepts
+## Round 2 (2026-11-01T2340Z) — the REOPENED frames (ORDERS 22:00): the readout rows IN the pixels, AR 390 + EN 390 for all five concepts
 
 Round 1's subnetting/dns/py-dicts frames left the flipped readouts below the fold — this round scrolls the measured row into the viewport before the shot (the docked `.dw-scene-cap` panel row, or the in-stage svg text; needle logged in `r2-shoot.log`, 10/10 found). The player is BORN PAUSED on a `?step=N` deep link (usePlayer `playing=false`, `stepT=0`), so every frame below also shows the born-paused progress bar — the completed-prefix fill the Director asked about (see REPORTS 2340Z). Every PNG opened; the lines describe the glyphs as drawn.
 
@@ -51,7 +51,7 @@ AR 390 (the three reopened concepts, readout row in the pixels):
 - `r2/dns-s4-390-ar.png` — BOTH readout surfaces in the pixels. In-stage record card: «سجل نوع A» above **«93.184.216.34 ← example.com» drawn with example.com rightmost, ← pointing LEFT, the IP leftmost** — read right-to-left: example.com → 93.184.216.34 (the answer arriving). The docked panel row (the round-1 miss): label right «سجل نوع A», value left, wrapped over two lines as «93.184.216.34 ←» then «example.com» — the ← points LEFT toward the IP; the single-line in-stage card directly above carries the same pair unwrapped. The answer chip 93.184.216.34 with the dashed return arrow sits under the card. Progress 4/5: the THREE rightmost segments filled (completed steps 1–3; the current step 4 empty) — the completed-prefix reading in pixels.
 - `r2/py-dicts-s3-390-ar-focus.png` — py-dicts' portrait stage is a 390×680 composition inside a hard-clipped stage column (measured: the svg renders 593 css px inside a 338 css px `overflow:hidden` column — the d18-fit disclosed scene-redraw debt, w7c's lane; no scrollable ancestor exists, so "scroll" cannot reach the readout). The frame uses the stage's OWN fullscreen affordance (one tap on «ملء الشاشة», a real user state; the focus deck letterboxes with zero clipping) and the WHOLE step is in the pixels: the dashed-red missing row «الراتب» with the ✕ pop, the «"—"» chip with ✓, and **the chip «غير موجود ← بديل» drawn with غير موجود rightmost, ← pointing LEFT, بديل leftmost — RTL read: غير موجود → بديل**; the MCard below repeats «غير موجود ← بديل» under the LTR code island `user.get("الراتب", "—")`. (The plain non-focus portrait shot was taken first and discarded — the chip is clipped out of it; disclosed here rather than hidden.)
 
-EN 390 (all 5 concepts — the 21:19 order asked AR+EN; round 1 landed AR only):
+EN 390 (all five concepts — the 21:19 order asked AR+EN; round 1 landed AR only):
 
 - `r2/router-switch-s2-390-en.png` — the MAC table in the pixels: header **"address → port" with → pointing RIGHT**, five rows **3C:5A:B4 → 1, A4:E9:1C → 2, 9F:22:0D → 3, 68:11:7B → 4, E2:8F:44 → 5 — address LEFT, port RIGHT**, the LTR source→destination read. Progress 2/5: the LEFTMOST segment filled — the EN mirror of the AR rightmost (step 1 sits at the reading start in each locale).
 - `r2/mac-address-s4-390-en.png` — switch table "phone MAC → port 2" / "laptop MAC → port 5"; the three hop chips **"frame: phone MAC → laptop MAC" (green), "phone MAC → router MAC", "router MAC → gateway MAC" (amber) — every → points RIGHT, source LEFT, destination RIGHT**. Progress 4/5: the three leftmost segments filled.

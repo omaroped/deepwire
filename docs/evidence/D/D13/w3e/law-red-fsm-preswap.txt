@@ -1,0 +1,45 @@
+✓ selftest: the retired-rover pattern catches the historical box rover
+✓ selftest: the retired-gloss tokens are the Director's named rows
+✓ selftest: the robot-bearing steps are the module's ids
+✗ A: the scene imports the rover from the rb-kit barrel — got false, want true
+✗ A: the desktop rover renders at exactly the 3 robot-bearing steps — got 0, want 3
+✗ A: every desktop render goes through the ONE derived view — got 0, want 3
+✗ A: the poses are the pure module's products (missionPose / ridePose / FREEZE) — got false, want true
+✗ A: the ONE view is the fitView over the module BOUNDS (pad 24, the corridor strip) — got false, want true
+✗ A: the corridor strip stays where the accepted composition pinned it (route line y 452) — got "[null,null]", want "[\"356\",\"138\"]"
+✓ B: mobile steps file absent on this tree (pre-FL63 birth tree; A+C+D carry the red)
+✗ C: no retired box rover in rb-fsm-scene.tsx — got false, want true
+   retired rover pattern «RoverMini» still in src/components/animations/robotics/rb-fsm-scene.tsx
+✓ C: rb-fsm-scene-mobile.tsx absent on this birth tree (n/a)
+✓ C: rb-fsm-scene-mobile-steps.tsx absent on this birth tree (n/a)
+✓ C: rb-fsm-scene-mobile-steps-data.ts absent on this birth tree (n/a)
+✓ C: no retired box rover in rb-fsm-scene-labels.ts
+✓ C: the ambient loop draws the state map, no robot at all
+✓ D: the authoring package carries rb-fsm
+✓ D: authoring (courses yaml) AR «event» carries none of Guard/Interrupt/Deadlock/Safety Laser Scanners
+✓ D: authoring (courses yaml) AR «loop» carries none of Guard/Interrupt/Deadlock/Safety Laser Scanners
+✓ D: emitted (src/content) AR «event» carries none of Guard/Interrupt/Deadlock/Safety Laser Scanners
+✓ D: emitted (src/content) AR «loop» carries none of Guard/Interrupt/Deadlock/Safety Laser Scanners
+✓ D: generated (src/generated) AR «event» carries none of Guard/Interrupt/Deadlock/Safety Laser Scanners
+✓ D: generated (src/generated) AR «loop» carries none of Guard/Interrupt/Deadlock/Safety Laser Scanners
+✗ D: authoring (courses yaml) keeps the accepted gloss «حساسات الأمان الليزرية مثل SICK» — got false, want true
+✗ D: emitted (src/content) keeps the accepted gloss «حساسات الأمان الليزرية مثل SICK» — got false, want true
+✗ D: generated (src/generated) keeps the accepted gloss «حساسات الأمان الليزرية مثل SICK» — got false, want true
+✗ D: the EN mirror keeps «SICK Safety Laser Scanners» (English prose is English) — got false, want true
+✓ D: the three mirrors agree byte-for-byte on s3+s5 (yaml → record → registry)
+192 |     JSON.stringify([a, g]), JSON.stringify([e, e]));
+193 | }
+194 | /* the census whitelist was NOT whitewashed: the retired tokens are still
+195 |    outside ar-latin-census's ALLOW — the shrink lives in the text */
+196 | {
+197 |   const censusSrc = read("tests/ci/ar-latin-census.test.mjs");
+                          ^
+ENOENT: no such file or directory, open '/tmp/wt-fsm-a/tests/ci/ar-latin-census.test.mjs'
+    path: "/tmp/wt-fsm-a/tests/ci/ar-latin-census.test.mjs",
+ syscall: "open",
+   errno: -2,
+    code: "ENOENT"
+
+      at /tmp/wt-fsm-a/tests/ci/rb-fsm-kit-swap.test.mjs:197:21
+
+Bun v1.3.14 (Linux x64 baseline)

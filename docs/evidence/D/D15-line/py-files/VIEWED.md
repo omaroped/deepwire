@@ -1,0 +1,22 @@
+# VIEWED — py-files D15-line phone frames (files-d, the rebased-tip composition, all 20 PNG opened literally)
+
+- w390 s1 ar: compact 230 body whole in-band — bar on «f = open("data.txt", "r")», المتغيرات «f = TextIOWrapper 'r'» fresh, the three door chips (r/w/a lamps + captions) under the cell, the key card resting on the a-door.
+- w390 s2 ar: bar on «f.write("السطر الأول" + "\n")», data.txt = «"السطر الأول"» fresh, buffer card below.
+- w390 s3 ar: bar on «data = f.read()», data = «"السطر الأول\n…"» fresh, the reader trio chips read()/readline()/readlines() under the cell.
+- w390 s4 ar: bar on «with open("data.txt") as f:», f.closed = True fresh, process(f) band + lane chips at the fold.
+- w390 s5 ar: bar on «b = "مرحبا".encode("utf-8")», rows «b = b'\xd9\x85\xd8\xb1…'» fresh + «len(b) = 10», the utf-8 gate fully below the table.
+- w390 s1 en: same compact truth — bar + variables f row + the door chips (read only / from scratch / append at end).
+- w390 s2 en: bar on f.write(…) + data.txt fresh; buffer at the fold.
+- w390 s3 en: bar on data = f.read() + data row fresh + the grade chips.
+- w390 s4 en: bar on with open(…) + f.closed = True fresh; process(f) + lanes.
+- w390 s5 en: bar on encode + b/len(b) rows; gate below the fold.
+- w360 s1 ar: the whole 230 body fits the 360 band — bar + f row + door chips + DWG plate all visible, nothing clipped.
+- w360 s2 ar: bar + data.txt = «"السطر الأول"» fresh in first view.
+- w360 s3 ar: bar + data = «"السطر الأول\n…"» fresh + the chips, whole body in view.
+- w360 s4 ar: bar + f.closed = True fresh; process(f) edge at the fold.
+- w360 s5 ar: bar + b/len(b) rows fully in view; gates below.
+- w360 s1 en: bar + variables f row + door chips, whole body in view.
+- w360 s2 en: bar + data.txt fresh in first view.
+- w360 s3 en: bar + data row fresh + the chips.
+- w360 s4 en: bar + f.closed = True fresh; lanes at the fold.
+- w360 s5 en: bar + b/len(b) rows fully in view.

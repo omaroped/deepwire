@@ -1,0 +1,79 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 8 concepts · langs=ar · viewports=390x844
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T07:49:35.311Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=22 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-15/shots)
+rows: 36 total · 21 geometry finding row(s) across 5 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED python/py-conditions@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-conditions@390:ar:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-conditions@390:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-conditions@390:ar:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-conditions@390:ar:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-loops@390:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-loops@390:ar:s4:label-crosses-line:a@69,448|line@60,458,270x0
+    «a» (69,448) crossed by a line sw=3.0 near (70,458)
+RED python/py-loops@390:ar:s4:label-crosses-line:b@121,448|line@60,458,270x0
+    «b» (121,448) crossed by a line sw=3.0 near (122,458)
+RED python/py-loops@390:ar:s4:label-crosses-line:c@174,448|line@60,458,270x0
+    «c» (174,448) crossed by a line sw=3.0 near (174,458)
+RED python/py-loops@390:ar:s4:label-crosses-line:d@225,448|line@60,458,270x0
+    «d» (225,448) crossed by a line sw=3.0 near (226,458)
+RED python/py-loops@390:ar:s4:label-crosses-line:e@278,448|line@60,458,270x0
+    «e» (278,448) crossed by a line sw=3.0 near (278,458)
+RED python/py-loops@390:ar:s4:label-crosses-line:d@225,448|circle@205,445,26x26
+    «d» (225,448) crossed by a circle sw=1.4 near (232,458)
+RED python/py-loops@390:ar:s5:label-crosses-line:قهوة@134,442|path@158,435,7x7
+    «قهوة» (134,442) crossed by a path sw=2.4 near (158,442)
+RED python/py-lists@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-lists@390:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-dicts@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-dicts@390:ar:s2:label-crosses-line:"الهاتف"@132,410|path@121,311,74x214
+    «"الهاتف"» (132,410) crossed by a path sw=2.0 near (140,410)
+RED python/py-dicts@390:ar:s2:label-crosses-line:"الرياض"@189,520|path@121,311,74x214
+    «"الرياض"» (189,520) crossed by a path sw=2.0 near (189,521)
+RED python/py-dicts@390:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-files@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-files@390:ar:s2:label-crosses-line:data.txt@263,548|circle@252,484,70x70
+    «data.txt» (263,548) crossed by a circle sw=1.2 near (304,549)
+RED python/py-files@390:ar:s2:label-crosses-line:data.txt@263,548|line@264,532,15x26
+    «data.txt» (263,548) crossed by a line sw=2.4 near (269,549)
+RED python/py-files@390:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-files@390:ar:s5:label-crosses-line:B1@306,505|path@328,510,7x7
+    «B1» (306,505) crossed by a path sw=2.4 near (328,510)
+RED python/py-files@390:ar:s5:label-crosses-line:D8@329,506|path@328,510,7x7
+    «D8» (329,506) crossed by a path sw=2.4 near (330,511)
+RED python/py-files@390:ar:s5:label-crosses-label:85@264,506|نص مشوه@267,494
+    «85» (264,506) ∩ «نص مشوه» (267,494) by 16×7 px
+RED python/py-files@390:ar:s5:label-crosses-label:D8@284,505|نص مشوه@267,494
+    «D8» (284,505) ∩ «نص مشوه» (267,494) by 23×8 px
+RED python/py-files@390:ar:s5:label-crosses-label:B1@306,505|نص مشوه@267,494
+    «B1» (306,505) ∩ «نص مشوه» (267,494) by 17×8 px
+RED python/py-exceptions@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@390:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@390:ar:s4:label-crosses-label:n = int(input())@149,392|الشيفرة الخطرة@156,405
+    «n = int(input())» (149,392) ∩ «الشيفرة الخطرة» (156,405) by 78×4 px
+RED python/py-libraries@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-libraries@390:ar:s5:label-crosses-line:مجتمع بايثون@157,481|line@121,421,74x105
+    «مجتمع بايثون» (157,481) crossed by a line sw=1.3 near (164,482)
+RED python/py-libraries@390:ar:s5:label-crosses-line:مجتمع بايثون@157,481|line@195,432,1x94
+    «مجتمع بايثون» (157,481) crossed by a line sw=1.3 near (195,482)
+RED python/py-libraries@390:ar:s5:label-crosses-line:مجتمع بايثون@157,481|line@195,423,76x103
+    «مجتمع بايثون» (157,481) crossed by a line sw=1.3 near (228,482)
+RED python/py-libraries@390:ar:s5:label-crosses-line:مجتمع بايثون@157,481|line@195,465,67x61
+    «مجتمع بايثون» (157,481) crossed by a line sw=1.3 near (231,493)

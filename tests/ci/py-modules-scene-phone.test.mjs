@@ -31,6 +31,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PY = "src/components/animations/python";
 const sceneSrc = readFileSync(join(ROOT, PY, "py-modules-scene.tsx"), "utf8");
 const mobSrc = readFileSync(join(ROOT, PY, "py-modules-scene-mobile.tsx"), "utf8");
+/* FL65-w8b: the census-red steps s1+s3 live in the compact bounded-fit
+   steps file (the FL27/w7c pattern) — the text-floor laws scan the union */
+const mobStepsSrc = readFileSync(join(ROOT, PY, "py-modules-scene-mobile-steps.tsx"), "utf8");
 
 /* ============================================================
    A. the SSR-safe narrow branch
@@ -45,13 +48,19 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
 
 ok("the mobile composition renders the 390×680 Scene",
   mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
+/* FL65-w8b: the census-red s1+s3 ride the compact 390×230 bounded-fit
+   redraw (the FL27/w7c pattern) — the whole body fits the band frame */
+ok("the census-red steps ride the compact 390×230 bounded-fit redraw (routed)",
+  mobStepsSrc.includes("w={390}") && mobStepsSrc.includes("h={230}")
+  && mobSrc.includes("PyModulesFileFit") && mobSrc.includes("PyModulesFromFit"));
 {
-  const sizes = [...mobSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
-  const fonts = [...mobSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  const phoneSrc = `${mobSrc}\n${mobStepsSrc}`;
+  const sizes = [...phoneSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  const fonts = [...phoneSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   ok(`every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
   ok(`every authored chip fontSize ≥ 16 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 16);
-  const xs = [...mobSrc.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
-  const ys = [...mobSrc.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
+  const xs = [...phoneSrc.matchAll(/(?:^|[^.\w])x=\{(\d+)\}/g)].map((m) => Number(m[1]));
+  const ys = [...phoneSrc.matchAll(/(?:^|[^.\w])y=\{(\d+)\}/g)].map((m) => Number(m[1]));
   ok(`all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
   ok(`all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
 }

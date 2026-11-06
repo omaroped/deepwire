@@ -1,0 +1,10 @@
+== py-functions-scene-phone BORN-RED on rebased tree 71a58b98 (punch REV 2 row 99, x/y authored-bounds) ==
+✓ the scene owns the SSR-safe narrow branch (useNarrowViewport 640)
+✓ the mobile composition renders the 390×680 Scene
+✓ every authored Lbl size ≥ 16 u (min 16)
+✓ every authored chip fontSize ≥ 16 u (min 16)
+✗ all 64 literal x coordinates inside 0..390 — got false, want true
+✗ all 67 literal y coordinates inside 0..680 — got false, want true
+✓ the mobile files import the typed labels + verbatim code constants (no inline catalog)
+✓ py-functions EN label lang carries no Arabic-Indic digits
+exit=1

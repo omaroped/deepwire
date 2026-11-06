@@ -1,0 +1,27 @@
+{
+ "id": "py-sets",
+ "course": "python",
+ "url": "http://localhost:3000/ar/python/py-sets?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/py-sets-f0.png",
+  "/tmp/loopcensus/shots/py-sets-f1.png",
+  "/tmp/loopcensus/shots/py-sets-f2.png",
+  "/tmp/loopcensus/shots/py-sets-f3.png",
+  "/tmp/loopcensus/shots/py-sets-f4.png",
+  "/tmp/loopcensus/shots/py-sets-f5.png",
+  "/tmp/loopcensus/shots/py-sets-f6.png",
+  "/tmp/loopcensus/shots/py-sets-f7.png"
+ ],
+ "error": null,
+ "animCount": 7,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 7
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2.02,
+ "cycle": 24
+}

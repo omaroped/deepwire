@@ -1,0 +1,10 @@
+# rb-slam-phone-fit red — 2026-11-05T16:36:47.451Z
+contract: the rb-slam svg top is lang-independent at 390 (|EN−AR| ≤ 1 px, s1..s5) — the title-wrap class; band-fit rows recorded but NOT pinned (360 = w5b's band class; 390 s5 = the accepted 18:22 fold strip)
+slices: RB_SLAM_VW=* RB_SLAM_LOC=* RB_SLAM_STEPS=*
+ROW COUNT: 15 rows, 5 red
+failures: 5
+rbslam-parity-s1: EN svg top 249 vs AR 230.6 (Δ 18.4 px > 1 — the title wraps in EN)
+rbslam-parity-s2: EN svg top 249 vs AR 230.6 (Δ 18.4 px > 1 — the title wraps in EN)
+rbslam-parity-s3: EN svg top 249 vs AR 230.6 (Δ 18.4 px > 1 — the title wraps in EN)
+rbslam-parity-s4: EN svg top 249 vs AR 230.6 (Δ 18.4 px > 1 — the title wraps in EN)
+rbslam-parity-s5: EN svg top 313.4 vs AR 297.4 (Δ 16 px > 1 — the title wraps in EN)

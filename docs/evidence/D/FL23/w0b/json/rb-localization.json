@@ -1,0 +1,27 @@
+{
+ "id": "rb-localization",
+ "course": "robotics",
+ "url": "http://localhost:3000/ar/robotics/rb-localization?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/rb-localization-f0.png",
+  "/tmp/loopcensus/shots/rb-localization-f1.png",
+  "/tmp/loopcensus/shots/rb-localization-f2.png",
+  "/tmp/loopcensus/shots/rb-localization-f3.png",
+  "/tmp/loopcensus/shots/rb-localization-f4.png",
+  "/tmp/loopcensus/shots/rb-localization-f5.png",
+  "/tmp/loopcensus/shots/rb-localization-f6.png",
+  "/tmp/loopcensus/shots/rb-localization-f7.png"
+ ],
+ "error": null,
+ "animCount": 106,
+ "durDistinct": [
+  32
+ ],
+ "durFreq": {
+  "32": 106
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 32
+}

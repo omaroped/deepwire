@@ -1,0 +1,27 @@
+{
+ "id": "rb-ai",
+ "course": "robotics",
+ "url": "http://localhost:3000/ar/robotics/rb-ai?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/rb-ai-f0.png",
+  "/tmp/loopcensus/shots/rb-ai-f1.png",
+  "/tmp/loopcensus/shots/rb-ai-f2.png",
+  "/tmp/loopcensus/shots/rb-ai-f3.png",
+  "/tmp/loopcensus/shots/rb-ai-f4.png",
+  "/tmp/loopcensus/shots/rb-ai-f5.png",
+  "/tmp/loopcensus/shots/rb-ai-f6.png",
+  "/tmp/loopcensus/shots/rb-ai-f7.png"
+ ],
+ "error": null,
+ "animCount": 46,
+ "durDistinct": [
+  12
+ ],
+ "durFreq": {
+  "12": 46
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2.03,
+ "cycle": 12
+}

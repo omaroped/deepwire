@@ -1,0 +1,39 @@
+shard 20 python-b en@1440 start 2026-11-06T04:45:43.206Z
+knobs: CONCEPTS=py-modules,py-oop,py-operators,py-sets,py-tuples,py-types,py-variables LABELX_LANG=en LABELX_WIDTHS=1440
+runner: docs/evidence/D/LABELX/w5c/labelx-census.mjs (byte-verbatim, env-driven)
+build: k8FSkBGP4WU_UhHewT1yl
+
+✓ labelx: the whole fleet enumerated (fail-closed floor 45 concepts)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (7 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · en@1440 python/py-variables: done
+  · en@1440 python/py-types: done
+  [skip] fonts py-operators s3 hung >30s — en@1440 page skipped, browser relaunched
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed
+… reusing the current standalone build
+  · en@1440 python/py-operators: done
+  RED python/py-sets s3 en@1440 [label-crosses-line] «s2» (871,417) crossed by a circle sw=2.2 near (888,418)
+  RED python/py-sets s4 en@1440 [label-crosses-line] «s2» (871,417) crossed by a circle sw=2.2 near (888,418)
+  · en@1440 python/py-sets: done
+  RED python/py-tuples s2 en@1440 [label-crosses-line] «0» (525,479) crossed by a path sw=2.0 near (525,486)
+  · en@1440 python/py-tuples: done
+  RED python/py-oop s1 en@1440 [label-crosses-line] «attributes» (564,396) crossed by a line sw=1.0 near (565,397)
+  RED python/py-oop s1 en@1440 [label-crosses-line] «battery» (529,484) crossed by a line sw=1.0 near (565,487)
+  RED python/py-oop s1 en@1440 [label-crosses-line] «attributes» (564,396) crossed by a line sw=1.0 near (617,397)
+  RED python/py-oop s1 en@1440 [label-crosses-line] «methods» (826,396) crossed by a line sw=1.0 near (875,397)
+  RED python/py-oop s1 en@1440 [label-crosses-line] «attributes» (564,396) crossed by a line sw=1.0 near (566,408)
+  RED python/py-oop s1 en@1440 [label-crosses-line] «methods» (826,396) crossed by a line sw=1.0 near (827,408)
+  · en@1440 python/py-oop: done
+  · en@1440 python/py-modules: done
+  census rows → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-20/labelx-census-en-1440.json
+  catalog → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-20/labelx-census-en-1440.txt
+  label-crosses-line: 9
+labelx-census: 7 concepts × 1440 px × en — 9 finding row(s) — 1 hung op(s) skipped-with-reason at the 30s bound — 4 finding frame(s) in /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-20/shots
+labelx-census: reports-only run complete (findings never fail this exit; the catalog owns the debt)
+
+[driver] end 2026-11-06T04:49:21.951Z elapsed 219s childExit 0/null json=labelx-census-en-1440.json

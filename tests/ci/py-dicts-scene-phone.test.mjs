@@ -33,6 +33,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PY = "src/components/animations/python";
 const sceneSrc = readFileSync(join(ROOT, PY, "py-dicts-scene.tsx"), "utf8");
 const mobSrc = readFileSync(join(ROOT, PY, "py-dicts-scene-mobile.tsx"), "utf8");
+/* FL52-rows-w7c: the compact steps file — this read also REPAIRS the
+   born-broken ReferenceError (the FL65 amendment referenced mobStepsSrc
+   without defining it: the wired law crashed at its first ok() call) */
+const mobStepsSrc = readFileSync(join(ROOT, PY, "py-dicts-scene-mobile-steps.tsx"), "utf8");
 
 /* ============================================================
    A. the SSR-safe narrow branch
@@ -45,17 +49,25 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
    B. authored at the phone (390×680, ≥16 u, coords in bounds)
    ============================================================ */
 
-ok("the mobile composition renders the 390×680 Scene",
-  mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
+/* FL52-rows-w7c: ALL five steps ride the compact 390×230 bounded-fit
+   redraws — the 680 canvas retired with its last step (TIGHTER: the
+   whole phone surface now fits the band frame, never weakened) */
+ok("the router routes ALL five steps to the compact 390×230 bounded-fit redraws",
+  mobStepsSrc.includes("w={390}") && mobStepsSrc.includes("h={230}")
+  && mobSrc.includes("PyDictsCabinetFit") && mobSrc.includes("PyDictsJumpFit")
+  && mobSrc.includes("PyDictsGetFit") && mobSrc.includes("PyDictsOrderFit")
+  && mobSrc.includes("PyDictsComprehensionFit") && !mobSrc.includes("h={680}"));
+ok("the router file is pure routing (no authored geometry)",
+  !mobSrc.includes("h={") && !mobSrc.includes("size={"));
 {
-  const sizes = [...mobSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
-  const fonts = [...mobSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  const sizes = [...mobStepsSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  const fonts = [...mobStepsSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   ok(`every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
   ok(`every authored chip fontSize ≥ 16 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 16);
-  const xs = [...mobSrc.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
-  const ys = [...mobSrc.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
+  const xs = [...mobStepsSrc.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
+  const ys = [...mobStepsSrc.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
   ok(`all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
-  ok(`all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
+  ok(`all ${ys.length} literal y coordinates inside 0..230`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 230));
 }
 
 /* ============================================================
@@ -64,8 +76,8 @@ ok("the mobile composition renders the 390×680 Scene",
 
 ok("the mobile file imports the typed labels (no inline catalog)",
   mobSrc.includes("py-dicts-labels") && !mobSrc.includes('"ar"'));
-ok("the mobile file rides the Arabic literals by reference (scene texts)",
-  mobSrc.includes("py-dicts-scene-texts"));
+ok("the compact steps file rides the Arabic literals by reference (scene texts)",
+  mobStepsSrc.includes("py-dicts-scene-texts"));
 {
   const noArabicDigits = (s) => ![...s].some((ch) => ch >= "\u0660" && ch <= "\u0669");
   for (const [name, L] of Object.entries(PY_DICTS_SCENE_LABELS.en)) {
@@ -85,6 +97,7 @@ ok("the mobile file rides the Arabic literals by reference (scene texts)",
 for (const [f, src] of [
   ["py-dicts-scene.tsx", sceneSrc],
   ["py-dicts-scene-mobile.tsx", mobSrc],
+  ["py-dicts-scene-mobile-steps.tsx", mobStepsSrc],
 ]) {
   const n = src.endsWith("\n") ? src.split("\n").length - 1 : src.split("\n").length;
   ok(`py-dicts file ${f} ≤ 400 lines (${n})`, n <= 400);

@@ -40,7 +40,7 @@ bottom (245.4) clips 61 px — the disclosed tall-composition class.
 
 ## Disclosures
 
-- The uniform 353–357 px clip on 11 concepts with ZERO below-fold text blocks
+- The uniform 353–357 px clip on 11 of 45 concepts with ZERO below-fold text blocks
   is the svg itself (tall in-frame scene composition scrolling at full scale
   inside the bounded frame) — the d18-fit disclosed scene-redraw debt,
   scene owners', never a shrink (d18-fit F-rows stay 176/176 green).

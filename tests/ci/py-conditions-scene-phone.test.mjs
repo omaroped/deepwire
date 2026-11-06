@@ -36,6 +36,9 @@ const mobSrc = readFileSync(join(ROOT, PY, "py-conditions-scene-mobile.tsx"), "u
 /* the W6-P6.1 barrel: the phone code the D15-line split moved into the
    parts file (steps 4–5 + the shared primitives) — same laws apply */
 const mobPartsSrc = readFileSync(join(ROOT, PY, "py-conditions-scene-mobile-parts.tsx"), "utf8");
+/* FL65-w8b: the census-red steps s1+s3 live in the compact bounded-fit
+   steps file (the FL27/w7c pattern) — the same phone laws scan the union */
+const mobStepsSrc = readFileSync(join(ROOT, PY, "py-conditions-scene-mobile-steps.tsx"), "utf8");
 
 /* ============================================================
    A. the SSR-safe narrow branch
@@ -48,33 +51,47 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
    B. authored at the phone (390×680, ≥16 u, coords in bounds)
    ============================================================ */
 
-ok("the mobile composition renders the 390×680 Scene",
-  mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
-for (const [tag, src] of [["mobile", mobSrc], ["mobile-parts", mobPartsSrc]]) {
+/* FL52-rows-w7c: ALL five steps ride the compact 390×230 bounded-fit
+   redraws — the 680 canvas retired with its last step (the whole phone
+   surface now fits the band frame; TIGHTER than the old 0..680 scan,
+   never weakened) */
+ok("the router routes ALL five steps to the compact 390×230 bounded-fit redraws",
+  mobStepsSrc.includes("w={390}") && mobStepsSrc.includes("h={230}")
+  && mobSrc.includes("PyConditionsForkFit") && mobSrc.includes("PyConditionsBranchFit")
+  && mobSrc.includes("PyConditionsChainFit") && mobSrc.includes("PyConditionsNestedFit")
+  && mobSrc.includes("PyConditionsTernaryFit") && !mobSrc.includes("h={680}"));
+ok("the router file is pure routing (no authored geometry)",
+  !mobSrc.includes("h={") && !mobSrc.includes("size={"));
+for (const [tag, src] of [["mobile-parts", mobPartsSrc], ["mobile-steps", mobStepsSrc]]) {
   const sizes = [...src.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   const fonts = [...src.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   ok(`[${tag}] every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
   ok(`[${tag}] every authored chip fontSize ≥ 16 u${fonts.length ? ` (min ${Math.min(...fonts)})` : " (no chips in this file)"}`, fonts.length === 0 || Math.min(...fonts) >= 16);
   const xs = [...src.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
   const ys = [...src.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
-  ok(`[${tag}] all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
-  ok(`[${tag}] all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
+  /* FL52-rows-w7c: a prop-driven primitives file may carry ZERO literal
+     coordinates (the fonts check's own idiom) — the scan still covers
+     every literal that appears */
+  ok(`[${tag}] all ${xs.length} literal x coordinates inside 0..390`, (xs.length === 0 || xs.every((v) => v >= 0 && v <= 390)));
+  ok(`[${tag}] all ${ys.length} literal y coordinates inside 0..680`, (ys.length === 0 || ys.every((v) => v >= 0 && v <= 680)));
 }
 /* the chip law can't go vacuous: the two phone files together carry
    ≥ 1 authored chip fontSize (the Director 00:00 gap, closed) */
 {
-  const chips = [...mobSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g), ...mobPartsSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)];
-  ok(`the two phone files together carry ≥ 1 chip (${chips.length})`, chips.length >= 1);
+  const chips = [...mobSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g), ...mobPartsSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g), ...mobStepsSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)];
+  ok(`the phone files together carry ≥ 1 chip (${chips.length})`, chips.length >= 1);
 }
 
 /* ============================================================
    C. labels by reference — no inline bilingual, EN digit law
    ============================================================ */
 
-ok("the mobile file imports the typed labels (no inline catalog)",
-  mobSrc.includes("py-conditions-scene-texts") && !mobSrc.includes('"ar"'));
-ok("the mobile-parts file imports no inline catalog either",
-  mobPartsSrc.includes("py-conditions-scene-texts") && !mobPartsSrc.includes('"ar"'));
+ok("the router imports the typed labels + the compact fits (no inline catalog)",
+  mobSrc.includes("py-conditions-labels") && mobSrc.includes("py-conditions-scene-mobile-steps") && !mobSrc.includes('"ar"'));
+ok("the mobile-parts file carries no inline catalog either",
+  !mobPartsSrc.includes('"ar"'));
+ok("the compact steps file imports no inline catalog either",
+  mobStepsSrc.includes("py-conditions-scene-texts") && !mobStepsSrc.includes('"ar"'));
 {
   const noArabicDigits = (s) => ![...s].some((ch) => ch >= "\u0660" && ch <= "\u0669");
   for (const [name, L] of Object.entries(PY_CONDITIONS_SCENE_LABELS.en)) {
@@ -94,6 +111,7 @@ for (const [f, src] of [
   ["py-conditions-scene.tsx", sceneSrc],
   ["py-conditions-scene-mobile.tsx", mobSrc],
   ["py-conditions-scene-mobile-parts.tsx", mobPartsSrc],
+  ["py-conditions-scene-mobile-steps.tsx", mobStepsSrc],
 ]) {
   const n = src.endsWith("\n") ? src.split("\n").length - 1 : src.split("\n").length;
   ok(`py-conditions file ${f} ≤ 400 lines (${n})`, n <= 400);

@@ -1,0 +1,27 @@
+{
+ "id": "rb-pid",
+ "course": "robotics",
+ "url": "http://localhost:3000/ar/robotics/rb-pid?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/rb-pid-f0.png",
+  "/tmp/loopcensus/shots/rb-pid-f1.png",
+  "/tmp/loopcensus/shots/rb-pid-f2.png",
+  "/tmp/loopcensus/shots/rb-pid-f3.png",
+  "/tmp/loopcensus/shots/rb-pid-f4.png",
+  "/tmp/loopcensus/shots/rb-pid-f5.png",
+  "/tmp/loopcensus/shots/rb-pid-f6.png",
+  "/tmp/loopcensus/shots/rb-pid-f7.png"
+ ],
+ "error": null,
+ "animCount": 12,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 12
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2.02,
+ "cycle": 24
+}

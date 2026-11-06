@@ -61,9 +61,11 @@ export const s2w = (x: number, y: number, oy = BY, sc = S, ox = BX): WorldPt => 
    The isolates now ride INSIDE the strings (\u2066…\u2069): the math
    reads LTR, the node declares rtl, the detector passes. */
 
-/* the drag clamp: keep the handle on the visible stage */
-export const clampTgt = (w: WorldPt): WorldPt => ({
-  x: Math.max(wbx.minX + 0.05, Math.min(wbx.maxX - 0.05, w.x)),
+/* the drag clamp: keep the handle on the visible stage; xMax (FL65-RBFIT,
+   mobile only — the desktop default keeps the panel reserve) bounds the
+   right drag extent for the centred 228-u band */
+export const clampTgt = (w: WorldPt, xMax = wbx.maxX - 0.05): WorldPt => ({
+  x: Math.max(wbx.minX + 0.05, Math.min(xMax, w.x)),
   y: Math.max(wbx.minY + 0.05, Math.min(wbx.maxY - 0.05, w.y)),
 });
 
@@ -123,9 +125,13 @@ export function Arm2({ pose, color, opacity = 1, ghost = false, oy, sc, ox }: { 
 }
 
 /* the draggable target handle (world state lives in the step);
-   vw/vh/oy/ox parameterise the world↔page mapping for the mobile view */
+   vw/vh/oy/ox parameterise the world↔page mapping for the mobile view;
+   labelClamp (FL65-RBFIT, mobile only — the desktop never passes it)
+   caps the drag-me label's baseline so the short 228-u band keeps the
+   label inside the viewBox at the clamp's bottom reach */
 export function TargetHandle({
-  tgt, setTgt, color, labels, sc, oy, ox, vw = 960, vh = 540,
+  tgt, setTgt, color, labels, sc, oy, ox, vw = 960, vh = 540, labelClamp, labelDy = 34, clampXMax,
+  labelSide = "below",
 }: {
   tgt: WorldPt;
   setTgt: (w: WorldPt) => void;
@@ -136,6 +142,18 @@ export function TargetHandle({
   ox?: number;
   vw?: number;
   vh?: number;
+  labelClamp?: number;
+  /** the drag-me label's offset below the handle (the small mobile ring
+   *  passes 46 so the label clears the base dot and link at rest) */
+  labelDy?: number;
+  /** "below" (default — the s1 idiom) or "right": beside-below the handle
+   *  (anchor start at x+26, baseline y+34) — the s4 rest target sits past
+   *  the ring's rightmost point, so the below label crossed the outer
+   *  arc; the right-below seat clears it by ~36 u (ORDERS 04:17 debt) */
+  labelSide?: "below" | "right";
+  /** the right drag extent in world metres (the centred mobile band passes
+   *  1.12 so the handle can ride the reach edge yet never leave the band) */
+  clampXMax?: number;
 }) {
   const drag = useRef(false);
   const p = w2s(tgt, oy, sc, ox);
@@ -146,7 +164,7 @@ export function TargetHandle({
     const r = svg.getBoundingClientRect();
     const sx = ((e.clientX - r.left) / r.width) * vw;
     const sy = ((e.clientY - r.top) / r.height) * vh;
-    setTgt(clampTgt(s2w(sx, sy, oy, sc, ox)));
+    setTgt(clampTgt(s2w(sx, sy, oy, sc, ox), clampXMax));
   };
   return (
     <g
@@ -163,7 +181,11 @@ export function TargetHandle({
       <circle cx={p.x} cy={p.y} r={22} fill="transparent" />
       <circle cx={p.x} cy={p.y} r={16} fill="none" stroke={color} strokeWidth={1.6} strokeDasharray="3 4" opacity={0.9} />
       <circle cx={p.x} cy={p.y} r={6.5} fill={color} className="dw-glow-robotics" />
-      <Lbl x={p.x} y={p.y + 34} size={16} anchor="middle" fill="var(--ink-3)">{labels.dragMe}</Lbl>
+      {labelSide === "right" ? (
+        <Lbl x={p.x + 26} y={Math.min(p.y + 34, labelClamp ?? Number.POSITIVE_INFINITY)} size={16} anchor="start" fill="var(--ink-3)">{labels.dragMe}</Lbl>
+      ) : (
+        <Lbl x={p.x} y={Math.min(p.y + labelDy, labelClamp ?? Number.POSITIVE_INFINITY)} size={16} anchor="middle" fill="var(--ink-3)">{labels.dragMe}</Lbl>
+      )}
     </g>
   );
 }

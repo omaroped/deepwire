@@ -1,0 +1,13 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@390 rb-pid: done
+  · en@390 rb-pid: done
+✓ RB ratchet: no new failing sites outside the frozen birth list (784 keys)
+✓ RB ratchet: every key's red count only shrank
+rb-label-crossing: 1 concepts × 390 px × ar+en — 0 finding row(s) across 0 concepts
+rb-label-crossing: ✓ bbox ∩ polyline = ∅ and label ∩ label = ∅ on every scanned frame

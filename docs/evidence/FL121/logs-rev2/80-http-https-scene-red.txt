@@ -1,0 +1,76 @@
+✓ the scene switches to the phone composition below 640 px
+✓ the scene renders MHttpStage when narrow
+✓ the barrel carries the DWG tag
+✓ five mobile steps exist
+✓ the steps author 25 sized text sites
+✓ text 0 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 1 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 2 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 3 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 4 is 44 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 5 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 6 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 7 is 44 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 8 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 9 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 10 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 11 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 12 is 48 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 13 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 14 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 15 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 16 is 56 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 17 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 18 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 19 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 20 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 21 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 22 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 23 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 24 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ the request line is the real GET /weather
+✓ the three headers ride the card (Host / User-Agent / Accept-Language)
+✓ the response line is HTTP/1.1 200 OK
+✓ the content-type row rides the card
+✓ the body streams as three bars
+✓ the verb GET keeps its card
+✓ the verb POST keeps its card
+✓ the verb PUT keeps its card
+✓ the verb DELETE keeps its card
+✓ all four verbs render on the same resource articles/7
+✓ the stamp 200 keeps its card
+✓ the stamp 301 keeps its card
+✓ the stamp 404 keeps its card
+✓ the stamp 500 keeps its card
+✓ the tunnel bytes come from the deterministic table
+✓ no Math.random anywhere in the mobile steps
+✓ the desktop and mobile tables carry the same 18 bytes
+✓ the padlock is drawn with paths (no font gambles)
+✓ the padlock rides the URL bar
+✓ the barrel re-exports MStepRequest
+✓ the barrel re-exports MStepResponse
+✓ the barrel re-exports MStepMethods
+✓ the barrel re-exports MStepCodes
+✓ the barrel re-exports MStepHttps
+✓ AR label title LRI…PDI isolates its Latin/path token
+✓ AR label resource LRI…PDI isolates its Latin/path token
+✓ AR label family2 LRI…PDI isolates its Latin/path token
+✓ AR label family3 LRI…PDI isolates its Latin/path token
+✓ AR label family4 LRI…PDI isolates its Latin/path token
+✓ AR label family5 LRI…PDI isolates its Latin/path token
+✓ AR label httpsHint LRI…PDI isolates its Latin/path token
+✓ AR label tunnelLine1 LRI…PDI isolates its Latin/path token
+✓ AR label tunnelLabel LRI…PDI isolates its Latin/path token
+✓ AR label sameDialogue LRI…PDI isolates its Latin/path token
+✓ MBrowser defaults to w=340 so example.com clears traffic dots
+✗ s1: header lines (Host, User-Agent, Accept-Language) use 42 u vertical step — got false, want true
+✓ s2: bodyLabel clears the MBrowser weather card (320 + 150 < 504 - 22)
+✓ s3: verb title and articles/7 sit at v.x±190, v.y+18 and clear each other
+✗ s4: family pill is 380 u wide with centered label — got false, want true
+✓ s5: MBrowser hides traffic dots so MPadlock sits cleanly left of example.com
+✓ s5: GET /weather chip (y=322, h=56 → top 294) clears MBrowser (y=120, h=154 → bottom 274)
+✓ s5: scrambled label (y=294) stays inside the TLS tunnel rect (y=150, h=180 → bottom 330)
+✓ http-https meta.yaml sets phoneHidden: false
+✓ http-https is not phoneHidden in the generated manifest
+✓ the desktop scene stays within its 400-line budget
+✓ no mobile-steps line exceeds 160 chars

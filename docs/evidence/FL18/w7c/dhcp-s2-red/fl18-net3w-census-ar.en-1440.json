@@ -1,0 +1,74 @@
+{
+ "scope": {
+  "course": "networking",
+  "langs": [
+   "ar",
+   "en"
+  ],
+  "vws": [
+   1440
+  ]
+ },
+ "rows": [
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«كيف يسأل من لا عنوان له؟ يب…» (544,288) crossed by a path sw=1.6 near (799,309)",
+   "sig": "كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,272,493x237"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«كيف يسأل من لا عنوان له؟ يب…» (544,288) crossed by a path sw=1.6 near (686,309)",
+   "sig": "كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,223,459x334"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«التهيئة الآلية للعناوين DHCP» (594,232) crossed by a path sw=1.6 near (819,260)",
+   "sig": "التهيئة الآلية للعناوين DHCP@594,232|path@462,223,459x334"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«how can the address-less as…» (467,288) crossed by a path sw=1.6 near (802,308)",
+   "sig": "how can the address-less as…@467,288|path@462,272,493x237"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«how can the address-less as…» (467,288) crossed by a path sw=1.6 near (689,307)",
+   "sig": "how can the address-less as…@467,288|path@462,223,459x334"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Dynamic Host Configuration …» (532,232) crossed by a path sw=1.6 near (819,260)",
+   "sig": "Dynamic Host Configuration …@532,232|path@462,223,459x334"
+  }
+ ]
+}

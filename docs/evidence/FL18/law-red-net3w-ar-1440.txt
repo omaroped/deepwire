@@ -1,0 +1,28 @@
+FL18 net-3widths law-red — FINISH-LINE line 18, NETWORKING @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: course=networking langs=ar viewports=1440x900
+probe: VERBATIM extraction of tests/ci/fl18-desktop-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-03T14:57:16.549Z — selftest 4/4 PASS; hungSkips=2 fontsCapped=0 shots=6 (/tmp/dw-fl18net3w-shots-J45OWS)
+rows: 11 total · 10 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
+
+RED networking/ports@1440:ar:s1:label-crosses-line:جهازكم@780,504|path@720,532,90x90
+    «جهازكم» (780,504) crossed by a path sw=1.6 near (810,532)
+ENV networking/ports s2 ar@1440 [probe-error] goto failed
+RED networking/dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,272,493x237
+    «كيف يسأل من لا عنوان له؟ يب…» (544,288) crossed by a path sw=1.6 near (799,309)
+RED networking/dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,223,459x334
+    «كيف يسأل من لا عنوان له؟ يب…» (544,288) crossed by a path sw=1.6 near (686,309)
+RED networking/dhcp@1440:ar:s2:label-crosses-line:التهيئة الآلية للعناوين DHCP@594,232|path@462,223,459x334
+    «التهيئة الآلية للعناوين DHCP» (594,232) crossed by a path sw=1.6 near (819,260)
+RED networking/dhcp@1440:ar:s4:label-crosses-line:DHCP@1008,416|line@1034,418,0x241
+    «DHCP» (1008,416) crossed by a line sw=1.4 near (1034,418)
+RED networking/osi@1440:ar:s1:label-crosses-line:وظيفة واحدة لكل طابق@657,758|line@720,774,0x13
+    «وظيفة واحدة لكل طابق» (657,758) crossed by a line sw=1.5 near (720,774)
+RED networking/subnetting@1440:ar:s1:label-crosses-line:.16@868,594|circle@552,356,337x337
+    «.16» (868,594) crossed by a circle sw=2.0 near (872,596)
+RED networking/subnetting@1440:ar:s1:label-crosses-line:.12@868,436|circle@552,356,337x337
+    «.12» (868,436) crossed by a circle sw=2.0 near (868,444)
+RED networking/http-https@1440:ar:s3:label-crosses-line:articles/7@541,389|path@554,406,0x20
+    «articles/7» (541,389) crossed by a path sw=2.4 near (554,406)
+RED networking/http-https@1440:ar:s3:label-crosses-line:articles/7@541,614|path@554,630,0x20
+    «articles/7» (541,614) crossed by a path sw=2.4 near (554,630)

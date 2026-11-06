@@ -1,0 +1,183 @@
+{
+ "scope": {
+  "langs": [
+   "en"
+  ],
+  "vws": [
+   390
+  ],
+  "concepts": 8
+ },
+ "rows": [
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«the target» (89,235) crossed by a path sw=2.4 near (150,238)",
+   "sig": "the target@89,235|path@125,234,142x12"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«the controller» (241,228) crossed by a path sw=2.4 near (241,238)",
+   "sig": "the controller@241,228|path@125,234,142x12"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«the error gap» (247,296) crossed by a line sw=2.0 near (283,296)",
+   "sig": "the error gap@247,296|line@283,284,0x35"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«20» (330,294) ∩ «time · s» (310,308) by 16×4 px",
+   "sig": "20@330,294|time · s@310,308"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«P» (315,331) ∩ «I» (317,344) by 6×4 px",
+   "sig": "P@315,331|I@317,344"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«I» (317,344) ∩ «D» (315,358) by 6×4 px",
+   "sig": "I@317,344|D@315,358"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«1» (167,379) crossed by a line sw=2.0 near (168,379)",
+   "sig": "1@167,379|line@154,363,19x22"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«x» (218,405) crossed by a path sw=1.4 near (218,414)",
+   "sig": "x@218,405|path@169,414,52x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (191,380) crossed by a line sw=1.6 near (195,397)",
+   "sig": "y@191,380|line@195,397,0x14"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«R = 0.99 m» (220,432) crossed by a line sw=2.0 near (221,435)",
+   "sig": "R = 0.99 m@220,432|line@141,435,108x0"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«R = 0.99 m» (220,432) crossed by a line sw=1.6 near (232,435)",
+   "sig": "R = 0.99 m@220,432|line@226,435,6x8"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«R = 0.99 m» (220,432) crossed by a line sw=1.6 near (244,435)",
+   "sig": "R = 0.99 m@220,432|line@238,435,6x8"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  }
+ ]
+}

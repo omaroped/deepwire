@@ -1,0 +1,45 @@
+# py-dicts-phone-fit red — 2026-11-06T07:12:57.939Z
+contract: the py-dicts stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × s1..s5 (the FL65 d18-fit tall-svg class, w0b census 7e7136a9)
+slices: PF_VW=* PF_LOC=* PF_STEPS=*
+ROW COUNT: 20 rows, 20 red
+failures: 20
+pyd-ar-390-s1: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-dicts?step=1
+Call log
+pyd-ar-390-s2: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-dicts?step=2
+Call log
+pyd-ar-390-s3: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-dicts?step=3
+Call log
+pyd-ar-390-s4: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-dicts?step=4
+Call log
+pyd-ar-390-s5: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-dicts?step=5
+Call log
+pyd-en-390-s1: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-dicts?step=1
+Call log
+pyd-en-390-s2: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-dicts?step=2
+Call log
+pyd-en-390-s3: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-dicts?step=3
+Call log
+pyd-en-390-s4: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-dicts?step=4
+Call log
+pyd-en-390-s5: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-dicts?step=5
+Call log
+pyd-ar-360-s1: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-dicts?step=1
+Call log
+pyd-ar-360-s2: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-dicts?step=2
+Call log
+pyd-ar-360-s3: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-dicts?step=3
+Call log
+pyd-ar-360-s4: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-dicts?step=4
+Call log
+pyd-ar-360-s5: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-dicts?step=5
+Call log
+pyd-en-360-s1: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-dicts?step=1
+Call log
+pyd-en-360-s2: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-dicts?step=2
+Call log
+pyd-en-360-s3: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-dicts?step=3
+Call log
+pyd-en-360-s4: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-dicts?step=4
+Call log
+pyd-en-360-s5: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-dicts?step=5
+Call log

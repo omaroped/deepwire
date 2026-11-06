@@ -1,0 +1,27 @@
+{
+ "id": "packets",
+ "course": "networking",
+ "url": "http://localhost:3000/ar/networking/packets?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/packets-f0.png",
+  "/tmp/loopcensus/shots/packets-f1.png",
+  "/tmp/loopcensus/shots/packets-f2.png",
+  "/tmp/loopcensus/shots/packets-f3.png",
+  "/tmp/loopcensus/shots/packets-f4.png",
+  "/tmp/loopcensus/shots/packets-f5.png",
+  "/tmp/loopcensus/shots/packets-f6.png",
+  "/tmp/loopcensus/shots/packets-f7.png"
+ ],
+ "error": null,
+ "animCount": 20,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 20
+ },
+ "beginCount": 8,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

@@ -3,7 +3,7 @@
 Every PNG below was opened and read by w2 before this file was written (L10).
 Viewport: full 390×844 page (fullPage), loop mode, clock paused at t = 6.2 s (a
 captioned mid-cycle beat). The counts live in `visual-truth-loop-390.json`
-(6 concepts × {ar, en} × 390, checks textsize+overlap+bidi — totals all 0).
+(6 of 45 concepts × {ar, en} × 390, checks textsize+overlap+bidi — totals all 0).
 
 | file | what I verified in the pixels |
 |---|---|

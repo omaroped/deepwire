@@ -98,8 +98,13 @@ export function StepSuite({ labels: L }: { labels: RbSensorsLabels }) {
       <FieldLbl laneX={LANE_R_X} y={236} color={CYAN} label={L.nameLidar} />
       <FieldLbl laneX={LANE_R_X} y={266} color={GREEN} label={L.nameUltra} />
       <FieldLbl laneX={LANE_R_X} y={296} color={AMBER} label={L.nameCam} />
-      {/* the subject, labelled once */}
-      <Lbl x={START_S.x} y={START_S.y + 44} size={12} weight={700} fill={ACC}>{L.nameRover}</Lbl>
+      {/* the subject, labelled once — the seat is BELOW the corridor's
+          bottom wall (wall y=420.1, label box 428.7..444.7): the old
+          +44 seat sat inside the lidar ray fan (5 EN / 3 AR rays
+          crossed the 12 u label at 1440 — the born-RED rb-sensors
+          labelx rows); below the wall the fan cannot reach (every ray
+          terminates ON the wall), nothing hidden or shrunk */}
+      <Lbl x={START_S.x} y={START_S.y + 124} size={12} weight={700} fill={ACC}>{L.nameRover}</Lbl>
       <Chip x={480} y={FOOTER_Y} label={L.chipAllFive} color={ACC} fontSize={12.5} h={28} />
       <Lbl x={480} y={NOTE_Y} size={11.5} fill={INK3}>{L.inNote}</Lbl>
     </motion.g>
@@ -183,7 +188,12 @@ export function StepCamera({ labels: L, stepT }: { labels: RbSensorsLabels; step
       <Lbl x={LANE_R_X} y={348} size={11} fill="var(--ink-2)">
         {[L.camCount, " · ", L.camFov, " ", num(`${CAM_FOV_DEG}°`, L.lang)]}
       </Lbl>
-      <Lbl x={480} y={NOTE_Y} size={11.5} fill={INK3}>{L.camNote}</Lbl>
+      {/* the camNote is the one bottom note long enough to reach the
+          DWG stamp's text band at 1440 (the born-RED s4 en pair,
+          23x13 px): it rides a raised lane (NOTE_Y-17 = 487) — its box
+          clears the stamp text by ~4 css px; the other four notes are
+          shorter than the stamp band and keep NOTE_Y */}
+      <Lbl x={480} y={NOTE_Y - 17} size={11.5} fill={INK3}>{L.camNote}</Lbl>
     </motion.g>
   );
 }

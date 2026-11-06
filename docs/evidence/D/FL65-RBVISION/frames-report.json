@@ -1,0 +1,1114 @@
+[
+ {
+  "name": "rbvision-fit-390-ar-s1.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 1,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "4566e245e709d7b887de6e4048ebc273",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الرؤية الحاسوبية",
+    "DWG RBT-11 · VISION",
+    "الكاميرا لا ترى كوبًا؛ ترى شبكة أرقام: سطوع كل نقطة صغيرة",
+    "كائن واحد",
+    "أرقام خام",
+    "كل بكسل رقم سطوع واحد — عين بلا عقل بعد"
+   ],
+   "texts": [
+    "5",
+    "6",
+    "5",
+    "4",
+    "6",
+    "5",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "5",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-ar-s2.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 2,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "44d5ae610505344138d7b96d6f14052c",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الرؤية الحاسوبية",
+    "DWG RBT-11 · VISION",
+    "الحواف تلتقط التغير الحاد في السطوع — هناك تختبئ حدود الأشياء",
+    "كاشف الحواف",
+    "داكن",
+    "مضيء",
+    "الحافة خط يتغير عنده السطوع بحدة — هناك حدود الشيء"
+   ],
+   "texts": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "4",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-ar-s3.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 3,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "b503a1d81b80f38d37ae4988a7c6a0d5",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الرؤية الحاسوبية",
+    "DWG RBT-11 · VISION",
+    "الزوايا والنقاط المميزة تُضاء كنجوم ثم تُطابق مع ما تعلمه النموذج",
+    "الملامح نفسها في إطارين = الشيء نفسه"
+   ],
+   "texts": [
+    "الإطار الحالي",
+    "من ذاكرة النموذج"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-ar-s4.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 4,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "29091eb80bd870f37610f5fb59d25320",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الرؤية الحاسوبية",
+    "DWG RBT-11 · VISION",
+    "يرتفع صندوق حول الكوب باسمه ودرجة ثقته — الأرقام صارت معنى",
+    "كوب · 0.94",
+    "درجة الثقة",
+    "0.94",
+    "الصندوق باسمه ودرجته — الأرقام صارت معنى"
+   ],
+   "texts": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "4",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-ar-s5.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 5,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "58f9bfcd408a48d83c8704c5e2824e87",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الرؤية الحاسوبية",
+    "DWG RBT-11 · VISION",
+    "فوق درجة الثقة: أمسك. تحتها: تابع البحث",
+    "أمسك",
+    "فوق درجة الثقة: أمسك — رؤية بلا قرار مجرد صورة"
+   ],
+   "texts": [
+    "يرى",
+    "يقرر",
+    "يفعل"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-en-s1.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 1,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "f7de4214c027e0d719f0cb4b118016a5",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Computer Vision",
+    "DWG RBT-11 · VISION",
+    "the camera sees no cup — only a grid of numbers: each point's brightness",
+    "one object",
+    "raw numbers",
+    "every pixel is one brightness number — an eye without a mind"
+   ],
+   "texts": [
+    "5",
+    "6",
+    "5",
+    "4",
+    "6",
+    "5",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "5",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-en-s2.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 2,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "bae8bac8fb6b407b1e3a2d1e1bcc8bb8",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Computer Vision",
+    "DWG RBT-11 · VISION",
+    "edges catch the sharp change in brightness — the borders of things hide there",
+    "edge detector",
+    "dark",
+    "light",
+    "an edge is where brightness jumps — the border of something"
+   ],
+   "texts": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "4",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-en-s3.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 3,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "56bfc1bda00df2b6381b5bbd61a35808",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Computer Vision",
+    "DWG RBT-11 · VISION",
+    "corners light up like stars, then match against what the model learned",
+    "same features in two frames = the same object"
+   ],
+   "texts": [
+    "live frame",
+    "from model memory"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-en-s4.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 4,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "25fcbaa9d6561d8fdd2783c3150a59a8",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Computer Vision",
+    "DWG RBT-11 · VISION",
+    "a box rises around the mug with its name and confidence score",
+    "mug · 0.94",
+    "confidence",
+    "0.94",
+    "a box with a name and a score — the numbers became meaning"
+   ],
+   "texts": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "4",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-en-s5.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 5,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "94190e58855c41a32454737d0952574d",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Computer Vision",
+    "DWG RBT-11 · VISION",
+    "above the confidence score: grab; below it: keep searching",
+    "grab",
+    "above the score: grab — vision without decision is just a picture"
+   ],
+   "texts": [
+    "see",
+    "decide",
+    "act"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-ar-s1.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 1,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "453501fb1f824579f398ea8e0157259d",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الرؤية الحاسوبية",
+    "DWG RBT-11 · VISION",
+    "الكاميرا لا ترى كوبًا؛ ترى شبكة أرقام: سطوع كل نقطة صغيرة",
+    "كائن واحد",
+    "أرقام خام",
+    "كل بكسل رقم سطوع واحد — عين بلا عقل بعد"
+   ],
+   "texts": [
+    "5",
+    "6",
+    "5",
+    "4",
+    "6",
+    "5",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "5",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-ar-s2.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 2,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "d9d68492641ecdffb6f3dffc91810103",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الرؤية الحاسوبية",
+    "DWG RBT-11 · VISION",
+    "الحواف تلتقط التغير الحاد في السطوع — هناك تختبئ حدود الأشياء",
+    "كاشف الحواف",
+    "داكن",
+    "مضيء",
+    "الحافة خط يتغير عنده السطوع بحدة — هناك حدود الشيء"
+   ],
+   "texts": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "4",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-ar-s3.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 3,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "385a35675adb678843e21217fa5fcad4",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الرؤية الحاسوبية",
+    "DWG RBT-11 · VISION",
+    "الزوايا والنقاط المميزة تُضاء كنجوم ثم تُطابق مع ما تعلمه النموذج",
+    "الملامح نفسها في إطارين = الشيء نفسه"
+   ],
+   "texts": [
+    "الإطار الحالي",
+    "من ذاكرة النموذج"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-ar-s4.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 4,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "88889fec8f50c366781a85dda3175775",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الرؤية الحاسوبية",
+    "DWG RBT-11 · VISION",
+    "يرتفع صندوق حول الكوب باسمه ودرجة ثقته — الأرقام صارت معنى",
+    "كوب · 0.94",
+    "درجة الثقة",
+    "0.94",
+    "الصندوق باسمه ودرجته — الأرقام صارت معنى"
+   ],
+   "texts": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "4",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-ar-s5.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 5,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "2754b7d653e73cb1a4eac98cf7cdeab9",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الرؤية الحاسوبية",
+    "DWG RBT-11 · VISION",
+    "فوق درجة الثقة: أمسك. تحتها: تابع البحث",
+    "أمسك",
+    "فوق درجة الثقة: أمسك — رؤية بلا قرار مجرد صورة"
+   ],
+   "texts": [
+    "يرى",
+    "يقرر",
+    "يفعل"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-en-s1.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 1,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "c2eae3c15f94d6d2ad3ee320feb07e1e",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Computer Vision",
+    "DWG RBT-11 · VISION",
+    "the camera sees no cup — only a grid of numbers: each point's brightness",
+    "one object",
+    "raw numbers",
+    "every pixel is one brightness number — an eye without a mind"
+   ],
+   "texts": [
+    "5",
+    "6",
+    "5",
+    "4",
+    "6",
+    "5",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "5",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-en-s2.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 2,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "ed109134786217e37f5aebfb66264b64",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Computer Vision",
+    "DWG RBT-11 · VISION",
+    "edges catch the sharp change in brightness — the borders of things hide there",
+    "edge detector",
+    "dark",
+    "light",
+    "an edge is where brightness jumps — the border of something"
+   ],
+   "texts": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "4",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-en-s3.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 3,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "e83d13e1298fac3f252d94a72b870e9f",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Computer Vision",
+    "DWG RBT-11 · VISION",
+    "corners light up like stars, then match against what the model learned",
+    "same features in two frames = the same object"
+   ],
+   "texts": [
+    "live frame",
+    "from model memory"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-en-s4.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 4,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "b8190619687c664d6ac72e5d21a2bd64",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Computer Vision",
+    "DWG RBT-11 · VISION",
+    "a box rises around the mug with its name and confidence score",
+    "mug · 0.94",
+    "confidence",
+    "0.94",
+    "a box with a name and a score — the numbers became meaning"
+   ],
+   "texts": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "4",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-en-s5.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 5,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "4689303471c11a6d36f185c9697b5506",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "Computer Vision",
+    "DWG RBT-11 · VISION",
+    "above the confidence score: grab; below it: keep searching",
+    "grab",
+    "above the score: grab — vision without decision is just a picture"
+   ],
+   "texts": [
+    "see",
+    "decide",
+    "act"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-1440-ar-s1.png",
+  "lang": "ar",
+  "w": 1440,
+  "h": 900,
+  "step": 1,
+  "mobile": false,
+  "fonts": "loaded",
+  "md5": "d02228cd4d9b2603edb1bbd07a2ed230",
+  "probe": {
+   "frame": {
+    "t": 188,
+    "b": 794.4,
+    "ch": 606,
+    "sh": 606
+   },
+   "svg": {
+    "t": 188,
+    "b": 794.4,
+    "h": 606.4,
+    "w": 1078
+   },
+   "clipPx": 0,
+   "panelDocked": false,
+   "panelTexts": [],
+   "texts": [
+    "DWG RBT-12 · VISION",
+    "الرؤية الحاسوبية",
+    "الكاميرا لا ترى كوبًا؛ ترى شبكة أرقام: سطوع كل نقطة صغيرة",
+    "كائن واحد",
+    "1",
+    "0",
+    "2",
+    "أرقام خام",
+    "أرقام خام",
+    "كل بكسل رقم سطوع واحد — عين بلا عقل بعد"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-1440-ar-s3.png",
+  "lang": "ar",
+  "w": 1440,
+  "h": 900,
+  "step": 3,
+  "mobile": false,
+  "fonts": "loaded",
+  "md5": "74535815e266e08f1bc4da2756febddd",
+  "probe": {
+   "frame": {
+    "t": 188,
+    "b": 794.4,
+    "ch": 606,
+    "sh": 606
+   },
+   "svg": {
+    "t": 188,
+    "b": 794.4,
+    "h": 606.4,
+    "w": 1078
+   },
+   "clipPx": 0,
+   "panelDocked": false,
+   "panelTexts": [],
+   "texts": [
+    "DWG RBT-12 · VISION",
+    "الرؤية الحاسوبية",
+    "الزوايا والنقاط المميزة تُضاء كنجوم ثم تُطابق مع ما تعلمه النموذج",
+    "من ذاكرة النموذج",
+    "الإطار الحالي",
+    "الملامح نفسها في إطارين = الشيء نفسه"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-1440-en-s1.png",
+  "lang": "en",
+  "w": 1440,
+  "h": 900,
+  "step": 1,
+  "mobile": false,
+  "fonts": "loaded",
+  "md5": "2a7e62631d8cfa19330d52b9d3a703b8",
+  "probe": {
+   "frame": {
+    "t": 188,
+    "b": 794.4,
+    "ch": 606,
+    "sh": 606
+   },
+   "svg": {
+    "t": 188,
+    "b": 794.4,
+    "h": 606.4,
+    "w": 1078
+   },
+   "clipPx": 0,
+   "panelDocked": false,
+   "panelTexts": [],
+   "texts": [
+    "DWG RBT-12 · VISION",
+    "Computer Vision",
+    "the camera sees no cup — only a grid of numbers: each point's brightne",
+    "one object",
+    "1",
+    "0",
+    "2",
+    "raw numbers",
+    "raw numbers",
+    "every pixel is one brightness number — an eye without a mind"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-1440-en-s3.png",
+  "lang": "en",
+  "w": 1440,
+  "h": 900,
+  "step": 3,
+  "mobile": false,
+  "fonts": "loaded",
+  "md5": "b1d1ff63d82110bc2ae64b3198e121db",
+  "probe": {
+   "frame": {
+    "t": 188,
+    "b": 794.4,
+    "ch": 606,
+    "sh": 606
+   },
+   "svg": {
+    "t": 188,
+    "b": 794.4,
+    "h": 606.4,
+    "w": 1078
+   },
+   "clipPx": 0,
+   "panelDocked": false,
+   "panelTexts": [],
+   "texts": [
+    "DWG RBT-12 · VISION",
+    "Computer Vision",
+    "corners light up like stars, then match against what the model learned",
+    "from model memory",
+    "live frame",
+    "same features in two frames = the same object"
+   ]
+  }
+ }
+]

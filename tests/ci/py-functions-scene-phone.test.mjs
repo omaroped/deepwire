@@ -33,6 +33,13 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PY = "src/components/animations/python";
 const sceneSrc = readFileSync(join(ROOT, PY, "py-functions-scene.tsx"), "utf8");
 const mobSrc = readFileSync(join(ROOT, PY, "py-functions-scene-mobile.tsx"), "utf8");
+/* D15-line round 12: the mobile composition split at the 400-line cap
+   (py-functions-scene-mobile-parts.tsx — the py-sets/py-dicts parts
+   pattern). The phone law scans the MOBILE+PARTS UNION — tighter than
+   the single-file era (more code under the same floors), never weaker
+   (the 80f205be py-types union-scan precedent). */
+const partsSrc = readFileSync(join(ROOT, PY, "py-functions-scene-mobile-parts.tsx"), "utf8");
+const mobUnion = mobSrc + "\n" + partsSrc;
 
 /* ============================================================
    A. the SSR-safe narrow branch
@@ -48,12 +55,12 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
 ok("the mobile composition renders the 390×680 Scene",
   mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
 {
-  const sizes = [...mobSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
-  const fonts = [...mobSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  const sizes = [...mobUnion.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  const fonts = [...mobUnion.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   ok(`every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
   ok(`every authored chip fontSize ≥ 16 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 16);
-  const xs = [...mobSrc.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
-  const ys = [...mobSrc.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
+  const xs = [...mobUnion.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
+  const ys = [...mobUnion.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
   ok(`all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
   ok(`all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
 }
@@ -62,8 +69,8 @@ ok("the mobile composition renders the 390×680 Scene",
    C. labels by reference — no inline bilingual, EN digit law
    ============================================================ */
 
-ok("the mobile file imports the typed labels (no inline catalog)",
-  mobSrc.includes("py-functions-scene-texts") && !mobSrc.includes('"ar"'));
+ok("the mobile files import the typed labels + verbatim code constants (no inline catalog)",
+  mobSrc.includes("py-functions-labels") && partsSrc.includes("py-functions-scene-texts") && !mobUnion.includes('"ar"'));
 {
   const noArabicDigits = (s) => ![...s].some((ch) => ch >= "\u0660" && ch <= "\u0669");
   for (const [name, L] of Object.entries(PY_FUNCTIONS_SCENE_LABELS.en)) {
@@ -82,6 +89,7 @@ ok("the mobile file imports the typed labels (no inline catalog)",
 for (const [f, src] of [
   ["py-functions-scene.tsx", sceneSrc],
   ["py-functions-scene-mobile.tsx", mobSrc],
+  ["py-functions-scene-mobile-parts.tsx", partsSrc],
 ]) {
   const n = src.endsWith("\n") ? src.split("\n").length - 1 : src.split("\n").length;
   ok(`py-functions file ${f} ≤ 400 lines (${n})`, n <= 400);

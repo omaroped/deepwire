@@ -1,0 +1,270 @@
+{
+ "tag": "prefix",
+ "base": "http://127.0.0.1:4311",
+ "frames": [
+  {
+   "name": "fl65-prefix-osi-360-ar.png",
+   "concept": "osi",
+   "w": 360,
+   "lang": "ar",
+   "clipPx": 37,
+   "svgOver": 35.8,
+   "svgH": 173.3,
+   "frameCh": 184,
+   "md5": "df941ad50b3d57eb47ab39f386c77d83"
+  },
+  {
+   "name": "fl65-prefix-dhcp-360-ar.png",
+   "concept": "dhcp",
+   "w": 360,
+   "lang": "ar",
+   "clipPx": 62,
+   "svgOver": 61.4,
+   "svgH": 173.3,
+   "frameCh": 184,
+   "md5": "8408ef4f7b6967aae8a905d9e60c5f91"
+  },
+  {
+   "name": "fl65-prefix-dns-360-ar.png",
+   "concept": "dns",
+   "w": 360,
+   "lang": "ar",
+   "clipPx": 88,
+   "svgOver": 87,
+   "svgH": 173.3,
+   "frameCh": 184,
+   "md5": "7cf5d09cc986116f5179212259c8dbc9"
+  },
+  {
+   "name": "fl65-prefix-rb-slam-360-ar.png",
+   "concept": "rb-slam",
+   "w": 360,
+   "lang": "ar",
+   "clipPx": 228,
+   "svgOver": 61.4,
+   "svgH": 173.3,
+   "frameCh": 184,
+   "md5": "36c2a9e47dd6ba4d99399d8f49ce9738"
+  },
+  {
+   "name": "fl65-prefix-osi-360-en.png",
+   "concept": "osi",
+   "w": 360,
+   "lang": "en",
+   "clipPx": 34,
+   "svgOver": 32.6,
+   "svgH": 173.3,
+   "frameCh": 184,
+   "md5": "aadf68c6043a32d833f1a4802337ccd0"
+  },
+  {
+   "name": "fl65-prefix-dhcp-360-en.png",
+   "concept": "dhcp",
+   "w": 360,
+   "lang": "en",
+   "clipPx": 77,
+   "svgOver": 76.3,
+   "svgH": 173.3,
+   "frameCh": 184,
+   "md5": "f9867b9252834e4764124ef79270de4f"
+  },
+  {
+   "name": "fl65-prefix-dns-360-en.png",
+   "concept": "dns",
+   "w": 360,
+   "lang": "en",
+   "clipPx": 121,
+   "svgOver": 120.3,
+   "svgH": 173.3,
+   "frameCh": 184,
+   "md5": "df7cbd10b33063284030faa913a7ad1c"
+  },
+  {
+   "name": "fl65-prefix-rb-slam-360-en.png",
+   "concept": "rb-slam",
+   "w": 360,
+   "lang": "en",
+   "clipPx": 238,
+   "svgOver": 76.3,
+   "svgH": 173.3,
+   "frameCh": 184,
+   "md5": "e6cbc9cdb6b9c27bd2fdcaa06cb8c2fb"
+  },
+  {
+   "name": "fl65-prefix-osi-390-ar.png",
+   "concept": "osi",
+   "w": 390,
+   "lang": "ar",
+   "clipPx": 0,
+   "svgOver": -3.3,
+   "svgH": 190.1,
+   "frameCh": 240,
+   "md5": "2d8c7431c14079e35e212d2c96efe316"
+  },
+  {
+   "name": "fl65-prefix-dhcp-390-ar.png",
+   "concept": "dhcp",
+   "w": 390,
+   "lang": "ar",
+   "clipPx": 0,
+   "svgOver": -3.3,
+   "svgH": 190.1,
+   "frameCh": 240,
+   "md5": "1719f17a11efa29466e4b72cd6bf59fe"
+  },
+  {
+   "name": "fl65-prefix-dns-390-ar.png",
+   "concept": "dns",
+   "w": 390,
+   "lang": "ar",
+   "clipPx": 23,
+   "svgOver": 22.3,
+   "svgH": 190.1,
+   "frameCh": 240,
+   "md5": "a9ed82ffe68800d2fbab6fed8a59c415"
+  },
+  {
+   "name": "fl65-prefix-rb-slam-390-ar.png",
+   "concept": "rb-slam",
+   "w": 390,
+   "lang": "ar",
+   "clipPx": 163,
+   "svgOver": -3.3,
+   "svgH": 190.1,
+   "frameCh": 240,
+   "md5": "9988bda84f6017c0dd29f002f2873ce5"
+  },
+  {
+   "name": "fl65-prefix-osi-390-en.png",
+   "concept": "osi",
+   "w": 390,
+   "lang": "en",
+   "clipPx": 0,
+   "svgOver": -6.5,
+   "svgH": 190.1,
+   "frameCh": 240,
+   "md5": "5018ab005596d2d7a21640853cc31e3e"
+  },
+  {
+   "name": "fl65-prefix-dhcp-390-en.png",
+   "concept": "dhcp",
+   "w": 390,
+   "lang": "en",
+   "clipPx": 16,
+   "svgOver": 15.1,
+   "svgH": 190.1,
+   "frameCh": 240,
+   "md5": "4f059fe1dca48d4e2756ca15ce9deb40"
+  },
+  {
+   "name": "fl65-prefix-dns-390-en.png",
+   "concept": "dns",
+   "w": 390,
+   "lang": "en",
+   "clipPx": 38,
+   "svgOver": 37.1,
+   "svgH": 190.1,
+   "frameCh": 240,
+   "md5": "58b03aabd7bb17aacc4445e83841f888"
+  },
+  {
+   "name": "fl65-prefix-rb-slam-390-en.png",
+   "concept": "rb-slam",
+   "w": 390,
+   "lang": "en",
+   "clipPx": 177,
+   "svgOver": 15.1,
+   "svgH": 190.1,
+   "frameCh": 240,
+   "md5": "63ea371c8cb77c39f623a88d2dd3f7c7"
+  },
+  {
+   "name": "fl65-prefix-osi-1440-ar.png",
+   "concept": "osi",
+   "w": 1440,
+   "lang": "ar",
+   "clipPx": 0,
+   "svgOver": 0,
+   "svgH": 606.4,
+   "frameCh": 606,
+   "md5": "3294edcb141308f9117b0c67dc8288d7"
+  },
+  {
+   "name": "fl65-prefix-dhcp-1440-ar.png",
+   "concept": "dhcp",
+   "w": 1440,
+   "lang": "ar",
+   "clipPx": 0,
+   "svgOver": 0,
+   "svgH": 606.4,
+   "frameCh": 606,
+   "md5": "f3f68616759dd52298a396a5a994db0f"
+  },
+  {
+   "name": "fl65-prefix-dns-1440-ar.png",
+   "concept": "dns",
+   "w": 1440,
+   "lang": "ar",
+   "clipPx": 0,
+   "svgOver": 0,
+   "svgH": 606.4,
+   "frameCh": 606,
+   "md5": "1f6093674cd178f260bbca4499062497"
+  },
+  {
+   "name": "fl65-prefix-rb-slam-1440-ar.png",
+   "concept": "rb-slam",
+   "w": 1440,
+   "lang": "ar",
+   "clipPx": 0,
+   "svgOver": 0,
+   "svgH": 606.4,
+   "frameCh": 606,
+   "md5": "7a4919c62d78a9dfc276d35daf6ac734"
+  },
+  {
+   "name": "fl65-prefix-osi-1440-en.png",
+   "concept": "osi",
+   "w": 1440,
+   "lang": "en",
+   "clipPx": 0,
+   "svgOver": 0,
+   "svgH": 606.4,
+   "frameCh": 606,
+   "md5": "1dda0fe2a5b37817d7a54c2711287b44"
+  },
+  {
+   "name": "fl65-prefix-dhcp-1440-en.png",
+   "concept": "dhcp",
+   "w": 1440,
+   "lang": "en",
+   "clipPx": 0,
+   "svgOver": 0,
+   "svgH": 606.4,
+   "frameCh": 606,
+   "md5": "1f97eefc3db9eb5b9e72ccd29daece21"
+  },
+  {
+   "name": "fl65-prefix-dns-1440-en.png",
+   "concept": "dns",
+   "w": 1440,
+   "lang": "en",
+   "clipPx": 0,
+   "svgOver": 0,
+   "svgH": 606.4,
+   "frameCh": 606,
+   "md5": "3f4878f61e153589eae950cc0901ca40"
+  },
+  {
+   "name": "fl65-prefix-rb-slam-1440-en.png",
+   "concept": "rb-slam",
+   "w": 1440,
+   "lang": "en",
+   "clipPx": 0,
+   "svgOver": 0,
+   "svgH": 606.4,
+   "frameCh": 606,
+   "md5": "502363bbd17fcd5fa504b9bceac0b8df"
+  }
+ ]
+}

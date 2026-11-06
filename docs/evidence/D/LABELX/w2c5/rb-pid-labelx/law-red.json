@@ -1,0 +1,200 @@
+[
+ {
+  "id": "rb-pid",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«فجوة الخطأ» (915,507) crossed by a line sw=1.2 near (936,508)",
+  "sig": "فجوة الخطأ@915,507|line@936,469,0x89"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the command reaches the rob…» (950,501) crossed by a path sw=2.0 near (1125,501)",
+  "sig": "the command reaches the rob…@950,501|path@1075,435,51x153"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the measurement rides home» (330,474) crossed by a path sw=2.0 near (343,492)",
+  "sig": "the measurement rides home@330,474|path@342,408,52x150"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 1440,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«the error gap» (907,507) crossed by a line sw=1.2 near (936,508)",
+  "sig": "the error gap@907,507|line@936,469,0x89"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«فجوة الخطأ» (258,296) crossed by a line sw=2.0 near (283,296)",
+  "sig": "فجوة الخطأ@258,296|line@283,284,0x35"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«٢٠» (332,294) ∩ «الزمن · ث» (306,308) by 11×4 px",
+  "sig": "٢٠@332,294|الزمن · ث@306,308"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«P» (315,331) ∩ «I» (317,344) by 6×4 px",
+  "sig": "P@315,331|I@317,344"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«I» (317,344) ∩ «D» (315,358) by 6×4 px",
+  "sig": "I@317,344|D@315,358"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the target» (89,235) crossed by a path sw=2.4 near (150,238)",
+  "sig": "the target@89,235|path@125,234,142x12"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the controller» (241,228) crossed by a path sw=2.4 near (241,238)",
+  "sig": "the controller@241,228|path@125,234,142x12"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«the error gap» (247,296) crossed by a line sw=2.0 near (283,296)",
+  "sig": "the error gap@247,296|line@283,284,0x35"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«20» (330,294) ∩ «time · s» (310,308) by 16×4 px",
+  "sig": "20@330,294|time · s@310,308"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«P» (315,331) ∩ «I» (317,344) by 6×4 px",
+  "sig": "P@315,331|I@317,344"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 390,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«I» (317,344) ∩ «D» (315,358) by 6×4 px",
+  "sig": "I@317,344|D@315,358"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الهدف المطلوب» (71,231) crossed by a path sw=2.4 near (139,234)",
+  "sig": "الهدف المطلوب@71,231|path@116,229,129x11"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الهدف المطلوب» (71,231) crossed by a line sw=3.4 near (71,230)",
+  "sig": "الهدف المطلوب@71,231|line@71,226,0x19"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«المتحكم» (240,224) ∩ «PID» (251,238) by 22×2 px",
+  "sig": "المتحكم@240,224|PID@251,238"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-line",
+  "detail": "«فجوة الخطأ» (236,286) crossed by a line sw=2.0 near (260,286)",
+  "sig": "فجوة الخطأ@236,286|line@260,275,0x32"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«نيوتن» (283,305) crossed by a path sw=2.4 near (284,322)",
+  "sig": "نيوتن@283,305|path@85,322,209x17"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«٢٠» (305,284) ∩ «الزمن · ث» (281,297) by 10×4 px",
+  "sig": "٢٠@305,284|الزمن · ث@281,297"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«P» (289,318) ∩ «I» (291,330) by 6×4 px",
+  "sig": "P@289,318|I@291,330"
+ },
+ {
+  "id": "rb-pid",
+  "vw": 360,
+  "lang": "ar",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«I» (291,330) ∩ «D» (289,343) by 6×4 px",
+  "sig": "I@291,330|D@289,343"
+ }
+]

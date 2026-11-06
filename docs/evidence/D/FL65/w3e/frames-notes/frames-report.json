@@ -1,0 +1,86 @@
+[
+ {
+  "cell": "notes-1440-ar",
+  "file": "fl65-rb-planning-notes-1440-ar.png",
+  "md5": "df27128d590689595e3649617b5c6c76",
+  "geom": {
+   "chromeB": 68,
+   "hdrTop": 321.5,
+   "row3Bot": 578.4,
+   "bandTop": 828,
+   "hdrAir": 253.5,
+   "bandAir": 249.6,
+   "rows": 3
+  }
+ },
+ {
+  "cell": "notes-1440-en",
+  "file": "fl65-rb-planning-notes-1440-en.png",
+  "md5": "a8316816e86c7c9569165d82281fd4fe",
+  "geom": {
+   "chromeB": 68,
+   "hdrTop": 323.2,
+   "row3Bot": 577.7,
+   "bandTop": 828,
+   "hdrAir": 255.2,
+   "bandAir": 250.3,
+   "rows": 3
+  }
+ },
+ {
+  "cell": "notes-390-ar",
+  "file": "fl65-rb-planning-notes-390-ar.png",
+  "md5": "912ca08358941b3ae6dbcf335672a0e0",
+  "geom": {
+   "chromeB": 68,
+   "hdrTop": 193.3,
+   "row3Bot": 531.1,
+   "bandTop": 652,
+   "hdrAir": 125.3,
+   "bandAir": 120.9,
+   "rows": 3
+  }
+ },
+ {
+  "cell": "notes-390-en",
+  "file": "fl65-rb-planning-notes-390-en.png",
+  "md5": "269b653cabbbe38b6379990f6fbb2751",
+  "geom": {
+   "chromeB": 68,
+   "hdrTop": 151.9,
+   "row3Bot": 572.9,
+   "bandTop": 652,
+   "hdrAir": 83.9,
+   "bandAir": 79.1,
+   "rows": 3
+  }
+ },
+ {
+  "cell": "notes-360-ar",
+  "file": "fl65-rb-planning-notes-360-ar.png",
+  "md5": "07b6e729600f02f45f80f851db2332ce",
+  "geom": {
+   "chromeB": 68,
+   "hdrTop": 141.4,
+   "row3Bot": 479.1,
+   "bandTop": 548,
+   "hdrAir": 73.4,
+   "bandAir": 68.9,
+   "rows": 3
+  }
+ },
+ {
+  "cell": "notes-360-en",
+  "file": "fl65-rb-planning-notes-360-en.png",
+  "md5": "fa32691edd67d20aa19a2b24268d91b0",
+  "geom": {
+   "chromeB": 68,
+   "hdrTop": 100,
+   "row3Bot": 521,
+   "bandTop": 548,
+   "hdrAir": 32,
+   "bandAir": 27,
+   "rows": 3
+  }
+ }
+]

@@ -58,12 +58,12 @@ import {
 import { manhattan } from "@/lib/planning/astar";
 import {
   ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, INK3, VIEW,
-  clamp01, lerp, smooth, StageGrid, CellRect, WorldPath, fillTpl, fmtCount,
+  clamp01, lerp, smooth, StageGrid, StageBadges, CellRect, WorldPath, fillTpl, fmtCount,
 } from "./rb-planning-scene-parts";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
-import { MStepMap, MStepExpand, MStepPath, MStepDrive, MStepGreedy } from "./rb-planning-scene-mobile";
+import { RbPlanningMobileScene, MStepMap, MStepExpand, MStepPath, MStepDrive, MStepGreedy } from "./rb-planning-scene-mobile";
 
 /* ---------- the ONE shared run (memoized inside the scenario) ---------- */
 
@@ -88,6 +88,21 @@ const GRID_R = VIEW.toScreen({ x: COLS * RES, y: 0 }).x;
 
 /* the drawn portion of the path polyline: `upto` whole segments
    + a partial one — a pure function of the player clock */
+/* LABELX: the route's two END cells pull back 0.4 of a cell step toward
+   the interior — the A/B badge rings own their centres; the route ink
+   (drawn + ghost) stops at the ring edge instead of under the letters */
+function trimEnds(pts: WorldPt[]): WorldPt[] {
+  if (pts.length < 2) return pts;
+  const t = (from: WorldPt, to: WorldPt): WorldPt => ({
+    x: q2(from.x + (to.x - from.x) * 0.4),
+    y: q2(from.y + (to.y - from.y) * 0.4),
+  });
+  const out = pts.slice();
+  out[0] = t(out[0], out[1]);
+  out[out.length - 1] = t(out[out.length - 1], out[out.length - 2]);
+  return out;
+}
+
 function drawnPath(upto: number, frac: number): WorldPt[] {
   const pts: WorldPt[] = [];
   for (let i = 0; i <= Math.min(upto, N - 1); i++) pts.push(pathCenter(i));
@@ -96,6 +111,7 @@ function drawnPath(upto: number, frac: number): WorldPt[] {
     const b = pathCenter(upto + 1);
     pts.push({ x: q2(lerp(a.x, b.x, frac)), y: q2(lerp(a.y, b.y, frac)) });
   }
+  if (upto >= N - 1) return trimEnds(pts);
   return pts;
 }
 
@@ -112,15 +128,22 @@ export function RbPlanningScene({ step, stepT = 0, labels }: GuidedSceneProps<Rb
      render matches the server's desktop tree. */
   const narrow = useNarrowViewport(640);
   if (narrow) {
+    /* FL65 follow-up (ORDERS 21:58 class 1, the born-RED
+       rb-planning-phone-fit law's fix): the accepted rb-fsm/rb-frames/
+       rb-ai narrow branch — each MStep* owns one MStage svg (the
+       DESKTOP 960×540 box — the stage OWNS the first-view band at
+       rest, svgOver < 0 on both 390/360) plus one MPanel HTML teaching
+       card that portals to the end of the overlay's narration card.
+       The old 390×680 portrait svg overflowed the bounded window
+       (svgOver 352.8/356.5 — the grid bottom + start cell A cut). */
     return (
-      <Scene title={L.title} dwg="DWG RBT-11 · PLANNING" accentVar={ACC} w={390} h={680}>
-        <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
+      <RbPlanningMobileScene labels={L}>
         {step === 0 ? <MStepMap labels={L} /> : null}
         {step === 1 ? <MStepExpand labels={L} stepT={stepT} /> : null}
         {step === 2 ? <MStepPath labels={L} stepT={stepT} /> : null}
         {step === 3 ? <MStepDrive labels={L} stepT={stepT} /> : null}
         {step === 4 ? <MStepGreedy labels={L} stepT={stepT} /> : null}
-      </Scene>
+      </RbPlanningMobileScene>
     );
   }
   const hints = [L.s1Hint, L.s2Hint, L.s3Hint, L.s4Hint, L.s5Hint];
@@ -159,8 +182,15 @@ export function RbPlanningScene({ step, stepT = 0, labels }: GuidedSceneProps<Rb
 /* ---------- Step 1: the map is known — why not walk straight? ---------- */
 
 function StepMap({ labels: L }: { labels: RbPlanningLabels }) {
-  const a = VIEW.toScreen(START_W);
-  const b = VIEW.toScreen(GOAL_W);
+  /* LABELX: the ghost pulls BOTH ends back 0.4 of a cell along its own
+     heading — the same ring-edge rule the route ink obeys; the bare
+     endpoint used to sit in the «A» letter's box */
+  const gdx = GOAL_W.x - START_W.x;
+  const gdy = GOAL_W.y - START_W.y;
+  const gl = Math.hypot(gdx, gdy) || 1;
+  const pull = 0.4 * RES;
+  const a = VIEW.toScreen({ x: START_W.x + (gdx / gl) * pull, y: START_W.y + (gdy / gl) * pull });
+  const b = VIEW.toScreen({ x: GOAL_W.x - (gdx / gl) * pull, y: GOAL_W.y - (gdy / gl) * pull });
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <StageGrid labels={L} />
@@ -172,6 +202,7 @@ function StepMap({ labels: L }: { labels: RbPlanningLabels }) {
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, ...EASE }}>
         <Chip x={610} y={516} label={L.ghostQ} color={DANGER} fontSize={14} h={30} />
       </motion.g>
+      <StageBadges labels={L} />
     </motion.g>
   );
 }
@@ -240,6 +271,7 @@ function StepExpand({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: num
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, ...EASE }}>
         <Chip x={870} y={216} label={L.ghLegend} color={AMBER} fontSize={14} h={30} />
       </motion.g>
+      <StageBadges labels={L} />
     </motion.g>
   );
 }
@@ -270,6 +302,7 @@ function StepPath({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: numbe
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, ...EASE }}>
         <Note x={784} y={224} w={156} title={L.pathNote} lines={[L.pathNoteBody]} color={VIOLET} size={14} />
       </motion.g>
+      <StageBadges labels={L} />
     </motion.g>
   );
 }
@@ -298,7 +331,7 @@ function StepDrive({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: numb
       {R.path.map((c, j) => (
         <CellRect key={`g${j}`} c={c.c} r={c.r} fill={VIOLET} opacity={0.14} />
       ))}
-      <WorldPath pts={R.path.map((_, j) => pathCenter(j))} color={VIOLET} width={2.4} opacity={0.32} />
+      <WorldPath pts={trimEnds(R.path.map((_, j) => pathCenter(j)))} color={VIOLET} width={2.4} opacity={0.32} />
       <MobileRobotGlyph pose={pose} view={VIEW} trail={trail} />
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, ...EASE }}>
         <Chip x={870} y={140} label={L.driveChip} color={ACC} fontSize={14} h={30} />
@@ -307,6 +340,7 @@ function StepDrive({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: numb
       <Lbl x={870} y={184} size={14} weight={700} fill={ACC}>
         {fillTpl(L.travelledLbl, { d: fmtLen(s, L.lang) })}
       </Lbl>
+      <StageBadges labels={L} />
     </motion.g>
   );
 }
@@ -331,7 +365,7 @@ function StepGreedy({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: num
       {R.path.map((c, j) => (
         <CellRect key={`g${j}`} c={c.c} r={c.r} fill={VIOLET} opacity={0.15} />
       ))}
-      <WorldPath pts={R.path.map((_, j) => pathCenter(j))} color={VIOLET} width={2.4} opacity={0.34} />
+      <WorldPath pts={trimEnds(R.path.map((_, j) => pathCenter(j)))} color={VIOLET} width={2.4} opacity={0.34} />
       {/* the greedy line — it stops at the wall, it never reaches B */}
       <line x1={a.x} y1={a.y} x2={e.x} y2={e.y} stroke={DANGER} strokeWidth={3} strokeLinecap="round" opacity={0.9} />
       {hs && (
@@ -351,6 +385,7 @@ function StepGreedy({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: num
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, ...EASE }}>
         <Note x={784} y={120} w={156} title={L.nav2Title} lines={[L.nav2Body]} color={CYAN} size={14} />
       </motion.g>
+      <StageBadges labels={L} />
     </motion.g>
   );
 }

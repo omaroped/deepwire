@@ -1,0 +1,13 @@
+… building (standalone missing or stale — src/ newer than BUILD_ID)
+server up at http://127.0.0.1:35753
+OK rbfsm-ar-390-s1-split.png (texts 5, clipPx 0, svgH 190.1)
+OK rbfsm-ar-390-s2-split.png (texts 7, clipPx 0, svgH 190.1)
+OK rbfsm-ar-390-s3-split.png (texts 7, clipPx 0, svgH 190.1)
+OK rbfsm-ar-390-s4-split.png (texts 11, clipPx 0, svgH 190.1)
+OK rbfsm-ar-390-s5-split.png (texts 7, clipPx 0, svgH 190.1)
+OK rbfsm-en-390-s1-split.png (texts 5, clipPx 0, svgH 190.1)
+OK rbfsm-en-390-s2-split.png (texts 7, clipPx 0, svgH 190.1)
+OK rbfsm-en-390-s3-split.png (texts 7, clipPx 0, svgH 190.1)
+OK rbfsm-en-390-s4-split.png (texts 11, clipPx 0, svgH 190.1)
+OK rbfsm-en-390-s5-split.png (texts 7, clipPx 0, svgH 190.1)
+done: 10 ok, 0 failed

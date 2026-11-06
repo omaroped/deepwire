@@ -1,0 +1,2 @@
+2485ac7950b83de5f0b065210641ad3a  census-after/w7c-d17-census.json
+58bf4599628a6b6bcabb6c3b3820655d  census-after/d17-census-red.txt

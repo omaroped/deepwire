@@ -1,0 +1,35 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 7 concepts · langs=en · viewports=360x740
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T07:36:26.719Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=10 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-12/shots)
+rows: 14 total · 9 geometry finding row(s) across 2 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED robotics/rb-sensors@360:en:s1:label-crosses-line:1@171,252|line@67,257,118x30
+    «1» (171,252) crossed by a line sw=1.0 near (172,261)
+RED robotics/rb-sensors@360:en:s1:label-crosses-label:the encoder@251,228|wheel@268,241
+    «the encoder» (251,228) ∩ «wheel» (268,241) by 35×2 px
+RED robotics/rb-sensors@360:en:s1:label-crosses-label:0@281,315|ticks@273,329
+    «0» (281,315) ∩ «ticks» (273,329) by 8×4 px
+RED robotics/rb-sensors@360:en:s2:label-crosses-label:the encoder@251,228|wheel@268,241
+    «the encoder» (251,228) ∩ «wheel» (268,241) by 35×2 px
+RED robotics/rb-sensors@360:en:s2:label-crosses-label:0@281,315|ticks@273,329
+    «0» (281,315) ∩ «ticks» (273,329) by 8×4 px
+RED robotics/rb-sensors@360:en:s3:label-crosses-line:IMU@274,229|line@285,244,0x21
+    «IMU» (274,229) crossed by a line sw=4.0 near (285,245)
+RED robotics/rb-ros@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-ros@360:en:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-ros@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-ros@360:en:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-ros@360:en:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-safety@360:en:s2:label-crosses-line:2@171,424|path@91,423,152x76
+    «2» (171,424) crossed by a path sw=2.0 near (177,424)
+RED robotics/rb-safety@360:en:s4:label-crosses-label:1@104,307|stop 50 cm · 30 cm@58,303
+    «1» (104,307) ∩ «stop 50 cm · 30 cm» (58,303) by 8×12 px
+RED robotics/rb-safety@360:en:s4:label-crosses-label:2@126,307|stop 50 cm · 30 cm@58,303
+    «2» (126,307) ∩ «stop 50 cm · 30 cm» (58,303) by 8×12 px

@@ -1,0 +1,218 @@
+[
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الروبوت» (521,580) crossed by a line sw=1.0 near (530,582)",
+  "sig": "الروبوت@521,580|line@509,541,32x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الروبوت» (521,580) crossed by a line sw=1.0 near (541,580)",
+  "sig": "الروبوت@521,580|line@541,541,0x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«الروبوت» (521,580) crossed by a line sw=1.0 near (552,582)",
+  "sig": "الروبوت@521,580|line@541,541,32x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (517,581)",
+  "sig": "the rover@514,580|line@472,541,70x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (530,582)",
+  "sig": "the rover@514,580|line@509,541,32x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (541,580)",
+  "sig": "the rover@514,580|line@541,541,0x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (552,582)",
+  "sig": "the rover@514,580|line@541,541,32x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (565,581)",
+  "sig": "the rover@514,580|line@541,541,70x119"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 1440,
+  "lang": "en",
+  "step": 4,
+  "kind": "label-crosses-label",
+  "detail": "«DWG RBT-06 · SENSOR SUITE» (206,748) ∩ «the camera is wide, the ult…» (458,744) by 23×13 px",
+  "sig": "DWG RBT-06 · SENSOR SUITE@206,748|the camera is wide, the ult…@458,744"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (65,326) crossed by a line sw=5.0 near (64,346)",
+  "sig": "the rover@65,326|line@39,346,211x0"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«the rover» (65,326) crossed by a line sw=1.0 near (113,326)",
+  "sig": "the rover@65,326|line@71,297,70x49"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«1» (185,258) crossed by a line sw=1.0 near (186,268)",
+  "sig": "1@185,258|line@71,264,130x33"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«the encoder» (274,232) ∩ «wheel» (292,246) by 37×4 px",
+  "sig": "the encoder@274,232|wheel@292,246"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 390,
+  "lang": "en",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«0» (306,327) ∩ «ticks» (296,343) by 9×5 px",
+  "sig": "0@306,327|ticks@296,343"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«the encoder» (274,232) ∩ «wheel» (292,246) by 37×4 px",
+  "sig": "the encoder@274,232|wheel@292,246"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 390,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«0» (306,327) ∩ «ticks» (296,343) by 9×5 px",
+  "sig": "0@306,327|ticks@296,343"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 390,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«IMU» (297,233) crossed by a line sw=4.0 near (310,252)",
+  "sig": "IMU@297,233|line@310,250,0x23"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-line",
+  "detail": "«١» (173,252) crossed by a line sw=1.0 near (174,260)",
+  "sig": "١@173,252|line@67,257,118x30"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 360,
+  "lang": "ar",
+  "step": 1,
+  "kind": "label-crosses-label",
+  "detail": "«٠» (283,315) ∩ «نقرة» (277,329) by 4×4 px",
+  "sig": "٠@283,315|نقرة@277,329"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 360,
+  "lang": "ar",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«٠» (283,315) ∩ «نقرة» (277,329) by 4×4 px",
+  "sig": "٠@283,315|نقرة@277,329"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 360,
+  "lang": "ar",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«IMU» (274,229) crossed by a line sw=4.0 near (285,245)",
+  "sig": "IMU@274,229|line@285,244,0x21"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«the encoder» (251,228) ∩ «wheel» (268,241) by 35×2 px",
+  "sig": "the encoder@251,228|wheel@268,241"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 360,
+  "lang": "en",
+  "step": 2,
+  "kind": "label-crosses-label",
+  "detail": "«0» (281,315) ∩ «ticks» (273,329) by 8×4 px",
+  "sig": "0@281,315|ticks@273,329"
+ },
+ {
+  "id": "rb-sensors",
+  "vw": 360,
+  "lang": "en",
+  "step": 3,
+  "kind": "label-crosses-line",
+  "detail": "«IMU» (274,229) crossed by a line sw=4.0 near (285,245)",
+  "sig": "IMU@274,229|line@285,244,0x21"
+ }
+]

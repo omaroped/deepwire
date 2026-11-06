@@ -1,0 +1,47 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 8 concepts · langs=en · viewports=1440x900
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T03:36:16.249Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=9 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-02/shots)
+rows: 20 total · 20 geometry finding row(s) across 4 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED robotics/rb-pid@1440:en:s1:label-crosses-line:the command reaches the rob…@950,501|path@1075,435,51x153
+    «the command reaches the rob…» (950,501) crossed by a path sw=2.0 near (1125,501)
+RED robotics/rb-pid@1440:en:s1:label-crosses-line:the measurement rides home@330,474|path@342,408,52x150
+    «the measurement rides home» (330,474) crossed by a path sw=2.0 near (343,492)
+RED robotics/rb-pid@1440:en:s2:label-crosses-line:the error gap@907,507|line@936,469,0x89
+    «the error gap» (907,507) crossed by a line sw=1.2 near (936,508)
+RED robotics/rb-kinematics@1440:en:s1:label-crosses-line:l1 = 0.42 m@685,510|line@710,514,50x45
+    «l1 = 0.42 m» (685,510) crossed by a line sw=1.2 near (748,526)
+RED robotics/rb-kinematics@1440:en:s1:label-crosses-line:2@806,531|line@763,541,150x7
+    «2» (806,531) crossed by a line sw=1.2 near (816,545)
+RED robotics/rb-kinematics@1440:en:s1:label-crosses-label:1@684,524|l1 = 0.42 m@685,510
+    «1» (684,524) ∩ «l1 = 0.42 m» (685,510) by 10×3 px
+RED robotics/rb-kinematics@1440:en:s3:label-crosses-line:1@684,524|line@516,482,168x43
+    «1» (684,524) crossed by a line sw=2.0 near (684,525)
+RED robotics/rb-kinematics@1440:en:s4:label-crosses-line:x@749,558|path@686,570,67x27
+    «x» (749,558) crossed by a path sw=1.4 near (750,570)
+RED robotics/rb-kinematics@1440:en:s4:label-crosses-line:y@716,526|line@720,547,0x18
+    «y» (716,526) crossed by a line sw=1.6 near (720,547)
+RED robotics/rb-ik@1440:en:s2:label-crosses-line:⁦θ1 = 80.2°⁩@484,594|line@448,561,178x99
+    «⁦θ1 = 80.2°⁩» (484,594) crossed by a line sw=1.8 near (538,610)
+RED robotics/rb-ik@1440:en:s2:label-crosses-line:⁦l1 = 0.50 m⁩@396,523|line@448,418,40x242
+    «⁦l1 = 0.50 m⁩» (396,523) crossed by a line sw=11.0 near (467,544)
+RED robotics/rb-ik@1440:en:s4:label-crosses-line:drag me@756,534|circle@399,387,365x365
+    «drag me» (756,534) crossed by a circle sw=2.6 near (762,536)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:ranging the landmarks weigh…@849,210|line@950,152,6x95
+    «ranging the landmarks weigh…» (849,210) crossed by a line sw=1.4 near (953,211)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:DWG RBT-09 · LOCALIZATION@206,748|line@351,735,44x18
+    «DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.4 near (351,753)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:ranging the landmarks weigh…@849,210|line@912,182,1x65
+    «ranging the landmarks weigh…» (849,210) crossed by a line sw=1.4 near (912,212)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:1@434,679|line@440,525,172x165
+    «1» (434,679) crossed by a line sw=1.4 near (445,686)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:2@995,679|line@612,525,388x165
+    «2» (995,679) crossed by a line sw=1.4 near (997,689)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:3@995,281|line@612,292,388x233
+    «3» (995,281) crossed by a line sw=1.4 near (997,294)
+RED robotics/rb-localization@1440:en:s3:label-crosses-line:4@434,281|line@440,292,172x233
+    «4» (434,281) crossed by a line sw=1.4 near (444,297)
+RED robotics/rb-localization@1440:en:s4:label-crosses-line:DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13
+    «DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.0 near (351,753)

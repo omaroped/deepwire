@@ -1,0 +1,15 @@
+# dhcp-band-fit red — 2026-11-05T19:08:08.949Z
+contract: at 390 the dhcp band svg fits the bounded .dw-stage-frame window at rest (box inside, clipPx <= 1) AND the fixed title box holds the whole 16 px title AND the svg top is lang-independent (|EN-AR| <= 1 px, s1..s5) — the NET-390 header class
+slices: DHCP_BF_VW=* DHCP_BF_LOC=* DHCP_BF_STEPS=*
+ROW COUNT: 15 rows, 10 red
+failures: 10
+dhcp-390-en-s1: svg 249..439.1 vs frame 184..424 (clip 16, svgOver 15.1)
+dhcp-390-en-s2: svg 249..439.1 vs frame 184..424 (clip 16, svgOver 15.1)
+dhcp-390-en-s3: svg 249..439.1 vs frame 184..424 (clip 16, svgOver 15.1)
+dhcp-390-en-s4: svg 249..439.1 vs frame 184..424 (clip 16, svgOver 15.1)
+dhcp-390-en-s5: svg 249..439.1 vs frame 184..424 (clip 16, svgOver 15.1)
+dhcp-parity-s1: EN svg top 249 vs AR 230.6 (Δ 18.4 px > 1 — the title wraps in EN)
+dhcp-parity-s2: EN svg top 249 vs AR 230.6 (Δ 18.4 px > 1 — the title wraps in EN)
+dhcp-parity-s3: EN svg top 249 vs AR 230.6 (Δ 18.4 px > 1 — the title wraps in EN)
+dhcp-parity-s4: EN svg top 249 vs AR 230.6 (Δ 18.4 px > 1 — the title wraps in EN)
+dhcp-parity-s5: EN svg top 249 vs AR 230.6 (Δ 18.4 px > 1 — the title wraps in EN)

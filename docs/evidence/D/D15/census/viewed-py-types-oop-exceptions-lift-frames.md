@@ -5,7 +5,7 @@
 > fixes (py-types ys [32,54]→[24,46]; py-oop + py-exceptions 3-line
 > lane [54,76,98]→[50,70,90]).
 
-**The set (60 surfaces):** 3 concepts × 5 steps × AR+EN × 390+360 —
+**The set (60 surfaces):** 3 of 45 concepts × 5 steps × AR+EN × 390+360 —
 `docs/evidence/D/D15/<concept>/<concept>-s<step>-<lang>-<w>-title-air-after.png`,
 shot by `scripts/d15-py-lift-frames.mjs` on the standalone build.
 

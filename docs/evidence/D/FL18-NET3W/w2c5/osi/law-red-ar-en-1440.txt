@@ -1,0 +1,22 @@
+✓ fl18-net3w: course networking enumerated (fail-closed floor 15)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (networking, 1 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED osi s1 ar@1440 [label-crosses-line] «وظيفة واحدة لكل طابق» (653,758) crossed by a line sw=1.5 near (720,774)
+  · ar@1440 networking/osi: done
+  RED osi s1 en@1440 [label-crosses-line] «one function per floor» (646,758) crossed by a line sw=1.5 near (720,774)
+  · en@1440 networking/osi: done
+✗ FL18 net-3widths ratchet: no new failing sites outside the frozen birth list (21 keys) — got false, want true
+  NEW osi@1440:ar:s1:label-crosses-line:وظيفة واحدة لكل طابق@653,758|line@720,774,0x13
+  NEW osi@1440:en:s1:label-crosses-line:one function per floor@646,758|line@720,774,0x13
+✓ FL18 net-3widths ratchet: every key's red count only shrank
+  shots dir (evidence): /home/z/w2c5/docs/evidence/D/FL18-NET3W/w2c5/osi/shots-before
+  census rows → /home/z/w2c5/docs/evidence/D/FL18-NET3W/w2c5/osi/fl18-net3w-census-ar.en-1440.json
+  catalog → /home/z/w2c5/docs/evidence/D/FL18-NET3W/w2c5/osi/law-red-net3w-ar.en-1440.txt
+  label-crosses-line: 2
+fl18-net-3widths-label-crossing: 1 networking concepts × 1440 px × ar+en — 2 finding row(s) across 1 concepts (worst: osi = 2) — 2 birth frame(s) in /home/z/w2c5/docs/evidence/D/FL18-NET3W/w2c5/osi/shots-before
+fl18-net-3widths-label-crossing: ✗ findings above — BORN RED, UNWIRED (reports-only lane; the catalog is docs/evidence/FL18/fl18-net3w-census.json)

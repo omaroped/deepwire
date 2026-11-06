@@ -4,7 +4,7 @@ status: census-done — born-RED census = ZERO RED rows across 25 laws; §5 spec
 census (tip 120f0a3, docs/evidence/D/FL17/CENSUS.md + census/<law>.log + MD5SUMS):
 - All 25 `tests/ci/rb-*.test.mjs` laws run by hand: exit 0, ZERO born-RED rows for the 14 in-scope concepts.
 - rb-planning-astar's single "FAIL" grep hit is the law's own positive assert (the greedy line must fail the shipped layout).
-- rb-label-crossing: static ratchet GREEN 0 findings (15 concepts × 3 viewports × ar+en); browser phase env-skipped (sandbox precedent, disclosed).
+- rb-label-crossing: static ratchet GREEN 0 findings (15 of 45 concepts × 3 viewports × ar+en); browser phase env-skipped (sandbox precedent, disclosed).
 - rb-kinematics law GREEN but OUT of scope (w5c's lane) — log not retained, not claimed.
 plan (the §5 SPEC half, DIRECTOR.md §5 step plans per concept):
 - p1: re-read §5 per concept; walk the served pages (AR+EN, 1440+390, guided steps + loop); check geometry, units (metres/degrees), and the numbers the pages teach against the §5 step plans; list per-concept gap rows (born rows, even at zero — the law half above already ratchets).

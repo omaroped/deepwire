@@ -1,0 +1,49 @@
+✓ the scene owns the SSR-safe narrow branch (useNarrowViewport 640)
+✓ the mobile composition renders the 390×680 Scene
+✓ every authored Lbl size ≥ 16 u (min 16)
+✓ every authored chip fontSize ≥ 16 u (min 16)
+✓ all 79 literal x coordinates inside 0..390 (Fade props excluded by name)
+✓ all 71 literal y coordinates inside 0..680 (Fade props excluded by name)
+✓ the s1 code-band arithmetic is readable (panel ROW_H/BAR_PAD_Y/band y)
+✓ the s1 verdict geometry is readable (traceback/chip/noNet pinned)
+✓ s1 traceback tag misses the code band 101..133 (span 143..157)
+✓ s1 everything-halted chip body misses the code band 101..133 (span 137..163)
+✓ s1 no-net label misses the code band 101..133 (span 143..157)
+✓ the running lines ride the D15 shared panel (the accepted conversion)
+✓ the mobile composition renders all five steps (has PyExceptionsHaltFit)
+✓ the mobile composition renders all five steps (has StepNet)
+✓ the mobile composition renders all five steps (has PyExceptionsTypesFit)
+✓ the mobile composition renders all five steps (has StepElseFinally)
+✓ the mobile composition renders all five steps (has StepRaise)
+✓ the census-red steps ride the compact 390×230 bounded-fit redraw (routed)
+✓ the mobile file imports the typed labels (no inline catalog)
+✓ py-exceptions EN label lang carries no Arabic-Indic digits
+✓ py-exceptions EN label title carries no Arabic-Indic digits
+✓ py-exceptions EN label s1Hint carries no Arabic-Indic digits
+✓ py-exceptions EN label s2Hint carries no Arabic-Indic digits
+✓ py-exceptions EN label s3Hint carries no Arabic-Indic digits
+✓ py-exceptions EN label s4Hint carries no Arabic-Indic digits
+✓ py-exceptions EN label s5Hint carries no Arabic-Indic digits
+✓ py-exceptions EN label haltEverything carries no Arabic-Indic digits
+✓ py-exceptions EN label traceback carries no Arabic-Indic digits
+✓ py-exceptions EN label theNet carries no Arabic-Indic digits
+✓ py-exceptions EN label caught carries no Arabic-Indic digits
+✓ py-exceptions EN label programContinues carries no Arabic-Indic digits
+✓ py-exceptions EN label specificType carries no Arabic-Indic digits
+✓ py-exceptions EN label elseChip carries no Arabic-Indic digits
+✓ py-exceptions EN label finallyChip carries no Arabic-Indic digits
+✓ py-exceptions EN label raiseChip carries no Arabic-Indic digits
+✓ py-exceptions EN label yourError carries no Arabic-Indic digits
+✓ py-exceptions EN label valueError carries no Arabic-Indic digits
+✓ py-exceptions EN label noNet carries no Arabic-Indic digits
+✓ py-exceptions EN label riskyWork carries no Arabic-Indic digits
+✓ py-exceptions EN label elseRuns carries no Arabic-Indic digits
+✓ py-exceptions EN label exceptHandles carries no Arabic-Indic digits
+✓ py-exceptions EN label successLane carries no Arabic-Indic digits
+✓ py-exceptions EN label errorLane carries no Arabic-Indic digits
+✓ py-exceptions EN label alwaysRuns carries no Arabic-Indic digits
+✓ py-exceptions EN label handler carries no Arabic-Indic digits
+✓ py-exceptions EN label varsTitle carries no Arabic-Indic digits
+✓ py-exceptions EN label flowArrow carries no Arabic-Indic digits
+✓ py-exceptions file py-exceptions-scene.tsx ≤ 400 lines (217)
+✓ py-exceptions file py-exceptions-scene-mobile.tsx ≤ 400 lines (181)

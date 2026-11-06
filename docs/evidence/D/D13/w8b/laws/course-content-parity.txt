@@ -1,0 +1,6 @@
+  ✓ 45/45 concepts carry inline content — zero transitional pointers
+  ✓ byte-parity proven for 45/45 concepts (package ⇄ record ⇄ YAML ⇄ generated registry)
+  ✓ meta.order drift matches the documented set (0 legacy drone records)
+  ✓ src/content index still carries all 45 records (retirement is a separate follow-up)
+
+COURSE CONTENT PARITY: PASS

@@ -1,0 +1,27 @@
+{
+ "id": "dhcp",
+ "course": "networking",
+ "url": "http://localhost:3000/ar/networking/dhcp?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/dhcp-f0.png",
+  "/tmp/loopcensus/shots/dhcp-f1.png",
+  "/tmp/loopcensus/shots/dhcp-f2.png",
+  "/tmp/loopcensus/shots/dhcp-f3.png",
+  "/tmp/loopcensus/shots/dhcp-f4.png",
+  "/tmp/loopcensus/shots/dhcp-f5.png",
+  "/tmp/loopcensus/shots/dhcp-f6.png",
+  "/tmp/loopcensus/shots/dhcp-f7.png"
+ ],
+ "error": null,
+ "animCount": 11,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 11
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

@@ -1,0 +1,214 @@
+{
+ "concept": "py-conditions",
+ "steps": [
+  2,
+  4,
+  5
+ ],
+ "frames": [
+  {
+   "tag": "ar-390-s2",
+   "url": "ar/python/py-conditions?step=2",
+   "geom": {
+    "clipPx": 0,
+    "svgOver": -39.5,
+    "svg": {
+     "t": 184,
+     "b": 384.5,
+     "h": 200.5
+    },
+    "frame": {
+     "t": 184,
+     "b": 424
+    }
+   }
+  },
+  {
+   "tag": "ar-360-s2",
+   "url": "ar/python/py-conditions?step=2",
+   "geom": {
+    "clipPx": 0,
+    "svgOver": -1.2,
+    "svg": {
+     "t": 184,
+     "b": 366.8,
+     "h": 182.8
+    },
+    "frame": {
+     "t": 184,
+     "b": 368
+    }
+   }
+  },
+  {
+   "tag": "en-390-s2",
+   "url": "en/python/py-conditions?step=2",
+   "geom": {
+    "clipPx": 0,
+    "svgOver": -39.5,
+    "svg": {
+     "t": 184,
+     "b": 384.5,
+     "h": 200.5
+    },
+    "frame": {
+     "t": 184,
+     "b": 424
+    }
+   }
+  },
+  {
+   "tag": "en-360-s2",
+   "url": "en/python/py-conditions?step=2",
+   "geom": {
+    "clipPx": 0,
+    "svgOver": -1.2,
+    "svg": {
+     "t": 184,
+     "b": 366.8,
+     "h": 182.8
+    },
+    "frame": {
+     "t": 184,
+     "b": 368
+    }
+   }
+  },
+  {
+   "tag": "ar-390-s4",
+   "url": "ar/python/py-conditions?step=4",
+   "geom": {
+    "clipPx": 0,
+    "svgOver": -39.5,
+    "svg": {
+     "t": 184,
+     "b": 384.5,
+     "h": 200.5
+    },
+    "frame": {
+     "t": 184,
+     "b": 424
+    }
+   }
+  },
+  {
+   "tag": "ar-360-s4",
+   "url": "ar/python/py-conditions?step=4",
+   "geom": {
+    "clipPx": 0,
+    "svgOver": -1.2,
+    "svg": {
+     "t": 184,
+     "b": 366.8,
+     "h": 182.8
+    },
+    "frame": {
+     "t": 184,
+     "b": 368
+    }
+   }
+  },
+  {
+   "tag": "en-390-s4",
+   "url": "en/python/py-conditions?step=4",
+   "geom": {
+    "clipPx": 0,
+    "svgOver": -39.5,
+    "svg": {
+     "t": 184,
+     "b": 384.5,
+     "h": 200.5
+    },
+    "frame": {
+     "t": 184,
+     "b": 424
+    }
+   }
+  },
+  {
+   "tag": "en-360-s4",
+   "url": "en/python/py-conditions?step=4",
+   "geom": {
+    "clipPx": 0,
+    "svgOver": -1.2,
+    "svg": {
+     "t": 184,
+     "b": 366.8,
+     "h": 182.8
+    },
+    "frame": {
+     "t": 184,
+     "b": 368
+    }
+   }
+  },
+  {
+   "tag": "ar-390-s5",
+   "url": "ar/python/py-conditions?step=5",
+   "geom": {
+    "clipPx": 0,
+    "svgOver": -39.5,
+    "svg": {
+     "t": 184,
+     "b": 384.5,
+     "h": 200.5
+    },
+    "frame": {
+     "t": 184,
+     "b": 424
+    }
+   }
+  },
+  {
+   "tag": "ar-360-s5",
+   "url": "ar/python/py-conditions?step=5",
+   "geom": {
+    "clipPx": 0,
+    "svgOver": -1.2,
+    "svg": {
+     "t": 184,
+     "b": 366.8,
+     "h": 182.8
+    },
+    "frame": {
+     "t": 184,
+     "b": 368
+    }
+   }
+  },
+  {
+   "tag": "en-390-s5",
+   "url": "en/python/py-conditions?step=5",
+   "geom": {
+    "clipPx": 0,
+    "svgOver": -39.5,
+    "svg": {
+     "t": 184,
+     "b": 384.5,
+     "h": 200.5
+    },
+    "frame": {
+     "t": 184,
+     "b": 424
+    }
+   }
+  },
+  {
+   "tag": "en-360-s5",
+   "url": "en/python/py-conditions?step=5",
+   "geom": {
+    "clipPx": 0,
+    "svgOver": -1.2,
+    "svg": {
+     "t": 184,
+     "b": 366.8,
+     "h": 182.8
+    },
+    "frame": {
+     "t": 184,
+     "b": 368
+    }
+   }
+  }
+ ]
+}

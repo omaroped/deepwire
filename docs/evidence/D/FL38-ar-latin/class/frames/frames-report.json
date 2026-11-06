@@ -1,0 +1,329 @@
+{
+  "generatedAt": "2026-11-05T20:22:34.858Z",
+  "base": "http://127.0.0.1:3100",
+  "width": 390,
+  "frames": [
+    {
+      "lang": "ar",
+      "concept": "ip-address",
+      "file": "net3class-ip-address-ar-390.png",
+      "verdict": "OK",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "dns",
+      "file": "net3class-dns-ar-390.png",
+      "verdict": "OK",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "ports",
+      "file": "net3class-ports-ar-390.png",
+      "verdict": "OK",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "mac-address",
+      "file": "net3class-mac-address-ar-390.png",
+      "verdict": "OK",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "packets",
+      "file": "net3class-packets-ar-390.png",
+      "verdict": "OK",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "nat",
+      "file": "net3class-nat-ar-390.png",
+      "verdict": "OK",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "dhcp",
+      "file": "net3class-dhcp-ar-390.png",
+      "verdict": "OK",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "osi",
+      "file": "net3class-osi-ar-390.png",
+      "verdict": "OK",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "subnetting",
+      "file": "net3class-subnetting-ar-390.png",
+      "verdict": "OK",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "router-switch",
+      "file": "net3class-router-switch-ar-390.png",
+      "verdict": "OK",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "tcp-udp",
+      "file": "net3class-tcp-udp-ar-390.png",
+      "verdict": "OK",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "http-https",
+      "file": "net3class-http-https-ar-390.png",
+      "verdict": "OK",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "tls",
+      "file": "net3class-tls-ar-390.png",
+      "verdict": "OK",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "firewall",
+      "file": "net3class-firewall-ar-390.png",
+      "verdict": "OK",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "vpn",
+      "file": "net3class-vpn-ar-390.png",
+      "verdict": "OK",
+      "latinHits": []
+    },
+    {
+      "lang": "en",
+      "concept": "ip-address",
+      "file": "net3class-ip-address-en-390.png",
+      "verdict": "WARN: EN body missing [\"Octet\",\"Routers\",\"Loopback\"]",
+      "latinHits": [
+        "IP Address",
+        "Network Portion",
+        "Host Portion",
+        "Subnet Mask",
+        "10.x.x.x"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "dns",
+      "file": "net3class-dns-en-390.png",
+      "verdict": "WARN: EN body missing [\"Resolver\",\"Root Server\",\"Authoritative Server\",\"Cache\"]",
+      "latinHits": [
+        "Enter",
+        "Dyn",
+        "Twitter",
+        "Netflix",
+        "Reddit"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "ports",
+      "file": "net3class-ports-en-390.png",
+      "verdict": "OK",
+      "latinHits": [
+        "Port",
+        "Well-Known Ports",
+        "Registered Ports",
+        "Ephemeral Ports",
+        "Firewall",
+        "Port Scanning",
+        "Chrome",
+        "Shodan"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "mac-address",
+      "file": "net3class-mac-address-en-390.png",
+      "verdict": "OK",
+      "latinHits": [
+        "MAC Address",
+        "NIC",
+        "Switches",
+        "MAC Randomization"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "packets",
+      "file": "net3class-packets-en-390.png",
+      "verdict": "OK",
+      "latinHits": [
+        "Packets",
+        "Header",
+        "Payload",
+        "Sequence Number",
+        "ARPANET",
+        "LOGIN",
+        "4K"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "nat",
+      "file": "net3class-nat-en-390.png",
+      "verdict": "OK",
+      "latinHits": [
+        "Private IP",
+        "Translation Table",
+        "CGNAT"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "dhcp",
+      "file": "net3class-dhcp-en-390.png",
+      "verdict": "OK",
+      "latinHits": [
+        "Discover",
+        "Offer",
+        "Request",
+        "Lease",
+        "Acknowledge"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "osi",
+      "file": "net3class-osi-en-390.png",
+      "verdict": "OK",
+      "latinHits": [
+        "Physical",
+        "Data Link",
+        "Transport",
+        "Session",
+        "Presentation",
+        "Application",
+        "Encapsulation",
+        "Sausage"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "subnetting",
+      "file": "net3class-subnetting-en-390.png",
+      "verdict": "WARN: EN body missing [\"Subnets\"]",
+      "latinHits": [
+        "Subnetting",
+        "Broadcast",
+        "Amazon VPC"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "router-switch",
+      "file": "net3class-router-switch-en-390.png",
+      "verdict": "OK",
+      "latinHits": [
+        "Frames",
+        "Layer 2",
+        "MAC Address Table",
+        "Router",
+        "Layer 3",
+        "Routing Table",
+        "Broadcast Domains",
+        "Default Gateway",
+        "Cisco"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "tcp-udp",
+      "file": "net3class-tcp-udp-en-390.png",
+      "verdict": "OK",
+      "latinHits": [
+        "Three-way Handshake",
+        "Sequence Numbers",
+        "Acknowledgments",
+        "Retransmission",
+        "WhatsApp",
+        "QUIC",
+        "HTTP/3"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "http-https",
+      "file": "net3class-http-https-en-390.png",
+      "verdict": "OK",
+      "latinHits": [
+        "Client",
+        "Server",
+        "Method",
+        "Headers",
+        "Status Codes",
+        "Stateless",
+        "Cookies",
+        "Tokens",
+        "Let's Encrypt",
+        "HTTP/1.1",
+        "HTTP/2",
+        "HTTP/3"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "tls",
+      "file": "net3class-tls-en-390.png",
+      "verdict": "WARN: EN body missing [\"Symmetric\"]",
+      "latinHits": [
+        "SSL",
+        "Handshake",
+        "Cipher Suites",
+        "Forward Secrecy",
+        "IETF",
+        "POODLE"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "firewall",
+      "file": "net3class-firewall-en-390.png",
+      "verdict": "OK",
+      "latinHits": [
+        "Firewall",
+        "Rules",
+        "Stateless",
+        "Stateful",
+        "Connection Table",
+        "Default Deny",
+        "Deep Packet Inspection",
+        "Morris",
+        "DEC",
+        "SP2"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "vpn",
+      "file": "net3class-vpn-en-390.png",
+      "verdict": "OK",
+      "latinHits": [
+        "Encapsulation",
+        "PPTP",
+        "Atlas VPN",
+        "Mullvad",
+        "WARP"
+      ]
+    }
+  ]
+}

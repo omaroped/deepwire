@@ -112,7 +112,7 @@ plan:
   - mobile: py-<slug>-scene-mobile.tsx + py-<slug>-scene-mobile-parts.tsx (shared phone primitives + the later steps moved out);
   - every over-160-char line wrapped (imports, header comments, JSX prop rows, tspan runs) — 40+ lines across the 16 files.
 - FINAL STATE (16 files): desktop 326/358/335/323, desktop-parts 104/63/86/113, mobile 189/206/183/160, mobile-parts 239/234/249/300 — ALL ≤400, ZERO lines >160 chars in all 16. Headers readable (the packed step-5+Phone header lines unwrapped).
-- Zero content change (the sub-agent wrap was proven byte-identical on non-whitespace; the extractions move code verbatim, verified by typecheck + the four scene-phone laws + the four loop laws + lint + a render probe (8/8 clean: 4 concepts × AR/EN, 0 pageerrors) + a smoke vt at 390 AR+EN × 5 steps = 40 pages ALL SEVEN 0).
+- Zero content change (the sub-agent wrap was proven byte-identical on non-whitespace; the extractions move code verbatim, verified by typecheck + the four scene-phone laws + the four loop laws + lint + a render probe (8/8 clean: 4 of 45 concepts × AR/EN, 0 pageerrors) + a smoke vt at 390 AR+EN × 5 steps = 40 pages ALL SEVEN 0).
 - w3's ≤160-char line law can now land green on all of them.
 
 ### The 12:07 L21 cosmetic fixed (py-lists s3 append leader) — <sha on push> (2026-10-26)

@@ -75,5 +75,5 @@ browser by `tests/ci/rtl-arrows.test.mjs` L3 + the PNGs here.
 - `after/ports-ar-390-s{1,3,4}.png` + `after/ports-ar-360-s3.png`.
 - `after/dhcp-en-390-s1.png`, `after/ports-en-390-s1.png` — EN regressions
   clean (original compositions byte-equivalent geometry).
-- `law-green-360x740-390x844.txt` — 336/336 PASS (L1+L2 41 concepts × 2
+- `law-green-360x740-390x844.txt` — 336/336 PASS (L1+L2 41 of 45 concepts × 2
   viewports + L3 pins), `law-census-green.json`.

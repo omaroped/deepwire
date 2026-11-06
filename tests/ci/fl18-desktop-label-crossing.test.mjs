@@ -532,7 +532,16 @@ const FL18_DESKTOP_RED_BIRTH = {  /* FROZEN from docs/evidence/FL18/law-red.txt 
      crosshair tick and retires its 10 title-vs-tick keys -> 207;
      the ray-label class (law born RED e72a5e15, fixed here) turns the
      rb-localization sense-ray range texts into opaque card pills,
-     which retires its 8 ray-label-vs-tick keys -> 199. */
+     which retires its 8 ray-label-vs-tick keys -> 199.
+     199 → 195 (w8b, http-https class — the 4 http-https@1440:s3
+     «articles/7» rows retired): the label's end anchor moved v.x+120
+     → v.x+150 clearing the GET/PUT action-glyph corridor — pixels
+     1344cc27 per the Director's 20:40 reassignment; the class was
+     verified passing on the current tip (scoped law re-run, 0 rows
+     ar+en @1440, ratchet PASS — docs/evidence/FL18/ledger-shrink-http-https/)
+     and ONLY the 4 matching keys leave the map (removal-only).
+     The 5 subnetting@1440 sibling keys were retired IN REALITY the
+     same day (dfa356aa) and stay in the map until their own order. */
 
   "dhcp@1440:ar:s2:label-crosses-line:التهيئة الآلية للعناوين DHCP@599,232|path@462,223,459x334": 1,
   "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@540,288|path@462,223,459x334": 1,
@@ -542,10 +551,6 @@ const FL18_DESKTOP_RED_BIRTH = {  /* FROZEN from docs/evidence/FL18/law-red.txt 
   "dhcp@1440:en:s2:label-crosses-line:how can the address-less as…@459,288|path@462,223,459x334": 1,
   "dhcp@1440:en:s2:label-crosses-line:how can the address-less as…@459,288|path@462,272,493x237": 1,
   "dhcp@1440:en:s4:label-crosses-line:DHCP@1009,416|line@1034,418,0x241": 1,
-  "http-https@1440:ar:s3:label-crosses-line:articles/7@539,389|path@554,406,0x20": 1,
-  "http-https@1440:ar:s3:label-crosses-line:articles/7@539,614|path@554,630,0x20": 1,
-  "http-https@1440:en:s3:label-crosses-line:articles/7@539,389|path@554,406,0x20": 1,
-  "http-https@1440:en:s3:label-crosses-line:articles/7@539,614|path@554,630,0x20": 1,
   "osi@1440:ar:s1:label-crosses-line:وظيفة واحدة لكل طابق@653,758|line@720,774,0x13": 1,
   "osi@1440:en:s1:label-crosses-line:one function per floor@646,758|line@720,774,0x13": 1,
   "ports@1440:ar:s1:label-crosses-line:جهازكم@780,504|path@720,532,90x90": 1,

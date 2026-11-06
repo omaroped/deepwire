@@ -1,0 +1,163 @@
+✓ the arm has two links (0.3 m + 0.26 m — the audited geometry)
+✓ the link lengths are positive metres
+✓ reach = 0.56 m (Σ links)
+✓ METAL_Q: q1 inside the kit mount limit [0, π] (D2b)
+✓ METAL_Q: two joints, finite
+✓ VLA_Q: q1 inside the kit mount limit [0, π] (D2b)
+✓ VLA_Q: two joints, finite
+✓ the METAL waiting pose's tip is inside its panel bounds (tip 0.06, 0.53 m)
+✓ the VLA motion-out pose's tip is inside its panel bounds (tip 0.08, 0.52 m)
+✓ the two poses are DISTINCT (waiting ≠ motion-out)
+✓ tipOf(METAL_Q) == the naive FK recompute (hydration quantisation)
+✓ the drawn gripper lands ON the pick spot (349, 335)
+✓ the pick landing is the box (348.46, 330.55 ≈ 349, 335)
+✓ the place release hovers at the bin column (611.54 ≈ 611±60, above the belt)
+✓ the two dwell landings are distinct
+✓ PICK_AT == the naive nested-chain recompute
+✓ the scene imports the poses module (one pose table)
+✓ NO second pose table in the lane files (the angles live only in the module)
+✓ the scene owns the SSR-safe narrow branch (useNarrowViewport 640)
+✓ both compositions forward lang to the kit arms (L6: EN gets Latin badges)
+✓ rb-ai EN label lang carries no Arabic-Indic digits
+✓ rb-ai EN label title carries no Arabic-Indic digits
+✓ rb-ai EN label s1Hint carries no Arabic-Indic digits
+✓ rb-ai EN label s2Hint carries no Arabic-Indic digits
+✓ rb-ai EN label s3Hint carries no Arabic-Indic digits
+✓ rb-ai EN label s4Hint carries no Arabic-Indic digits
+✓ rb-ai EN label s5Hint carries no Arabic-Indic digits
+✓ rb-ai EN label beltLabel carries no Arabic-Indic digits
+✓ rb-ai EN label pickSpot carries no Arabic-Indic digits
+✓ rb-ai EN label binLabel carries no Arabic-Indic digits
+✓ rb-ai EN label brittleness carries no Arabic-Indic digits
+✓ rb-ai EN label scriptNote carries no Arabic-Indic digits
+✓ rb-ai EN label simCard carries no Arabic-Indic digits
+✓ rb-ai EN label rewardLabel carries no Arabic-Indic digits
+✓ rb-ai EN label targetLabel carries no Arabic-Indic digits
+✓ rb-ai EN label attemptsLabel carries no Arabic-Indic digits
+✓ rb-ai EN label rlNote carries no Arabic-Indic digits
+✓ rb-ai EN label colSim carries no Arabic-Indic digits
+✓ rb-ai EN label colReal carries no Arabic-Indic digits
+✓ rb-ai EN label texLight carries no Arabic-Indic digits
+✓ rb-ai EN label texShadow carries no Arabic-Indic digits
+✓ rb-ai EN label texFriction carries no Arabic-Indic digits
+✓ rb-ai EN label skillChip carries no Arabic-Indic digits
+✓ rb-ai EN label drNote carries no Arabic-Indic digits
+✓ rb-ai EN label imageCap carries no Arabic-Indic digits
+✓ rb-ai EN label langCap carries no Arabic-Indic digits
+✓ rb-ai EN label motionCap carries no Arabic-Indic digits
+✓ rb-ai EN label command carries no Arabic-Indic digits
+✓ rb-ai EN label vlaModel carries no Arabic-Indic digits
+✓ rb-ai EN label vlaNote carries no Arabic-Indic digits
+✓ rb-ai EN label todayLabel carries no Arabic-Indic digits
+✓ rb-ai EN label nodeScripted carries no Arabic-Indic digits
+✓ rb-ai EN label nodeRL carries no Arabic-Indic digits
+✓ rb-ai EN label nodeSim carries no Arabic-Indic digits
+✓ rb-ai EN label nodeVLA carries no Arabic-Indic digits
+✓ rb-ai EN label summaryChip carries no Arabic-Indic digits
+✓ the EN labels carry the lang field the arms read
+✓ the phone stage is the SHARED MStage 960×540 (the stage OWNS the first-view band)
+✓ the OLD 390×680 portrait Scene is GONE (the clip class the phone-fit law born-REDded)
+✓ the phone robots are the rb-kit glyphs (one kit)
+✓ the phone arms read the module's poses (one pose table, group A)
+✓ the phone scripted arm is the kit's ScriptArm at its AUTHORED desktop base (no transform, no hand-placed phone joints)
+✓ every authored numeric Lbl size ≥ 38 u (min n/a, +16 symbolic M_TXT_U/M_CAP_U)
+✓ every authored numeric chip fontSize ≥ 38 u (min n/a)
+✓ the stage labels ride the exported floor symbols (16 M_TXT_U/M_CAP_U sites — the numeric literals above are the exceptions)
+✓ all 29 literal x coordinates inside 0..960 (the MStage box)
+✓ all 29 literal y coordinates inside 0..540 (the MStage box)
+✓ the authored text floor exports hold (M_TXT_U 38 / M_CAP_U 38 ≥ 38 — ≥ 12 css px at the 0.325 render scale)
+✓ the attempt schedule is non-empty and lands inside the shot settle (≤ 2.0 s)
+✓ attemptsDrawn(0) == 0 (the honest paused/SSR state)
+✓ attemptsDrawn(2.3) == 3 > 0 (counter == attempts drawn at the shot)
+✓ attemptsDrawn is monotone non-decreasing
+✓ both compositions read the module's schedule through the kit's hook (one table, no second schedule)
+✓ the trails render only when drawn (the drawn state gates them)
+✓ the counter renders the SAME drawn state (counter == attempts drawn, every instant)
+✓ the panel labels the attempts (the policy is the drawn PATH, not the counter)
+✓ AR attemptsLabel mirrors the yaml's word (المحاولات)
+✓ EN attemptsLabel
+✓ the kit's SimGrid draws the module's condition field (never an empty table)
+✓ the field covers light, shadow AND friction over the desktop 5×4
+✓ the field keeps the spawn cell calm (the phone arm's centre)
+✓ the field is deterministic (same cell, same condition)
+✓ the phone legend names all three conditions the cells draw
+✓ rb-ai ar label lang is not a placeholder ?
+✓ rb-ai ar label title is not a placeholder ?
+✓ rb-ai ar label s1Hint is not a placeholder ?
+✓ rb-ai ar label s2Hint is not a placeholder ?
+✓ rb-ai ar label s3Hint is not a placeholder ?
+✓ rb-ai ar label s4Hint is not a placeholder ?
+✓ rb-ai ar label s5Hint is not a placeholder ?
+✓ rb-ai ar label beltLabel is not a placeholder ?
+✓ rb-ai ar label pickSpot is not a placeholder ?
+✓ rb-ai ar label binLabel is not a placeholder ?
+✓ rb-ai ar label brittleness is not a placeholder ?
+✓ rb-ai ar label scriptNote is not a placeholder ?
+✓ rb-ai ar label simCard is not a placeholder ?
+✓ rb-ai ar label rewardLabel is not a placeholder ?
+✓ rb-ai ar label targetLabel is not a placeholder ?
+✓ rb-ai ar label attemptsLabel is not a placeholder ?
+✓ rb-ai ar label rlNote is not a placeholder ?
+✓ rb-ai ar label colSim is not a placeholder ?
+✓ rb-ai ar label colReal is not a placeholder ?
+✓ rb-ai ar label texLight is not a placeholder ?
+✓ rb-ai ar label texShadow is not a placeholder ?
+✓ rb-ai ar label texFriction is not a placeholder ?
+✓ rb-ai ar label skillChip is not a placeholder ?
+✓ rb-ai ar label drNote is not a placeholder ?
+✓ rb-ai ar label imageCap is not a placeholder ?
+✓ rb-ai ar label langCap is not a placeholder ?
+✓ rb-ai ar label motionCap is not a placeholder ?
+✓ rb-ai ar label command is not a placeholder ?
+✓ rb-ai ar label vlaModel is not a placeholder ?
+✓ rb-ai ar label vlaNote is not a placeholder ?
+✓ rb-ai ar label todayLabel is not a placeholder ?
+✓ rb-ai ar label nodeScripted is not a placeholder ?
+✓ rb-ai ar label nodeRL is not a placeholder ?
+✓ rb-ai ar label nodeSim is not a placeholder ?
+✓ rb-ai ar label nodeVLA is not a placeholder ?
+✓ rb-ai ar label summaryChip is not a placeholder ?
+✓ rb-ai en label lang is not a placeholder ?
+✓ rb-ai en label title is not a placeholder ?
+✓ rb-ai en label s1Hint is not a placeholder ?
+✓ rb-ai en label s2Hint is not a placeholder ?
+✓ rb-ai en label s3Hint is not a placeholder ?
+✓ rb-ai en label s4Hint is not a placeholder ?
+✓ rb-ai en label s5Hint is not a placeholder ?
+✓ rb-ai en label beltLabel is not a placeholder ?
+✓ rb-ai en label pickSpot is not a placeholder ?
+✓ rb-ai en label binLabel is not a placeholder ?
+✓ rb-ai en label brittleness is not a placeholder ?
+✓ rb-ai en label scriptNote is not a placeholder ?
+✓ rb-ai en label simCard is not a placeholder ?
+✓ rb-ai en label rewardLabel is not a placeholder ?
+✓ rb-ai en label targetLabel is not a placeholder ?
+✓ rb-ai en label attemptsLabel is not a placeholder ?
+✓ rb-ai en label rlNote is not a placeholder ?
+✓ rb-ai en label colSim is not a placeholder ?
+✓ rb-ai en label colReal is not a placeholder ?
+✓ rb-ai en label texLight is not a placeholder ?
+✓ rb-ai en label texShadow is not a placeholder ?
+✓ rb-ai en label texFriction is not a placeholder ?
+✓ rb-ai en label skillChip is not a placeholder ?
+✓ rb-ai en label drNote is not a placeholder ?
+✓ rb-ai en label imageCap is not a placeholder ?
+✓ rb-ai en label langCap is not a placeholder ?
+✓ rb-ai en label motionCap is not a placeholder ?
+✓ rb-ai en label command is not a placeholder ?
+✓ rb-ai en label vlaModel is not a placeholder ?
+✓ rb-ai en label vlaNote is not a placeholder ?
+✓ rb-ai en label todayLabel is not a placeholder ?
+✓ rb-ai en label nodeScripted is not a placeholder ?
+✓ rb-ai en label nodeRL is not a placeholder ?
+✓ rb-ai en label nodeSim is not a placeholder ?
+✓ rb-ai en label nodeVLA is not a placeholder ?
+✓ rb-ai en label summaryChip is not a placeholder ?
+✓ rb-ai file rb-ai-poses.ts ≤ 400 lines (84)
+✓ rb-ai file rb-ai-clock.ts ≤ 400 lines (37)
+✓ rb-ai file rb-ai-kit.tsx ≤ 400 lines (229)
+✓ rb-ai file rb-ai-scene.tsx ≤ 400 lines (338)
+✓ rb-ai file rb-ai-scene-timeline.tsx ≤ 400 lines (137)
+✓ rb-ai file rb-ai-scene-mobile.tsx ≤ 400 lines (68)
+✓ rb-ai file rb-ai-mobile-panels.tsx ≤ 400 lines (364)
+✓ rb-ai file rb-ai-scene-labels.ts ≤ 400 lines (130)

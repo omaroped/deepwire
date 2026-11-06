@@ -1,0 +1,18 @@
+✓ the dhcp scene still draws the s2 broadcast cone
+✓ the cone block ends at the dashed axis
+✗ A: the cone block carries ONE numeric CONE_SCALE factor — got false, want true
+✗ A: CONE_SCALE = NaN is a real shrink (0 < k < 1) — got false, want true
+✗ A: no per-ray ternary clamp survives in the cone block — got false, want true
+✗ A: the flat 121 tip literal is gone (no bare ': 121') — got false, want true
+✓ the cone path template exists
+✓ the cone template has 4 slots (x1 y1 x2 y2)
+✓ the two halves share the x endpoint (the fan is one cone)
+✓ B: r=100 upper offset 62.00 == lower offset 62.00 (symmetric cone)
+✗ B: r=170 upper offset 59.00 == lower offset 105.40 (symmetric cone) — got false, want true
+✗ B: r=240 upper offset 59.00 == lower offset 148.80 (symmetric cone) — got false, want true
+✗ C: the longest upper tip y=118.00 stays >= 121 (15 u below the hint box bottom 106) — got false, want true
+✓ C: the discoverHint anchor is still the Lbl at y=100 size 14
+✗ D: the offsets ascend with r (62.0 < 59.0 < 59.0) — got false, want true
+✓ D: r=100 tips on stage (x=718.0, y 118.0/242.0)
+✓ D: r=170 tips on stage (x=688.6, y 121.0/285.4)
+✓ D: r=240 tips on stage (x=659.2, y 121.0/328.8)

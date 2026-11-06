@@ -1,0 +1,2698 @@
+{
+ "ar-390x844": [
+  {
+   "id": "rb-see-think-act",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 837.8,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-sensors",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 894.8,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-slam",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 837.8,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-planning",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 866.3,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-vision",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 340,
+     "svgH": 592.8,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 1,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 837.8,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   },
+   "debtTallComp": "svg 340x592.8 in frame h 240 — scrolls at full scale (scene redraw owed)"
+  },
+  {
+   "id": "rb-ros",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 340,
+     "svgH": 592.8,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 1,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 866.3,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   },
+   "debtTallComp": "svg 340x592.8 in frame h 240 — scrolls at full scale (scene redraw owed)"
+  },
+  {
+   "id": "rb-safety",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 340,
+     "svgH": 592.8,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 1,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 809.3,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   },
+   "debtTallComp": "svg 340x592.8 in frame h 240 — scrolls at full scale (scene redraw owed)"
+  }
+ ],
+ "ar-360x740": [
+  {
+   "id": "rb-see-think-act",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 810.3,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-sensors",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 867.3,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-slam",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 810.3,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-planning",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 867.3,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-vision",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 310,
+     "svgH": 540.5,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 1,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 810.3,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   },
+   "debtTallComp": "svg 310x540.5 in frame h 184 — scrolls at full scale (scene redraw owed)"
+  },
+  {
+   "id": "rb-ros",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 310,
+     "svgH": 540.5,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 1,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 867.3,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   },
+   "debtTallComp": "svg 310x540.5 in frame h 184 — scrolls at full scale (scene redraw owed)"
+  },
+  {
+   "id": "rb-safety",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 310,
+     "svgH": 540.5,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 1,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 810.3,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   },
+   "debtTallComp": "svg 310x540.5 in frame h 184 — scrolls at full scale (scene redraw owed)"
+  }
+ ],
+ "en-390x844": [
+  {
+   "id": "rb-see-think-act",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495,
+     "b": 951,
+     "visibleH": 224,
+     "lineHeight": 28.5,
+     "lines": 7.86,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-sensors",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495,
+     "b": 1008,
+     "visibleH": 224,
+     "lineHeight": 28.5,
+     "lines": 7.86,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-slam",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495,
+     "b": 1008,
+     "visibleH": 224,
+     "lineHeight": 28.5,
+     "lines": 7.86,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-planning",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495,
+     "b": 1093.5,
+     "visibleH": 224,
+     "lineHeight": 28.5,
+     "lines": 7.86,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-vision",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 340,
+     "svgH": 592.8,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 1,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 523,
+     "b": 979,
+     "visibleH": 196,
+     "lineHeight": 28.5,
+     "lines": 6.88,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   },
+   "debtTallComp": "svg 340x592.8 in frame h 240 — scrolls at full scale (scene redraw owed)"
+  },
+  {
+   "id": "rb-ros",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 340,
+     "svgH": 592.8,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 1,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495,
+     "b": 1065,
+     "visibleH": 224,
+     "lineHeight": 28.5,
+     "lines": 7.86,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   },
+   "debtTallComp": "svg 340x592.8 in frame h 240 — scrolls at full scale (scene redraw owed)"
+  },
+  {
+   "id": "rb-safety",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 340,
+     "svgH": 592.8,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 1,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 523,
+     "b": 979,
+     "visibleH": 196,
+     "lineHeight": 28.5,
+     "lines": 6.88,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   },
+   "debtTallComp": "svg 340x592.8 in frame h 240 — scrolls at full scale (scene redraw owed)"
+  }
+ ],
+ "en-360x740": [
+  {
+   "id": "rb-see-think-act",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439,
+     "b": 923.5,
+     "visibleH": 176,
+     "lineHeight": 28.5,
+     "lines": 6.18,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-sensors",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 467,
+     "b": 1065.5,
+     "visibleH": 148,
+     "lineHeight": 28.5,
+     "lines": 5.19,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-slam",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439,
+     "b": 980.5,
+     "visibleH": 176,
+     "lineHeight": 28.5,
+     "lines": 6.18,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-planning",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439,
+     "b": 1094.5,
+     "visibleH": 176,
+     "lineHeight": 28.5,
+     "lines": 6.18,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "rb-vision",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 310,
+     "svgH": 540.5,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 1,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 467,
+     "b": 980,
+     "visibleH": 148,
+     "lineHeight": 28.5,
+     "lines": 5.19,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   },
+   "debtTallComp": "svg 310x540.5 in frame h 184 — scrolls at full scale (scene redraw owed)"
+  },
+  {
+   "id": "rb-ros",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 310,
+     "svgH": 540.5,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 1,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439,
+     "b": 1066,
+     "visibleH": 176,
+     "lineHeight": 28.5,
+     "lines": 6.18,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   },
+   "debtTallComp": "svg 310x540.5 in frame h 184 — scrolls at full scale (scene redraw owed)"
+  },
+  {
+   "id": "rb-safety",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 310,
+     "svgH": 540.5,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 1,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 467,
+     "b": 980,
+     "visibleH": 148,
+     "lineHeight": 28.5,
+     "lines": 5.19,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   },
+   "debtTallComp": "svg 310x540.5 in frame h 184 — scrolls at full scale (scene redraw owed)"
+  }
+ ],
+ "caption": {
+  "ar-390": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "l": 25,
+    "r": 365
+   },
+   "cap": {
+    "t": 650.3,
+    "b": 750.5,
+    "l": 33,
+    "r": 357
+   },
+   "capWhere": "docked",
+   "capText": "البث يخرج من كل المنافذ في آن واحد — ولا يتوقف إلا",
+   "svgRects": [
+    {
+     "t": 185,
+     "b": 375.1,
+     "l": 26,
+     "r": 364
+    }
+   ]
+  },
+  "en-390": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "l": 25,
+    "r": 365
+   },
+   "cap": {
+    "t": 649.5,
+    "b": 749.8,
+    "l": 33,
+    "r": 357
+   },
+   "capWhere": "docked",
+   "capText": "broadcast leaves every port at once — and stops on",
+   "svgRects": [
+    {
+     "t": 185,
+     "b": 375.1,
+     "l": 26,
+     "r": 364
+    }
+   ]
+  },
+  "ar-360": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "l": 25,
+    "r": 335
+   },
+   "cap": {
+    "t": 537.3,
+    "b": 637.5,
+    "l": 33,
+    "r": 327
+   },
+   "capWhere": "docked",
+   "capText": "البث يخرج من كل المنافذ في آن واحد — ولا يتوقف إلا",
+   "svgRects": [
+    {
+     "t": 185,
+     "b": 358.3,
+     "l": 26,
+     "r": 334
+    }
+   ]
+  },
+  "en-360": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "l": 25,
+    "r": 335
+   },
+   "cap": {
+    "t": 536.5,
+    "b": 636.8,
+    "l": 33,
+    "r": 327
+   },
+   "capWhere": "docked",
+   "capText": "broadcast leaves every port at once — and stops on",
+   "svgRects": [
+    {
+     "t": 185,
+     "b": 358.3,
+     "l": 26,
+     "r": 334
+    }
+   ]
+  }
+ },
+ "f6b": {
+  "ar-390-s3-router-switch": {
+   "inContent": true,
+   "reachable": true,
+   "notClipped": true,
+   "contentTop": 208.3,
+   "cardText": "البث يخرج من كل المنافذ في آن واحد — ولا",
+   "card": {
+    "t": 524.3,
+    "b": 624.5,
+    "h": 100.3
+   },
+   "narrScroll": "126|324|198",
+   "cardScroll": "100|100"
+  },
+  "ar-390-s3-dns": {
+   "inContent": true,
+   "reachable": true,
+   "notClipped": true,
+   "contentTop": 208.3,
+   "cardText": "لا يعرف العنوان النهائي — لكنه يعرف من ي",
+   "card": {
+    "t": 491.3,
+    "b": 624.7,
+    "h": 133.4
+   },
+   "narrScroll": "159|357|198",
+   "cardScroll": "133|133"
+  },
+  "ar-390-s4-rb-fsm": {
+   "inContent": true,
+   "reachable": true,
+   "notClipped": true,
+   "contentTop": 208.3,
+   "cardText": "آلات الحالة والسلوكDWG RBT-03 · STATE MA",
+   "card": {
+    "t": 431.3,
+    "b": 625.3,
+    "h": 194
+   },
+   "narrScroll": "219|417|198",
+   "cardScroll": "194|194"
+  },
+  "en-390-s3-router-switch": {
+   "inContent": true,
+   "reachable": true,
+   "notClipped": true,
+   "contentTop": 207.5,
+   "cardText": "broadcast leaves every port at once — an",
+   "card": {
+    "t": 524.5,
+    "b": 624.8,
+    "h": 100.3
+   },
+   "narrScroll": "125|323|198",
+   "cardScroll": "100|100"
+  },
+  "en-390-s3-dns": {
+   "inContent": true,
+   "reachable": true,
+   "notClipped": true,
+   "contentTop": 207.5,
+   "cardText": "It never knows the final address — but i",
+   "card": {
+    "t": 470.5,
+    "b": 625,
+    "h": 154.5
+   },
+   "narrScroll": "179|377|198",
+   "cardScroll": "155|155"
+  },
+  "en-390-s4-rb-fsm": {
+   "inContent": true,
+   "reachable": true,
+   "notClipped": true,
+   "contentTop": 207,
+   "cardText": "State Machines & BehaviorDWG RBT-03 · ST",
+   "card": {
+    "t": 398,
+    "b": 624.6,
+    "h": 226.6
+   },
+   "narrScroll": "251|449|198",
+   "cardScroll": "227|227"
+  },
+  "ar-360-s3-router-switch": {
+   "inContent": true,
+   "reachable": true,
+   "notClipped": true,
+   "contentTop": 151.3,
+   "cardText": "البث يخرج من كل المنافذ في آن واحد — ولا",
+   "card": {
+    "t": 420.3,
+    "b": 520.5,
+    "h": 100.3
+   },
+   "narrScroll": "117|267|150",
+   "cardScroll": "100|100"
+  },
+  "ar-360-s3-dns": {
+   "inContent": true,
+   "reachable": true,
+   "notClipped": true,
+   "contentTop": 151.3,
+   "cardText": "لا يعرف العنوان النهائي — لكنه يعرف من ي",
+   "card": {
+    "t": 387.3,
+    "b": 520.7,
+    "h": 133.4
+   },
+   "narrScroll": "150|300|150",
+   "cardScroll": "133|133"
+  },
+  "ar-360-s4-rb-fsm": {
+   "inContent": true,
+   "reachable": true,
+   "notClipped": true,
+   "contentTop": 151.6,
+   "cardText": "آلات الحالة والسلوكDWG RBT-03 · STATE MA",
+   "card": {
+    "t": 326.6,
+    "b": 520.6,
+    "h": 194
+   },
+   "narrScroll": "211|361|150",
+   "cardScroll": "194|194"
+  },
+  "en-360-s3-router-switch": {
+   "inContent": true,
+   "reachable": true,
+   "notClipped": true,
+   "contentTop": 150.5,
+   "cardText": "broadcast leaves every port at once — an",
+   "card": {
+    "t": 420.5,
+    "b": 520.8,
+    "h": 100.3
+   },
+   "narrScroll": "116|266|150",
+   "cardScroll": "100|100"
+  },
+  "en-360-s3-dns": {
+   "inContent": true,
+   "reachable": true,
+   "notClipped": true,
+   "contentTop": 150.5,
+   "cardText": "It never knows the final address — but i",
+   "card": {
+    "t": 366.5,
+    "b": 521,
+    "h": 154.5
+   },
+   "narrScroll": "170|320|150",
+   "cardScroll": "155|155"
+  },
+  "en-360-s4-rb-fsm": {
+   "inContent": true,
+   "reachable": true,
+   "notClipped": true,
+   "contentTop": 150,
+   "cardText": "State Machines & BehaviorDWG RBT-03 · ST",
+   "card": {
+    "t": 274,
+    "b": 521.3,
+    "h": 247.3
+   },
+   "narrScroll": "262|412|150",
+   "cardScroll": "247|247"
+  }
+ }
+}

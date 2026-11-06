@@ -1,0 +1,27 @@
+{
+ "id": "firewall",
+ "course": "networking",
+ "url": "http://localhost:3000/ar/networking/firewall?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/firewall-f0.png",
+  "/tmp/loopcensus/shots/firewall-f1.png",
+  "/tmp/loopcensus/shots/firewall-f2.png",
+  "/tmp/loopcensus/shots/firewall-f3.png",
+  "/tmp/loopcensus/shots/firewall-f4.png",
+  "/tmp/loopcensus/shots/firewall-f5.png",
+  "/tmp/loopcensus/shots/firewall-f6.png",
+  "/tmp/loopcensus/shots/firewall-f7.png"
+ ],
+ "error": null,
+ "animCount": 22,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 22
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2.02,
+ "cycle": 24
+}

@@ -1,0 +1,24 @@
+✓ selftest rb-ik s2: complete AR+EN stays clean
+✓ selftest rb-ik s2: AR fires on a dropped member
+✓ selftest rb-ik s2: EN fires on a dropped member
+✓ selftest rb-ik s3: complete AR+EN stays clean
+✓ selftest rb-ik s3: AR fires on a dropped member
+✓ selftest rb-ik s3: EN fires on a dropped member
+✓ selftest rb-ik s4: complete AR+EN stays clean
+✓ selftest rb-ik s4: AR fires on a dropped member
+✓ selftest rb-ik s4: AR forbidden-after-strip fires
+✓ selftest rb-ik s4: EN fires on a dropped member
+✓ selftest rb-ik s4: EN forbidden-after-strip fires
+✓ selftest rb-localization s3: complete AR+EN stays clean
+✓ selftest rb-localization s3: AR fires on a dropped member
+✓ selftest rb-localization s3: EN fires on a dropped member
+✓ selftest rb-localization s4: complete AR+EN stays clean
+✓ selftest rb-localization s4: AR fires on a dropped member
+✓ selftest rb-localization s4: EN fires on a dropped member
+✓ selftest rb-slam s3: complete AR+EN stays clean
+✓ selftest rb-slam s3: AR fires on a dropped member
+✓ selftest rb-slam s3: AR forbidden phrase fires
+✓ selftest rb-slam s3: EN fires on a dropped member
+✓ selftest rb-slam s3: EN forbidden phrase fires
+✓ rb-ik-loc-slam-derive: all six corpus rows evaluated (fail-closed)
+rb-ik-loc-slam-derive: rb-ik, rb-localization, rb-slam read from src/content/robotics — 6 derivation rows green (pinned-triangle chain, own-target citation, |l1−l2| radius, weight rule with real particles, resampling arithmetic, third-of-a-metre drift rate) — the §11 census is CLOSED — PASS

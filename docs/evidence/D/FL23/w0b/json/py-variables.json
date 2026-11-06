@@ -1,0 +1,27 @@
+{
+ "id": "py-variables",
+ "course": "python",
+ "url": "http://localhost:3000/ar/python/py-variables?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/py-variables-f0.png",
+  "/tmp/loopcensus/shots/py-variables-f1.png",
+  "/tmp/loopcensus/shots/py-variables-f2.png",
+  "/tmp/loopcensus/shots/py-variables-f3.png",
+  "/tmp/loopcensus/shots/py-variables-f4.png",
+  "/tmp/loopcensus/shots/py-variables-f5.png",
+  "/tmp/loopcensus/shots/py-variables-f6.png",
+  "/tmp/loopcensus/shots/py-variables-f7.png"
+ ],
+ "error": null,
+ "animCount": 14,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 14
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

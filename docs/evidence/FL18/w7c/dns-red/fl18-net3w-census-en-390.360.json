@@ -1,0 +1,34 @@
+{
+ "scope": {
+  "course": "networking",
+  "langs": [
+   "en"
+  ],
+  "vws": [
+   390,
+   360
+  ]
+ },
+ "rows": [
+  {
+   "course": "networking",
+   "id": "dns",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Recursive query» (253,290) crossed by a path sw=2.6 near (252,291)",
+   "sig": "Recursive query@253,290|path@251,279,68x13"
+  },
+  {
+   "course": "networking",
+   "id": "dns",
+   "vw": 360,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Recursive query» (232,333) crossed by a path sw=2.6 near (232,333)",
+   "sig": "Recursive query@232,333|path@231,322,62x11"
+  }
+ ]
+}

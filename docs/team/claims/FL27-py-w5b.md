@@ -8,7 +8,7 @@ plan: >
   concept, push after each, one AR+EN PNG per concept + VIEWED.md.
   The law (tests/ci/py-ss8-line27.test.mjs) reads the GENERATED records
   (src/generated/content/<cid>.ts — the runtime truth), enumerates every
-  record with meta.module === "python" (15 concepts today, auto-covers
+  record with meta.module === "python" (15 of 45 concepts today, auto-covers
   new ones), and asserts PER STEP, AR first + EN mirror:
   R1 الفكرة: / The idea: (why) — every step; R2 على المسرح (AR) /
   on stage (EN, case-insensitive) (what you see) — every step;
@@ -25,7 +25,7 @@ plan: >
   py-conditions AR[s1 mis;s4 mis] EN[s1 mis;s4 mis]; py-libraries
   AR[s1 mis] EN[s1 mis]; py-types AR[s3 mis] EN[s3 mis];
   py-variables AR[s1 mis;s4 stage;s5 mis] EN[s1 mis;s4 stage;s5 mis].
-  The other 11 concepts (incl. py-modules) carry all fields every step.
+  The other 11 of 45 concepts (incl. py-modules) carry all fields every step.
   Fix order: py-conditions → py-libraries → py-types → py-variables,
   one commit each: content.yaml + hand-mirror src/content/python/<cid>.ts
   + gen:registry + law re-run shrinking the row count + parity/teaching-

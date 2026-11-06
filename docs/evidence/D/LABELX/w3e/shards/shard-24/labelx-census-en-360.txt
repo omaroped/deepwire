@@ -1,0 +1,97 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 7 concepts · langs=en · viewports=360x740
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T05:07:25.683Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=34 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-24/shots)
+rows: 45 total · 32 geometry finding row(s) across 5 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED python/py-variables@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-variables@360:en:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-variables@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-variables@360:en:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-variables@360:en:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-types@360:en:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-types@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-types@360:en:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-types@360:en:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-operators@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-operators@360:en:s2:label-crosses-line:Operators in Python@115,197|line@180,189,0x10
+    «Operators in Python» (115,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-operators@360:en:s4:label-crosses-line:Operators in Python@115,197|line@180,189,0x10
+    «Operators in Python» (115,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-operators@360:en:s5:label-crosses-line:Operators in Python@115,197|line@180,189,0x10
+    «Operators in Python» (115,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets@360:en:s1:label-crosses-line:Sets in Python@134,197|line@180,189,0x10
+    «Sets in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets@360:en:s2:label-crosses-line:Sets in Python@134,197|line@180,189,0x10
+    «Sets in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets@360:en:s3:label-crosses-line:Sets in Python@134,197|line@180,189,0x10
+    «Sets in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets@360:en:s3:label-crosses-line:s1@111,414|circle@93,413,102x102
+    «s1» (111,414) crossed by a circle sw=2.2 near (112,424)
+RED python/py-sets@360:en:s3:label-crosses-line:s2@246,414|circle@177,413,102x102
+    «s2» (246,414) crossed by a circle sw=2.2 near (247,417)
+RED python/py-sets@360:en:s4:label-crosses-line:Sets in Python@134,197|line@180,189,0x10
+    «Sets in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-sets@360:en:s4:label-crosses-line:s1@111,414|circle@93,413,102x102
+    «s1» (111,414) crossed by a circle sw=2.2 near (112,424)
+RED python/py-sets@360:en:s4:label-crosses-line:s2@246,414|circle@177,413,102x102
+    «s2» (246,414) crossed by a circle sw=2.2 near (247,417)
+RED python/py-sets@360:en:s5:label-crosses-line:Sets in Python@134,197|line@180,189,0x10
+    «Sets in Python» (134,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples@360:en:s1:label-crosses-line:Tuples in Python@127,197|line@180,189,0x10
+    «Tuples in Python» (127,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples@360:en:s2:label-crosses-line:Tuples in Python@127,197|line@180,189,0x10
+    «Tuples in Python» (127,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples@360:en:s2:label-crosses-line:variables@50,306|path@103,297,8x65
+    «variables» (50,306) crossed by a path sw=2.0 near (104,306)
+RED python/py-tuples@360:en:s3:label-crosses-line:Tuples in Python@127,197|line@180,189,0x10
+    «Tuples in Python» (127,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples@360:en:s4:label-crosses-line:Tuples in Python@127,197|line@180,189,0x10
+    «Tuples in Python» (127,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-tuples@360:en:s5:label-crosses-line:Tuples in Python@127,197|line@180,189,0x10
+    «Tuples in Python» (127,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop@360:en:s1:label-crosses-line:Objects & Classes in Python@90,197|line@180,189,0x10
+    «Objects & Classes in Python» (90,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop@360:en:s2:label-crosses-line:Objects & Classes in Python@90,197|line@180,189,0x10
+    «Objects & Classes in Python» (90,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop@360:en:s3:label-crosses-line:Objects & Classes in Python@90,197|line@180,189,0x10
+    «Objects & Classes in Python» (90,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop@360:en:s4:label-crosses-line:Objects & Classes in Python@90,197|line@180,189,0x10
+    «Objects & Classes in Python» (90,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-oop@360:en:s5:label-crosses-line:Objects & Classes in Python@90,197|line@180,189,0x10
+    «Objects & Classes in Python» (90,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-modules@360:en:s2:label-crosses-line:Modules in Python@121,197|line@180,189,0x10
+    «Modules in Python» (121,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules@360:en:s2:label-crosses-line:floor()@114,418|path@57,416,79x79
+    «floor()» (114,418) crossed by a path sw=2.0 near (115,418)
+RED python/py-modules@360:en:s2:label-crosses-line:sin()@119,439|path@57,416,79x79
+    «sin()» (119,439) crossed by a path sw=2.0 near (136,439)
+RED python/py-modules@360:en:s2:label-crosses-line:the namespace shelf@72,484|path@57,416,79x79
+    «the namespace shelf» (72,484) crossed by a path sw=2.0 near (136,486)
+RED python/py-modules@360:en:s2:label-crosses-label:math@235,355|module@262,355
+    «math» (235,355) ∩ «module» (262,355) by 5×16 px
+RED python/py-modules@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-modules@360:en:s4:label-crosses-line:Modules in Python@121,197|line@180,189,0x10
+    «Modules in Python» (121,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules@360:en:s4:label-crosses-label:__name__@58,436|"__main__"@91,436
+    «__name__» (58,436) ∩ «"__main__"» (91,436) by 29×16 px
+RED python/py-modules@360:en:s5:label-crosses-line:Modules in Python@121,197|line@180,189,0x10
+    «Modules in Python» (121,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-modules@360:en:s5:label-crosses-label:shop@235,355|package@258,355
+    «shop» (235,355) ∩ «package» (258,355) by 6×16 px

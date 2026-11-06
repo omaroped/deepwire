@@ -46,7 +46,7 @@ Opened by eye at 100 %: all 4 after frames (before frames kept for the diff):
 Law state after: `bun tests/ci/loop-one-clock.test.mjs` — "✓ rb-safety: one period (12) covers
 9 clock site(s) across 2 file(s) — one clock" (law-after.txt). The law stays UNWIRED in
 test:ci: 5 rows remain across the other 4 loops (rb-see-think-act, rb-kinematics, rb-vision,
-rb-ai) — wired only once 45/45 green, per the standing discipline. No threshold touched; the
+rb-ai) — wired only once 45 of 45 green, per the standing discipline. No threshold touched; the
 law file itself untouched. Gates on this tree: tests/ci/rb-safety.test.mjs EXIT 0, tests/ci/
 rb-loop-shell.test.mjs EXIT 0, tsc clean, lint 0 errors (11 pre-existing warnings).
 Dev-server provenance disclosed: single-session shots (the sandbox OOM-reaps long-lived dev

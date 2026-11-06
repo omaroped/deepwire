@@ -1,0 +1,23 @@
+✓ rbact-ar-390-s1
+✓ rbact-ar-390-s2
+✓ rbact-ar-390-s3
+✓ rbact-ar-390-s4
+✓ rbact-ar-390-s5
+✓ rbact-en-390-s1
+✓ rbact-en-390-s2
+✓ rbact-en-390-s3
+✓ rbact-en-390-s4
+✓ rbact-en-390-s5
+✓ rbact-ar-360-s1
+✓ rbact-ar-360-s2
+✓ rbact-ar-360-s3
+✓ rbact-ar-360-s4
+✓ rbact-ar-360-s5
+✓ rbact-en-360-s1
+✓ rbact-en-360-s2
+✓ rbact-en-360-s3
+✓ rbact-en-360-s4
+✓ rbact-en-360-s5
+
+rb-actuators-phone-fit: PASS — 20 rows — docs/evidence/D/FL63-ACT/law-green-both.txt
+exit=0

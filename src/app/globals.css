@@ -837,9 +837,17 @@ html[data-focus] svg.dw-stage-svg {
   background-color: var(--card);
   padding: 1rem; /* p-4 */
   text-align: start;
+  /* The hover lift/shadow animates — but `all` also transitioned the
+     :focus-visible outline 0->2px, so the ring was INVISIBLE at the tab
+     stop for the ~200 ms the a11y-chrome law samples (14-15 no-ring
+     stops, GATES-FAST w5b bank). The transition is scoped to the four
+     properties the hover actually moves; the focus outline is instant.
+     Nothing hidden, nothing shrunk — the same ring, without the delay. */
   transition:
-    all 0.2s
-    cubic-bezier(0.4, 0, 0.2, 1);
+    background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    translate 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .dw-card-btn:hover {
   translate: 0 -0.25rem; /* hover:-translate-y-1 */
@@ -1244,6 +1252,40 @@ html[data-focus] svg.dw-stage-svg {
     body:has(.dw-land-player) .concept-overlay-dialog .dw-land-row {
       --dw-fit-narr: 9.5rem;
     }
+    /* ============================================================
+       FL65 SHARED 360 STAGE BAND (w5b) — ORDERS 22:25 + 14:20 + the
+       16:50 sprint split (c58ed614): the bounded .dw-stage-frame at
+       the 740-class phones (360x740) is 184 px and the mobile
+       compositions' in-band chrome rode INSIDE it above/below the
+       173.3 px stage svg — the section header (16 px title + DWG
+       tag, 1-4 wrapped lines: 34-121 px) pushed the svg past the
+       band bottom (w0b's remeasure census 7e7136a9: 56 rows RED —
+       the Director's named osi layer-1 cut is clip 37 ar / 34 en;
+       rb-slam also carried its pre-docking inline teaching panel,
+       clip 228-238). ONE shared fix in the band sizing, no
+       per-scene byte (ORDERS 22:25): inside the bounded window the
+       stage svg OWNS the band — the same accepted rb-planning phone
+       pattern — because on this scope every piece of that chrome is
+       duplicated or docked outside: the concept title already
+       renders in the sticky .dw-land-header above the card, the
+       step title in the narration card's h2, and the teaching panel
+       portals to the narration card (rb-mobile-stage MPanel
+       cap-occlusion docking). Scoped exactly like the --dw-fit-narr
+       split above: max-width phone + min-height 501 (portrait) +
+       max-height 799.98 — engages at 360x740, NEVER at 390x844 /
+       1440x900 ("390 and 1440 must stay byte-identical where they
+       already pass") and never in landscape (the D18-land block
+       owns it). Law: tests/ci/fl65-stage-band.test.mjs. */
+    /* the in-band section header (title + DWG tag) collapses */
+    body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-frame section > header {
+      display: none;
+    }
+    /* nothing may ride in-flow after the stage svg inside the
+       bounded window (rb-slam's pre-docking inline panel) — the
+       window shows the svg alone, no clipped slice below it */
+    body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-frame svg ~ * {
+      display: none;
+    }
   }
   /* stage column = the row minus the narration share */
   body:has(.dw-land-player) .concept-overlay-dialog .dw-land-stage-col {
@@ -1379,4 +1421,39 @@ html[data-focus] svg.dw-stage-svg {
    ============================================================ */
 body:has(.dw-land-player) .concept-overlay-dialog .dw-narr-card .dw-scene-cap {
   margin-top: 0.75rem;
+}
+
+/* ============================================================
+   FL65-w3e (w3e) — ORDERS 21:58 class 2: at 360 the notes
+   frame's floating tutor/feedback buttons covered note row 3
+   (ORDERS 21:00 nit (b), the FL65 class). The overlay's §8
+   «في الواقع» real-world unit is reached by SCROLLING the
+   dialog; the lifted launchers (bottom 8.75rem + 52 px ⇒ band
+   top = viewport − 192 px, guided) are FIXED chrome over that
+   scroll, and the deep-dive sections carried NO scroll margins
+   — so every programmatic/anchor opening of the unit landed it
+   against the fixed chrome edges: block:start painted the unit
+   header UNDER the sticky dialog header (measured h2 top ≈ 0 vs
+   the bar's 68 px bottom — air −68), and block:center parked
+   the EN unit's last row (row 3) 33 px UNDER the FAB band at
+   360×740 (row-3 bottom 581 vs band 548). Born-RED law:
+   tests/ci/rb-planning-notes-fab-clearance.test.mjs (4/4 rows).
+
+   THE FIX IS SCROLL GEOMETRY, never text: the deep-dive
+   sections get a phone-scoped scroll-margin-block — 5rem above
+   (the sticky bar's 68 px + air) and 12.5rem below (the 192 px
+   band + 8 px air) — so BOTH pinned rests (the anchored open,
+   block:start; the reading rest, block:center) land the unit
+   WHOLE in the clear zone: header ≥ 4 px under the bar, row 3
+   ≥ 8 px above the band. Zero layout shift at any rest state —
+   scroll-margin moves only where anchored scrolls LAND (the
+   standards mechanism for anchored content vs fixed chrome).
+   Desktop/landscape/portrait floors untouched: this rule
+   engages only inside the overlay dialog at the established
+   D18 portrait scope.
+   ============================================================ */
+@media (max-width: 767.98px) and (min-height: 501px) {
+  .concept-overlay-dialog .reading-column > section {
+    scroll-margin-block: 5rem 12.5rem;
+  }
 }

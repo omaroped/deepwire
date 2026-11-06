@@ -1,0 +1,27 @@
+{
+ "id": "rb-frames",
+ "course": "robotics",
+ "url": "http://localhost:3000/ar/robotics/rb-frames?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/rb-frames-f0.png",
+  "/tmp/loopcensus/shots/rb-frames-f1.png",
+  "/tmp/loopcensus/shots/rb-frames-f2.png",
+  "/tmp/loopcensus/shots/rb-frames-f3.png",
+  "/tmp/loopcensus/shots/rb-frames-f4.png",
+  "/tmp/loopcensus/shots/rb-frames-f5.png",
+  "/tmp/loopcensus/shots/rb-frames-f6.png",
+  "/tmp/loopcensus/shots/rb-frames-f7.png"
+ ],
+ "error": null,
+ "animCount": 21,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 21
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

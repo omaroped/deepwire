@@ -1,0 +1,5 @@
+d39877cb6e0d3b3935c9753eb09fb265  frames/sta-verify-s1-ar-390.png
+7b236123a7cb8af3c2de66f544227bb7  frames/sta-verify-s1-en-390.png
+abc9f317a11e51b0c11e5e5ddc982e17  frames/sta-verify-s5-ar-390.png
+285eb7bfc342d84891506afe20779057  frames/sta-verify-s5-en-390.png
+1bb043ec1dc2caea5f6fa307d9ac42b0  law-battery.txt

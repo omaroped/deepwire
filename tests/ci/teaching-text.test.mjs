@@ -107,7 +107,7 @@ const CHIP_CARRIER_NO_TABLE = new Set(["py-variables"]);
 /* AUTO-DERIVED from the 16 accepted concepts' AR narrations (2026-10-30,
    dev tip 7813d94) — the frozen §8 vocabulary.
    May only GROW; each added token needs a reviewable diff. */
-const ALLOW_FLOOR = 679; // 194 frozen + 333 D17 + 43 py-dicts/py-functions + 89 py-types..py-lists + 20 w3 http-https tokens; may only grow
+const ALLOW_FLOOR = 696; // 194 frozen + 333 D17 + 43 py-dicts/py-functions + 89 py-types..py-lists + 20 w3 http-https + 12 w7c D17-rbpy (the rb-planning/py-operators isolate spans ar-latin-census already freezes) + 5 w2c5 D17-net-remain (the networking ←-span tokens ar-latin-census already freezes); may only grow
 const ALLOW = new Set(["a", "A", "AMCL", "AMR", "AprilTag", "Arduino", "ArduPilot", "ArUco", "b", "B", "ball", "base", "BehaviorTree.CPP", "BNO055", "Boost.MSM", "Bosch", "Boston", "BYJ-48", "came_from", "camera", "CAN-bus", "Canny", "Cartographer", "Cascaded", "cmd_vel", "CNC", "Cobot", "cos", "cos(q1+q2", "cos(q1+q2+q3", "costmap", "d", "D", "data2", "DC", "Deadlock", "DeepWire", "delay", "Dijkstra", "Domain", "driver", "Drivers", "DSP", "Dynamics", "Dynamixel", "e", "Encoder", "f", "fiducial", "Figure", "FreeRTOS", "FSM", "g", "Gazebo", "General", "GenICam", "geometry_msgs/TransformStamped", "geometry_msgs/Twist", "GigE", "GMapping", "Google", "Guard", "Gx", "Gy", "Gym", "h", "H-Bridge", "HFSM", "Hz", "I", "IEEE", "image", "image_raw", "IMU", "Integrator", "Interrupt", "Interrupts", "iRobot", "Isaac", "ISO", "k", "Kd", "KDL", "kHz", "Ki", "Kp", "l1", "l1+l2", "l2", "L298N", "l3", "Laser", "Latency", "LiDAR", "list.copy", "lookupTransform", "Motor", "Motors", "MoveIt", "MPU-6050", "N20", "name", "nav2", "Nav2", "nav2_msgs", "NEMA", "NVIDIA", "odom", "Odometry", "OpenCV", "OpenVLA", "ORB", "P", "P-only", "PEP", "PID", "pid_controller", "planner", "Potentiometer", "PPO", "PWM", "PX4", "Python", "q1", "r", "R(q1", "R(q2", "R(q3", "Randomization", "rclcpp", "rclpy", "RL", "RLlib", "Robots", "Roomba", "ROS", "ros2", "ros2_control", "RT-2", "RT-DETR", "run", "S", "SAC", "Safety", "Scanners", "sensor_msgs/Imu", "sensor_msgs/LaserScan", "SG90", "SICK", "SIFT", "Sim", "Sim-to-Real", "Skipped", "SLAM", "SMACH", "snake_case", "Sobel", "SSM", "Stable-Baselines3", "Stepper", "Steps", "STM32", "t", "T", "T_base_camera", "T_camera_ball", "T_world_ball", "T_world_base", "tf", "TF", "tf2", "Timer", "TMC2209", "Transformers", "TS", "TurtleBot", "TurtleBot3", "u", "Unimate", "Universal", "UR5", "user_name", "V", "Velodyne", "Vision", "Visual", "VLA", "Webots", "Windup", "world", "x", "y", "YOLOv8", "Ziegler-Nichols"]);
 
 /* D17 extension (2026-10-30): the tokens of the networking (13) and python
@@ -610,6 +610,43 @@ for (const t of [
   "text/html",
   "wikipedia.org",
   "xx",
+  /* w7c D17-rbpy (Director IM 00:24): the robotics/python isolate spans the
+     census law ALREADY freezes — teaching-text ALLOW was stale against
+     tests/ci/ar-latin-census.test.mjs (GREEN, floor 640), which holds every
+     token below verbatim: "A*" (ORDERS 00:40 — the Director-ordered LRI…PDI
+     hint wrap of the rb-planning s5 hint), "A*: 24" + the f = g + h … h = 0.
+     isolate class (BODY-ISOLATE GROWTH, ORDERS adf1af60 — the A*-frontier
+     lesson's on-stage numbers), and the py-operators s4 on-stage truthiness
+     line. Zero copy edits: the narrations are the accepted Director-ordered
+     spans; only the law's vocabulary catches up. May only GROW. The
+     networking ←-span tokens (dns/firewall/router-switch/vpn/tcp-udp) stay
+     OUT of this slice — w2c5's lane (docs/team/claims/D17-rbpy-w7c.md). */
+  "A*",
+  "A*: 24",
+  "f = g + h",
+  "h.",
+  "g = 1",
+  "h = 17",
+  "f = 18",
+  "g = 10",
+  "h = 10",
+  "f = 20",
+  "h = 0.",
+  "False ← 0 · \"\" · [] · True ← \"hi\" · 1",
+  /* w2c5 D17-net-remain (Director IM 01:00; w7c's census 0dfb6023 routed the
+     4 networking rows dns s4 / firewall s4 / router-switch s4 / vpn s1): the
+     FIVE ←-span tokens the census law ALREADY freezes verbatim in
+     tests/ci/ar-latin-census.test.mjs's ALLOW (696-floor lineage, D17-era
+     scene census) — teaching-text ALLOW was stale against it, w7c's
+     Amendment-2 class. Zero copy/scene/mirror edits: the tokens are the
+     accepted on-stage literals (an A-record answer, a conntrack row, the
+     router-switch routing table split by the | divider, a proxy-log flow
+     line) — code output, not prose to gloss. May only GROW. */
+  "93.184.216.34 ← example.com",
+  "93.184.216.34 ← :443 · conn 1",
+  "LAN ← 192.168.1.0/24",
+  "WAN ← 0.0.0.0/0",
+  "GET /report · 10.0.1.20 ← 10.0.5.7",
 ]) ALLOW.add(t);
 
 /* ============================================================
@@ -672,9 +709,20 @@ for (const [module, ids] of Object.entries(RATCHET)) {
       strictEq(`${cid}: الفكرة on every AR step`, miss("الفكرة:"), "");
       strictEq(`${cid}: مثال بالأرقام on every AR step`, miss("مثال بالأرقام:"), "");
       strictEq(`${cid}: في الواقع on every AR step`, miss("في الواقع:"), "");
+      /* w7c D17-rbpy amendment (Director IM 00:24): a digit is a digit — the AR
+         check reads BOTH numeral systems. The accepted copy direction is
+         Arabic-first digits (tests/ci/ar-digits-boundary.test.mjs L1/L3: AR
+         renders carry U+0660–U+0669), and rb-ik s1/s4's worked examples anchor
+         real numbers written ONLY in Arabic-Indic (banked census:
+         docs/evidence/D/D17-w7c/census/ — ascii=0 arIndic=9,
+         numeralAwareRed=false) — the old ASCII-only \d flagged exactly those
+         two steps while s2/s3/s5 passed only on the incidental θ1/θ2 suffix
+         digits. EN stays ASCII \d (EN pages are Latin digits by the same
+         boundary law). Born RED on the banked census rows; GREEN in the same
+         slice. */
       const noDigit = teach
         .filter((i) => !WORKED_DIGIT_DEBT.has(`${cid}:${i + 1}`))
-        .filter((i) => !/\d/.test(workedSpan(bare(ar[i].narration), "ar")))
+        .filter((i) => !/[\d\u0660-\u0669]/.test(workedSpan(bare(ar[i].narration), "ar")))
         .map((i) => i + 1).join(",");
       strictEq(`${cid}: AR worked examples anchor a real number (debt: [${[...WORKED_DIGIT_DEBT].filter((d) => d.startsWith(`${cid}:`)).join(", ")}])`, noDigit, "");
       const mistakes = teach.filter((i) => bare(ar[i].narration).includes("خطأ شائع:")).length;

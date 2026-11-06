@@ -1,0 +1,4 @@
+docs/evidence/D/D17-net-remain/frames/vpn-s1/netremain-vpn-s1-ar-390.png  http://127.0.0.1:4311/ar/networking/vpn?step=1
+docs/evidence/D/D17-net-remain/frames/vpn-s1/netremain-vpn-s1-ar-360.png  http://127.0.0.1:4311/ar/networking/vpn?step=1
+docs/evidence/D/D17-net-remain/frames/vpn-s1/netremain-vpn-s1-en-390.png  http://127.0.0.1:4311/en/networking/vpn?step=1
+docs/evidence/D/D17-net-remain/frames/vpn-s1/netremain-vpn-s1-en-360.png  http://127.0.0.1:4311/en/networking/vpn?step=1

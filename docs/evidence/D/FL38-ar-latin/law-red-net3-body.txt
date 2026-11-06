@@ -1,0 +1,24 @@
+# law-red-net3-body.txt — born-RED, banked verbatim
+# w2c5 D17 networking body-gloss pins (Director 16:50 sprint ORDERS c58ed614, w2c5 row).
+# Law: tests/ci/ar-latin-census.test.mjs Scope 4 (BODY_GLOSS_PINS, exact pins) authored
+# FIRST against the UNCHANGED data tree (git diff = law file only at this instant).
+# Run: bun tests/ci/ar-latin-census.test.mjs — exit 1, EXACTLY the four Director-named
+# rows (ports s4 Socket / nat s5 Port Forwarding / vpn s5 Remote Access + Site-to-Site),
+# now located on their AR BODY-PARAGRAPH hosts (the narrations were Arabicized by
+# w6d 2808a594; the same four terms kept riding the concept-page prose).
+✓ selftest: a parenthetical English gloss is a violation («المُشفِّر (Encoder)»)
+✓ selftest: an untranslatable acronym passes
+✓ selftest: an isolated code expression is one token and passes
+✓ selftest: a MAC string is one token and passes
+✓ selftest: Arabic prose with no Latin passes clean
+✓ selftest: a parenthetical English gloss in a stage label is a violation («المقبس (Socket)»)
+✓ selftest: the frozen whitelist floor holds (may only grow)
+✓ selftest: the four AR body-gloss pins are mounted (ports/nat/vpn)
+✓ selftest: the on-stage labels corpus is fully mounted (45 trees)
+✓ selftest: the AR title corpus is fully mounted (one title per narration step)
+✓ selftest: the quiz corpus is fully mounted (both corpora, 45 concepts)
+ar-latin-census: 4 Latin word(s) in AR narration/§8/stage-label/title/quiz text outside the whitelist — FINISH-LINE line 38 (born RED, Director IM ORDERS 22:30; labels scope ORDERS 23:40; titles+quiz scope ORDERS 00:20):
+  ✗ networking/ports body¶2 (s4 (socket)) — «Socket»
+  ✗ networking/nat body¶3 (s5 (walls)) — «Port Forwarding»
+  ✗ networking/vpn body¶2 (s5 (map)) — «Remote Access»
+  ✗ networking/vpn body¶2 (s5 (map)) — «Site-to-Site»

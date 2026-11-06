@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-11-03T16:45:15.729Z",
+  "chip": "«⁦A*: 24⁩ خطوة»",
+  "cells": [
+    {
+      "tag": "390",
+      "viewport": "390x844@2",
+      "bodyRect": {
+        "x": 33,
+        "y": 488,
+        "w": 324,
+        "h": 151
+      },
+      "hasIsolated": true,
+      "sites": [],
+      "seeded": true,
+      "bar": false,
+      "glyphOrder": {
+        "aStarTo24": {
+          "x": 142,
+          "y": 584,
+          "w": 42,
+          "h": 22
+        }
+      },
+      "bodyLen": 720,
+      "shot": "/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-green/fl18-rb-planning-body-iso-s5-ar-390.png",
+      "fail": 0
+    },
+    {
+      "tag": "360",
+      "viewport": "360x740@2",
+      "bodyRect": {
+        "x": 33,
+        "y": 432,
+        "w": 294,
+        "h": 94
+      },
+      "hasIsolated": true,
+      "sites": [],
+      "seeded": true,
+      "bar": false,
+      "glyphOrder": {
+        "aStarTo24": {
+          "x": 58,
+          "y": 528,
+          "w": 42,
+          "h": 22
+        }
+      },
+      "bodyLen": 720,
+      "shot": "/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-green/fl18-rb-planning-body-iso-s5-ar-360.png",
+      "fail": 0
+    }
+  ],
+  "failed": 0
+}

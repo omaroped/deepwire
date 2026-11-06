@@ -1,0 +1,4 @@
+LABELX chrome-tick law (360 x rb-kinematics s4,5,6 en) — 3 failure row(s)
+RED robotics/rb-kinematics s4 en@360 [tick-crosses-label] «DOF & Forward Kinematics» (90,192) crossed by the chrome tick sw=1.5 near (180,194)
+RED robotics/rb-kinematics s5 en@360 [tick-crosses-label] «DOF & Forward Kinematics» (90,192) crossed by the chrome tick sw=1.5 near (180,194)
+RED robotics/rb-kinematics s6 en@360 [tick-crosses-label] «DOF & Forward Kinematics» (90,192) crossed by the chrome tick sw=1.5 near (180,194)

@@ -1,0 +1,422 @@
+{
+  "generatedAt": "2026-11-03T18:39:04.940Z",
+  "base": "http://127.0.0.1:3100",
+  "concept": "ip-address",
+  "width": 360,
+  "frames": [
+    {
+      "lang": "ar",
+      "step": 1,
+      "file": "ip-address-after-s1-ar-360.png",
+      "stageTexts": {
+        "texts": [
+          "كل جهاز متصل يحمل عنوانًا فريدًا",
+          "حاسوبكم",
+          "192.168.1.10",
+          "الموجِّه",
+          "192.168.1.1"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 246
+          },
+          "clipPx": 62,
+          "svg": {
+            "t": 256.2,
+            "b": 429.4,
+            "h": 173.3
+          },
+          "svgOver": 61.4
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 2,
+      "file": "ip-address-after-s2-ar-360.png",
+      "stageTexts": {
+        "texts": [
+          "أربع ثُمانيات · كل واحدة من 0 إلى 255",
+          "192",
+          "0–255",
+          "ثُمانية 1",
+          "168",
+          "0–255",
+          "ثُمانية 2",
+          "1",
+          "0–255",
+          "ثُمانية 3",
+          "10",
+          "0–255",
+          "ثُمانية 4"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 246
+          },
+          "clipPx": 62,
+          "svg": {
+            "t": 256.2,
+            "b": 429.4,
+            "h": 173.3
+          },
+          "svgOver": 61.4
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 3,
+      "file": "ip-address-after-s3-ar-360.png",
+      "stageTexts": {
+        "texts": [
+          "10",
+          "0",
+          "128",
+          "0",
+          "64",
+          "0",
+          "32",
+          "0",
+          "16",
+          "1",
+          "8",
+          "0",
+          "4",
+          "1",
+          "2",
+          "0",
+          "1",
+          "8 + 2 = 10"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 246
+          },
+          "clipPx": 62,
+          "svg": {
+            "t": 256.2,
+            "b": 429.4,
+            "h": 173.3
+          },
+          "svgOver": 61.4
+        },
+        "sum": {
+          "sum": {
+            "t": 340.5,
+            "b": 362.5
+          },
+          "card": {
+            "t": 338.3,
+            "b": 364
+          },
+          "sumInTree": true,
+          "cardInTree": true
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 4,
+      "file": "ip-address-after-s4-ar-360.png",
+      "stageTexts": {
+        "texts": [
+          "192",
+          "جزء الشبكة",
+          "168",
+          "جزء الشبكة",
+          "1",
+          "جزء الشبكة",
+          "10",
+          "جزء المضيف",
+          "255.255.255.0"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 246
+          },
+          "clipPx": 62,
+          "svg": {
+            "t": 256.2,
+            "b": 429.4,
+            "h": 173.3
+          },
+          "svgOver": 61.4
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "step": 5,
+      "file": "ip-address-after-s5-ar-360.png",
+      "stageTexts": {
+        "texts": [
+          "عنوان الجهاز",
+          "192.168.1.10",
+          "عنوان الشبكة",
+          "192.168.1.0",
+          "جزء الشبكة",
+          "جزء المضيف"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 246
+          },
+          "clipPx": 62,
+          "svg": {
+            "t": 256.2,
+            "b": 429.4,
+            "h": 173.3
+          },
+          "svgOver": 61.4
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 1,
+      "file": "ip-address-after-s1-en-360.png",
+      "stageTexts": {
+        "texts": [
+          "Every connected device carries a unique address",
+          "Your device",
+          "192.168.1.10",
+          "Router",
+          "192.168.1.1"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 239
+          },
+          "clipPx": 55,
+          "svg": {
+            "t": 249,
+            "b": 422.3,
+            "h": 173.3
+          },
+          "svgOver": 54.3
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 2,
+      "file": "ip-address-after-s2-en-360.png",
+      "stageTexts": {
+        "texts": [
+          "Four octets · each ranging 0–255",
+          "192",
+          "0–255",
+          "Octet 1",
+          "168",
+          "0–255",
+          "Octet 2",
+          "1",
+          "0–255",
+          "Octet 3",
+          "10",
+          "0–255",
+          "Octet 4"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 239
+          },
+          "clipPx": 55,
+          "svg": {
+            "t": 249,
+            "b": 422.3,
+            "h": 173.3
+          },
+          "svgOver": 54.3
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 3,
+      "file": "ip-address-after-s3-en-360.png",
+      "stageTexts": {
+        "texts": [
+          "10",
+          "0",
+          "128",
+          "0",
+          "64",
+          "0",
+          "32",
+          "0",
+          "16",
+          "1",
+          "8",
+          "0",
+          "4",
+          "1",
+          "2",
+          "0",
+          "1",
+          "8 + 2 = 10"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 239
+          },
+          "clipPx": 55,
+          "svg": {
+            "t": 249,
+            "b": 422.3,
+            "h": 173.3
+          },
+          "svgOver": 54.3
+        },
+        "sum": {
+          "sum": {
+            "t": 333.3,
+            "b": 355.3
+          },
+          "card": {
+            "t": 331.1,
+            "b": 356.8
+          },
+          "sumInTree": true,
+          "cardInTree": true
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 4,
+      "file": "ip-address-after-s4-en-360.png",
+      "stageTexts": {
+        "texts": [
+          "192",
+          "Network portion",
+          "168",
+          "Network portion",
+          "1",
+          "Network portion",
+          "10",
+          "Host portion",
+          "255.255.255.0"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 239
+          },
+          "clipPx": 55,
+          "svg": {
+            "t": 249,
+            "b": 422.3,
+            "h": 173.3
+          },
+          "svgOver": 54.3
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 5,
+      "file": "ip-address-after-s5-en-360.png",
+      "stageTexts": {
+        "texts": [
+          "Device address",
+          "192.168.1.10",
+          "Network address",
+          "192.168.1.0",
+          "Network portion",
+          "Host portion"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 368,
+            "ch": 184,
+            "sh": 239
+          },
+          "clipPx": 55,
+          "svg": {
+            "t": 249,
+            "b": 422.3,
+            "h": 173.3
+          },
+          "svgOver": 54.3
+        },
+        "sum": {
+          "sum": null,
+          "card": null,
+          "sumInTree": false,
+          "cardInTree": false
+        }
+      }
+    }
+  ]
+}

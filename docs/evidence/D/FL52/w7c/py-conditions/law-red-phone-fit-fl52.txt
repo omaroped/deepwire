@@ -1,0 +1,45 @@
+# py-conditions-phone-fit red — 2026-11-06T05:23:57.237Z
+contract: the py-conditions stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × s1..s5 (the FL65 d18-fit tall-svg class, w0b census 7e7136a9)
+slices: PF_VW=* PF_LOC=* PF_STEPS=*
+ROW COUNT: 20 rows, 20 red
+failures: 20
+pyc-ar-390-s1: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-conditions?step=1
+Cal
+pyc-ar-390-s2: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-conditions?step=2
+Cal
+pyc-ar-390-s3: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-conditions?step=3
+Cal
+pyc-ar-390-s4: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-conditions?step=4
+Cal
+pyc-ar-390-s5: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-conditions?step=5
+Cal
+pyc-en-390-s1: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-conditions?step=1
+Cal
+pyc-en-390-s2: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-conditions?step=2
+Cal
+pyc-en-390-s3: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-conditions?step=3
+Cal
+pyc-en-390-s4: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-conditions?step=4
+Cal
+pyc-en-390-s5: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-conditions?step=5
+Cal
+pyc-ar-360-s1: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-conditions?step=1
+Cal
+pyc-ar-360-s2: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-conditions?step=2
+Cal
+pyc-ar-360-s3: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-conditions?step=3
+Cal
+pyc-ar-360-s4: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-conditions?step=4
+Cal
+pyc-ar-360-s5: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/ar/python/py-conditions?step=5
+Cal
+pyc-en-360-s1: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-conditions?step=1
+Cal
+pyc-en-360-s2: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-conditions?step=2
+Cal
+pyc-en-360-s3: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-conditions?step=3
+Cal
+pyc-en-360-s4: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-conditions?step=4
+Cal
+pyc-en-360-s5: ERROR Error: goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4319/en/python/py-conditions?step=5
+Cal

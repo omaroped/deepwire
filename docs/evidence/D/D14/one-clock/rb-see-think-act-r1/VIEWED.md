@@ -45,7 +45,7 @@ Opened by eye at 100 %: all 4 after frames (before frames kept for the diff):
 Law state after: `bun tests/ci/loop-one-clock.test.mjs` — "✓ rb-see-think-act: one period (9)
 covers 6 clock site(s) across 2 file(s) — one clock" (law-after.txt). The law stays UNWIRED
 in test:ci: 4 rows remain across the other 3 loops (rb-kinematics = w5, rb-vision + rb-ai =
-w8b per the 17:25 split) — wired only once 45/45 green, per the standing discipline. No
+w8b per the 17:25 split) — wired only once 45 of 45 green, per the standing discipline. No
 threshold touched; the law file itself untouched. Gates on this tree: tests/ci/rb-sta.test.mjs
 EXIT 0, tests/ci/rb-sta-kit.test.mjs ALL GREEN, typecheck EXIT 0, lint 0 errors (11
 pre-existing warnings). Dev-server provenance disclosed: single-session shots on

@@ -1,0 +1,38 @@
+✓ fl18-net3w: course networking enumerated (fail-closed floor 15)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (networking, 15 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · en@1440 networking/ip-address: done
+  · en@1440 networking/dns: done
+  [skip] probe ports s3 hung >30s — en@1440 page skipped, browser relaunched
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed
+… reusing the current standalone build
+  · en@1440 networking/ports: done
+  · en@1440 networking/mac-address: done
+  · en@1440 networking/packets: done
+  · en@1440 networking/nat: done
+  RED dhcp s4 en@1440 [label-crosses-line] «DHCP» (1009,416) crossed by a line sw=1.4 near (1034,418)
+  · en@1440 networking/dhcp: done
+  RED osi s1 en@1440 [label-crosses-line] «one function per floor» (646,758) crossed by a line sw=1.5 near (720,774)
+  · en@1440 networking/osi: done
+  · en@1440 networking/subnetting: done
+  · en@1440 networking/router-switch: done
+  · en@1440 networking/tcp-udp: done
+  · en@1440 networking/http-https: done
+  · en@1440 networking/tls: done
+  · en@1440 networking/firewall: done
+  · en@1440 networking/vpn: done
+✗ FL18 net-3widths ratchet: no new failing sites outside the frozen birth list (26 keys) — got false, want true
+  NEW dhcp@1440:en:s4:label-crosses-line:DHCP@1009,416|line@1034,418,0x241
+  NEW osi@1440:en:s1:label-crosses-line:one function per floor@646,758|line@720,774,0x13
+✓ FL18 net-3widths ratchet: every key's red count only shrank
+  shots dir (evidence): /tmp/dw-fl18net3w-shots-cmjPWv
+  census rows → /home/z/deepwire/docs/evidence/FL18/fl18-net3w-census-en-1440.json
+  catalog → /home/z/deepwire/docs/evidence/FL18/law-red-net3w-en-1440.txt
+  label-crosses-line: 2
+fl18-net-3widths-label-crossing: 15 networking concepts × 1440 px × en — 2 finding row(s) across 2 concepts (worst: dhcp = 1) — 1 hung op(s) skipped-with-reason at the 30s bound — 2 birth frame(s) in /tmp/dw-fl18net3w-shots-cmjPWv
+fl18-net-3widths-label-crossing: ✗ findings above — BORN RED, UNWIRED (reports-only lane; the catalog is docs/evidence/FL18/fl18-net3w-census.json)

@@ -1,0 +1,3 @@
+LABELX chrome-tick law (1440 x rb-actuators) — 2 failure row(s)
+RED robotics/rb-actuators s5 ar@1440 [tick-crosses-label] «لا عائلة تفوز دائمًا — والر…» (572,756) crossed by the chrome tick sw=1.5 near (720,774)
+RED robotics/rb-actuators s5 en@1440 [tick-crosses-label] «no family always wins — a r…» (540,756) crossed by the chrome tick sw=1.5 near (720,774)

@@ -70,4 +70,4 @@ All items below were opened/run/read by w8 on 2026-10-30 (UTC).
   0/384 bank wrong answers explained, 144 failures, exit 1.
 - `quiz-why-green.txt` — task 3 GREEN: first tranche (nat, rb-pid, rb-actuators,
   rb-frames, rb-ik, rb-fsm) fully explained in both corpora; ratchet 6; the other
-  39 concepts printed as tracked debt. exit 0.
+  39 of 45 concepts printed as tracked debt. exit 0.

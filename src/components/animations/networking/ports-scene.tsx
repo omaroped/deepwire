@@ -100,9 +100,18 @@ function StepWhy({ labels }: { labels: PortsLabels }) {
         <line x1={560} y1={143} x2={560} y2={188} stroke="var(--ink-3)" strokeWidth={1.3} strokeDasharray="3 5" />
       </motion.g>
 
-      {/* internet cloud → device : three packets on three arcs */}
+      {/* internet cloud → device : three packets on three arcs.
+          FL18 net3w class fix (ports s1 @1440, 4 rows): the device label
+          moved OFF the delivery-fan — «your device» sat in the three
+          arrows' corridor (label bbox 502..578 × 336..355 stage vs the
+          curves' sweep 306→386); it now sits in the clear pocket right
+          of the pc (700,330 — sampled clear of all three cubics and of
+          the glyph), same Lbl style the Device drew (size 14, w 500). */}
       <Device x={150} y={250} kind="cloud" color="var(--ink-2)" scale={1.15} />
-      <Device x={560} y={235} kind="pc" label={labels.device} color="var(--mod-networking)" scale={1.4} keyGlyph />
+      <Device x={560} y={235} kind="pc" color="var(--mod-networking)" scale={1.4} keyGlyph />
+      <Lbl x={700} y={330} size={14} weight={500}>
+        {labels.device}
+      </Lbl>
 
       {wires.map((w, i) => (
         <motion.g key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: w.delay, duration: 0.4 }}>

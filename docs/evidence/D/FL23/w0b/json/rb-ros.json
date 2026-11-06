@@ -1,0 +1,27 @@
+{
+ "id": "rb-ros",
+ "course": "robotics",
+ "url": "http://localhost:3000/ar/robotics/rb-ros?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/rb-ros-f0.png",
+  "/tmp/loopcensus/shots/rb-ros-f1.png",
+  "/tmp/loopcensus/shots/rb-ros-f2.png",
+  "/tmp/loopcensus/shots/rb-ros-f3.png",
+  "/tmp/loopcensus/shots/rb-ros-f4.png",
+  "/tmp/loopcensus/shots/rb-ros-f5.png",
+  "/tmp/loopcensus/shots/rb-ros-f6.png",
+  "/tmp/loopcensus/shots/rb-ros-f7.png"
+ ],
+ "error": null,
+ "animCount": 27,
+ "durDistinct": [
+  12
+ ],
+ "durFreq": {
+  "12": 27
+ },
+ "beginCount": 16,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 12
+}

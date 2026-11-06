@@ -1,0 +1,27 @@
+{
+ "id": "py-dicts",
+ "course": "python",
+ "url": "http://localhost:3000/ar/python/py-dicts?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/py-dicts-f0.png",
+  "/tmp/loopcensus/shots/py-dicts-f1.png",
+  "/tmp/loopcensus/shots/py-dicts-f2.png",
+  "/tmp/loopcensus/shots/py-dicts-f3.png",
+  "/tmp/loopcensus/shots/py-dicts-f4.png",
+  "/tmp/loopcensus/shots/py-dicts-f5.png",
+  "/tmp/loopcensus/shots/py-dicts-f6.png",
+  "/tmp/loopcensus/shots/py-dicts-f7.png"
+ ],
+ "error": null,
+ "animCount": 4,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 4
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

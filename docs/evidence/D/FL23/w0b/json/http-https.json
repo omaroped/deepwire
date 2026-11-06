@@ -1,0 +1,27 @@
+{
+ "id": "http-https",
+ "course": "networking",
+ "url": "http://localhost:3000/ar/networking/http-https?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/http-https-f0.png",
+  "/tmp/loopcensus/shots/http-https-f1.png",
+  "/tmp/loopcensus/shots/http-https-f2.png",
+  "/tmp/loopcensus/shots/http-https-f3.png",
+  "/tmp/loopcensus/shots/http-https-f4.png",
+  "/tmp/loopcensus/shots/http-https-f5.png",
+  "/tmp/loopcensus/shots/http-https-f6.png",
+  "/tmp/loopcensus/shots/http-https-f7.png"
+ ],
+ "error": null,
+ "animCount": 13,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 13
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2.02,
+ "cycle": 24
+}

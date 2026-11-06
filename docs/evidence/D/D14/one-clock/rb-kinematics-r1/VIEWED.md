@@ -60,5 +60,5 @@ loop frames — nothing in this fix touches digit rendering.
 Verdict the pixels support: the ONE-clock conversion is invisible by design — same glow,
 same beat, same everything except that the pulse now rides DUR = 24 as keyTimes fractions
 (the law's form) instead of a second 8 s clock. FL23 row count: 1 → 0 (law-after.txt:
-45 concepts, 0 off-clock, 0 red rows). Law stays UNWIRED — the final 45/45 wiring is w6c's
+45 concepts, 0 off-clock, 0 red rows). Law stays UNWIRED — the final 45 of 45 wiring is w6c's
 per the ORDERS 17:25 split.

@@ -36,7 +36,7 @@ import {
 import { MobileRobotGlyph, fitView, makeView, type View } from "./rb-kit";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { StepTf } from "./rb-ros-scene-tf";
-import { RbRosMobileScene } from "./rb-ros-scene-mobile";
+import { RbRosMobileScene, MStepNodes, MStepTopics, MStepFlow, MStepSim, MStepTf } from "./rb-ros-scene-mobile";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -115,7 +115,20 @@ export function RbRosScene({ step, stepT = 0, labels }: GuidedSceneProps<RbRosLa
      matchMedia flips (useNarrowViewport). */
   const narrow = useNarrowViewport(640);
   if (narrow) {
-    return <RbRosMobileScene step={step} stepT={stepT} labels={L} />;
+    /* FL65-RBFIT: the mobile composition owns its 390×228 stage band
+       (rb-ros-scene-mobile RoStage — the band the bounded frame gives
+       the phone at BOTH 390×844 and 360×740) plus the MPanel HTML
+       teaching card that portals to the narration card. The old
+       390×680 Scene (title + DWG plate in-svg) is retired here. */
+    return (
+      <RbRosMobileScene labels={L}>
+        {step === 0 ? <MStepNodes labels={L} /> : null}
+        {step === 1 ? <MStepTopics labels={L} stepT={stepT} /> : null}
+        {step === 2 ? <MStepFlow labels={L} stepT={stepT} /> : null}
+        {step === 3 ? <MStepSim labels={L} /> : null}
+        {step === 4 ? <MStepTf labels={L} stepT={stepT} /> : null}
+      </RbRosMobileScene>
+    );
   }
   return (
     <Scene title={L.title} dwg="DWG RBT-04 · ROS GRAPH" accentVar={ACC}>

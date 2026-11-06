@@ -1,0 +1,5 @@
+# rb-actuators-phone-fit green — 2026-11-05T20:46:59.618Z
+contract: the rb-actuators stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × steps 1..5
+slices: ACT_VW=* ACT_LOC=* ACT_STEPS=*
+ROW COUNT: 20 rows, 0 red
+failures: 0

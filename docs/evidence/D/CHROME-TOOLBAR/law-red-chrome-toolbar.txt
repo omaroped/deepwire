@@ -1,0 +1,20 @@
+CHROME TOOLBAR BOUNDS law RED — Director IM 20:00, the concept-overlay/player-chrome lane (w5b)
+law row: every player-chrome toolbar button's rect ⊂ viewport AND ⊂ every overflow-clipping ancestor, at 360/390 AR+EN, 3 sample concepts (+ the 44 px tap-target guard)
+scope: samples=rb-actuators,router-switch,py-loops langs=ar,en viewports=390×844,360×740 step=?step=1
+probe: this lane's own chrome detector (in-page rect walk + overflow-clipping-ancestor chain, GRACE 0.5 px, segments height-only); selftest 4/4 PASS
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-03T19:42:39.549Z — hungSkips=1 fontsCapped=0 shots=3 (/tmp/dw-chrome-toolbar-shots-vpUt9N)
+rows: 6 total · 6 finding row(s) — BORN RED (the defect catalog; the fix retires them by class)
+
+RED rb-actuators@360:ar:s1:row-overflow/titlebar:row@12
+    titlebar content 338×70 overflows its box 326×70
+RED rb-actuators@360:ar:s1:clipped-by-ancestor/titlebar:ملء الشاشة@311,118,44x44
+    ملء الشاشة rect (311,118)…(355,162) passes its clipping dw-stage-card box (16,104)…(344,386) — the chrome edge cuts it
+RED router-switch@360:ar:s1:row-overflow/titlebar:row@12
+    titlebar content 338×70 overflows its box 326×70
+RED router-switch@360:ar:s1:clipped-by-ancestor/titlebar:ملء الشاشة@311,118,44x44
+    ملء الشاشة rect (311,118)…(355,162) passes its clipping dw-stage-card box (16,104)…(344,386) — the chrome edge cuts it
+RED py-loops@360:ar:s1:row-overflow/titlebar:row@12
+    titlebar content 338×70 overflows its box 326×70
+RED py-loops@360:ar:s1:clipped-by-ancestor/titlebar:ملء الشاشة@311,118,44x44
+    ملء الشاشة rect (311,118)…(355,162) passes its clipping dw-stage-card box (16,104)…(344,386) — the chrome edge cuts it

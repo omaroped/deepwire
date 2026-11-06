@@ -1,0 +1,46 @@
+shard 12 robotics-b en@360 start 2026-11-06T07:32:24.194Z
+knobs: CONCEPTS=rb-planning,rb-ros,rb-safety,rb-see-think-act,rb-sensors,rb-slam,rb-vision LABELX_LANG=en LABELX_WIDTHS=360
+runner: docs/evidence/D/LABELX/w5c/labelx-census.mjs (byte-verbatim, env-driven)
+build: kGJIASukItDKSRYHt0zmB
+
+✓ labelx: the whole fleet enumerated (fail-closed floor 45 concepts)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (7 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · en@360 robotics/rb-see-think-act: done
+  RED robotics/rb-sensors s1 en@360 [label-crosses-line] «1» (171,252) crossed by a line sw=1.0 near (172,261)
+  RED robotics/rb-sensors s1 en@360 [label-crosses-label] «the encoder» (251,228) ∩ «wheel» (268,241) by 35×2 px
+  RED robotics/rb-sensors s1 en@360 [label-crosses-label] «0» (281,315) ∩ «ticks» (273,329) by 8×4 px
+  RED robotics/rb-sensors s2 en@360 [label-crosses-label] «the encoder» (251,228) ∩ «wheel» (268,241) by 35×2 px
+  RED robotics/rb-sensors s2 en@360 [label-crosses-label] «0» (281,315) ∩ «ticks» (273,329) by 8×4 px
+  RED robotics/rb-sensors s3 en@360 [label-crosses-line] «IMU» (274,229) crossed by a line sw=4.0 near (285,245)
+  · en@360 robotics/rb-sensors: done
+  [skip] fonts rb-slam s2 hung >30s — en@360 page skipped, browser relaunched
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed
+… reusing the current standalone build
+  · en@360 robotics/rb-slam: done
+  · en@360 robotics/rb-planning: done
+  · en@360 robotics/rb-vision: done
+  RED robotics/rb-ros s1 en@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED robotics/rb-ros s2 en@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED robotics/rb-ros s3 en@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED robotics/rb-ros s4 en@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED robotics/rb-ros s5 en@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  · en@360 robotics/rb-ros: done
+  RED robotics/rb-safety s2 en@360 [label-crosses-line] «2» (171,424) crossed by a path sw=2.0 near (177,424)
+  RED robotics/rb-safety s4 en@360 [label-crosses-label] «1» (104,307) ∩ «stop 50 cm · 30 cm» (58,303) by 8×12 px
+  RED robotics/rb-safety s4 en@360 [label-crosses-label] «2» (126,307) ∩ «stop 50 cm · 30 cm» (58,303) by 8×12 px
+  · en@360 robotics/rb-safety: done
+  census rows → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-12/labelx-census-en-360.json
+  catalog → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-12/labelx-census-en-360.txt
+  label-crosses-label: 6
+  stage-missing: 5
+  label-crosses-line: 3
+labelx-census: 7 concepts × 360 px × en — 9 finding row(s) — 1 hung op(s) skipped-with-reason at the 30s bound — 10 finding frame(s) in /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-12/shots
+labelx-census: reports-only run complete (findings never fail this exit; the catalog owns the debt)
+
+[driver] end 2026-11-06T07:36:26.776Z elapsed 243s childExit 0/null json=labelx-census-en-360.json

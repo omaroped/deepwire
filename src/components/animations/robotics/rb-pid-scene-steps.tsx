@@ -186,8 +186,13 @@ export function StepError({ labels: L, stepT }: { labels: RbPidLabels; stepT: nu
       <line x1={220} y1={GAUGE_SP_Y} x2={640} y2={GAUGE_SP_Y} stroke={GREEN} strokeWidth={2.5} strokeDasharray="8 6" />
       <rect x={220} y={barY} width={420} height={18} rx={9} fill={CYAN} opacity={0.85} />
 
-      {/* the bracketed gap — the error itself */}
-      <DimLine x1={672} y1={GAUGE_SP_Y} x2={672} y2={barY + 9} label={L.gapLabel} color={DANGER} />
+      {/* the bracketed gap — the error itself. The label leaves DimLine
+          (its mx+8 centred seat crosses its OWN line for any label wider
+          than 16 u — the born-RED s2 en row) for a static seat ABOVE the
+          setpoint line at the bracket's x: the bracket hangs DOWN from
+          y=250 for every stepT, so 214 clears it for both langs */}
+      <DimLine x1={672} y1={GAUGE_SP_Y} x2={672} y2={barY + 9} color={DANGER} />
+      <Lbl x={672} y={214} size={12} fill={DANGER}>{L.gapLabel}</Lbl>
 
       {/* the REAL error number: big, flies into the controller chip */}
       <motion.g

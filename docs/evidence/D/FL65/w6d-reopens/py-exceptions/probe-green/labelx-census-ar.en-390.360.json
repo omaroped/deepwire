@@ -1,0 +1,235 @@
+{
+ "scope": {
+  "langs": [
+   "ar",
+   "en"
+  ],
+  "vws": [
+   390,
+   360
+  ],
+  "concepts": 1
+ },
+ "rows": [
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الاستثناءات في بايثون@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الاستثناءات في بايثون@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«n = int(input())» (149,392) ∩ «الشيفرة الخطرة» (156,405) by 78×4 px",
+   "sig": "n = int(input())@149,392|الشيفرة الخطرة@156,405"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الاستثناءات في بايثون@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Exceptions in Python» (114,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Exceptions in Python@114,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Exceptions in Python» (114,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Exceptions in Python@114,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«n = int(input())» (149,392) ∩ «the risky code» (151,405) by 88×4 px",
+   "sig": "n = int(input())@149,392|the risky code@151,405"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Exceptions in Python» (114,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Exceptions in Python@114,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (124,197) crossed by a line sw=1.5 near (180,198)",
+   "sig": "الاستثناءات في بايثون@124,197|line@180,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (124,197) crossed by a line sw=1.5 near (180,198)",
+   "sig": "الاستثناءات في بايثون@124,197|line@180,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«n = int(input())» (139,373) ∩ «الشيفرة الخطرة» (142,386) by 76×3 px",
+   "sig": "n = int(input())@139,373|الشيفرة الخطرة@142,386"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (124,197) crossed by a line sw=1.5 near (180,198)",
+   "sig": "الاستثناءات في بايثون@124,197|line@180,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)",
+   "sig": "Exceptions in Python@112,197|line@180,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)",
+   "sig": "Exceptions in Python@112,197|line@180,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«n = int(input())» (139,373) ∩ «the risky code» (140,386) by 81×3 px",
+   "sig": "n = int(input())@139,373|the risky code@140,386"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)",
+   "sig": "Exceptions in Python@112,197|line@180,189,0x10"
+  }
+ ]
+}

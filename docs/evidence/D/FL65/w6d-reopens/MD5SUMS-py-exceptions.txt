@@ -1,0 +1,14 @@
+abc8ba9d002902cef28446b8d7a043f7  py-exceptions/VIEWED.md
+e16ee71c14df305afa5c6bfd1511c627  py-exceptions/law-red-scene-phone.txt
+474ae7f95532d83881b761e985536168  py-exceptions/law-green-scene-phone.txt
+83c75d581d7d5aaf5220f1535a4767c3  py-exceptions/law-green-scene-phone-v2.txt
+bac5feefe11270157f14eef8d115ac5b  py-exceptions/law-green-phone-fit-reopen.txt
+163c4708b62dba3486b50f9c7344fb99  py-exceptions/census-green.json
+97c81eaa31c65d614b347e75004557ff  py-exceptions/frames/py-exceptions-reopen-360-ar-s1.png
+529f7d635a330f509cfbf267d7026364  py-exceptions/frames/py-exceptions-reopen-360-ar-s3.png
+22ca87ad1bcdb821f423cbafe1d0017d  py-exceptions/frames/py-exceptions-reopen-360-en-s1.png
+2513dbf2818fb0b4a8363710ef945dee  py-exceptions/frames/py-exceptions-reopen-360-en-s3.png
+132ed6069617351c80a8e0ce4f4074bf  py-exceptions/frames/py-exceptions-reopen-390-ar-s1.png
+059577206389172a895ffdb8a0f86b64  py-exceptions/frames/py-exceptions-reopen-390-ar-s3.png
+43d95e1ea270caee7ddab36c4ddab3ab  py-exceptions/frames/py-exceptions-reopen-390-en-s1.png
+503da4491c94d2b52ed16a5e726bef06  py-exceptions/frames/py-exceptions-reopen-390-en-s3.png

@@ -1,0 +1,68 @@
+shard 11 robotics-b ar@360 start 2026-11-06T04:07:35.472Z
+knobs: CONCEPTS=rb-planning,rb-ros,rb-safety,rb-see-think-act,rb-sensors,rb-slam,rb-vision LABELX_LANG=ar LABELX_WIDTHS=360
+runner: docs/evidence/D/LABELX/w5c/labelx-census.mjs (byte-verbatim, env-driven)
+build: k8FSkBGP4WU_UhHewT1yl
+
+✓ labelx: the whole fleet enumerated (fail-closed floor 45 concepts)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (7 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@360 robotics/rb-see-think-act: done
+  RED robotics/rb-sensors s1 ar@360 [label-crosses-line] «١» (173,252) crossed by a line sw=1.0 near (174,260)
+  RED robotics/rb-sensors s1 ar@360 [label-crosses-label] «٠» (283,315) ∩ «نقرة» (277,329) by 4×4 px
+  RED robotics/rb-sensors s2 ar@360 [label-crosses-label] «٠» (283,315) ∩ «نقرة» (277,329) by 4×4 px
+  RED robotics/rb-sensors s3 ar@360 [label-crosses-line] «IMU» (274,229) crossed by a line sw=4.0 near (285,245)
+  · ar@360 robotics/rb-sensors: done
+  [skip] fonts rb-slam s2 hung >30s — ar@360 page skipped, browser relaunched
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed
+… reusing the current standalone build
+  · ar@360 robotics/rb-slam: done
+  RED robotics/rb-planning s1 ar@360 [label-crosses-line] «A» (86,324) crossed by a circle sw=3.0 near (94,338)
+  RED robotics/rb-planning s1 ar@360 [label-crosses-line] «B» (267,209) crossed by a circle sw=3.0 near (274,223)
+  RED robotics/rb-planning s1 ar@360 [label-crosses-line] «A» (86,324) crossed by a line sw=6.0 near (90,329)
+  RED robotics/rb-planning s1 ar@360 [label-crosses-line] «B» (267,209) crossed by a line sw=6.0 near (265,218)
+  RED robotics/rb-planning s2 ar@360 [label-crosses-line] «A» (86,324) crossed by a circle sw=3.0 near (94,338)
+  RED robotics/rb-planning s2 ar@360 [label-crosses-line] «B» (267,209) crossed by a circle sw=3.0 near (274,223)
+  RED robotics/rb-planning s3 ar@360 [label-crosses-line] «A» (86,324) crossed by a circle sw=3.0 near (94,338)
+  RED robotics/rb-planning s3 ar@360 [label-crosses-line] «B» (267,209) crossed by a circle sw=3.0 near (274,223)
+  RED robotics/rb-planning s4 ar@360 [label-crosses-line] «A» (86,324) crossed by a circle sw=3.0 near (94,338)
+  RED robotics/rb-planning s4 ar@360 [label-crosses-line] «B» (267,209) crossed by a circle sw=3.0 near (274,223)
+  RED robotics/rb-planning s4 ar@360 [label-crosses-line] «A» (86,324) crossed by a polyline sw=7.0 near (96,329)
+  RED robotics/rb-planning s4 ar@360 [label-crosses-line] «B» (267,209) crossed by a polyline sw=7.0 near (270,226)
+  RED robotics/rb-planning s4 ar@360 [label-crosses-line] «A» (86,324) crossed by a line sw=1.4 near (90,329)
+  RED robotics/rb-planning s5 ar@360 [label-crosses-line] «A» (86,324) crossed by a circle sw=3.0 near (94,338)
+  RED robotics/rb-planning s5 ar@360 [label-crosses-line] «B» (267,209) crossed by a circle sw=3.0 near (274,223)
+  RED robotics/rb-planning s5 ar@360 [label-crosses-line] «A» (86,324) crossed by a polyline sw=7.0 near (90,329)
+  RED robotics/rb-planning s5 ar@360 [label-crosses-line] «B» (267,209) crossed by a polyline sw=7.0 near (270,226)
+  · ar@360 robotics/rb-planning: done
+  · ar@360 robotics/rb-vision: done
+  RED robotics/rb-ros s1 ar@360 [label-crosses-line] «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+  RED robotics/rb-ros s2 ar@360 [label-crosses-line] «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+  RED robotics/rb-ros s3 ar@360 [label-crosses-line] «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+  RED robotics/rb-ros s4 ar@360 [label-crosses-line] «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+  RED robotics/rb-ros s4 ar@360 [label-crosses-label] «بادلوا الحديد بمحاكي» (131,554) ∩ «العقد لا تشعر بالفرق» (132,571) by 96×2 px
+  RED robotics/rb-ros s5 ar@360 [label-crosses-line] «نظام ROS 2 والمحاكاة» (118,197) crossed by a line sw=1.5 near (180,198)
+  · ar@360 robotics/rb-ros: done
+  RED robotics/rb-safety s1 ar@360 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (102,197) crossed by a line sw=1.5 near (180,198)
+  RED robotics/rb-safety s1 ar@360 [label-crosses-label] «أي دخول إلى منطقتها يعني تو…» (84,560) ∩ «حادثًا» (168,576) by 25×3 px
+  RED robotics/rb-safety s2 ar@360 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (102,197) crossed by a line sw=1.5 near (180,198)
+  RED robotics/rb-safety s2 ar@360 [label-crosses-line] «٢» (171,424) crossed by a path sw=2.0 near (177,424)
+  RED robotics/rb-safety s3 ar@360 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (102,197) crossed by a line sw=1.5 near (180,198)
+  RED robotics/rb-safety s4 ar@360 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (102,197) crossed by a line sw=1.5 near (180,198)
+  RED robotics/rb-safety s4 ar@360 [label-crosses-label] «١» (106,307) ∩ «توقف ٥٠ سم · ٣٠ سم» (60,303) by 4×13 px
+  RED robotics/rb-safety s4 ar@360 [label-crosses-label] «٢» (127,307) ∩ «توقف ٥٠ سم · ٣٠ سم» (60,303) by 7×13 px
+  RED robotics/rb-safety s5 ar@360 [label-crosses-line] «السلامة والتطبيقات والأخلاق» (102,197) crossed by a line sw=1.5 near (180,198)
+  RED robotics/rb-safety s5 ar@360 [label-crosses-label] «والسؤال باقٍ» (150,233) ∩ «من المسؤول حين تخطئ الآلة؟» (105,250) by 61×3 px
+  · ar@360 robotics/rb-safety: done
+  census rows → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-11/labelx-census-ar-360.json
+  catalog → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-11/labelx-census-ar-360.txt
+  label-crosses-line: 30
+  label-crosses-label: 7
+labelx-census: 7 concepts × 360 px × ar — 37 finding row(s) — 1 hung op(s) skipped-with-reason at the 30s bound — 18 finding frame(s) in /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-11/shots
+labelx-census: reports-only run complete (findings never fail this exit; the catalog owns the debt)
+
+[driver] end 2026-11-06T04:11:15.751Z elapsed 220s childExit 0/null json=labelx-census-ar-360.json

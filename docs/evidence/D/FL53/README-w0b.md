@@ -11,16 +11,16 @@ never submitted; the matching browser was installed and everything re-run for re
 
 | file | law | scope | verdict |
 |---|---|---|---|
-| `law-green-landscape-tip-d8c0cc96.txt` | `tests/ci/d18-landscape.test.mjs` (w0, wired) | L1 no h-scroll · L2 stepper+play in-viewport & unobscured · L3 animation not clipped · L5 narration ≥ 4/3 lines · L4a stage one-finger pan + L4a-neg touch-action pan-y — 44 concepts × 844×390 AND 740×360, AR | **536 ✓ / 0 ✗ / 0 SKIP — PASS** |
+| `law-green-landscape-tip-d8c0cc96.txt` | `tests/ci/d18-landscape.test.mjs` (w0, wired) | L1 no h-scroll · L2 stepper+play in-viewport & unobscured · L3 animation not clipped · L5 narration ≥ 4/3 lines · L4a stage one-finger pan + L4a-neg touch-action pan-y — 44 of 45 concepts × 844×390 AND 740×360, AR | **536 ✓ / 0 ✗ / 0 SKIP — PASS** |
 | `census-landscape-tip-d8c0cc96.json` | same | measured census JSON (`LAND_OUT`) | 44 + 44 rows |
-| `law-green-finger-d1-concepts-1-22-tip-d8c0cc96.txt` | `tests/ci/d18-finger-drag.test.mjs` D1 (w0b, wired, END of test:ci) | stage pan (D1) + pan-y negative pin (D1-neg), 22 concepts × 390×844 + 844×390 × AR+EN | **176 ✓ / 0 ✗ / 0 SKIP — PASS** |
+| `law-green-finger-d1-concepts-1-22-tip-d8c0cc96.txt` | `tests/ci/d18-finger-drag.test.mjs` D1 (w0b, wired, END of test:ci) | stage pan (D1) + pan-y negative pin (D1-neg), 22 of 45 concepts × 390×844 + 844×390 × AR+EN | **176 ✓ / 0 ✗ / 0 SKIP — PASS** |
 | `law-green-finger-d1-concepts-23-44-tip-d8c0cc96.txt` | same | D1 + D1-neg, concepts 23–44 (same matrix) | **176 ✓ / 0 ✗ / 0 SKIP — PASS** |
 | `law-green-finger-d2-d5-tip-d8c0cc96.txt` | same | D2 rb-ik IK ring @step=0/4 · D3 robotics-lab crosshair · D4 robotics-lab φ slider (tap manual, drag track, ≥100) · D5 python-lab step scrubber — both viewports × both langs | **20 ✓ / 0 ✗ / 0 SKIP — PASS** |
 | `census-finger-drag-tip-d8c0cc96.json` | same | stitched census JSON (`DRAG_OUT` chunks + checks block) | d1 176 · d2 8 · d3 4 · d4 4 · d5 4 |
 
 ## Totals on this tip
 
-- **d18-landscape: 536/536** assertions green (AR, landscape 844×390 + 740×360, 44 concepts).
+- **d18-landscape: 536/536** assertions green (AR, landscape 844×390 + 740×360, 44 of 45 concepts).
 - **d18-finger-drag: 372/372** assertions green (D1 176 pan + 176 pan-y neg = 352, D2–D5 = 20)
   — portrait 390×844 AND landscape 844×390, AR+EN, every phone-visible concept.
 - Stitcher output (run on the chunk JSONs): `STITCHED d1=176 d2=8 d3=4 d4=4 d5=4 ·

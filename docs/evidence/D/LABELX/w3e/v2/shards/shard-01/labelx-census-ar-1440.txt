@@ -1,0 +1,19 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 8 concepts · langs=ar · viewports=1440x900
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T06:51:31.081Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=4 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-01/shots)
+rows: 6 total · 6 geometry finding row(s) across 3 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED robotics/rb-pid@1440:ar:s2:label-crosses-line:فجوة الخطأ@915,507|line@936,469,0x89
+    «فجوة الخطأ» (915,507) crossed by a line sw=1.2 near (936,508)
+RED robotics/rb-kinematics@1440:ar:s1:label-crosses-line:l1 = ٠.٤٢ م@690,510|line@710,514,50x45
+    «l1 = ٠.٤٢ م» (690,510) crossed by a line sw=1.2 near (748,526)
+RED robotics/rb-kinematics@1440:ar:s1:label-crosses-line:٢@807,531|line@763,541,150x7
+    «٢» (807,531) crossed by a line sw=1.2 near (813,545)
+RED robotics/rb-kinematics@1440:ar:s4:label-crosses-line:x@749,558|path@686,570,67x27
+    «x» (749,558) crossed by a path sw=1.4 near (750,570)
+RED robotics/rb-kinematics@1440:ar:s4:label-crosses-line:y@716,526|line@720,547,0x18
+    «y» (716,526) crossed by a line sw=1.6 near (720,547)
+RED robotics/rb-localization@1440:ar:s4:label-crosses-line:DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13
+    «DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.0 near (351,753)

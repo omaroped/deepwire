@@ -1,0 +1,16 @@
+# py-files line+vars phone law red — 2026-11-06T01:26:34.977Z
+contract: the running line (highlight bar row == census) AND the variables table (exact census rows) are on the phone stage — 390+360 x AR+EN x s1..s5, zero interaction (D15-line, red map 89bc6901)
+slices: PF_VW=* PF_LOC=* PF_STEPS=*
+ROW COUNT: 20 rows, 12 red
+s2 ar 390: line: no highlighted code line anywhere on the stage | vars: no variables table on the stage
+s4 ar 390: line: no highlighted code line anywhere on the stage | vars: no variables table on the stage
+s5 ar 390: line: no highlighted code line anywhere on the stage | vars: no variables table on the stage
+s2 ar 360: line: no highlighted code line anywhere on the stage | vars: no variables table on the stage
+s4 ar 360: line: no highlighted code line anywhere on the stage | vars: no variables table on the stage
+s5 ar 360: line: no highlighted code line anywhere on the stage | vars: no variables table on the stage
+s2 en 390: line: no highlighted code line anywhere on the stage | vars: no variables table on the stage
+s4 en 390: line: no highlighted code line anywhere on the stage | vars: no variables table on the stage
+s5 en 390: line: no highlighted code line anywhere on the stage | vars: no variables table on the stage
+s2 en 360: line: no highlighted code line anywhere on the stage | vars: no variables table on the stage
+s4 en 360: line: no highlighted code line anywhere on the stage | vars: no variables table on the stage
+s5 en 360: line: no highlighted code line anywhere on the stage | vars: no variables table on the stage

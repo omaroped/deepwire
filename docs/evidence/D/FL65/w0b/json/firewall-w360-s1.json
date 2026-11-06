@@ -1,0 +1,64 @@
+{
+ "key": "firewall-w360-s1",
+ "id": "firewall",
+ "course": "networking",
+ "lang": "ar",
+ "w": 360,
+ "h": 740,
+ "step": 1,
+ "url": "http://127.0.0.1:3100/ar/networking/firewall?step=1",
+ "error": null,
+ "m": {
+  "vw": {
+   "w": 360,
+   "h": 740
+  },
+  "vv": {
+   "scale": 1,
+   "w": 360,
+   "h": 740
+  },
+  "consent": {
+   "barVisible": false
+  },
+  "stage": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 221
+   },
+   "clipPx": 37,
+   "svg": {
+    "t": 230.6,
+    "b": 403.8,
+    "h": 173.3,
+    "w": 308
+   },
+   "svgOver": 35.8,
+   "clipped": true
+  },
+  "narr": {
+   "card": {
+    "t": 386,
+    "b": 538,
+    "h": 152
+   },
+   "onScreen": true,
+   "flowCh": 94,
+   "flowSh": 347,
+   "flowT": 431.8,
+   "flowB": 525.3,
+   "flowVisible": true,
+   "internalClip": 253
+  },
+  "controls": {
+   "offenders": [],
+   "count": 15,
+   "v2": true,
+   "visible": true
+  },
+  "dialog": true,
+  "dialogScrollTop": 0
+ }
+}

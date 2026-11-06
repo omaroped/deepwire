@@ -1,0 +1,679 @@
+{
+ "scope": {
+  "course": "networking",
+  "langs": [
+   "ar",
+   "en"
+  ],
+  "vws": [
+   1440,
+   390,
+   360
+  ],
+  "probe": "VERBATIM fl18-desktop-label-crossing (← rb-label-crossing ← w2c net law e4a0c030)",
+  "law": "tests/ci/fl18-net-3widths-label-crossing.test.mjs (born-RED, UNWIRED)"
+ },
+ "env": {
+  "disclosedSkips": "nat s1-s5 @390+360 (both langs): the nat phone stage renders no probeable stage svg in this harness lineage — w2c5 disclosed the nat phone pass hung the browser, w5b FL88 disclosed nat @390/@360 phone-hidden skips; stage-missing after the model retry, NOT collisions, never frozen",
+  "fills": "ports s2/s3 @1440:ar and ports s2/s3/s4 @1440:en goto-hung in the slice passes (30s bound) — re-measured clean in dedicated fill runs (0 findings)",
+  "takes": "slices ar1440/en1440/ar390/en390 are VERIFY re-runs (ratchet: no new keys vs the frozen birth list, counts only shrank — coords byte-stable); slices ar360/en360 are the BIRTH take (re-verify owed when the box frees)",
+  "rows": [
+   {
+    "id": "nat",
+    "vw": 360,
+    "lang": "ar",
+    "step": 1,
+    "kind": "stage-missing",
+    "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retr"
+   },
+   {
+    "id": "nat",
+    "vw": 360,
+    "lang": "ar",
+    "step": 2,
+    "kind": "stage-missing",
+    "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retr"
+   },
+   {
+    "id": "nat",
+    "vw": 360,
+    "lang": "ar",
+    "step": 3,
+    "kind": "stage-missing",
+    "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retr"
+   },
+   {
+    "id": "nat",
+    "vw": 360,
+    "lang": "ar",
+    "step": 4,
+    "kind": "stage-missing",
+    "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retr"
+   },
+   {
+    "id": "nat",
+    "vw": 360,
+    "lang": "ar",
+    "step": 5,
+    "kind": "stage-missing",
+    "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retr"
+   },
+   {
+    "id": "subnetting",
+    "vw": 360,
+    "lang": "ar",
+    "step": 5,
+    "kind": "probe-error",
+    "detail": "Error: waitForTimeout: Page crashed"
+   },
+   {
+    "id": "router-switch",
+    "vw": 360,
+    "lang": "ar",
+    "step": 1,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "router-switch",
+    "vw": 360,
+    "lang": "ar",
+    "step": 2,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "router-switch",
+    "vw": 360,
+    "lang": "ar",
+    "step": 3,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "router-switch",
+    "vw": 360,
+    "lang": "ar",
+    "step": 4,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "router-switch",
+    "vw": 360,
+    "lang": "ar",
+    "step": 5,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "tcp-udp",
+    "vw": 360,
+    "lang": "ar",
+    "step": 1,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "tcp-udp",
+    "vw": 360,
+    "lang": "ar",
+    "step": 2,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "tcp-udp",
+    "vw": 360,
+    "lang": "ar",
+    "step": 3,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "tcp-udp",
+    "vw": 360,
+    "lang": "ar",
+    "step": 4,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "tcp-udp",
+    "vw": 360,
+    "lang": "ar",
+    "step": 5,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "http-https",
+    "vw": 360,
+    "lang": "ar",
+    "step": 1,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "http-https",
+    "vw": 360,
+    "lang": "ar",
+    "step": 2,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "http-https",
+    "vw": 360,
+    "lang": "ar",
+    "step": 3,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "http-https",
+    "vw": 360,
+    "lang": "ar",
+    "step": 4,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "http-https",
+    "vw": 360,
+    "lang": "ar",
+    "step": 5,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "tls",
+    "vw": 360,
+    "lang": "ar",
+    "step": 1,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "tls",
+    "vw": 360,
+    "lang": "ar",
+    "step": 2,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "tls",
+    "vw": 360,
+    "lang": "ar",
+    "step": 3,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "tls",
+    "vw": 360,
+    "lang": "ar",
+    "step": 4,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "tls",
+    "vw": 360,
+    "lang": "ar",
+    "step": 5,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "firewall",
+    "vw": 360,
+    "lang": "ar",
+    "step": 1,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "firewall",
+    "vw": 360,
+    "lang": "ar",
+    "step": 2,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "firewall",
+    "vw": 360,
+    "lang": "ar",
+    "step": 3,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "firewall",
+    "vw": 360,
+    "lang": "ar",
+    "step": 4,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "firewall",
+    "vw": 360,
+    "lang": "ar",
+    "step": 5,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "vpn",
+    "vw": 360,
+    "lang": "ar",
+    "step": 1,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "vpn",
+    "vw": 360,
+    "lang": "ar",
+    "step": 2,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "vpn",
+    "vw": 360,
+    "lang": "ar",
+    "step": 3,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "vpn",
+    "vw": 360,
+    "lang": "ar",
+    "step": 4,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "vpn",
+    "vw": 360,
+    "lang": "ar",
+    "step": 5,
+    "kind": "probe-error",
+    "detail": "goto failed"
+   },
+   {
+    "id": "nat",
+    "vw": 360,
+    "lang": "en",
+    "step": 1,
+    "kind": "stage-missing",
+    "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retr"
+   },
+   {
+    "id": "nat",
+    "vw": 360,
+    "lang": "en",
+    "step": 2,
+    "kind": "stage-missing",
+    "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retr"
+   },
+   {
+    "id": "nat",
+    "vw": 360,
+    "lang": "en",
+    "step": 3,
+    "kind": "stage-missing",
+    "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retr"
+   },
+   {
+    "id": "nat",
+    "vw": 360,
+    "lang": "en",
+    "step": 4,
+    "kind": "stage-missing",
+    "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retr"
+   },
+   {
+    "id": "nat",
+    "vw": 360,
+    "lang": "en",
+    "step": 5,
+    "kind": "stage-missing",
+    "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retr"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "course": "networking",
+   "id": "ports",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«جهازكم» (780,504) crossed by a path sw=1.6 near (810,532)",
+   "sig": "جهازكم@780,504|path@720,532,90x90",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«كيف يسأل من لا عنوان له؟ يب…» (544,288) crossed by a path sw=1.6 near (799,309)",
+   "sig": "كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,272,493x237",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«كيف يسأل من لا عنوان له؟ يب…» (544,288) crossed by a path sw=1.6 near (686,309)",
+   "sig": "كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,223,459x334",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«التهيئة الآلية للعناوين DHCP» (594,232) crossed by a path sw=1.6 near (819,260)",
+   "sig": "التهيئة الآلية للعناوين DHCP@594,232|path@462,223,459x334",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«DHCP» (1008,416) crossed by a line sw=1.4 near (1034,418)",
+   "sig": "DHCP@1008,416|line@1034,418,0x241",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "osi",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«وظيفة واحدة لكل طابق» (657,758) crossed by a line sw=1.5 near (720,774)",
+   "sig": "وظيفة واحدة لكل طابق@657,758|line@720,774,0x13",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "subnetting",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«.16» (868,594) crossed by a circle sw=2.0 near (872,596)",
+   "sig": ".16@868,594|circle@552,356,337x337",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "subnetting",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«.12» (868,436) crossed by a circle sw=2.0 near (868,444)",
+   "sig": ".12@868,436|circle@552,356,337x337",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "http-https",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«articles/7» (541,389) crossed by a path sw=2.4 near (554,406)",
+   "sig": "articles/7@541,389|path@554,406,0x20",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "http-https",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«articles/7» (541,614) crossed by a path sw=2.4 near (554,630)",
+   "sig": "articles/7@541,614|path@554,630,0x20",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "ports",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«your device» (753,504) crossed by a path sw=1.6 near (850,532)",
+   "sig": "your device@753,504|path@439,532,415x90",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "ports",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«your device» (753,504) crossed by a path sw=1.6 near (810,532)",
+   "sig": "your device@753,504|path@720,532,90x90",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "ports",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«your device» (753,504) crossed by a path sw=1.6 near (769,532)",
+   "sig": "your device@753,504|path@764,532,239x90",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«how can the address-less as…» (467,288) crossed by a path sw=1.6 near (802,308)",
+   "sig": "how can the address-less as…@467,288|path@462,272,493x237",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«how can the address-less as…» (467,288) crossed by a path sw=1.6 near (689,307)",
+   "sig": "how can the address-less as…@467,288|path@462,223,459x334",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Dynamic Host Configuration …» (532,232) crossed by a path sw=1.6 near (819,260)",
+   "sig": "Dynamic Host Configuration …@532,232|path@462,223,459x334",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "dhcp",
+   "vw": 1440,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«DHCP» (1008,416) crossed by a line sw=1.4 near (1034,418)",
+   "sig": "DHCP@1008,416|line@1034,418,0x241",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "osi",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«one function per floor» (650,758) crossed by a line sw=1.5 near (720,774)",
+   "sig": "one function per floor@650,758|line@720,774,0x13",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "subnetting",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«.16» (868,594) crossed by a circle sw=2.0 near (872,596)",
+   "sig": ".16@868,594|circle@552,356,337x337",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "subnetting",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«one broadcast domain» (653,364) crossed by a circle sw=2.0 near (654,370)",
+   "sig": "one broadcast domain@653,364|circle@552,356,337x337",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "subnetting",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«.12» (868,436) crossed by a circle sw=2.0 near (868,444)",
+   "sig": ".12@868,436|circle@552,356,337x337",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "http-https",
+   "vw": 1440,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«articles/7» (541,389) crossed by a path sw=2.4 near (554,406)",
+   "sig": "articles/7@541,389|path@554,406,0x20",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "http-https",
+   "vw": 1440,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«articles/7» (541,614) crossed by a path sw=2.4 near (554,630)",
+   "sig": "articles/7@541,614|path@554,630,0x20",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "router-switch",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«←» (128,271) ∩ «3C:5A:B4» (139,271) by 3×18 px",
+   "sig": "←@128,271|3C:5A:B4@139,271",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "router-switch",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«←» (128,288) ∩ «A4:E9:1C» (140,288) by 2×18 px",
+   "sig": "←@128,288|A4:E9:1C@140,288",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "dns",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Recursive query» (253,290) crossed by a path sw=2.6 near (252,291)",
+   "sig": "Recursive query@253,290|path@251,279,68x13",
+   "take": "verify"
+  },
+  {
+   "course": "networking",
+   "id": "dns",
+   "vw": 360,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Recursive query» (232,333) crossed by a path sw=2.6 near (232,333)",
+   "sig": "Recursive query@232,333|path@231,322,62x11",
+   "take": "birth"
+  }
+ ],
+ "birthMap": {
+  "ports@1440:ar:s1:label-crosses-line:جهازكم@780,504|path@720,532,90x90": 1,
+  "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,272,493x237": 1,
+  "dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,223,459x334": 1,
+  "dhcp@1440:ar:s2:label-crosses-line:التهيئة الآلية للعناوين DHCP@594,232|path@462,223,459x334": 1,
+  "dhcp@1440:ar:s4:label-crosses-line:DHCP@1008,416|line@1034,418,0x241": 1,
+  "osi@1440:ar:s1:label-crosses-line:وظيفة واحدة لكل طابق@657,758|line@720,774,0x13": 1,
+  "subnetting@1440:ar:s1:label-crosses-line:.16@868,594|circle@552,356,337x337": 1,
+  "subnetting@1440:ar:s1:label-crosses-line:.12@868,436|circle@552,356,337x337": 1,
+  "http-https@1440:ar:s3:label-crosses-line:articles/7@541,389|path@554,406,0x20": 1,
+  "http-https@1440:ar:s3:label-crosses-line:articles/7@541,614|path@554,630,0x20": 1,
+  "ports@1440:en:s1:label-crosses-line:your device@753,504|path@439,532,415x90": 1,
+  "ports@1440:en:s1:label-crosses-line:your device@753,504|path@720,532,90x90": 1,
+  "ports@1440:en:s1:label-crosses-line:your device@753,504|path@764,532,239x90": 1,
+  "dhcp@1440:en:s2:label-crosses-line:how can the address-less as…@467,288|path@462,272,493x237": 1,
+  "dhcp@1440:en:s2:label-crosses-line:how can the address-less as…@467,288|path@462,223,459x334": 1,
+  "dhcp@1440:en:s2:label-crosses-line:Dynamic Host Configuration …@532,232|path@462,223,459x334": 1,
+  "dhcp@1440:en:s4:label-crosses-line:DHCP@1008,416|line@1034,418,0x241": 1,
+  "osi@1440:en:s1:label-crosses-line:one function per floor@650,758|line@720,774,0x13": 1,
+  "subnetting@1440:en:s1:label-crosses-line:.16@868,594|circle@552,356,337x337": 1,
+  "subnetting@1440:en:s1:label-crosses-line:one broadcast domain@653,364|circle@552,356,337x337": 1,
+  "subnetting@1440:en:s1:label-crosses-line:.12@868,436|circle@552,356,337x337": 1,
+  "http-https@1440:en:s3:label-crosses-line:articles/7@541,389|path@554,406,0x20": 1,
+  "http-https@1440:en:s3:label-crosses-line:articles/7@541,614|path@554,630,0x20": 1,
+  "router-switch@390:ar:s2:label-crosses-label:←@128,271|3C:5A:B4@139,271": 1,
+  "router-switch@390:ar:s2:label-crosses-label:←@128,288|A4:E9:1C@140,288": 1,
+  "dns@390:en:s2:label-crosses-line:Recursive query@253,290|path@251,279,68x13": 1,
+  "dns@360:en:s2:label-crosses-line:Recursive query@232,333|path@231,322,62x11": 1
+ }
+}

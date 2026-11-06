@@ -1,0 +1,106 @@
+✓ 11 grid snapshots (all-unknown stage 0 + one per station)
+✓ stage 0 is the all-unknown grid (GRID_CELLS cells, every one 0)
+✓ station 0: all 24 beams stamped known along the walk, hit cells occupied
+✓ station 1: all 24 beams stamped known along the walk, hit cells occupied
+✓ station 2: all 24 beams stamped known along the walk, hit cells occupied
+✓ station 3: all 24 beams stamped known along the walk, hit cells occupied
+✓ station 4: all 24 beams stamped known along the walk, hit cells occupied
+✓ station 5: all 24 beams stamped known along the walk, hit cells occupied
+✓ station 6: all 24 beams stamped known along the walk, hit cells occupied
+✓ station 7: all 24 beams stamped known along the walk, hit cells occupied
+✓ station 8: all 24 beams stamped known along the walk, hit cells occupied
+✓ station 9: all 24 beams stamped known along the walk, hit cells occupied
+✓ beam law over all 240 beams: 0 unknown cells, 0 unmarked hit cells
+✓ all 77 occupied cells lie ON wall segments (worst 0.050 m ≤ res·1.5)
+✓ ray-stop law over 1464 rays (10 stations + 10 drifted + 41 path samples × 24 beams): 0 rays through walls, 0 endpoints outside the grid, 0 hits off-wall, 0 phantom occupied cells walked through
+✓ station 0: footprint (r 0.25) clear of occupied cells
+✓ station 1: footprint (r 0.25) clear of occupied cells
+✓ station 2: footprint (r 0.25) clear of occupied cells
+✓ station 3: footprint (r 0.25) clear of occupied cells
+✓ station 4: footprint (r 0.25) clear of occupied cells
+✓ station 5: footprint (r 0.25) clear of occupied cells
+✓ station 6: footprint (r 0.25) clear of occupied cells
+✓ station 7: footprint (r 0.25) clear of occupied cells
+✓ station 8: footprint (r 0.25) clear of occupied cells
+✓ station 9: footprint (r 0.25) clear of occupied cells
+✓ stage 0 coverage = 0 (nothing known)
+✓ coverage is non-decreasing across all 11 stages
+✓ final coverage 0.81 inside (0.6, 0.95)
+✓ driftAt(0) is exactly (0, 0, 0)
+✓ STATION_ARC starts at 0 and grows station by station to the patrol length
+✓ drift magnitude grows monotonically (non-decreasing) along STATION_ARC
+✓ drift stays in the envelope (max 0.322 ≤ DRIFT_MAX_M + 0.01)
+✓ drift is real: the last station's offset 0.322 ≈ LOOP_ERROR_M 0.32 (± 0.01, the closure must eat it)
+✓ DRIFTED_STATIONS[0] == STATIONS[0] (the start pose is the SLAM gauge)
+✓ 10 graph nodes (one per station)
+✓ 13 edges = 9 odom + 3 match + 1 loop
+✓ graph nodes are the DRIFTED stations (the believed chain the scene draws)
+✓ odometry edges chain 0→1→…→9
+✓ match edges are the retrace pairs S8↔S2, S7↔S3, S6↔S4
+✓ one loop edge S9→S0
+✓ loop edge measures the TRUE S9→S0 delta exactly (scan-match truth)
+✓ match edges measure the TRUE pair deltas exactly (scan matching pins the retrace)
+✓ odometry edges measure the DRIFTED deltas exactly (what odometry reports, not truth)
+✓ information weights: odometry weak (0.25), scan-match + loop strong (1)
+✓ relaxError 0.07 < 0.10: the pulled-tight graph lands within one 10 cm cell of truth
+✓ closure tightened, not loosened: relaxError 0.07 < LOOP_ERROR_M 0.32
+✓ relaxed S0 == true S0 (the anchored gauge never moves)
+✓ odom-only relaxation leaves the chain == DRIFTED_STATIONS (odometry alone cannot fix drift)
+✓ all 750 exported floats (trails, stations, graph nodes, edge deltas) pass q2 — v·100 integral within 1e-6
+✓ true and drifted trails are index-aligned (same sample count)
+✓ all 18304 grid cells across the 11 stages are the ints 0|1|2
+✓ loop clock DUR == 24 s
+✓ KT spans [0, 1] strictly increasing
+✓ rover screen positions found at t=0 and t=1 (SAMPLES[0]/[last], px/py-like screen coords)
+✓ L4 seam: the rover at t=0 == t=1 (gap 0.000 px ≤ 1)
+✓ caption windows found (CAPS-like [start, end] pairs)
+✓ caption windows lie inside the 24 s cycle (fractions or seconds)
+✓ every caption window ≥ 2.5 s of the cycle (shortest 4.08 s across 4 windows)
+✓ hygiene: /drone/i → 0 matches across slam module + slam scenes [src/lib/slam/slam.ts (0), src/components/animations/robotics/rb-slam-scene-mobile-chrome.tsx (0), src/components/animations/robotics/rb-slam-scene-mobile-steps.tsx (0), src/components/animations/robotics/rb-slam-scene-mobile.tsx (0), src/components/animations/robotics/rb-slam-scene-parts.tsx (0), src/components/animations/robotics/rb-slam-scene-steps.tsx (0), src/components/animations/robotics/rb-slam-scene.tsx (0), src/components/animations/ambient/robotics/rb-slam-loop-parts.tsx (0), src/components/animations/ambient/robotics/rb-slam-loop.tsx (0)]
+✓ the shared §5 pull window module exists (rb-slam-pull.ts)
+✓ §5: the snap animates over about 1.2 s
+✓ the snap starts after the recognition beat (60% of the step) and fits inside the step
+✓ SLAM_CLOSURE_DURATION_S matches the recorded ar closure step duration
+✓ SLAM_CLOSURE_DURATION_S matches the recorded en closure step duration
+✓ pullRamp is 0 before the snap starts
+✓ pullRamp hits 1 exactly at start + 1.2 s and stays there
+✓ pullRamp is monotone across the step
+✓ pullRamp moves strictly inside the 1.2 s window (not a jump-cut)
+✓ the snap completes at 9.60 s == start 8.40 s + 1.2 s
+✓ a last-40%-of-step span (0.4 × DUR) can never pass as the §5 snap
+✓ a whole-step span (DUR) can never pass as the §5 snap
+✓ the desktop closure step pulls through pullRamp (the shared §5 window)
+✓ the phone closure step pulls through pullRamp (the shared §5 window)
+✓ the desktop's old last-40% mapping is gone: (stepT - 0.6) / 0.4 no longer in the file
+✓ the phone's old whole-step mapping is gone: smoothstep on the RAW step clock no longer in the file
+✓ hygiene: /drone/i → 0 matches in rb-slam-pull.ts
+✓ S5-F1 the §5 mini-table strip is authored ABOVE the stage svg (strip marker before <MStage>, panel below the map stays the disclosed scroll region)
+✓ S5-F2 the strip renders all three §5 columns (colLoc + colMap + colSlam labels) — the §5 'Summarize localization vs mapping vs SLAM' table
+✓ S5-F3 the strip carries the three §5 body cells (poseQ + mapQ + bothAtOnce) — a table, not just headers
+✓ S5-F4 the strip is phone-compact (text-[12px] cells, py-1 padding, no py-2/py-1.5/taller cell text)
+✓ S5-F5 the MPanel (hint + coverage + real-world pills) still renders BELOW the map — nothing deleted, the scroll region intact
+rb-slam-fold: green
+✓ selftest rb-ik s2: complete AR+EN stays clean
+✓ selftest rb-ik s2: AR fires on a dropped member
+✓ selftest rb-ik s2: EN fires on a dropped member
+✓ selftest rb-ik s3: complete AR+EN stays clean
+✓ selftest rb-ik s3: AR fires on a dropped member
+✓ selftest rb-ik s3: EN fires on a dropped member
+✓ selftest rb-ik s4: complete AR+EN stays clean
+✓ selftest rb-ik s4: AR fires on a dropped member
+✓ selftest rb-ik s4: AR forbidden-after-strip fires
+✓ selftest rb-ik s4: EN fires on a dropped member
+✓ selftest rb-ik s4: EN forbidden-after-strip fires
+✓ selftest rb-localization s3: complete AR+EN stays clean
+✓ selftest rb-localization s3: AR fires on a dropped member
+✓ selftest rb-localization s3: EN fires on a dropped member
+✓ selftest rb-localization s4: complete AR+EN stays clean
+✓ selftest rb-localization s4: AR fires on a dropped member
+✓ selftest rb-localization s4: EN fires on a dropped member
+✓ selftest rb-slam s3: complete AR+EN stays clean
+✓ selftest rb-slam s3: AR fires on a dropped member
+✓ selftest rb-slam s3: AR forbidden phrase fires
+✓ selftest rb-slam s3: EN fires on a dropped member
+✓ selftest rb-slam s3: EN forbidden phrase fires
+✓ rb-ik-loc-slam-derive: all six corpus rows evaluated (fail-closed)
+rb-ik-loc-slam-derive: rb-ik, rb-localization, rb-slam read from src/content/robotics — 6 derivation rows green (pinned-triangle chain, own-target citation, |l1−l2| radius, weight rule with real particles, resampling arithmetic, third-of-a-metre drift rate) — the §11 census is CLOSED — PASS

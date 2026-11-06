@@ -169,7 +169,11 @@ function probe() {
     seen.add(k);
     out.findings.push({ kind, detail, sig });
   };
-  const VB = new Set(["0 0 960 540", "0 0 390 680"]); // the shared landscape stage (rb-mobile-stage MStage) + nat's portrait phone stage
+  // stage registry: the shared landscape stage (rb-mobile-stage MStage), nat's
+  // portrait phone stage (py-* 390×680 — untouched), and rb-ik's FL65-RBFIT
+  // phone band (390×228 — the born-RED rb-ik-phone-fit fix composition; w0b,
+  // the scene owner — the old 390×680 rb-ik stage left the registry with it)
+  const VB = new Set(["0 0 960 540", "0 0 390 680", "0 0 390 228"]);
   const stages = [...document.querySelectorAll("svg")].filter((s) => VB.has((s.getAttribute("viewBox") || "").replace(/\s+/g, " ")));
   const stage = stages.find((s) => (s.getBoundingClientRect().width || 0) > 80);
   if (!stage) {
@@ -808,46 +812,23 @@ const RB_RED_BIRTH = {
   "rb-ik@1440:en:s2:label-crosses-line:⁦l1 = 0.50 m⁩@396,523|line@448,418,40x242": 1,
   "rb-ik@1440:en:s2:label-crosses-line:⁦θ1 = 80.2°⁩@484,594|line@448,561,178x99": 1,
   "rb-ik@1440:en:s4:label-crosses-line:drag me@756,534|circle@399,387,365x365": 1,
-  "rb-ik@360:ar:s1:label-crosses-label:أسحب الهدف إلى أي نقطة@117,214|الذراع تحسب الزوايا التي تُ…@75,231": 1,
-  "rb-ik@360:ar:s1:label-crosses-line:الحركة العكسية@140,190|line@180,189,0x10": 1,
-  "rb-ik@360:ar:s2:label-crosses-line:الحركة العكسية@140,190|line@180,189,0x10": 1,
-  "rb-ik@360:ar:s2:label-crosses-line:⁦l1 = ٠.٥٠ م⁩@73,369|line@121,303,26x162": 1,
-  "rb-ik@360:ar:s2:label-crosses-line:⁦θ1 = ٨٠.٢°⁩@131,423|line@121,303,26x162": 1,
-  "rb-ik@360:ar:s2:label-crosses-line:⁦θ1 = ٨٠.٢°⁩@131,423|line@121,399,119x66": 1,
-  "rb-ik@360:ar:s2:label-crosses-line:⁦θ1 = ٨٠.٢°⁩@131,423|path@126,436,25x29": 1,
-  "rb-ik@360:ar:s3:label-crosses-line:الحركة العكسية@140,190|line@180,189,0x10": 1,
-  "rb-ik@360:ar:s4:label-crosses-label:الثقب الداخلي — أقرب مما يظ…@54,634|⁦|l2 − l1| = ٠.١٠ م⁩@54,650": 1,
-  "rb-ik@360:ar:s4:label-crosses-line:اسحبني@295,372|circle@62,276,236x236": 1,
-  "rb-ik@360:ar:s4:label-crosses-line:الحركة العكسية@140,190|line@180,189,0x10": 1,
-  "rb-ik@360:ar:s5:label-crosses-line:الحركة العكسية@140,190|line@180,189,0x10": 1,
-  "rb-ik@360:ar:s5:label-crosses-line:الهدف@85,319|path@101,319,155x72": 1,
-  "rb-ik@360:en:s1:label-crosses-line:Inverse Kinematics@116,190|line@180,189,0x10": 1,
-  "rb-ik@360:en:s2:label-crosses-line:Inverse Kinematics@116,190|line@180,189,0x10": 1,
-  "rb-ik@360:en:s2:label-crosses-line:⁦l1 = 0.50 m⁩@67,369|line@121,303,26x162": 1,
-  "rb-ik@360:en:s2:label-crosses-line:⁦θ1 = 80.2°⁩@128,423|line@121,303,26x162": 1,
-  "rb-ik@360:en:s2:label-crosses-line:⁦θ1 = 80.2°⁩@128,423|line@121,399,119x66": 1,
-  "rb-ik@360:en:s2:label-crosses-line:⁦θ1 = 80.2°⁩@128,423|path@126,436,25x29": 1,
-  "rb-ik@360:en:s3:label-crosses-line:Inverse Kinematics@116,190|line@180,189,0x10": 1,
-  "rb-ik@360:en:s4:label-crosses-line:Inverse Kinematics@116,190|line@180,189,0x10": 1,
-  "rb-ik@360:en:s4:label-crosses-line:drag me@290,372|circle@62,276,236x236": 1,
-  "rb-ik@360:en:s5:label-crosses-line:Inverse Kinematics@116,190|line@180,189,0x10": 1,
-  "rb-ik@390:ar:s1:label-crosses-line:الحركة العكسية@147,191|line@195,189,0x10": 1,
-  "rb-ik@390:ar:s2:label-crosses-line:الحركة العكسية@147,191|line@195,189,0x10": 1,
-  "rb-ik@390:ar:s2:label-crosses-line:⁦θ1 = ٨٠.٢°⁩@143,446|line@130,420,130x72": 1,
-  "rb-ik@390:ar:s2:label-crosses-line:⁦θ1 = ٨٠.٢°⁩@143,446|path@135,460,27x32": 1,
-  "rb-ik@390:ar:s3:label-crosses-label:انقر على بطاقة لتقليب الحل …@49,686|الحلّال يختار بقاعدة: حدود …@49,702": 1,
-  "rb-ik@390:ar:s3:label-crosses-line:الحركة العكسية@147,191|line@195,189,0x10": 1,
-  "rb-ik@390:ar:s4:label-crosses-line:اسحبني@323,390|circle@66,285,259x259": 1,
-  "rb-ik@390:ar:s4:label-crosses-line:الحركة العكسية@147,191|line@195,189,0x10": 1,
-  "rb-ik@390:ar:s5:label-crosses-line:الحركة العكسية@147,191|line@195,189,0x10": 1,
-  "rb-ik@390:en:s1:label-crosses-line:Inverse Kinematics@122,191|line@195,189,0x10": 1,
-  "rb-ik@390:en:s2:label-crosses-line:Inverse Kinematics@122,191|line@195,189,0x10": 1,
-  "rb-ik@390:en:s2:label-crosses-line:⁦l1 = 0.50 m⁩@74,387|line@130,315,29x177": 1,
-  "rb-ik@390:en:s2:label-crosses-line:⁦θ1 = 80.2°⁩@140,446|line@130,315,29x177": 1,
-  "rb-ik@390:en:s2:label-crosses-line:⁦θ1 = 80.2°⁩@140,446|line@130,420,130x72": 1,
-  "rb-ik@390:en:s2:label-crosses-line:⁦θ1 = 80.2°⁩@140,446|path@135,460,27x32": 1,
-  "rb-ik@390:en:s3:label-crosses-line:Inverse Kinematics@122,191|line@195,189,0x10": 1,
-  "rb-ik@390:en:s5:label-crosses-line:Inverse Kinematics@122,191|line@195,189,0x10": 1,
+  /* FL65-RBFIT rebirth (w0b, the scene owner): the mobile stage is now the
+     390×228 band composition — the old 390×680 rows above were pruned (s4 rows re-measured once more when the ring centred at 195)
+     with it (23 @360 + 17 @390 stale). The 8 rows below are the measured
+     birth set of the new composition: the drag-me handle label over the
+     dashed annulus (s4 — the handle rests ON the ring) and the target
+     chip over the ب stroke (s5 — the chip floats above the dot that
+     rides the path) — the same tolerated classes the old composition
+     froze; the title/hairline, s2 label↔line and s4 note debts retired
+     with the old composition. Debt 40 → 8 rows. */
+  "rb-ik@360:ar:s4:label-crosses-line:اسحبني@229,288|circle@120,222,119x119": 1,
+  "rb-ik@360:ar:s5:label-crosses-line:الهدف@58,231|path@74,251,73x34": 1,
+  "rb-ik@360:en:s4:label-crosses-line:drag me@224,288|circle@120,222,119x119": 1,
+  "rb-ik@360:en:s5:label-crosses-line:the target@45,231|path@74,251,73x34": 1,
+  "rb-ik@390:ar:s4:label-crosses-line:اسحبني@250,298|circle@129,225,131x131": 1,
+  "rb-ik@390:ar:s5:label-crosses-line:الهدف@62,236|path@79,257,80x37": 1,
+  "rb-ik@390:en:s4:label-crosses-line:drag me@244,298|circle@129,225,131x131": 1,
+  "rb-ik@390:en:s5:label-crosses-line:the target@49,236|path@79,257,80x37": 1,
   "rb-kinematics@1440:ar:s1:label-crosses-line:l1 = ٠.٤٢ م@707,517|line@710,514,50x45": 1,
   "rb-kinematics@1440:ar:s1:label-crosses-line:l1 = ٠.٤٢ م@707,517|line@720,525,50x45": 1,
   "rb-kinematics@1440:ar:s1:label-crosses-line:l1 = ٠.٤٢ م@707,517|line@721,526,50x45": 1,

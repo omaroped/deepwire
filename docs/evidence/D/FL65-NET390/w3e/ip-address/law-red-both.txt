@@ -1,0 +1,20 @@
+# ip-address-band-fit red — 2026-11-05T19:09:29.979Z
+contract: at 390 the ip-address band svg fits the bounded .dw-stage-frame window at rest (box inside, clipPx <= 1) AND the fixed title box holds the whole 16 px title AND the svg top is lang-independent (|EN-AR| <= 1 px, s1..s5) — the NET-390 header class
+slices: IPADDR_BF_VW=* IPADDR_BF_LOC=* IPADDR_BF_STEPS=*
+ROW COUNT: 15 rows, 15 red
+failures: 15
+ip-address-390-ar-s1: svg 256.2..446.3 vs frame 184..424 (clip 23, svgOver 22.3)
+ip-address-390-ar-s2: svg 256.2..446.3 vs frame 184..424 (clip 23, svgOver 22.3)
+ip-address-390-ar-s3: svg 256.2..446.3 vs frame 184..424 (clip 23, svgOver 22.3)
+ip-address-390-ar-s4: svg 256.2..446.3 vs frame 184..424 (clip 23, svgOver 22.3)
+ip-address-390-ar-s5: svg 256.2..446.3 vs frame 184..424 (clip 23, svgOver 22.3)
+ip-address-390-en-s1: svg 249..439.1 vs frame 184..424 (clip 16, svgOver 15.1)
+ip-address-390-en-s2: svg 249..439.1 vs frame 184..424 (clip 16, svgOver 15.1)
+ip-address-390-en-s3: svg 249..439.1 vs frame 184..424 (clip 16, svgOver 15.1)
+ip-address-390-en-s4: svg 249..439.1 vs frame 184..424 (clip 16, svgOver 15.1)
+ip-address-390-en-s5: svg 249..439.1 vs frame 184..424 (clip 16, svgOver 15.1)
+ip-address-parity-s1: EN svg top 249 vs AR 256.2 (Δ -7.2 px > 1 — the title wraps in EN)
+ip-address-parity-s2: EN svg top 249 vs AR 256.2 (Δ -7.2 px > 1 — the title wraps in EN)
+ip-address-parity-s3: EN svg top 249 vs AR 256.2 (Δ -7.2 px > 1 — the title wraps in EN)
+ip-address-parity-s4: EN svg top 249 vs AR 256.2 (Δ -7.2 px > 1 — the title wraps in EN)
+ip-address-parity-s5: EN svg top 249 vs AR 256.2 (Δ -7.2 px > 1 — the title wraps in EN)

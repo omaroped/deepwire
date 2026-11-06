@@ -1,0 +1,35 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 7 concepts · langs=ar · viewports=360x740
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T07:32:24.003Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=12 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-11/shots)
+rows: 14 total · 9 geometry finding row(s) across 2 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED robotics/rb-sensors@360:ar:s1:label-crosses-line:١@173,252|line@67,257,118x30
+    «١» (173,252) crossed by a line sw=1.0 near (174,260)
+RED robotics/rb-sensors@360:ar:s1:label-crosses-label:٠@283,315|نقرة@277,329
+    «٠» (283,315) ∩ «نقرة» (277,329) by 4×4 px
+RED robotics/rb-sensors@360:ar:s2:label-crosses-label:٠@283,315|نقرة@277,329
+    «٠» (283,315) ∩ «نقرة» (277,329) by 4×4 px
+RED robotics/rb-sensors@360:ar:s3:label-crosses-line:IMU@274,229|line@285,244,0x21
+    «IMU» (274,229) crossed by a line sw=4.0 near (285,245)
+RED robotics/rb-ros@360:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-ros@360:ar:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-ros@360:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-ros@360:ar:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-ros@360:ar:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-safety@360:ar:s1:label-crosses-label:أي دخول إلى منطقتها يعني تو…@84,560|حادثًا@168,576
+    «أي دخول إلى منطقتها يعني تو…» (84,560) ∩ «حادثًا» (168,576) by 25×3 px
+RED robotics/rb-safety@360:ar:s2:label-crosses-line:٢@171,424|path@91,423,152x76
+    «٢» (171,424) crossed by a path sw=2.0 near (177,424)
+RED robotics/rb-safety@360:ar:s4:label-crosses-label:١@106,307|توقف ٥٠ سم · ٣٠ سم@60,303
+    «١» (106,307) ∩ «توقف ٥٠ سم · ٣٠ سم» (60,303) by 4×13 px
+RED robotics/rb-safety@360:ar:s4:label-crosses-label:٢@127,307|توقف ٥٠ سم · ٣٠ سم@60,303
+    «٢» (127,307) ∩ «توقف ٥٠ سم · ٣٠ سم» (60,303) by 7×13 px
+RED robotics/rb-safety@360:ar:s5:label-crosses-label:والسؤال باقٍ@150,233|من المسؤول حين تخطئ الآلة؟@105,250
+    «والسؤال باقٍ» (150,233) ∩ «من المسؤول حين تخطئ الآلة؟» (105,250) by 61×3 px

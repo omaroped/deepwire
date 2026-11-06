@@ -1,0 +1,157 @@
+# class-fix-map.tsv — Scope 5 AR body-gloss class, removals 1:1 across the three mirrors
+# w2c5 (Director IM 20:30, ORDERS 47782fc2). One line per law row: concept <TAB> field <TAB> token <TAB> old <TAB> new
+# 108 shared snippets close 151 unique law rows (+1 required second-occurrence removal, firewall Host-Firewall pair, no unique row) + 1 residual Host Portion fix found on the first GREEN run = 152 data edits per mirror.
+# Applied identically to courses/networking/concepts/*/content.yaml AND src/content/networking/*.ts; src/generated/content/* re-emitted by gen:registry. EN byte-untouched, keyTerms untouched, whitelist frozen (755 tokens = D17-era ALLOW.size).
+ip-address	paragraphs[0] Address	وهذا العنوان هو عنوان الـIP (IP Address)	وهذا العنوان هو عنوان الـIP
+ip-address	paragraphs[1] Octet	ويسمى كل رقم منها ثُمانية (Octet)	ويسمى كل رقم منها ثُمانية
+ip-address	paragraphs[2] Network	جزء الشبكة (Network Portion)	جزء الشبكة
+ip-address	paragraphs[2] Portion	جزء الشبكة (Network Portion)	جزء الشبكة
+ip-address	paragraphs[2] Subnet	قناع الشبكة (Subnet Mask)	قناع الشبكة
+ip-address	paragraphs[2] Mask	قناع الشبكة (Subnet Mask)	قناع الشبكة
+ip-address	paragraphs[2] Routers	أساس عمل الموجِّهات (Routers)	أساس عمل الموجِّهات
+ip-address	realWorld[1] x.x.x	أو 10.x.x.x خاصة	أو تندرج تحت المدى 10.0.0.0/8 خاصة
+ip-address	realWorld[2] Loopback	عنوان الارتداد (Loopback)	عنوان الارتداد
+dns	paragraphs[0] Enter	وتضغطون Enter	وتضغطون زر الإدخال
+dns	paragraphs[1] Resolver	محلِّلكم المحلي (Resolver)	محلِّلكم المحلي
+dns	paragraphs[1] Root	خادمًا جذريًا (Root Server)	خادمًا جذريًا
+dns	paragraphs[1] Server	خادمًا جذريًا (Root Server)	خادمًا جذريًا
+dns	paragraphs[1] Authoritative	إلى الخادم المرجعي (Authoritative Server)	إلى الخادم المرجعي
+dns	paragraphs[2] Cache	على الذاكرة المؤقتة (Cache)	على الذاكرة المؤقتة
+dns	realWorld[0] M	13 مجموعة من الخوادم الجذرية (A حتى M) موزَّعة	13 مجموعة من الخوادم الجذرية موزَّعة
+dns	realWorld[1] Dyn	انقطاع خدمة Dyn عام 2016 أسقط لساعاتٍ مواقع من حجم Twitter وNetflix وReddit دفعة واحدة	انقطاع أحد كبار مزودي الأسماء عام 2016 أسقط لساعاتٍ مواقع من حجم تويتر ونتفليكس وريديت دفعة واحدة
+dns	realWorld[1] Twitter	انقطاع خدمة Dyn عام 2016 أسقط لساعاتٍ مواقع من حجم Twitter وNetflix وReddit دفعة واحدة	انقطاع أحد كبار مزودي الأسماء عام 2016 أسقط لساعاتٍ مواقع من حجم تويتر ونتفليكس وريديت دفعة واحدة
+dns	realWorld[1] Netflix	انقطاع خدمة Dyn عام 2016 أسقط لساعاتٍ مواقع من حجم Twitter وNetflix وReddit دفعة واحدة	انقطاع أحد كبار مزودي الأسماء عام 2016 أسقط لساعاتٍ مواقع من حجم تويتر ونتفليكس وريديت دفعة واحدة
+dns	realWorld[1] Reddit	انقطاع خدمة Dyn عام 2016 أسقط لساعاتٍ مواقع من حجم Twitter وNetflix وReddit دفعة واحدة	انقطاع أحد كبار مزودي الأسماء عام 2016 أسقط لساعاتٍ مواقع من حجم تويتر ونتفليكس وريديت دفعة واحدة
+ports	paragraphs[0] Port	الجواب هو المنفذ (Port): رقم	الجواب هو المنفذ: رقم
+ports	paragraphs[1] Well-Known	المنافذ المعروفة (Well-Known Ports)	المنافذ المعروفة
+ports	paragraphs[1] Ports	المنافذ المعروفة (Well-Known Ports)	المنافذ المعروفة
+ports	paragraphs[1] Registered	المنافذ المسجلة (Registered Ports)	المنافذ المسجلة
+ports	paragraphs[1] Ephemeral	الديناميكية أو المؤقتة (Ephemeral Ports)	الديناميكية أو المؤقتة
+ports	paragraphs[2] Firewall	جدار الحماية (Firewall) يسمح	جدار الحماية يسمح
+ports	paragraphs[2] Port	مسح المنافذ (Port Scanning)	مسح المنافذ
+ports	paragraphs[2] Scanning	مسح المنافذ (Port Scanning)	مسح المنافذ
+ports	realWorld[0] Chrome	مستخدمو Chrome حول العالم	مستخدمو متصفح كروم حول العالم
+ports	realWorld[2] Shodan	محرك البحث Shodan يفحص	محرك البحث «شودان» يفحص
+mac-address	paragraphs[0] Address	عنوان MAC (MAC Address) المحفور	عنوان MAC المحفور
+mac-address	paragraphs[0] NIC	بطاقة الشبكة (NIC) منذ	بطاقة الشبكة منذ
+mac-address	paragraphs[1] Switches	المبدِّلات (Switches) —	المبدِّلات —
+mac-address	paragraphs[2] Randomization	تعشوئة العنوان (MAC Randomization)	تعشوئة عنوان MAC
+packets	paragraphs[0] K	فيلم بدقة 4K أو تحديث	فيلم بدقة أربعة آلاف بكسل أو تحديث
+packets	paragraphs[0] Packets	تسمى الحزم (Packets)	تسمى الحزم
+packets	paragraphs[1] Header	رأس (Header) يسبق الحمولة (Payload)	رأس يسبق الحمولة
+packets	paragraphs[1] Payload	رأس (Header) يسبق الحمولة (Payload)	رأس يسبق الحمولة
+packets	paragraphs[1] Sequence	رقم الترتيب (Sequence Number)	رقم الترتيب
+packets	paragraphs[1] Number	رقم الترتيب (Sequence Number)	رقم الترتيب
+packets	paragraphs[2] ARPANET	قلب شبكة ARPANET التي انطلقت	قلب شبكة أربانت التي انطلقت
+packets	paragraphs[2] K	بث واحد بدقة 4K يصلكم	بث واحد بدقة أربعة آلاف بكسل يصلكم
+packets	realWorld[0] ARPANET	أول رسالة عبر ARPANET في 29 أكتوبر 1969 كانت كلمة LO: انهار النظام بعد حرفين من محاولة كتابة LOGIN	أول رسالة عبر أربانت في 29 أكتوبر 1969 كانت كلمة «لُو»: انهار النظام بعد حرفين من محاولة كتابة كلمة الدخول «لوجين»
+packets	realWorld[0] LO	أول رسالة عبر ARPANET في 29 أكتوبر 1969 كانت كلمة LO: انهار النظام بعد حرفين من محاولة كتابة LOGIN	أول رسالة عبر أربانت في 29 أكتوبر 1969 كانت كلمة «لُو»: انهار النظام بعد حرفين من محاولة كتابة كلمة الدخول «لوجين»
+packets	realWorld[0] LOGIN	أول رسالة عبر ARPANET في 29 أكتوبر 1969 كانت كلمة LO: انهار النظام بعد حرفين من محاولة كتابة LOGIN	أول رسالة عبر أربانت في 29 أكتوبر 1969 كانت كلمة «لُو»: انهار النظام بعد حرفين من محاولة كتابة كلمة الدخول «لوجين»
+packets	realWorld[2] K	بث واحد بدقة 4K بمعدل	بث واحد بدقة أربعة آلاف بكسل بمعدل
+nat	paragraphs[0] Private	عناوين خاصة (Private IP)	عناوين خاصة
+nat	paragraphs[1] Translation	جدول الترجمة (Translation Table)	جدول الترجمة
+nat	paragraphs[1] Table	جدول الترجمة (Translation Table)	جدول الترجمة
+nat	paragraphs[2] CGNAT	يطبقون NAT على مستوى الشبكة (CGNAT) فيضعون	يطبقون NAT على مستوى شبكتهم كلها — الترجمة بمقياس الناقل — فيضعون
+nat	realWorld[0] CGNAT	فصارت NAT و CGNAT وسيلة العالم	فصارت الترجمة المنزلية وعلى مقياس المزود وسيلة العالم
+nat	realWorld[2] CGNAT	خلف عنوان عام واحد بتقنية CGNAT	خلف عنوان عام واحد بتقنية الترجمة على مقياس المزود
+dhcp	paragraphs[1] Discover	برسالة اكتشاف (Discover) تُبث	برسالة اكتشاف تُبث
+dhcp	paragraphs[1] Offer	يجيبه الخادم بعرض (Offer):	يجيبه الخادم بعرض:
+dhcp	paragraphs[1] Request	فيرد الجهاز بطلب (Request) يعلن	فيرد الجهاز بطلب يعلن
+dhcp	paragraphs[1] Lease	عدّادة الإيجار (Lease) بالعد	عدّادة الإيجار بالعد
+dhcp	analogy Discover	«هل من غرفة؟» (Discover) لأنه	«هل من غرفة؟» لأنه
+dhcp	analogy Offer	بالمدينة» (Offer). يؤكد	بالمدينة». يؤكد
+dhcp	analogy Request	للغرفة 50 تحديدًا (Request)، فيسلّمه	للغرفة 50 تحديدًا، فيسلّمه
+dhcp	analogy Acknowledge	ويختم بالتأكيد (Acknowledge). وحين	ويختم بالتأكيد. وحين
+osi	paragraphs[1] Physical	الفيزيائية (Physical) تحوّل	الفيزيائية تحوّل
+osi	paragraphs[1] Data	ربط البيانات (Data Link) ينقل	ربط البيانات ينقل
+osi	paragraphs[1] Link	ربط البيانات (Data Link) ينقل	ربط البيانات ينقل
+osi	paragraphs[1] Network	وفوقهما الشبكة (Network) وهي	وفوقهما الشبكة وهي
+osi	paragraphs[1] Transport	ثم النقل (Transport) حيث	ثم النقل حيث
+osi	paragraphs[1] Session	وتعلوها الجلسة (Session) التي	وتعلوها الجلسة التي
+osi	paragraphs[1] Presentation	والعرض (Presentation) الذي	والعرض الذي
+osi	paragraphs[1] Application	وأخيرًا التطبيق (Application) وهو	وأخيرًا التطبيق وهو
+osi	paragraphs[1] Encapsulation	وهذا هو التغليف (Encapsulation)	وهذا هو التغليف
+osi	realWorld[1] Please	يحفظ طلاب الشبكات عبارة Please Do Not Throw Sausage Pizza Away لتذكر	يحفظ طلاب الشبكات عبارة «يرجى عدم رمي النقانق والبيتزا بعيدًا» لتذكر
+osi	realWorld[1] Do	يحفظ طلاب الشبكات عبارة Please Do Not Throw Sausage Pizza Away لتذكر	يحفظ طلاب الشبكات عبارة «يرجى عدم رمي النقانق والبيتزا بعيدًا» لتذكر
+osi	realWorld[1] Not	يحفظ طلاب الشبكات عبارة Please Do Not Throw Sausage Pizza Away لتذكر	يحفظ طلاب الشبكات عبارة «يرجى عدم رمي النقانق والبيتزا بعيدًا» لتذكر
+osi	realWorld[1] Throw	يحفظ طلاب الشبكات عبارة Please Do Not Throw Sausage Pizza Away لتذكر	يحفظ طلاب الشبكات عبارة «يرجى عدم رمي النقانق والبيتزا بعيدًا» لتذكر
+osi	realWorld[1] Sausage	يحفظ طلاب الشبكات عبارة Please Do Not Throw Sausage Pizza Away لتذكر	يحفظ طلاب الشبكات عبارة «يرجى عدم رمي النقانق والبيتزا بعيدًا» لتذكر
+osi	realWorld[1] Pizza	يحفظ طلاب الشبكات عبارة Please Do Not Throw Sausage Pizza Away لتذكر	يحفظ طلاب الشبكات عبارة «يرجى عدم رمي النقانق والبيتزا بعيدًا» لتذكر
+osi	realWorld[1] Away	يحفظ طلاب الشبكات عبارة Please Do Not Throw Sausage Pizza Away لتذكر	يحفظ طلاب الشبكات عبارة «يرجى عدم رمي النقانق والبيتزا بعيدًا» لتذكر
+subnetting	paragraphs[0] Subnetting	تقسيم الشبكات (Subnetting) هو فن	تقسيم الشبكات هو فن
+subnetting	paragraphs[0] Subnets	عدة شبكات فرعية (Subnets) أصغر	عدة شبكات فرعية أصغر
+subnetting	paragraphs[2] Broadcast	هو عنوان البث (Broadcast) الذي	هو عنوان البث الذي
+subnetting	realWorld[1] Amazon	عند إنشاء شبكة فرعية في Amazon VPC تحجز AWS	عند إنشاء شبكة فرعية في الشبكة الخاصة الافتراضية على سحابة أمازون تحجز AWS
+subnetting	realWorld[1] VPC	عند إنشاء شبكة فرعية في Amazon VPC تحجز AWS	عند إنشاء شبكة فرعية في الشبكة الخاصة الافتراضية على سحابة أمازون تحجز AWS
+router-switch	paragraphs[0] Frames	يستقبل الإطارات (Frames) ويفتش	يستقبل الإطارات ويفتش
+router-switch	paragraphs[0] Layer	جهاز الطبقة الثانية (Layer 2) من نموذج	جهاز الطبقة الثانية من نموذج
+router-switch	paragraphs[0] Address	جدول عناوين MAC (MAC Address Table) خاصًا	جدول عناوين MAC خاصًا
+router-switch	paragraphs[0] Table	جدول عناوين MAC (MAC Address Table) خاصًا	جدول عناوين MAC خاصًا
+router-switch	paragraphs[1] Router	فيدخل الموجِّه (Router) — عامل	فيدخل الموجِّه — عامل
+router-switch	paragraphs[1] Layer	جهاز الطبقة الثالثة (Layer 3): يقرأ	جهاز الطبقة الثالثة: يقرأ
+router-switch	paragraphs[1] Routing	جدول التوجيه (Routing Table) بحثًا	جدول التوجيه بحثًا
+router-switch	paragraphs[1] Table	جدول التوجيه (Routing Table) بحثًا	جدول التوجيه بحثًا
+router-switch	paragraphs[1] Broadcast	يعزل نطاقات البث (Broadcast Domains):	يعزل نطاقات البث:
+router-switch	paragraphs[1] Domains	يعزل نطاقات البث (Broadcast Domains):	يعزل نطاقات البث:
+router-switch	paragraphs[1] Default	إلى البوابة الافتراضية (Default Gateway) —	إلى البوابة الافتراضية —
+router-switch	paragraphs[1] Gateway	إلى البوابة الافتراضية (Default Gateway) —	إلى البوابة الافتراضية —
+router-switch	realWorld[1] Cisco	في مبدلات Cisco هي	في مبدلات سيسكو هي
+tcp-udp	paragraphs[1] Three-way	المصافحة الثلاثية (Three-way Handshake) التي	المصافحة الثلاثية التي
+tcp-udp	paragraphs[1] Handshake	المصافحة الثلاثية (Three-way Handshake) التي	المصافحة الثلاثية التي
+tcp-udp	paragraphs[1] Sequence	بأرقام تسلسل (Sequence Numbers) تُقرأ	بأرقام تسلسل تُقرأ
+tcp-udp	paragraphs[1] Numbers	بأرقام تسلسل (Sequence Numbers) تُقرأ	بأرقام تسلسل تُقرأ
+tcp-udp	paragraphs[1] Acknowledgments	أرقام الإشعار بالاستلام (Acknowledgments) التي	أرقام الإشعار بالاستلام التي
+tcp-udp	paragraphs[1] Retransmission	إعادة الإرسال (Retransmission) التي	إعادة الإرسال التي
+tcp-udp	realWorld[1] WhatsApp	مكالمات WhatsApp الصوتية	مكالمات واتساب الصوتية
+tcp-udp	realWorld[2] QUIC	بروتوكول QUIC الحديث (الذي يشغِّل HTTP/3) يبني	بروتوكول «كويك» الحديث (الذي يشغِّل الجيل الثالث من HTTP) يبني
+tcp-udp	realWorld[2] HTTP/3	بروتوكول QUIC الحديث (الذي يشغِّل HTTP/3) يبني	بروتوكول «كويك» الحديث (الذي يشغِّل الجيل الثالث من HTTP) يبني
+http-https	title HTTP/HTTPS	(ar.title) HTTP/HTTPS	(ar.title) HTTP و HTTPS
+http-https	paragraphs[0] Client	متصفحكم عميل (Client) يطلب	متصفحكم عميل يطلب
+http-https	paragraphs[0] Server	وخادم (Server) يجيب	وخادم يجيب
+http-https	paragraphs[0] Method	فعلٍ يسمى الطريقة (Method)	فعلٍ يسمى الطريقة
+http-https	paragraphs[0] Headers	ثم ترويسات (Headers) تحمل	ثم ترويسات تحمل
+http-https	paragraphs[1] Status	رموز الحالة (Status Codes) هي	رموز الحالة هي
+http-https	paragraphs[1] Codes	رموز الحالة (Status Codes) هي	رموز الحالة هي
+http-https	paragraphs[1] Stateless	عديم الحالة (Stateless) — أي	عديم الحالة — أي
+http-https	paragraphs[1] Cookies	ملفات تعريف الارتباط (Cookies) والرموز (Tokens) ليُخاطَب	ملفات تعريف الارتباط والرموز ليُخاطَب
+http-https	paragraphs[1] Tokens	ملفات تعريف الارتباط (Cookies) والرموز (Tokens) ليُخاطَب	ملفات تعريف الارتباط والرموز ليُخاطَب
+http-https	paragraphs[2] Let	أصدرت منظمة Let's Encrypt شهادات مجانية منذ 2015	أصدرت منظمة «لتس إنكربت» شهادات مجانية منذ 2015
+http-https	paragraphs[2] Encrypt	أصدرت منظمة Let's Encrypt شهادات مجانية منذ 2015	أصدرت منظمة «لتس إنكربت» شهادات مجانية منذ 2015
+http-https	realWorld[0] HTTP/1.1	ثم توالت الإصدارات: HTTP/1.1 عام 1997، وHTTP/2 عام 2015، وHTTP/3 الذي أصبح	ثم توالت الإصدارات: 1.1 عام 1997، و2 عام 2015، و3 الذي أصبح
+http-https	realWorld[0] HTTP/2	ثم توالت الإصدارات: HTTP/1.1 عام 1997، وHTTP/2 عام 2015، وHTTP/3 الذي أصبح	ثم توالت الإصدارات: 1.1 عام 1997، و2 عام 2015، و3 الذي أصبح
+http-https	realWorld[0] HTTP/3	ثم توالت الإصدارات: HTTP/1.1 عام 1997، وHTTP/2 عام 2015، وHTTP/3 الذي أصبح	ثم توالت الإصدارات: 1.1 عام 1997، و2 عام 2015، و3 الذي أصبح
+http-https	realWorld[2] Let	أصدرت منظمة Let's Encrypt أكثر من مليار	أصدرت منظمة «لتس إنكربت» أكثر من مليار
+http-https	realWorld[2] Encrypt	أصدرت منظمة Let's Encrypt أكثر من مليار	أصدرت منظمة «لتس إنكربت» أكثر من مليار
+tls	paragraphs[0] SSL	خليفة بروتوكول SSL الشهير	خليفة بروتوكول طبقة المقابس الآمنة الشهير
+tls	paragraphs[1] Handshake	تبدأ الحكاية بالمصافحة (Handshake):	تبدأ الحكاية بالمصافحة:
+tls	paragraphs[1] Cipher	أطقم التشفير (Cipher Suites) التي	أطقم التشفير التي
+tls	paragraphs[1] Suites	أطقم التشفير (Cipher Suites) التي	أطقم التشفير التي
+tls	paragraphs[1] Symmetric	التشفير المتماثل (Symmetric) السريع	التشفير المتماثل السريع
+tls	paragraphs[2] Forward	السرية الأمامية (Forward Secrecy):	السرية الأمامية:
+tls	paragraphs[2] Secrecy	السرية الأمامية (Forward Secrecy):	السرية الأمامية:
+tls	realWorld[0] IETF	أصدرت هيئة IETF بروتوكول	أصدرت هيئة هندسة الإنترنت بروتوكول
+tls	realWorld[1] SSL	أُجبر SSL 3.0 على التقاعد بعد هجوم POODLE عام 2014	أُجبر الإصدار 3.0 من بروتوكول طبقة المقابس الآمنة على التقاعد بعد هجوم «بودل» عام 2014
+tls	realWorld[1] POODLE	أُجبر SSL 3.0 على التقاعد بعد هجوم POODLE عام 2014	أُجبر الإصدار 3.0 من بروتوكول طبقة المقابس الآمنة على التقاعد بعد هجوم «بودل» عام 2014
+firewall	paragraphs[0] Firewall	جدار الحماية (Firewall)، وكل حزمة	جدار الحماية، وكل حزمة
+firewall	paragraphs[0] Rules	بقائمة القواعد (Rules) سطرًا	بقائمة القواعد سطرًا
+firewall	paragraphs[0] Firewall(2nd occurrence)	وجدار مضيف (Host Firewall) يعمل	وجدار مضيف يعمل
+firewall	paragraphs[1] Stateless	الجدار عديم الحالة (Stateless) يحكم	الجدار عديم الحالة يحكم
+firewall	paragraphs[1] Stateful	الجدار ذو الحالة (Stateful) فيمسك دفتر اتصالات (Connection Table):	الجدار ذو الحالة فيمسك دفتر اتصالات:
+firewall	paragraphs[1] Connection	الجدار ذو الحالة (Stateful) فيمسك دفتر اتصالات (Connection Table):	الجدار ذو الحالة فيمسك دفتر اتصالات:
+firewall	paragraphs[1] Table	الجدار ذو الحالة (Stateful) فيمسك دفتر اتصالات (Connection Table):	الجدار ذو الحالة فيمسك دفتر اتصالات:
+firewall	paragraphs[2] Default	المنع الافتراضي (Default Deny):	المنع الافتراضي:
+firewall	paragraphs[2] Deny	المنع الافتراضي (Default Deny):	المنع الافتراضي:
+firewall	paragraphs[2] Deep	الفحص العميق (Deep Packet Inspection) ينظر	الفحص العميق للحزم ينظر
+firewall	paragraphs[2] Packet	الفحص العميق (Deep Packet Inspection) ينظر	الفحص العميق للحزم ينظر
+firewall	paragraphs[2] Inspection	الفحص العميق (Deep Packet Inspection) ينظر	الفحص العميق للحزم ينظر
+firewall	realWorld[0] Morris	دودة Morris في نوفمبر 1988	دودة «موريس» في نوفمبر 1988
+firewall	realWorld[0] DEC	أول جدار تجاري من DEC عام 1992	أول جدار تجاري من شركة ديجيتال عام 1992
+firewall	realWorld[2] SP2	إلا مع التحديث SP2 لنظام ويندوز XP عام 2004	إلا مع حزمة الخدمة الثانية لنظام ويندوز إكس بي عام 2004
+firewall	realWorld[2] XP	إلا مع التحديث SP2 لنظام ويندوز XP عام 2004	إلا مع حزمة الخدمة الثانية لنظام ويندوز إكس بي عام 2004
+vpn	paragraphs[0] Encapsulation	هي التغليف (Encapsulation):	هي التغليف:
+vpn	paragraphs[2] PPTP	تطهيرًا تاريخيًا: PPTP العتيق الذي يعود إلى عام 1999	تطهيرًا تاريخيًا: بروتوكول الأنفاق من نقطة إلى نقطة العتيق الذي يعود إلى عام 1999
+vpn	realWorld[0] Atlas	وفق قياسات Atlas VPN، قفز	وفق قياسات «أتلس»، قفز
+vpn	realWorld[1] PPTP	بروتوكول PPTP الذي وُثِّق عام 1999	بروتوكول الأنفاق من نقطة إلى نقطة الذي وُثِّق عام 1999
+vpn	realWorld[2] Mullvad	خدمات كبرى مثل Mullvad وWARP من Cloudflare	خدمات كبرى مثل «مولفاد» و«وورب» من Cloudflare
+vpn	realWorld[2] WARP	خدمات كبرى مثل Mullvad وWARP من Cloudflare	خدمات كبرى مثل «مولفاد» و«وورب» من Cloudflare
+ip-address	paragraphs[2] Portion	وجزء المضيف (Host Portion) الذي يحدد	وجزء المضيف الذي يحدد   # residual host-part paren, found on first green attempt

@@ -1,0 +1,50 @@
+{
+ "tag": "files-b",
+ "base": "http://127.0.0.1:3100",
+ "frames": [
+  {
+   "id": "py-files",
+   "lang": "ar",
+   "w": 360,
+   "step": 3,
+   "clipPx": 357,
+   "svgOver": 356.5,
+   "svgH": 540.5,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w360-s3-ar-files-b.png"
+  },
+  {
+   "id": "py-files",
+   "lang": "en",
+   "w": 360,
+   "step": 3,
+   "clipPx": 357,
+   "svgOver": 356.5,
+   "svgH": 540.5,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w360-s3-en-files-b.png"
+  },
+  {
+   "id": "py-files",
+   "lang": "ar",
+   "w": 390,
+   "step": 3,
+   "clipPx": 353,
+   "svgOver": 352.8,
+   "svgH": 592.8,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w390-s3-ar-files-b.png"
+  },
+  {
+   "id": "py-files",
+   "lang": "en",
+   "w": 390,
+   "step": 3,
+   "clipPx": 353,
+   "svgOver": 352.8,
+   "svgH": 592.8,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w390-s3-en-files-b.png"
+  }
+ ]
+}

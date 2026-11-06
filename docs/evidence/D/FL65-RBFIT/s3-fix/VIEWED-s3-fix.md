@@ -1,0 +1,1 @@
+- All 4 reopened frames opened literal (390+360 × ar+en, s3): the ✗-wheel sits in the free pocket between the two pipe bands ON the driver column (stem to /driver), the "nodes talk, nobody reaches inside"/"العقد تتكلم، ولا أحد يدخل داخل جاره" chip is whole on the bottom lane — ZERO overlap in every frame; band whole (clip 0, svg 185..382.6 @390 / 185..365 @360).

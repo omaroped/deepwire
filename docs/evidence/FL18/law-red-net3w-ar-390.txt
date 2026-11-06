@@ -1,0 +1,44 @@
+FL18 net-3widths law-red — FINISH-LINE line 18, NETWORKING @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: course=networking langs=ar viewports=390x844
+probe: VERBATIM extraction of tests/ci/fl18-desktop-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-03T15:11:34.364Z — selftest 4/4 PASS; hungSkips=24 fontsCapped=0 shots=6 (/tmp/dw-fl18net3w-shots-p9wBtP)
+rows: 30 total · 2 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
+
+RED networking/nat@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/nat@390:ar:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/nat@390:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/nat@390:ar:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/nat@390:ar:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED networking/router-switch@390:ar:s2:label-crosses-label:←@128,271|3C:5A:B4@139,271
+    «←» (128,271) ∩ «3C:5A:B4» (139,271) by 3×18 px
+RED networking/router-switch@390:ar:s2:label-crosses-label:←@128,288|A4:E9:1C@140,288
+    «←» (128,288) ∩ «A4:E9:1C» (140,288) by 2×18 px
+ENV networking/tcp-udp s3 ar@390 [probe-error] goto failed
+ENV networking/tcp-udp s4 ar@390 [probe-error] goto failed
+ENV networking/tcp-udp s5 ar@390 [probe-error] goto failed
+ENV networking/http-https s1 ar@390 [probe-error] goto failed
+ENV networking/http-https s2 ar@390 [probe-error] goto failed
+ENV networking/http-https s3 ar@390 [probe-error] goto failed
+ENV networking/http-https s4 ar@390 [probe-error] goto failed
+ENV networking/http-https s5 ar@390 [probe-error] goto failed
+ENV networking/tls s1 ar@390 [probe-error] goto failed
+ENV networking/tls s2 ar@390 [probe-error] goto failed
+ENV networking/tls s3 ar@390 [probe-error] goto failed
+ENV networking/tls s4 ar@390 [probe-error] goto failed
+ENV networking/tls s5 ar@390 [probe-error] goto failed
+ENV networking/firewall s1 ar@390 [probe-error] goto failed
+ENV networking/firewall s2 ar@390 [probe-error] goto failed
+ENV networking/firewall s3 ar@390 [probe-error] goto failed
+ENV networking/firewall s4 ar@390 [probe-error] goto failed
+ENV networking/firewall s5 ar@390 [probe-error] goto failed
+ENV networking/vpn s1 ar@390 [probe-error] goto failed
+ENV networking/vpn s2 ar@390 [probe-error] goto failed
+ENV networking/vpn s3 ar@390 [probe-error] goto failed
+ENV networking/vpn s4 ar@390 [probe-error] goto failed
+ENV networking/vpn s5 ar@390 [probe-error] goto failed

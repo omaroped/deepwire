@@ -8,7 +8,7 @@ assigned: ORDERS 02:16 — "NEXT for w2: FINISH-LINE D16, real field values in e
 scope guard (own paths only):
 - The law covers 13 networking concepts' scene/labels/loop-samples files READ-ONLY except the 3 fixed concepts' files above. nat is NOT mine (lead's D16-nat law nat-table.test.mjs, accepted); tcp-udp is NOT mine (w5's slice — the law notes the hand-off, w5 adds it on landing).
 - One concept per commit, push after each (firewall → tls → mac-address), evidence per concept in docs/evidence/D/D16/<concept>/ (390 before/after AR+EN + zoom crops; tls's surface is the desktop scene so its before/after is 1440 + the 390 mobile frame documenting it was already clean).
-- The law is born RED (5 sites, 3 concepts — docs/evidence/D/D16/law-red-strict.txt) but is NOT pushed red: it lands wired into test:ci in the final concept's commit, green (L7: full gates green before every push; a red law on dev would break every teammate's battery).
+- The law is born RED (5 sites, 3 of 45 concepts — docs/evidence/D/D16/law-red-strict.txt) but is NOT pushed red: it lands wired into test:ci in the final concept's commit, green (L7: full gates green before every push; a red law on dev would break every teammate's battery).
 - package.json: the wiring is one appended test:ci entry (the L19 lesson: verify with grep + full test:ci after any rebase of that line).
 
 plan:

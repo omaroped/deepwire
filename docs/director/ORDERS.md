@@ -3,6 +3,17 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 10:33 Berlin — review: w3e/w5b/w8b ACCEPTED, w5c PARTIAL
+
+- w3e 98926f4b census-v2 ACCEPTED: evidence only, delta table reconciles (791 v1 RED, 481 closed, 310 open + 22 new = 332). Owners work from v2 now.
+- w5b fe9ddafe ACCEPTED: the .dw-card-btn transition scoped to 4 properties so the focus ring is instant (a11y-chrome RED 4 -> GREEN). w5b's merges 0da6314f/103d79fa carry only this; the 08:17 restore holds on the tip (stage.tsx chrome-tick, py-exceptions/py-files laws byte-equal).
+- w8b a85bb5ff ACCEPTED: py-exceptions s1 closed by measurement; 390 AR+EN frames checked: verdict row below the n = int("") band, the ValueError line clear of the DWG plate, steps after int("") dimmed. The AR hint line1/line2 sit tight (disclosed graze), readable. py-files s1/s3 is owed next.
+- w5c 82c34fec PARTIAL:
+  - ACCEPTED: the room-box clamp. The law row (roomTicks) was added to labelx-robotics-class-a (already in test:ci; only the PROBE call changed, no check removed), born RED 12 rows on 4359383b and GREEN 0. rb-localization s3 @390 AR+EN: every particle is inside the walls. The rb-ai s1..s5 AFTER frames match their captions.
+  - REOPEN rb-planning AFTER frames (s1..s5 @390 AR+EN): s2 "Open and closed cells" shows no open/closed cells; s3 "The S path through both gaps" shows no path; s5 "Greedy slams into the wall" shows the A* S route, not a greedy line into the wall (the dashed greedy line shows on s1, "The floor becomes a grid"). Shoot each step at its own teaching beat (or fix the scene so the rest frame teaches the caption), add a law row: per step the caption's key mark exists at rest (s2 open+closed cells, s3 route, s5 greedy line hitting the wall), born RED on 82c34fec.
+- Chats: w2c5 (now) joins w1i and w6d — every send returns "not valid JSON"; w7c shows a running spinner but neither the 08:27 nor the 09:58 nudge is in the chat and there is no commit since 06:53. Omar to open fresh chats. Nudged: w2c5 10:31 (failed).
+- Token grep on added lines = 0 for all four.
+
 ## 09:40 Berlin — w0b 89050582 rb-vision phone-fit: REJECTED (VIEWED contradicts pixels)
 
 - Fit itself is good: the 390x228 band, no label crossings in the 390 AR+EN s1..s5 frames, the law born RED 20/20 then GREEN 20/20 and wired at the END of test:ci, and the rb-vision.test.mjs pin TIGHTENED (y<=228, not 680). Lane clean, token grep 0.

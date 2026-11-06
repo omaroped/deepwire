@@ -1,10 +1,15 @@
 // scripts/agy-labelx-screenshot.mjs
-// Captures DPR 2 screenshots for AR and EN at 1440, 390, 360 viewports.
+// Captures full-viewport DPR 2 screenshots for AR and EN at 1440, 390, 360 viewports.
+// Output dimensions:
+//   1440x900 @ 2x => 2880x1800
+//   390x844  @ 2x => 780x1688
+//   360x740  @ 2x => 720x1480
 import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
+import { getContentRecord } from "../src/content/index.ts";
 
-const BASE = process.env.BASE_URL || "http://localhost:3103";
+const BASE = (process.env.BASE_URL || "http://localhost:3103").replace(/\/+$/, "");
 const targetConcept = process.argv[2];
 
 if (!targetConcept) {
@@ -15,21 +20,27 @@ if (!targetConcept) {
 const stepFilter = process.argv[3] !== undefined ? parseInt(process.argv[3], 10) : null;
 
 const VIEWPORTS = [
-  { name: "1440", width: 1440, height: 900, isMobile: false },
-  { name: "390", width: 390, height: 844, isMobile: true },
-  { name: "360", width: 360, height: 740, isMobile: true },
+  { name: "1440", width: 1440, height: 900, isMobile: false, expW: 2880, expH: 1800 },
+  { name: "390", width: 390, height: 844, isMobile: true, expW: 780, expH: 1688 },
+  { name: "360", width: 360, height: 740, isMobile: true, expW: 720, expH: 1480 },
 ];
 
 const LOCALES = ["ar", "en"];
 
 async function main() {
-  const [course, concept] = targetConcept.split("/");
+  const parts = targetConcept.split("/");
+  const concept = parts.length > 1 ? parts[1] : parts[0];
+  const course = parts.length > 1 ? parts[0] : (concept.startsWith("py-") ? "python" : concept.startsWith("rb-") ? "robotics" : "networking");
   const outDir = path.resolve(`docs/evidence/D/agy/labelx/${concept}`);
   fs.mkdirSync(outDir, { recursive: true });
 
+  const record = getContentRecord(concept);
+  const stepCount = record?.steps?.ar?.length || 5;
+  const stepsToCapture = stepFilter !== null ? [stepFilter] : Array.from({ length: stepCount }, (_, i) => i);
+
   const browser = await chromium.launch({ headless: true });
 
-  for (const vp of VIEWPORTS) {
+  await Promise.all(VIEWPORTS.map(async (vp) => {
     for (const locale of LOCALES) {
       const context = await browser.newContext({
         viewport: { width: vp.width, height: vp.height },
@@ -40,62 +51,42 @@ async function main() {
       });
 
       const page = await context.newPage();
-      const url = `${BASE}/${locale}/${course}/${concept}`;
-      await page.goto(url, { waitUntil: "domcontentloaded" });
-      await page.waitForSelector("[data-stage-ready='true'], [data-step-count], main", { timeout: 15000 }).catch(() => {});
-      await page.waitForTimeout(600);
-
-      const stepCount = await page.evaluate(() => {
-        const el = document.querySelector("[data-step-count]");
-        if (el) return parseInt(el.getAttribute("data-step-count") || "1", 10);
-        return 5;
-      });
-
-      const stepsToCapture = stepFilter !== null ? [stepFilter] : Array.from({ length: stepCount }, (_, i) => i);
 
       for (const s of stepsToCapture) {
-        // Navigate to step
-        await page.evaluate((stepIdx) => {
-          const dots = Array.from(document.querySelectorAll("[data-step-dot], button[role='tab']"));
-          if (dots[stepIdx]) {
-            dots[stepIdx].click();
-            return;
-          }
-          const btns = Array.from(document.querySelectorAll("button"));
-          const nextBtn = btns.find((b) => b.getAttribute("aria-label")?.includes("next") || b.textContent?.includes("التالي") || b.textContent?.includes("Next"));
-          // Alternative: window.__SET_STEP__ or similar if exists
-        }, s);
+        const stepNum = s + 1;
+        const url = `${BASE}/${locale}/${course}/${concept}?step=${stepNum}`;
+        await page.goto(url, { waitUntil: "domcontentloaded", timeout: 35000 });
+        await page.waitForSelector("svg", { timeout: 20000 }).catch(() => {});
+        await page.evaluate(() => Promise.race([
+          (document.fonts ? document.fonts.ready : Promise.resolve()),
+          new Promise((r) => setTimeout(r, 4000)),
+        ])).catch(() => {});
 
-        // Click specific dot if possible
-        const dotSelector = `[data-step-dot='${s}'], [data-step-index='${s}']`;
-        const dot = await page.$(dotSelector);
-        if (dot) {
-          await dot.click();
-        } else {
-          // Try step pills
-          const pills = await page.$$("[role='tablist'] button, [data-step-pills] button");
-          if (pills[s]) await pills[s].click();
-        }
+        // Try clicking the step button as well to ensure state is selected
+        const btn = await page.$(`button[aria-label*="${stepNum} من"], button[aria-label*="Step ${stepNum} of"], button[aria-label*="${stepNum}"]`);
+        if (btn) await btn.click().catch(() => {});
 
-        await page.waitForTimeout(500);
+        // Wait until stage animation has settled
+        await page.waitForTimeout(2500);
 
-        // Target the animation stage or container
-        const stage = await page.$("[data-animation-stage], [data-stage-container], svg, main");
         const filename = path.join(outDir, `s${s}-${locale}-${vp.name}.png`);
-        if (stage) {
-          await stage.screenshot({ path: filename });
-        } else {
-          await page.screenshot({ path: filename });
+        await page.screenshot({ path: filename, fullPage: false });
+
+        const buf = fs.readFileSync(filename);
+        const w = buf.readUInt32BE(16);
+        const h = buf.readUInt32BE(20);
+        console.log(`Saved screenshot: ${filename} (${w}x${h}) [expected ${vp.expW}x${vp.expH}]`);
+        if (w !== vp.expW || h !== vp.expH) {
+          console.warn(`WARNING: Dimension mismatch for ${filename}: got ${w}x${h}, expected ${vp.expW}x${vp.expH}`);
         }
-        console.log(`Saved screenshot: ${filename}`);
       }
 
       await context.close();
     }
-  }
+  }));
 
   await browser.close();
-  console.log(`Done capturing screenshots for ${targetConcept}`);
+  console.log(`Done capturing screenshots for ${course}/${concept}`);
 }
 
 main().catch((err) => {

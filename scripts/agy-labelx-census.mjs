@@ -38,7 +38,7 @@ function probe(optsArg) {
     seen.add(k);
     out.findings.push({ kind, detail, sig });
   };
-  const VB = new Set(["0 0 960 540", "0 0 390 680"]);
+  const VB = new Set(["0 0 960 540", "0 0 390 680", "0 0 390 230"]);
   const stages = [...document.querySelectorAll("svg")].filter((s) => VB.has((s.getAttribute("viewBox") || "").replace(/\s+/g, " ")));
   const stage = stages.find((s) => (s.getBoundingClientRect().width || 0) > 80);
   if (!stage) {

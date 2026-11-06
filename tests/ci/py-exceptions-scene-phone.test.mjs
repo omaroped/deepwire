@@ -36,8 +36,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PY = "src/components/animations/python";
 const sceneSrc = readFileSync(join(ROOT, PY, "py-exceptions-scene.tsx"), "utf8");
 const mobSrc = readFileSync(join(ROOT, PY, "py-exceptions-scene-mobile.tsx"), "utf8");
-/* the W6-P6.1 parts split + the FL65-w8b compact steps file (the unions scan all three) */
-const mobPartsSrc = readFileSync(join(ROOT, PY, "py-exceptions-scene-mobile-parts.tsx"), "utf8");
+/* the FL65-w8b compact steps file — FL52-rows-w7c DELETED the parts
+   barrel with its last importer (the 680 bodies retired) */
 const mobStepsSrc = readFileSync(join(ROOT, PY, "py-exceptions-scene-mobile-steps.tsx"), "utf8");
 
 /* ============================================================
@@ -65,9 +65,15 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
    so the pin rides the union.
    ============================================================ */
 
-ok("the mobile composition renders the 390×680 Scene",
-  mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
-const phoneSrc = `${mobSrc}\n${mobPartsSrc}\n${mobStepsSrc}`;
+/* FL52-rows-w7c: ALL five steps ride the compact 390×230 bounded-fit
+   redraws — the 680 canvas retired with its last step (TIGHTER: the
+   whole phone surface fits the band frame, never weakened) */
+ok("the router routes ALL five steps to the compact 390×230 bounded-fit redraws",
+  mobStepsSrc.includes("w={390}") && mobStepsSrc.includes("h={230}")
+  && mobSrc.includes("PyExceptionsHaltFit") && mobSrc.includes("PyExceptionsNetFit")
+  && mobSrc.includes("PyExceptionsTypesFit") && mobSrc.includes("PyExceptionsLanesFit")
+  && mobSrc.includes("PyExceptionsRaiseFit") && !mobSrc.includes("h={680}"));
+const phoneSrc = `${mobSrc}\n${mobStepsSrc}`;
 {
   const sizes = [...phoneSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   const fonts = [...phoneSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
@@ -91,7 +97,7 @@ const phoneSrc = `${mobSrc}\n${mobPartsSrc}\n${mobStepsSrc}`;
   const ys = [...scanSrc.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
   ok(`all ${xs.length} literal x coordinates inside 0..390 (Fade props excluded by name)`,
     xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
-  ok(`all ${ys.length} literal y coordinates inside 0..680 (Fade props excluded by name)`,
+  ok(`all ${ys.length} literal y coordinates inside 0..230 (Fade props excluded by name)`,
     ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
 }
 /* FL65 reopen (Director 01:44): the s1 verdict row must ride BELOW the
@@ -124,16 +130,11 @@ const phoneSrc = `${mobSrc}\n${mobPartsSrc}\n${mobStepsSrc}`;
   }
 }
 ok("the running lines ride the D15 shared panel (the accepted conversion)",
-  mobSrc.includes("PyCodePanel") && mobSrc.includes('data-dw-code="true"'));
-for (const stepFn of ["PyExceptionsHaltFit", "StepNet", "PyExceptionsTypesFit", "StepElseFinally", "StepRaise"]) {
+  mobStepsSrc.includes("PyCodePanel") && mobStepsSrc.includes('data-dw-code="true"'));
+for (const stepFn of ["PyExceptionsHaltFit", "PyExceptionsNetFit", "PyExceptionsTypesFit", "PyExceptionsLanesFit", "PyExceptionsRaiseFit"]) {
   ok(`the mobile composition renders all five steps (has ${stepFn})`,
     phoneSrc.includes(`function ${stepFn}`) || phoneSrc.includes(`export function ${stepFn}`));
 }
-/* FL65-w8b: the census-red steps ride the compact 390×230 bounded-fit
-   redraw (the FL27/w7c pattern) — the whole body fits the band frame */
-ok("the census-red steps ride the compact 390×230 bounded-fit redraw (routed)",
-  mobStepsSrc.includes("w={390}") && mobStepsSrc.includes("h={230}")
-  && mobSrc.includes("PyExceptionsHaltFit") && mobSrc.includes("PyExceptionsTypesFit"));
 
 /* ============================================================
    C. labels by reference — no inline bilingual, EN digit law
@@ -161,6 +162,7 @@ ok("the mobile file imports the typed labels (no inline catalog)",
 for (const [f, src] of [
   ["py-exceptions-scene.tsx", sceneSrc],
   ["py-exceptions-scene-mobile.tsx", mobSrc],
+  ["py-exceptions-scene-mobile-steps.tsx", mobStepsSrc],
 ]) {
   const n = src.endsWith("\n") ? src.split("\n").length - 1 : src.split("\n").length;
   ok(`py-exceptions file ${f} ≤ 400 lines (${n})`, n <= 400);

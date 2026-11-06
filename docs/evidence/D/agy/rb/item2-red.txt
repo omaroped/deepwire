@@ -1,0 +1,26 @@
+✗ rbplan-ar-390-s2-cells-legend — missing elements or indistinct fill/legend: closed=0(undefined) open=0(undefined) legend=false/false
+✗ rbplan-ar-390-s3-found-path — missing found-path element
+✗ rbplan-ar-390-s5-greedy-wall-stop — greedy line intersects wall rect (finalX=351.88 > 326.25)
+✗ rbplan-en-390-s2-cells-legend — missing elements or indistinct fill/legend: closed=0(undefined) open=0(undefined) legend=false/false
+✗ rbplan-en-390-s3-found-path — missing found-path element
+✗ rbplan-en-390-s5-greedy-wall-stop — greedy line intersects wall rect (finalX=351.88 > 326.25)
+✗ rbplan-ar-1440-s2-cells-legend — missing elements or indistinct fill/legend: closed=0(undefined) open=0(undefined) legend=false/false
+✗ rbplan-ar-1440-s3-found-path — missing found-path element
+✗ rbplan-ar-1440-s5-greedy-wall-stop — greedy line intersects wall rect (finalX=351.88 > 326.25)
+✗ rbplan-en-1440-s2-cells-legend — missing elements or indistinct fill/legend: closed=0(undefined) open=0(undefined) legend=false/false
+✗ rbplan-en-1440-s3-found-path — missing found-path element
+✗ rbplan-en-1440-s5-greedy-wall-stop — greedy line intersects wall rect (finalX=351.88 > 326.25)
+
+rb-planning-frames: FAIL (0/12 passed, 12 red)
+  RED: rbplan-ar-390-s2-cells-legend: closedCount=0, openCount=0, closedFill=undefined, openFill=undefined, legend=[false,false]
+  RED: rbplan-ar-390-s3-found-path: foundPath=false, pointsLen=0, cells=0
+  RED: rbplan-ar-390-s5-greedy-wall-stop: greedy line penetrates past wall entrance 326.25 (finalX=351.88)
+  RED: rbplan-en-390-s2-cells-legend: closedCount=0, openCount=0, closedFill=undefined, openFill=undefined, legend=[false,false]
+  RED: rbplan-en-390-s3-found-path: foundPath=false, pointsLen=0, cells=0
+  RED: rbplan-en-390-s5-greedy-wall-stop: greedy line penetrates past wall entrance 326.25 (finalX=351.88)
+  RED: rbplan-ar-1440-s2-cells-legend: closedCount=0, openCount=0, closedFill=undefined, openFill=undefined, legend=[false,false]
+  RED: rbplan-ar-1440-s3-found-path: foundPath=false, pointsLen=0, cells=0
+  RED: rbplan-ar-1440-s5-greedy-wall-stop: greedy line penetrates past wall entrance 326.25 (finalX=351.88)
+  RED: rbplan-en-1440-s2-cells-legend: closedCount=0, openCount=0, closedFill=undefined, openFill=undefined, legend=[false,false]
+  RED: rbplan-en-1440-s3-found-path: foundPath=false, pointsLen=0, cells=0
+  RED: rbplan-en-1440-s5-greedy-wall-stop: greedy line penetrates past wall entrance 326.25 (finalX=351.88)

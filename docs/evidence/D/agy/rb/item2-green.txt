@@ -1,0 +1,14 @@
+✓ rbplan-ar-390-s2-cells-legend
+✓ rbplan-ar-390-s3-found-path
+✓ rbplan-ar-390-s5-greedy-wall-stop
+✓ rbplan-en-390-s2-cells-legend
+✓ rbplan-en-390-s3-found-path
+✓ rbplan-en-390-s5-greedy-wall-stop
+✓ rbplan-ar-1440-s2-cells-legend
+✓ rbplan-ar-1440-s3-found-path
+✓ rbplan-ar-1440-s5-greedy-wall-stop
+✓ rbplan-en-1440-s2-cells-legend
+✓ rbplan-en-1440-s3-found-path
+✓ rbplan-en-1440-s5-greedy-wall-stop
+
+rb-planning-frames: PASS (12/12 passed, 0 red)

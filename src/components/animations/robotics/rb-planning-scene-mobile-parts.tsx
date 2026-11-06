@@ -213,8 +213,8 @@ export function MStepMap({ labels: L }: { labels: RbPlanningLabels }) {
 /* ---------- step 2 — A* expands: the frontier floods the walls ---------- */
 
 export function MStepExpand({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: number }) {
-  /* the replay clock: k closes revealed by the player clock (scenario law) */
-  const k = Math.max(0, Math.min(COST, Math.floor(smooth(stepT) * COST)));
+  /* the replay clock: k closes revealed by the player clock (k >= 1 so closed and open both show at rest) */
+  const k = Math.max(1, Math.min(COST, Math.floor(smooth(stepT) * COST)));
   const st = expansionAt(k);
   /* the ONE selected cell: the desktop labels ≤ 6 frontier cells with
      g/h text — the first labelledCells(k) cell reads out in the panel
@@ -227,10 +227,10 @@ export function MStepExpand({ labels: L, stepT }: { labels: RbPlanningLabels; st
         <MStageGrid labels={L} />
         {/* closed green / open amber — plain rects, recomputed per render */}
         {st.closedCells.map((c, i) => (
-          <CellRect key={`cl${i}`} c={c.c} r={c.r} fill={GREEN} opacity={0.18} />
+          <CellRect key={`cl${i}`} c={c.c} r={c.r} fill={GREEN} opacity={0.35} kind="closed-cell" />
         ))}
         {st.openCells.map((o, i) => (
-          <CellRect key={`op${i}`} c={o.cell.c} r={o.cell.r} fill={AMBER} opacity={0.24} />
+          <CellRect key={`op${i}`} c={o.cell.c} r={o.cell.r} fill={AMBER} opacity={0.45} stroke={AMBER} strokeWidth={1.5} kind="open-cell" />
         ))}
         {sel ? <CellRect c={sel.cell.c} r={sel.cell.r} fill="none" stroke={AMBER} strokeWidth={5} inset={1.5} /> : null}
         <MStageBadges labels={L} />
@@ -240,8 +240,8 @@ export function MStepExpand({ labels: L, stepT }: { labels: RbPlanningLabels; st
         <MHint text={L.s2Hint} />
         {/* the legend — the replay's LIVE open/closed counts */}
         <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-          <MSwatch color={GREEN} label={fillTpl(L.closedLegend, { n: fmtCount(st.closedCells.length, L.lang) })} />
-          <MSwatch color={AMBER} label={fillTpl(L.openLegend, { n: fmtCount(st.openCells.length, L.lang) })} />
+          <span data-kind="closed-legend"><MSwatch color={GREEN} label={fillTpl(L.closedLegend, { n: fmtCount(st.closedCells.length, L.lang) })} /></span>
+          <span data-kind="open-legend"><MSwatch color={AMBER} label={fillTpl(L.openLegend, { n: fmtCount(st.openCells.length, L.lang) })} /></span>
         </div>
         {/* the ONE selected cell's readout (the desktop's on-cell g/h pair) */}
         <p dir="auto" className="text-[13px] font-bold leading-snug text-[var(--ink)]">{L.mCellTitle}</p>

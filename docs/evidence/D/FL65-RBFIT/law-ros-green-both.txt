@@ -1,0 +1,5 @@
+# rb-ros-phone-fit green — 2026-11-06T02:47:27.229Z
+contract: the rb-ros stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × steps 1..5
+slices: RB_ROS_VW=* RB_ROS_LOC=* RB_ROS_STEPS=*
+ROW COUNT: 20 rows, 0 red
+failures: 0

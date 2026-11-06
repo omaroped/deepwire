@@ -1,25 +1,65 @@
-# rb-ros-phone-fit red — 2026-11-06T01:30:39.605Z
+# rb-ros-phone-fit red — 2026-11-06T02:37:30.747Z
 contract: the rb-ros stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × steps 1..5
 slices: RB_ROS_VW=* RB_ROS_LOC=* RB_ROS_STEPS=*
 ROW COUNT: 20 rows, 20 red
 failures: 20
-rbros-ar-390-s1: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbros-ar-390-s2: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbros-ar-390-s3: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbros-ar-390-s4: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbros-ar-390-s5: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbros-en-390-s1: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbros-en-390-s2: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbros-en-390-s3: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbros-en-390-s4: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbros-en-390-s5: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbros-ar-360-s1: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbros-ar-360-s2: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbros-ar-360-s3: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbros-ar-360-s4: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbros-ar-360-s5: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbros-en-360-s1: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbros-en-360-s2: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbros-en-360-s3: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbros-en-360-s4: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbros-en-360-s5: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+rbros-ar-390-s1: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-ar-390-s2: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-ar-390-s3: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-ar-390-s4: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-ar-390-s5: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-en-390-s1: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-en-390-s2: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-en-390-s3: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-en-390-s4: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-en-390-s5: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-ar-360-s1: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-ar-360-s2: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-ar-360-s3: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-ar-360-s4: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-ar-360-s5: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-en-360-s1: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-en-360-s2: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-en-360-s3: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-en-360-s4: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+rbros-en-360-s5: ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d

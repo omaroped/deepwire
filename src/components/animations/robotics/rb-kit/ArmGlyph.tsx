@@ -83,7 +83,12 @@ function ptRectDist(px: number, py: number, x0: number, y0: number, x1: number, 
   const dy = Math.max(y0 - py, 0, py - y1);
   return Math.hypot(dx, dy);
 }
-function badgeClearance(bp: { x: number; y: number }, segs: BadgeSeg[], circles: BadgeCirc[]): number {
+function badgeClearance(
+  bp: { x: number; y: number },
+  segs: BadgeSeg[],
+  circles: BadgeCirc[],
+  placedBadges: Array<{ x: number; y: number }> = [],
+): number {
   /* generous rect: the rendered em box measures wider than the nominal
      glyph (the fallback-font metrics) — half-w 10, half-h 11 */
   const x0 = bp.x - 10, x1 = bp.x + 10, y0 = bp.y - 11, y1 = bp.y + 11;
@@ -108,7 +113,12 @@ function badgeClearance(bp: { x: number; y: number }, segs: BadgeSeg[], circles:
     min = Math.min(min, dist - s.hw);
   }
   for (const c of circles) {
-    min = Math.min(min, Math.abs(ptRectDist(c.c.x, c.c.y, x0, y0, x1, y1) - c.r) - 1);
+    const d = Math.hypot(bp.x - c.c.x, bp.y - c.c.y) - (14 + c.r + 1);
+    min = Math.min(min, d);
+  }
+  for (const pb of placedBadges) {
+    const d = Math.hypot(bp.x - pb.x, bp.y - pb.y) - 29;
+    min = Math.min(min, d);
   }
   return min;
 }
@@ -189,7 +199,9 @@ export function ArmGlyph({
       })}
 
       {/* ---- revolute joints: circle + hub + rotation tick + number badge ---- */}
-      {joints.slice(0, -1).map((_, i) => {
+      {(() => {
+        const placedBadges: Array<{ x: number; y: number }> = [];
+        return joints.slice(0, -1).map((_, i) => {
         const j = view.toScreen(joints[i]);
         const r = Math.max(6.5, widths[Math.min(i, widths.length - 1)] * 0.62);
         const tickA0 = (i === 0 ? 0 : abs[i - 1]) + 0.5;
@@ -220,7 +232,7 @@ export function ArmGlyph({
           { a: { x: base.x + 30, y: base.y }, b: { x: base.x + 20, y: base.y + 24 }, hw: 0.7 },
           { a: { x: base.x - 62, y: base.y + 24 }, b: { x: base.x + 62, y: base.y + 24 }, hw: 1 },
         ];
-        const circles: BadgeCirc[] = joints.slice(0, -1).map((_, k) => ({
+        const circles: BadgeCirc[] = joints.map((_, k) => ({
           c: view.toScreen(joints[k]),
           r: Math.max(6.5, widths[Math.min(k, widths.length - 1)] * 0.62) + 4.5,
         }));
@@ -241,22 +253,27 @@ export function ArmGlyph({
             const bis = Math.atan2(by, bx);
             cands.push([bis, r + 18], [bis + Math.PI, r + 18]);
           }
+          for (let step = 0; step < 8; step++) {
+            const ang = (step * Math.PI) / 4;
+            cands.push([ang, r + 18], [ang, r + 26], [ang, r + 34]);
+          }
         }
-        const phi0Cl = badgeClearance(pol(j.x, j.y, r + 18, phi0), segs, circles);
+        const phi0Cl = badgeClearance(pol(j.x, j.y, r + 18, phi0), segs, circles, placedBadges);
         let best = { dir: phi0, dist: r + 18, cl: phi0Cl };
         for (const [dir, dist] of cands.slice(1)) {
-          const cl = badgeClearance(pol(j.x, j.y, dist, dir), segs, circles);
+          const cl = badgeClearance(pol(j.x, j.y, dist, dir), segs, circles, placedBadges);
           if (cl > best.cl) best = { dir, dist, cl };
         }
         /* keep the tuned spot unless a candidate beats it by > 1 u */
-        if (best.dir !== phi0 && best.cl < phi0Cl + 1) best = { dir: phi0, dist: r + 18, cl: phi0Cl };
+        if (best.dir !== phi0 && best.cl < phi0Cl + 1 && phi0Cl >= 2) best = { dir: phi0, dist: r + 18, cl: phi0Cl };
         if (best.cl < 2) {
           for (const dist of [r + 26, r + 34]) {
-            const cl = badgeClearance(pol(j.x, j.y, dist, best.dir), segs, circles);
+            const cl = badgeClearance(pol(j.x, j.y, dist, best.dir), segs, circles, placedBadges);
             if (cl > best.cl) best = { ...best, dist, cl };
           }
         }
         const bp = pol(j.x, j.y, best.dist, best.dir);
+        placedBadges.push(bp);
         return (
           <g key={`j${i}`}>
             <circle cx={j.x} cy={j.y} r={r} fill={CARD} stroke={INK} strokeWidth={1.6} />
@@ -293,7 +310,8 @@ export function ArmGlyph({
             ) : null}
           </g>
         );
-      })}
+      });
+      })()}
 
       {/* ---- two-finger parallel gripper at the tool ---- */}
       <g transform={`translate(${tip.x} ${tip.y}) rotate(${q2(-toolTh * (180 / Math.PI))})`}>

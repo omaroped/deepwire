@@ -218,11 +218,23 @@ export function RbKinematicsMobileScene({
               const base = K_VIEW.toScreen({ x: 0, y: 0 });
               const tgt = K_VIEW.toScreen(fk(ANCHORS[2], LINKS).joints[3]);
               const live = K_VIEW.toScreen(fk(poseAt(stepT), LINKS).joints[3]);
+              const curPose = poseAt(stepT);
               return (
                 <g>
                   <Triad {...base} labels={false} />
                   <circle cx={tgt.x} cy={tgt.y} r={5} fill="none" stroke={ACC} strokeWidth={1.8} strokeDasharray="3 3" />
                   <circle cx={live.x} cy={live.y} r={4.5} fill={AMBER} />
+                  {/* compact angles card on phone stage — caption truth: "the angles card updates its numbers" */}
+                  <g data-kind="angles-card">
+                    <rect x={18} y={98} width={92} height={88} rx={8} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.5} />
+                    <text x={26} y={116} fontSize={13} fontWeight={700} fill={CYAN}>θ</text>
+                    {[0, 1, 2].map((i) => (
+                      <g key={i}>
+                        <text x={26} y={135 + i * 20} fontSize={12} fontWeight={700} fill={CYAN}>{`θ${i + 1}`}</text>
+                        <text x={102} y={135 + i * 20} fontSize={12} fontWeight={700} textAnchor="end" fill="var(--ink)">{deg(curPose[i], L.lang)}</text>
+                      </g>
+                    ))}
+                  </g>
                 </g>
               );
             })()

@@ -29,7 +29,7 @@ const vws = VIEWPORTS.filter((v) => !process.env.RB_KIN_VW || process.env.RB_KIN
 const locs = LOCALES.filter((l) => !process.env.RB_KIN_LOC || process.env.RB_KIN_LOC.split(",").includes(l));
 const steps = STEPS.filter((s) => !process.env.RB_KIN_STEPS || process.env.RB_KIN_STEPS.split(",").map(Number).includes(s));
 
-const MEASURE = () => {
+const MEASURE = (step) => {
   const out = {};
   const frame = document.querySelector(".dw-stage-frame");
   if (!frame) return { noFrame: true };
@@ -41,6 +41,44 @@ const MEASURE = () => {
   out.svg = { t: +sr.top.toFixed(1), b: +sr.bottom.toFixed(1), l: +sr.left.toFixed(1), r: +sr.right.toFixed(1), h: +sr.height.toFixed(1) };
   out.clipPx = +(frame.scrollHeight - frame.clientHeight).toFixed(1);
   out.svgOver = +(sr.bottom - fr.bottom).toFixed(1);
+
+  // Measure badge clearance and required elements
+  const badgeTexts = Array.from(svg.querySelectorAll("text")).filter(t => /^[1-3١-٣]$/.test(t.textContent.trim()));
+  const badgePositions = badgeTexts.map(t => ({
+    text: t.textContent.trim(),
+    x: parseFloat(t.getAttribute("x") || "0"),
+    y: parseFloat(t.getAttribute("y") || "0"),
+  }));
+  out.badgePositions = badgePositions;
+
+  let minBadgeDist = Infinity;
+  for (let i = 0; i < badgePositions.length; i++) {
+    for (let j = i + 1; j < badgePositions.length; j++) {
+      const d = Math.hypot(badgePositions[i].x - badgePositions[j].x, badgePositions[i].y - badgePositions[j].y);
+      if (d < minBadgeDist) minBadgeDist = d;
+    }
+  }
+  out.minBadgeDist = minBadgeDist;
+
+  if (step === 3) {
+    out.hasAnglesCard = !!svg.querySelector('[data-kind="angles-card"]');
+  }
+
+  if (step === 5) {
+    const greenMarker = Array.from(svg.querySelectorAll("circle")).find(c => {
+      const fill = c.getAttribute("fill") || "";
+      return fill.includes("green");
+    });
+    if (greenMarker) {
+      const gx = parseFloat(greenMarker.getAttribute("cx") || "0");
+      const gy = parseFloat(greenMarker.getAttribute("cy") || "0");
+      const b3 = badgePositions.find(b => b.text === "3" || b.text === "٣");
+      if (b3) {
+        out.b3MarkerDist = Math.hypot(b3.x - gx, b3.y - gy);
+      }
+    }
+  }
+
   return out;
 };
 
@@ -76,7 +114,7 @@ for (const vp of vws) {
         await page.waitForSelector('[role="dialog"]', { timeout: 20000 });
         await page.evaluate(() => document.fonts.ready);
         await page.waitForTimeout(2200);
-        const m = await page.evaluate(MEASURE);
+        const m = await page.evaluate(MEASURE, step);
         const row = { key, m };
         let ok = true;
         const why = [];
@@ -89,6 +127,18 @@ for (const vp of vws) {
           if (m.clipPx > 1) {
             ok = false;
             why.push(`frame hides ${m.clipPx} px at rest (scrollHeight ${m.frame.sh} > clientHeight ${m.frame.ch})`);
+          }
+          if (step === 3 && !m.hasAnglesCard) {
+            ok = false;
+            why.push("angles card missing on stage in s3");
+          }
+          if (m.badgePositions && m.badgePositions.length >= 2 && m.minBadgeDist < 29) {
+            ok = false;
+            why.push(`badges overlap: min dist ${m.minBadgeDist.toFixed(1)} < 29 px (air < 1 px)`);
+          }
+          if (step === 5 && m.b3MarkerDist !== undefined && m.b3MarkerDist < 19.5) {
+            ok = false;
+            why.push(`badge 3 sits on target marker: dist ${m.b3MarkerDist.toFixed(1)} < 19.5 px`);
           }
         }
         if (!ok) {

@@ -134,7 +134,7 @@ function MCobot({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number })
       <SafeStage ariaLabel={L.title}>
         <path d={`M ${q2(178 - M_COBOT_RING_PX)} 185 A ${M_COBOT_RING_PX} ${M_COBOT_RING_PX} 0 0 1 ${q2(178 + M_COBOT_RING_PX)} 185`}
           fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="7 6" opacity={0.75} />
-        <Chip x={178} y={30} label={L.cobotChip} color={GREEN} fontSize={16} h={26} />
+        <Chip x={178} y={30} label={stopped ? L.cobotStop : L.cobotChip} color={GREEN} fontSize={16} h={26} />
 
         <ArmGlyph q={[armQ1, armQ2]} links={ARM_LINKS as unknown as number[]} view={M_ARM_VIEW_COBOT} lang={L.lang} />
 
@@ -142,7 +142,6 @@ function MCobot({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number })
           <WorkerGlyph x={0} y={0} color={ACC} />
         </g>
         <line x1={10} y1={185} x2={380} y2={185} stroke="var(--hairline)" strokeWidth={1.5} />
-        <Lbl x={178} y={206} size={16} fill={GREEN}>{stopped ? L.cobotStop : L.cobotChip}</Lbl>
       </SafeStage>
       <MPanel>
         <SCapHead labels={L} />
@@ -199,7 +198,7 @@ function MSss({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number }) {
   const personS = toS({ x: walkX(t), y: ROVER_HOME.y });
   const ringPx = (m: number) => q2(m * M_YARD.pxPerM);
 
-  const M_ARM_AT: View = makeView({ x: armBase.x, y: armBase.y }, M_YARD.pxPerM);
+  const M_ARM_AT: View = makeView({ x: armBase.x, y: armBase.y }, 95);
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <SafeStage ariaLabel={L.title}>

@@ -29,7 +29,7 @@ const vws = VIEWPORTS.filter((v) => !process.env.RB_SAFETY_VW || process.env.RB_
 const locs = LOCALES.filter((l) => !process.env.RB_SAFETY_LOC || process.env.RB_SAFETY_LOC.split(",").includes(l));
 const steps = STEPS.filter((s) => !process.env.RB_SAFETY_STEPS || process.env.RB_SAFETY_STEPS.split(",").map(Number).includes(s));
 
-const MEASURE = () => {
+const MEASURE = (step) => {
   const out = {};
   const frame = document.querySelector(".dw-stage-frame");
   if (!frame) return { noFrame: true };
@@ -41,6 +41,37 @@ const MEASURE = () => {
   out.svg = { t: +sr.top.toFixed(1), b: +sr.bottom.toFixed(1), l: +sr.left.toFixed(1), r: +sr.right.toFixed(1), h: +sr.height.toFixed(1) };
   out.clipPx = +(frame.scrollHeight - frame.clientHeight).toFixed(1);
   out.svgOver = +(sr.bottom - fr.bottom).toFixed(1);
+
+  if (step === 2) {
+    const allTexts = Array.from(svg.querySelectorAll("text"))
+      .map(e => ({
+        text: e.textContent.trim(),
+        y: parseFloat(e.getAttribute("y") || "0")
+      }))
+      .filter(l => l.y >= 0);
+    const cobotMatches = allTexts.filter(l => l.text.includes("collaborative") || l.text.includes("تعاونية"));
+    out.cobotMatchesCount = cobotMatches.length;
+    out.crossesGround = cobotMatches.some(l => l.y >= 185 && l.y <= 215);
+  }
+
+  if (step === 4) {
+    const badgeTexts = Array.from(svg.querySelectorAll("text")).filter(t => /^[1-2١-٢]$/.test(t.textContent.trim()));
+    const badgePositions = badgeTexts.map(t => ({
+      text: t.textContent.trim(),
+      x: parseFloat(t.getAttribute("x") || "0"),
+      y: parseFloat(t.getAttribute("y") || "0"),
+    }));
+    let minBadgeDist = Infinity;
+    for (let i = 0; i < badgePositions.length; i++) {
+      for (let j = i + 1; j < badgePositions.length; j++) {
+        const d = Math.hypot(badgePositions[i].x - badgePositions[j].x, badgePositions[i].y - badgePositions[j].y);
+        if (d < minBadgeDist) minBadgeDist = d;
+      }
+    }
+    out.minBadgeDist = minBadgeDist;
+    out.badgeCount = badgePositions.length;
+  }
+
   return out;
 };
 
@@ -76,7 +107,7 @@ for (const vp of vws) {
         await page.waitForSelector('[role="dialog"]', { timeout: 20000 });
         await page.evaluate(() => document.fonts.ready);
         await page.waitForTimeout(2200);
-        const m = await page.evaluate(MEASURE);
+        const m = await page.evaluate(MEASURE, step);
         const row = { key, m };
         let ok = true;
         const why = [];
@@ -89,6 +120,18 @@ for (const vp of vws) {
           if (m.clipPx > 1) {
             ok = false;
             why.push(`frame hides ${m.clipPx} px at rest (scrollHeight ${m.frame.sh} > clientHeight ${m.frame.ch})`);
+          }
+          if (step === 2 && m.cobotMatchesCount > 1) {
+            ok = false;
+            why.push(`collaborative zone appears multiple times (${m.cobotMatchesCount})`);
+          }
+          if (step === 2 && m.crossesGround) {
+            ok = false;
+            why.push("collaborative zone label crosses ground line (y=185)");
+          }
+          if (step === 4 && m.badgeCount >= 2 && m.minBadgeDist < 29) {
+            ok = false;
+            why.push(`arm badges touch/overlap: min dist ${m.minBadgeDist.toFixed(1)} < 29 px (air < 1 px)`);
           }
         }
         if (!ok) {

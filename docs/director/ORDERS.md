@@ -3,6 +3,9 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 19:40 Berlin — review: agy/labelx 376de815 py-tuples — **PARTIAL**
+- Caption size 16 restored (good). s4: green 79 and red list chip missing from the frames; vars rowH cut to 16 under size-16 text; s4 EN caption touches the code box. Census law still not wired. Reopened R4.
+
 ## 19:20 Berlin — review: agy lanes
 - agy/py 70355af3 revert of rb-ik-plots: **ACCEPTED** (byte-identical to before 7e017f35). 5548091d final report: py lane DONE; its final test:ci is red only on rb-ik-plots (foreign, disclosed).
 - agy/rb 0d56a8a0 rb-ik-scene-mobile LRI fix (source only, law untouched): accepted pending a green test:ci run.

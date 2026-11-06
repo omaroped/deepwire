@@ -7,7 +7,8 @@ import { getContentRecord } from "../src/content/index.ts";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE = (process.env.AUDIT_BASE_URL || "http://localhost:3103").replace(/\/+$/, "");
-const OUT_FILE = process.env.LABELX_OUT || path.join(REPO, "docs/evidence/D/agy/labelx/census-before.json");
+const ONLY = (process.env.CONCEPTS || "").split(",").map((s) => s.trim()).filter(Boolean);
+const OUT_FILE = process.env.LABELX_OUT || (ONLY.length ? "/tmp/labelx-check.json" : path.join(REPO, "docs/evidence/D/agy/labelx/census-before.json"));
 const CONCURRENCY = parseInt(process.env.CONCURRENCY || "4", 10);
 const SETTLE_MS = 2400;
 
@@ -21,9 +22,8 @@ const LANGS_RUN = (process.env.LABELX_LANG || "").split(",").map((s) => s.trim()
 const LANGS = LANGS_RUN.length ? LANGS_RUN : ["ar", "en"];
 const WIDTHS_RUN = (process.env.LABELX_WIDTHS || "").split(",").map((s) => parseInt(s.trim(), 10)).filter((n) => WIDTHS_ALL.some((W) => W.tag === n));
 const WIDTHS = WIDTHS_RUN.length ? WIDTHS_ALL.filter((W) => WIDTHS_RUN.includes(W.tag)) : WIDTHS_ALL;
-const ONLY = (process.env.CONCEPTS || "").split(",").map((s) => s.trim()).filter(Boolean);
 
-const conceptsRun = GENERATED_CONCEPTS.filter((c) => ONLY.length === 0 || ONLY.includes(c.id));
+const conceptsRun = GENERATED_CONCEPTS.filter((c) => ONLY.length === 0 || ONLY.includes(c.id) || ONLY.includes(`${c.course}/${c.id}`));
 
 function probe(optsArg) {
   const SAMPLE_PX = 3;

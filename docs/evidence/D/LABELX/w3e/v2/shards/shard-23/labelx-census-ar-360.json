@@ -1,0 +1,253 @@
+{
+ "scope": {
+  "langs": [
+   "ar"
+  ],
+  "vws": [
+   360
+  ],
+  "concepts": 7
+ },
+ "rows": [
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 360,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 360,
+   "lang": "ar",
+   "step": 2,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 360,
+   "lang": "ar",
+   "step": 5,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 360,
+   "lang": "ar",
+   "step": 2,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 360,
+   "lang": "ar",
+   "step": 5,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 360,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«s1» (111,414) crossed by a circle sw=2.2 near (112,424)",
+   "sig": "s1@111,414|circle@93,413,102x102"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«s2» (246,414) crossed by a circle sw=2.2 near (247,417)",
+   "sig": "s2@246,414|circle@177,413,102x102"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«s1» (111,414) crossed by a circle sw=2.2 near (112,424)",
+   "sig": "s1@111,414|circle@93,413,102x102"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«s2» (246,414) crossed by a circle sw=2.2 near (247,417)",
+   "sig": "s2@246,414|circle@177,413,102x102"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 360,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«⁦super()⁩ ينادي الأب: بادئة…» (95,220) ∩ «بادئة الأب أولًا» (147,236) by 66×4 px",
+   "sig": "⁦super()⁩ ينادي الأب: بادئة…@95,220|بادئة الأب أولًا@147,236"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 360,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 360,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«floor()» (114,418) crossed by a path sw=2.0 near (115,418)",
+   "sig": "floor()@114,418|path@57,416,79x79"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 360,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«sin()» (119,439) crossed by a path sw=2.0 near (136,439)",
+   "sig": "sin()@119,439|path@57,416,79x79"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 360,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«رفّ مساحة الاسم» (90,483) crossed by a path sw=2.0 near (136,484)",
+   "sig": "رفّ مساحة الاسم@90,483|path@57,416,79x79"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 360,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«math» (235,355) ∩ «module» (262,355) by 5×16 px",
+   "sig": "math@235,355|module@262,355"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«__name__» (58,436) ∩ «\"__main__\"» (91,436) by 29×16 px",
+   "sig": "__name__@58,436|\"__main__\"@91,436"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 360,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«shop» (235,355) ∩ «package» (258,355) by 6×16 px",
+   "sig": "shop@235,355|package@258,355"
+  }
+ ]
+}

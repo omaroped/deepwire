@@ -1,0 +1,39 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 7 concepts · langs=en · viewports=1440x900
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T07:20:10.441Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=4 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-08/shots)
+rows: 16 total · 16 geometry finding row(s) across 2 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED robotics/rb-sensors@1440:en:s1:label-crosses-line:the rover@514,580|line@472,541,70x119
+    «the rover» (514,580) crossed by a line sw=1.0 near (517,581)
+RED robotics/rb-sensors@1440:en:s1:label-crosses-line:the rover@514,580|line@509,541,32x119
+    «the rover» (514,580) crossed by a line sw=1.0 near (530,582)
+RED robotics/rb-sensors@1440:en:s1:label-crosses-line:the rover@514,580|line@541,541,0x119
+    «the rover» (514,580) crossed by a line sw=1.0 near (541,580)
+RED robotics/rb-sensors@1440:en:s1:label-crosses-line:the rover@514,580|line@541,541,32x119
+    «the rover» (514,580) crossed by a line sw=1.0 near (552,582)
+RED robotics/rb-sensors@1440:en:s1:label-crosses-line:the rover@514,580|line@541,541,70x119
+    «the rover» (514,580) crossed by a line sw=1.0 near (565,581)
+RED robotics/rb-sensors@1440:en:s4:label-crosses-label:DWG RBT-06 · SENSOR SUITE@206,748|the camera is wide, the ult…@458,744
+    «DWG RBT-06 · SENSOR SUITE» (206,748) ∩ «the camera is wide, the ult…» (458,744) by 23×13 px
+RED robotics/rb-safety@1440:en:s2:label-crosses-line:your hand nears — it slows,…@522,719|line@781,723,31x53
+    «your hand nears — it slows,…» (522,719) crossed by a line sw=11.3 near (802,740)
+RED robotics/rb-safety@1440:en:s2:label-crosses-line:your hand nears — it slows,…@522,719|line@782,724,31x53
+    «your hand nears — it slows,…» (522,719) crossed by a line sw=2.3 near (807,735)
+RED robotics/rb-safety@1440:en:s2:label-crosses-label:2@747,729|your hand nears — it slows,…@522,719
+    «2» (747,729) ∩ «your hand nears — it slows,…» (522,719) by 11×8 px
+RED robotics/rb-safety@1440:en:s4:label-crosses-line:fast in open space, slowing…@466,288|circle@314,257,199x199
+    «fast in open space, slowing…» (466,288) crossed by a circle sw=2.0 near (486,289)
+RED robotics/rb-safety@1440:en:s4:label-crosses-line:1@408,299|circle@358,301,111x111
+    «1» (408,299) crossed by a circle sw=2.0 near (409,301)
+RED robotics/rb-safety@1440:en:s4:label-crosses-line:2@454,299|circle@358,301,111x111
+    «2» (454,299) crossed by a circle sw=2.0 near (454,319)
+RED robotics/rb-safety@1440:en:s4:label-crosses-line:fast in open space, slowing…@466,288|circle@568,290,133x133
+    «fast in open space, slowing…» (466,288) crossed by a circle sw=2.0 near (588,308)
+RED robotics/rb-safety@1440:en:s4:label-crosses-line:fast in open space, slowing…@466,288|circle@702,282,19x19
+    «fast in open space, slowing…» (466,288) crossed by a circle sw=2.4 near (721,291)
+RED robotics/rb-safety@1440:en:s4:label-crosses-line:fast in open space, slowing…@466,288|line@712,301,0x28
+    «fast in open space, slowing…» (466,288) crossed by a line sw=2.4 near (712,301)
+RED robotics/rb-safety@1440:en:s4:label-crosses-label:DWG RBT-14 · SAFETY@206,748|stop 50 cm · 30 cm@405,737
+    «DWG RBT-14 · SAFETY» (206,748) ∩ «stop 50 cm · 30 cm» (405,737) by 9×7 px

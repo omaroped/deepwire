@@ -1,0 +1,75 @@
+shard 16 python-a en@390 start 2026-11-06T07:54:39.677Z
+knobs: CONCEPTS=py-conditions,py-dicts,py-exceptions,py-files,py-functions,py-libraries,py-lists,py-loops LABELX_LANG=en LABELX_WIDTHS=390
+runner: docs/evidence/D/LABELX/w5c/labelx-census.mjs (byte-verbatim, env-driven)
+build: kGJIASukItDKSRYHt0zmB
+
+✓ labelx: the whole fleet enumerated (fail-closed floor 45 concepts)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (8 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED python/py-conditions s1 en@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-conditions s2 en@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-conditions s3 en@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-conditions s4 en@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-conditions s5 en@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  · en@390 python/py-conditions: done
+  RED python/py-loops s1 en@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  [skip] goto py-loops s2 hung >30s — en@390 page skipped, browser relaunched
+  [skip] goto py-loops s2 en@390 failed: TimeoutError: goto: Timeout 30000ms exceeded.
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed
+… reusing the current standalone build
+  RED python/py-loops s3 en@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-loops s4 en@390 [label-crosses-line] «a» (69,448) crossed by a line sw=3.0 near (70,458)
+  RED python/py-loops s4 en@390 [label-crosses-line] «b» (121,448) crossed by a line sw=3.0 near (122,458)
+  RED python/py-loops s4 en@390 [label-crosses-line] «c» (174,448) crossed by a line sw=3.0 near (174,458)
+  RED python/py-loops s4 en@390 [label-crosses-line] «d» (225,448) crossed by a line sw=3.0 near (226,458)
+  RED python/py-loops s4 en@390 [label-crosses-line] «e» (278,448) crossed by a line sw=3.0 near (278,458)
+  RED python/py-loops s4 en@390 [label-crosses-line] «d» (225,448) crossed by a circle sw=1.4 near (232,458)
+  RED python/py-loops s5 en@390 [label-crosses-line] «قهوة» (134,442) crossed by a path sw=2.4 near (158,442)
+  · en@390 python/py-loops: done
+  · en@390 python/py-functions: done
+  RED python/py-lists s1 en@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-lists s3 en@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  · en@390 python/py-lists: done
+  RED python/py-dicts s1 en@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-dicts s2 en@390 [label-crosses-line] «"phone"» (130,410) crossed by a path sw=2.0 near (140,410)
+  RED python/py-dicts s2 en@390 [label-crosses-line] «"الرياض"» (189,520) crossed by a path sw=2.0 near (189,521)
+  RED python/py-dicts s3 en@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  · en@390 python/py-dicts: done
+  RED python/py-files s1 en@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-files s2 en@390 [label-crosses-line] «data.txt» (263,548) crossed by a circle sw=1.2 near (304,549)
+  RED python/py-files s2 en@390 [label-crosses-line] «data.txt» (263,548) crossed by a line sw=2.4 near (269,549)
+  RED python/py-files s3 en@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-files s5 en@390 [label-crosses-line] «B1» (306,505) crossed by a path sw=2.4 near (328,510)
+  RED python/py-files s5 en@390 [label-crosses-line] «mangled text» (254,494) crossed by a path sw=2.4 near (328,510)
+  RED python/py-files s5 en@390 [label-crosses-line] «D8» (329,506) crossed by a path sw=2.4 near (330,511)
+  RED python/py-files s5 en@390 [label-crosses-label] «D9» (241,505) ∩ «mangled text» (254,494) by 9×7 px
+  RED python/py-files s5 en@390 [label-crosses-label] «85» (264,506) ∩ «mangled text» (254,494) by 19×7 px
+  RED python/py-files s5 en@390 [label-crosses-label] «D8» (284,505) ∩ «mangled text» (254,494) by 23×8 px
+  RED python/py-files s5 en@390 [label-crosses-label] «B1» (306,505) ∩ «mangled text» (254,494) by 22×8 px
+  RED python/py-files s5 en@390 [label-crosses-label] «D8» (329,506) ∩ «mangled text» (254,494) by 8×7 px
+  · en@390 python/py-files: done
+  RED python/py-exceptions s1 en@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-exceptions s3 en@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-exceptions s4 en@390 [label-crosses-label] «n = int(input())» (149,392) ∩ «the risky code» (151,405) by 88×4 px
+  · en@390 python/py-exceptions: done
+  RED python/py-libraries s1 en@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-libraries s2 en@390 [label-crosses-line] «ships with the language, wo…» (53,498) crossed by a path sw=2.0 near (98,498)
+  RED python/py-libraries s5 en@390 [label-crosses-line] «the Python community» (123,481) crossed by a line sw=1.3 near (127,481)
+  RED python/py-libraries s5 en@390 [label-crosses-line] «the Python community» (123,481) crossed by a line sw=1.3 near (164,482)
+  RED python/py-libraries s5 en@390 [label-crosses-line] «the Python community» (123,481) crossed by a line sw=1.3 near (195,482)
+  RED python/py-libraries s5 en@390 [label-crosses-line] «the Python community» (123,481) crossed by a line sw=1.3 near (228,482)
+  RED python/py-libraries s5 en@390 [label-crosses-line] «the Python community» (123,481) crossed by a line sw=1.3 near (267,484)
+  RED python/py-libraries s5 en@390 [label-crosses-line] «the Python community» (123,481) crossed by a line sw=1.3 near (243,482)
+  · en@390 python/py-libraries: done
+  census rows → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-16/labelx-census-en-390.json
+  catalog → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-16/labelx-census-en-390.txt
+  label-crosses-line: 21
+  stage-missing: 16
+  label-crosses-label: 6
+labelx-census: 8 concepts × 390 px × en — 27 finding row(s) — 1 hung op(s) skipped-with-reason at the 30s bound — 24 finding frame(s) in /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-16/shots
+labelx-census: reports-only run complete (findings never fail this exit; the catalog owns the debt)

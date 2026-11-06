@@ -1,25 +1,8 @@
-# rb-vision-phone-fit red — 2026-11-06T07:50:48.563Z
+# rb-vision-phone-fit red — 2026-11-06T18:50:53.320Z
 contract: the rb-vision stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × steps 1..5
 slices: RB_VS_VW=* RB_VS_LOC=* RB_VS_STEPS=*
-ROW COUNT: 20 rows, 20 red
-failures: 20
-rbvision-ar-390-s1: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbvision-ar-390-s2: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbvision-ar-390-s3: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbvision-ar-390-s4: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbvision-ar-390-s5: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbvision-en-390-s1: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbvision-en-390-s2: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbvision-en-390-s3: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbvision-en-390-s4: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbvision-en-390-s5: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
-rbvision-ar-360-s1: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbvision-ar-360-s2: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbvision-ar-360-s3: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbvision-ar-360-s4: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbvision-ar-360-s5: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbvision-en-360-s1: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbvision-en-360-s2: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbvision-en-360-s3: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbvision-en-360-s4: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
-rbvision-en-360-s5: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+ROW COUNT: 20 rows, 3 red
+failures: 3
+rbvision-en-360-s3: ERROR Error: waitForTimeout: Target page, context or browser has been closed
+rbvision-en-360-s4: ERROR Error: goto: Target page, context or browser has been closed
+rbvision-en-360-s5: ERROR Error: goto: Target page, context or browser has been closed

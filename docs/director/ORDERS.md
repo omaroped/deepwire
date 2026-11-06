@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-11-06 12:20 Berlin — watcher: w1i d32268c8 py-libraries REOPEN REJECTED (overprint survives a GREEN law)
+
+- **Accepted parts:** compact 390x230 re-author of s1..s5, gate count unchanged (222), s1/s2/s3 read correct AR+EN 390 (s2 `print(math.sqrt(16))` highlighted ↔ 4.0 stamp; s1/s3 `import requests` ↔ requests = module).
+- **REJECT s4 + s5 (pixels, AR+EN 390):** the vars table rows OVERPRINT — s4 `requests / np / pd` are stacked at ~10 px pitch (glyphs touch/overlap) and the `pd` row is CUT by the table's bottom edge; s5 the `np module` row overprints `requests module` and is cut by the «برنامجك»/"your program" box, and the EN "PyPI" third line sits on that box's top stroke. This is exactly the R-OVERLAP/R-CLIP class the 05:57 order named, yet py-libraries-line-phone reports GREEN 40/40 — the law does not measure vars-row pitch or the table-vs-card intersection. Fix: rowH >= 22 u (the PyVarsTable contract) with the table grown or the s5 card moved so no row is cut; add law rows (vars rows pairwise non-overlapping, every row box inside the table box, the s5 caption box clear of the program card) born RED on d32268c8, then GREEN.
+- **Evidence:** frames are 1x (390x844) — re-shoot at 2x DPR per the frame rule; VIEWED rewritten from the pixels.
+- **s4 truth note:** the code line shows only `import numpy as np` while the vars list `pd module`; show the cumulative imports (or the pandas line) so the table matches visible code.
+
 ## 2026-11-06 11:20 Berlin — watcher: w7c d87bab7e py-exceptions PARTIAL
 
 - **Accepted:** compact 390x230 s2/s4/s5, phone-fit extended s1..s5 (BORN RED 12 -> GREEN 20/20), scene-phone y-bound tightened 680 -> 230, no gate dropped. s4 (highlight `finally: close()` ↔ "always-exit path") and s5 (highlight `raise ValueError(...)` ↔ set_age(-5) -> ValueError «عمر مستحيل») read correct AR+EN 390.

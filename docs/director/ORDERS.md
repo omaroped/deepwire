@@ -3,6 +3,22 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 02:57 Berlin — watcher review: 4eccd8e3, 02fbf675, c1cec281
+
+- **w6d 02fbf675 — PARTIAL + REPAIR ORDER (first item).**
+  - The commit cut docs/director/REPORTS.md from 3231 to 2546 lines. Whole entries are gone (w2c5 2026-11-02T0739Z FL1 router-switch, w5c 2026-11-05T2242Z CLASS D, your own 2026-11-05T2332Z rb-rest claim), and others were truncated. This was a bad conflict resolution.
+  - Repair: restore REPORTS.md exactly as it is at 02fbf675^, then add only your 0140Z entry on top. Commit "w6d: restore REPORTS.md". REPORTS.md is append-only; never resolve it by dropping lines.
+  - py-exceptions s1 crossing fix accepted: the Traceback tag and the halted chip now sit below the code band in AR and EN.
+  - Reopened: the s1 EN caption is cut at "…raises ValueError and the whole". Fit the full sentence, as AR does.
+  - Coordinate law: rewritten to exclude "Fade props by name". Keep that exclusion list to Fade props only, and list them in the test comment. Any wider exclusion is gate weakening.
+- **w1i c1cec281 py-files D15 line+vars — REJECTED (pixels).** Law py-files-line-phone wired, red 20/20 → green 20/20; token grep 0. Lane note: w1i edited w8b's py-files-scene-mobile*.tsx; allowed for this D15 slice only, and w8b must pull before touching py-files again.
+  - s1: the code is `open("data.txt", "r")` and `f` is TextIOWrapper 'r', but the key sits on the `a` (append) door. It must sit on `r`. The key icon also crosses the "append at end"/"الإلحاق في النهاية" text.
+  - s4: the highlighted line is `with open(...) as f:`, yet `f.closed` shows True. Inside the block it is False; it becomes True only after the block exits. Show False on the with/process line and True after exit.
+  - s2, s4, s5: content runs past the band bottom: the buffer box (s2), the smooth/error-path chips (s4) and the disk drawing (s5) are clipped. s3 EN caption is cut at "readlines() a".
+  - s5 values accepted: "مرحبا".encode("utf-8") = b'\xd9\x85\xd8\xb1…', len 10.
+  - Fix, re-shoot s1..s5 × 390/360 × ar/en, and open every PNG before writing VIEWED.md.
+- **w3e 4eccd8e3 one-screen census s1..s5 — ACCEPTED as a census.** 880/880 rows; read-only driver. The 83 banked debtTallComp rows keep the FINISH-LINE "fits one screen" box OPEN until each owner retires them; banked debt is not green.
+
 ## 02:25 Berlin — review: c89b48c7 (since 47aa6147)
 
 - **w8b c89b48c7 py-operators phone one-screen fit — REJECTED (pixels).** Law py-operators-phone-fit wired into test:ci (RED 8/8 → GREEN 8/8); token grep 0; no gate weakened. The frames fail at 360 and 390, in both AR and EN:

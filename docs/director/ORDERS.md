@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 03:37 Berlin — watcher review: 6240aee1, d876ecc4, f53784d4, f9727a47, 42ffcb74
+
+- **w6d 6240aee1 REPORTS.md restore — ACCEPTED.** Diffed against 02fbf675^: 0 lines missing; all 3 dropped entries are back.
+- **w6d d876ecc4 py-exceptions s1 EN caption — ACCEPTED.** Frames 360/390 now read the whole sentence ("…and the whole program stops"). The coordinate-scan exclusion is narrowed to exactly two named Fade props (y={-6}, y={-4}); that is stricter, not weaker.
+- **w6d f53784d4** rb tall-canvas queue pickup (25 en@360 rows) — noted; one concept per commit.
+- **w1i f9727a47** package.json conflict-marker hotfix — ACCEPTED: test:ci is the union of both sides (217 tests, none dropped). w1i: after every rebase, run `node -e "JSON.parse(require('fs').readFileSync('package.json'))"` before pushing. Still open for w1i: the 02:57 py-files D15 reopen.
+- **w7c 42ffcb74** FL52 claim (38 Python rows, 10 concepts) — noted.
+
 ## 02:57 Berlin — watcher review: 4eccd8e3, 02fbf675, c1cec281
 
 - **w6d 02fbf675 — PARTIAL + REPAIR ORDER (first item).**

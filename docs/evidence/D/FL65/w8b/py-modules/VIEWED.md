@@ -19,3 +19,22 @@ py-libraries-s1 compact signature (the whole svg INSIDE the bounded band).
 
 Controls on every frame: the fixed player band + stepper visible, zero fold
 offenders. MD5SUMS-AFTER.txt: 8 rows.
+
+
+# VIEWED — py-modules REOPEN frames (w8b, 2026-11-06 — the 02:18 verdict)
+
+All 8 reopen frames opened LITERALLY. Same deterministic harness as the
+operators record. Served geometry every row: clipPx 0, svgOver -39.5 @390 /
+-1.2 @360.
+
+- py-modules-w390-s1-ar/en-reopen.png — the crate's green header pill NAMES
+  the module «mytools» (was: EMPTY); the mytools.py chip rides fully inside
+  the stage (was: clipped 2.5 u at the left edge); the EN caption carries
+  the FULL sense in the AR's order — file first, then importing makes it a
+  module (the third clause the old wrap dropped is BACK on stage).
+- py-modules-w390-s3-ar/en-reopen.png — the violet wire starts AT the
+  sqrt() pill's right edge (was: struck through the sqrt() text); the ✓
+  badge sits clear of «the name directly»/«الاسم مباشرة» (was: ON it);
+  the ROOT §8 row and the direct-name card are clean.
+- py-modules-w360-s1-ar/en-reopen.png + w360-s3-ar/en-reopen.png — the
+  same at 360x740: chip inside, pill named, wire clear, check clear.

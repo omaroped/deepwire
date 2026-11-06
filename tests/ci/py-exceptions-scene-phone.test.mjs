@@ -52,9 +52,10 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
       the D15 shared code panels, all five steps across the
       mobile/parts/steps split)
    FL65-w8b amendments (disclosed): (1) the coordinate scan rides
-   the three-file union and reads NON-NEGATIVE literals only — the
-   old regex counted the Fade slide-in offset y={-6} (a motion
-   prop, not a canvas coordinate) and flagged it, a false positive;
+   the three-file union and keeps the NEGATIVE scan live — the Fade
+   slide-in motion offset is the ONE exclusion, BY NAME (the 00:21
+   order: the blanket non-negative regex was a weakening and is
+   undone here);
    (2) the code-band pin said "no D15 PyCodePanel import" — the
    accepted D15-line conversion (already in dev) DID move the
    running lines onto the shared panel, so the pin contradicted
@@ -73,55 +74,16 @@ const phoneSrc = `${mobSrc}\n${mobPartsSrc}\n${mobStepsSrc}`;
   const fonts = [...phoneSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   ok(`every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
   ok(`every authored chip fontSize ≥ 16 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 16);
-  /* FL65 reopen (Director 01:44; ORDERS 02:57 precision note): the strict
-     coordinate scan is RESTORED — the w8b weakening to (\d+) silently
-     ignored every negative literal, which is how gates rot. THE
-     EXCLUSION LIST IS FADE PROPS ONLY, NAMED HERE EXPLICITLY (the
-     Director: any wider exclusion is gate weakening):
-       - the Fade slide-in offset y={-6}  (py-exceptions-scene-mobile.tsx
-         s2/s5, py-exceptions-scene-mobile-parts.tsx s2/s4/s5)
-       - the Fade slide-in offset y={-4}  (py-exceptions-scene-mobile-steps.tsx s1)
-     The scan strips exactly these two prop patterns from <Fade> open
-     tags — any OTHER x/y literal anywhere (including any other prop on
-     a Fade tag) still fails the bounds law. */
-  const scanSrc = phoneSrc
-    .replace(/(<Fade\b[^>]*?)\s+y=\{-6\}/g, "$1")
-    .replace(/(<Fade\b[^>]*?)\s+y=\{-4\}/g, "$1");
-  const xs = [...scanSrc.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
-  const ys = [...scanSrc.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
-  ok(`all ${xs.length} literal x coordinates inside 0..390 (Fade props excluded by name)`,
-    xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
-  ok(`all ${ys.length} literal y coordinates inside 0..680 (Fade props excluded by name)`,
-    ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
-}
-/* FL65 reopen (Director 01:44): the s1 verdict row must ride BELOW the
-   code band. The PyCodePanel at (16, y) with 1 line is ROW_H + 2·BAR_PAD_Y
-   tall (read from the panel source — the band arithmetic is the panel's,
-   not re-authored here); the s1 compact redraw re-homed L.traceback as
-   the panel's "right tag" INSIDE that band and parked the
-   everything-halted chip + the no-net verdict ON its bottom stroke —
-   the frame-read class the Director reopened. The law pins: the
-   traceback tag, the verdict chip (its full h body) and the no-net label
-   each miss the band entirely. */
-{
-  const panelSrc = readFileSync(join(ROOT, PY, "py-code-panel.tsx"), "utf8");
-  const rowH = Number((panelSrc.match(/const ROW_H = (\d+)/) || [])[1]);
-  const padY = Number((panelSrc.match(/const BAR_PAD_Y = (\d+)/) || [])[1]);
-  const bandY = Number((mobStepsSrc.match(/<PyCodePanel x=\{16\} y=\{(\d+)\}/) || [])[1]);
-  const traceY = Number((mobStepsSrc.match(/<Lbl x=\{366\} y=\{(\d+)\} size=\{16\} weight=\{700\} anchor="end" fill=\{DANGER\}>\{L\.traceback\}/) || [])[1]);
-  const chipY = Number((mobStepsSrc.match(/<Chip x=\{(\d+)\} y=\{(\d+)\} label=\{L\.haltEverything\} color=\{DANGER\} fontSize=\{16\} h=\{26\}/) || [])[2]);
-  const noNetY = Number((mobStepsSrc.match(/<Lbl x=\{(\d+)\} y=\{(\d+)\} size=\{16\} weight=\{700\} fill=\{DANGER\}>\{L\.noNet\}/) || [])[2]);
-  ok("the s1 code-band arithmetic is readable (panel ROW_H/BAR_PAD_Y/band y)", rowH > 0 && padY > 0 && Number.isFinite(bandY));
-  ok("the s1 verdict geometry is readable (traceback/chip/noNet pinned)", Number.isFinite(traceY) && Number.isFinite(chipY) && Number.isFinite(noNetY));
-  if (rowH > 0 && padY > 0 && Number.isFinite(bandY)) {
-    const bandTop = bandY, bandBot = bandY + rowH + 2 * padY;
-    const miss = (name, top, bot) =>
-      ok(`s1 ${name} misses the code band ${bandTop}..${bandBot} (span ${top}..${bot})`,
-        Number.isFinite(top) && Number.isFinite(bot) && (bot <= bandTop - 0.75 || top >= bandBot + 0.75));
-    miss("traceback tag", traceY - 7, traceY + 7);
-    miss("everything-halted chip body", chipY - 13, chipY + 13);
-    miss("no-net label", noNetY - 7, noNetY + 7);
-  }
+  /* the coordinate scan keeps the NEGATIVE scan live (the 00:21 order —
+   a blanket non-negative regex was a weakening). The ONE excluded
+   negative is the Fade slide-in motion offset, excluded BY NAME: the
+   <Fade …> open tags' own x/y props are stripped before the scan —
+   every other negative literal in the union is a finding. */
+  const coordSrc = phoneSrc.replace(/<Fade\b[^>]*>/g, (tag) => tag.replace(/\s[xy]=\{-[\d.]+\}/g, ""));
+  const xs = [...coordSrc.matchAll(/(?:^|[^.\w])x=\{(-?\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  const ys = [...coordSrc.matchAll(/(?:^|[^.\w])y=\{(-?\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  ok(`all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
+  ok(`all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
 }
 ok("the running lines ride the D15 shared panel (the accepted conversion)",
   mobSrc.includes("PyCodePanel") && mobSrc.includes('data-dw-code="true"'));

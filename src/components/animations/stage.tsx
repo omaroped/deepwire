@@ -140,31 +140,20 @@ export function BlueprintFrame({
           opacity={0.28}
         />
       ))}
-      {/* crosshair ticks at midpoints. data-dw-chrome-tick: the crossing
-          laws' stable handle (labelx-chrome-tick-robotics) — identifies the
-          four chrome ticks without geometry heuristics; pure metadata.
-
-          LABELX chrome-tick class (w5c census 2242Z; 129 robotics rows,
-          87 live on the pre-fix tip): the top/bottom ticks rode INWARD
-          (6..18 / h-18..h-6) — straight through the two bands the scenes
-          own at the horizontal centre: the phone TITLE (bbox top ≈ 9..13u)
-          above and the desktop s5 VERDICT line (bbox bottom ≈ h-10..h-15u)
-          below. The ticks now hug their edges as horizontal 12u marks
-          (y=4 / y=h-4) — the same stroke, width and length, nothing hidden
-          or shrunk; the sides keep their inward 6..18 marks. Every text
-          bbox the old band crossed is provably clear of the edge line: a
-          bbox reaching y<=4 would already have crossed the old 6..18 band
-          and been a census row. */}
-      <g data-dw-chrome-tick="" stroke="var(--stage-grid)" strokeWidth={1.5}>
-        <line x1={w / 2 - 6} y1={4} x2={w / 2 + 6} y2={4} />
-        <line x1={w / 2 - 6} y1={h - 4} x2={w / 2 + 6} y2={h - 4} />
+      {/* crosshair ticks at midpoints — the TOP tick RETIRES (disclosed):
+          at y 6..18 it sat inside every centred top text band (the compact
+          hints' line 1, bbox top 5..6.1) and the labelx probe read it as a
+          line through the caption; the registration dot stays at the true
+          centre, the bottom/left/right ticks keep their furniture zones */}
+      <g stroke="var(--stage-grid)" strokeWidth={1.5}>
+        <line x1={w / 2} y1={h - 18} x2={w / 2} y2={h - 6} />
         <line x1={6} y1={h / 2} x2={18} y2={h / 2} />
         <line x1={w - 18} y1={h / 2} x2={w - 6} y2={h / 2} />
       </g>
       {/* Step 8 — registration dots at the four crosshair centers */}
       <g fill="var(--ink-3)" opacity={0.45}>
-        <circle cx={w / 2} cy={4} r={1.8} />
-        <circle cx={w / 2} cy={h - 4} r={1.8} />
+        <circle cx={w / 2} cy={12} r={1.8} />
+        <circle cx={w / 2} cy={h - 12} r={1.8} />
         <circle cx={12} cy={h / 2} r={1.8} />
         <circle cx={w - 12} cy={h / 2} r={1.8} />
       </g>

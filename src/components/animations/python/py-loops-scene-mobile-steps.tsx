@@ -43,6 +43,7 @@ import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 import { WORDS } from "./py-loops-scene-texts";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { wrapHintLines as wrapLines } from "./py-hint-wrap";
 
 const ACC = "var(--mod-python)", CYAN = "var(--net-cyan)", GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)", VIOLET = "var(--net-violet)", DANGER = "var(--danger)";
@@ -52,22 +53,10 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const win = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
 
 
-/* greedy wrap at 36 chars — <= 2 lines, clear of the corner brackets */
-const wrapLines = (s: string): string[] => {
-  if (s.length <= 36) return [s];
-  const out: string[] = [];
-  let cur = "";
-  for (const w of s.split(" ")) {
-    const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 36 && cur) { out.push(cur); cur = w; } else { cur = cand; }
-  }
-  if (cur) out.push(cur);
-  return out;
-};
 
 function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? [18, 36] : [26];
+  const ys = lines.length >= 2 ? [17, 37] : [26];
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
 }
 
@@ -115,8 +104,13 @@ export function PyLoopsForFit({ labels: L, stepT = 1 }: { labels: PyLoopsLabels;
         <g>
           <rect x={hx - 30} y={hy - 42} width={60} height={22} rx={7} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.4} />
           <Lbl x={hx} y={hy - 30} size={16} weight={700} fill={VIOLET}>{L.loopVar}</Lbl>
-          <line x1={hx} y1={hy - 20} x2={hx} y2={hy - 4} stroke={VIOLET} strokeWidth={2} />
-          <path d={`M ${hx - 14} ${hy} C ${hx - 9} ${hy + 10} ${hx + 9} ${hy + 10} ${hx + 14} ${hy}`} fill="none" stroke={VIOLET} strokeWidth={2.4} strokeLinecap="round" />
+          {/* the 01:38 reopen: the stem ran to hy-4 = 130 — 9 u INTO the
+              bead (top 121), across the word. It now ends at a FIXED
+              118 (3 u above the bead top) whatever the lift is, and the
+              grip cradle rides the 114..119 gap under the chip — both
+              clear of the bead's text at every stepT. */}
+          <line x1={hx} y1={hy - 15} x2={hx} y2={118} stroke={VIOLET} strokeWidth={2} />
+          <path d={`M ${hx - 14} ${hy - 18} C ${hx - 9} ${hy - 12} ${hx + 9} ${hy - 12} ${hx + 14} ${hy - 18}`} fill="none" stroke={VIOLET} strokeWidth={2.4} strokeLinecap="round" />
         </g>
         {/* the print console — print(word) types per visited bead */}
         <g data-dw-code="true">

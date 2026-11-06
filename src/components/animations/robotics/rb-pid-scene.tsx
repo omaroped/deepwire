@@ -146,9 +146,16 @@ function StepRing({ labels: L }: { labels: RbPidLabels }) {
         <path d="M 190 330 C 130 292 130 232 178 196" fill="none" stroke={GREEN} strokeWidth={2} />
         {arrowHead(180, 194, -37, GREEN)}
         <Lbl x={481} y={124} size={12} fill="var(--ink-2)">{L.edgeSetpoint}</Lbl>
-        <Lbl x={768} y={288} size={12} fill="var(--ink-2)">{L.edgeCommand}</Lbl>
+        {/* the command caption shifts 768 -> 730: at 768 its box reached the
+            command edge's right bulge (the born-RED s1 en row, sample at
+            u 841,281) — 730 seats the box ~28 u clear of the bulge */}
+        <Lbl x={730} y={288} size={12} fill="var(--ink-2)">{L.edgeCommand}</Lbl>
         <Lbl x={481} y={446} size={12} fill="var(--ink-2)">{L.edgeMotion}</Lbl>
-        <Lbl x={208} y={264} size={12} fill="var(--ink-2)">{L.edgeMeasure}</Lbl>
+        {/* the measure caption shifts 208 -> 240: at 208 its box's left edge
+            sat ON the measure edge's left bulge (the born-RED s1 en row,
+            sample at u 144,273 — a borderline 0.3 u hit) — 240 seats it
+            ~20 u clear */}
+        <Lbl x={240} y={264} size={12} fill="var(--ink-2)">{L.edgeMeasure}</Lbl>
       </motion.g>
 
       {/* target card (top-left) */}

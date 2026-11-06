@@ -1,4 +1,4 @@
-# rb-pid-phone-fit green — 2026-11-05T19:28:12.176Z
+# rb-pid-phone-fit green — 2026-11-06T09:15:12.365Z
 contract: the rb-pid stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × steps 1..5
 birth: the w0b FL65 remeasure rows (7e7136a9) — rb-pid s1/s3 × 390/360 × ar/en all RED, the tall-svg class (svg 592.8/540.5 css, svgOver 352.8/356.5)
 slices: PID_VW=* PID_LOC=* PID_STEPS=*

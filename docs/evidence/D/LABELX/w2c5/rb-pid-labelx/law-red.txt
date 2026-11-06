@@ -1,0 +1,63 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-pid s2 ar@1440 [label-crosses-line] «فجوة الخطأ» (915,507) crossed by a line sw=1.2 near (936,508)
+  · ar@1440 rb-pid: done
+  RED rb-pid s1 en@1440 [label-crosses-line] «the command reaches the rob…» (950,501) crossed by a path sw=2.0 near (1125,501)
+  RED rb-pid s1 en@1440 [label-crosses-line] «the measurement rides home» (330,474) crossed by a path sw=2.0 near (343,492)
+  RED rb-pid s2 en@1440 [label-crosses-line] «the error gap» (907,507) crossed by a line sw=1.2 near (936,508)
+  · en@1440 rb-pid: done
+  [skip] goto rb-pid s1 hung >30s — ar@390 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] goto rb-pid s1 ar@390 failed: TimeoutError: goto: Timeout 30000ms exceeded.
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  RED rb-pid s2 ar@390 [label-crosses-line] «فجوة الخطأ» (258,296) crossed by a line sw=2.0 near (283,296)
+  RED rb-pid s4 ar@390 [label-crosses-label] «٢٠» (332,294) ∩ «الزمن · ث» (306,308) by 11×4 px
+  RED rb-pid s4 ar@390 [label-crosses-label] «P» (315,331) ∩ «I» (317,344) by 6×4 px
+  RED rb-pid s4 ar@390 [label-crosses-label] «I» (317,344) ∩ «D» (315,358) by 6×4 px
+  · ar@390 rb-pid: done
+  RED rb-pid s1 en@390 [label-crosses-line] «the target» (89,235) crossed by a path sw=2.4 near (150,238)
+  RED rb-pid s1 en@390 [label-crosses-line] «the controller» (241,228) crossed by a path sw=2.4 near (241,238)
+  RED rb-pid s2 en@390 [label-crosses-line] «the error gap» (247,296) crossed by a line sw=2.0 near (283,296)
+  RED rb-pid s4 en@390 [label-crosses-label] «20» (330,294) ∩ «time · s» (310,308) by 16×4 px
+  RED rb-pid s4 en@390 [label-crosses-label] «P» (315,331) ∩ «I» (317,344) by 6×4 px
+  RED rb-pid s4 en@390 [label-crosses-label] «I» (317,344) ∩ «D» (315,358) by 6×4 px
+  · en@390 rb-pid: done
+  RED rb-pid s1 ar@360 [label-crosses-line] «الهدف المطلوب» (71,231) crossed by a path sw=2.4 near (139,234)
+  RED rb-pid s1 ar@360 [label-crosses-line] «الهدف المطلوب» (71,231) crossed by a line sw=3.4 near (71,230)
+  RED rb-pid s1 ar@360 [label-crosses-label] «المتحكم» (240,224) ∩ «PID» (251,238) by 22×2 px
+  RED rb-pid s2 ar@360 [label-crosses-line] «فجوة الخطأ» (236,286) crossed by a line sw=2.0 near (260,286)
+  RED rb-pid s3 ar@360 [label-crosses-line] «نيوتن» (283,305) crossed by a path sw=2.4 near (284,322)
+  RED rb-pid s4 ar@360 [label-crosses-label] «٢٠» (305,284) ∩ «الزمن · ث» (281,297) by 10×4 px
+  RED rb-pid s4 ar@360 [label-crosses-label] «P» (289,318) ∩ «I» (291,330) by 6×4 px
+  RED rb-pid s4 ar@360 [label-crosses-label] «I» (291,330) ∩ «D» (289,343) by 6×4 px
+  [skip] fonts rb-pid s5 hung >30s — ar@360 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+… reusing the current standalone build
+  · ar@360 rb-pid: done
+⊘ chromium not launchable here (TimeoutError: launch: Timeout 30000ms exceeded.) — browser phase skipped, environment not code
+rb-label-crossing: ⊘ browser died at launch — pass skipped
+✗ RB ratchet: no new failing sites outside the frozen birth list (784 keys) — got false, want true
+  NEW rb-pid@390:ar:s2:label-crosses-line:فجوة الخطأ@258,296|line@283,284,0x35
+  NEW rb-pid@390:ar:s4:label-crosses-label:٢٠@332,294|الزمن · ث@306,308
+  NEW rb-pid@390:ar:s4:label-crosses-label:P@315,331|I@317,344
+  NEW rb-pid@390:ar:s4:label-crosses-label:I@317,344|D@315,358
+  NEW rb-pid@390:en:s1:label-crosses-line:the target@89,235|path@125,234,142x12
+  NEW rb-pid@390:en:s1:label-crosses-line:the controller@241,228|path@125,234,142x12
+  NEW rb-pid@390:en:s2:label-crosses-line:the error gap@247,296|line@283,284,0x35
+  NEW rb-pid@390:en:s4:label-crosses-label:20@330,294|time · s@310,308
+  NEW rb-pid@390:en:s4:label-crosses-label:P@315,331|I@317,344
+  NEW rb-pid@390:en:s4:label-crosses-label:I@317,344|D@315,358
+  NEW rb-pid@360:ar:s1:label-crosses-line:الهدف المطلوب@71,231|path@116,229,129x11
+  NEW rb-pid@360:ar:s1:label-crosses-line:الهدف المطلوب@71,231|line@71,226,0x19
+✓ RB ratchet: every key's red count only shrank
+  shots dir (evidence): /tmp/dw-fl1rb-shots-u6Kv2r
+  catalog rows → docs/evidence/D/LABELX/w2c5/rb-pid-labelx/law-red.json
+  label-crosses-line: 12
+  label-crosses-label: 10
+rb-label-crossing: 1 concepts × 1440/390/360 px × ar+en — 22 finding row(s) across 1 concepts (worst: rb-pid = 22) — 2 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27) — 12 birth frame(s) in /tmp/dw-fl1rb-shots-u6Kv2r
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

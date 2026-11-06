@@ -67,7 +67,10 @@ export function MStepLanes({ labels: L }: { labels: RbPidLabels }) {
               <rect x={60} y={y} width={840} height={136} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
               {/* the head lane: letter + unit, ABOVE the plot box (D4 law) */}
               <Lbl x={100} y={y + 34} size={MFONT} weight={800} anchor="start" fill={ln.color}>{ln.letter}</Lbl>
-              <Lbl x={880} y={y + 34} size={MFONT} anchor="end" fill="var(--ink-3)">{L.unitN}</Lbl>
+              {/* the unit rides 8 u higher: at y+34 the AR «نيوتن» box's
+                  bottom band (53 u em) dipped into the plot box's top pad
+                  where the I trace peaks (the born-RED s3 ar@360 row) */}
+              <Lbl x={880} y={y + 28} size={MFONT} anchor="end" fill="var(--ink-3)">{L.unitN}</Lbl>
               <rect {...box} rx={8} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.2} />
               <line x1={inner.x} y1={y0} x2={inner.x + inner.w} y2={y0} stroke="var(--ink-3)" strokeWidth={1} strokeDasharray="3 4" opacity={0.7} />
               <motion.path
@@ -105,7 +108,11 @@ export function MStepLanes({ labels: L }: { labels: RbPidLabels }) {
    desktop's side-by-side story, one column. The legend chips, the
    gain sliders' live story and the note are the panel's lanes. */
 
-const MRACE_BOX_M: Box = { x: 60, y: 96, w: 840, h: 200 };
+/* the race box gives back 32 u so the three contribution lanes can pitch
+   48 u (the 40 u letters' 51.1 u em boxes overlapped 12.1 u at the old 39 u
+   pitch — the born-RED s4 P/I/D rows) and the axis band can hold the tick
+   row and the seconds unit 42 u apart (the born-RED «20»/«time · s» pair) */
+const MRACE_BOX_M: Box = { x: 60, y: 96, w: 840, h: 168 };
 const MRACE_INNER_M: Box = innerRect(MRACE_BOX_M);
 const raceXm = (t: number): number =>
   MRACE_INNER_M.x + (Math.max(0, Math.min(T_END, t)) / T_END) * MRACE_INNER_M.w;
@@ -125,7 +132,7 @@ const MLANE_COLORS = [AMBER, CYAN, GREEN];
 const MLANE_LETTERS = ["P", "I", "D"];
 /* the three contribution lanes under the race (the CONTRIB_LANES law:
    laneInner insets + the RIGHT letter pad the curve cannot enter) */
-const MLANES_M: Box[] = [0, 1, 2].map((i) => ({ x: 150, y: 416 + i * 39, w: 700, h: 36 }));
+const MLANES_M: Box[] = [0, 1, 2].map((i) => ({ x: 150, y: 404 + i * 48, w: 700, h: 30 }));
 const MSLIDERS: Array<{ token: string; key: "kp" | "ki" | "kd"; color: string }> = [
   { token: "Kp", key: "kp", color: AMBER },
   { token: "Ki", key: "ki", color: CYAN },
@@ -190,10 +197,14 @@ export function MStepRace({ labels: L, stepT }: { labels: RbPidLabels; stepT: nu
             </g>
           );
         })}
-        <Lbl x={940} y={MRACE_BOX_M.y + MRACE_BOX_M.h + 82} size={MFONT} anchor="end" fill="var(--ink-2)">{L.timeTitle}</Lbl>
+        {/* the unit rides 56 u under the tick row (the +82 seat is
+            box-relative: with the box at 168 the pitch stayed 40 and the
+            born-RED «20»/«time · s» pair survived the first round) */}
+        <Lbl x={940} y={MRACE_BOX_M.y + MRACE_BOX_M.h + 98} size={MFONT} anchor="end" fill="var(--ink-2)">{L.timeTitle}</Lbl>
 
-        {/* the contribution lanes' title lane (40 u) */}
-        <Lbl x={62} y={404} size={MFONT} anchor="start" fill="var(--ink-2)">{L.contribTitle}</Lbl>
+        {/* the contribution lanes' title lane (40 u) — 10 u higher so its
+            descenders keep clear of the first lane's top stroke */}
+        <Lbl x={62} y={394} size={MFONT} anchor="start" fill="var(--ink-2)">{L.contribTitle}</Lbl>
         {MLANES_M.map((lane, i) => {
           const inner = laneInner(lane);
           const ext = LANE_EXTENTS[i];
@@ -204,7 +215,7 @@ export function MStepRace({ labels: L, stepT }: { labels: RbPidLabels; stepT: nu
             <g key={i}>
               <rect {...lane} rx={8} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.2} />
               <line x1={inner.x} y1={y0} x2={inner.x + inner.w} y2={y0} stroke="var(--ink-3)" strokeWidth={1} strokeDasharray="3 4" opacity={0.7} />
-              <Lbl x={lane.x + lane.w - LANE_LABEL_W / 2} y={lane.y + 27} size={MFONT} weight={800} fill={MLANE_COLORS[i]} opacity={k > 0.02 ? 1 : 0.35}>{MLANE_LETTERS[i]}</Lbl>
+              <Lbl x={lane.x + lane.w - LANE_LABEL_W / 2} y={lane.y + 15} size={MFONT} weight={800} fill={MLANE_COLORS[i]} opacity={k > 0.02 ? 1 : 0.35}>{MLANE_LETTERS[i]}</Lbl>
               {k > 0.01 ? <path d={plotPath(LANE_SERIES[i], inner, LANE_EXTENTS[i], k)} fill="none" stroke={MLANE_COLORS[i]} strokeWidth={2.4} /> : null}
             </g>
           );

@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-11-06 14:00 — agy lanes review 2
+- agy/py 7ef1b213 py-dicts: s2 highlight ACCEPTED; s4 REOPENED (AR 390: chip 2 text overprints, k/v vars cut by the chips row, v row hidden). 11d2f7cb py-exceptions: s2 line ACCEPTED, parts barrel deletion ACCEPTED (no importers); caption cut mid-sentence and the net/ball the caption names is missing — REOPENED.
+- agy/rb 4727b28e rb-planning: REJECTED — s3 frame draws no path, s5 has no greedy line at the wall, s2 has no legend; frames likely shot before the animation ended.
+- agy/labelx b9e51f1f, 1f0afa71, ab987337 (dhcp, py-tuples, py-sets): REJECTED — every evidence PNG is 32-34 px wide; nothing is verified. py-tuples moved the vars table y 150 -> 340 in a 390x680 box: must be proven visible.
+- All three workers were resumed in their own conversations with these orders (deepwire-agy/msgs/*-1400.md).
+
 ## 2026-11-06 13:40 — local agy lanes (z.ai team stopped 13:00 by Omar)
 - The z.ai agents are stopped. Work now runs in local Antigravity workers on branches agy/py, agy/rb, agy/labelx (worktrees in deepwire-agy/); the Director merges to dev.
 - agy/py daa5ab87 py-libraries s4/s5 vars table: ACCEPTED for the table (law RED 8/8 -> GREEN 0/8, pure append; py-libraries-line-phone re-run green by the Director). REOPEN: the s4 stage caption wraps to 3 overprinting lines that cross the corner bracket (390 EN; s5 AR same class).

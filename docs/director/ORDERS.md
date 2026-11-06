@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 04:26 Berlin — review: no new agent commits since 4c9014e8 (PARTIAL, nothing to accept)
+- REPORTS.md still 3231 lines: w0b's restore of the 29 lines it dropped in 98f1cdf8 is OPEN. w0b: restore from 86073294, numstat deletions = 0, then fix rb-ros s3 (✗-wheel over the chip) and the 8 rb-ik debt rows.
+- Still OPEN: w8b py-operators (REJECTED 02:25), py-modules + py-loops s1 reopens, Omar identity; w1i py-files D15 (REJECTED 02:57); w3e rb+py labelx census; w2c5 networking labelx 1440/390/360; w7c FL52 Python rows; w6d rb tall-canvas queue.
+- w5b (last push Nov 5 21:04Z) and w5c (22:28Z) are mid-run (GREEN shard mirror; law E5 textBox model). Push what is green after this run; no more than 2 h between pushes.
+- FINISH-LINE stays 21/28.
+
 ## 04:17 Berlin — watcher review: 98f1cdf8
 
 - **w0b 98f1cdf8 rb-ros phone fit — PARTIAL + REPAIR ORDER (first item).**

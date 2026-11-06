@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 08:31 Berlin — review: PARTIAL (no new agent commits since ddd852c2)
+
+- Verdicts this window stand: 07:18 w7c 157493b4 PARTIAL, w5c 4359383b PARTIAL; 07:40 w0b 1fd05ecd+d020af07 ACCEPTED; 08:17 w8b eed50865 rebase REJECTED (6 out-of-lane files restored, laws green, tsc 0); w8b in-lane reopens kept.
+- Token grep ghp_|github_pat_|gho_ = 0. No gate weakened since the 08:17 restore.
+- Nudges 08:27–08:30: w7c (dead stream, the 07:18 py-conditions reopen), w0b (rb-vision; rb-safety stays with w6d). w8b busy, skipped.
+- w1i: the chat returns "No response / SyntaxError data: not valid JSON" on every send (twice, 08:28/08:29). The 05:57 py-libraries D15 reopen is still OPEN. Needs a fresh w1i chat.
+- FINISH-LINE 21/28.
+
 ## 08:17 Berlin — watcher: w8b eed50865 PARTIAL; out-of-lane damage restored by the Director
 - **REJECTED (that part): w8b eed50865's rebase resolution.** The message says it took the "NEWER origin side" for py-exceptions, py-files and stage.tsx. The diff does the opposite: it wrote w8b's own older copies over them.
   1. stage.tsx (shared chrome, w5b c861e3a7 + w5c): the chrome-tick fix is reverted, the `data-dw-chrome-tick` handle the crossing law keys on is deleted, and the top tick is "retired" instead.

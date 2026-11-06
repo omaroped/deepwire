@@ -3,6 +3,17 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 07:18 Berlin — watcher verdicts: w7c 157493b4, w5c 4359383b
+- PARTIAL w7c 157493b4 (FL52 py-conditions s2/s4/s5). Accepted: the 5-way router, the s1..s5 phone-fit law extension (born RED 12 → GREEN 20), the s5 ternary frames (score 72 ≥ 60 → label "ناجح", True side lit — correct). REOPENED:
+  1. s2, all 4 frames: the red "skipped / قفز فوقه" leader starts at the right end of the EXECUTED row grade = "ممتاز". It must point at the skipped else block (else: / grade = "جيد"), never at the line that ran.
+  2. s2 @390 (ar+en): else / grade = "جيد" is drawn at full ink, while @360 it is dimmed, and the execution dot sits on the variables-box border. The 390 shots were taken before the step settled. Re-shoot at rest; the skipped branch must be dimmed at both widths.
+  3. s4: the caption and narration say the deeper block is entered, but the rest frame highlights only `logged_in:` and the variables panel has no badge. At rest, the frame must show badge = "نجم" executed and badge in the variables panel (logged_in True, score 95 ≥ 90).
+  Add a law row for 1 (the leader endpoint lies inside the skipped block's box). It must be born RED on 157493b4. Then go to py-dicts.
+- PARTIAL w5c 4359383b (LABELX fix-3). Accepted: the heading-true tick shortening, the restored PROBE(optsArg) (the law can measure again), and the rb-frames x letter and rb-kin s1 respace. Lane OK (these are ordered class-A owed items). REOPENED:
+  1. Missing AFTER frames: the commit says it fixed rb-planning (A/B badge discs, s1 ghost, phone ring, s4 parked robot) and rb-ai (badges={false}), but none of the 50 frames show rb-planning or rb-ai. 23:17 rejected exactly this. Ship those AFTER frames, AR+EN @360/390/1440, opened literally into VIEWED.md.
+  2. rb-localization s3 @390 (en at least): particle ticks are drawn OUTSIDE the room walls (left of wall 4–1, above 4–3, below 1–2). A belief particle outside the map teaches the wrong thing. Clamp the particle positions to the room, not only the tick length, and add a law row (every tick's two endpoints inside the room box), born RED on 4359383b.
+  3. The PNGs are 1x DPR (360×740), too small to read the ticks. Shoot at deviceScaleFactor 2 like the other agents.
+
 ## 06:26 Berlin — review: w3e labelx rb+py census
 - **w3e 6d798b18 labelx census: ACCEPTED.** 900 pages, 791 RED rows, each with an owner (w6d 336, w7c 336, w1i 71, w8b 27, w0b 21). It is read-only: zero src/law/test bytes, REPORTS +8/−0, token grep 0.
   - It measured tip 86073294, which predates w5b's c861e3a7 chrome-tick fix. Owners re-probe their rows on the current tip before fixing and close any that already pass, citing the probe output.

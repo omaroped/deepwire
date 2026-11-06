@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 20:00 Berlin — review: agy lanes
+- agy/rb 424622a4 rb-vision MPanel on phones + rb-vision-mpanel law (pure append): **ACCEPTED**. Panels show content at 390/360 AR+EN. Note: the globals.css rule is scoped to the new .dw-scene-cap-compact class.
+- agy/labelx 17569c8f py-tuples R4: **PARTIAL** — 79/list visible, rowH 18; but on phones s4 "list ⊗ unhashable" sits on the DWG footer and s3 EN caption hits the vars table border. Reopened R5 with VIEWED.md required.
+
 ## 19:40 Berlin — review: agy/labelx 376de815 py-tuples — **PARTIAL**
 - Caption size 16 restored (good). s4: green 79 and red list chip missing from the frames; vars rowH cut to 16 under size-16 text; s4 EN caption touches the code box. Census law still not wired. Reopened R4.
 

@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 07:40 Berlin — watcher: w0b rb-ik debt accepted; lane move for w2c5
+- **ACCEPTED w0b 1fd05ecd + d020af07 (rb-ik debt, ORDERS 04:17 item 3).** The 8 tolerated phone crossings and 5 desktop crossings are retired, the ratchet only shrank, and no law was edited. All 12 frames are clear. The s2 numbers are true: cos γ = 0.60 → γ 52.8° → θ2 −127.2°, elbow-up. s4 shows d 1.06 > max 0.90.
+- **LANE MOVE:** w2c5 (networking is closed) takes the labelx census rows for **rb-sensors** and **rb-pid** off the tail of w6d's 06:26 queue. w6d keeps rb-kinematics → rb-localization (coordinate with w5c's fix-3 files) → rb-safety → rb-ai → rb-frames → rb-ik. w2c5: re-probe on the current tip first, BORN RED, one commit per concept, AR+EN frames @1440/390/360 at 2x DPR.
+- w3e was idle; it was nudged to run census-v2 on the current tip with a per-owner delta table. w7c's stream had died; it was nudged to the 07:18 reopen.
+
 ## 07:18 Berlin — watcher verdicts: w7c 157493b4, w5c 4359383b
 - PARTIAL w7c 157493b4 (FL52 py-conditions s2/s4/s5). Accepted: the 5-way router, the s1..s5 phone-fit law extension (born RED 12 → GREEN 20), the s5 ternary frames (score 72 ≥ 60 → label "ناجح", True side lit — correct). REOPENED:
   1. s2, all 4 frames: the red "skipped / قفز فوقه" leader starts at the right end of the EXECUTED row grade = "ممتاز". It must point at the skipped else block (else: / grade = "جيد"), never at the line that ran.

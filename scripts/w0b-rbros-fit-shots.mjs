@@ -23,7 +23,7 @@ const LANGS = ["ar", "en"];
 const STEPS = [1, 2, 3, 4, 5];
 /* fix-round slice knobs (driver-only; unset = the full 20-frame matrix):
    DW_VWS=390,360 DW_LOCS=ar,en DW_STEPS=3 */
-const pick = (env, all) => { const v = (process.env[env] ?? "").split(",").map((s) => s.trim()).filter(Boolean); return v.length ? all.filter((x) => v.includes(String(x[0] ?? x))) : all; };
+const pick = (env, all) => { const v = (process.env[env] ?? "").split(",").map((s) => s.trim()).filter(Boolean); return v.length ? all.filter((x) => v.includes(String(Array.isArray(x) ? x[0] : x))) : all; };
 const VWS_F = pick("DW_VWS", VWS);
 const LANGS_F = pick("DW_LOCS", LANGS);
 const STEPS_F = pick("DW_STEPS", STEPS);

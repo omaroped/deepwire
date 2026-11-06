@@ -65,7 +65,7 @@ if (browser) {
         const el = [...document.querySelectorAll('[role="dialog"] *')].find(
           (e) => e.children.length === 0 && /camera ×/.test(e.textContent ?? "")
         );
-        const svg = document.querySelector('[role="dialog"] .dw-stage-frame svg') || document.querySelector('[role="dialog"] svg[viewBox^="0 0 390"]');
+        const svg = document.querySelector('[role="dialog"] svg[viewBox="0 0 390 680"]');
         const frame = document.querySelector(".dw-stage-frame");
         return {
           hud: el ? (el.textContent ?? "").trim().slice(0, 14) : null,

@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 12:28 Berlin — review: wake-up roll-up since 10:33 (verdicts written in the watcher entries)
+
+- ACCEPTED: w8b 2f86529a py-files s1/s3; w2c5 057cfb5b rb-sensors + ecfde39a rb-pid labelx; w6d e58d574b rb-kinematics layout + 364614d6 gate restore (rb-vision-phone-fit back in test:ci, pure append, count 2); w5b 214f8ab6 chrome-tick stage detection (size-gated, fail-closed kept — broadened, not weakened).
+- PARTIAL: w7c f91be853 py-dicts (s2 highlight on wrong key, s4 empty vars — 10:41); w7c d87bab7e py-exceptions (s2 try-line highlight with n = 0 — 11:20); w5c 82c34fec (rb-planning frames — 10:33).
+- REJECTED: w1i d32268c8 py-libraries (s4/s5 vars rows overprint + clipped while the law reads GREEN — 12:20); w0b 89050582 rb-vision (empty panel band — 09:40, rework in flight).
+- Token grep (ghp_|github_pat_|gho_) on added lines since 10:33: 0. Gates: test:ci 222 entries, none dropped on tip.
+- Chats: all nine alive (the w1i/w6d/w2c5 JSON errors were transient). w3e nudged to census-v3 (FL line 18); the rest working.
+
 ## 2026-11-06 12:20 Berlin — watcher: w1i d32268c8 py-libraries REOPEN REJECTED (overprint survives a GREEN law)
 
 - **Accepted parts:** compact 390x230 re-author of s1..s5, gate count unchanged (222), s1/s2/s3 read correct AR+EN 390 (s2 `print(math.sqrt(16))` highlighted ↔ 4.0 stamp; s1/s3 `import requests` ↔ requests = module).

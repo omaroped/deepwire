@@ -99,21 +99,36 @@ export interface ScreenPt {
 }
 
 export function mStageLanes(baseS: ScreenPt, camS: ScreenPt, pS: ScreenPt, wS: ScreenPt) {
+  /* LABELX fix (the probe's first real measurements, ORDERS 01:42 round):
+     at the s4 parked-B pose the old cam lane (+89,-86) put «camera» ON
+     the P label (6 u apart) and the camera→P sight line's last metres
+     clipped the label's bottom-left corner. The cam lane LIFTS 12 u so
+     its rendered box bottom clears the sight line's end at P (the line
+     tops out at y 202.2; the box bottom now reaches 200.2), P drops
+     BELOW-RIGHT of the ball — a cell both sight lines approach from the
+     LEFT, so their end segments never enter it (they end AT P) — and
+     the s4 note slides left to keep the up-right band to the camera
+     label alone. The world/base lanes and the y letter are untouched. */
   return {
     world: { x: wS.x + 74, y: wS.y - 34 },
     base: { x: baseS.x + 76, y: baseS.y + 60 },
-    cam: { x: camS.x + 89, y: camS.y - 86 },
-    p: { x: pS.x + 26, y: pS.y - 18 },
+    cam: { x: camS.x + 89, y: camS.y - 98 },
+    p: { x: pS.x + 56, y: pS.y + 44 },
   } as const;
 }
 
 /** the s4 frozen-truth note: its RIGHT (reading-start) edge hangs
- *  right of the ball's aura, one 38 u line ABOVE P — clear of both
- *  sight lines (they end AT P), the pan rail and the rover (law E). */
+ *  above-LEFT of the ball — the camera label's lane rides the same
+ *  up-right band at y -98, so the note yields the horizontal lane
+ *  (its right edge clears the label's left edge by ~34 u in the law's
+ *  wider width model); clear of both sight lines (they end AT P, well
+ *  below), the pan rail, the north hatches and the rover (law E). */
 export function mRotateNote(pS: ScreenPt) {
-  /* LABELX: the note keeps its accepted -68 lane (a lift touched the
-     pan rail + the north wall); the P label below drops instead */
-  return { x: pS.x + 120, y: pS.y - 68 } as const;
+  /* LABELX: the -68 lane moved to (-85,-64) — the up-right corner is
+     the camera label's only ride-safe cell (the sweeping base→P sight
+     line owns the mid band, the rot chip the left), and the note is
+     the s4-only occupant that can slide left without a hide */
+  return { x: pS.x - 85, y: pS.y - 64 } as const;
 }
 
 /** the s4 pan readout, up-left of the camera, off the yaw rail */
@@ -181,12 +196,16 @@ export function MStageFrames({ labels: L, base, cam }: {
           floor wall + its inside hatches and ON the left wall's (and
           both grazed the law-E world label). x sits below the floor
           (the hatches point up), y right of the left wall's hatches. */}
-      {/* the x letter is OMITTED at the phone composition: the 38 u em
-          box measures ~44 u tall and the gap between the south wall's
-          ink and the DWG block is exactly that — no clear cell exists
-          (the arm + arrowhead keep naming the axis); the y letter's
-          beside-the-wall spot measures clean */}
+      {/* LABELX fix (ORDERS 22:37 REOPENED 1 — a hide is not a fix): the
+          x letter rides PAST the x arrowhead (len 36), BELOW the floor
+          wall — the hatches point up (into the room) so the under-wall
+          band is bare svg, and the DWG tag lives in the panel head
+          (FCapHead), never here: the old "no clear cell" claim is
+          retired. The y letter keeps its beside-the-left-wall spot.
+          BOTH letters are asserted present by the labelx law's
+          xLetter probe (rb-frames, every width, both locales). */}
       <g className="svg-lbl" fontSize={M_TXT_U} fill="var(--ink-3)" textAnchor="middle" aria-hidden="true">
+        <text x={wS.x + 54} y={wS.y + 34} dominantBaseline="central">x</text>
         <text x={wS.x + 26} y={wS.y - 182} dominantBaseline="central">y</text>
       </g>
       <RotTriad p={baseS} th={base.th} identity="base" len={40} />

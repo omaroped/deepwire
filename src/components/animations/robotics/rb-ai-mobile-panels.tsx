@@ -213,7 +213,7 @@ export function MStepSim2Real({ labels: L }: { labels: RbAiLabels }) {
           {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
             <line key={i} x1={614 + i * 28} y1={384} x2={624 + i * 28} y2={392} stroke="var(--ink-3)" strokeWidth={1.4} opacity={0.55} />
           ))}
-          <ArmGlyph q={METAL_Q} links={ARM_LINKS} view={M_METAL_VIEW} lang={L.lang} />
+          <ArmGlyph q={METAL_Q} links={ARM_LINKS} view={M_METAL_VIEW} lang={L.lang} badges={false} />
         </motion.g>
         <motion.path d="M 352 262 C 410 182 552 182 610 262" fill="none" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="5 6"
           initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.2, duration: 0.6, ease: "linear" }} />
@@ -278,7 +278,7 @@ export function MStepVla({ labels: L }: { labels: RbAiLabels }) {
           <Chip x={210} y={408} label={L.command} color={AMBER} fontSize={M_CAP_U} h={56} />
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.45 }}>
-          <ArmGlyph q={VLA_Q} links={ARM_LINKS} view={M_VLA_VIEW} lang={L.lang} />
+          <ArmGlyph q={VLA_Q} links={ARM_LINKS} view={M_VLA_VIEW} lang={L.lang} badges={false} />
           {/* LABELX: 430 -> 444 — the 38 u box top grazed the kit base
               plate line + hatches (the census motion × plate class) */}
           <Lbl x={800} y={444} size={M_TXT_U} fill={INK2}>{L.motionCap}</Lbl>

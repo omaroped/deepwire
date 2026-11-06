@@ -31,7 +31,7 @@ import { MStage, StageBg, MPanel, MHint, MRow, MPill } from "./rb-mobile-stage";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import {
   COST, MANH, N, START_W, HIT_W, TOTAL_M,
-  mPathCenter, mDrawnPath, MStageGrid, PCapHead, PNote,
+  mPathCenter, mDrawnPath, MStageGrid, MStageBadges, PCapHead, PNote,
 } from "./rb-planning-scene-mobile-parts";
 import { buildAstarRun, buildGreedyRun } from "@/lib/planning/scenario";
 
@@ -75,6 +75,7 @@ export function MStepPath({ labels: L, stepT }: { labels: RbPlanningLabels; step
           <CellRect key={`p${i}`} c={c.c} r={c.r} fill={VIOLET} opacity={0.4} />
         ))}
         <WorldPath pts={mDrawnPath(upto, frac)} color={VIOLET} width={8} opacity={0.9} />
+        <MStageBadges labels={L} />
       </MStage>
       <MPanel>
         <PCapHead labels={L} />
@@ -118,6 +119,7 @@ export function MStepDrive({ labels: L, stepT }: { labels: RbPlanningLabels; ste
         ))}
         <WorldPath pts={R.path.map((_, j) => mPathCenter(j))} color={VIOLET} width={7} opacity={0.32} />
         <MobileRobotGlyph pose={pose} view={VIEW} trail={trail} />
+        <MStageBadges labels={L} />
       </MStage>
       <MPanel>
         <PCapHead labels={L} />
@@ -166,6 +168,7 @@ export function MStepGreedy({ labels: L, stepT }: { labels: RbPlanningLabels; st
             <line x1={hs.x + 13} y1={hs.y - 13} x2={hs.x - 13} y2={hs.y + 13} stroke={DANGER} strokeWidth={6} strokeLinecap="round" />
           </g>
         ) : null}
+        <MStageBadges labels={L} />
       </MStage>
       <MPanel>
         <PCapHead labels={L} />

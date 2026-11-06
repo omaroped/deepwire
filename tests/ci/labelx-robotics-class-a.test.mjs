@@ -1,7 +1,9 @@
 /*
- * LABELX ROBOTICS CLASS-A LAW — the label-crossing FINISH-LINE slice for
- * the concepts this class fixed (rb-actuators, rb-ai, rb-frames) at all
- * three widths, ar+en, every step. The probe is the VERBATIM fl18 model
+ * LABELX ROBOTICS LAW (classes A+B+C) — the label-crossing FINISH-LINE
+ * slice for the concepts this lane fixed: rb-actuators, rb-ai, rb-frames
+ * (class A, cdd94c92 + the 22:37 x-letter reopen), rb-localization +
+ * rb-planning (classes B+C, the tick-heading fix per ORDERS d6476521)
+ * at all three widths, ar+en, every step. The probe is the VERBATIM fl18 model
  * (extracted byte-for-byte from the LABELX census runner, which took it
  * verbatim from tests/ci/fl18-net-3widths-label-crossing.test.mjs ←
  * w3e's desktop law ← w2c's net law e4a0c030) — the detector math is
@@ -16,17 +18,33 @@
  */
 import { ensureStandaloneServer, launchChromium } from "./standalone-server.mjs";
 
-const CONCEPTS = [
+const BASE_CONCEPTS = [
   { course: "robotics", id: "rb-actuators", steps: 5 },
   { course: "robotics", id: "rb-ai", steps: 5 },
-  { course: "robotics", id: "rb-frames", steps: 5 },
+  /* the x-letter presence rides ONLY the room-stage steps (s1 frames,
+     s2 transform, s4 rotate) — s3/s5 are tree/everywhere DIAGRAMS
+     that render no room stage at all, so there is nothing to miss */
+  { course: "robotics", id: "rb-frames", steps: 5, xLetterSteps: [1, 2, 4] },
+  /* class B+C (ORDERS d6476521): the tick-heading fix (rb-localization)
+     and the accepted A/B badge + route-trim (rb-planning) ride THIS law */
+  { course: "robotics", id: "rb-localization", steps: 5 },
+  { course: "robotics", id: "rb-planning", steps: 5 },
 ];
-const WIDTHS = [
+const ALL_WIDTHS = [
   { tag: 1440, w: 1440, h: 900 },
   { tag: 390, w: 390, h: 844 },
   { tag: 360, w: 360, h: 740 },
 ];
-const LANGS = ["ar", "en"];
+const ALL_LANGS = ["ar", "en"];
+/* driver knobs (opt-in, the census-runner convention): CI runs the FULL
+   corpus — a knob-scoped local run never banks a green claim wider than
+   its scope (banked chunks say their scope in the filename). */
+const wantC = (process.env.LABELX_CONCEPTS || "").split(",").map((x) => x.trim()).filter(Boolean);
+const wantW = (process.env.LABELX_WIDTHS || "").split(",").map((x) => parseInt(x, 10)).filter((x) => x > 0);
+const wantL = (process.env.LABELX_LANGS || "").split(",").map((x) => x.trim()).filter(Boolean);
+const CONCEPTS = wantC.length ? BASE_CONCEPTS.filter((c) => wantC.includes(c.id)) : BASE_CONCEPTS;
+const WIDTHS = wantW.length ? ALL_WIDTHS.filter((W) => wantW.includes(W.tag)) : ALL_WIDTHS;
+const LANGS = wantL.length ? ALL_LANGS.filter((l) => wantL.includes(l)) : ALL_LANGS;
 const SETTLE_MS = 2400;
 
 async function closeHard(browser) {
@@ -55,11 +73,11 @@ for (const W of WIDTHS) {
             new Promise((r) => setTimeout(r, 6000)),
           ])).catch(() => {});
           await page.waitForTimeout(SETTLE_MS);
-          let m = await page.evaluate(PROBE);
+          let m = await page.evaluate(PROBE, { xLetter: Array.isArray(c.xLetterSteps) && c.xLetterSteps.includes(n) });
           if (m.findings.length === 1 && m.findings[0].kind === "stage-missing") {
             await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
             await page.waitForTimeout(SETTLE_MS + 800);
-            m = await page.evaluate(PROBE);
+            m = await page.evaluate(PROBE, { xLetter: Array.isArray(c.xLetterSteps) && c.xLetterSteps.includes(n) });
           }
           for (const f of m.findings) {
             failures++;
@@ -78,6 +96,7 @@ for (const W of WIDTHS) {
   }
 }
 await closeHard(browser);
+await serverUp.stop().catch(() => {}); /* driver hygiene: the spawned standalone must not leak across runs */
 
 const out = process.env.LABELX_LAW_OUT || null;
 const report = "LABELX class-A law — " + failures + " failure row(s)\n" + lines.join("\n") + "\n";
@@ -91,8 +110,12 @@ console.log(report);
 console.log(failures === 0 ? "law: GREEN — 0 rows, exit 0" : "law: RED — " + failures + " row(s), exit 1");
 process.exit(failures === 0 ? 0 : 1);
 
-/* ===== the probe, VERBATIM from the LABELX census runner (docs/evidence/D/LABELX/w5c/labelx-census.mjs, itself a byte-for-byte fl18 extraction) ===== */
-function PROBE() {
+/* ===== the probe, VERBATIM from the LABELX census runner (docs/evidence/D/LABELX/w5c/labelx-census.mjs, itself a byte-for-byte fl18 extraction) =====
+   RESTORED (ORDERS d6476521 round): the fl18 signature is `function probe(optsArg)`
+   (fl18-net line 100) — the wired copy had dropped the parameter, so the in-page
+   body's `optsArg` reference threw on every call and no row could ever measure.
+   The parameter is back; the call sites now pass the opts object. */
+function PROBE(optsArg) {
   const SAMPLE_PX = 3;
   const MAX_SAMPLES = 700;
   const trim = (s) => (s.length > 28 ? s.slice(0, 27) + "…" : s);
@@ -129,6 +152,12 @@ function PROBE() {
 
   const texts = [];
   for (const t of stage.querySelectorAll("text")) {
+    /* the header's chrome clause, implemented: the BlueprintFrame's DWG
+       tag (stage.tsx — the title block and its own border) belongs to
+       the CHROME OWNER's lane, not this law's; its crossings are the
+       chrome owner's rows (flagged to the Director in REPORTS). */
+    const cls = (t.getAttribute("class") || "").split(/\s+/);
+    if (cls.includes("dwg-title")) continue;
     const r = vis(t);
     if (!r) continue;
     const str = (t.textContent || "").trim();
@@ -258,6 +287,16 @@ function PROBE() {
       if (cx <= mid) {
         push("ar-title-anchor", `AR title «${T.str}» centred at ${ri(cx)} — not anchored right of the stage mid ${ri(mid)} (RTL mirroring)`, `ar-title@${ri(cx)}`);
       }
+    }
+  }
+
+  if (opts.xLetter) {
+    /* ORDERS 22:37 REOPENED 1: a hide is not a fix — the world-frame x
+       axis letter must RENDER on the stage (the phone composition had
+       omitted it). Presence = a visible text node reading exactly "x". */
+    const hasX = texts.some((T) => T.str === "x");
+    if (!hasX) {
+      push("x-letter-missing", "the world-frame x axis letter is missing from the stage (a hide is not a fix)", "xletter@missing");
     }
   }
 

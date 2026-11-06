@@ -162,45 +162,44 @@ export function StepSwap({ labels: L, stepT }: { labels: PyTuplesLabels; stepT: 
   const dotOp = Math.min(clamp01((u - 0.05) * 14), clamp01((0.96 - u) * 14));
   /* the X-crossing: both dots airborne on one beat, paths mirrored */
   const x5 = q2(110 + 170 * u);
-  const y5 = q2(250 - 26 * Math.sin(Math.PI * u));
+  const y5 = q2(230 - 20 * Math.sin(Math.PI * u));
   const x9 = q2(280 - 170 * u);
-  const y9 = q2(250 + 26 * Math.sin(Math.PI * u));
+  const y9 = q2(230 + 20 * Math.sin(Math.PI * u));
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s4Hint} />
       {/* D15-line: the swap line runs (the bar ON it) + the a/b table —
-          the fake MCode band retires; the name tags ride INSIDE the
-          slot boxes now (the above-box tag rows retired with the band) */}
-      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0}
+          side-by-side upper band clears the slot band below */}
+      <PyCodePanel x={16} y={104} w={196} lineNumbers={false} size={16} active={0}
         lines={[[["a", VIOLET], [", ", INK2], ["b", CYAN], [" = ", INK2], ["b", CYAN], [", ", INK2], ["a", VIOLET]]]} />
-      <PyVarsTable x={16} y={150} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={220} y={104} w={154} rowH={22} size={16} titleSize={16} title={L.varsTitle}
         rows={[
           { name: "a", value: u >= 0.97 ? "9" : "5", fresh: u >= 0.97 },
           { name: "b", value: u >= 0.97 ? "5" : "9", fresh: u >= 0.97 },
         ]} />
-      {/* the two slots (tags never move — only the values trade) */}
+      {/* the two slots (tags never move — only the values trade) — separate band */}
       <Fade delay={0.35} dy={14}>
-        <rect x={45} y={222} width={130} height={56} rx={10} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
-        <Lbl x={110} y={236} size={16} weight={700} fill={CYAN}>a</Lbl>
+        <rect x={45} y={202} width={130} height={56} rx={10} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
+        <Lbl x={110} y={216} size={16} weight={700} fill={CYAN}>a</Lbl>
       </Fade>
       <Fade delay={0.6} dy={14}>
-        <rect x={215} y={222} width={130} height={56} rx={10} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <Lbl x={280} y={236} size={16} weight={700} fill={AMBER}>b</Lbl>
+        <rect x={215} y={202} width={130} height={56} rx={10} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
+        <Lbl x={280} y={216} size={16} weight={700} fill={AMBER}>b</Lbl>
       </Fade>
       {/* the swap arrows draw as the dots fly (straight X through the
-          slot band — the arcs rode the retired tag rows) */}
-      <motion.path d="M 110 250 L 280 250" fill="none" stroke={VIOLET} strokeWidth={2.2} pathLength={draw} opacity={draw > 0 ? 1 : 0} />
-      <g opacity={clamp01((draw - 0.9) / 0.1)}>{arrowHead(280, 250, 0, VIOLET)}</g>
+          slot band) */}
+      <motion.path d="M 110 230 L 280 230" fill="none" stroke={VIOLET} strokeWidth={2.2} pathLength={draw} opacity={draw > 0 ? 1 : 0} />
+      <g opacity={clamp01((draw - 0.9) / 0.1)}>{arrowHead(280, 230, 0, VIOLET)}</g>
       {/* two dots launch together and CROSS mid-air (X, one beat) */}
       <g opacity={dotOp} transform={`translate(${x5} ${y5})`}><MDot label="5" color={CYAN} /></g>
       <g opacity={dotOp} transform={`translate(${x9} ${y9})`}><MDot label="9" color={AMBER} /></g>
       {/* the boxes trade values (deterministic stepT gate) */}
-      <SwapValue x={110} y={262} u={u} out="5" outColor={CYAN} inc="9" inColor={AMBER} size={18} />
-      <SwapValue x={280} y={262} u={u} out="9" outColor={AMBER} inc="5" inColor={CYAN} size={18} />
+      <SwapValue x={110} y={242} u={u} out="5" outColor={CYAN} inc="9" inColor={AMBER} size={18} />
+      <SwapValue x={280} y={242} u={u} out="9" outColor={AMBER} inc="5" inColor={CYAN} size={18} />
       {u >= 0.97 ? (
         <motion.g key="verdict" initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.25, ease: CURVE.standard }}
-          style={{ transformOrigin: "195px 250px" }}>
-          <Check x={195} y={250} size={17} color={GREEN} />
+          style={{ transformOrigin: "195px 230px" }}>
+          <Check x={195} y={230} size={17} color={GREEN} />
         </motion.g>
       ) : null}
       <MCard>
@@ -235,7 +234,7 @@ export function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
           exactly the accepted desktop §8 treatment. The bare string
           flipped the cell rtl and UAX#9 N1 printed the mirror
           {79 :('مكة','جدة')}; born RED in py-lists-cell-order. */}
-      <PyVarsTable x={16} y={150} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={16} y={146} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "distances", value: `{(${q(PY_TUPLES_SCENE_T4)}, ${q(PY_TUPLES_SCENE_T5)}): 79}`, fresh: true,
           valueNode: <PyLitValue open="{(" close="): 79}" items={[q(PY_TUPLES_SCENE_T4), q(PY_TUPLES_SCENE_T5)]} /> }]} />
       {/* the hash gate + the wax stamp that fires as the tuple crosses */}

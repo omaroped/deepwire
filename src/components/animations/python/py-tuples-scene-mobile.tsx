@@ -77,23 +77,23 @@ function StepFreeze({ labels: L }: { labels: PyTuplesLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s1Hint} />
       {/* D15-line: the freeze line runs (the bar ON it) + the t table —
-          the fake MCode band retires (disclosed, never a shrink) */}
-      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0}
+          side-by-side upper band clears the seal band below */}
+      <PyCodePanel x={16} y={104} w={196} lineNumbers={false} size={16} active={0}
         lines={[[["t", VIOLET], [" = (", INK2], ["10, 20, 30", CYAN], [")", INK2]]]} />
-      <PyVarsTable x={16} y={150} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={220} y={104} w={154} rowH={22} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "t", value: "(10, 20, 30)" }]} />
-      {/* the seal band wraps the row (draws itself); clasp + wax seal shut it */}
-      <motion.rect x={44} y={218} width={302} height={72} rx={14} fill="var(--card)" stroke={CYAN} strokeWidth={2.6}
+      {/* the seal band wraps the row (draws itself); clasp + wax seal shut it — separate band */}
+      <motion.rect x={44} y={190} width={302} height={72} rx={14} fill="var(--card)" stroke={CYAN} strokeWidth={2.6}
         initial={{ pathLength: 0, fillOpacity: 0 }} animate={{ pathLength: 1, fillOpacity: 1 }}
         transition={{ pathLength: { delay: 0.35, duration: 0.7, ease: "linear" }, fillOpacity: { delay: 0.6, duration: 0.4 } }} />
       {["10", "20", "30"].map((v, i) => (
         <Fade key={v} delay={0.25 + i * 0.25} dy={14}>
-          <TupleCell x={111 + i * 84} y={254} value={v} w={76} h={52} size={16} />
+          <TupleCell x={111 + i * 84} y={226} value={v} w={76} h={52} size={16} />
         </Fade>
       ))}
-      <Fade delay={1.2}><rect x={322} y={204} width={26} height={28} rx={6} fill="var(--panel)" stroke={CYAN} strokeWidth={1.6} /></Fade>
-      <Stamp x={335} y={218} delay={1.35} from={1.6}><WaxSeal x={335} y={218} r={13} color={AMBER} /></Stamp>
-      <Stamp x={335} y={218} delay={1.55}><Check x={335} y={218} size={16} color={GREEN} /></Stamp>
+      <Fade delay={1.2}><rect x={322} y={176} width={26} height={28} rx={6} fill="var(--panel)" stroke={CYAN} strokeWidth={1.6} /></Fade>
+      <Stamp x={335} y={190} delay={1.35} from={1.6}><WaxSeal x={335} y={190} r={13} color={AMBER} /></Stamp>
+      <Stamp x={335} y={190} delay={1.55}><Check x={335} y={190} size={16} color={GREEN} /></Stamp>
       {/* the mutation attempt — the chip BOUNCES off the sealed band */}
       <Flight xs={[225, 225, 237, 231]} ys={[396, 302, 316, 310]} times={[0, 0.42, 0.68, 1]} delay={1.9} dur={1.15} hold>
         <Chip x={0} y={0} label="t[0] = 99" color={DANGER} fontSize={16} h={28} />

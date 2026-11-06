@@ -60,7 +60,7 @@ try {
         await page.evaluate(() => document.fonts.ready);
         await page.waitForTimeout(1000);
 
-        const probeRes = await page.evaluate(() => {
+        const probeRes = await page.evaluate((lang) => {
           const svg = document.querySelector("svg.dw-stage-svg:not(.amb-anim)") || document.querySelector("svg.dw-stage-svg");
           if (!svg) return { ok: false, reason: "no stage svg" };
 
@@ -109,17 +109,61 @@ try {
             }
           }
 
+          /* 4. Find caption / hint at top and check completeness */
+          const stageTexts = [...svg.querySelectorAll("text")].map((t) => t.textContent.trim());
+          const fullStageText = stageTexts.join(" ");
+          
+          /* In EN, s2 caption must include 'program continues' (not cut mid-sentence) */
+          const hasCompleteCaption = lang === "en"
+            ? (fullStageText.includes("program continues") || fullStageText.includes("continues"))
+            : (fullStageText.includes("فيكمل البرنامج") || fullStageText.includes("البرنامج"));
+
+          /* 5. Check net and red error ball visibility on stage */
+          /* Net: look for green path or lines of the safety net */
+          const greenPaths = [...svg.querySelectorAll("path, line")].filter((el) => {
+            const stroke = el.getAttribute("stroke") || window.getComputedStyle(el).stroke || "";
+            const isGreen = stroke.includes("var(--net-green)") || stroke.includes("rgb(34, 197, 94)") || stroke.includes("#22c55e") || stroke.includes("green");
+            if (!isGreen) return false;
+            const dash = parseFloat(el.getAttribute("stroke-dashoffset") || el.style.strokeDashoffset || "0");
+            const op = parseFloat(el.getAttribute("opacity") || window.getComputedStyle(el).opacity || "1");
+            return dash < 0.9 && op > 0.1;
+          });
+          const hasNet = greenPaths.length >= 2;
+
+          /* Red error ball: look for red circle / ErrorDot */
+          const redCircles = [...svg.querySelectorAll("circle")].filter((c) => {
+            const fill = c.getAttribute("fill") || window.getComputedStyle(c).fill || "";
+            const isRed = fill.includes("var(--net-red)") || fill.includes("var(--danger)") || fill.includes("rgb(239, 68, 68)") || fill.includes("rgb(225, 29, 72)") || fill.includes("#ef4444") || fill.includes("#e11d48") || fill.includes("red");
+            if (!isRed) return false;
+            const r = parseFloat(c.getAttribute("r") || "0");
+            /* check ancestor opacity */
+            let node = c;
+            let visible = true;
+            while (node && node !== svg) {
+              const op = parseFloat(node.getAttribute("opacity") || window.getComputedStyle(node).opacity || "1");
+              if (op < 0.1) { visible = false; break; }
+              node = node.parentElement;
+            }
+            return isRed && r >= 8 && visible;
+          });
+          const hasBall = redCircles.length >= 1;
+
           return {
             ok: true,
             lines,
             activeIndex,
             activeLineText: lines[activeIndex] || "",
             nValue,
+            hasCompleteCaption,
+            hasNet,
+            hasBall,
+            greenPathsCount: greenPaths.length,
+            redCirclesCount: redCircles.length,
           };
-        });
+        }, lang);
 
         totalChecks++;
-        const { ok, activeIndex, activeLineText, nValue, lines, reason } = probeRes;
+        const { ok, activeIndex, activeLineText, nValue, lines, hasCompleteCaption, hasNet, hasBall, reason } = probeRes;
         if (!ok) {
           console.log(`✗ ${tag}: probe failed — ${reason}`);
           failures++;
@@ -132,8 +176,20 @@ try {
           console.log(`✗ ${tag}: except line is active but n = "${nValue}" (expected "0")`);
           failures++;
           redRows.push(`${tag}: active line 1 but n="${nValue}"`);
+        } else if (!hasCompleteCaption) {
+          console.log(`✗ ${tag}: caption cut mid-sentence (missing end of sentence)`);
+          failures++;
+          redRows.push(`${tag}: caption cut mid-sentence`);
+        } else if (!hasNet) {
+          console.log(`✗ ${tag}: stage shows only bare lines, safety net mesh is missing or invisible`);
+          failures++;
+          redRows.push(`${tag}: safety net mesh missing/invisible`);
+        } else if (!hasBall) {
+          console.log(`✗ ${tag}: red error ball missing or invisible at rest`);
+          failures++;
+          redRows.push(`${tag}: red error ball missing/invisible`);
         } else {
-          console.log(`✓ ${tag}: highlight is on except line (line 1: "${activeLineText}") matching n = 0`);
+          console.log(`✓ ${tag}: highlight is on except line, caption is complete, net and ball are visible`);
         }
       } catch (err) {
         console.log(`✗ ${tag}: error — ${String(err).slice(0, 140)}`);

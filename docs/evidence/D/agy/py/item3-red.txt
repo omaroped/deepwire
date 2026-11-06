@@ -1,11 +1,11 @@
-✗ s2-ar-390: highlight sits on line 0 ("try:  n = int("")") while n = "0" (expected line 1: except line)
-✗ s2-ar-360: highlight sits on line 0 ("try:  n = int("")") while n = "0" (expected line 1: except line)
-✗ s2-en-390: highlight sits on line 0 ("try:  n = int("")") while n = "0" (expected line 1: except line)
-✗ s2-en-360: highlight sits on line 0 ("try:  n = int("")") while n = "0" (expected line 1: except line)
+✗ s2-ar-390: stage shows only bare lines, safety net mesh is missing or invisible
+✗ s2-ar-360: stage shows only bare lines, safety net mesh is missing or invisible
+✗ s2-en-390: caption cut mid-sentence (missing end of sentence)
+✗ s2-en-360: caption cut mid-sentence (missing end of sentence)
 
 ============================================================
 FAIL: py-exceptions-s2-active-line (4/4 failures):
-  - s2-ar-390: active line 0 ("try:  n = int("")") with n="0"
-  - s2-ar-360: active line 0 ("try:  n = int("")") with n="0"
-  - s2-en-390: active line 0 ("try:  n = int("")") with n="0"
-  - s2-en-360: active line 0 ("try:  n = int("")") with n="0"
+  - s2-ar-390: safety net mesh missing/invisible
+  - s2-ar-360: safety net mesh missing/invisible
+  - s2-en-390: caption cut mid-sentence
+  - s2-en-360: caption cut mid-sentence

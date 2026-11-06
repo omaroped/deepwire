@@ -63,7 +63,7 @@ const STAGE = "var(--stage-ink)";
    <= 2 lines above the geometry band; the narrower AR wrap keeps the AR
    line-1 clear of the stage's top corner brackets */
 const wrapLines = (s: string): string[] => {
-  const budget = /[\u0600-\u06FF]/.test(s) ? 36 : 44;
+  const budget = /[\u0600-\u06FF]/.test(s) ? 38 : 54;
   if (s.length <= budget) return [s];
   const out: string[] = [];
   let cur = "";
@@ -76,9 +76,10 @@ const wrapLines = (s: string): string[] => {
 };
 
 function Hint({ text }: { text: string }) {
-  const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? [18, 36] : [26];
-  return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
+  const lines = wrapLines(text);
+  const ys = lines.length <= 1 ? [24] : lines.length === 2 ? [16, 32] : [12, 24, 36];
+  const size = lines.length > 2 ? 12.5 : 13.5;
+  return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={size} fill={INK2}>{ln}</Lbl>))}</>;
 }
 
 /* ---------- s1 (census rows 1..4): the halt, redrawn ---------- */
@@ -242,11 +243,13 @@ function NetCompact({ x, w, y, draw, s }: { x: number; w: number; y: number; dra
 
 export function PyExceptionsNetFit({ labels: L, stepT }: { labels: PyExceptionsLabels; stepT: number }) {
   const u = clamp01(stepT);
-  const draw = win(u, 0.05, 0.25);
-  const stretch = 1 + 0.22 * Math.sin(Math.min(1, win(u, 0.55, 0.18)) * Math.PI);
-  const fall = win(u, 0.3, 0.25);
+  const isScrubbing = stepT > 0;
+  const draw = isScrubbing ? win(u, 0.05, 0.25) : 1;
+  const stretch = isScrubbing ? 1 + 0.22 * Math.sin(Math.min(1, win(u, 0.55, 0.18)) * Math.PI) : 1;
+  const fall = isScrubbing ? win(u, 0.3, 0.25) : 1;
   const [bx, by] = bez([195, 108], [240, 138], [300, 158], fall);
-  const ballOn = win(u, 0.28, 0.06);
+  const ballOn = isScrubbing ? win(u, 0.28, 0.06) : 1;
+  const caughtOn = isScrubbing ? win(u, 0.58, 0.1) : 1;
   return (
     <Scene title={L.title} dwg="DWG PY-14 · EXCEPTIONS" accentVar={ACC} w={390} h={230}>
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -263,14 +266,14 @@ export function PyExceptionsNetFit({ labels: L, stepT }: { labels: PyExceptionsL
           </text>,
         ]} />
         {/* the except row flashes green once the catch lands */}
-        <rect x={24} y={77} width={342} height={20} rx={6} fill={GREEN} opacity={0.16 * win(u, 0.62, 0.1)} />
+        <rect x={24} y={77} width={342} height={20} rx={6} fill={GREEN} opacity={0.16 * (isScrubbing ? win(u, 0.62, 0.1) : 1)} />
         {/* D15 §8: the recovered value */}
         <PyVarsTable x={16} y={114} w={130} rowH={20} size={16} titleSize={16} title={L.varsTitle}
           rows={[{ name: "n", value: "0", fresh: true }]} />
         {/* the net draws itself, then stretches on the catch (stepT) */}
         <NetCompact x={230} w={140} y={162} draw={draw} s={stretch} />
-        <Lbl x={214} y={150} size={16} weight={700} anchor="end" fill={GREEN} opacity={win(u, 0.58, 0.1)}>{L.caught}</Lbl>
-        {/* the falling error ball — pure function of stepT */}
+        <Lbl x={214} y={150} size={16} weight={700} anchor="end" fill={GREEN} opacity={caughtOn}>{L.caught}</Lbl>
+        {/* the falling error ball — resting in net at rest, falls on scrub */}
         <g opacity={ballOn}>
           <g transform={`translate(${bx} ${by})`}><ErrorDot /></g>
         </g>

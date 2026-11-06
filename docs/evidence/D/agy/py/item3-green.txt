@@ -1,7 +1,7 @@
-✓ s2-ar-390: highlight is on except line (line 1: "except ValueError:  n = 0") matching n = 0
-✓ s2-ar-360: highlight is on except line (line 1: "except ValueError:  n = 0") matching n = 0
-✓ s2-en-390: highlight is on except line (line 1: "except ValueError:  n = 0") matching n = 0
-✓ s2-en-360: highlight is on except line (line 1: "except ValueError:  n = 0") matching n = 0
+✓ s2-ar-390: highlight is on except line, caption is complete, net and ball are visible
+✓ s2-ar-360: highlight is on except line, caption is complete, net and ball are visible
+✓ s2-en-390: highlight is on except line, caption is complete, net and ball are visible
+✓ s2-en-360: highlight is on except line, caption is complete, net and ball are visible
 
 ============================================================
 PASS: py-exceptions-s2-active-line (4/4 checks green)

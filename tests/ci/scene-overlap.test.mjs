@@ -259,21 +259,21 @@ const ALLOWED = [
   },
   {
     scene: "mac-address", step: "MStepLocal", locale: "ar", kind: "box",
-    text: "L:tableRowLaptop", target: "rect@250,124 670×126",
-    why: "same rider as the EN entry — AR measures 9.8u under the shaping model",
-    owner: "w2", deleteWhen: "same as the EN entry",
+    text: "L:lanBox", target: "rect@36,64 888×284",
+    why: "FL1 s4 class B (w2c5): lanBox lifted to 84 to clear the re-packed table card; AR label pokes 5.8u past the dashed LAN rect at 64",
+    owner: "w2", deleteWhen: "any geometry change to the LAN box (re-measure then)",
   },
   /* ---- by-design container/glyph geometry the new pair laws see (all in
    * Director-ACCEPTED frames): documented here so the laws stay general ---- */
   {
     scene: "dhcp", step: "MStepOffer", locale: "en", kind: "glyph",
-    text: "Dot@160,333", target: "rect@110,258 740×266",
+    text: "Dot@160,320", target: "rect@110,246 740×290",
     why: "the bundle row's own bullet dot (r=4.5, fill=b.color) inside the offer card — part of the row composition, not an overlay",
     owner: "w2", deleteWhen: "the bundle rows change shape (re-check then)",
   },
   {
     scene: "dhcp", step: "MStepOffer", locale: "en", kind: "glyph",
-    text: "Dot@160,333", target: "rect@140,316 680×34",
+    text: "Dot@160,320", target: "rect@140,299 680×42",
     why: "the bundle row's own bullet dot inside its OWN row rect (the extractor's leading-term eval sees the i=0 row) — by construction",
     owner: "w2", deleteWhen: "the bundle rows change shape (re-check then)",
   },
@@ -303,13 +303,13 @@ const ALLOWED = [
   },
   {
     scene: "mac-address", step: "MStepLocal", locale: "en", kind: "glyph",
-    text: "Dot@470,310", target: "rect@36,64 888×284",
+    text: "Dot@470,326", target: "rect@36,64 888×284",
     why: "the blue legend dot (r=7) inside the local-table card — part of the legend composition",
     owner: "w2", deleteWhen: "the legend changes (re-check then)",
   },
   {
     scene: "mac-address", step: "MStepLocal", locale: "en", kind: "glyph",
-    text: "Dot@770,310", target: "rect@36,64 888×284",
+    text: "Dot@770,326", target: "rect@36,64 888×284",
     why: "the green legend dot (r=7) inside the local-table card — same legend composition",
     owner: "w2", deleteWhen: "the legend changes (re-check then)",
   },
@@ -2001,8 +2001,8 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
        positive). Green-after: the LIVE scene holds no firing (the 452u card,
        the ALLOWED entry deleted — any live firing fails the main run red). */
     const osiSrc = fs.readFileSync(path.join(NET, "osi-scene-mobile-steps.tsx"), "utf8");
-    const fixedCard = "x={74} y={240} width={452} height={100}";
-    const rejectedCard = "x={100} y={240} width={340} height={100}";
+    const fixedCard = "x={74} y={240} width={452} height={112}";
+    const rejectedCard = "x={100} y={240} width={340} height={112}";
     const stale = osiSrc
       .replace(fixedCard, rejectedCard)
       .replaceAll("<Lbl x={300} y={276} size={38} weight={700} fill={FLOOR_COLORS[0]} anchor=\"middle\">", "<Lbl x={270} y={276} size={38} weight={700} fill={FLOOR_COLORS[0]} anchor=\"middle\">")
@@ -2112,8 +2112,8 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
   ok(`selftest (unroll): every tcp-udp dynamic site resolved — skipped 23 → ${tcp.skipped}`, tcp.skipped === 0);
   ok(`selftest (unroll): the extractor now sees the helper-expanded card titles, the mapped datagram labels and the use-case rows (texts ${tcp.texts}, targets ${tcp.targets})`, tcp.texts >= 18 && tcp.targets >= 16);
   const tcpSrc = fs.readFileSync(path.join(NET, "tcp-udp-scene-mobile-steps.tsx"), "utf8");
-  const stale = tcpSrc.replace('<Lbl x={530} y={y} size={40} fill={DANGER} anchor="start">', '<Lbl x={470} y={y} size={40} fill={DANGER} anchor="start">');
-  ok(`selftest (fixture): the stale-geometry patch applied (lost-row label 530 → 470, onto the Cross)`, stale !== tcpSrc && stale.includes('<Lbl x={470} y={y} size={40} fill={DANGER} anchor="start">'));
+  const stale = tcpSrc.replace('<Lbl x={530} y={y + 34} size={40} fill={DANGER} anchor="start">', '<Lbl x={470} y={y + 34} size={40} fill={DANGER} anchor="start">');
+  ok(`selftest (fixture): the stale-geometry patch applied (lost-row label 530 → 470, onto the Cross)`, stale !== tcpSrc && stale.includes('<Lbl x={470} y={y + 34} size={40} fill={DANGER} anchor="start">'));
   const tcpLabelsMod = await import(path.join(NET, "tcp-udp-labels.ts"));
   const staleRep = extractScene("tcp-udp", stale, tcpLabelsMod.TCP_UDP_SCENE_LABELS);
   const hit = staleRep.findings.find((f) => f.step === "MStepSpeed" && f.locale === "en" && f.text === "L:lostNoRetry" && f.target === "Cross@492,354");

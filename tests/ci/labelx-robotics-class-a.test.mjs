@@ -27,7 +27,10 @@ const BASE_CONCEPTS = [
   { course: "robotics", id: "rb-frames", steps: 5, xLetterSteps: [1, 2, 4] },
   /* class B+C (ORDERS d6476521): the tick-heading fix (rb-localization)
      and the accepted A/B badge + route-trim (rb-planning) ride THIS law */
-  { course: "robotics", id: "rb-localization", steps: 5 },
+  /* roomTicks (ORDERS 07:18 item 2, Director 08:20): the belief cloud
+     must live INSIDE the room — every tick's two endpoints are checked
+     against the room box at every step/width/lang. */
+  { course: "robotics", id: "rb-localization", steps: 5, roomTicks: true },
   { course: "robotics", id: "rb-planning", steps: 5 },
 ];
 const ALL_WIDTHS = [
@@ -73,11 +76,12 @@ for (const W of WIDTHS) {
             new Promise((r) => setTimeout(r, 6000)),
           ])).catch(() => {});
           await page.waitForTimeout(SETTLE_MS);
-          let m = await page.evaluate(PROBE, { xLetter: Array.isArray(c.xLetterSteps) && c.xLetterSteps.includes(n) });
+          const opts = { xLetter: Array.isArray(c.xLetterSteps) && c.xLetterSteps.includes(n), roomTicks: c.roomTicks === true };
+          let m = await page.evaluate(PROBE, opts);
           if (m.findings.length === 1 && m.findings[0].kind === "stage-missing") {
             await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
             await page.waitForTimeout(SETTLE_MS + 800);
-            m = await page.evaluate(PROBE, { xLetter: Array.isArray(c.xLetterSteps) && c.xLetterSteps.includes(n) });
+            m = await page.evaluate(PROBE, opts);
           }
           for (const f of m.findings) {
             failures++;
@@ -297,6 +301,63 @@ function PROBE(optsArg) {
     const hasX = texts.some((T) => T.str === "x");
     if (!hasX) {
       push("x-letter-missing", "the world-frame x axis letter is missing from the stage (a hide is not a fix)", "xletter@missing");
+    }
+  }
+
+  if (opts.roomTicks) {
+    /* ORDERS 07:18 item 2: the belief particles were drawn OUTSIDE the
+       room walls (left of wall 4–1, above 4–3, below 1–2 @390) — a
+       belief particle outside the map teaches the wrong thing. The row
+       measures the DRAWN geometry: the room box = the union of the four
+       wall strokes (the stage's only sw ≥ 4.5 lines) and the ticks =
+       the stage's round-capped lines (the TickCloud signature — the
+       only round-cap strokes this scene family draws); every VISIBLE
+       tick's BOTH endpoints must lie inside the box. Fail-closed: no
+       walls or no ticks on a room stage is a red, never a pass. */
+    const ctm = (el) => el.getScreenCTM();
+    const endp = (el) => {
+      const M = ctm(el);
+      if (!M) return null;
+      const p = (x, y) => { const q = new DOMPoint(x, y).matrixTransform(M); return { x: q.x, y: q.y }; };
+      return [
+        p(parseFloat(el.getAttribute("x1")), parseFloat(el.getAttribute("y1"))),
+        p(parseFloat(el.getAttribute("x2")), parseFloat(el.getAttribute("y2"))),
+      ];
+    };
+    const walls = [];
+    for (const el of stage.querySelectorAll("line")) {
+      if (parseFloat(getComputedStyle(el).strokeWidth || "0") >= 4.5) walls.push(el);
+    }
+    if (walls.length < 4) {
+      push("room-box-missing", "the room walls were not found on the stage (" + walls.length + " sw≥4.5 lines, expected 4) — the box cannot be measured", "roombox");
+    } else {
+      let bx = Infinity, by = Infinity, bX = -Infinity, bY = -Infinity;
+      for (const w of walls) {
+        const e = endp(w);
+        if (!e) continue;
+        for (const q of e) { bx = Math.min(bx, q.x); by = Math.min(by, q.y); bX = Math.max(bX, q.x); bY = Math.max(bY, q.y); }
+      }
+      let ticks = 0, outside = 0, worst = null;
+      const EPS = 1; /* px — q2 rounding + the sub-pixel CTM wobble */
+      for (const el of stage.querySelectorAll("line")) {
+        if (getComputedStyle(el).strokeLinecap !== "round") continue;
+        if (!vis(el, 0)) continue; /* a faded-out (dropped) particle is not drawn belief */
+        const e = endp(el);
+        if (!e) continue;
+        ticks++;
+        for (const q of e) {
+          const outDist = Math.max(bx - q.x, q.x - bX, by - q.y, q.y - bY);
+          if (outDist > EPS) {
+            outside++;
+            if (!worst || outDist > worst.outDist) worst = { outDist, q };
+          }
+        }
+      }
+      if (ticks === 0) {
+        push("room-ticks-missing", "no round-cap tick lines found on the room stage — the cloud is gone (a hide is not a fix)", "roomticks0");
+      } else if (worst) {
+        push("tick-endpoint-outside-room", outside + "/" + ticks + " tick endpoints outside the room box (" + ri(bx) + "," + ri(by) + ")..(" + ri(bX) + "," + ri(bY) + ") — worst (" + ri(worst.q.x) + "," + ri(worst.q.y) + ") " + worst.outDist.toFixed(1) + " px out", "roomtick@" + ri(worst.q.x) + "," + ri(worst.q.y));
+      }
     }
   }
 

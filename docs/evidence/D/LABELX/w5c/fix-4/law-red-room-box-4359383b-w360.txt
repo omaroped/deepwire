@@ -1,0 +1,5 @@
+LABELX class-A law — 4 failure row(s)
+RED robotics/rb-localization s3 ar@360 [tick-endpoint-outside-room] 43/120 tick endpoints outside the room box (87,202)..(273,341) — worst (125,164) 37.6 px out
+RED robotics/rb-localization s4 ar@360 [tick-endpoint-outside-room] 43/120 tick endpoints outside the room box (87,202)..(273,341) — worst (125,164) 37.6 px out
+RED robotics/rb-localization s3 en@360 [tick-endpoint-outside-room] 43/120 tick endpoints outside the room box (87,202)..(273,341) — worst (125,164) 37.6 px out
+RED robotics/rb-localization s4 en@360 [tick-endpoint-outside-room] 43/120 tick endpoints outside the room box (87,202)..(273,341) — worst (125,164) 37.6 px out

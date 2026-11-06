@@ -1,0 +1,3576 @@
+{
+ "tag": "04-net-d",
+ "steps": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "locales": [
+  "ar",
+  "en"
+ ],
+ "rows": [
+  {
+   "id": "tls",
+   "step": 1,
+   "loc": "ar",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 866.3,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 2,
+   "loc": "ar",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 894.8,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 3,
+   "loc": "ar",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 980.3,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 4,
+   "loc": "ar",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 866.3,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 5,
+   "loc": "ar",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 980.3,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 1,
+   "loc": "ar",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 837.8,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 2,
+   "loc": "ar",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 837.8,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 3,
+   "loc": "ar",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 837.8,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 4,
+   "loc": "ar",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 837.8,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 5,
+   "loc": "ar",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495.8,
+     "b": 923.3,
+     "visibleH": 223.2,
+     "lineHeight": 28.5,
+     "lines": 7.83,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 1,
+   "loc": "ar",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 838.8,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 2,
+   "loc": "ar",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 867.3,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 3,
+   "loc": "ar",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 981.3,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 4,
+   "loc": "ar",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 867.3,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 5,
+   "loc": "ar",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 952.8,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 1,
+   "loc": "ar",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 810.3,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 2,
+   "loc": "ar",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 810.3,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 3,
+   "loc": "ar",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 838.8,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 4,
+   "loc": "ar",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 810.3,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 5,
+   "loc": "ar",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439.8,
+     "b": 895.8,
+     "visibleH": 175.2,
+     "lineHeight": 28.5,
+     "lines": 6.15,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 1,
+   "loc": "en",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495,
+     "b": 979.5,
+     "visibleH": 224,
+     "lineHeight": 28.5,
+     "lines": 7.86,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 2,
+   "loc": "en",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 523,
+     "b": 1121.5,
+     "visibleH": 196,
+     "lineHeight": 28.5,
+     "lines": 6.88,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 3,
+   "loc": "en",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495,
+     "b": 1179,
+     "visibleH": 224,
+     "lineHeight": 28.5,
+     "lines": 7.86,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 4,
+   "loc": "en",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495,
+     "b": 1065,
+     "visibleH": 224,
+     "lineHeight": 28.5,
+     "lines": 7.86,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 5,
+   "loc": "en",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495,
+     "b": 1179,
+     "visibleH": 224,
+     "lineHeight": 28.5,
+     "lines": 7.86,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 1,
+   "loc": "en",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495,
+     "b": 979.5,
+     "visibleH": 224,
+     "lineHeight": 28.5,
+     "lines": 7.86,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 2,
+   "loc": "en",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495,
+     "b": 979.5,
+     "visibleH": 224,
+     "lineHeight": 28.5,
+     "lines": 7.86,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 3,
+   "loc": "en",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495,
+     "b": 979.5,
+     "visibleH": 224,
+     "lineHeight": 28.5,
+     "lines": 7.86,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 4,
+   "loc": "en",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495,
+     "b": 1093.5,
+     "visibleH": 224,
+     "lineHeight": 28.5,
+     "lines": 7.86,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 5,
+   "loc": "en",
+   "vp": "390x844",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 390,
+    "vh": 844,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 788,
+       "b": 832
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 424,
+     "l": 25,
+     "r": 365,
+     "inVp": true,
+     "svgW": 338,
+     "svgH": 190.1,
+     "frameH": 240,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 538,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 240
+      }
+     }
+    },
+    "narration": {
+     "t": 495,
+     "b": 1150.5,
+     "visibleH": 224,
+     "lineHeight": 28.5,
+     "lines": 7.86,
+     "dockTop": 719
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 1,
+   "loc": "en",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439,
+     "b": 1009,
+     "visibleH": 176,
+     "lineHeight": 28.5,
+     "lines": 6.18,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 2,
+   "loc": "en",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 467,
+     "b": 1122.5,
+     "visibleH": 148,
+     "lineHeight": 28.5,
+     "lines": 5.19,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 3,
+   "loc": "en",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439,
+     "b": 1180,
+     "visibleH": 176,
+     "lineHeight": 28.5,
+     "lines": 6.18,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 4,
+   "loc": "en",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439,
+     "b": 1066,
+     "visibleH": 176,
+     "lineHeight": 28.5,
+     "lines": 6.18,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "tls",
+   "step": 5,
+   "loc": "en",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439,
+     "b": 1208.5,
+     "visibleH": 176,
+     "lineHeight": 28.5,
+     "lines": 6.18,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 1,
+   "loc": "en",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439,
+     "b": 980.5,
+     "visibleH": 176,
+     "lineHeight": 28.5,
+     "lines": 6.18,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 2,
+   "loc": "en",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439,
+     "b": 980.5,
+     "visibleH": 176,
+     "lineHeight": 28.5,
+     "lines": 6.18,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 3,
+   "loc": "en",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439,
+     "b": 980.5,
+     "visibleH": 176,
+     "lineHeight": 28.5,
+     "lines": 6.18,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 4,
+   "loc": "en",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439,
+     "b": 1094.5,
+     "visibleH": 176,
+     "lineHeight": 28.5,
+     "lines": 6.18,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "step": 5,
+   "loc": "en",
+   "vp": "360x740",
+   "checks": {
+    "F1_stageOnScreen": true,
+    "F2_controlsOnScreen": true,
+    "F3_textOnScreen": true,
+    "F4_noOverlap": true,
+    "F5_noHScroll": true
+   },
+   "m": {
+    "vw": 360,
+    "vh": 740,
+    "controls": {
+     "prev": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "next": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 684,
+       "b": 728
+      }
+     },
+     "playpause": {
+      "found": true,
+      "inVp": true,
+      "hit": true,
+      "cover": null,
+      "rect": {
+       "t": 28,
+       "b": 72
+      }
+     }
+    },
+    "stage": {
+     "t": 184,
+     "b": 368,
+     "l": 25,
+     "r": 335,
+     "inVp": true,
+     "svgW": 308,
+     "svgH": 173.3,
+     "frameH": 184,
+     "svgFitsW": 1,
+     "svgScrolls": 0,
+     "dbg": {
+      "rowH": 434,
+      "rowDisplay": "block",
+      "colDisplay": "block",
+      "colFlex": "0 1 auto",
+      "cardDisplay": "block",
+      "cardFlex": "0 1 auto",
+      "frameFlex": "0 1 auto",
+      "frameOverflow": "auto",
+      "frameParent": {
+       "tag": "DIV",
+       "cls": "relative w-full select-none ",
+       "disp": "block",
+       "h": 184
+      }
+     }
+    },
+    "narration": {
+     "t": 439,
+     "b": 1151.5,
+     "visibleH": 176,
+     "lineHeight": 28.5,
+     "lines": 6.18,
+     "dockTop": 615
+    },
+    "hscroll": {
+     "doc": 0,
+     "dlg": 0
+    }
+   }
+  }
+ ]
+}

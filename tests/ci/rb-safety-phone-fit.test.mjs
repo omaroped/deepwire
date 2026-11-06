@@ -21,6 +21,7 @@ const SEED = `try { localStorage.setItem("deepwire-terms-v1", ${JSON.stringify(J
 const VIEWPORTS = [
   { width: 390, height: 844 },
   { width: 360, height: 740 },
+  { width: 1440, height: 900 },
 ];
 const LOCALES = ["ar", "en"];
 const STEPS = [1, 2, 3, 4, 5];
@@ -43,15 +44,18 @@ const MEASURE = (step) => {
   out.svgOver = +(sr.bottom - fr.bottom).toFixed(1);
 
   if (step === 2) {
-    const allTexts = Array.from(svg.querySelectorAll("text"))
-      .map(e => ({
-        text: e.textContent.trim(),
-        y: parseFloat(e.getAttribute("y") || "0")
-      }))
-      .filter(l => l.y >= 0);
-    const cobotMatches = allTexts.filter(l => l.text.includes("collaborative") || l.text.includes("تعاونية"));
-    out.cobotMatchesCount = cobotMatches.length;
-    out.crossesGround = cobotMatches.some(l => l.y >= 185 && l.y <= 215);
+    const isPhoneStage = svg.getAttribute("viewBox")?.includes("228");
+    if (isPhoneStage) {
+      const allTexts = Array.from(svg.querySelectorAll("text"))
+        .map(e => ({
+          text: e.textContent.trim(),
+          y: parseFloat(e.getAttribute("y") || "0")
+        }))
+        .filter(l => l.y >= 0);
+      const cobotMatches = allTexts.filter(l => l.text.includes("collaborative") || l.text.includes("تعاونية"));
+      out.cobotMatchesCount = cobotMatches.length;
+      out.crossesGround = cobotMatches.some(l => l.y >= 185 && l.y <= 215);
+    }
   }
 
   if (step === 4) {
@@ -81,6 +85,31 @@ const MEASURE = (step) => {
       const gapX = cr.left - gr.right;
       out.gripperCartGap = overlap ? -Math.max(gr.right - cr.left, cr.right - gr.left) : gapX;
     }
+
+    // Subtitle crossing check at 1440 (Director REOPEN 18:40 R3)
+    const subtitle = Array.from(svg.querySelectorAll("text")).find(t => 
+      t.textContent.includes("سريع في الفراغ") || t.textContent.includes("slowing as you approach") ||
+      t.textContent.includes("يقف عند الاقتراب") || t.textContent.includes("before contact occurs")
+    );
+    const worker = svg.querySelector('path[d*="Q"]')?.closest("g");
+    const dashed = Array.from(svg.querySelectorAll("circle")).filter(c => c.getAttribute("stroke-dasharray"));
+    if (subtitle) {
+      const subR = subtitle.getBoundingClientRect();
+      const conflicts = [];
+      if (worker) {
+        const wr = worker.getBoundingClientRect();
+        const overlap = !(subR.right <= wr.left || subR.left >= wr.right || subR.bottom <= wr.top || subR.top >= wr.bottom);
+        if (overlap) conflicts.push("person figure");
+      }
+      for (const d of dashed) {
+        const dr = d.getBoundingClientRect();
+        const overlap = !(subR.right <= dr.left || subR.left >= dr.right || subR.bottom <= dr.top || subR.top >= dr.bottom);
+        if (overlap) conflicts.push("cart dashed zone circle");
+      }
+      if (conflicts.length > 0) {
+        out.subtitleCrossed = conflicts.join(", ");
+      }
+    }
   }
 
   return out;
@@ -106,8 +135,9 @@ const BASE = server.base;
 const census = { rows: [] };
 
 for (const vp of vws) {
+  const isMob = vp.width < 640;
   for (const loc of locs) {
-    const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+    const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: isMob ? 2 : 1, isMobile: isMob, hasTouch: isMob, serviceWorkers: "block" });
     await ctx.addInitScript(SEED);
     const page = await ctx.newPage();
     for (const step of steps) {
@@ -147,6 +177,10 @@ for (const vp of vws) {
           if (step === 4 && m.gripperCartGap !== undefined && m.gripperCartGap < 8) {
             ok = false;
             why.push(`gripper touches/overlaps cart: air ${m.gripperCartGap.toFixed(1)} < 8 px`);
+          }
+          if (step === 4 && m.subtitleCrossed) {
+            ok = false;
+            why.push(`subtitle line crossed by: ${m.subtitleCrossed}`);
           }
         }
         if (!ok) {

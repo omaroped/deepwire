@@ -70,7 +70,11 @@ const ARM_BASE_PX = { x: 360, y: FLOOR_Y - q2(0.12 * ARM_VIEW.pxPerM) };
    radii around each (the radii live in rb-safety-zones — the law test
    pins the speed thresholds to THEIR crossings of the person's walk);
    the person walks toward the rover (the §5 demo). */
-const YARD_VIEW: View = fitView({ minX: -0.2, minY: -0.2, maxX: 3.4, maxY: 2.4 }, 620, 300, 22);
+const YARD_FIT = fitView({ minX: -0.2, minY: -0.2, maxX: 3.4, maxY: 2.4 }, 620, 300, 22);
+const YARD_VIEW: View = makeView(
+  { x: YARD_FIT.origin.x, y: q2(YARD_FIT.origin.y + 60) },
+  YARD_FIT.pxPerM
+);
 const ARM_AT: View = makeView(
   { x: q2(YARD_VIEW.toScreen(ARM_AT_M).x), y: q2(YARD_VIEW.toScreen(ARM_AT_M).y) },
   YARD_VIEW.pxPerM

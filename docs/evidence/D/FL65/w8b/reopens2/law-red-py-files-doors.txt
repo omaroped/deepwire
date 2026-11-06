@@ -1,0 +1,43 @@
+✓ the scene owns the SSR-safe narrow branch (useNarrowViewport 640)
+✓ the mobile composition renders the 390×680 Scene
+✓ the census-red steps ride the compact 390×230 bounded-fit redraw (routed)
+✓ every authored Lbl size ≥ 16 u (min 16)
+✓ every authored chip fontSize ≥ 16 u (min 16)
+✓ all 67 literal x coordinates inside 0..390
+✓ all 62 literal y coordinates inside 0..680
+✓ the mobile file imports the typed labels (no inline catalog)
+✓ py-files EN label title carries no Arabic-Indic digits
+✓ py-files EN label s1Hint carries no Arabic-Indic digits
+✓ py-files EN label s2Hint carries no Arabic-Indic digits
+✓ py-files EN label s3Hint carries no Arabic-Indic digits
+✓ py-files EN label s4Hint carries no Arabic-Indic digits
+✓ py-files EN label s5Hint carries no Arabic-Indic digits
+✓ py-files EN label readMode carries no Arabic-Indic digits
+✓ py-files EN label writeMode carries no Arabic-Indic digits
+✓ py-files EN label appendMode carries no Arabic-Indic digits
+✓ py-files EN label doorRead carries no Arabic-Indic digits
+✓ py-files EN label doorWrite carries no Arabic-Indic digits
+✓ py-files EN label doorAppend carries no Arabic-Indic digits
+✓ py-files EN label bufferToDisk carries no Arabic-Indic digits
+✓ py-files EN label readAll carries no Arabic-Indic digits
+✓ py-files EN label readLine carries no Arabic-Indic digits
+✓ py-files EN label readLines carries no Arabic-Indic digits
+✓ py-files EN label laneOk carries no Arabic-Indic digits
+✓ py-files EN label laneErr carries no Arabic-Indic digits
+✓ py-files EN label withCloses carries no Arabic-Indic digits
+✓ py-files EN label evenOnError carries no Arabic-Indic digits
+✓ py-files EN label utf8Chip carries no Arabic-Indic digits
+✓ py-files EN label safeArabic carries no Arabic-Indic digits
+✓ py-files EN label brokenText carries no Arabic-Indic digits
+✓ py-files EN label agreeVsGuess carries no Arabic-Indic digits
+✓ py-files EN label varsTitle carries no Arabic-Indic digits
+✗ s1 door-band geometry readable (mode/caption/table/panel ys) — got false, want true
+✗ s1 mode∩caption pitch >= 20 u (capY 176 − modeY NaN) — got false, want true
+✗ s1 mode lane clears the vars table (modeY NaN − 10 >= tableY 84 + 60) — got false, want true
+✗ s1 caption box clears the DWG plate top 186 (capY 176 + 10 <= 185) — got false, want true
+✗ s1 the key does not fly the door band (the y-keyframe flight retired) — got false, want true
+✗ s1 the key is seated inside the panel band beside the mode argument — got false, want true
+✓ s1 the three door captions remain on stage (anti-hide: doorRead/doorWrite/doorAppend)
+✓ s1 the three mode letters remain (anti-hide: readMode/writeMode/appendMode)
+✓ py-files file py-files-scene.tsx ≤ 400 lines (364)
+✓ py-files file py-files-scene-mobile.tsx ≤ 400 lines (303)

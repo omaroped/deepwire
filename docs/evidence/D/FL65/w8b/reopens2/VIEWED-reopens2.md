@@ -61,3 +61,53 @@ hint loses its third wrap line ("…readlines() a" — the 02:57 cut, live in th
 36 wrap) — healed in the fix commit with w6d's accepted per-script budget.
 
 The py-files fix + law rows land in the NEXT commit (one commit+push per concept).
+
+## py-files s1/s3 — AFTER the fix (the second commit)
+
+The fix (layout only, every string kept): mode lane y152 / caption lane y174 (pitch 22 —
+the boxes' ±10 u air); the stroked door-card rects retired (disclosed decorative chrome —
+they are what the captions crossed); the key FLIGHT retired (it rode y164 through the
+door text lanes and rested on the 'a' door) and the key glyph re-seated INSIDE the panel
+band at the line's end, beside the mode argument it names (translate 330 62 — inside
+46..78, 34 u clear of the code text); the vars table y84→80 (frees the band: 140 → mode
+142 → caption 164..184 → plate 186, 2 u air on every boundary); per-script hint wrap
+AR 40 / Latin 44 (the w6d d876ecc4 pattern) — the EN s3 hint's "…readlines() a list"
+line survives the 2-line slice (the 02:57 cut) AND the AR «قائمة» is back (the 36 budget
+measured the pair at 37 chars with the bidi isolates — a second content loss found on
+the frame read and healed in the same pass).
+
+**The law: tests/ci/py-files-scene-phone.test.mjs section F — BORN RED 6/6 on the
+pre-fix bytes** (`law-red-py-files-doors.txt`: pitch 17 < 20, the y:[210, flight
+present, no seat, caption 176+10 > 185, modeY unreadable fail-closed) **→ GREEN**
+(`law-green-py-files-doors.txt`: pitch 22, no flight, the seat inside 46..78, caption
+184 ≤ 185, the anti-hide rows green). No gate weakened — the section is a pure append.
+
+**The probe: 31 born-RED rows → 7 AFTER rows, every owed crossing class 0**
+(`labelx-after.txt`): mode∩caption 6→0, KeyCard-ON-caption 6→0; the 7 residuals are the
+hint-band metric class (2 px @390 en, the ar@360 7 px py-exceptions row) — the same
+disclosed accepted class, BASELINE-proven on the accepted py-lists.
+
+All 8 AFTER frames opened LITERALLY (DPR2, clip 0, svgH 182.8 @360 / 200.5 @390,
+svgOver −1.2/−39.5 — the accepted in-band signature; MD5SUMS-reopens2-py-files.txt 8
+rows md5sum -c OK):
+
+| frame | what the opened pixels show |
+|---|---|
+| py-files-w390-s1-ar-reopens2.png | the key glyph seated inside the panel card clear of `f = open("data.txt", "r")`; the vars table whole; the door columns — ●r/●w/●a with lamps on one lane, «قراءة فقط / كتابة من الصفر / إلحاق في النهاية» on their own lane — nothing touching, clear of the DWG plate |
+| py-files-w390-s1-en-reopens2.png | same body in EN: "read only / from scratch / append at end" lanes clear; the hint complete |
+| py-files-w390-s3-ar-reopens2.png | «قائمة» BACK on hint line 2 (complete sentence); the three reader chips clear of each other and the plate |
+| py-files-w390-s3-en-reopens2.png | "…readlines() a list" whole (the 02:57 cut healed); chips clear |
+| py-files-w360-s1-ar/-en-reopens2.png | the 360 pair: the same clean signature, the door lanes clear at the tighter width |
+| py-files-w360-s3-ar/-en-reopens2.png | the 360 pair: «قائمة» and "a list" whole, chips clear |
+
+Gates: py-files-phone-fit GREEN 8/8 re-banked; py-files-line-phone (w1i's D15 law, the
+lane guard) PASS; py-files-scene-phone GREEN incl. section F; tsc 0; eslint 0 touched;
+no-arabic-literals 23/23; d18-fit FIT_ONLY=py-files PASS; scene-overlap at its
+pre-existing 13 (0 added).
+**Disclosed pre-existing RED (stash-proven, not grown by this commit)**:
+py-phone-title-card-air prints the same 2 aggregate rows (20/300 under the 4 px air
+floor + 1/300 bracket/stage-top) on the PRE-FIX bytes — identical py-files airs
+(1.8/1.3/2.8/2.3 px) with only the AR line-2 text differing; structural: the compact
+46 u hint band needs 4+20+2+20+4 = 50 u to satisfy both 4 px floors — impossible, which
+is why the rows span py-conditions (w7c's), py-files and py-libraries (the restored
+tip's state). Cross-lane redesign — not this commit's order, disclosed for routing.

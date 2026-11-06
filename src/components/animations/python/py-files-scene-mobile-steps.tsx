@@ -18,17 +18,36 @@
    D15-LINE (Director 00:22 on red map 89bc6901 — the line+vars half
    of the py-files rows, this lane): s1+s3 now run the SHARED
    PyCodePanel (bar on the census line) + PyVarsTable (exact census
-   rows) at the py-conditions-fit grid — panel y46, table y84
-   (rowH 20), geometry compressed under the cell (y146..182):
-   s1 the three mode doors keep lamp+mode+caption each (h36 cards);
-   s3 the reader trio rides as the three grade chips. Disclosed
-   retires (never a hide — the information rides the surface that
-   already carries it, w7c rule): s1's standalone file-glyph row
-   (data.txt IS the panel line + the s2 table row), the door beams
-   and the key flight's beam targets (the lamps keep the r→w→a
-   beat, the flight keeps its desktop timing), s3's file column and
-   pour plays (the T3 lines ride s2's stage + the narration's
-   worked example; the grades ride the chips + the narration).
+   rows) at the py-conditions-fit grid — panel y46, table y80
+   (rowH 20), geometry compressed under the cell (y142..184):
+   s1 the three mode doors keep lamp+mode+caption each as bare
+   columns; s3 the reader trio rides as the three grade chips.
+   REOPENS2 (ORDERS 00:37 crossings, Director 09:19): the door-band
+   re-layout — mode lane y152, caption lane y174 (pitch 22; the old
+   159/176 pitch 17 grazed: the 16 u Plex glyph boxes measure ±10 u
+   and the caption box also crossed the door cards' bottom stroke
+   182 and reached the DWG plate top 186 — the watcher's exact
+   "captions sit ON the door boxes' bottom stroke"); the stroked
+   door-card rects RETIRE (disclosed decorative chrome — the
+   stroked cards are what the captions crossed; the doors read as
+   lamp + mode letter + name); the key FLIGHT retires (it rode
+   y164 straight through the door text lanes and RESTED on the 'a'
+   door — the probe's KeyCard-ON-append-caption rows) and the key
+   glyph is RE-SEATED inside the panel band at the line's end,
+   beside the mode argument it names; the lamps keep the r→w→a
+   beat. Per-script hint wrap (the w6d d876ecc4 pattern): AR gets
+   40, Latin 44 — BOTH s3 hints keep every word in 2 lines (the EN
+   third line "…readlines() a list" was the 02:57 cut; the AR
+   «قائمة» was sliced the same way — the 36 budget measured the
+   pair at 37 chars with the bidi isolates; AR renders ~4.4 u/char
+   so a 40-char line is ~176 u, deep inside the bracket-clear
+   span). Disclosed retires (never a hide — the information rides
+   the surface that already carries it, w7c rule): s1's standalone
+   file-glyph row (data.txt IS the panel line + the s2 table row),
+   the door beams and the key flight's beam targets (the lamps
+   keep the r→w→a beat), s3's file column and pour plays (the T3
+   lines ride s2's stage + the narration's worked example; the
+   grades ride the chips + the narration).
    Steps 2/4/5 stay on the 680 composition (their D15 panels landed
    with the fleet's redraw). File budget <= 400 (W6-P6.1).
    ============================================================ */
@@ -46,14 +65,22 @@ import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 const INK2 = "var(--ink-2)", INK3 = "var(--ink-3)";
 const STAGE = "var(--stage-ink)";
 
-/* greedy wrap at 36 chars — <= 2 lines, clear of the corner brackets */
+/* per-script wrap budget — AR 40 / Latin 44: BOTH s3 hints keep
+   every word in 2 lines (the EN third line "…readlines() a list"
+   was the 02:57 cut; the AR «قائمة» was sliced the same way — the
+   old 36 budget measured the pair at 37 chars with the bidi
+   isolates; AR renders ~4.4 u/char (measured on the served frames)
+   so a 40-char line is ~176 u, deep inside the bracket-clear span;
+   the w6d d876ecc4 per-script pattern for py-exceptions).
+   <= 2 lines above the geometry band. */
 const wrapLines = (s: string): string[] => {
-  if (s.length <= 36) return [s];
+  const budget = /[\u0600-\u06FF]/.test(s) ? 40 : 44;
+  if (s.length <= budget) return [s];
   const out: string[] = [];
   let cur = "";
   for (const w of s.split(" ")) {
     const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 36 && cur) { out.push(cur); cur = w; } else { cur = cand; }
+    if (cand.length > budget && cur) { out.push(cur); cur = w; } else { cur = cand; }
   }
   if (cur) out.push(cur);
   return out;
@@ -82,23 +109,27 @@ export function PyFilesDoorsFit({ labels: L }: { labels: PyFilesLabels }) {
         <PyCodePanel x={16} y={46} w={358} lineNumbers={false} size={16} active={0} lines={[
           [["f", VIOLET], [" = ", INK2], ["open(", VIOLET], ["\"data.txt\"", GREEN], [", ", INK2], ["\"r\"", AMBER], [")", INK2]],
         ]} />
-        <PyVarsTable x={16} y={84} w={358} rowH={20} size={16} titleSize={16} title={L.varsTitle} rows={[
+        <PyVarsTable x={16} y={80} w={358} rowH={20} size={16} titleSize={16} title={L.varsTitle} rows={[
           { name: "f", value: "TextIOWrapper 'r'", fresh: true },
         ]} />
-        {/* the three mode doors — lamp + mode + caption, under the cell */}
+        {/* the three mode doors — lamp + mode + caption as bare columns
+            (the stroked card rects retire: the compact band cannot hold
+            two 16 u lanes inside cards — the captions crossed the bottom
+            stroke, the 00:37 class; pitch 22 = the boxes' ±10 u air) */}
         {doors.map((d, i) => (
           <motion.g key={d.cap} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 + i * 0.25, duration: 0.5, ease: CURVE.standard }}>
-            <rect x={d.x - 55} y={146} width={110} height={36} rx={9} fill="var(--card)" stroke={d.c} strokeWidth={2} />
-            <circle cx={d.x - 36} cy={154} r={5} fill="none" stroke={INK3} strokeWidth={1.6} opacity={0.6} />
-            <motion.g initial={{ opacity: 0.35 }} animate={{ opacity: [0.35, 0.35, 1, 1], scale: [1, 1, 1.6, 1] }} transition={{ delay: lampAt[i], duration: 0.5, times: [0, 0.45, 0.7, 1] }} style={{ transformOrigin: `${d.x - 36}px 154px` }}><circle cx={d.x - 36} cy={154} r={5} fill={d.c} /></motion.g>
-            <Lbl x={d.x - 24} y={159} size={16} weight={800} anchor="start" fill={d.c}>{d.mode}</Lbl>
-            <Lbl x={d.x} y={176} size={16} fill={d.c}>{d.cap}</Lbl>
+            <circle cx={d.x - 12} cy={152} r={5} fill="none" stroke={INK3} strokeWidth={1.6} opacity={0.6} />
+            <motion.g initial={{ opacity: 0.35 }} animate={{ opacity: [0.35, 0.35, 1, 1], scale: [1, 1, 1.6, 1] }} transition={{ delay: lampAt[i], duration: 0.5, times: [0, 0.45, 0.7, 1] }} style={{ transformOrigin: `${d.x - 12}px 152px` }}><circle cx={d.x - 12} cy={152} r={5} fill={d.c} /></motion.g>
+            <Lbl x={d.x} y={152} size={16} weight={800} anchor="start" fill={d.c}>{d.mode}</Lbl>
+            <Lbl x={d.x} y={174} size={16} fill={d.c}>{d.cap}</Lbl>
           </motion.g>
         ))}
-        {/* the key card flies r → w → a (the desktop beats) */}
-        <motion.g initial={{ opacity: 0, x: 195, y: 210 }} animate={{ opacity: [0, 1, 1, 1], x: [195, 71, 71, 195, 195, 319, 319], y: [210, 164, 164, 164, 164, 164, 164] }} transition={{ delay: 1.15, duration: 2.7, times: [0, 0.26, 0.4, 0.58, 0.72, 0.92, 1], ease: "linear", opacity: { delay: 1.15, duration: 0.3 } }}>
-          <KeyCard />
-        </motion.g>
+        {/* the key seats INSIDE the panel band at the line's end — beside
+            the mode argument it names (the flight retired: it rode y164
+            through the door text lanes and rested on the 'a' door) */}
+        <Fade delay={1.15}>
+          <g transform="translate(330 62)"><KeyCard /></g>
+        </Fade>
       </motion.g>
     </Scene>
   );

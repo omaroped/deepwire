@@ -3,7 +3,7 @@
  "base": "http://localhost:4171",
  "frames": [
   {
-   "id": "py-exceptions",
+   "id": "py-files",
    "lang": "ar",
    "w": 360,
    "step": 1,
@@ -11,10 +11,21 @@
    "svgOver": -1.2,
    "svgH": 182.8,
    "frameCh": 184,
-   "file": "docs/evidence/D/FL65/w8b/frames/py-exceptions/py-exceptions-w360-s1-ar-reopens2.png"
+   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w360-s1-ar-reopens2.png"
   },
   {
-   "id": "py-exceptions",
+   "id": "py-files",
+   "lang": "ar",
+   "w": 360,
+   "step": 3,
+   "clipPx": 0,
+   "svgOver": -1.2,
+   "svgH": 182.8,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w360-s3-ar-reopens2.png"
+  },
+  {
+   "id": "py-files",
    "lang": "en",
    "w": 360,
    "step": 1,
@@ -22,10 +33,21 @@
    "svgOver": -1.2,
    "svgH": 182.8,
    "frameCh": 184,
-   "file": "docs/evidence/D/FL65/w8b/frames/py-exceptions/py-exceptions-w360-s1-en-reopens2.png"
+   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w360-s1-en-reopens2.png"
   },
   {
-   "id": "py-exceptions",
+   "id": "py-files",
+   "lang": "en",
+   "w": 360,
+   "step": 3,
+   "clipPx": 0,
+   "svgOver": -1.2,
+   "svgH": 182.8,
+   "frameCh": 184,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w360-s3-en-reopens2.png"
+  },
+  {
+   "id": "py-files",
    "lang": "ar",
    "w": 390,
    "step": 1,
@@ -33,10 +55,21 @@
    "svgOver": -39.5,
    "svgH": 200.5,
    "frameCh": 240,
-   "file": "docs/evidence/D/FL65/w8b/frames/py-exceptions/py-exceptions-w390-s1-ar-reopens2.png"
+   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w390-s1-ar-reopens2.png"
   },
   {
-   "id": "py-exceptions",
+   "id": "py-files",
+   "lang": "ar",
+   "w": 390,
+   "step": 3,
+   "clipPx": 0,
+   "svgOver": -39.5,
+   "svgH": 200.5,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w390-s3-ar-reopens2.png"
+  },
+  {
+   "id": "py-files",
    "lang": "en",
    "w": 390,
    "step": 1,
@@ -44,7 +77,18 @@
    "svgOver": -39.5,
    "svgH": 200.5,
    "frameCh": 240,
-   "file": "docs/evidence/D/FL65/w8b/frames/py-exceptions/py-exceptions-w390-s1-en-reopens2.png"
+   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w390-s1-en-reopens2.png"
+  },
+  {
+   "id": "py-files",
+   "lang": "en",
+   "w": 390,
+   "step": 3,
+   "clipPx": 0,
+   "svgOver": -39.5,
+   "svgH": 200.5,
+   "frameCh": 240,
+   "file": "docs/evidence/D/FL65/w8b/frames/py-files/py-files-w390-s3-en-reopens2.png"
   }
  ]
 }

@@ -124,7 +124,7 @@ function StepRead({ labels: L }: { labels: PyTuplesLabels }) {
       <PyCodePanel x={206} y={110} w={168} lineNumbers={false} size={16} active={0} stroke={DANGER}
         lines={[[["t", VIOLET], ["[0]", CYAN], [" = ", INK2], ["99", DANGER]]]} />
       <Stamp x={140} y={139} delay={1.35} from={1.4}><Lbl x={140} y={139} size={16} weight={800} fill={GREEN}>10</Lbl></Stamp>
-      <PyVarsTable x={16} y={150} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={16} y={340} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "t", value: "(10, 20, 30)" }]} />
       {/* the frozen strip + index rail — the group SHAKES on the write attempt */}
       <Fade delay={0.3} dy={12}>

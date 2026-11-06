@@ -142,10 +142,10 @@ function StepRead({ labels: L }: { labels: PyTuplesLabels }) {
       <Stamp x={292} y={362} delay={1.35} from={1.4}>
         <Lbl x={292} y={362} size={15} weight={800} anchor="middle" fill={GREEN}>10</Lbl>
       </Stamp>
-      <motion.path d="M 300 332 C 302 302 305 276 308 251" fill="none" stroke={GREEN} strokeWidth={2}
+      <motion.path d="M 284 332 L 284 251" fill="none" stroke={GREEN} strokeWidth={2}
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.75, duration: 0.5, ease: "linear" }} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.15 }}>
-        {arrowHead(308, 248, -87, GREEN)}
+        {arrowHead(284, 248, -90, GREEN)}
       </motion.g>
       <motion.rect x={272} y={187} width={76} height={58} rx={8} fill="none" stroke={GREEN} strokeWidth={2.4}
         initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1, 0] }} transition={{ delay: 1.3, duration: 0.9, times: [0, 0.25, 0.45, 0.75, 1] }} />

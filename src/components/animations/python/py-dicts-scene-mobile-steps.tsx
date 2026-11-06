@@ -21,14 +21,11 @@
    Phone-local compact pieces (the accepted py-libraries VarsRow
    idiom — the shared PyVarsTable's 40 u chrome cannot fit the 230
    canvas; the row carries data-dw-vars so the §8 phone-vars probe
-   still finds the cell, visible in the first view at BOTH widths):
-   - VarsRow: the one binding at h22 (name = value + the §8 title
-     right-anchored), green fresh bar.
-   - KeyChipRow: the cabinet drawer INLINE inside ONE cabinet rect
-     (violet key chip h16 + the value right-anchored, 19 u pitch) —
-     the straddling plate/handle of the parts MDrawer are decorative
-     chrome; the key->value pair (the drawer's truth) is fully drawn.
-   - MissingRow: the danger-dashed absent-key row (MMissing inline).
+   still finds the cell): VarsRow (the one binding at h22, green
+   fresh bar), KeyChipRow (the drawer INLINE in one cabinet rect,
+   19 u pitch — the parts MDrawer's straddling chrome was
+   decorative; the key->value pair is fully drawn), MissingRow
+   (the danger-dashed absent-key row).
 
    Disclosed retires (never a hide — the narration card below the
    stage already carries the teaching VERBATIM, w7c precedent):
@@ -39,25 +36,29 @@
      «فلا ينهار البرنامج» + «علامة الغياب» + the «—» badge to the
      pocket («تعود الشارة "—" إلى الجيب بدل الإنذار»); the missing
      row + pocket + both flights stay on stage.
-   Steps 2/4/5 (the uncensus'd s2/s4/s5) stay on the 680 composition
-   in py-dicts-scene-mobile.tsx until their own order.
+   FL52-rows-w7c (Director IM 02:59, the w3e allsteps census 4eccd8e):
+   the REMAINING steps s2/s4/s5 re-authored compact 390x230 below — the
+   390x680 canvas retires with its last step (ALL five steps now ride
+   the bounded-fit redraws; the router is a pure 5-way switch; the
+   parts barrel deleted with its last importer). The disclosed retires
+   are quoted per Fit in the FL52 block below.
    File budget <= 400 (W6-P6.1).
    ============================================================ */
 
 import React from "react";
 import { motion } from "framer-motion";
 import { Scene, Lbl, Check, Cross } from "../shared";
-import { ACC, CYAN, GREEN, VIOLET, DANGER, Fade, Pop } from "./py-dicts-kit";
+import { ACC, AMBER, CYAN, GREEN, VIOLET, DANGER, Fade, Pop, clamp01, lerp, win } from "./py-dicts-kit";
 import type { PyDictsLabels } from "./py-dicts-labels";
 import { pyDictsTexts } from "./py-dicts-scene-texts";
-import { PyCodePanel, PyLitValue } from "./py-code-panel";
+import { PyCodePanel, PyLitValue, PyVarsTable } from "./py-code-panel";
 import { CodeTspan } from "../scene-text";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
 const INK2 = "var(--ink-2)", INK3 = "var(--ink-3)", CARD = "var(--card)";
 const STAGE = "var(--stage-ink)";
 
-/* greedy wrap at 40 chars — <= 2 lines above the geometry band */
+/* greedy wrap at 40 chars — <= 2 hint lines */
 const wrapLines = (s: string): string[] => {
   if (s.length <= 40) return [s];
   const out: string[] = [];
@@ -76,12 +77,11 @@ function Hint({ text }: { text: string }) {
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
 }
 
-/* the one-binding §8 row (data-dw-vars so the phone-vars probe finds
-   it; green fresh bar) — the PyVarsTable DOM shape: the NAME and the
-   VALUE ride SEPARATE text nodes (the cell-order probe governs the
-   value's brace carrier per text), the value an LTR island */
+/* the one-binding §8 row (data-dw-vars; green fresh bar) — the NAME
+   and the VALUE ride SEPARATE text nodes (the cell-order probe
+   governs the value's brace carrier), the value an LTR island */
 function VarsRow({ y, name, valueNode, value, title }: {
-  y: number; name: string; valueNode?: React.ReactNode; value: string; title: string;
+  y: number; name: string; valueNode?: React.ReactNode; value: string; title?: string;
 }) {
   return (
     <g data-dw-vars="true">
@@ -99,7 +99,7 @@ function VarsRow({ y, name, valueNode, value, title }: {
           <Lbl x={300} y={y} size={16} anchor="end" fill={GREEN}>{value}</Lbl>
         </g>
       )}
-      <Lbl x={374} y={y} size={16} anchor="end" fill={INK2}>{title}</Lbl>
+      {title ? <Lbl x={374} y={y} size={16} anchor="end" fill={INK2}>{title}</Lbl> : null}
     </g>
   );
 }
@@ -132,7 +132,7 @@ function Cabinet({ x, y, w, rows, hot = 0, delayBase = 0.9 }: {
   );
 }
 
-/* the absent key: danger-dashed row + danger key chip */
+/* the absent key: danger-dashed row + danger chip */
 function MissingRow({ y, k }: { y: number; k: string }) {
   const pw = Math.max(48, Math.round(0.52 * 16 * k.length) + 18);
   return (
@@ -220,12 +220,181 @@ export function PyDictsGetFit({ labels: L }: { labels: PyDictsLabels }) {
   );
 }
 
-/* the flying key chip (the parts MKeyChip, local origin) */
+/* the flying key chip (the MKeyChip, local origin) */
 function MKeyChipFly({ w, label, color = CYAN }: { w: number; label: string; color?: string }) {
   return (
-    <g data-dw-code="true">
-      <rect x={-w / 2} width={w} height={26} rx={13} y={-13} fill={CARD} stroke={color} strokeWidth={1.6} className="dw-glow-python" />
-      <Lbl x={0} y={0.5} size={16} weight={700} fill={color}>{label}</Lbl>
+    <g data-dw-code="true" transform="translate(0 -13)">
+      <rect x={-w / 2} width={w} height={26} rx={13} y={13} fill={CARD} stroke={color} strokeWidth={1.6} className="dw-glow-python" />
+      <Lbl x={0} y={13.5} size={16} weight={700} fill={color}>{label}</Lbl>
     </g>
+  );
+}
+
+/* FL52-rows-w7c (Director 02:59): s2/s4/s5 re-authored compact
+   390x230 — the 680 canvas retired; the disclosed retires ride the
+   narration VERBATIM (quoted in the router header). */
+
+const CELL_F = [21, 109, 197, 285], SCAN_T_F = [1.0, 1.69, 2.43]; /* the s2 scan geometry, compressed */
+
+/* ---------- s2 (FL52-rows): the direct jump vs the list scan ---------- */
+
+export function PyDictsJumpFit({ labels: L }: { labels: PyDictsLabels }) {
+  const T = pyDictsTexts(L.lang);
+  const cells = [T.T1, T.T7, T.T11, T.T10];
+  const hot = T.T5.find((d) => d.hot) ?? T.T5[0];
+  return (
+    <Scene title={L.title} dwg="DWG PY-08 · DICTS" accentVar={ACC} w={390} h={230}>
+      <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
+        <Hint text={L.s2Hint} />
+        {/* D15-line: the hash-lookup row RUNS (bar on it) */}
+        <PyCodePanel x={16} y={52} w={358} lineNumbers={false} size={16} active={0}
+          lines={[<text key="hash-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
+            <tspan fill={VIOLET}>city</tspan><tspan fill={INK2}>{" = "}</tspan><tspan fill={VIOLET}>user</tspan>
+            <CodeTspan text={T.X4} fill={CYAN} />
+          </text>]} />
+        {/* the §8 binding row: the jump lands the value (fresh) */}
+        {/* the §8 title chrome retires here (disclosed): the census
+            pairs a row by its baseline — the inline title read as the
+            value slot; the name=value row IS the display */}
+        <VarsRow y={100} name="city" value={hot.v}
+          valueNode={<CodeTspan text={hot.v} fill={GREEN} />} />
+        {/* the parallel list scan: 4 cells, the amber scanner, the misses */}
+        {cells.map((c, i) => (
+          <Fade key={c} delay={0.5 + i * 0.1}>
+            <rect x={CELL_F[i]} y={118} width={84} height={34} rx={9} fill={CARD} stroke={INK3} strokeWidth={1.6} />
+            <Lbl x={CELL_F[i] + 42} y={135} size={16} weight={600} fill={INK2}>{c}</Lbl>
+          </Fade>
+        ))}
+        <motion.rect x={17} y={114} width={92} height={42} rx={9} fill="none" stroke={AMBER} strokeWidth={2.2}
+          initial={{ opacity: 0 }} animate={{ opacity: 1, x: [0, 88, 176, 264] }}
+          transition={{ delay: 1.0, duration: 2.3, times: [0, 0.3, 0.62, 0.9], ease: "linear", opacity: { delay: 1.0, duration: 0.2 } }} />
+        {[0, 1, 2].map((i) => (
+          <motion.rect key={`miss-${i}`} x={CELL_F[i]} y={118} width={84} height={34} rx={9} fill={AMBER}
+            initial={{ opacity: 0 }} animate={{ opacity: [0, 0.16, 0] }} transition={{ delay: SCAN_T_F[i], duration: 0.5, times: [0, 0.35, 1] }} />
+        ))}
+        <motion.rect x={CELL_F[3]} y={118} width={84} height={34} rx={9} fill={GREEN}
+          initial={{ opacity: 0 }} animate={{ opacity: [0, 0.16, 0.16] }} transition={{ delay: 3.07, duration: 0.5, times: [0, 0.35, 1] }} />
+        <Pop x={344} y={170} delay={3.35}><Check x={344} y={170} size={16} color={GREEN} /></Pop>
+        {/* the race counters: the list needed 4 scans, the dict one probe */}
+        <Fade delay={0.5}><Lbl x={78} y={170} size={16} fill={INK2}>list</Lbl></Fade>
+        <Fade delay={0.5}><Lbl x={170} y={170} size={16} fill={INK2}>4 scans</Lbl></Fade>
+        <Fade delay={0.35}><Lbl x={280} y={170} size={16} weight={700} fill={GREEN}>dict</Lbl></Fade>
+        {/* the key chip flies the DIRECT jump: code row -> the fresh value */}
+        <motion.path d="M 258 64 L 284 82 L 300 96" fill="none" stroke={GREEN} strokeWidth={1.8} opacity={0.6}
+          initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.0, duration: 0.6, ease: "linear" }} />
+        <motion.g initial={{ opacity: 0, x: 258, y: 64 }} animate={{ opacity: [0, 1, 1, 0], x: [258, 284, 300, 300], y: [64, 82, 96, 96] }}
+          transition={{ delay: 1.0, duration: 0.85, times: [0, 0.5, 1, 1], ease: "linear", opacity: { delay: 1.0, duration: 0.85, times: [0, 0.08, 0.9, 1] } }}>
+          <MKeyChipFly w={Math.round(0.52 * 16 * T.X4.length) + 26} label={T.X4} color={GREEN} />
+        </motion.g>
+      </motion.g>
+    </Scene>
+  );
+}
+
+/* ---------- s4 (FL52-rows): insertion order ---------- */
+
+export function PyDictsOrderFit({ labels: L, stepT }: { labels: PyDictsLabels; stepT: number }) {
+  const u = clamp01(stepT);
+  const T = pyDictsTexts(L.lang);
+  const pairs = T.T8;
+  const keys = [T.T9, T.T10, T.T11];
+  const landed = pairs.filter((_, i) => u >= i * 0.25 + 0.16);
+  return (
+    <Scene title={L.title} dwg="DWG PY-08 · DICTS" accentVar={ACC} w={390} h={230}>
+      <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
+        <Hint text={L.s4Hint} />
+        {/* D15-line: the rebuilt-cabinet lines RUN (bar on line 1, the
+            wrapped statement continues on row 2) */}
+        <PyCodePanel x={16} y={52} w={358} lineNumbers={false} size={16} active={0} contFrom={0}
+          lines={[<text key="rebuild-1" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
+            <tspan fill={VIOLET}>user</tspan><tspan fill={INK2}>{" = {"}</tspan>
+            <CodeTspan text={T.T9} fill={GREEN} /><tspan fill={INK2}>{": …,"}</tspan>
+          </text>,
+          <text key="rebuild-2" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
+            <CodeTspan text={T.T10} fill={GREEN} /><tspan fill={INK2}>{": …, "}</tspan>
+            <CodeTspan text={T.T11} fill={GREEN} /><tspan fill={INK2}>{": … }"}</tspan>
+          </text>]} />
+        {/* D15 §8: user grows pair by pair in insertion order — ONE
+            growing row (the chips fly into it; the drawers + slots +
+            per-pair stamps retire: the row IS the ordered state) */}
+        <PyVarsTable x={16} y={118} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+          rows={landed.length ? [{
+            name: "user",
+            value: `{${landed.map((p, k) => `${keys[k]}: ${p.v}`).join(", ")}}`,
+            valueNode: (
+              <>
+                {landed.map((p, k) => (
+                  <React.Fragment key={p.k}>
+                    {k === 0 ? "{" : ", "}
+                    <CodeTspan text={keys[k]} fill={GREEN} />{": "}<CodeTspan text={p.v} fill={CYAN} />
+                    {k === landed.length - 1 ? "}" : ""}
+                  </React.Fragment>
+                ))}
+              </>
+            ),
+            fresh: u < 0.78,
+          }] : []} />
+        {/* every frame a pure function of stepT: pair k's chip flies from
+            the code row into the growing row */}
+        {pairs.map((p, i) => {
+          const f = win(u, i * 0.25 + 0.1, 0.08);
+          if (f <= 0 || f >= 1) return null;
+          const fx = lerp(200, 195, f);
+          const fy = lerp(88, 152, f);
+          return (
+            <g key={`fly-${p.k}`} opacity={1} transform={`translate(${fx} ${fy})`}>
+              <g data-dw-code="true" transform="translate(-40 -13)">
+                <rect x={0} width={80} height={26} rx={13} y={13} fill={CARD} stroke={GREEN} strokeWidth={1.6} className="dw-glow-python" />
+                <Lbl x={0} y={13.5} size={16} weight={700} fill={GREEN}>{keys[i]}</Lbl>
+              </g>
+            </g>
+          );
+        })}
+        <g opacity={win(u, 0.86, 0.06)}><Check x={76} y={169} size={16} color={GREEN} /></g>
+      </motion.g>
+    </Scene>
+  );
+}
+
+/* ---------- s5 (FL52-rows): the dict comprehension ---------- */
+
+/* the compact inline drawer cell (the MDrawer's truth: key + value) */
+function CellPop({ x, y, k, v, delay }: { x: number; y: number; k: string; v: string; delay: number }) {
+  return (
+    <motion.g initial={{ opacity: 0, scale: 0.72 }} animate={{ opacity: 1, scale: 1 }}
+      transition={{ delay, ...EASE }} style={{ transformOrigin: `${x + 55}px ${y + 15}px` }}>
+      <rect x={x} y={y} width={110} height={30} rx={9} fill={CARD} stroke="var(--hairline)" strokeWidth={1.6} />
+      <rect x={x + 8} y={y + 7} width={40} height={16} rx={6} fill={VIOLET} />
+      <Lbl x={x + 28} y={y + 15.5} size={16} weight={700} fill={CARD}>{k}</Lbl>
+      <Lbl x={x + 98} y={y + 15.5} size={16} weight={600} anchor="end" fill={INK2}>{v}</Lbl>
+    </motion.g>
+  );
+}
+
+export function PyDictsComprehensionFit({ labels: L }: { labels: PyDictsLabels }) {
+  return (
+    <Scene title={L.title} dwg="DWG PY-08 · DICTS" accentVar={ACC} w={390} h={230}>
+      <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
+        <Hint text={L.s5Hint} />
+        {/* D15-line: the comprehension line RUNS (bar on it) */}
+        <PyCodePanel x={16} y={52} w={358} lineNumbers={false} size={16} active={0}
+          lines={[[["squares", VIOLET], [" = {", INK2], ["n", VIOLET], [": ", INK2],
+            ["n**2", CYAN], [" for ", AMBER], ["n", VIOLET], [" in ", AMBER],
+            ["(1, 2, 3)", CYAN], ["}", INK2]]]} />
+        {/* the code line sweeps its glow as it executes */}
+        <motion.rect x={24} y={54} width={90} height={28} rx={8} fill={ACC}
+          initial={{ opacity: 0.1, x: 0 }} animate={{ opacity: [0.1, 0.16, 0.1], x: [0, 130, 260] }}
+          transition={{ delay: 0.5, duration: 2.0, times: [0, 0.5, 1], ease: "linear" }} />
+        {/* D15 §8: squares binds once the expression finishes */}
+        <Fade delay={2.3} y={8}>
+          <PyVarsTable x={16} y={92} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+            rows={[{ name: "squares", value: "\u2066{1: 1, 2: 4, 3: 9}\u2069", fresh: true }]} />
+        </Fade>
+        {/* the drawers stamp in pass order (the compact inline cells) */}
+        {["1", "2", "3"].map((k, i) => (
+          <CellPop key={k} x={16 + i * 122} y={152} k={k} v={["1", "4", "9"][i]} delay={0.95 + i * 0.25} />
+        ))}
+      </motion.g>
+    </Scene>
   );
 }

@@ -66,8 +66,8 @@ async function main() {
         const btn = await page.$(`button[aria-label^="الخطوة ${stepNum} من"], button[aria-label^="Step ${stepNum} of"]`);
         if (btn) await btn.click().catch(() => {});
 
-        // Wait until stage animation has settled
-        await page.waitForTimeout(2500);
+        // Wait until stage animation has settled completely
+        await page.waitForTimeout(4000);
 
         const filename = path.join(outDir, `s${s}-${locale}-${vp.name}.png`);
         await page.screenshot({ path: filename, fullPage: false });

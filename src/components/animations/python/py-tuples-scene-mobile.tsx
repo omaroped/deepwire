@@ -79,7 +79,7 @@ function StepFreeze({ labels: L }: { labels: PyTuplesLabels }) {
       {/* Upper band: Code panel + Vars table side-by-side (y=48..104) */}
       <PyCodePanel x={16} y={48} w={196} lineNumbers={false} size={16} active={0}
         lines={[[["t", VIOLET], [" = (", INK2], ["10, 20, 30", CYAN], [")", INK2]]]} />
-      <PyVarsTable x={218} y={48} w={156} rowH={16} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={218} y={48} w={156} rowH={18} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "t", value: "(10, 20, 30)" }]} />
       {/* Seal band (y=110..142): wraps the row, clasp + wax seal inside */}
       <motion.rect x={44} y={110} width={302} height={32} rx={9} fill="var(--card)" stroke={CYAN} strokeWidth={2.4}
@@ -112,7 +112,7 @@ function StepRead({ labels: L }: { labels: PyTuplesLabels }) {
       <PyCodePanel x={16} y={48} w={180} lineNumbers={false} size={16} active={0}
         lines={[[["t", VIOLET], ["[0]", CYAN], [" → ", "var(--ink-3)"]]]} />
       <Stamp x={146} y={62} delay={1.35} from={1.4}><Lbl x={146} y={62} size={16} weight={800} fill={GREEN}>10</Lbl></Stamp>
-      <PyVarsTable x={208} y={48} w={166} rowH={16} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={208} y={48} w={166} rowH={18} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "t", value: "(10, 20, 30)" }]} />
 
       {/* Tuple strip + index rail (y=116..150) */}

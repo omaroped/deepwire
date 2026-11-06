@@ -51,7 +51,7 @@ const wrapLines = (s: string): string[] => {
 
 export function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? [18, 38] : [24];
+  const ys = lines.length >= 2 ? [17, 39] : [24];
   return (
     <>
       {lines.map((ln, i) => (
@@ -197,8 +197,8 @@ export function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s5Hint} />
-      {/* Code panel at y=44..74 */}
-      <PyCodePanel x={16} y={44} w={358} lineNumbers={false} size={16} active={0}
+      {/* Code panel at y=53..83 (4.6px air below Hint line 2 at y=39) */}
+      <PyCodePanel x={16} y={53} w={358} lineNumbers={false} size={16} active={0}
         lines={[
           <text key="key-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
             <tspan fill={VIOLET}>distances</tspan><tspan fill={INK2}>{" = {"}</tspan><tspan fill={CYAN}>(</tspan>
@@ -206,40 +206,40 @@ export function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
             <tspan fill={CYAN}>)</tspan><tspan fill={INK2}>: </tspan><tspan fill={CYAN}>79</tspan><tspan fill={INK2}>{"}"}</tspan>
           </text>,
         ]} />
-      {/* Vars table at y=76..132 */}
-      <PyVarsTable x={16} y={76} w={358} rowH={16} size={16} titleSize={16} title={L.varsTitle}
+      {/* Vars table at y=90..148 (4.4px air below code panel, rowH 18) */}
+      <PyVarsTable x={16} y={90} w={358} rowH={18} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "distances", value: `{(${q(PY_TUPLES_SCENE_T4)}, ${q(PY_TUPLES_SCENE_T5)}): 79}`, fresh: true,
           valueNode: <PyLitValue open="{(" close="): 79}" items={[q(PY_TUPLES_SCENE_T4), q(PY_TUPLES_SCENE_T5)]} /> }]} />
 
-      {/* Band A: Hash gate & Dict drawer (y=134..160) */}
-      <Fade delay={0.4}><Lbl x={60} y={147} size={16} weight={700} fill={GREEN}>{L.frozen} ✓</Lbl></Fade>
+      {/* Band A: Hash gate & Dict drawer (y=153..177, 4.4px air below vars table) */}
+      <Fade delay={0.1}><Lbl x={50} y={165} size={16} weight={700} fill={GREEN}>{L.frozen} ✓</Lbl></Fade>
 
-      <Fade delay={0.5}>
-        <rect x={130} y={134} width={80} height={26} rx={8} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <Lbl x={154} y={147} size={16} weight={800} fill={AMBER}>hash()</Lbl>
+      <Fade delay={0.2}>
+        <rect x={102} y={153} width={76} height={24} rx={6} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
+        <Lbl x={126} y={165} size={16} weight={800} fill={AMBER}>hash()</Lbl>
       </Fade>
-      <Stamp x={190} y={147} delay={1.6} from={1.5}><WaxSeal x={190} y={147} r={8} color={AMBER} /></Stamp>
+      <Stamp x={162} y={165} delay={0.3} from={1.5}><WaxSeal x={162} y={165} r={6.5} color={AMBER} /></Stamp>
 
-      <Fade delay={0.6} dx={20}>
-        <rect x={220} y={134} width={154} height={26} rx={8} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
+      <Fade delay={0.2} dx={20}>
+        <rect x={184} y={153} width={190} height={23} rx={6} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
       </Fade>
-      <Stamp x={272} y={147} delay={2.5} from={1.3}>
+      <Stamp x={258} y={165} delay={0.4} from={1.3}>
         <g data-dw-code="true">
-          <Lbl x={272} y={147} size={16} weight={700} fill={VIOLET}>
+          <Lbl x={258} y={165} size={16} weight={700} fill={VIOLET}>
             (<CodeTspan text={PY_TUPLES_SCENE_T4} />, <CodeTspan text={PY_TUPLES_SCENE_T5} />)
           </Lbl>
         </g>
       </Stamp>
-      <Stamp x={352} y={147} delay={2.75} from={1.3}>
-        <Lbl x={352} y={147} size={16} weight={800} fill={GREEN}>79</Lbl>
+      <Stamp x={356} y={165} delay={0.5} from={1.3}>
+        <Lbl x={356} y={165} size={16} weight={800} fill={GREEN}>79</Lbl>
       </Stamp>
 
-      {/* Band B: List rejection (y=164..184, 4px air below Band A bottom 160, clear of DWG plate at x <= 152) */}
-      <Flight xs={[220, 226, 226, 222, 220]} ys={[174, 174, 174, 174, 174]} times={[0, 0.3, 0.5, 0.72, 1]} delay={2.85} dur={1.15} hold>
+      {/* Band B: List rejection (y=182..202, 4.4px air below Band A card bottom 177, clear of DWG plate text at x <= 195) */}
+      <Flight xs={[225, 225, 225, 225]} ys={[192, 192, 192, 192]} times={[0, 0.3, 0.7, 1]} delay={0.6} dur={0.3} hold>
         <Chip x={0} y={0} label="list" color={DANGER} fontSize={16} h={20} />
       </Flight>
-      <Stamp x={258} y={174} delay={3.6}><Cross x={258} y={174} size={16} color={DANGER} /></Stamp>
-      <Fade delay={3.8}><Lbl x={315} y={174} size={16} weight={700} fill={DANGER}>unhashable</Lbl></Fade>
+      <Stamp x={258} y={192} delay={0.9}><Cross x={258} y={192} size={14} color={DANGER} /></Stamp>
+      <Fade delay={1.0}><Lbl x={274} y={192} size={16} weight={700} fill={DANGER} anchor="start">unhashable</Lbl></Fade>
     </motion.g>
   );
 }

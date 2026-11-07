@@ -92,7 +92,7 @@ export function StepRace({ labels: L, stepT }: { labels: PySetsLabels; stepT: nu
           [["in_list", "var(--stage-ink)"], [" = ", "var(--ink-2)"], ["5 in my_list", DANGER]],
         ]} />
         <PyVarsTable x={720} y={434} w={190} size={12.5} titleSize={13} title={L.varsTitle} rows={[
-          ...(trueOp > 0 ? [{ name: "in_set", value: "True", fresh: !found }] : []),
+          { name: "in_set", value: "True", fresh: trueOp > 0 && !found },
           ...(found ? [{ name: "in_list", value: "True", fresh: true }] : []),
         ]} />
       </Fade>

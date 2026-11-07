@@ -257,11 +257,11 @@ function StepChain({ labels: L }: { labels: PyConditionsLabels }) {
         <Chip x={560} y={370} label={L.notRead} color={INK3} fontSize={12} h={27} />
       </motion.g>
       {/* the accepted block appears — the dot parks inside it */}
-      <Stamp x={315} y={313} delay={2.2} dur={0.4}>
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
         {/* the accepted block — the D15 shared panel; the row is the
             line the chain actually ran */}
         <PyCodePanel x={190} y={297} w={250} active={0} lines={[PY_CONDITIONS_SCENE_T7]} />
-      </Stamp>
+      </motion.g>
       {/* the dot enters the top, falls gate to gate, then turns into the winner */}
       <TravelDot xs={S2_DOT.xs} ys={S2_DOT.ys} times={S2_DOT.times} delay={0.9} dur={2.2} />
       <FooterChip x={480} y={478} label={L.firstTrue} color={GREEN} delay={3.6} />

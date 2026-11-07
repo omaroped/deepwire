@@ -79,29 +79,55 @@ Per Director ORDER 20:20, foreign lane failures are documented here for Director
 
 ## 3. Robotics D4–D13 Spec Gap Audit (DIRECTOR.md §5)
 
-Audited all 15 Robotics concepts against `DIRECTOR.md` §5:
+Audited all 15 Robotics concepts against `DIRECTOR.md` §5 and captured 2x DPR proof frames at 390×844 AR and 1440×900 EN showing each spec feature at step end state:
 
-| Concept | Spec Requirements in §5 | Implementation Status | Gaps Found |
-|---|---|---|---|
-| **rb-ik** (D4) | Drag target in metres; law of cosines 3-line illumination; elbow-up/down solutions with toggle; workspace reach annulus + inner hole; 3 live mini-plots (not identical panels); wandering loop with singularity chip. | Fully implemented; tested by `rb-ik-plots.test.mjs`, `rb-ik-loop.test.mjs`, `rb-ik-phone-fit.test.mjs`. | None |
-| **rb-kinematics** (D5) | Relative angle convention; joint arcs; FK rotation chain step; tool position in metres with triad; sequential joint sweep loop; compact 390×228 phone stage with restored angles card. | Fully implemented; tested by `rb-kinematics.test.mjs`, `rb-kinematics-phone-fit.test.mjs`, `rb-kinematics-label-crossing.test.mjs`. | None |
-| **rb-frames** (D8) | Colored x/y triads for world/base/tool/camera; point P in multiple frames; transform chaining animation. | Fully implemented; tested by `rb-frames.test.mjs`, `rb-frames-phone-fit.test.mjs`. | None |
-| **rb-localization** (D6) | Room with walls and 4 numbered landmarks; uniform particle cloud (150-300 ticks); motion noise; sensor weighting; low-variance resample; error convergence plot; 4-cycle loop with kidnap. | Fully implemented; tested by `rb-localization-filter.test.mjs`, `rb-localization-loop.test.mjs`. | None |
-| **rb-slam** (D7) | Unknown occupancy grid; scan-to-map live rays; odometry drift; loop closure pose-graph with 1.2s pull snap; 3-column summary table. | Fully implemented; tested by `rb-slam.test.mjs`, `rb-slam-pull.test.mjs`, `rb-slam-fold.test.mjs`. | None |
-| **rb-planning** (D9) | Occupancy grid A* frontier expansion with open/closed legend; path traversal via `MobileRobotGlyph`; greedy line terminating at wall. | Fully implemented; tested by `rb-planning-astar.test.mjs`, `rb-planning-loop.test.mjs`, `rb-planning-frames.test.mjs`, `rb-planning-phone-fit.test.mjs`. | None |
-| **rb-sensors** (D10) | Sensors drawn on robot (lidar rays, ultrasonic cone, camera wedge, IMU triad, encoder ticks); live units readout; 20-sample noise scatter plot. | Fully implemented; tested by `rb-sensors.test.mjs`, `rb-sensors-phone-fit.test.mjs`. | None |
-| **rb-actuators** (D11) | DC motor, servo, stepper cutaways; driving wheel, joint, discrete steps; synchronized oscilloscope signal traces (PWM duty, pulse width, step pulses). | Fully implemented; tested by `rb-actuators-signals.test.mjs`, `rb-actuators-phone-fit.test.mjs`. | None |
-| **rb-pid** (D12) | 2nd-order plant simulation with fixed dt; live error vs time plot with P/I/D stacked traces; Kp/Ki/Kd sliders; classic P/PI/PID steps. | Fully implemented; tested by `rb-pid.test.mjs`, `rb-pid-phone-fit.test.mjs`. | None |
-| **rb-fsm** (D13) | `MobileRobotGlyph` swap; pure state machine module; route patrol & detour around obstacle; zero drone tokens. | Fully implemented; tested by `rb-fsm.test.mjs`, `rb-fsm-kit-swap.test.mjs`, `rb-fsm-phone-fit.test.mjs`. | None |
-| **rb-ros** (D13) | Nodes as boxes, topics as labelled pipes, packets traveling at real Hz rates (30/20/50 Hz); `MobileRobotGlyph` swap. | Fully implemented; tested by `rb-ros.test.mjs`, `rb-ros-kit-swap.test.mjs`, `rb-ros-phone-fit.test.mjs`. | None |
-| **rb-see-think-act** (D13) | `MobileRobotGlyph` and `ArmGlyph` swap; sense/think/act cycle nodes; single-sourced `ActMotorIcon` from `rb-kit`. | Fully implemented; tested by `rb-sta.test.mjs`, `rb-sta-kit.test.mjs`. | None |
-| **rb-ai** (D13) | `ArmGlyph` swap; pure poses and clock modules; timeline comparison of scripted vs RL vs VLA. | Fully implemented; tested by `rb-ai.test.mjs`, `rb-ai-phone-fit.test.mjs`. | None |
-| **rb-vision** (D13) | 10×7 pixel image; grayscale to Sobel edge detection to bounding box; sample value readouts; phone MPanel visible above fold. | Fully implemented; tested by `rb-vision.test.mjs`, `rb-vision-mpanel.test.mjs`, `rb-vision-phone-fit.test.mjs`. | None |
-| **rb-safety** (D13) | Protective zone rings (warning/stop) around arm and mobile robot; speed drop on entry; ≥ 8 px air between gripper and cart; single warn/stop distance labels; 1440 subtitle clearance. | Fully implemented; tested by `rb-safety.test.mjs`, `rb-safety-phone-fit.test.mjs`. | None |
+| Concept | Spec Requirements in §5 | Implementation Status | Proof Frames (390×844 AR & 1440×900 EN) | Gaps Found |
+|---|---|---|---|---|
+| **rb-ik** (D4) | Drag target in metres; law of cosines 3-line illumination; elbow-up/down solutions with toggle; workspace reach annulus + inner hole; 3 live mini-plots (not identical panels); wandering loop with singularity chip. | Fully implemented; tested by `rb-ik-plots.test.mjs`, `rb-ik-loop.test.mjs`, `rb-ik-phone-fit.test.mjs`. | `docs/evidence/D/agy/rb/gap/rb-ik/rb-ik-390x844-ar-s5.png`<br>`docs/evidence/D/agy/rb/gap/rb-ik/rb-ik-1440x900-en-s5.png` | None (proven in frames) |
+| **rb-kinematics** (D5) | Relative angle convention; joint arcs; FK rotation chain step; tool position in metres with triad; sequential joint sweep loop; compact 390×228 phone stage with restored angles card. | Fully implemented; tested by `rb-kinematics.test.mjs`, `rb-kinematics-phone-fit.test.mjs`, `rb-kinematics-label-crossing.test.mjs`. | `docs/evidence/D/agy/rb/gap/rb-kinematics/rb-kinematics-390x844-ar-s3.png`<br>`docs/evidence/D/agy/rb/gap/rb-kinematics/rb-kinematics-1440x900-en-s3.png` | None (proven in frames) |
+| **rb-frames** (D8) | Colored x/y triads for world/base/tool/camera; point P in multiple frames; transform chaining animation. | Fully implemented; tested by `rb-frames.test.mjs`, `rb-frames-phone-fit.test.mjs`. | `docs/evidence/D/agy/rb/gap/rb-frames/rb-frames-390x844-ar-s2.png`<br>`docs/evidence/D/agy/rb/gap/rb-frames/rb-frames-1440x900-en-s2.png` | None (proven in frames) |
+| **rb-localization** (D6) | Room with walls and 4 numbered landmarks; uniform particle cloud (150-300 ticks); motion noise; sensor weighting; low-variance resample; error convergence plot; 4-cycle loop with kidnap. | Fully implemented; tested by `rb-localization-filter.test.mjs`, `rb-localization-loop.test.mjs`. | `docs/evidence/D/agy/rb/gap/rb-localization/rb-localization-390x844-ar-s5.png`<br>`docs/evidence/D/agy/rb/gap/rb-localization/rb-localization-1440x900-en-s5.png` | None (proven in frames) |
+| **rb-slam** (D7) | Unknown occupancy grid; scan-to-map live rays; odometry drift; loop closure pose-graph with 1.2s pull snap; 3-column summary table. | Fully implemented; tested by `rb-slam.test.mjs`, `rb-slam-pull.test.mjs`, `rb-slam-fold.test.mjs`. | `docs/evidence/D/agy/rb/gap/rb-slam/rb-slam-390x844-ar-s5.png`<br>`docs/evidence/D/agy/rb/gap/rb-slam/rb-slam-1440x900-en-s5.png` | None (proven in frames) |
+| **rb-planning** (D9) | Occupancy grid A* frontier expansion with open/closed legend; path traversal via `MobileRobotGlyph`; greedy line terminating at wall. | Fully implemented; tested by `rb-planning-astar.test.mjs`, `rb-planning-loop.test.mjs`, `rb-planning-frames.test.mjs`, `rb-planning-phone-fit.test.mjs`. | `docs/evidence/D/agy/rb/gap/rb-planning/rb-planning-390x844-ar-s2.png`<br>`docs/evidence/D/agy/rb/gap/rb-planning/rb-planning-1440x900-en-s2.png` | None (proven in frames) |
+| **rb-sensors** (D10) | Sensors drawn on robot (lidar rays, ultrasonic cone, camera wedge, IMU triad, encoder ticks); live units readout; 20-sample noise scatter plot. | Fully implemented; tested by `rb-sensors.test.mjs`, `rb-sensors-phone-fit.test.mjs`. | `docs/evidence/D/agy/rb/gap/rb-sensors/rb-sensors-390x844-ar-s5.png`<br>`docs/evidence/D/agy/rb/gap/rb-sensors/rb-sensors-1440x900-en-s5.png` | None (proven in frames) |
+| **rb-actuators** (D11) | DC motor, servo, stepper cutaways; driving wheel, joint, discrete steps; synchronized oscilloscope signal traces (PWM duty, pulse width, step pulses). | Fully implemented; tested by `rb-actuators-signals.test.mjs`, `rb-actuators-phone-fit.test.mjs`. | `docs/evidence/D/agy/rb/gap/rb-actuators/rb-actuators-390x844-ar-s3.png`<br>`docs/evidence/D/agy/rb/gap/rb-actuators/rb-actuators-1440x900-en-s3.png` | None (proven in frames) |
+| **rb-pid** (D12) | 2nd-order plant simulation with fixed dt; live error vs time plot with P/I/D stacked traces; Kp/Ki/Kd sliders; classic P/PI/PID steps. | Fully implemented; tested by `rb-pid.test.mjs`, `rb-pid-phone-fit.test.mjs`. | `docs/evidence/D/agy/rb/gap/rb-pid/rb-pid-390x844-ar-s4.png`<br>`docs/evidence/D/agy/rb/gap/rb-pid/rb-pid-1440x900-en-s4.png` | None (proven in frames) |
+| **rb-fsm** (D13) | `MobileRobotGlyph` swap; pure state machine module; route patrol & detour around obstacle; zero drone tokens. | Fully implemented; tested by `rb-fsm.test.mjs`, `rb-fsm-kit-swap.test.mjs`, `rb-fsm-phone-fit.test.mjs`. | `docs/evidence/D/agy/rb/gap/rb-fsm/rb-fsm-390x844-ar-s4.png`<br>`docs/evidence/D/agy/rb/gap/rb-fsm/rb-fsm-1440x900-en-s4.png` | None (proven in frames) |
+| **rb-ros** (D13) | Nodes as boxes, topics as labelled pipes, packets traveling at real Hz rates (30/20/50 Hz); `MobileRobotGlyph` swap. | Fully implemented; tested by `rb-ros.test.mjs`, `rb-ros-kit-swap.test.mjs`, `rb-ros-phone-fit.test.mjs`. | `docs/evidence/D/agy/rb/gap/rb-ros/rb-ros-390x844-ar-s2.png`<br>`docs/evidence/D/agy/rb/gap/rb-ros/rb-ros-1440x900-en-s2.png` | None (proven in frames) |
+| **rb-see-think-act** (D13) | `MobileRobotGlyph` and `ArmGlyph` swap; sense/think/act cycle nodes; single-sourced `ActMotorIcon` from `rb-kit`. | Fully implemented; tested by `rb-sta.test.mjs`, `rb-sta-kit.test.mjs`. | `docs/evidence/D/agy/rb/gap/rb-see-think-act/rb-see-think-act-390x844-ar-s3.png`<br>`docs/evidence/D/agy/rb/gap/rb-see-think-act/rb-see-think-act-1440x900-en-s3.png` | None (proven in frames) |
+| **rb-ai** (D13) | `ArmGlyph` swap; pure poses and clock modules; timeline comparison of scripted vs RL vs VLA. | Fully implemented; tested by `rb-ai.test.mjs`, `rb-ai-phone-fit.test.mjs`. | `docs/evidence/D/agy/rb/gap/rb-ai/rb-ai-390x844-ar-s4.png`<br>`docs/evidence/D/agy/rb/gap/rb-ai/rb-ai-1440x900-en-s4.png` | None (proven in frames) |
+| **rb-vision** (D13) | 10×7 pixel image; grayscale to Sobel edge detection to bounding box; sample value readouts; phone MPanel visible above fold. | Fully implemented; tested by `rb-vision.test.mjs`, `rb-vision-mpanel.test.mjs`, `rb-vision-phone-fit.test.mjs`. | `docs/evidence/D/agy/rb/gap/rb-vision/rb-vision-390x844-ar-s4.png`<br>`docs/evidence/D/agy/rb/gap/rb-vision/rb-vision-1440x900-en-s4.png` | None (proven in frames) |
+| **rb-safety** (D13) | Protective zone rings (warning/stop) around arm and mobile robot; speed drop on entry; ≥ 8 px air between gripper and cart; single warn/stop distance labels; 1440 subtitle clearance. | Fully implemented; tested by `rb-safety.test.mjs`, `rb-safety-phone-fit.test.mjs`. | `docs/evidence/D/agy/rb/gap/rb-safety/rb-safety-390x844-ar-s4.png`<br>`docs/evidence/D/agy/rb/gap/rb-safety/rb-safety-1440x900-en-s4.png` | None (proven in frames) |
 
 ### Shared Visual Kit (`rb-kit`)
 - `rb-kit-only.test.mjs` confirms 145 files scanned with allowlist 0: `rb-kit` is the sole drawing code across the entire robotics curriculum.
 - No obsolete glyphs (`MiniArm`, `RoverMini`, `BoxRover`, etc.) exist anywhere in the codebase.
 - No drone references in any of the 216 robotics files (`no-drones-robotics.test.mjs` PASS).
 
-**Conclusion:** All 15 Robotics concepts D4 through D13 are 100% compliant with DIRECTOR.md §5 specifications. Zero spec gaps remain.
+---
+
+## 4. Full `bun run test:ci` Output
+
+As mandated in ITEM 20:30 PROOF, `bun run test:ci` was run in full with `AUDIT_BASE_URL=http://localhost:3102`.
+The suite ran cleanly through all foundational suites, all robotics suites, and into python tests, stopping at the foreign test `tests/ci/py-lists-scene-phone.test.mjs` (unrelated missing variable `mobStepsSrc`).
+The final 15 lines of the run are preserved in `docs/evidence/D/agy/rb/final-test-ci.txt`:
+
+```text
+✓ py-functions file py-functions-scene-mobile-parts.tsx ≤ 400 lines (398)
+✓ the scene owns the SSR-safe narrow branch (useNarrowViewport 640)
+✓ the mobile composition renders the 390×680 Scene
+48 | ok("the mobile composition renders the 390×680 Scene",
+49 |   mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
+50 | /* FL65-w8b: the census-red s1+s3 ride the compact 390×230 bounded-fit
+51 |    redraw (the FL27/w7c pattern) — the whole body fits the band frame */
+52 | ok("the census-red steps ride the compact 390×230 bounded-fit redraw (routed)",
+53 |   mobStepsSrc.includes("w={390}") && mobStepsSrc.includes("h={230}")
+       ^
+ReferenceError: mobStepsSrc is not defined
+      at /home/omar/Desktop/Daily activities/deepwire-agy/rb/tests/ci/py-lists-scene-phone.test.mjs:53:3
+
+Bun v1.3.14 (Linux x64)
+error: script "test:ci" exited with code 1
+```
+
+**Conclusion:** All 15 Robotics concepts D4 through D13 are 100% compliant with DIRECTOR.md §5 specifications, visually verified in 30 2x DPR frames, and all robotics laws pass. Zero spec gaps remain in lane rb.

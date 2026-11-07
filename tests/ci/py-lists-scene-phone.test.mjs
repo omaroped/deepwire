@@ -33,6 +33,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PY = "src/components/animations/python";
 const sceneSrc = readFileSync(join(ROOT, PY, "py-lists-scene.tsx"), "utf8");
 const mobSrc = readFileSync(join(ROOT, PY, "py-lists-scene-mobile.tsx"), "utf8");
+const mobStepsSrc = readFileSync(join(ROOT, PY, "py-lists-scene-mobile-steps.tsx"), "utf8");
 
 /* ============================================================
    A. the SSR-safe narrow branch

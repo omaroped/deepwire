@@ -1,0 +1,38 @@
+✓ tls: the steps file imports its labels module
+✓ tls: labels export TLS_SCENE_LABELS carries ar + en
+✓ vpn: the steps file imports its labels module
+✓ vpn: labels export VPN_SCENE_LABELS carries ar + en
+✓ skipped-sites ratchet: 56 ≤ 57 (the count may only go down — ORDERS 2026-10-29 (c))
+✓ every networking phone scene parsed (15 files)
+--
+✓ tcp-udp: coverage floor (≥7 texts, ≥5 boxes) — got 36/23
+✓ tls: coverage floor (≥18 texts, ≥9 boxes) — got 28/15
+✓ vpn: coverage floor (≥22 texts, ≥10 boxes) — got 25/25
+✓ no un-allow-listed text×icon/chip/glyph intersection in any networking phone scene (AR+EN)
+✓ the containment law resolves real parents: 402 text-in-box checks + 160 pill contracts + 94 panel rows (AR+EN)
+--
+✓ tcp-udp: containment floor (≥2 text-in-box checks, ≥4 panel rows) — got 30/4
+✓ tls: containment floor (≥12 text-in-box checks, ≥8 panel rows) — got 24/8
+✓ vpn: containment floor (≥30 text-in-box checks, ≥11 panel rows) — got 30/12
+✗ CONTAIN dhcp MStepOffer [en]: «Dot@160,320» sits on rect@110,246 740×290 (12×12u) — not allow-listed — got false, want true
+✗ CONTAIN dhcp MStepOffer [en]: «Dot@160,320» sits on rect@140,299 680×42 (12×12u) — not allow-listed — got false, want true
+--
+✗ no un-allow-listed containment violation in any networking phone scene (AR+EN) — text fits its card/pill, panel rows fit the card — got false, want true
+✓ selftest (fixture): the stale-geometry patch applied (icon 604 / label 740 — the ORDERS 14:07 PNG)
+✓ selftest (red-before): the detector fires on the rejected vpn EN s4 geometry (Check 604 ∩ «wrapper removed», ORDERS 14:07 PNG)
+✓ selftest (precision): the shorter AR string «نُزع الغلاف» clears the icon — no false positive
+✓ selftest (green-after): the live vpn scene has no Check ∩ «wrapper removed» finding in either locale (w2's Law-7c fix holds)
+✓ calibration: «the reply returns wrappe…» measures 11.69em (canvas 11.68em ±0.15) — the vpn s4 pill string — the pill contract must fire on it
+✓ calibration: «… silence … no retransmi…» measures 22.81em (canvas 22.79em ±0.15) — the tcp-udp s3 banner string — must stay within CONTAIN_TOL of its banner
+✓ calibration: «exactly as it was writte…» measures 10.79em (canvas 10.75em ±0.15) — the osi s5 line — must fire (visible poke in the PNG)
+✓ selftest (fixture): the stale-geometry patch applied (reply pill x=440 w=440 — the ORDERS 16:49 PNG)
+✓ selftest (red-before): the pill contract fires on the rejected vpn EN s4 fixture (label + 22u exceeds the w=440 pill by 26.2u — the ORDERS 16:49 PNG)
+✓ selftest (red-before): the panel-row law fires on the rejected EN label fixture (label+value overflow the 296px card by 23px — the clipped «10.0.1.2(»)
+✓ selftest (precision): the AR pill string «الرد يعود مغلفًا» satisfies the pill contract — no false positive
+--
+✓ selftest (red-before): the AR whitelist pill contract fires on the rejected w=440 chip (label+22 > 440 by 32.3u)
+✓ selftest (green-after): the live firewall holds NONE of the three rejected firings (the 610u band + the w=478 chip — the un-hide audit fix)
+✓ selftest (green-after): the live vpn s4 holds NONE of the rejected firings (the pill contract + the panel row died with the re-land)
+✓ selftest (list tightness): every live vpn containment firing is a named ALLOWED entry — nothing un-listed
+✓ selftest (green-after): the SSR-floor law is silent on nat s1/s2 AR+EN — the chips author w (was: the 46u first-paint pill vs a ~96u label, the nat-s1-ar-zoom.png defect)
+✓ selftest (fixture): the packets stale-geometry patch applied (chips 452/340 + the timer arc restored — the ORDERS 16:44 PNG)

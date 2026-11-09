@@ -97,7 +97,7 @@ function StepChain({ labels }: { labels: DNSLabels }) {
       <Device x={R_RESOLVER.x} y={R_RESOLVER.y} kind="server" label={labels.resolver} color="var(--net-cyan)" />
       <Wire d={`M ${R_BROWSER.x + 40} ${R_BROWSER.y} L ${R_RESOLVER.x - 46} ${R_RESOLVER.y}`} color="var(--ink-3)" flow flowSpeed={4} glowClass="dw-glow-networking" />
       {/* three-question card */}
-      <Note x={190} y={230} w={260} title={labels.questions} lines={[labels.q1, labels.q2, labels.q3]} color="var(--net-cyan)" />
+      <Note x={190} y={230} w={260} title={labels.questions} lines={labels.qDesk} color="var(--net-cyan)" />
       {/* chain arrow */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.4 }}>
         <path d="M 500 300 C 600 280 680 240 740 200" fill="none" stroke="var(--net-violet)" strokeWidth={2} strokeDasharray="6 6" />
@@ -141,7 +141,7 @@ function StepRoot({ labels }: { labels: DNSLabels }) {
       />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.3 }}>
         {/* FL1 r2: clear pocket left of the path, below the curve (EN [593,767]×[226,246], AR [625,735]). */}
-        <MixedLbl x={680} y={236} size={14} fill="var(--net-violet)" anchor="middle" text={labels.referral} />
+        <MixedLbl x={680} y={236} size={14} fill="var(--net-violet)" anchor="middle" text={labels.referral} /><MixedLbl x={787} y={362} size={12} fill="var(--net-violet)" anchor="middle" text={labels.referralNs} />
       </motion.g>
       <Note x={140} y={140} w={280} title={labels.rootNote} lines={[labels.rootNoteText]} color="var(--net-amber)" />
       {/* FL1: clear of the bottom centre tick; polish (ORDERS 08:58): 480→530 — the EN box sat 33 u inside the DWG plate [14..350]×[496..522], both locales clear now, tick clearance kept. */}

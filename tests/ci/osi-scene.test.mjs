@@ -103,14 +103,14 @@ ok("the bare message arrives exactly as written", STEPS.includes("{L.bareMessage
   ok("the onion clears the s4 tower (onion left > tower right 360)", 660 - (240 + 2 * 6 * 27) / 2 > 360, `left ${660 - (240 + 2 * 6 * 27) / 2}`);
   ok("the onion clears the s5 tower (onion right < tower left 600)", 300 + (240 + 2 * 6 * 27) / 2 < 600, `right ${300 + (240 + 2 * 6 * 27) / 2}`);
   /* s5: the bare-message card bottom must clear the decaps chip */
-  const card = STEPS.match(/x=\{(\d+)\} y=\{240\} width=\{(\d+)\} height=\{100\}/);
-  ok("the s5 bare-message card is authored (x, y=240, w, h=100)", !!card);
+  const card = STEPS.match(/x=\{(\d+)\} y=\{240\} width=\{(\d+)\} height=\{112\}/);
+  ok("the s5 bare-message card is authored (x, y=240, w, h=112)", !!card);
   if (card) {
     const [, cardXs, cardWs] = card;
     const cardX = Number(cardXs), cardW = Number(cardWs);
     const cardRight = cardX + cardW;
     const decapsChipY = Number(STEPS.match(/Chip x=\{300\} y=\{(\d+)\} label=\{L\.decapsChip\}/)[1]);
-    ok("the bare-message card clears the decapsulation chip (card bottom < chip top)", 240 + 100 < decapsChipY - CHIP_HALF, `bottom ${240 + 100} vs top ${decapsChipY - CHIP_HALF}`);
+    ok("the bare-message card clears the decapsulation chip (card bottom < chip top)", 240 + 112 < decapsChipY - CHIP_HALF, `bottom ${240 + 112} vs top ${decapsChipY - CHIP_HALF}`);
     /* un-hide audit 2026-10-30: the EN asWritten line measures 408.5 u — the
        card must carry it with ≥ 20 u per side (the old 340 u card poked 35 u) */
     const EN_ASWRITTEN_U = 408.5;

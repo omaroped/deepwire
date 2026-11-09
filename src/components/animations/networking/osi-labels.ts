@@ -26,6 +26,11 @@ export interface OsiLabels {
   decapsHint: string;
   bareMessage: string;
   asWritten: string;
+  /* ring tags for rings L6..L1: header bytes added + running size */
+  ringTags: [string, string, string, string, string, string];
+  /* phone: the same bytes as table rows [name, value] */
+  rowsDown: [string, string][];
+  rowsUp: [string, string][];
 }
 
 export const OSI_SCENE_LABELS: Record<"ar" | "en", OsiLabels> = {
@@ -53,6 +58,9 @@ export const OSI_SCENE_LABELS: Record<"ar" | "en", OsiLabels> = {
     decapsHint: "كل طابق ينزع غلاف نظيره ويقرأ ما يخصه وحده",
     bareMessage: "الرسالة عارية",
     asWritten: "كما كُتبت تمامًا",
+    ringTags: ["طبقة 6 +0 = 100 بايت", "طبقة 5 +0 = 100 بايت", "طبقة 4 TCP +20 = 120 بايت", "طبقة 3 IP +20 = 140 بايت", "طبقة 2 Ethernet +18 = 158 بايت", "طبقة 1 إشارات 158 بايت"],
+    rowsDown: [["الرسالة", "⁦100⁩ بايت"], ["ترويسة TCP", "⁦+20 = 120⁩ بايت"], ["ترويسة IP", "⁦+20 = 140⁩ بايت"], ["ترويسة Ethernet + FCS", "⁦+14 +4 = 158⁩ بايت"]],
+    rowsUp: [["الإطار", "⁦158⁩ بايت"], ["Ethernet + FCS", "⁦−18 = 140⁩ بايت"], ["IP", "⁦−20 = 120⁩ بايت"], ["TCP", "⁦−20 = 100⁩ بايت"]],
   },
   en: {
     title: "The OSI Model",
@@ -78,5 +86,8 @@ export const OSI_SCENE_LABELS: Record<"ar" | "en", OsiLabels> = {
     decapsHint: "each floor strips its counterpart's wrapper and reads only its own",
     bareMessage: "the message, bare",
     asWritten: "exactly as it was written",
+    ringTags: ["L6 +0 = 100 B", "L5 +0 = 100 B", "L4 TCP +20 = 120 B", "L3 IP +20 = 140 B", "L2 Ethernet +18 = 158 B", "L1 signals 158 B"],
+    rowsDown: [["the message", "100 B"], ["TCP header", "+20 = 120 B"], ["IP header", "+20 = 140 B"], ["Ethernet header + FCS", "+14 +4 = 158 B"]],
+    rowsUp: [["the frame", "158 B"], ["Ethernet + FCS", "−18 = 140 B"], ["IP", "−20 = 120 B"], ["TCP", "−20 = 100 B"]],
   },
 };

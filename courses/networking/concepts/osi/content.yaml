@@ -82,7 +82,7 @@ steps:
       duration: 12
     - id: down
       title: النزول والتغليف
-      narration: "الفكرة: في النزول يلتف كل طابق حول الرسالة بغلاف خاص به فتتسمك الحزمة طبقةً بعد طبقة: على المسرح نواة «الرسالة» من الطبقة 7 وحولها ست حلقات ملونة موسومة L6 إلى L1، حلقة لكل طابق تحتها. مثال بالأرقام: رسالة من 100 بايت — ⁦TCP⁩ يضيف ترويسة 20 بايت فتصير 120، و⁦IP⁩ يضيف 20 فتصير 140، و⁦Ethernet⁩ يضيف 14 في المقدمة و4 في الذيل (حقل ⁦FCS⁩) فيخرج إطار من 158 بايتًا (أحجام ترويسات حقيقية بلا خيارات؛ المسرح يرسم الأغلفة دون أحجام). خطأ شائع: أن الطبقات الست كلها تضيف ترويسة — لا؛ في الحزمة الفعلية تضيفها الطبقات 4 و3 و2 فقط، والمسرح يرسم حلقة لكل طابق للتعليم، أما الطبقة 1 فتحوّل الإطار إلى إشارات. في الواقع: يعرض ⁦Wireshark⁩ هذه الأغلفة بهذا الترتيب بالضبط: Ethernet ثم IPv4 ثم TCP ثم البيانات."
+      narration: "الفكرة: في النزول يلتف كل طابق حول الرسالة بغلاف خاص به فتتسمك الحزمة طبقةً بعد طبقة: على المسرح نواة «الرسالة» من الطبقة 7 وحولها ست حلقات ملونة موسومة L6 إلى L1، حلقة لكل طابق تحتها. مثال بالأرقام: رسالة من 100 بايت — ⁦TCP⁩ يضيف ترويسة 20 بايت فتصير 120، و⁦IP⁩ يضيف 20 فتصير 140، و⁦Ethernet⁩ يضيف 14 في المقدمة و4 في الذيل (حقل ⁦FCS⁩) فيخرج إطار من 158 بايتًا (أحجام ترويسات حقيقية بلا خيارات؛ المسرح يوسم كل حلقة بما أضافته من بايتات وبحجمها الجاري). خطأ شائع: أن الطبقات الست كلها تضيف ترويسة — لا؛ في الحزمة الفعلية تضيفها الطبقات 4 و3 و2 فقط، والمسرح يرسم حلقة لكل طابق للتعليم، أما الطبقة 1 فتحوّل الإطار إلى إشارات. في الواقع: يعرض ⁦Wireshark⁩ هذه الأغلفة بهذا الترتيب بالضبط: Ethernet ثم IPv4 ثم TCP ثم البيانات."
       duration: 13
     - id: up
       title: الصعود والتعرية
@@ -103,7 +103,7 @@ steps:
       duration: 12
     - id: down
       title: Descending and wrapping
-      narration: "The idea: on the way down each floor wraps the message in a wrapper of its own, so the packet thickens layer by layer: on stage the \"message\" core from layer 7 with six colored rings around it tagged L6 to L1, one ring per floor below it. Worked example: a 100-byte message — TCP adds a 20-byte header to make 120, IP adds 20 to make 140, and Ethernet adds 14 in front and 4 behind (the FCS field), so a 158-byte frame leaves (real header sizes without options; the stage draws the wrappers without sizes). Common mistake: that all six lower layers add a header — no; in a real packet only layers 4, 3 and 2 do, and the stage draws one ring per floor for teaching, while layer 1 turns the frame into signals. In real life: Wireshark shows these wrappers in exactly this order: Ethernet, then IPv4, then TCP, then the data."
+      narration: "The idea: on the way down each floor wraps the message in a wrapper of its own, so the packet thickens layer by layer: on stage the \"message\" core from layer 7 with six colored rings around it tagged L6 to L1, one ring per floor below it. Worked example: a 100-byte message — TCP adds a 20-byte header to make 120, IP adds 20 to make 140, and Ethernet adds 14 in front and 4 behind (the FCS field), so a 158-byte frame leaves (real header sizes without options; the stage tags each ring with its added bytes and running size). Common mistake: that all six lower layers add a header — no; in a real packet only layers 4, 3 and 2 do, and the stage draws one ring per floor for teaching, while layer 1 turns the frame into signals. In real life: Wireshark shows these wrappers in exactly this order: Ethernet, then IPv4, then TCP, then the data."
       duration: 13
     - id: up
       title: Ascending and unwrapping

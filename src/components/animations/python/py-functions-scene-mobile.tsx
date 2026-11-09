@@ -32,6 +32,10 @@ import type { PyFunctionsLabels } from "./py-functions-labels";
 import { PY_FUNCTIONS_SCENE_X1, PY_FUNCTIONS_SCENE_T2, PY_FUNCTIONS_SCENE_X4, PY_FUNCTIONS_SCENE_X5, PY_FUNCTIONS_SCENE_X6, PY_FUNCTIONS_SCENE_X7 } from "./py-functions-scene-texts";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, Fade, Pop, CodeText, Gear, funnelD, routeAt, arrowHead, clamp01 } from "./py-functions-kit";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
+import { PyVarsTable } from "./py-code-panel";
+import { ReturnVars, ScopeVars } from "./py-functions-scene-parts";
+import { Hint, MCard, MNote, MCode, noteFootY } from "./py-functions-scene-mobile-parts";
+import type { PyCodeTok } from "./py-code-panel";
 
 const INK2 = "var(--ink-2)";
 
@@ -39,70 +43,7 @@ const INK2 = "var(--ink-2)";
 const RESULT = PY_FUNCTIONS_SCENE_X5.trim();
 const DOC = PY_FUNCTIONS_SCENE_X6.trim();
 const PRINT_LN = PY_FUNCTIONS_SCENE_X4.trim();
-
-/* greedy wrap at 40 chars — lines stay ≤ 333 px inside the 358 px stage */
-const wrapLines = (s: string): string[] => {
-  if (s.length <= 40) return [s];
-  const out: string[] = [];
-  let cur = "";
-  for (const w of s.split(" ")) {
-    const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 40 && cur) {
-      out.push(cur);
-      cur = w;
-    } else {
-      cur = cand;
-    }
-  }
-  if (cur) out.push(cur);
-  return out;
-};
-
-/* note-card foot row y: below the wrapped prose lines */
-const noteFootY = (text: string): number => 508 + wrapLines(text).slice(0, 3).length * 24;
-
-function Hint({ text }: { text: string }) {
-  const lines = wrapLines(text).slice(0, 3);
-  const ys = lines.length >= 3 ? [54, 76, 98] : lines.length === 2 ? [58, 80] : [62];
-  return (
-    <>
-      {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>
-      ))}
-    </>
-  );
-}
-
-function MCard({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-      <rect x={16} y={446} width={358} height={190} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-      {children}
-    </motion.g>
-  );
-}
-
-function MNote({ title, text, color = ACC, foot }: { title: string; text: string; color?: string; foot?: React.ReactNode }) {
-  const lines = wrapLines(text).slice(0, 3);
-  return (
-    <>
-      <Lbl x={195} y={478} size={16} weight={700} fill={color}>{title}</Lbl>
-      {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={508 + i * 24} size={16} fill={INK2}>{ln}</Lbl>
-      ))}
-      {foot ? <g>{foot}</g> : null}
-    </>
-  );
-}
-
-function MCode({ h = 48, children }: { h?: number; children: React.ReactNode }) {
-  return (
-    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.3 }}>
-      <rect x={16} y={118} width={358} height={h} rx={10} fill="var(--panel)" />
-      <g data-dw-code="true">{children}</g>
-    </motion.g>
-  );
-}
+const DEF_GREET: PyCodeTok[] = [["def ", AMBER], ["greet", CYAN], ["(", INK2], ["name", VIOLET], ["):", INK2]];
 
 /* the name plate — phone-scale stamp (16 u law) */
 function MPlate({ x, y, label }: { x: number; y: number; label: string }) {
@@ -147,11 +88,7 @@ function StepDef({ labels: L }: { labels: PyFunctionsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s1Hint} />
-      <MCode>
-        <CodeText x={195} y={146} size={16} anchor="middle">
-          <tspan fill={AMBER}>def</tspan><tspan fill={CYAN}> greet</tspan><tspan fill={INK2}>(</tspan><tspan fill={VIOLET}>name</tspan><tspan fill={INK2}>):</tspan>
-        </CodeText>
-      </MCode>
+      <MCode active={0} lines={[DEF_GREET]} />
       {/* the chassis draws itself, piece by piece (pathLength) */}
       <motion.rect x={70} y={240} width={250} height={140} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2.4}
         initial={{ pathLength: 0, fillOpacity: 0 }} animate={{ pathLength: 1, fillOpacity: 1 }}
@@ -189,11 +126,11 @@ function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s2Hint} />
-      <MCode>
-        <CodeText x={195} y={146} size={16} anchor="middle">
+      <MCode active={0} lines={[
+        <text key="call" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
           <tspan fill={CYAN}>greet</tspan><tspan fill={INK2}>(</tspan><tspan fill={GREEN}><CodeTspan text={PY_FUNCTIONS_SCENE_X1} /></tspan><tspan fill={INK2}>)</tspan>
-        </CodeText>
-      </MCode>
+        </text>,
+      ]} />
       <Fade delay={0.4} y={14}>
         <MMachine x={195} y={305} w={250} h={130} label={L.machineName} />
       </Fade>
@@ -224,10 +161,9 @@ function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
       <Pop x={330} y={226} delay={2.9}><Check x={330} y={226} size={18} color={GREEN} /></Pop>
       <MCard>
         <MNote title={L.frame} color={VIOLET} text={L.frameOpens} />
-        <CodeText x={195} y={532} size={16} anchor="middle">
-          <tspan fill={VIOLET}>name</tspan><tspan fill={INK2}> = </tspan><tspan fill={GREEN}><CodeTspan text={PY_FUNCTIONS_SCENE_X1} /></tspan>
-        </CodeText>
-        <Lbl x={195} y={556} size={16} fill={INK2}>{L.argument}{L.flowArrow}{L.param}</Lbl>
+        <Lbl x={195} y={noteFootY(L.frameOpens)} size={16} fill={INK2}>{L.argument}{L.flowArrow}{L.param}</Lbl>
+        <PyVarsTable x={26} y={noteFootY(L.frameOpens) + 20} w={338} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+          rows={[{ name: "name", value: PY_FUNCTIONS_SCENE_X1, fresh: true, valueNode: <CodeTspan text={PY_FUNCTIONS_SCENE_X1} /> }]} />
       </MCard>
     </motion.g>
   );
@@ -245,15 +181,12 @@ function StepReturn({ labels: L, stepT }: { labels: PyFunctionsLabels; stepT: nu
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s3Hint} />
       {/* the body: return — then a line that is never reached */}
-      <MCode h={84}>
-        <rect x={24} y={128} width={342} height={28} rx={6} fill={GREEN} opacity={clamp01((s - 0.04) / 0.05) * 0.13} />
-        <CodeText x={195} y={142} size={16} anchor="middle">
-          <tspan fill={AMBER}>return</tspan><tspan fill={CYAN}> greeting</tspan>
-        </CodeText>
-        <g opacity={1 - 0.65 * clamp01((s - 0.32) / 0.04)}>
-          <CodeText x={195} y={180} size={16} anchor="middle" fill={INK2}><CodeTspan text={PRINT_LN} /></CodeText>
-        </g>
-      </MCode>
+      <MCode active={0} lines={[
+        [["return ", AMBER], ["greeting", CYAN]],
+        <g key="dead" opacity={1 - 0.65 * clamp01((s - 0.32) / 0.04)}>
+          <text className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--ink-2)"><CodeTspan text={PRINT_LN} /></text>
+        </g>,
+      ]} />
       {/* the call-site dock, waiting for the result */}
       <Fade delay={0.35}>
         <Lbl x={295} y={212} size={16} fill={INK2}>{L.callNow}</Lbl>
@@ -278,8 +211,8 @@ function StepReturn({ labels: L, stepT }: { labels: PyFunctionsLabels; stepT: nu
       <g opacity={clamp01((s - 0.5) / 0.06)}><Chip x={272} y={426} label={L.linesAfter} color={DANGER} fontSize={16} h={28} /></g>
       <MCard>
         <MNote title={L.result} color={GREEN} text={L.returnEnds} />
-        <Lbl x={195} y={532} size={16} fill={INK2}>{L.linesAfter}</Lbl>
-        <CodeText x={195} y={560} size={16} anchor="middle" fill={GREEN}><CodeTspan text={RESULT} /></CodeText>
+        <Lbl x={195} y={534} size={16} fill={INK2}>{L.linesAfter}</Lbl>
+        <ReturnVars labels={L} docked={s >= 0.36} x={26} y={552} w={338} size={16} titleSize={16} rowH={22} />
       </MCard>
     </motion.g>
   );
@@ -291,14 +224,10 @@ function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s4Hint} />
-      <MCode h={84}>
-        <CodeText x={195} y={142} size={16} anchor="middle">
-          <tspan fill={AMBER}>def</tspan><tspan fill={CYAN}> tea</tspan><tspan fill={INK2}>(</tspan><tspan fill={VIOLET}>count</tspan><tspan fill={INK2}>, </tspan><tspan fill={VIOLET}>cups</tspan><tspan fill={INK2}> = </tspan><tspan fill={CYAN}>3</tspan><tspan fill={INK2}>):</tspan>
-        </CodeText>
-        <CodeText x={195} y={180} size={16} anchor="middle">
-          <tspan fill={CYAN}>tea</tspan><tspan fill={INK2}>(</tspan><tspan fill={CYAN}>2</tspan><tspan fill={INK2}>)</tspan><tspan fill={GREEN}>   # cups = 3</tspan>
-        </CodeText>
-      </MCode>
+      <MCode active={1} lines={[
+        [["def ", AMBER], ["tea", CYAN], ["(", INK2], ["count", VIOLET], [", ", INK2], ["cups", VIOLET], [" = ", INK2], ["3", CYAN], ["):", INK2]],
+        [["tea", CYAN], ["(", INK2], ["2", CYAN], [")", INK2], ["   # cups = 3", GREEN]],
+      ]} />
       <Fade delay={0.65}>
         <Lbl x={195} y={222} size={16} fill={AMBER}>{L.gapEmpty}</Lbl>
       </Fade>
@@ -343,9 +272,8 @@ function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
         </CodeText>
       </motion.g>
       <MCard>
-        <MNote title={L.defaultValue} color={GREEN} text={L.diesWithFrame} foot={
-          <Lbl x={195} y={noteFootY(L.diesWithFrame)} size={16} fill={GREEN}>cups = 3</Lbl>
-        } />
+        <MNote title={L.defaultValue} color={GREEN} text={L.diesWithFrame} />
+        <ScopeVars labels={L} x={26} y={noteFootY(L.diesWithFrame) - 8} w={338} size={16} titleSize={16} rowH={22} />
       </MCard>
     </motion.g>
   );
@@ -357,24 +285,14 @@ function StepDoc({ labels: L }: { labels: PyFunctionsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s5Hint} />
-      <MCode h={120}>
-        <CodeText x={195} y={138} size={16} anchor="middle">
-          <tspan fill={AMBER}>def</tspan><tspan fill={CYAN}> greet</tspan><tspan fill={INK2}>(</tspan><tspan fill={VIOLET}>name</tspan><tspan fill={INK2}>):</tspan>
-        </CodeText>
-        {/* the docstring line glows */}
-        <motion.rect x={24} y={154} width={342} height={24} rx={6} fill={GREEN}
-          initial={{ opacity: 0 }} animate={{ opacity: [0, 0.13, 0.13] }} transition={{ delay: 0.9, duration: 1.2, times: [0, 0.4, 1] }} />
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.4 }}>
-          <Aura x={110} y={166} r={28} color={GREEN} />
-        </motion.g>
-        <CodeText x={195} y={166} size={16} anchor="middle" fill={GREEN}><CodeTspan text={DOC} /></CodeText>
-        <CodeText x={195} y={194} size={16} anchor="middle">
+      <MCode active={1} lines={[
+        DEF_GREET,
+        <text key="doc" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={GREEN}><CodeTspan text={DOC} /></text>,
+        <text key="msg" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>msg</tspan><tspan fill={INK2}> = </tspan><tspan fill={GREEN}><CodeTspan text={PY_FUNCTIONS_SCENE_X7} /></tspan><tspan fill={INK2}> + </tspan><tspan fill={VIOLET}>name</tspan>
-        </CodeText>
-        <CodeText x={195} y={222} size={16} anchor="middle">
-          <tspan fill={AMBER}>return</tspan><tspan fill={VIOLET}> msg</tspan>
-        </CodeText>
-      </MCode>
+        </text>,
+        [["return ", AMBER], ["msg", VIOLET]],
+      ]} />
       <Pop x={195} y={258} delay={0.5}>
         <Chip x={195} y={258} label={L.docstring} color={GREEN} fontSize={16} h={26} />
       </Pop>

@@ -15,9 +15,9 @@ const RESULT_REPR = `'${PY_FUNCTIONS_SCENE_X5.trim().slice(1, -1)}'`;
 /* Step 3 — the call site binds result once the ribbon docks.
    python3: greeting = "أهلًا " + "سارة"; result = greeting
    → result == 'أهلًا سارة' */
-export function ReturnVars({ labels: L, docked }: { labels: PyFunctionsLabels; docked: boolean }) {
+export function ReturnVars({ labels: L, docked, x = 30, y = 250, w = 220, size, titleSize, rowH }: { labels: PyFunctionsLabels; docked: boolean; x?: number; y?: number; w?: number; size?: number; titleSize?: number; rowH?: number }) {
   return (
-    <PyVarsTable x={30} y={250} w={220} title={L.varsTitle} rows={docked ? [{
+    <PyVarsTable x={x} y={y} w={w} size={size} titleSize={titleSize} rowH={rowH} title={L.varsTitle} rows={docked ? [{
       name: "result", value: RESULT_REPR, fresh: true,
       valueNode: <CodeTspan text={RESULT_REPR} />,
     }] : []} />
@@ -27,7 +27,7 @@ export function ReturnVars({ labels: L, docked }: { labels: PyFunctionsLabels; d
 /* Step 4 — the local frame of tea(2): count is bound by the call,
    cups by the default (lands 2.75 s), total by the body (2.9 s).
    python3: def tea(count, cups=3): total = count + cups → tea(2): 2, 3, 5 */
-export function ScopeVars({ labels: L }: { labels: PyFunctionsLabels }) {
+export function ScopeVars({ labels: L, x = 584, y = 326, w = 232, size = 12.5, titleSize = 13, rowH }: { labels: PyFunctionsLabels; x?: number; y?: number; w?: number; size?: number; titleSize?: number; rowH?: number }) {
   const [phase, setPhase] = React.useState(0);
   React.useEffect(() => {
     const a = setTimeout(() => setPhase(1), 2750);
@@ -35,7 +35,7 @@ export function ScopeVars({ labels: L }: { labels: PyFunctionsLabels }) {
     return () => { clearTimeout(a); clearTimeout(b); };
   }, []);
   return (
-    <PyVarsTable x={584} y={326} w={232} size={12.5} titleSize={13} title={L.varsTitle} rows={[
+    <PyVarsTable x={x} y={y} w={w} size={size} titleSize={titleSize} rowH={rowH} title={L.varsTitle} rows={[
       { name: "count", value: "2", fresh: phase === 0 },
       ...(phase >= 1 ? [{ name: "cups", value: "3", fresh: phase === 1 }] : []),
       ...(phase >= 2 ? [{ name: "total", value: "5", fresh: true }] : []),

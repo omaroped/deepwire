@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   VPN ambient loop (480×270, pure SMIL, 12s)
+   VPN ambient loop (480×270, pure SMIL, 24 s)
    The wrapping conveyor: a plain dot leaves the laptop, gets
    WRAPPED at the tunnel entrance (the wrapped glyph — outer header + inner packet — rides the tunnel), is unwrapped at
    the company gateway, and the inner dot continues to the
@@ -16,7 +16,7 @@ import { Amb, ALbl, AChip, PhaseDot, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { VPN_LOOP_LABELS, VPN_LOOP_T1 } from "./vpn-loop-texts";
 
-const DUR = 12;
+const DUR = 24;
 
 const LT = { x: 56, y: 130 };
 const GW = { x: 420, y: 130 };

@@ -24,7 +24,7 @@ import { Scene, Lbl, Chip, Check, Cross, Aura } from "../shared";
 import type { PySetsLabels } from "./py-sets-labels";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, q2, Fade, Pop, ChipPop, MarkPop, EmptySlot } from "./py-sets-kit";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
-import { Hint, MCard, MDot, StepUnion, StepIntersection, StepRace } from "./py-sets-scene-mobile-parts";
+import { MCodeVars, Hint, MCard, MDot, StepUnion, StepIntersection, StepRace } from "./py-sets-scene-mobile-parts";
 
 const INK2 = "var(--ink-2)";
 
@@ -100,9 +100,11 @@ function StepDissolve({ labels: L }: { labels: PySetsLabels }) {
       <Fade delay={1.7}><Lbl x={126} y={206} size={16} fill={DANGER}>{L.secondCopy}</Lbl></Fade>
       <ChipPop x={252} y={410} delay={1.9} label={L.duplicatesDissolve} color={DANGER} fontSize={16} h={28} />
       <MCard>
-        <Lbl x={195} y={478} size={16} weight={700} fill={GREEN}>{L.uniqueVerdict}</Lbl>
-        <g data-dw-code="true"><Lbl x={195} y={514} size={16} fill="var(--stage-ink)">{`my_set = {3, 7, 9}`}</Lbl></g>
-        <MarkPop x={320} y={514} delay={3.2} size={18} />
+        <MCodeVars labels={L} active={0}
+          lines={[[["my_set", VIOLET], [" = ", INK2], ["{3, 7, 9}", GREEN]]]}
+          rows={[{ name: "my_set", value: "{3, 7, 9}", fresh: true }]} />
+        <MarkPop x={346} y={468} delay={3.2} size={18} />
+        <Lbl x={195} y={580} size={16} weight={700} fill={GREEN}>{L.uniqueVerdict}</Lbl>
       </MCard>
     </motion.g>
   );
@@ -117,7 +119,7 @@ function StepAddDiscard({ labels: L }: { labels: PySetsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s2Hint} />
-      <Fade delay={2.3}><Lbl x={195} y={140} size={16} fill={INK2}>{L.emptiesQuiet}</Lbl></Fade>
+      <Fade delay={2.3}><Lbl x={195} y={150} size={16} fill={INK2}>{L.emptiesQuiet}</Lbl></Fade>
       {/* the pool + its seated members + the empty slot awaiting add(5) */}
       <Fade delay={0.2}>
         <ellipse cx={195} cy={290} rx={120} ry={80} fill="var(--card)" stroke={ACC} strokeWidth={2.4} />
@@ -158,22 +160,19 @@ function StepAddDiscard({ labels: L }: { labels: PySetsLabels }) {
         transition={{ delay: 2.5, duration: 1.1, times: [0, 0.35, 0.7, 1], ease: "linear", opacity: { delay: 2.5, duration: 1.1, times: [0, 0.08, 0.82, 1] } }}>
         <Chip x={0} y={0} label="discard(7)" color={DANGER} fontSize={16} h={28} />
       </motion.g>
-      <Fade delay={0.9}><Lbl x={195} y={412} size={16} fill={INK2}>{L.slotGlows}</Lbl></Fade>
+      <Fade delay={0.9}><Lbl x={195} y={392} size={16} fill={INK2}>{L.slotGlows}</Lbl></Fade>
       <MCard>
-        <Lbl x={195} y={478} size={16} weight={700} fill={ACC}>{L.memberChip}</Lbl>
-        <g data-dw-code="true">
-          <Lbl x={195} y={508} size={16} fill="var(--stage-ink)">{`5 in my_set → True`}</Lbl>
-          <Lbl x={195} y={536} size={16} fill="var(--stage-ink)">{`7 in my_set → False`}</Lbl>
-          {/* the len row ticks 4 → 3 in a DISCRETE swap (never co-visible) */}
-          <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ delay: 0, duration: 4.0, times: [0, 0.075, 0.85, 0.9] }}>
-            <Lbl x={195} y={568} size={16} fill="var(--stage-ink)">{`len(my_set) = 4`}</Lbl>
-          </motion.g>
-          <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1] }} transition={{ delay: 0, duration: 4.0, times: [0, 0.9, 0.96] }}>
-            <Lbl x={195} y={568} size={16} fill="var(--stage-ink)">{`len(my_set) = 3`}</Lbl>
-          </motion.g>
-        </g>
-        <ChipPop x={195} y={604} delay={3.8} label={L.safeDelete} color={GREEN} fontSize={16} h={28} />
+        <MCodeVars labels={L} active={1}
+          lines={[
+            [["my_set", VIOLET], [".add(5)", GREEN]],
+            [["my_set", VIOLET], [".discard(7)", DANGER]],
+            [["5 in my_set", "var(--stage-ink)"], ["  # True", INK2]],
+            [["7 in my_set", "var(--stage-ink)"], ["  # False", INK2]],
+          ]}
+          rows={[{ name: "my_set", value: "{9, 3, 5}", fresh: true }, { name: "len(my_set)", value: "3" }]} />
       </MCard>
+      <Fade delay={0.6}><Lbl x={195} y={122} size={16} weight={700} fill={ACC}>{L.memberChip}</Lbl></Fade>
+      <ChipPop x={195} y={426} delay={3.8} label={L.safeDelete} color={GREEN} fontSize={16} h={28} />
     </motion.g>
   );
 }

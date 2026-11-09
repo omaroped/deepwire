@@ -10,6 +10,7 @@ import { Lbl, Chip, Check, Cross, Aura } from "../shared";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, q2, Pop, Fade, MarkPop, ChipPop, ValueDot, EmptySlot } from "./py-sets-kit";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 import type { PySetsLabels } from "./py-sets-labels";
+import { PyCodePanel, PyVarsTable, type PyCodeTok } from "./py-code-panel";
 
 const INK2 = "var(--ink-2)";
 
@@ -41,9 +42,26 @@ export function Hint({ text }: { text: string }) {
 export function MCard({ children }: { children: React.ReactNode }) {
   return (
     <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-      <rect x={16} y={446} width={358} height={190} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+      <rect x={16} y={446} width={358} height={214} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
       {children}
     </motion.g>
+  );
+}
+
+
+/* D15b: the shared code panel (bar on the running statement) + the
+   variables table, stacked inside the note card at phone scale
+   (size 16, rowH 20). Returns the y where the stack ends. */
+export function MCodeVars({ labels: L, lines, active, rows, y0 = 452, codeW = 358 }: {
+  labels: PySetsLabels; lines: PyCodeTok[][]; active: number; codeW?: number;
+  rows: Array<{ name: string; value: string; fresh?: boolean }>; y0?: number;
+}) {
+  const codeH = lines.length * 26 + 6;
+  return (
+    <>
+      <PyCodePanel x={26} y={y0} w={codeW - 20} lineNumbers={false} size={16} active={active} lines={lines} />
+      <PyVarsTable x={26} y={y0 + codeH + 4} w={codeW - 20} rowH={20} size={16} titleSize={16} title={L.varsTitle} rows={rows} />
+    </>
   );
 }
 
@@ -108,17 +126,12 @@ export function StepUnion({ labels: L }: { labels: PySetsLabels }) {
         <Lbl x={288} y={204} size={16} weight={700} fill={VIOLET}>s2</Lbl>
       </Fade>
       <MCard>
-        <g data-dw-code="true">
-          <Lbl x={185} y={482} size={16} fill="var(--stage-ink)">
-            <tspan fill={CYAN}>s1</tspan>
-            <tspan fill={AMBER}> | </tspan>
-            <tspan fill={VIOLET}>s2</tspan>
-            <tspan fill="var(--ink-2)">{` = {1, 2, 3, 4, 5}`}</tspan>
-          </Lbl>
-        </g>
-        <MarkPop x={322} y={482} delay={3.5} size={18} />
-        <Lbl x={195} y={520} size={16} fill={INK2}>{L.bothCircles}</Lbl>
-        <Lbl x={195} y={552} size={16} fill={INK2}>{L.unionFlood}</Lbl>
+        <MCodeVars labels={L} active={0}
+          lines={[[["result", "var(--stage-ink)"], [" = ", INK2], ["s1", CYAN], [" | ", AMBER], ["s2", VIOLET]]]}
+          rows={[{ name: "s1", value: "{1, 2, 3}" }, { name: "s2", value: "{3, 4, 5}" }, { name: "result", value: "{1, 2, 3, 4, 5}", fresh: true }]} />
+        <MarkPop x={346} y={468} delay={3.5} size={18} />
+        <Lbl x={195} y={614} size={16} fill={INK2}>{L.bothCircles}</Lbl>
+        <Lbl x={195} y={640} size={16} fill={INK2}>{L.unionFlood}</Lbl>
       </MCard>
     </motion.g>
   );
@@ -166,17 +179,12 @@ export function StepIntersection({ labels: L }: { labels: PySetsLabels }) {
         <Lbl x={288} y={204} size={16} weight={700} fill={VIOLET}>s2</Lbl>
       </Fade>
       <MCard>
-        <g data-dw-code="true">
-          <Lbl x={180} y={482} size={16} fill="var(--stage-ink)">
-            <tspan fill={CYAN}>s1</tspan>
-            <tspan fill={AMBER}> &amp; </tspan>
-            <tspan fill={VIOLET}>s2</tspan>
-            <tspan fill="var(--ink-2)">{` = {3}`}</tspan>
-          </Lbl>
-        </g>
-        <MarkPop x={280} y={482} delay={2.8} size={18} />
-        <Lbl x={195} y={520} size={16} fill={INK2}>{L.sharedOnly}</Lbl>
-        <Lbl x={195} y={552} size={16} fill={INK2}>{L.dimsOut}</Lbl>
+        <MCodeVars labels={L} active={0}
+          lines={[[["result", "var(--stage-ink)"], [" = ", INK2], ["s1", CYAN], [" & ", AMBER], ["s2", VIOLET]]]}
+          rows={[{ name: "s1", value: "{1, 2, 3}" }, { name: "s2", value: "{3, 4, 5}" }, { name: "result", value: "{3}", fresh: true }]} />
+        <MarkPop x={346} y={468} delay={2.8} size={18} />
+        <Lbl x={195} y={614} size={16} fill={INK2}>{L.sharedOnly}</Lbl>
+        <Lbl x={195} y={640} size={16} fill={INK2}>{L.dimsOut}</Lbl>
       </MCard>
     </motion.g>
   );
@@ -233,16 +241,19 @@ export function StepRace({ labels: L, stepT }: { labels: PySetsLabels; stepT: nu
       </Fade>
       <circle cx={scanX} cy={306} r={7} fill={DANGER} opacity={scanOp} />
       <MCard>
+        <MCodeVars labels={L} active={0}
+          lines={[[["in_list", "var(--stage-ink)"], [" = ", INK2], ["5", AMBER], [" in ", AMBER], ["my_list", VIOLET]]]}
+          rows={[{ name: "in_set", value: "True" }, { name: "in_list", value: "True", fresh: true }]} />
         <g opacity={setVerdict}>
-          <Check x={34} y={482} size={18} color={GREEN} />
-          <Chip x={104} y={482} label={L.inO1} color={GREEN} fontSize={16} h={28} />
-          <Lbl x={172} y={482} size={16} anchor="start" fill={INK2}>{L.instantJump}</Lbl>
+          <Check x={34} y={610} size={18} color={GREEN} />
+          <Chip x={104} y={610} label={L.inO1} color={GREEN} fontSize={16} h={28} />
+          <Lbl x={172} y={610} size={16} anchor="start" fill={INK2}>{L.instantJump}</Lbl>
         </g>
         <g opacity={listVerdict}>
-          <Cross x={34} y={518} size={18} color={DANGER} />
-          <Chip x={190} y={518} label={L.scanAll} color={DANGER} fontSize={16} h={28} />
+          <Cross x={34} y={638} size={18} color={DANGER} />
+          <Chip x={190} y={638} label={L.scanAll} color={DANGER} fontSize={16} h={28} />
         </g>
-        <Lbl x={195} y={556} size={16} weight={700} fill={GREEN}>{L.raceResult}: {L.hashTable}</Lbl>
+        <Lbl x={195} y={662} size={16} weight={700} fill={GREEN}>{L.raceResult}: {L.hashTable}</Lbl>
       </MCard>
     </motion.g>
   );

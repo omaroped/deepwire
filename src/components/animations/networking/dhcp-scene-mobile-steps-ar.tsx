@@ -137,7 +137,7 @@ export function MStepDiscover({ labels: L}: { labels: DhcpLabels }) {
         {/* the header — source all zeros, destination broadcast */}
         <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, ...EASE }}>
           <rect x={70} y={330} width={820} height={182} rx={16} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
-          <Lbl x={480} y={362} size={36} weight={700} fill="var(--ink)">
+          <Lbl x={480} y={362} size={38} weight={700} fill="var(--ink)">
             {L.broadcast}
           </Lbl>
           <Lbl x={850} y={416} size={38} anchor={"end"} fill="var(--ink-2)">

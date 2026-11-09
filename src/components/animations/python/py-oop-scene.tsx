@@ -62,7 +62,7 @@ function StepBlueprint({ labels: L }: { labels: PyOopLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s1Hint}</Lbl>
-      <BlueprintFrame x={250} y={150} w={460} h={310} tab={L.className} tabW={170} delay={0.3} grid />
+      <BlueprintFrame x={250} y={150} w={460} h={310} tab={L.className} tabW={170} delay={0.3} />
       <Fade delay={0.6}><ClassCode x={14} y={160} w={226} line={[["class ", AMBER], ["Robot", ACC], [":", "var(--ink-2)"]]} name="Robot" title={L.varsTitle} /></Fade>
       {/* attributes drawn on paper — names only, no values (no instances) */}
       <Fade delay={1.15}><Lbl x={370} y={194} size={12.5} weight={700} fill={VIOLET}>{L.attributes}</Lbl></Fade>

@@ -51,11 +51,11 @@ export function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
       {/* the hash gate + the wax stamp that fires as the tuple crosses */}
       <Fade delay={0.5}>
         <rect x={444} y={210} width={96} height={60} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <Lbl x={492} y={244} size={12.5} weight={800} anchor="middle" fill={AMBER}>hash()</Lbl>
+        <Lbl x={492} y={226} size={12.5} weight={800} anchor="middle" fill={AMBER}>hash()</Lbl>
       </Fade>
       <motion.rect x={444} y={210} width={96} height={60} rx={12} fill="none" stroke={AMBER} strokeWidth={3}
         initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1, 0] }} transition={{ delay: 1.5, duration: 0.55, times: [0, 0.2, 0.45, 0.75, 1] }} />
-      <Stamp x={492} y={210} delay={1.6} from={1.6}><WaxSeal x={492} y={210} r={14} color={AMBER} /></Stamp>
+      <Stamp x={492} y={248} delay={1.6} from={1.6}><WaxSeal x={492} y={248} r={12} color={AMBER} /></Stamp>
 
       {/* the tuple chip flies through the gate and docks into the drawer */}
       <Flight xs={[0, 150, 250, 308]} ys={[0, 0, 0, 0]} times={[0, 0.35, 0.62, 1]} delay={0.9} dur={1.5}>
@@ -69,7 +69,7 @@ export function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
 
       {/* the dict drawer receives the key */}
       <Fade delay={0.6} dx={24}>
-        <rect x={640} y={212} width={224} height={76} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
+        <rect x={640} y={192} width={224} height={96} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
       </Fade>
       <Stamp x={752} y={211} delay={2.5} from={1.4}>
         <rect x={656} y={198} width={192} height={26} rx={8} fill={VIOLET} />

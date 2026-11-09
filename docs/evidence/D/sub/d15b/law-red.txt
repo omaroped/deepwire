@@ -1,0 +1,44 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+D15 code-line census: 36 red rows across 2 concepts (of 5 × 2 × 2 × 5 states)
+    20  py-sets
+    16  py-functions
+   ✗ py-sets s1 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-sets s1 ar@390 vars: no variables table on the stage
+   ✗ py-sets s2 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-sets s2 ar@390 vars: no variables table on the stage
+   ✗ py-sets s3 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-sets s3 ar@390 vars: no variables table on the stage
+   ✗ py-sets s4 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-sets s4 ar@390 vars: no variables table on the stage
+   ✗ py-sets s5 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-sets s5 ar@390 vars: no variables table on the stage
+   ✗ py-functions s1 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-functions s2 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-functions s2 ar@390 vars: no variables table on the stage
+   ✗ py-functions s3 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-functions s3 ar@390 vars: no variables table on the stage
+   ✗ py-functions s4 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-functions s4 ar@390 vars: no variables table on the stage
+   ✗ py-functions s5 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-sets s1 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-sets s1 en@390 vars: no variables table on the stage
+   ✗ py-sets s2 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-sets s2 en@390 vars: no variables table on the stage
+   ✗ py-sets s3 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-sets s3 en@390 vars: no variables table on the stage
+   ✗ py-sets s4 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-sets s4 en@390 vars: no variables table on the stage
+   ✗ py-sets s5 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-sets s5 en@390 vars: no variables table on the stage
+   ✗ py-functions s1 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-functions s2 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-functions s2 en@390 vars: no variables table on the stage
+   ✗ py-functions s3 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-functions s3 en@390 vars: no variables table on the stage
+   ✗ py-functions s4 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-functions s4 en@390 vars: no variables table on the stage
+   ✗ py-functions s5 en@390 line: no highlighted code line anywhere on the stage
+shots: /tmp/dw-d15line-shots-6nI2IY
+D15 code-line census: 36 RED rows (birth catalog / ratchet mode)
+exit 1

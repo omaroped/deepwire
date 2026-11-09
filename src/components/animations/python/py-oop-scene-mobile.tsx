@@ -10,14 +10,15 @@
    (TEAM §12): the five desktop steps re-stacked vertically; the
    SAME typed labels (PyOopLabels) ride through and the Arabic
    name literal comes from py-oop-scene-texts inside data-dw-code
-   LTR islands (Q3.5). The D15 shared code panel stays desktop-only —
-   the phone draws its own MCode bands. One importer:
+   LTR islands (Q3.5). D15-line: every step now carries the shared
+   PyCodePanel (one highlighted line) + a PyVarsTable at 16 u. One importer:
    py-oop-scene.tsx (the SSR-safe useNarrowViewport(640) flip).
    ============================================================ */
 import React from "react";
 import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Check, Aura, MotionTrail } from "../shared";
 import { CodeTspan } from "../scene-text";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel"; /* D15-line: the running line + bar + the bindings table */
 import type { PyOopLabels } from "./py-oop-labels";
 import { PY_OOP_SCENE_X1 } from "./py-oop-scene-texts";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, clamp01, win, routeAt, arrowHead, Pop, Fade, GhostSlot, RobotGlyph } from "./py-oop-kit";
@@ -25,6 +26,7 @@ import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
 const INK2 = "var(--ink-2)";
 const INK3 = "var(--ink-3)";
+const NAME_V = `\u2066${PY_OOP_SCENE_X1}\u2069`; /* LTR isolate, same as the desktop vars cell */
 
 /* greedy wrap at 40 chars — lines stay ≤ 333 px inside the 358 px stage */
 const wrapLines = (s: string): string[] => {
@@ -47,22 +49,11 @@ function Hint({ text }: { text: string }) {
   return <>{lines.map((ln, i) => <Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>)}</>;
 }
 
-function MCard({ children }: { children: React.ReactNode }) {
+function MCard({ children, y = 446, h = 190, dy = 0 }: { children: React.ReactNode; y?: number; h?: number; dy?: number }) {
   return (
     <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-      <rect x={16} y={446} width={358} height={190} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-      {children}
-    </motion.g>
-  );
-}
-
-/* a code row band: full width, LTR island under data-dw-code (Q3.5);
-   h={68} gives the two-row super() panel */
-function MCode({ h = 48, children }: { h?: number; children: React.ReactNode }) {
-  return (
-    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.3 }}>
-      <rect x={16} y={118} width={358} height={h} rx={10} fill="var(--panel)" />
-      <g data-dw-code="true">{children}</g>
+      <rect x={16} y={y} width={358} height={h} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+      <g transform={`translate(0 ${dy})`}>{children}</g>
     </motion.g>
   );
 }
@@ -103,6 +94,13 @@ function StepBlueprint({ labels: L }: { labels: PyOopLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s1Hint} />
+      {/* D15-line: nothing runs yet beyond the class statement */}
+      <PyCodePanel x={16} y={108} w={358} lineNumbers={false} size={16} active={0} lines={[
+        [["class ", AMBER], ["Robot", CYAN], [":", INK2]],
+      ]} />
+      <PyVarsTable x={16} y={146} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+        rows={[{ name: "Robot", value: "<class '__main__.Robot'>", fresh: true }]} />
+      <g transform="translate(0 98)">
       {/* the drafting-paper frame draws itself; the class tab stamps */}
       <motion.rect x={36} y={122} width={318} height={246} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2.4} initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
         transition={{ delay: 0.3, duration: 0.8, ease: "linear", opacity: { delay: 0.3, duration: 0.3 } }} />
@@ -135,11 +133,12 @@ function StepBlueprint({ labels: L }: { labels: PyOopLabels }) {
       <motion.rect x={40} y={132} width={56} height={226} fill={ACC} initial={{ opacity: 0, x: 0 }} animate={{ opacity: [0, 0.07, 0.07, 0], x: [0, 254] }}
         transition={{ delay: 2.4, duration: 1.2, ease: "linear", opacity: { delay: 2.4, duration: 1.2, times: [0, 0.12, 0.88, 1] } }} />
       <Fade delay={2.7}><Lbl x={195} y={404} size={16} fill={INK3}>{L.blueprint} · {L.noInstances}</Lbl></Fade>
-      <MCard>
-        <Lbl x={195} y={478} size={16} weight={700} fill={ACC}>{L.blueprint}</Lbl>
-        <g data-dw-code="true"><Lbl x={195} y={516} size={16} weight={700} fill={VIOLET}>{L.className}</Lbl></g>
-        <Lbl x={195} y={556} size={16} fill={INK2}>{L.noInstances}</Lbl>
-        <Lbl x={195} y={592} size={16} fill={INK3}>{L.attributes} · {L.methods}</Lbl>
+      </g>
+      <MCard y={514} h={122} dy={0}>
+        <Lbl x={195} y={538} size={16} weight={700} fill={ACC}>{L.blueprint}</Lbl>
+        <g data-dw-code="true"><Lbl x={195} y={566} size={16} weight={700} fill={VIOLET}>{L.className}</Lbl></g>
+        <Lbl x={195} y={594} size={16} fill={INK2}>{L.noInstances}</Lbl>
+        <Lbl x={195} y={622} size={16} fill={INK3}>{L.attributes} · {L.methods}</Lbl>
       </MCard>
     </motion.g>
   );
@@ -151,8 +150,18 @@ function StepBirth({ labels: L }: { labels: PyOopLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s2Hint} />
-      {/* the birth call runs (hand-drawn MCode band — no shared panel on the phone) */}
-      <MCode><Lbl x={195} y={146} size={16}><tspan fill={VIOLET} fontWeight={700}>r1</tspan><tspan fill={INK2}> = Robot(</tspan><CodeTspan text={PY_OOP_SCENE_X1} fill={GREEN} /><tspan fill={INK2}>)</tspan></Lbl></MCode>
+      {/* D15-line: the birth call RUNS (bar); the Arabic literal keeps its CodeTspan island */}
+      <PyCodePanel x={16} y={108} w={358} lineNumbers={false} size={16} active={0} lines={[
+        <text key="birth-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
+          <tspan fill={VIOLET}>r1</tspan><tspan fill={INK2}> = Robot(</tspan>
+          <CodeTspan text={PY_OOP_SCENE_X1} fill={GREEN} /><tspan fill={INK2}>)</tspan>
+        </text>,
+      ]} />
+      <Fade delay={2.8}>
+        <PyVarsTable x={16} y={146} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+          rows={[{ name: "r1.name", value: NAME_V }, { name: "r1.battery", value: "100", fresh: true }]} />
+      </Fade>
+      <g transform="translate(0 44)">
       {/* the blueprint (left) + the ghost instance that will be born (right) */}
       <motion.rect x={16} y={200} width={170} height={170} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
         transition={{ delay: 0.35, duration: 0.8, ease: "linear", opacity: { delay: 0.35, duration: 0.3 } }} />
@@ -196,7 +205,8 @@ function StepBirth({ labels: L }: { labels: PyOopLabels }) {
       </motion.g>
       <motion.rect x={212} y={323} width={154} height={30} rx={8} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.14, 0] }} transition={{ delay: 3.05, duration: 0.5, times: [0, 0.35, 1] }} />
       <Pop x={352} y={196} delay={3.35}><Check x={352} y={196} size={16} color={GREEN} /></Pop>
-      <MCard>
+      </g>
+      <MCard y={470} h={166} dy={24}>
         <Lbl x={195} y={478} size={16} weight={700} fill={GREEN}>{L.birth}</Lbl>
         <Check x={330} y={478} size={16} color={GREEN} />
         <g data-dw-code="true"><Lbl x={195} y={516} size={16}><tspan fill={VIOLET} fontWeight={700}>r1</tspan><tspan fill={INK2}> = Robot(</tspan><CodeTspan text={PY_OOP_SCENE_X1} fill={GREEN} /><tspan fill={INK2}>)</tspan></Lbl></g>
@@ -213,8 +223,13 @@ function StepCard({ labels: L }: { labels: PyOopLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s3Hint} />
-      {/* the method call runs */}
-      <MCode><Lbl x={195} y={146} size={16}><tspan fill={VIOLET} fontWeight={700}>r1</tspan><tspan fill={CYAN} fontWeight={600}>.move()</tspan></Lbl></MCode>
+      {/* D15-line: the method call RUNS (bar) */}
+      <PyCodePanel x={16} y={108} w={358} lineNumbers={false} size={16} active={0} lines={[
+        [["r1", VIOLET], [".move()", CYAN]],
+      ]} />
+      <PyVarsTable x={16} y={146} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+        rows={[{ name: "r1.name", value: NAME_V }, { name: "r1.battery", value: "100" }]} />
+      <g transform="translate(0 62)">
       {/* attributes wing (left) — 16 u rows (the kit FieldRow renders 12.5 u) */}
       <Fade delay={0.5} y={12}>
         <rect x={16} y={166} width={129} height={190} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={2} />
@@ -257,7 +272,8 @@ function StepCard({ labels: L }: { labels: PyOopLabels }) {
       <motion.rect x={251} y={284} width={118} height={36} rx={9} fill="none" stroke={GREEN} strokeWidth={2.4} className="dw-glow-python" initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0.75, 1] }} transition={{ delay: 2.7, duration: 1.1, times: [0, 0.3, 0.6, 1] }} />
       <Pop x={120} y={400} delay={3.3}><Chip x={120} y={400} label={L.moveResult} color={GREEN} fontSize={16} h={28} /></Pop>
       <Pop x={232} y={400} delay={3.5}><Check x={232} y={400} size={16} color={GREEN} /></Pop>
-      <MCard>
+      </g>
+      <MCard y={488} h={148} dy={26}>
         <Lbl x={195} y={478} size={16} weight={700} fill={GREEN}>{L.moveResult}</Lbl>
         <Check x={330} y={478} size={16} color={GREEN} />
         <g data-dw-code="true"><Lbl x={195} y={516} size={16}><tspan fill={VIOLET} fontWeight={700}>r1</tspan><tspan fill={CYAN} fontWeight={600}>.move()</tspan></Lbl></g>
@@ -280,6 +296,13 @@ function StepInherit({ labels: L }: { labels: PyOopLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s4Hint} />
+      {/* D15-line: the child class statement RUNS (bar) */}
+      <PyCodePanel x={16} y={108} w={358} lineNumbers={false} size={16} active={0} lines={[
+        [["class ", AMBER], ["Drone", CYAN], ["(Robot):", INK2]],
+      ]} />
+      <PyVarsTable x={16} y={146} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+        rows={[{ name: "Drone", value: "<class '__main__.Drone'>", fresh: true }]} />
+      <g transform="translate(0 74)">
       {/* the parent frame + its toolkit */}
       <motion.rect x={45} y={146} width={300} height={58} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.4} initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
         transition={{ delay: 0.25, duration: 0.8, ease: "linear", opacity: { delay: 0.25, duration: 0.3 } }} />
@@ -332,7 +355,8 @@ function StepInherit({ labels: L }: { labels: PyOopLabels }) {
       </motion.g>
       <Fade delay={3.45}><Chip x={195} y={414} label={L.ownAdd} color={AMBER} fontSize={16} h={26} /></Fade>
       <Pop x={245} y={233} delay={3.55}><Check x={245} y={233} size={16} color={GREEN} /></Pop>
-      <MCard>
+      </g>
+      <MCard y={506} h={130} dy={36}>
         <Lbl x={195} y={478} size={16} weight={700} fill={ACC}>{L.inheritedKit}</Lbl>
         <Check x={330} y={478} size={16} color={GREEN} />
         <g data-dw-code="true"><Lbl x={195} y={516} size={16} weight={700} fill={AMBER}>{L.childClass}</Lbl></g>
@@ -350,7 +374,6 @@ const BACK_M: Array<[number, number]> = [[195, 266], [195, 322], [195, 378]];
 
 function StepSuper({ labels: L, stepT }: { labels: PyOopLabels; stepT: number }) {
   const u = clamp01(stepT);
-  const flash = win(u, 0.05, 0.06) * (1 - win(u, 0.14, 0.06));
   const diveF = win(u, 0.06, 0.22);
   const pFlash = win(u, 0.3, 0.08) * (1 - win(u, 0.44, 0.08));
   const pRow = win(u, 0.34, 0.06);
@@ -362,13 +385,16 @@ function StepSuper({ labels: L, stepT }: { labels: PyOopLabels; stepT: number })
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s5Hint} />
-      {/* the child's __init__ — two-row hand-drawn band; the authored green flash
-          stays on the super() row (the call semantic, desktop-tracked windows) */}
-      <MCode h={68}>
-        <Lbl x={195} y={140} size={16}><tspan fill={AMBER} fontWeight={700}>def </tspan><tspan fill={CYAN} fontWeight={700}>__init__</tspan><tspan fill={INK2}>(</tspan><tspan fill={VIOLET}>self, name</tspan><tspan fill={INK2}>):</tspan></Lbl>
-        <Lbl x={195} y={162} size={16}><tspan fill={GREEN} fontWeight={700}>super()</tspan><tspan fill={CYAN} fontWeight={700}>.__init__</tspan><tspan fill={INK2}>(</tspan><tspan fill={VIOLET}>name</tspan><tspan fill={INK2}>)</tspan></Lbl>
-      </MCode>
-      <motion.rect x={64} y={151} width={262} height={22} rx={6} fill={GREEN} opacity={flash * 0.16} />
+      {/* D15-line: super().__init__(name) RUNS (bar); self's attributes appear as each init writes them */}
+      <PyCodePanel x={16} y={108} w={358} lineNumbers={false} size={16} active={1} lines={[
+        [["def ", AMBER], ["__init__", CYAN], ["(", INK2], ["self, name", VIOLET], ["):", INK2]],
+        [["    super()", GREEN], [".__init__", CYAN], ["(", INK2], ["name", VIOLET], [")", INK2]],
+      ]} />
+      <PyVarsTable x={16} y={176} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
+        ...(pRow > 0 ? [{ name: "self.name", value: NAME_V }, { name: "self.battery", value: "100", fresh: aRow <= 0 }] : []),
+        ...(aRow > 0 ? [{ name: "self.altitude", value: "0", fresh: true }] : []),
+      ]} />
+      <g transform="translate(0 64)">
       {/* parent runs first, then the child continues (pure fns of stepT) */}
       <Fade delay={0.5} y={10}>
         <MClassBox x={60} y={214} w={270} h={64} color={ACC} title="Robot.__init__" sub="name · battery = 100" tint={pFlash} rowGlow={pRow} />
@@ -388,8 +414,9 @@ function StepSuper({ labels: L, stepT }: { labels: PyOopLabels; stepT: number })
           <MotionTrail x={0} y={0} dir="down" color={AMBER} width={4} len={22} /><circle r={7} fill={AMBER} className="dw-glow-python" />
         </g>
       ) : null}
+      </g>
       {/* order readout: ① parent · ② child */}
-      <MCard>
+      <MCard y={500} h={136} dy={34}>
         <Lbl x={195} y={478} size={16} weight={700} fill={GREEN}>{L.superChip}</Lbl>
         <g opacity={win(u, 0.78, 0.06)}><Chip x={140} y={518} label={`① ${L.parentRuns}`} color={GREEN} fontSize={16} h={30} /></g>
         <g opacity={win(u, 0.86, 0.06)}><Chip x={140} y={558} label={`② ${L.thenChild}`} color={AMBER} fontSize={16} h={30} /></g>

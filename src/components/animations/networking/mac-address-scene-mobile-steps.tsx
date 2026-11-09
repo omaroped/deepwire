@@ -343,17 +343,18 @@ export function MStepLocal({ labels: L }: { labels: MacLabels }) {
         {/* the LAN frame, then the two hops — the chips keep >= 24 u
             clearance from the member labels above */}
         <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0, ...EASE }}>
-          <Chip x={480} y={384} label={L.frameLan} color={GREEN} fontSize={38} h={52} w={700} />
+          <Chip x={480} y={384} label={L.frameLan} color={GREEN} fontSize={38} h={52} w={640} />
         </motion.g>
         <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4, ...EASE }}>
-          <Chip x={480} y={446} label={L.frameHop1} color="var(--ink-2)" fontSize={38} h={52} w={640} filled={false} />
+          <Chip x={480} y={446} label={L.frameHop1} color="var(--ink-2)" fontSize={38} h={52} w={520} filled={false} />
         </motion.g>
         <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.8, ...EASE }}>
-          <Chip x={480} y={508} label={L.frameHop2} color={GOLD} fontSize={38} h={52} w={680} glow />
+          <Chip x={480} y={508} label={L.frameHop2} color={GOLD} fontSize={38} h={52} w={520} glow />
         </motion.g>
       </MStage>
       <MPanel>
         <MHint text={L.localHint} />
+        {L.rowsMacs.map(([k, v]) => <MRow key={k} label={k} value={v} />)}
         <MRow label={L.macReplaced} value={L.frameHop2} color={GOLD} />
         <MRow label={L.ipConstant} value="IP ✕ 3 hops" color="var(--mod-networking)" />
       </MPanel>

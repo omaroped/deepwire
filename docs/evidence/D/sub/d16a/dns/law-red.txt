@@ -1,0 +1,10 @@
+✓ s1 (gap re-check): name card and address card still both on stage
+✗ s2 desktop: both locales tag the 3 questions with com. NS / example.com. NS / example.com. A
+✗ s2 desktop: the note renders qDesk
+✗ s2 phone: both locales carry 3 QTYPE rows (NS, NS, A) with com. / example.com. / example.com.
+✗ s2 phone: panel renders rowsChain as MRow
+✗ s3 desktop: both locales draw the NS record + 192.5.6.30
+✗ s3 desktop: scene draws referralNs
+✗ s3 phone: both locales carry the NS + A rows
+✗ s3 phone: panel renders rowsRoot as MRow
+✗ narration (EN+AR) names QTYPEs, the NS record and 192.5.6.30

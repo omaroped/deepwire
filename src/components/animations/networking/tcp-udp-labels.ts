@@ -21,6 +21,11 @@ export interface TcpUdpLabels {
   lostNoRetry: string;
   udpHint: string;
   useCaseHint: string;
+  /* D16: real header sizes + service ports (narration states the same) */
+  tcpHeader: string;
+  udpHeader: string;
+  datagramHdr: string;
+  portTags: [string, string, string, string, string, string];
 }
 
 export const TCP_UDP_SCENE_LABELS: Record<"ar" | "en", TcpUdpLabels> = {
@@ -39,6 +44,10 @@ export const TCP_UDP_SCENE_LABELS: Record<"ar" | "en", TcpUdpLabels> = {
     lostNoRetry: "ضاعت — ولا إعادة إرسال",
     udpHint: "UDP يرسل باستمرار دون انتظار إشعارات الاستلام (ACK)",
     useCaseHint: "القاعدة: الكمال يختار TCP، والآنية تختار UDP",
+    tcpHeader: "ترويسة TCP: 20 بايت",
+    udpHeader: "ترويسة UDP: 8 بايت",
+    datagramHdr: "ترويسة 8 بايت",
+    portTags: ["TCP 443", "TCP 22", "TCP 25", "UDP 5004", "UDP 5060", "UDP 27015"],
   },
   en: {
     lang: "en",
@@ -55,6 +64,10 @@ export const TCP_UDP_SCENE_LABELS: Record<"ar" | "en", TcpUdpLabels> = {
     lostNoRetry: "Lost — and never retried",
     udpHint: "UDP streams continuously without waiting for acknowledgments",
     useCaseHint: "The rule: completeness chooses TCP, liveness chooses UDP",
+    tcpHeader: "TCP header: 20 B",
+    udpHeader: "UDP header: 8 B",
+    datagramHdr: "8 B header",
+    portTags: ["TCP 443", "TCP 22", "TCP 25", "UDP 5004", "UDP 5060", "UDP 27015"],
   },
 };
 

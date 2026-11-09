@@ -1,0 +1,16 @@
+✗ ar: tcpHeader says 20
+✗ ar: udpHeader says 8
+✗ ar: portTags = 443,22,25,5004,5060,27015 ()
+✗ en: tcpHeader says 20
+✗ en: udpHeader says 8
+✗ en: portTags = 443,22,25,5004,5060,27015 ()
+✗ desktop s1 draws both header lines
+✗ desktop s4 datagram captions carry the 8 B UDP header
+✗ desktop s5 chips carry the port
+✗ phone s1 panel rows carry header sizes
+✗ phone s4 (EN+AR) panel carries the UDP header row
+✗ phone s5 badges carry the port
+✗ narration EN states 20-byte TCP header and 8-byte UDP header
+✗ narration EN states the six ports
+✗ narration AR states 20 and 8 bytes headers
+✗ narration AR names the port chips

@@ -84,7 +84,7 @@ export const ports: BilingualConcept = {
         id: "why",
         title: "جهاز واحد وخدمات كثيرة",
         narration:
-          "الفكرة: عنوان IP واحد يوصل الحزمة إلى الجهاز، لكن الجهاز يشغّل برامج كثيرة في وقت واحد، فيلزم رقم ثانٍ يحدد أي برنامج يستلمها: على المسرح حاسوب واحد عنوانه ⁦192.168.1.10⁩ وثلاث حزم تتجه إليه، كل حزمة إلى بطاقة برنامج مختلف: المتصفح ومكالمة الفيديو واللعبة. مثال بالأرقام: عنوان واحد وثلاثة برامج، أي أن ثلاث حزم تصل إلى ⁦192.168.1.10⁩ نفسه ثم تتفرق على ثلاثة أبواب. خطأ شائع: أن لكل برنامج عنوان IP خاصًا به — لا؛ عنوان الجهاز على هذه الشبكة واحد للجميع، والذي يميز البرامج بعضها عن بعض هو رقم المنفذ. في الواقع: حين تتصفحون موقعًا وتجرون مكالمة معًا، يفصل نظام التشغيل بين الاثنين بأرقام المنافذ وحدها.",
+          "الفكرة: عنوان IP واحد يوصل الحزمة إلى الجهاز، لكن الجهاز يشغّل برامج كثيرة في وقت واحد، فيلزم رقم ثانٍ يحدد أي برنامج يستلمها: على المسرح حاسوب واحد عنوانه ⁦192.168.1.10⁩ وثلاث حزم تتجه إليه، كل حزمة إلى بطاقة برنامج مختلف: المتصفح ومكالمة الفيديو واللعبة. مثال بالأرقام: عنوان واحد وثلاثة برامج، أي أن ثلاث حزم تصل إلى ⁦192.168.1.10⁩ نفسه ثم تتفرق على ثلاثة أبواب: الأولى إلى ⁦192.168.1.10:51234⁩ للمتصفح، والثانية إلى ⁦192.168.1.10:5004⁩ لمكالمة الفيديو، والثالثة إلى ⁦192.168.1.10:27015⁩ للعبة. خطأ شائع: أن لكل برنامج عنوان IP خاصًا به — لا؛ عنوان الجهاز على هذه الشبكة واحد للجميع، والذي يميز البرامج بعضها عن بعض هو رقم المنفذ. في الواقع: حين تتصفحون موقعًا وتجرون مكالمة معًا، يفصل نظام التشغيل بين الاثنين بأرقام المنافذ وحدها.",
         duration: 10,
       },
       {
@@ -121,7 +121,7 @@ export const ports: BilingualConcept = {
         id: "why",
         title: "One device, many services",
         narration:
-          "The idea: one IP address gets the packet to the device, but the device runs many programs at once, so a second number must say which program receives it: on stage one computer at 192.168.1.10 and three packets heading to it, each to a different program card: the browser, the video call and the game. Worked example: one address and three programs, so three packets reach the same 192.168.1.10 and then fan out to three doors. Common mistake: that every program has its own IP address — no; the device has one address on this network for everyone, and what tells the programs apart is the port number. In real life: when you browse a site and take a call at the same time, the operating system separates the two by port numbers alone.",
+          "The idea: one IP address gets the packet to the device, but the device runs many programs at once, so a second number must say which program receives it: on stage one computer at 192.168.1.10 and three packets heading to it, each to a different program card: the browser, the video call and the game. Worked example: one address and three programs, so three packets reach the same 192.168.1.10 and then fan out to three doors: one to 192.168.1.10:51234 for the browser, one to 192.168.1.10:5004 for the video call and one to 192.168.1.10:27015 for the game. Common mistake: that every program has its own IP address — no; the device has one address on this network for everyone, and what tells the programs apart is the port number. In real life: when you browse a site and take a call at the same time, the operating system separates the two by port numbers alone.",
         duration: 10,
       },
       {

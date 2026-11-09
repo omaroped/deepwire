@@ -1,0 +1,10 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+D15 code-line census: 4 red rows across 1 concepts (of 5 × 2 × 2 × 5 states)
+     4  py-libraries
+   ✗ py-libraries s1 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-libraries s1 ar@390 vars: no variables table on the stage
+   ✗ py-libraries s1 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-libraries s1 en@390 vars: no variables table on the stage
+shots: /tmp/dw-d15line-shots-tJObKe
+D15 code-line census: 4 RED rows (birth catalog / ratchet mode)

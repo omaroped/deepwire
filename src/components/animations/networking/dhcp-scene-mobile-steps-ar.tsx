@@ -271,6 +271,7 @@ export function MStepRequest({ labels: L}: { labels: DhcpLabels }) {
       </MStage>
       <MPanel>
         <MHint text={L.requestHint} />
+        {L.rowsDeal.map(([k, v]) => <MRow key={k} label={k} value={v} />)}
       </MPanel>
     </motion.div>
   );

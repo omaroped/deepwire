@@ -273,6 +273,9 @@ function StepRequest({ labels }: { labels: DhcpLabels }) {
         <Chip x={480} y={(t1 + t2) / 2 - 24} label={labels.ackChip} color={GREEN} fontSize={13} h={28} glow />
       </motion.g>
 
+      <Lbl x={480} y={392} size={12} weight={600} fill={VIOLET}>{labels.reqFields}</Lbl>
+      <Lbl x={480} y={410} size={12} weight={600} fill={GREEN}>{labels.ackFields}</Lbl>
+
       {/* the green stamp lands at t2 */}
       <motion.g initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.3, ...EASE }} style={{ transformOrigin: "480px 450px" }}>
         <rect x={330} y={424} width={300} height={52} rx={12} fill={`color-mix(in srgb, ${GREEN} 14%, var(--card))`} stroke={GREEN} strokeWidth={2} />

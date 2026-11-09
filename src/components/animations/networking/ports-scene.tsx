@@ -149,8 +149,11 @@ function StepWhy({ labels }: { labels: PortsLabels }) {
         <motion.g key={c.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 + i * 0.15, ...EASE }}>
           <rect x={c.cx - 105} y={398} width={210} height={64} rx={12} fill="var(--card)" stroke={c.color} strokeWidth={1.6} />
           <circle cx={c.cx - 72} cy={430} r={5} fill={c.color} />
-          <Lbl x={c.cx + 12} y={430} size={15} weight={600}>
+          <Lbl x={c.cx + 12} y={424} size={15} weight={600}>
             {c.label}
+          </Lbl>
+          <Lbl x={c.cx} y={448} size={12} weight={600} fill={c.color}>
+            {labels.dstSockets[i]}
           </Lbl>
         </motion.g>
       ))}

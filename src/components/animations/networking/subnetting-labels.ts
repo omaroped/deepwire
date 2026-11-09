@@ -31,6 +31,9 @@ export interface SubnettingLabels {
   admin: string;
   guests: string;
   rangeOf: (i: number) => string;
+  /* D16 d16b: dotted mask per prefix (/24 /25 /26) and full CIDR per subnet. */
+  maskOf: (i: number) => string;
+  cidrOf: (i: number) => string;
   containedChip: string;
   routerLabel: string;
 }
@@ -63,6 +66,8 @@ export const SUBNETTING_SCENE_LABELS: Record<"ar" | "en", SubnettingLabels> = {
     admin: "الإدارة",
     guests: "الضيوف",
     rangeOf: (i: number) => [".0 – .63", ".64 – .127", ".128 – .191", ".192 – .255"][i],
+    maskOf: (i: number) => ["255.255.255.0", "255.255.255.128", "255.255.255.192"][i],
+    cidrOf: (i: number) => ["192.168.1.0/26", "192.168.1.64/26", "192.168.1.128/26", "192.168.1.192/26"][i],
     containedChip: "البث محصور داخل الحي",
     routerLabel: "الموجِّه",
     borrowedRange: "/26 ← /24",
@@ -94,6 +99,8 @@ export const SUBNETTING_SCENE_LABELS: Record<"ar" | "en", SubnettingLabels> = {
     admin: "Admin",
     guests: "Guests",
     rangeOf: (i: number) => [".0 – .63", ".64 – .127", ".128 – .191", ".192 – .255"][i],
+    maskOf: (i: number) => ["255.255.255.0", "255.255.255.128", "255.255.255.192"][i],
+    cidrOf: (i: number) => ["192.168.1.0/26", "192.168.1.64/26", "192.168.1.128/26", "192.168.1.192/26"][i],
     containedChip: "broadcast contained inside the neighborhood",
     routerLabel: "Router",
     borrowedRange: "/24 → /26",

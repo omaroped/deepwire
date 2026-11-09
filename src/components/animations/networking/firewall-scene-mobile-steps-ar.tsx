@@ -19,7 +19,7 @@
 
 import { motion } from "framer-motion";
 import { Device, Wire, Lbl, Chip, Check, Cross } from "../shared";
-import { MStage, StageBg, MPanel, MHint } from "../robotics/rb-mobile-stage";
+import { MStage, StageBg, MPanel, MHint, MRow } from "../robotics/rb-mobile-stage";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import type { FirewallLabels } from "./firewall-labels";
 
@@ -213,6 +213,7 @@ export function MStepStateless({ labels: L }: { labels: FirewallLabels }) {
       <MPanel>
         <MHint text={L.statelessHint} />
         <MHint text={L.judgedAlone} />
+        {L.rowsStateless.map(([k, v]) => <MRow key={k} label={k} value={v} />)}
       </MPanel>
     </motion.div>
   );
@@ -238,7 +239,7 @@ export function MStepStateful({ labels: L }: { labels: FirewallLabels }) {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1, duration: 0.3 }}
           />
           <Lbl x={480} y={174} size={38} weight={700} anchor="middle" fill={GREEN}>
-            {L.connRow}
+            {L.connRowShort}
           </Lbl>
         </motion.g>
         <motion.g
@@ -273,6 +274,7 @@ export function MStepStateful({ labels: L }: { labels: FirewallLabels }) {
       <MPanel>
         <MHint text={L.statefulHint} />
         <MHint text={L.stoppedAtThreshold} />
+        <MRow label={L.connTable} value={L.connRow} />
       </MPanel>
     </motion.div>
   );

@@ -206,12 +206,14 @@ function StepStateless({ labels }: { labels: FirewallLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.35 }}>
         <Wire d="M 176 262 C 300 240 660 240 776 268" color={GREEN} width={2.2} flow flowSpeed={3.4} glowClass="dw-glow-green" />
         <Chip x={300} y={218} label={labels.requestOut} color={GREEN} fontSize={11.5} h={25} />
+        <Lbl x={300} y={192} size={12} weight={600} fill={GREEN}>{labels.reqFields}</Lbl>
       </motion.g>
 
       {/* the reply returns — stopped at the wall */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.35 }}>
         <path d="M 776 356 C 660 384 560 384 526 366" fill="none" stroke={DANGER} strokeWidth={2.4} strokeDasharray="7 6" />
         <Chip x={680} y={396} label={labels.replyBlocked} color={DANGER} fontSize={11.5} h={25} />
+        <Lbl x={680} y={430} size={12} weight={600} fill={DANGER}>{labels.replyFields}</Lbl>
         <Cross x={540} y={356} size={19} color={DANGER} />
       </motion.g>
 
@@ -230,14 +232,14 @@ function StepStateful({ labels }: { labels: FirewallLabels }) {
 
       {/* the connection table above the gate */}
       <motion.g initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-        <rect x={310} y={128} width={340} height={84} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={1.8} />
+        <rect x={230} y={128} width={500} height={84} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={1.8} />
         <Lbl x={480} y={152} size={12.5} weight={700} fill="var(--ink)">
           {labels.connTable}
         </Lbl>
         <motion.rect
-          x={328}
+          x={248}
           y={166}
-          width={304}
+          width={464}
           height={32}
           rx={8}
           fill={`color-mix(in srgb, ${GREEN} 14%, var(--card))`}

@@ -1,0 +1,8 @@
+✗ both locales author reqFields (requested IP + server ID)
+✗ both locales author ackFields (yiaddr, server ID, lease 86400 s)
+✗ both locales author the 4-row phone table
+✗ desktop s4 draws both field lines
+✗ dhcp-scene-mobile-steps.tsx: phone table renders
+✗ dhcp-scene-mobile-steps-ar.tsx: phone table renders
+✗ narration (EN) states the fields
+✗ narration (AR) states yiaddr + 86400

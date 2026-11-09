@@ -15,6 +15,8 @@ export interface PortsLabels {
   browser: string;
   videoCall: string;
   game: string;
+  /** s1: each packet's destination ip:port (browser, video call, game) */
+  dstSockets: [string, string, string];
   bitsNote: string;
   numberHint: string;
   note1Title: string;
@@ -49,6 +51,7 @@ export const PORTS_SCENE_LABELS: Record<"ar" | "en", PortsLabels> = {
     browser: "المتصفح",
     videoCall: "مكالمة الفيديو",
     game: "اللعبة",
+    dstSockets: ["\u2066192.168.1.10:51234\u2069", "\u2066192.168.1.10:5004\u2069", "\u2066192.168.1.10:27015\u2069"],
     bitsNote: "المنفذ يُخزَّن في 16 بتًا",
     numberHint: "رقم يصعد من 0 حتى 65535",
     note1Title: "أكثر من 65 ألف باب",
@@ -81,6 +84,7 @@ export const PORTS_SCENE_LABELS: Record<"ar" | "en", PortsLabels> = {
     browser: "Browser",
     videoCall: "Video call",
     game: "Game",
+    dstSockets: ["192.168.1.10:51234", "192.168.1.10:5004", "192.168.1.10:27015"],
     bitsNote: "a port is stored in 16 bits",
     numberHint: "a number climbing from 0 to 65535",
     note1Title: "More than 65 thousand doors",

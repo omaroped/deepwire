@@ -222,6 +222,9 @@ export function MStepBorrow({ labels: L }: { labels: SubnettingLabels }) {
       <MPanel>
         <MHint text={L.borrowHint} />
         <MRow label={L.borrowedTwo} value={L.borrowedRange} color={VIOLET} />
+        <MRow label="/24" value={L.maskOf(0)} />
+        <MRow label="/25" value={L.maskOf(1)} color={AMBER} />
+        <MRow label="/26" value={L.maskOf(2)} color={GREEN} />
       </MPanel>
     </motion.div>
   );
@@ -398,6 +401,9 @@ export function MStepMap({ labels: L }: { labels: SubnettingLabels }) {
         <MHint text={L.mapHint} />
         {/* the ranges ride the fences above; the containment note stays prose */}
         <MHint text={L.containedChip} />
+        {quads.map((q) => (
+          <MRow key={q.name} label={q.name} value={L.cidrOf(q.i)} color={q.color} />
+        ))}
       </MPanel>
     </motion.div>
   );

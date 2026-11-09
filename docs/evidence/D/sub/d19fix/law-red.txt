@@ -1,0 +1,12 @@
+fatal: path 'src/hooks/useBelowFoldReady.ts' exists on disk, but not in 'HEAD'
+ok judge control flags the pre-fix shapes (7/8)
+x  StepCrossfade: no layout effect clones the stage synchronously
+x  StepCrossfade: cloneNode lives in ONE function
+x  StepCrossfade: refresh throttle >= 400 ms (is 120)
+x  overlay: DeepDive gated by useBelowFoldReady
+x  overlay: QuizPanel gated by useBelowFoldReady
+x  hook: open at first render on wide viewports (desktop unchanged)
+x  hook: phones open in a later task (idle callback / timer)
+x  NoteCard: fitting lines are measured in place (no per-line textContent write)
+
+x d19-main-thread-boot: 8 failure(s)

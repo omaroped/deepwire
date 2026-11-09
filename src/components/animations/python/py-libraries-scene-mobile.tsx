@@ -18,6 +18,7 @@ import { Scene, Lbl, Chip, Check, Aura } from "../shared";
 import type { PyLibrariesLabels } from "./py-libraries-labels";
 import { Dot, DrawPath, Stamp, StarGlyph } from "./py-libraries-kit";
 import { PyLibrariesMobileStepsScene } from "./py-libraries-scene-mobile-steps";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel"; /* D15-line: the running line + bar + the bindings table */
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
 const ACC = "var(--mod-python)";
@@ -48,21 +49,11 @@ function Hint({ text }: { text: string }) {
   return <>{lines.map((ln, i) => <Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>)}</>;
 }
 
-function MCard({ children }: { children: React.ReactNode }) {
+function MCard({ children, y = 446, h = 190 }: { children: React.ReactNode; y?: number; h?: number }) {
   return (
     <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-      <rect x={16} y={446} width={358} height={190} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+      <rect x={16} y={y} width={358} height={h} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
       {children}
-    </motion.g>
-  );
-}
-
-/* a code row band: full width, LTR island under data-dw-code (Q3.5) */
-function MCode({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.3 }}>
-      <rect x={16} y={118} width={358} height={48} rx={10} fill="var(--panel)" />
-      <g data-dw-code="true">{children}</g>
     </motion.g>
   );
 }
@@ -74,17 +65,6 @@ function CrateM({ x, y, name, color }: { x: number; y: number; name: string; col
       <rect x={x - 52} y={y - 24} width={104} height={48} rx={9} fill="var(--panel)" stroke={color} strokeWidth={1.8} />
       <rect x={x - 52} y={y - 24} width={104} height={9} rx={4.5} fill={color} opacity={0.35} />
       <Lbl x={x} y={y + 5} size={16} weight={700} fill={color}>{name}</Lbl>
-    </g>
-  );
-}
-
-/* phone-local §8 vars row (the desktop PyVarsTable is D15 desktop-only) */
-function VarsRow({ y, title }: { y: number; title: string }) {
-  return (
-    <g>
-      <rect x={36} y={y - 11} width={4} height={22} rx={2} fill={GREEN} />
-      <g data-dw-code="true"><Lbl x={52} y={y} size={16} anchor="start" fill={STAGE}><tspan fill={ACC} fontWeight={700}>math</tspan><tspan fill={INK2}> = </tspan><tspan fill={CYAN}>module</tspan></Lbl></g>
-      <Lbl x={354} y={y} size={16} anchor="end" fill={INK2}>{title}</Lbl>
     </g>
   );
 }
@@ -115,38 +95,44 @@ function StepStdlib({ labels: L }: { labels: PyLibrariesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s2Hint} />
-      <MCode>
-        <Lbl x={195} y={146} size={16} fill={STAGE}><tspan fill={AMBER}>import </tspan><tspan fill={ACC} fontWeight={700}>math</tspan></Lbl>
-      </MCode>
-      <Lbl x={16} y={182} size={16} weight={700} anchor="start" fill={CYAN}>{L.stdlibTag}</Lbl>
-      {/* the batteries-included shelf */}
-      <rect x={16} y={192} width={358} height={92} rx={11} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
-      {CRATES.map((c, i) => (
-        <Stamp key={c.name} x={c.x} y={238} delay={0.2 + i * 0.25}><CrateM x={c.x} y={238} name={c.name} color={c.color} /></Stamp>
-      ))}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.4 }}>
-        <Lbl x={195} y={310} size={16} fill={INK2}>{L.noInstall}</Lbl>
+      {/* D15-line: the program's two lines, the bar on the one RUNNING
+          (print) + the bindings table — the fake code band retires */}
+      <PyCodePanel x={16} y={108} w={358} lineNumbers={false} size={16} active={1} lines={[
+        [["import ", AMBER], ["math", ACC]],
+        [["print(math.sqrt(", CYAN], ["16", AMBER], ["))", CYAN]],
+      ]} />
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.1, duration: 0.4 }}>
+        <PyVarsTable x={16} y={172} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+          rows={[{ name: "math", value: "module", fresh: true }]} />
       </motion.g>
-      {/* the import route draws itself, then the math chip rides it down */}
-      <DrawPath d="M 78 264 C 78 330 100 400 110 446" color={ACC} width={2} dash="5 5" delay={1.1} dur={0.7} />
-      <motion.g initial={{ opacity: 0, x: 78, y: 238 }}
-        animate={{ opacity: [0, 1, 1, 0], x: [78, 100, 110, 110], y: [238, 340, 514, 514] }}
-        transition={{ delay: 1.3, duration: 0.8, times: [0, 0.45, 0.95, 1], ease: "linear", opacity: { delay: 1.3, duration: 0.8, times: [0, 0.08, 0.86, 1] } }}>
-        <Chip x={0} y={0} label="math" color={ACC} fontSize={16} h={26} />
-      </motion.g>
-      <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.1, ...EASE }}>
-        <Chip x={300} y={400} label={L.batteries} color={ACC} fontSize={16} h={28} />
-      </motion.g>
-      {/* the program card — import lands, then the result stamps */}
-      <MCard>
-        <Lbl x={36} y={478} size={16} weight={700} anchor="start" fill={VIOLET}>{L.progCard}</Lbl>
-        <g data-dw-code="true"><Lbl x={195} y={514} size={16} fill={STAGE}><tspan fill={AMBER}>import </tspan><tspan fill={ACC} fontWeight={700}>math</tspan></Lbl></g>
-        <g data-dw-code="true"><Lbl x={168} y={550} size={16} fill={STAGE}><tspan fill={CYAN}>print(math.sqrt(</tspan><tspan fill={AMBER}>16</tspan><tspan fill={CYAN}>))</tspan></Lbl></g>
-        <Stamp x={300} y={550} delay={2.5}><Lbl x={300} y={550} size={18} weight={800} fill={GREEN}>4.0</Lbl></Stamp>
-        <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 2.8, duration: 0.3, ...EASE }} style={{ transformOrigin: "330px 500px" }}>
-          <Check x={330} y={500} size={16} color={GREEN} />
+      <g transform="translate(0 70)">
+        <Lbl x={16} y={182} size={16} weight={700} anchor="start" fill={CYAN}>{L.stdlibTag}</Lbl>
+        {/* the batteries-included shelf */}
+        <rect x={16} y={192} width={358} height={92} rx={11} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
+        {CRATES.map((c, i) => (
+          <Stamp key={c.name} x={c.x} y={238} delay={0.2 + i * 0.25}><CrateM x={c.x} y={238} name={c.name} color={c.color} /></Stamp>
+        ))}
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.4 }}>
+          <Lbl x={195} y={310} size={16} fill={INK2}>{L.noInstall}</Lbl>
         </motion.g>
-        <VarsRow y={592} title={L.varsTitle} />
+        {/* the import route draws itself, then the math chip rides it down */}
+        <DrawPath d="M 78 264 C 78 300 100 340 110 376" color={ACC} width={2} dash="5 5" delay={1.1} dur={0.7} />
+        <motion.g initial={{ opacity: 0, x: 78, y: 238 }}
+          animate={{ opacity: [0, 1, 1, 0], x: [78, 100, 110, 110], y: [238, 300, 376, 376] }}
+          transition={{ delay: 1.3, duration: 0.8, times: [0, 0.45, 0.95, 1], ease: "linear", opacity: { delay: 1.3, duration: 0.8, times: [0, 0.08, 0.86, 1] } }}>
+          <Chip x={0} y={0} label="math" color={ACC} fontSize={16} h={26} />
+        </motion.g>
+        <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.1, ...EASE }}>
+          <Chip x={300} y={340} label={L.batteries} color={ACC} fontSize={16} h={28} />
+        </motion.g>
+      </g>
+      {/* the program card — the result stamps */}
+      <MCard h={74}>
+        <Lbl x={36} y={482} size={16} weight={700} anchor="start" fill={VIOLET}>{L.progCard}</Lbl>
+        <Stamp x={290} y={482} delay={2.5}><Lbl x={290} y={482} size={18} weight={800} fill={GREEN}>4.0</Lbl></Stamp>
+        <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 2.8, duration: 0.3, ...EASE }} style={{ transformOrigin: "340px 482px" }}>
+          <Check x={340} y={482} size={16} color={GREEN} />
+        </motion.g>
       </MCard>
     </motion.g>
   );
@@ -161,16 +147,24 @@ function StepPip({ labels: L }: { labels: PyLibrariesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s3Hint} />
-      {/* the terminal types the command on (Q3.5 island, typed clip) */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.3 }}>
-        <rect x={16} y={118} width={358} height={48} rx={10} fill="var(--panel)" />
-        <defs>
-          <clipPath id="pylib-m-term"><motion.rect x={30} y={126} height={32} initial={{ width: 0 }} animate={{ width: 330 }} transition={{ delay: 0.5, duration: 1.1, ease: "linear" }} /></clipPath>
-        </defs>
-        <g clipPath="url(#pylib-m-term)" data-dw-code="true">
-          <Lbl x={30} y={146} size={16} anchor="start" fill={STAGE}><tspan fill={GREEN}>$ </tspan><tspan fill={INK2}>pip install </tspan><tspan fill={ACC}>requests</tspan></Lbl>
-        </g>
+      {/* D15-line: the terminal types pip's command on, the program line
+          that USES the install RUNS (bar) — the fake band retires */}
+      <PyCodePanel x={16} y={108} w={358} lineNumbers={false} size={16} active={1} lines={[
+        <g key="term">
+          <defs>
+            <clipPath id="pylib-m-term"><motion.rect x={-4} y={-14} height={28} initial={{ width: 0 }} animate={{ width: 330 }} transition={{ delay: 0.5, duration: 1.1, ease: "linear" }} /></clipPath>
+          </defs>
+          <g clipPath="url(#pylib-m-term)">
+            <text className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE} style={{ whiteSpace: "pre" }}><tspan fill={GREEN}>{"$ "}</tspan><tspan fill={INK2}>{"pip install "}</tspan><tspan fill={ACC}>requests</tspan></text>
+          </g>
+        </g>,
+        [["import ", AMBER], ["requests", ACC]],
+      ]} />
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.1, duration: 0.4 }}>
+        <PyVarsTable x={16} y={172} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+          rows={[{ name: "requests", value: "module", fresh: true }]} />
       </motion.g>
+      <g transform="translate(0 70)">
       {/* the PyPI cloud */}
       <ellipse cx={104} cy={214} rx={78} ry={42} fill="var(--card)" stroke={INK3} strokeWidth={1.6} strokeDasharray="7 7" />
       <Lbl x={104} y={204} size={16} weight={800} fill={ACC}>PyPI</Lbl>
@@ -200,18 +194,19 @@ function StepPip({ labels: L }: { labels: PyLibrariesLabels }) {
       <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 3.25, duration: 0.3, ...EASE }} style={{ transformOrigin: "330px 330px" }}>
         <Check x={330} y={330} size={16} color={GREEN} />
       </motion.g>
-      <MCard>
+      </g>
+      <MCard y={506} h={130}>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8, duration: 0.3 }}>
-          <g data-dw-code="true"><Lbl x={195} y={478} size={16} fill={INK3}>Collecting requests...</Lbl></g>
+          <g data-dw-code="true"><Lbl x={195} y={534} size={16} fill={INK3}>Collecting requests...</Lbl></g>
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.0, duration: 0.3 }}>
-          <g data-dw-code="true"><Lbl x={195} y={512} size={16} fill={GREEN}>Successfully installed requests</Lbl></g>
+          <g data-dw-code="true"><Lbl x={195} y={558} size={16} fill={GREEN}>Successfully installed requests</Lbl></g>
         </motion.g>
         <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.35, ...EASE }}>
-          <Chip x={116} y={556} label={L.installed} color={GREEN} fontSize={16} h={28} />
+          <Chip x={116} y={604} label={L.installed} color={GREEN} fontSize={16} h={28} />
         </motion.g>
         <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.5, ...EASE }}>
-          <Chip x={276} y={556} label={L.depsChip} color={ACC} fontSize={16} h={28} />
+          <Chip x={276} y={604} label={L.depsChip} color={ACC} fontSize={16} h={28} />
         </motion.g>
       </MCard>
     </motion.g>
@@ -221,7 +216,7 @@ function StepPip({ labels: L }: { labels: PyLibrariesLabels }) {
 /* ---------- step 4: the giants ---------- */
 
 const GIANTS = [
-  { y: 176, name: "requests", color: CYAN }, { y: 262, name: "numpy", color: GREEN }, { y: 348, name: "pandas", color: VIOLET },
+  { y: 316, name: "requests", color: CYAN }, { y: 382, name: "numpy", color: GREEN }, { y: 448, name: "pandas", color: VIOLET },
 ];
 
 /* the desktop's own one-liner token rows, re-used verbatim */
@@ -286,22 +281,31 @@ function StepGiants({ labels: L }: { labels: PyLibrariesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s4Hint} />
+      {/* D15-line: the three imports, the bar on the numpy line + the
+          bindings table (all three giants are bound by the end) */}
+      <PyCodePanel x={16} y={108} w={358} lineNumbers={false} size={16} active={1} lines={[
+        [["import ", AMBER], ["requests", CYAN]],
+        [["import ", AMBER], ["numpy", GREEN], [" as ", AMBER], ["np", GREEN]],
+        [["import ", AMBER], ["pandas", VIOLET], [" as ", AMBER], ["pd", VIOLET]],
+      ]} />
+      <PyVarsTable x={16} y={198} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+        rows={[{ name: "requests", value: "module" }, { name: "np", value: "module" }, { name: "pd", value: "module", fresh: true }]} />
       {GIANTS.map((g, k) => {
         const Play = plays[k];
         return (
           <motion.g key={g.name} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: k * 0.25, duration: 0.45, ease: CURVE.standard }}>
-            <rect x={16} y={g.y} width={358} height={78} rx={11} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-            <Chip x={66} y={g.y + 24} label={g.name} color={g.color} fontSize={16} h={26} />
+            <rect x={16} y={g.y} width={358} height={60} rx={11} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+            <Chip x={66} y={g.y + 18} label={g.name} color={g.color} fontSize={16} h={26} />
             <g data-dw-code="true">
-              <Lbl x={200} y={g.y + 52} size={16} fill={STAGE}>{GCODE[k].map((p, i) => (<tspan key={i} fill={p[1]}>{p[0]}</tspan>))}</Lbl>
+              <Lbl x={200} y={g.y + 46} size={16} fill={STAGE}>{GCODE[k].map((p, i) => (<tspan key={i} fill={p[1]}>{p[0]}</tspan>))}</Lbl>
             </g>
-            <Play y={g.y + 39} />
-            <Stamp x={360} y={g.y + 13} delay={2.6 + k * 0.25}><Check x={360} y={g.y + 13} size={16} color={GREEN} /></Stamp>
+            <Play y={g.y + 30} />
+            <Stamp x={360} y={g.y + 11} delay={2.6 + k * 0.25}><Check x={360} y={g.y + 11} size={16} color={GREEN} /></Stamp>
           </motion.g>
         );
       })}
-      <MCard>
-        {caps.map((cap, i) => <Lbl key={cap} x={36} y={478 + i * 38} size={16} anchor="start" fill={[CYAN, GREEN, VIOLET][i]}>{cap}</Lbl>)}
+      <MCard y={516} h={120}>
+        {caps.map((cap, i) => <Lbl key={cap} x={36} y={546 + i * 32} size={16} anchor="start" fill={[CYAN, GREEN, VIOLET][i]}>{cap}</Lbl>)}
       </MCard>
     </motion.g>
   );
@@ -316,34 +320,43 @@ function StepCommunity({ labels: L }: { labels: PyLibrariesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s5Hint} />
+      {/* D15-line: the numpy import runs (bar) + the bindings table */}
+      <PyCodePanel x={16} y={108} w={358} lineNumbers={false} size={16} active={1} lines={[
+        [["import ", AMBER], ["requests", CYAN]],
+        [["import ", AMBER], ["numpy", GREEN], [" as ", AMBER], ["np", GREEN]],
+      ]} />
+      <PyVarsTable x={16} y={172} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+        rows={[{ name: "requests", value: "module" }, { name: "np", value: "module", fresh: true }]} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.5 }}>
-        {wrapLines(L.starsNote).slice(0, 2).map((ln, i) => <Lbl key={i} x={195} y={124 + i * 22} size={16} fill={INK2}>{ln}</Lbl>)}
+        {wrapLines(L.starsNote).slice(0, 2).map((ln, i) => <Lbl key={i} x={195} y={278 + i * 22} size={16} fill={INK2}>{ln}</Lbl>)}
       </motion.g>
-      {/* the network: every star plugs into the program card */}
-      {STARS.map(([sx, sy], i) => (
-        <motion.line key={i} x1={sx} y1={sy} x2={HUB[0]} y2={HUB[1]} stroke={INK3} strokeWidth={1.3}
-          initial={{ pathLength: 0, opacity: 0.5 }} animate={{ pathLength: 1 }} transition={{ delay: 2.0 + i * 0.1, duration: 0.45, ease: "linear" }} />
-      ))}
-      {/* the library stars pop in (translate FIRST — the glyph lives
-          around its local origin; the scale origin matches the star) */}
-      {STARS.map(([sx, sy], i) => (
-        <motion.g key={`s-${i}`} initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 + i * 0.25, ...EASE }} style={{ transformOrigin: `${sx}px ${sy}px` }}>
-          <g transform={`translate(${sx} ${sy})`}><StarGlyph color={i % 2 ? ACC : CYAN} /></g>
+      <g transform="translate(0 144)">
+        {/* the network: every star plugs into the program card */}
+        {STARS.map(([sx, sy], i) => (
+          <motion.line key={i} x1={sx} y1={sy} x2={HUB[0]} y2={HUB[1]} stroke={INK3} strokeWidth={1.3}
+            initial={{ pathLength: 0, opacity: 0.5 }} animate={{ pathLength: 1 }} transition={{ delay: 2.0 + i * 0.1, duration: 0.45, ease: "linear" }} />
+        ))}
+        {/* the library stars pop in (translate FIRST — the glyph lives
+            around its local origin; the scale origin matches the star) */}
+        {STARS.map(([sx, sy], i) => (
+          <motion.g key={`s-${i}`} initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 + i * 0.25, ...EASE }} style={{ transformOrigin: `${sx}px ${sy}px` }}>
+            <g transform={`translate(${sx} ${sy})`}><StarGlyph color={i % 2 ? ACC : CYAN} /></g>
+          </motion.g>
+        ))}
+        {/* the program card glows at the center */}
+        <Aura x={195} y={352} r={54} color={ACC} pulse={true} dur={3.6} />
+        <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15, duration: 0.45, ease: CURVE.standard }} style={{ transformOrigin: "195px 352px" }}>
+          <rect x={125} y={320} width={140} height={64} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2} className="dw-glow-python" />
+          <Lbl x={195} y={352} size={16} weight={700} fill={ACC}>{L.progCard}</Lbl>
         </motion.g>
-      ))}
-      {/* the program card glows at the center */}
-      <Aura x={195} y={352} r={54} color={ACC} pulse={true} dur={3.6} />
-      <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15, duration: 0.45, ease: CURVE.standard }} style={{ transformOrigin: "195px 352px" }}>
-        <rect x={125} y={320} width={140} height={64} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2} className="dw-glow-python" />
-        <Lbl x={195} y={352} size={16} weight={700} fill={ACC}>{L.progCard}</Lbl>
-      </motion.g>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.9, duration: 0.5 }}>
-        <Lbl x={195} y={414} size={16} weight={700} fill={ACC}>{L.communityTag}</Lbl>
-      </motion.g>
-      <MCard>
-        <Lbl x={195} y={486} size={16} weight={700} fill={GREEN}>{L.verdict}</Lbl>
-        <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 3.6, duration: 0.3, ...EASE }} style={{ transformOrigin: "338px 486px" }}>
-          <Check x={338} y={486} size={16} color={GREEN} />
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.9, duration: 0.5 }}>
+          <Lbl x={195} y={414} size={16} weight={700} fill={ACC}>{L.communityTag}</Lbl>
+        </motion.g>
+      </g>
+      <MCard y={574} h={62}>
+        <Lbl x={195} y={606} size={16} weight={700} fill={GREEN}>{L.verdict}</Lbl>
+        <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 3.6, duration: 0.3, ...EASE }} style={{ transformOrigin: "338px 606px" }}>
+          <Check x={338} y={606} size={16} color={GREEN} />
         </motion.g>
       </MCard>
     </motion.g>

@@ -242,10 +242,10 @@ export function StepReturn({ labels: L, stepT }: { labels: PyFunctionsLabels; st
         ]} />
       {/* D15 §8: result binds the moment the ribbon docks (the desktop
           ReturnVars growth, mirrored) */}
-      <PyVarsTable x={16} y={176} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={s >= 0.36 ? [{
-        name: "result", value: RESULT_REPR, fresh: true,
+      <PyVarsTable x={16} y={176} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[{
+        name: "result", value: RESULT_REPR, fresh: s >= 0.36,
         valueNode: <CodeTspan text={RESULT_REPR} />,
-      }] : []} />
+      }]} />
       {/* the call-site dock, waiting for the result */}
       <Fade delay={0.35}>
         <Lbl x={295} y={252} size={16} fill={INK2}>{L.callNow}</Lbl>

@@ -240,7 +240,7 @@ export function StepRace({ labels: L, stepT }: { labels: PySetsLabels; stepT: nu
         [["in_list", "var(--stage-ink)"], [" = ", "var(--ink-2)"], ["5 in my_list", DANGER]],
       ]} />
       <PyVarsTable x={16} y={176} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
-        ...(trueOp > 0 ? [{ name: "in_set", value: "True", fresh: !found }] : []),
+        { name: "in_set", value: "True", fresh: trueOp > 0 && !found },
         ...(found ? [{ name: "in_list", value: "True", fresh: true }] : []),
       ]} />
       {/* top track: the set — one teleport through the hash gate. The

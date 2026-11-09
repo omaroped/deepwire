@@ -237,18 +237,15 @@ export function PyConditionsBranchFit({ labels: L }: { labels: PyConditionsLabel
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0.6] }} transition={{ delay: 0.5, duration: 2.3, times: [0, 0.25, 0.55, 1] }}>
           <GlowRect x={22} y={102} w={188} h={22} color={GREEN} tint={0.2} />
         </motion.g>
-        {/* the else rows dim once the leap is drawn (the desktop idiom) */}
-        <motion.rect x={22} y={128} width={188} height={48} rx={6} fill="var(--panel)"
-          initial={{ opacity: 0 }} animate={{ opacity: 0.65 }} transition={{ delay: 2.5, duration: 0.5 }} />
-        {/* the leap over else — dashed ribbon draws itself, the chip rides it */}
-        <MPath d="M 236 124 C 292 146 322 158 332 168" color={DANGER} width={2} dash="6 6" delay={2.0} />
-        <motion.g initial={{ opacity: 0, x: 236, y: 124 }} animate={{ opacity: [0, 1, 1, 0], x: [236, 296, 332, 332], y: [124, 152, 168, 168] }} transition={{ delay: 2.15, duration: 0.9, times: [0, 0.25, 0.85, 1], ease: "linear" }}>
-          <Chip x={0} y={0} label={L.skipped} color={DANGER} fontSize={16} h={26} />
-        </motion.g>
-        <MStamp x={356} y={170} delay={3.0}><Check x={356} y={170} size={16} color={GREEN} /></MStamp>
-        {/* the execution dot — leaves the if test, crosses the body,
-            docks in the fresh grade row (the cell's retirement dock) */}
-        <MTravel xs={[60, 110, 150, 190, 240, 262]} ys={[87, 113, 113, 111, 115, 118]} times={[0, 0.16, 0.34, 0.56, 0.78, 1]} delay={0.9} dur={1.9} />
+        {/* the else rows are dimmed at rest at both widths (the desktop idiom) */}
+        <rect x={22} y={128} width={188} height={48} rx={6} fill="var(--panel)" opacity={0.65} />
+        {/* the skipped leader points strictly into the skipped else block (x=205, y=152) */}
+        <MPath d="M 265 152 C 245 152 235 152 205 152" color={DANGER} width={2} dash="6 6" delay={0.5} />
+        <polygon points="205,152 213,148 213,156" fill={DANGER} />
+        <Chip x={315} y={152} label={L.skipped} color={DANGER} fontSize={16} h={26} />
+        <MStamp x={356} y={170} delay={1.5}><Check x={356} y={170} size={16} color={GREEN} /></MStamp>
+        {/* the execution dot docks neatly inside the fresh grade row */}
+        <MTravel xs={[60, 110, 150, 190, 240, 280]} ys={[87, 113, 113, 111, 85, 78]} times={[0, 0.16, 0.34, 0.56, 0.78, 1]} delay={0.9} dur={1.9} />
       </motion.g>
     </Scene>
   );
@@ -263,8 +260,8 @@ const SEG_F = [
   { a: 0, b: 0.16, from: 0, to: 0 }, { a: 0.16, b: 0.32, from: 0, to: 1 }, { a: 0.32, b: 0.5, from: 1, to: 1 },
   { a: 0.5, b: 0.64, from: 1, to: 2 }, { a: 0.64, b: 0.86, from: 2, to: 2 }, { a: 0.86, b: 1.001, from: 2, to: 0 },
 ];
-/* the dive lanes: the dot rides the panel's own indent (row starts) */
-const LANES_F = [36, 52, 68], ROWS_F = [61, 87, 113];
+/* the dive lanes: the dot rides the panel's own indent (row starts in gutter) */
+const LANES_F = [26, 46, 66], ROWS_F = [61, 87, 113];
 
 export function PyConditionsNestedFit({ labels: L, stepT }: { labels: PyConditionsLabels; stepT: number }) {
   const t = clamp01L(stepT);
@@ -272,14 +269,12 @@ export function PyConditionsNestedFit({ labels: L, stepT }: { labels: PyConditio
   const u = winL(t, s.a, s.b);
   const dx = lerpL(LANES_F[s.from], LANES_F[s.to], u);
   const dy = lerpL(ROWS_F[s.from], ROWS_F[s.to], u);
-  const vWin = winL(t, 0.66, 0.76);
   return (
     <Scene title={L.title} dwg="DWG PY-04 · CONDITIONS" accentVar={ACC} w={390} h={230}>
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
         <Hint text={L.s4Hint} />
-        {/* D15-line machinery: the whole nested program — the bar
-            follows the dive; the ladder IS the panel rows */}
-        <PyCodePanel x={16} y={48} w={218} lineNumbers={false} size={16} active={t < 0.16 ? 0 : t < 0.5 ? 1 : 2} lines={[
+        {/* D15-line machinery: the whole nested program — the bar sits on line 2 at rest */}
+        <PyCodePanel x={16} y={48} w={218} lineNumbers={false} size={16} active={2} padX={24} lines={[
           [["if ", "var(--net-amber)"], ["logged_in", CYAN], [":", "var(--ink-2)"]],
           [...IND1, ["if ", "var(--net-amber)"], ["score >= 90", CYAN], [":", "var(--ink-2)"]],
           [...IND2, ...PY_CONDITIONS_SCENE_T8],
@@ -287,24 +282,25 @@ export function PyConditionsNestedFit({ labels: L, stepT }: { labels: PyConditio
           [...IND2, ...PY_CONDITIONS_SCENE_T9],
         ]} />
         <PyVarsTable x={238} y={48} w={140} rowH={20} size={16} titleSize={16} title={L.varsTitle}
-          rows={[{ name: "logged_in", value: "True" }, { name: "score", value: "95" },
-            ...(vWin > 0 ? [{ name: "badge", value: `\u2066${PY_CONDITIONS_SCENE_X2.trim()}\u2069`, fresh: true }] : [])]} />
-        {/* nested blocks light per depth (the rows the dot is inside) */}
-        <g opacity={0.35 + 0.65 * winL(t, 0.24, 0.34)}>
-          <GlowRect x={22} y={76} w={188} h={48} color={GREEN} />
+          rows={[
+            { name: "logged_in", value: "True" },
+            { name: "score", value: "95" },
+            { name: "badge", value: `\u2066${PY_CONDITIONS_SCENE_X2.trim()}\u2069`, fresh: true },
+          ]} />
+        {/* nested blocks light per depth */}
+        <g opacity={1}>
+          <GlowRect x={22} y={76} w={196} h={48} color={GREEN} />
         </g>
-        <g opacity={winL(t, 0.58, 0.68)}>
-          <GlowRect x={22} y={102} w={188} h={22} color={GREEN} tint={0.2} />
+        <g opacity={0.8}>
+          <GlowRect x={22} y={102} w={196} h={22} color={GREEN} tint={0.2} />
         </g>
-        <Lbl x={196} y={113} size={16} fill={ACC}>{L.deeper}</Lbl>
-        {/* the badge value stamps below the table (the fresh edge above marks the landing) */}
-        <g transform={`translate(308 164) scale(${1.4 - 0.4 * vWin}) translate(-308 -164)`} opacity={vWin}>
+        <Lbl x={184} y={113} size={16} fill={ACC}>{L.deeper}</Lbl>
+        {/* the badge value stamps below the table */}
+        <g opacity={1}>
           <Lbl x={308} y={164} size={18} weight={800} fill={GREEN}>{PY_CONDITIONS_SCENE_X2.trim()}</Lbl>
         </g>
-        <g opacity={winL(t, 0.76, 0.84)}>
-          <Check x={356} y={164} size={16} color={GREEN} />
-        </g>
-        {/* the dot dives one level deeper per beat, then climbs back */}
+        <Check x={356} y={164} size={16} color={GREEN} />
+        {/* the dot dives one level deeper */}
         <g transform={`translate(${dx} ${dy})`}><MDot /></g>
       </motion.g>
     </Scene>

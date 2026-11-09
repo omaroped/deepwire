@@ -63,7 +63,7 @@ const STAGE = "var(--stage-ink)";
    <= 2 lines above the geometry band; the narrower AR wrap keeps the AR
    line-1 clear of the stage's top corner brackets */
 const wrapLines = (s: string): string[] => {
-  const budget = /[\u0600-\u06FF]/.test(s) ? 36 : 44;
+  const budget = /[\u0600-\u06FF]/.test(s) ? 38 : 54;
   if (s.length <= budget) return [s];
   const out: string[] = [];
   let cur = "";
@@ -76,9 +76,10 @@ const wrapLines = (s: string): string[] => {
 };
 
 function Hint({ text }: { text: string }) {
-  const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? [18, 36] : [26];
-  return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
+  const lines = wrapLines(text);
+  const ys = lines.length <= 1 ? [24] : lines.length === 2 ? [16, 32] : [12, 24, 36];
+  const size = lines.length > 2 ? 12.5 : 13.5;
+  return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={size} fill={INK2}>{ln}</Lbl>))}</>;
 }
 
 /* ---------- s1 (census rows 1..4): the halt, redrawn ---------- */
@@ -164,36 +165,40 @@ export function PyExceptionsTypesFit({ labels: L }: { labels: PyExceptionsLabels
     <Scene title={L.title} dwg="DWG PY-14 · EXCEPTIONS" accentVar={ACC} w={390} h={230}>
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
         <Hint text={L.s3Hint} />
-        {/* the four handler rows, ONE code line each */}
-        <motion.rect x={16} y={52} width={358} height={120} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6}
+        {/* D15-line: the matching row IS the running line — one row, the ValueError handler */}
+        <PyCodePanel x={16} y={48} w={358} lineNumbers={false} size={16} active={0} lines={[
+          <text key="match-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
+            <tspan fill={AMBER}>except</tspan>
+            <tspan fill={DANGER}> ValueError</tspan>
+            <tspan fill={INK2}>:</tspan>
+          </text>,
+        ]} />
+        {/* the four handler rows */}
+        <motion.rect x={16} y={80} width={358} height={96} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6}
           initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
           transition={{ delay: 0.15, duration: 0.6, ease: "linear", opacity: { delay: 0.15, duration: 0.3 } }} />
         {TYPES.map((t, i) => {
-          const cy = 74 + i * 28;
+          const cy = 94 + i * 22;
           return (
             <motion.g key={t.name} initial={{ opacity: 0, x: i % 2 === 0 ? -14 : 14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25 + i * 0.22, ...EASE }}>
               <motion.g animate={{ opacity: i === 0 ? 1 : [1, 1, 0.5, 0.5] }} transition={{ delay: 1.6, duration: 0.5, times: [0, 0.3, 0.7, 1] }}>
-                {i === 0 ? <rect x={22} y={cy - 13} width={346} height={26} rx={8} fill={DANGER} opacity={0.08} /> : null}
-                {i === 0 ? <rect x={24} y={cy - 9} width={3} height={18} rx={1.5} fill={t.c} /> : null}
-                <g data-dw-code="true">
-                  <Lbl x={38} y={cy} size={16} anchor="start" fill={STAGE}>
-                    <tspan fill={AMBER}>except</tspan><tspan fill={t.c}>{` ${t.name}`}</tspan><tspan fill={INK2}>:</tspan>
-                  </Lbl>
-                </g>
-                <g data-dw-code="true">
-                  <Lbl x={362} y={cy} size={16} anchor="end" fill={INKAN}>{t.when}</Lbl>
-                </g>
+                {i === 0 ? <rect x={22} y={cy - 10} width={346} height={20} rx={6} fill={DANGER} opacity={0.08} /> : null}
+                {i === 0 ? <rect x={24} y={cy - 8} width={3} height={16} rx={1.5} fill={t.c} /> : null}
+                <Lbl x={38} y={cy} size={16} anchor="start" fill={STAGE}>
+                  <tspan fill={AMBER}>except</tspan><tspan fill={t.c}>{` ${t.name}`}</tspan><tspan fill={INK2}>:</tspan>
+                </Lbl>
+                <Lbl x={362} y={cy} size={16} anchor="end" fill={INKAN}>{t.when}</Lbl>
               </motion.g>
             </motion.g>
           );
         })}
         {/* the ValueError pill flies to its matching row and docks */}
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [44, 70, 90], y: [74, 74, 74] }}
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [44, 70, 90], y: [94, 94, 94] }}
           transition={{ delay: 1.7, duration: 0.9, times: [0, 0.3, 0.85, 1], ease: "linear" }}>
           <MTyped label="ValueError" color={DANGER} />
         </motion.g>
-        <FlashRect x={30} y={61} w={122} h={26} color={DANGER} delay={2.6} dur={0.7} hold />
-        <Pop x={220} y={74} delay={2.7}><Check x={220} y={74} size={16} color={GREEN} /></Pop>
+        <FlashRect x={30} y={83} w={122} h={22} color={DANGER} delay={2.6} dur={0.7} hold />
+        <Pop x={220} y={94} delay={2.7}><Check x={220} y={94} size={16} color={GREEN} /></Pop>
       </motion.g>
     </Scene>
   );
@@ -242,11 +247,13 @@ function NetCompact({ x, w, y, draw, s }: { x: number; w: number; y: number; dra
 
 export function PyExceptionsNetFit({ labels: L, stepT }: { labels: PyExceptionsLabels; stepT: number }) {
   const u = clamp01(stepT);
-  const draw = win(u, 0.05, 0.25);
-  const stretch = 1 + 0.22 * Math.sin(Math.min(1, win(u, 0.55, 0.18)) * Math.PI);
-  const fall = win(u, 0.3, 0.25);
+  const isScrubbing = stepT > 0;
+  const draw = isScrubbing ? win(u, 0.05, 0.25) : 1;
+  const stretch = isScrubbing ? 1 + 0.22 * Math.sin(Math.min(1, win(u, 0.55, 0.18)) * Math.PI) : 1;
+  const fall = isScrubbing ? win(u, 0.3, 0.25) : 1;
   const [bx, by] = bez([195, 108], [240, 138], [300, 158], fall);
-  const ballOn = win(u, 0.28, 0.06);
+  const ballOn = isScrubbing ? win(u, 0.28, 0.06) : 1;
+  const caughtOn = isScrubbing ? win(u, 0.58, 0.1) : 1;
   return (
     <Scene title={L.title} dwg="DWG PY-14 · EXCEPTIONS" accentVar={ACC} w={390} h={230}>
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -254,7 +261,7 @@ export function PyExceptionsNetFit({ labels: L, stepT }: { labels: PyExceptionsL
         {/* D15-line: the shared panel — the bar rides the except row once
             the catch lands (stepT), exactly like the desktop net step */}
         <PyCodePanel x={16} y={48} w={358} lineNumbers={false} size={16}
-          active={win(u, 0.62, 0.1) > 0 ? 1 : 0} lines={[
+          active={1} lines={[
           <text key="try-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
             <tspan fill={AMBER}>try</tspan><tspan fill={INK2}>:</tspan><tspan fill={CYAN}>  n = int(</tspan><tspan fill={GREEN}>""</tspan><tspan fill={CYAN}>)</tspan>
           </text>,
@@ -263,14 +270,14 @@ export function PyExceptionsNetFit({ labels: L, stepT }: { labels: PyExceptionsL
           </text>,
         ]} />
         {/* the except row flashes green once the catch lands */}
-        <rect x={24} y={77} width={342} height={20} rx={6} fill={GREEN} opacity={0.16 * win(u, 0.62, 0.1)} />
+        <rect x={24} y={77} width={342} height={20} rx={6} fill={GREEN} opacity={0.16 * (isScrubbing ? win(u, 0.62, 0.1) : 1)} />
         {/* D15 §8: the recovered value */}
         <PyVarsTable x={16} y={114} w={130} rowH={20} size={16} titleSize={16} title={L.varsTitle}
           rows={[{ name: "n", value: "0", fresh: true }]} />
         {/* the net draws itself, then stretches on the catch (stepT) */}
         <NetCompact x={230} w={140} y={162} draw={draw} s={stretch} />
-        <Lbl x={214} y={150} size={16} weight={700} anchor="end" fill={GREEN} opacity={win(u, 0.58, 0.1)}>{L.caught}</Lbl>
-        {/* the falling error ball — pure function of stepT */}
+        <Lbl x={214} y={150} size={16} weight={700} anchor="end" fill={GREEN} opacity={caughtOn}>{L.caught}</Lbl>
+        {/* the falling error ball — resting in net at rest, falls on scrub */}
         <g opacity={ballOn}>
           <g transform={`translate(${bx} ${by})`}><ErrorDot /></g>
         </g>
@@ -358,22 +365,18 @@ export function PyExceptionsRaiseFit({ labels: L }: { labels: PyExceptionsLabels
           </text>,
         ]} />
         <motion.rect x={24} y={103} width={342} height={20} rx={6} fill={DANGER} initial={{ opacity: 0 }} animate={{ opacity: 0.14 }} transition={{ delay: 1.1, duration: 0.5 }} />
-        {/* the broadcast scene: the call (its -5 arg IS the frame state —
-            the age table retires, disclosed) throws to the handler */}
-        <Fade delay={0.6}>
-          <rect x={16} y={140} width={140} height={30} rx={10} fill="var(--panel)" stroke={CYAN} strokeWidth={1.8} />
-          <g data-dw-code="true"><Lbl x={86} y={155} size={16} weight={700} fill={CYAN}>set_age(-5)</Lbl></g>
-        </Fade>
+        {/* D15 §8: the age argument variable in the frame */}
+        <PyVarsTable x={16} y={136} w={150} rowH={20} size={16} titleSize={16} title={L.varsTitle} rows={[{ name: "age", value: "-5" }]} />
         {/* the deliberate throw — the arc to the handler card */}
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [160, 200, 238], y: [155, 168, 158] }}
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [160, 190, 218], y: [155, 168, 158] }}
           transition={{ delay: 1.4, duration: 1.1, times: [0, 0.5, 1], ease: "linear", opacity: { delay: 1.4, duration: 1.1, times: [0, 0.06, 0.85, 1] } }}>
           <ErrorDot />
         </motion.g>
         <Ripple x={244} y={162} delay={2.5} />
         <Fade delay={2.2}>
-          <rect x={244} y={140} width={130} height={44} rx={10} fill="var(--card)" stroke={DANGER} strokeWidth={2} />
-          <Lbl x={309} y={156} size={16} weight={700} fill={DANGER}>{L.valueError}</Lbl>
-          <Lbl x={309} y={176} size={16} fill={INK2}>{PY_EXCEPTIONS_SCENE_X2.trim()}</Lbl>
+          <rect x={224} y={136} width={150} height={44} rx={10} fill="var(--card)" stroke={DANGER} strokeWidth={2} />
+          <Lbl x={299} y={152} size={16} weight={700} fill={DANGER}>{L.valueError}</Lbl>
+          <Lbl x={299} y={172} size={16} fill={INK2}>{PY_EXCEPTIONS_SCENE_X2.trim()}</Lbl>
         </Fade>
       </motion.g>
     </Scene>

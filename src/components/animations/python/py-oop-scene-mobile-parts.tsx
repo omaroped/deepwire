@@ -269,7 +269,8 @@ export function StepSuper({ labels: L, stepT }: { labels: PyOopLabels; stepT: nu
       {/* D15 §8: self's attributes appear as each init writes them (the
           desktop ReturnVars gating, the table GROWS with the dive) */}
       <PyVarsTable x={16} y={202} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
-        ...(pRow > 0 ? [{ name: "self.name", value: NAME_V }, { name: "self.battery", value: "100", fresh: aRow <= 0 }] : []),
+        { name: "self.name", value: NAME_V },
+        { name: "self.battery", value: "100", fresh: pRow > 0 && aRow <= 0 },
         ...(aRow > 0 ? [{ name: "self.altitude", value: "0", fresh: true }] : []),
       ]} />
       {/* parent runs first, then the child continues (pure fns of stepT;

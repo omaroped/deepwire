@@ -374,14 +374,14 @@ function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: number 
           {"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27};
           EN: {"name": "سارة", "city": "الرياض", "age": 27}) */}
       <Fade delay={0.55} y={10}>
-        <PyVarsTable x={500} y={380} w={400} size={12} titleSize={13} title={L.varsTitle} rows={landed.length ? [{
+        <PyVarsTable x={500} y={380} w={400} size={12} titleSize={13} title={L.varsTitle} rows={[{
           name: "user",
-          value: `{${landed.map((p, i) => `${keys[i]}: ${p.v}`).join(", ")}}`,
-          valueNode: <>{"{"}{landed.map((p, i) => (
+          value: `{${(landed.length ? landed : [pairs[0]]).map((p, i) => `${keys[i]}: ${p.v}`).join(", ")}}`,
+          valueNode: <>{"{"}{(landed.length ? landed : [pairs[0]]).map((p, i) => (
             <React.Fragment key={p.k}>{i ? ", " : ""}<CodeTspan text={keys[i]} />{": "}<CodeTspan text={p.v} /></React.Fragment>
           ))}{"}"}</>,
           fresh: u < 0.78,
-        }] : []} />
+        }]} />
       </Fade>
       <g opacity={win(u, 0.9, 0.08)}>
         <Chip x={480} y={470} label={L.insertionOrder} color={AMBER} fontSize={11.5} h={27} />

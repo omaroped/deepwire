@@ -1,0 +1,25 @@
+✓ s2-ar-390: leader endpoint (205, 152) inside skipped else block & branch is dimmed
+✗ s4-ar-390: dot overlaps or air < 4px (-9.2px air; dot right 62.1 vs text left 52.9)
+✗ s4-ar-390: deeper tag touches or air < 4px from highlight bar (0.1px air)
+✓ s2-ar-360: leader endpoint (205, 152) inside skipped else block & branch is dimmed
+✗ s4-ar-360: dot overlaps or air < 4px (-8.3px air; dot right 58.8 vs text left 50.4)
+✗ s4-ar-360: deeper tag touches or air < 4px from highlight bar (-0.2px air)
+✓ s4-ar-1440: nested block active (line 2) badge="null", dot in gutter (air=428.4px)
+✓ s2-en-390: leader endpoint (205, 152) inside skipped else block & branch is dimmed
+✗ s4-en-390: dot overlaps or air < 4px (-9.2px air; dot right 62.1 vs text left 52.9)
+✗ s4-en-390: deeper tag touches or air < 4px from highlight bar (-9.9px air)
+✓ s2-en-360: leader endpoint (205, 152) inside skipped else block & branch is dimmed
+✗ s4-en-360: dot overlaps or air < 4px (-8.3px air; dot right 58.8 vs text left 50.4)
+✗ s4-en-360: deeper tag touches or air < 4px from highlight bar (-9.4px air)
+✓ s4-en-1440: nested block active (line 2) badge="null", dot in gutter (air=428.4px)
+
+============================================================
+FAIL: py-conditions-leader-badge (8/10 failures):
+  - s4-ar-390: dot overlaps code text or air < 4px (-9.2px)
+  - s4-ar-390: deeper tag air < 4px (0.1px)
+  - s4-ar-360: dot overlaps code text or air < 4px (-8.3px)
+  - s4-ar-360: deeper tag air < 4px (-0.2px)
+  - s4-en-390: dot overlaps code text or air < 4px (-9.2px)
+  - s4-en-390: deeper tag air < 4px (-9.9px)
+  - s4-en-360: dot overlaps code text or air < 4px (-8.3px)
+  - s4-en-360: deeper tag air < 4px (-9.4px)

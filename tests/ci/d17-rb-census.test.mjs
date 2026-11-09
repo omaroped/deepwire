@@ -1,49 +1,4 @@
 /* LAW — D17 census: robotics steps missing §8 text = 0, ALL 15 concepts (rb-kinematics included; empty skip-list). Clone of fl27-rb-teaching without the skip. Run: bun tests/ci/d17-rb-census.test.mjs */
- * teaching text (what you see, why, the number to watch, a common
- * mistake), Arabic first, with no English mixed into the Arabic
- * pages.
- *
- *   Run: bun tests/ci/fl27-rb-teaching.test.mjs
- *
- * Structure copies w3e's fl27-net-teaching pattern (enumerate the
- * course from the GENERATED records, print the missing-§8-fields
- * census per concept×step when RED); the per-step standard is the
- * line-27 hardening of the python twin tests/ci/py-ss8-line27
- * (w5b). Reads src/generated/content/<cid>.ts — the runtime truth
- * the player renders — never regex-scrapes the yaml. Per step,
- * AR first + EN mirror:
- *   R1 why            — الفكرة: / The idea:            every step
- *   R2 what you see   — على المسرح / on stage (EN ci)  every step
- *   R3 number to watch— مثال بالأرقام: / Worked example:
- *                       whose span anchors >= 1 digit  every step
- *   R4 common mistake — خطأ شائع: / Common mistake:    EVERY step
- *                       (line 27 literal; DIRECTOR §8's >= 2 floor
- *                       stays with w1's teaching-text law)
- *   R5 quick check    — سؤال سريع: + الجواب / Quick check + Answer
- *                                                        last step
- *   R6 AR step title <= 6 words (DIRECTOR §8 item 1)
- *   R7 AR and EN step counts equal
- *
- * VOCABULARY stays with w1's tests/ci/teaching-text.test.mjs: every
- * rb concept is ratcheted there (15/15) and its ALLOW check covers
- * every rb AR Latin run — this law does not duplicate ALLOW; new AR
- * prose reuses the frozen vocabulary (the weave is Arabic; no ALLOW
- * edits planned).
- *
- * SCOPE: rb-kinematics is w5's lane (Director chat 21:05 Berlin) —
- * the SKIP set below holds exactly that one id and may only SHRINK;
- * when w5's fix lands, the row shrinks and the concept joins via the
- * readdir enumeration automatically. A new rb concept joins
- * automatically too.
- *
- * Fail-closed: an unresolvable import, a missing record or a record
- * without steps is a row, not a skip. BORN RED 2026-11-01 at dev tip
- * 045c9dc9: all 14 in-scope concepts fail R2 on every step and R4 on
- * the disclosed steps (birth census in docs/team/claims/FL27-rb-w0b.md;
- * this run's output kept at docs/evidence/D/FL27-rb/law-red.txt).
- * Unwired at birth (d18-landscape precedent); wired append-only at
- * the END of test:ci only when every in-scope concept is green.
- * ============================================================ */
 import { readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

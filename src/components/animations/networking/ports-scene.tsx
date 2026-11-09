@@ -119,7 +119,7 @@ function StepWhy({ labels }: { labels: PortsLabels }) {
       {cards.map((c, i) => (
         <motion.g key={c.cx} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 + i * 0.2, duration: 0.35 }}>
           <path
-            d={`M ${560 - (i - 1) * 36} ${306} C ${560 - (i - 1) * 80} 350 ${c.cx + 26} 348 ${c.cx} 386`}
+            d={`M ${560 - (i - 1) * 36} ${320} C ${560 - (i - 1) * 80} 350 ${c.cx + 26} 348 ${c.cx} 386`}
             fill="none"
             stroke={c.color}
             strokeWidth={1.6}

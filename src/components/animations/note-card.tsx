@@ -25,10 +25,18 @@ function wrapSvgText(el: SVGTextElement, maxWidth: number): string[] {
   const original = el.textContent ?? "";
   const text = original.trim();
   if (!text) return [original];
-  el.textContent = text;
-  const fits = el.getComputedTextLength() <= maxWidth;
-  el.textContent = original;
-  if (fits) return [text];
+  /* D19 (d19fix): when the line has no edge whitespace the element ALREADY
+     holds `text` — read it in place. Mutating textContent just to read the
+     same string back dirtied layout per line (one forced layout each); the
+     in-place read batches every fitting line of every card into one. */
+  if (text === original) {
+    if (el.getComputedTextLength() <= maxWidth) return [text];
+  } else {
+    el.textContent = text;
+    const fits = el.getComputedTextLength() <= maxWidth;
+    el.textContent = original;
+    if (fits) return [text];
+  }
   const words = text.split(/\s+/);
   const rows: string[] = [];
   let cur = "";

@@ -45,7 +45,7 @@ import { useLayoutEffect, useRef } from "react";
 
 export const STEP_LEAVE_MS = 200;
 export const STEP_ENTER_MS = 250;
-const STASH_REFRESH_MS = 120;
+const STASH_REFRESH_MS = 500;
 const SETTLE_CLONE_MS = 650;
 
 export function StepCrossfade({ stepKey, children }: { stepKey: string | number; children: React.ReactNode }) {
@@ -58,15 +58,30 @@ export function StepCrossfade({ stepKey, children }: { stepKey: string | number;
   const epoch = useRef(0);
   const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const enterTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /* D19 (d19fix): the deep clone of the live stage is the single biggest
+     piece of this guard — done inside the commit's layout effect it adds
+     to the step-change task. The clone is only ever READ at the NEXT
+     step change (>= 650 ms later in practice), so it is requested here and
+     taken in its own task right after the commit instead. `pending` marks
+     the window in which the stash is older than the displayed DOM. */
+  const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  /* clone the CURRENT children — a snapshot of the live DOM */
+  const snapshot = () => {
+    const el = host.current;
+    if (!el || el.childNodes.length === 0) return;
+    stash.current = Array.from(el.childNodes).map((n) => n.cloneNode(true));
+    lastClone.current = { at: performance.now(), h: el.offsetHeight };
+  };
+  const requestSnapshot = () => {
+    if (pending.current !== null) return;
+    pending.current = setTimeout(() => {
+      pending.current = null;
+      snapshot();
+    }, 0);
+  };
 
   useLayoutEffect(() => {
-    /* clone the CURRENT children — a snapshot of the live DOM */
-    const snapshot = () => {
-      const el = host.current;
-      if (!el || el.childNodes.length === 0) return;
-      stash.current = Array.from(el.childNodes).map((n) => n.cloneNode(true));
-      lastClone.current = { at: performance.now(), h: el.offsetHeight };
-    };
     /* the settled state, 650 ms into a step (after intros) */
     const scheduleSettleClone = () => {
       const my = ++epoch.current;
@@ -82,15 +97,17 @@ export function StepCrossfade({ stepKey, children }: { stepKey: string | number;
     /* first mount (or same key): no transition — T6/determinism */
     if (prevKey.current === null || prevKey.current === stepKey) {
       prevKey.current = stepKey;
-      snapshot();
+      requestSnapshot();
       scheduleSettleClone();
       return;
     }
     prevKey.current = stepKey;
     epoch.current++;
 
-    const leaving = stash.current;
-    snapshot(); /* the new step's committed content (pre-paint) */
+    /* a stash older than the displayed DOM would ghost the wrong step —
+       then there is nothing true to fade out (never a stale ghost) */
+    const leaving = pending.current !== null ? null : stash.current;
+    requestSnapshot(); /* the new step's committed content, next task */
     scheduleSettleClone();
     if (!leaving || leaving.length === 0) return;
 
@@ -121,15 +138,13 @@ export function StepCrossfade({ stepKey, children }: { stepKey: string | number;
     if (!el || el.childNodes.length === 0) return;
     const h = el.offsetHeight;
     const fresh = performance.now() - lastClone.current.at >= STASH_REFRESH_MS;
-    if (h !== lastClone.current.h || fresh) {
-      stash.current = Array.from(el.childNodes).map((n) => n.cloneNode(true));
-      lastClone.current = { at: performance.now(), h };
-    }
+    if (h !== lastClone.current.h || fresh) requestSnapshot();
   });
 
   useLayoutEffect(
     () => () => {
       epoch.current++;
+      if (pending.current) clearTimeout(pending.current);
       if (leaveTimer.current) clearTimeout(leaveTimer.current);
       if (enterTimer.current) clearTimeout(enterTimer.current);
     },

@@ -1,0 +1,7 @@
+before networking-dhcp 0.7 4.1 s 0.035 620 ms
+before python-py-lists 0.73 4.1 s 0.038 510 ms
+before robotics-rb-ik 0.73 4.1 s 0.061 510 ms
+after networking-dhcp 0.77 4.1 s 0.035 390 ms
+after python-py-lists 0.77 4.1 s 0.038 380 ms
+after robotics-rb-ik 0.76 4.2 s 0.061 400 ms
+DONE

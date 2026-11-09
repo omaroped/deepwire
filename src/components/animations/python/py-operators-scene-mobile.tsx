@@ -25,7 +25,7 @@ import { Scene, Lbl, Chip, Check, Cross, Aura } from "../shared";
 import { Stamp, Dot, clamp01, q2, smooth } from "./py-operators-kit";
 import type { PyOperatorsLabels } from "./py-operators-labels";
 import { PyCodePanel, PyVarsTable } from "./py-code-panel"; /* D15-line: the running line + bar + the bindings table, same machinery as desktop */
-import { Hint, MCard, wrapLines, asg, StepParens } from "./py-operators-scene-mobile-parts";
+import { Hint, HintC, MCard, wrapLines, asg, StepParens } from "./py-operators-scene-mobile-parts";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 const ACC = "var(--mod-python)";
@@ -40,12 +40,21 @@ const INK3 = "var(--ink-3)";
 export function PyOperatorsMobileScene({ step, stepT = 0, labels: L }: {
   step: number; stepT: number; labels: PyOperatorsLabels;
 }) {
+  /* D15 ovf: step 3 (the value rows) is authored on the 390x230 BOUNDED stage
+     frame — the 680 canvas ran past the bottom of the frame and the ladder and
+     the comparison rows never showed; the other steps keep the 680 canvas */
+  if (step === 2) {
+    return (
+      <Scene title={L.title} dwg="DWG PY-03 · OPERATORS" accentVar={ACC} w={390} h={230}>
+        <StepPower labels={L} stepT={stepT} />
+      </Scene>
+    );
+  }
   return (
     <Scene title={L.title} dwg="DWG PY-03 · OPERATORS" accentVar={ACC} w={390} h={680}>
       <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
       {step === 0 ? <StepArith labels={L} /> : null}
       {step === 1 ? <StepFloor labels={L} /> : null}
-      {step === 2 ? <StepPower labels={L} stepT={stepT} /> : null}
       {step === 3 ? <StepLogic labels={L} /> : null}
       {step === 4 ? <StepParens labels={L} /> : null}
     </Scene>
@@ -147,9 +156,11 @@ function StepFloor({ labels: L }: { labels: PyOperatorsLabels }) {
   );
 }
 
-const rungY = (i: number) => q2(322 - i * 24);
+/* ---------- step 3 (compact 390x230): the value rows ---------- */
+
 const HOP_W: Array<[number, number]> = [[0.3, 0.38], [0.42, 0.5], [0.54, 0.62]];
-const RUNGS = ["2", "4", "8", "16", "64", "256", "1024"]; /* 7 of 10 — 24 u pitch */
+const RUNGS = ["2", "4", "8", "16", "64", "256", "1024"]; /* 7 of 10 */
+const padX = (i: number) => 42 + i * 51;
 
 function climberPose(t: number): [number, number] {
   let lvl = 0, u = 0;
@@ -157,47 +168,44 @@ function climberPose(t: number): [number, number] {
     if (t >= HOP_W[k][1]) lvl = k + 1;
     else if (t >= HOP_W[k][0]) { lvl = k; u = clamp01((t - HOP_W[k][0]) / (HOP_W[k][1] - HOP_W[k][0])); }
   }
-  const y = rungY(lvl) - 10 + (rungY(Math.min(lvl + 1, 6)) - rungY(lvl)) * smooth(u);
-  return [q2(74 - 12 * Math.sin(Math.PI * u)), q2(y)];
+  return [q2(padX(lvl) + (padX(lvl + 1) - padX(lvl)) * smooth(u)), q2(147 - 7 * Math.sin(Math.PI * u))];
 }
 
 function StepPower({ labels: L, stepT }: { labels: PyOperatorsLabels; stepT: number }) {
   const t = clamp01(stepT);
   const pose = climberPose(t);
-  const gates = [
-    { y: 228, expr: "7 == 7", op: "==", ok: true, res: "True", at: 1.7 }, { y: 280, expr: "7 < 3", op: "<", ok: false, res: "False", at: 2.25 },
-  ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s3Hint} />
-      <PyCodePanel x={16} y={110} w={218} lineNumbers={false} size={16} active={t < 0.5 ? 0 : 1}
+      <HintC text={L.s3Hint} />
+      <PyCodePanel x={16} y={58} w={234} rowH={22} lineNumbers={false} size={16} active={t < 0.5 ? 0 : 1}
         lines={[asg("x", ["2", "lit"], [" ** ", "op"], ["10", "lit"]), asg("ok", ["7", "lit"], [" >= ", "op"], ["7", "lit"])]} />
-      <PyVarsTable x={246} y={110} w={128} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={280} y={58} w={94} rowH={20} size={16} titleSize={16} title={L.varsTitle}
         rows={t < 0.5 ? [{ name: "x", value: "1024", fresh: true }] : [{ name: "x", value: "1024" }, { name: "ok", value: "True", fresh: true }]} />
-      <motion.path d="M 36 178 L 36 322" fill="none" stroke={VIOLET} strokeWidth={2} strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: clamp01(t * 5) }} transition={{ duration: 0 }} />
-      <motion.path d="M 112 178 L 112 322" fill="none" stroke={VIOLET} strokeWidth={2} strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: clamp01(t * 5) }} transition={{ duration: 0 }} />
+      {/* the comparison gates: expression, its verdict, the mark */}
+      {[
+        { x: 16, expr: "7 == 7", res: "True", ok: true, at: 1.7, rx: 78, mx: 134 },
+        { x: 152, expr: "7 < 3", res: "False", ok: false, at: 2.25, rx: 204, mx: 262 },
+      ].map((r) => (
+        <g key={r.expr}>
+          <Lbl x={r.x} y={125} size={16} weight={700} anchor="start" fill="var(--stage-ink)">{r.expr}</Lbl>
+          <Stamp at={r.at + 0.2} ox={r.rx} oy={125}><Lbl x={r.rx} y={125} size={16} weight={800} anchor="start" fill={r.ok ? GREEN : DANGER}>{r.res}</Lbl></Stamp>
+          <Stamp at={r.at + 0.45} ox={r.mx} oy={125} from={0.3}>{r.ok ? <Check x={r.mx} y={125} size={16} color={GREEN} /> : <Cross x={r.mx} y={125} size={16} color={DANGER} />}</Stamp>
+        </g>
+      ))}
+      {/* the power track: 2 → 1024 drawn pad by pad, the climber hops 3 and rests at 16 */}
       {RUNGS.map((v, i) => {
-        const y = rungY(i), s = 0.2 + i * 0.075;
+        const s = 0.2 + i * 0.075, op = clamp01((t - s) / 0.1);
         return (
-          <g key={v}>
-            <motion.path d={`M 36 ${y} L 112 ${y}`} fill="none" stroke={i === 3 ? ACC : VIOLET} strokeWidth={i === 3 ? 3 : 2.4} strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: clamp01((t - s) / 0.1) }} transition={{ duration: 0 }} />
-            <Lbl x={120} y={y + 1} size={16} anchor="start" fill={INK2} opacity={clamp01((t - s) / 0.07)}>{v}</Lbl>
+          <g key={v} opacity={op}>
+            <rect x={padX(i) - 23} y={158} width={46} height={24} rx={8} fill="var(--card)" stroke={i === 3 ? ACC : VIOLET} strokeWidth={i === 3 ? 2.6 : 1.6} />
+            <Lbl x={padX(i)} y={170.5} size={16} weight={i === 3 ? 800 : 600} fill={i === 3 ? ACC : INK2}>{v}</Lbl>
           </g>
         );
       })}
       <g transform={`translate(${pose[0]} ${pose[1]})`}>
-        <Aura x={0} y={0} r={16} color={ACC} pulse={false} />
-        <circle cx={0} cy={0} r={9} fill={ACC} className="dw-glow-python" />
+        <Aura x={0} y={0} r={12} color={ACC} pulse={false} />
+        <circle cx={0} cy={0} r={7} fill={ACC} className="dw-glow-python" />
       </g>
-      {gates.map((r) => (
-        <g key={r.op}>
-          <Lbl x={252} y={r.y + 1} size={16} weight={700} anchor="end" fill="var(--stage-ink)">{r.expr}</Lbl>
-          <Stamp at={r.at} ox={278} oy={r.y} from={0.6}><Chip x={278} y={r.y} label={r.op} color={VIOLET} fontSize={16} h={26} /></Stamp>
-          <motion.path d={`M 300 ${r.y} L 318 ${r.y}`} fill="none" stroke={INK3} strokeWidth={1.6} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: r.at + 0.35, duration: 0.35, ease: "linear" }} />
-          <Stamp at={r.at + 0.7} ox={336} oy={r.y}><Chip x={336} y={r.y} label={r.res} color={r.ok ? GREEN : DANGER} fontSize={16} h={26} /></Stamp>
-          <Stamp at={r.at + 0.95} ox={372} oy={r.y} from={0.3}>{r.ok ? <Check x={372} y={r.y} size={16} color={GREEN} /> : <Cross x={372} y={r.y} size={16} color={DANGER} />}</Stamp>
-        </g>
-      ))}
     </motion.g>
   );
 }

@@ -155,7 +155,8 @@ export function StepInt({ labels: L }: { labels: PyTypesLabels }) {
         { name: "d", value: "2", fresh: true },
       ]} />
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, ...EASE }}>
-        <Chip x={125} y={112} label={L.noCeiling} color={CYAN} fontSize={16} h={28} />
+        <Chip x={72} y={108} label={L.noCeiling} color={CYAN} fontSize={16} h={24} />
+        <Lbl x={146} y={108} size={16} weight={700} anchor="start" fill={ACC}>{L.digitsCount}</Lbl>
       </motion.g>
       {/* the track: the value inside one 24 u pad; ×2 beats above each hop */}
       {PADS.map((p, i) => (
@@ -163,6 +164,11 @@ export function StepInt({ labels: L }: { labels: PyTypesLabels }) {
           <rect x={p.x - 25} y={158} width={50} height={24} rx={8} fill="var(--card)" stroke={i === 5 ? GREEN : "var(--hairline)"}
             strokeWidth={i === 5 ? 1.8 : 1.4} strokeDasharray={i === 5 ? "5 5" : undefined} />
           <Lbl x={p.x} y={170.5} size={16} weight={700} fill="var(--stage-ink)">{p.v}</Lbl>
+          {/* the digit-count readout (narrated 1, 1, 1, 1, 2): one number above each pad, lands with it */}
+          <motion.g initial={{ opacity: 0 }} animate={{ opacity: i === 0 ? [0, 1, 1] : [0, 0, 1, 1] }}
+            transition={{ duration: DUR1, times: i === 0 ? [0, 0.08, 1] : [0, landT(i) - 0.046, landT(i), 1] }}>
+            <Lbl x={p.x} y={150} size={16} weight={700} fill={i === 5 ? GREEN : ACC}>{p.n}</Lbl>
+          </motion.g>
           {i > 0 ? (
             <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }} transition={{ duration: DUR1, times: [0, i * 0.135 - 0.02, i * 0.135, 1] }}>
               <Lbl x={p.x - 29} y={148} size={16} weight={700} fill={AMBER}>×2</Lbl>

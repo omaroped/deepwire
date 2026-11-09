@@ -1,0 +1,3 @@
+✓ the server is up
+PY-STAGE-OVERFLOW: 0 red rows
+✓ py stage drawings fit the phone stage (390+360, AR+EN)

@@ -85,6 +85,7 @@ export function PyCodePanel({
   title,
   stroke,
   contFrom,
+  rowH = ROW_H,
 }: {
   x: number;
   y: number;
@@ -117,8 +118,11 @@ export function PyCodePanel({
       fails). ZERO pixel change: an attribute on the row wrapper
       only. One wrapped statement per panel group. */
   contFrom?: number;
+  /** row pitch (default ROW_H = 26): the 390x230 phone stage (D15 ovf) packs a
+      4-row program at 22 so the geometry fits the bounded frame */
+  rowH?: number;
 }) {
-  const h = lines.length * ROW_H + 2 * BAR_PAD_Y + (title ? 24 : 0);
+  const h = lines.length * rowH + 2 * BAR_PAD_Y + (title ? 24 : 0);
   const rowsY = y + (title ? 24 : 0);
   const numW = lineNumbers ? 26 : 0;
   const inRange = active >= 0 && active < lines.length;
@@ -135,9 +139,9 @@ export function PyCodePanel({
       {inRange ? (
         <motion.rect
           x={x + 6}
-          y={rowsY + active * ROW_H + BAR_PAD_Y}
+          y={rowsY + active * rowH + BAR_PAD_Y}
           width={w - 12}
-          height={ROW_H - 2 * BAR_PAD_Y}
+          height={rowH - 2 * BAR_PAD_Y}
           rx={6}
           fill="var(--mod-python)"
           opacity={0.16}
@@ -147,7 +151,7 @@ export function PyCodePanel({
         />
       ) : null}
       {lines.map((line, i) => {
-        const ry = rowsY + i * ROW_H + ROW_H / 2 + 1;
+        const ry = rowsY + i * rowH + rowH / 2 + 1;
         const isTokens = Array.isArray(line);
         const cont = contFrom !== undefined && i > contFrom;
         return (

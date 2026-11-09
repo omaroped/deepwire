@@ -36,7 +36,7 @@ import { Scene, Lbl, Chip } from "../shared";
 import type { PyLoopsLabels } from "./py-loops-labels";
 import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 import { WORDS } from "./py-loops-scene-texts";
-import { Hint, MCard, wrapLines, StepLevers, StepElse } from "./py-loops-scene-mobile-parts";
+import { Hint, HintC, MCard, StepLevers, StepElse } from "./py-loops-scene-mobile-parts";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 const ACC = "var(--mod-python)";
@@ -77,14 +77,23 @@ function MBead({ word, state }: { word: string; state: "idle" | "visited" | "act
 export function PyLoopsMobileScene({ step, stepT = 0, labels: L }: {
   step: number; stepT: number; labels: PyLoopsLabels;
 }) {
+  /* D15 ovf: steps 2, 4, 5 are authored on the 390x230 BOUNDED stage frame
+     (the .dw-stage-frame scrolls a taller drawing inside itself — the lower
+     half never showed); steps 1 and 3 keep the 390x680 canvas */
+  if (step === 1 || step === 3 || step === 4) {
+    return (
+      <Scene title={L.title} dwg="DWG PY-05 · LOOPS" accentVar={ACC} w={390} h={230}>
+        {step === 1 ? <StepRange labels={L} /> : null}
+        {step === 3 ? <StepLevers labels={L} /> : null}
+        {step === 4 ? <StepElse labels={L} /> : null}
+      </Scene>
+    );
+  }
   return (
     <Scene title={L.title} dwg="DWG PY-05 · LOOPS" accentVar={ACC} w={390} h={680}>
       <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
       {step === 0 ? <StepFor labels={L} stepT={stepT} /> : null}
-      {step === 1 ? <StepRange labels={L} /> : null}
       {step === 2 ? <StepWhile labels={L} /> : null}
-      {step === 3 ? <StepLevers labels={L} /> : null}
-      {step === 4 ? <StepElse labels={L} /> : null}
     </Scene>
   );
 }
@@ -142,47 +151,46 @@ function StepFor({ labels: L, stepT }: { labels: PyLoopsLabels; stepT: number })
 }
 
 
-const SOCKETS = [166, 213, 260, 307, 354];
+/* ---------- step 2 (compact 390x230): the number factory ---------- */
+
+const SOCKETS = [150, 192, 234, 276, 318];
+const RAIL_Y = 136;
+const BALL_Y = 150;
 
 function StepRange({ labels: L }: { labels: PyLoopsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s2Hint} />
+      <HintC text={L.s2Hint} />
       {/* D15-line: the range line runs (the bar ON it) + the i table */}
-      <PyCodePanel x={16} y={110} w={218} lineNumbers={false} size={16} active={0}
+      <PyCodePanel x={16} y={58} w={218} lineNumbers={false} size={16} active={0}
         lines={[[["for ", AMBER], ["i", VIOLET], [" in ", AMBER], ["range", CYAN], ["(5)", INK2], [":", INK2]]]} />
-      <PyVarsTable x={246} y={110} w={128} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={246} y={58} w={128} rowH={22} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "i", value: "4", fresh: true }]} />
-      {/* the factory body + faucet + rail */}
-      <rect x={36} y={196} width={100} height={88} rx={12} fill="var(--panel)" stroke={CYAN} strokeWidth={2} />
-      <Chip x={86} y={240} label={L.rangeChip} color={CYAN} fontSize={16} h={28} w={92} />
-      <circle cx={152} cy={240} r={13} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
-      <line x1={152} y1={240} x2={164} y2={229} stroke={CYAN} strokeWidth={2.4} strokeLinecap="round" />
-      <line x1={166} y1={240} x2={372} y2={240} stroke="var(--ink-3)" strokeWidth={3} opacity={0.5} />
+      {/* the factory body + faucet + rail (all below the table, inside the frame) */}
+      <rect x={16} y={102} width={84} height={72} rx={12} fill="var(--panel)" stroke={CYAN} strokeWidth={2} />
+      <Chip x={58} y={138} label={L.rangeChip} color={CYAN} fontSize={16} h={26} w={76} />
+      <circle cx={114} cy={138} r={11} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
+      <line x1={114} y1={138} x2={123} y2={130} stroke={CYAN} strokeWidth={2.4} strokeLinecap="round" />
+      <line x1={128} y1={RAIL_Y} x2={346} y2={RAIL_Y} stroke="var(--ink-3)" strokeWidth={3} opacity={0.5} />
       {/* the empty sockets */}
-      {SOCKETS.map((sx, i) => <motion.g key={sx} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 + i * 0.1, duration: 0.3 }}><circle cx={sx} cy={256} r={15} fill="none" stroke="var(--ink-3)" strokeWidth={1.3} strokeDasharray="3 4" /></motion.g>)}
+      {SOCKETS.map((sx, i) => <motion.g key={sx} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 + i * 0.1, duration: 0.3 }}><circle cx={sx} cy={BALL_Y} r={14} fill="none" stroke="var(--ink-3)" strokeWidth={1.3} strokeDasharray="3 4" /></motion.g>)}
       {/* the drip: 0..4 fall and roll to their sockets */}
       {[0, 1, 2, 3, 4].map((n, i) => (
-        <motion.g key={n} initial={{ opacity: 0, x: 152, y: 214 }} animate={{ opacity: 1, x: [152, 152, SOCKETS[i]], y: [214, 256, 248, 256] }}
+        <motion.g key={n} initial={{ opacity: 0, x: 114, y: 112 }} animate={{ opacity: 1, x: [114, 114, SOCKETS[i]], y: [112, BALL_Y, BALL_Y - 8, BALL_Y] }}
           transition={{ delay: 0.55 + i * 0.25, duration: 0.85, ease: "linear", x: { times: [0, 0.44, 1] }, y: { times: [0, 0.32, 0.44, 0.58] }, opacity: { delay: 0.55 + i * 0.25, duration: 0.12 } }}>
           <MBall n={n} color={CYAN} />
         </motion.g>
       ))}
       {/* the gate: the 5 rolls in and is thrown back — bound excluded */}
-      <motion.g initial={{ opacity: 0, x: 152, y: 214 }} animate={{ opacity: [0, 1, 1, 1, 0], x: [152, 152, 366, 344, 350], y: [214, 256, 256, 256, 256] }}
+      <motion.g initial={{ opacity: 0, x: 114, y: 112 }} animate={{ opacity: [0, 1, 1, 1, 0], x: [114, 114, 350, 334, 338], y: [112, BALL_Y, BALL_Y, BALL_Y, BALL_Y] }}
         transition={{ delay: 2.95, duration: 1.05, ease: "linear", x: { times: [0, 0.1, 0.55, 0.78, 1] }, y: { times: [0, 0.18, 1] }, opacity: { delay: 2.95, duration: 1.05, times: [0, 0.08, 0.6, 0.82, 1] } }}>
         <MBall n={5} color={DANGER} />
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.55, duration: 0.35 }}>
-        <line x1={372} y1={222} x2={372} y2={292} stroke={DANGER} strokeWidth={2.2} strokeDasharray="5 4" />
-        <path d="M 360 236 L 384 262 M 384 236 L 360 262" stroke={DANGER} strokeWidth={2} strokeLinecap="round" fill="none" />
+        <line x1={358} y1={126} x2={358} y2={168} stroke={DANGER} strokeWidth={2.2} strokeDasharray="5 4" />
+        <path d="M 350 140 L 366 160 M 366 140 L 350 160" stroke={DANGER} strokeWidth={2} strokeLinecap="round" fill="none" />
       </motion.g>
-      <Lbl x={282} y={316} size={16} fill={DANGER}>{L.exclusive}</Lbl>
-      <MCard>
-        {wrapLines(L.rangeYields).slice(0, 2).map((ln, i) => (
-          <Lbl key={i} x={195} y={478 + i * 26} size={16} fill={INK2}>{ln}</Lbl>
-        ))}
-      </MCard>
+      <Lbl x={252} y={168} size={16} fill={DANGER}>{L.exclusive}</Lbl>
     </motion.g>
   );
 }

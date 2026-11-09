@@ -123,7 +123,7 @@ export function MStepDiscover({ labels: L}: { labels: DhcpLabels }) {
           {[100, 170, 240].map((r, i) => (
             <path
               key={r}
-              d={`M 755 190 L ${150 + r * 0.42} ${190 - r * 0.62} M 755 190 L ${150 + r * 0.42} ${190 + r * 0.62}`}
+              d={`M 755 190 L ${150 + r * 0.42} ${190 - r * 0.3} M 755 190 L ${150 + r * 0.42} ${190 + r * 0.3}`}
               stroke={CYAN}
               strokeWidth={1.8}
               opacity={0.5 - i * 0.13}

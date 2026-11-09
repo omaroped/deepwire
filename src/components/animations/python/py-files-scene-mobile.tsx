@@ -22,6 +22,7 @@ import { CodeTspan } from "../scene-text";
 import type { PyFilesLabels } from "./py-files-labels";
 import { PY_FILES_SCENE_T3, PY_FILES_SCENE_T6, PY_FILES_SCENE_T7, PY_FILES_SCENE_X4 } from "./py-files-scene-texts";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, win, tri, Fade, Pop, Flyer, PopCheck, FileGlyph, KeyCard, DoorGlyph, PlatterGlyph, pathD } from "./py-files-kit";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel"; /* D15-line: the running line + bar + the bindings table */
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
 const INK2 = "var(--ink-2)";
@@ -46,21 +47,11 @@ function Hint({ text }: { text: string }) {
   return <>{lines.map((ln, i) => <Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>)}</>;
 }
 
-function MCard({ children }: { children: React.ReactNode }) {
+function MCard({ children, y = 446, h = 190 }: { children: React.ReactNode; y?: number; h?: number }) {
   return (
     <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-      <rect x={16} y={446} width={358} height={190} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+      <rect x={16} y={y} width={358} height={h} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
       {children}
-    </motion.g>
-  );
-}
-
-/* a code row band: full width, LTR island under data-dw-code (Q3.5) */
-function MCode({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.3 }}>
-      <rect x={16} y={118} width={358} height={48} rx={10} fill="var(--panel)" />
-      <g data-dw-code="true">{children}</g>
     </motion.g>
   );
 }
@@ -130,10 +121,15 @@ function StepDoors({ labels: L }: { labels: PyFilesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s1Hint} />
-      {/* the open() call — Q3.5 island */}
-      <MCode>
-        <Lbl x={195} y={146} size={16} fill={STAGE}><tspan fill={VIOLET} fontWeight={700}>open</tspan><tspan fill={INK2}>(</tspan><tspan fill={GREEN}>&quot;data.txt&quot;</tspan><tspan fill={INK2}>, mode)</tspan></Lbl>
-      </MCode>
+      {/* D15-line: the open() statement RUNS (bar) + the file binding */}
+      <PyCodePanel x={16} y={108} w={358} lineNumbers={false} size={16} active={0} lines={[
+        [["f", VIOLET], [" = ", INK2], ["open(", CYAN], ['"data.txt"', GREEN], [", ", INK2], ['"r"', GREEN], [")", CYAN]],
+      ]} />
+      <Fade delay={1.9}>
+        <PyVarsTable x={16} y={146} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+          rows={[{ name: "f", value: "TextIOWrapper 'r'", fresh: true }]} />
+      </Fade>
+      <g transform="translate(0 40)">
       {/* the file the doors open into */}
       <Fade delay={0.2}><FileGlyph x={195} y={200} scale={0.5} hot /><Lbl x={245} y={200} size={16} anchor="start" fill={INK2}>data.txt</Lbl></Fade>
       {doors.map((d, i) => (
@@ -150,19 +146,17 @@ function StepDoors({ labels: L }: { labels: PyFilesLabels }) {
       <motion.g initial={{ opacity: 0, x: 195, y: 420 }} animate={{ opacity: [0, 1, 1, 1], x: [195, 71, 71, 195, 195, 319, 319], y: [420, 312, 312, 312, 312, 312, 312] }} transition={{ delay: 1.15, duration: 2.7, times: [0, 0.26, 0.4, 0.58, 0.72, 0.92, 1], ease: "linear", opacity: { delay: 1.15, duration: 0.3 } }}>
         <KeyCard />
       </motion.g>
-      <MCard>
-        <g data-dw-code="true">
-          <Lbl x={36} y={478} size={16} anchor="start" fill={STAGE}><tspan fill={VIOLET} fontWeight={700}>open</tspan><tspan fill={INK2}>(</tspan><tspan fill={GREEN}>&quot;data.txt&quot;</tspan><tspan fill={INK2}>, mode)</tspan></Lbl>
-        </g>
+      </g>
+      <MCard y={470} h={166}>
         {/* two nodes per row — the Arabic caption is its own string-children
             Lbl so Lbl's textDir gives it rtl (Q3.2 Arabic-first law; a
             tspan row inherits ltr and trips the vt bidi check) */}
-        <Lbl x={44} y={516} size={16} weight={800} fill={GREEN}>{L.readMode}</Lbl>
-        <Lbl x={64} y={516} size={16} anchor="start" fill={INK2}>{L.doorRead}</Lbl>
-        <Lbl x={44} y={554} size={16} weight={800} fill={AMBER}>{L.writeMode}</Lbl>
-        <Lbl x={64} y={554} size={16} anchor="start" fill={INK2}>{L.doorWrite}</Lbl>
-        <Lbl x={44} y={592} size={16} weight={800} fill={VIOLET}>{L.appendMode}</Lbl>
-        <Lbl x={64} y={592} size={16} anchor="start" fill={INK2}>{L.doorAppend}</Lbl>
+        <Lbl x={44} y={504} size={16} weight={800} fill={GREEN}>{L.readMode}</Lbl>
+        <Lbl x={64} y={504} size={16} anchor="start" fill={INK2}>{L.doorRead}</Lbl>
+        <Lbl x={44} y={542} size={16} weight={800} fill={AMBER}>{L.writeMode}</Lbl>
+        <Lbl x={64} y={542} size={16} anchor="start" fill={INK2}>{L.doorWrite}</Lbl>
+        <Lbl x={44} y={580} size={16} weight={800} fill={VIOLET}>{L.appendMode}</Lbl>
+        <Lbl x={64} y={580} size={16} anchor="start" fill={INK2}>{L.doorAppend}</Lbl>
       </MCard>
     </motion.g>
   );
@@ -176,11 +170,20 @@ function StepWrite({ labels: L }: { labels: PyFilesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s2Hint} />
-      {/* the write() call — the \n moves writing to a new line; the
-          Arabic literal keeps its Q3.5 CodeTspan island */}
-      <MCode>
-        <Lbl x={195} y={146} size={16} fill={STAGE}><tspan fill={VIOLET} fontWeight={700}>f</tspan><tspan fill={INK2}>.write(</tspan><tspan fill={GREEN}>&quot;</tspan><tspan fill={GREEN}><CodeTspan text={PY_FILES_SCENE_T3[0]} /></tspan><tspan fill={GREEN}>&quot;</tspan><tspan fill={INK2}> + </tspan><tspan fill={CYAN}>{'"\\n"'}</tspan><tspan fill={INK2}>)</tspan></Lbl>
-      </MCode>
+      {/* D15-line: the write() statement RUNS (bar); the \n moves writing
+          to a new line; the Arabic literal keeps its Q3.5 CodeTspan island */}
+      <PyCodePanel x={16} y={108} w={358} lineNumbers={false} size={16} active={0} lines={[
+        <text key="write-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
+          <tspan fill={VIOLET}>f</tspan><tspan fill={INK2}>.write(</tspan><tspan fill={GREEN}>&quot;</tspan>
+          <tspan fill={GREEN}><CodeTspan text={PY_FILES_SCENE_T3[0]} /></tspan><tspan fill={GREEN}>&quot;</tspan>
+          <tspan fill={INK2}> + </tspan><tspan fill={CYAN}>{'"\\n"'}</tspan><tspan fill={INK2}>)</tspan>
+        </text>,
+      ]} />
+      <Fade delay={3.5}>
+        <PyVarsTable x={16} y={146} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+          rows={[{ name: "data.txt", value: `"\u2066${PY_FILES_SCENE_T3[0]}\u2069"`, fresh: true }]} />
+      </Fade>
+      <g transform="translate(0 24)">
       {/* the buffer card fills chunk by chunk */}
       <Fade delay={0.55}><rect x={96} y={192} width={198} height={124} rx={10} fill="var(--card)" stroke={AMBER} strokeWidth={2.2} /><Lbl x={110} y={210} size={16} weight={700} anchor="start" fill={AMBER}>buffer</Lbl></Fade>
       {CHUNK_Y.map((sy, i) => (<Fade key={i} delay={1.45 + i * 0.55} y={0}>
@@ -210,10 +213,10 @@ function StepWrite({ labels: L }: { labels: PyFilesLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 0.8 }} transition={{ delay: 3.55, duration: 0.4 }}><Aura x={300} y={368} r={46} color={AMBER} pulse={false} /></motion.g>
       <motion.circle cx={300} cy={368} r={40} fill={AMBER} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.2, 0] }} transition={{ delay: 3.45, duration: 0.45, times: [0, 0.4, 1] }} />
       <PopCheck x={352} y={306} delay={3.75} size={17} color={GREEN} />
-      <MCard>
-        <Lbl x={195} y={478} size={16} weight={700} fill={AMBER}>{L.bufferToDisk}</Lbl>
-        <g data-dw-code="true"><Lbl x={195} y={516} size={16} fill={STAGE}><tspan fill={VIOLET} fontWeight={700}>f</tspan><tspan fill={INK2}>.write(</tspan><tspan fill={GREEN}>&quot;</tspan><tspan fill={GREEN}><CodeTspan text={PY_FILES_SCENE_T3[0]} /></tspan><tspan fill={GREEN}>&quot;</tspan><tspan fill={INK2}>)</tspan></Lbl></g>
-        <Lbl x={195} y={556} size={16} weight={700} fill={GREEN}>data.txt ✓</Lbl>
+      </g>
+      <MCard y={480} h={156}>
+        <Lbl x={195} y={522} size={16} weight={700} fill={AMBER}>{L.bufferToDisk}</Lbl>
+        <Lbl x={195} y={582} size={16} weight={700} fill={GREEN}>data.txt ✓</Lbl>
       </MCard>
     </motion.g>
   );
@@ -232,6 +235,15 @@ function StepRead({ labels: L }: { labels: PyFilesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s3Hint} />
+      {/* D15-line: the read() statement RUNS (bar) + the string it bound */}
+      <PyCodePanel x={16} y={108} w={160} lineNumbers={false} size={16} active={0} lines={[
+        [["data", VIOLET], [" = ", INK2], ["f", VIOLET], [".read()", CYAN]],
+      ]} />
+      <Fade delay={1.8}>
+        <PyVarsTable x={182} y={108} w={192} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+          rows={[{ name: "data", value: `\u2066"\u2068${lines[0]}\u2069\\n…"\u2069`, fresh: true }]} />
+      </Fade>
+      <g transform="translate(0 56)">
       {/* the written file (left) — the three lines it holds */}
       <Fade delay={0.25}>
         <FileGlyph x={72} y={170} scale={0.5} lines={false} />
@@ -260,12 +272,13 @@ function StepRead({ labels: L }: { labels: PyFilesLabels }) {
       {[0, 1, 2].map((k) => (
         <Pop key={`rack-${k}`} x={317} y={352 + k * 26} delay={3.3 + k * 0.22}><RackM x={317} y={352 + k * 26} label={lines[k]} /></Pop>))}
       <PopCheck x={372} y={344} delay={3.88} size={16} color={AMBER} />
-      <MCard>
-        <Lbl x={195} y={478} size={16}><tspan fill={CYAN} fontWeight={700}>{L.readAll}</tspan><tspan fill={GREEN} fontWeight={800}> ✓</tspan></Lbl>
-        <Lbl x={36} y={516} size={16} weight={700} anchor="start" fill={GREEN}>{L.readLine}</Lbl>
-        <g data-dw-code="true"><Lbl x={354} y={516} size={16} anchor="end"><CodeTspan text={PY_FILES_SCENE_T6} fill={GREEN} /></Lbl></g>
-        <Lbl x={36} y={554} size={16} weight={700} anchor="start" fill={AMBER}>{L.readLines}</Lbl>
-        <g data-dw-code="true"><Lbl x={354} y={554} size={16} anchor="end"><CodeTspan text={PY_FILES_SCENE_T7} fill={AMBER} /></Lbl></g>
+      </g>
+      <MCard y={490} h={146}>
+        <Lbl x={195} y={522} size={16}><tspan fill={CYAN} fontWeight={700}>{L.readAll}</tspan><tspan fill={GREEN} fontWeight={800}> ✓</tspan></Lbl>
+        <Lbl x={36} y={560} size={16} weight={700} anchor="start" fill={GREEN}>{L.readLine}</Lbl>
+        <g data-dw-code="true"><Lbl x={354} y={560} size={16} anchor="end"><CodeTspan text={PY_FILES_SCENE_T6} fill={GREEN} /></Lbl></g>
+        <Lbl x={36} y={598} size={16} weight={700} anchor="start" fill={AMBER}>{L.readLines}</Lbl>
+        <g data-dw-code="true"><Lbl x={354} y={598} size={16} anchor="end"><CodeTspan text={PY_FILES_SCENE_T7} fill={AMBER} /></Lbl></g>
       </MCard>
     </motion.g>
   );
@@ -291,14 +304,14 @@ function StepWith({ labels: L, stepT }: { labels: PyFilesLabels; stepT: number }
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s4Hint} />
-      {/* the with block — Q3.5 island + its indented body line */}
-      <MCode>
-        <Lbl x={195} y={146} size={16} fill={STAGE}><tspan fill={AMBER} fontWeight={700}>with </tspan><tspan fill={CYAN} fontWeight={700}>open(</tspan><tspan fill={GREEN}>&quot;data.txt&quot;</tspan><tspan fill={INK2}>) as </tspan><tspan fill={VIOLET} fontWeight={700}>f</tspan><tspan fill={INK2}>:</tspan></Lbl>
-      </MCode>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.3 }}>
-        <rect x={16} y={172} width={358} height={34} rx={9} fill="var(--panel)" />
-        <g data-dw-code="true"><Lbl x={195} y={189} size={16} fill={STAGE}><tspan fill={INK2}>{"    "}</tspan><tspan fill={CYAN} fontWeight={700}>process(</tspan><tspan fill={VIOLET} fontWeight={700}>f</tspan><tspan fill={CYAN} fontWeight={700}>)</tspan></Lbl></g>
-      </motion.g>
+      {/* D15-line: the with statement RUNS (bar) + f.closed flips on exit */}
+      <PyCodePanel x={16} y={108} w={358} lineNumbers={false} size={16} active={0} stroke={GREEN} lines={[
+        [["with ", AMBER], ["open(", CYAN], ['"data.txt"', GREEN], [") as ", INK2], ["f", VIOLET], [":", INK2]],
+        [["    process(", CYAN], ["f", VIOLET], [")", CYAN]],
+      ]} />
+      <PyVarsTable x={16} y={172} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+        rows={[{ name: "f.closed", value: u >= 0.75 ? "True" : "False", fresh: u >= 0.75 }]} />
+      <g transform="translate(0 30)">
       {/* two lanes, one clock */}
       <Fade delay={0.45}>
         <rect x={16} y={212} width={172} height={188} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
@@ -318,13 +331,14 @@ function StepWith({ labels: L, stepT }: { labels: PyFilesLabels; stepT: number }
       {closeGlow > 0 ? <g opacity={closeGlow}><rect x={38} y={300} width={64} height={104} rx={6} fill="none" stroke={GREEN} strokeWidth={3} /><rect x={226} y={300} width={64} height={104} rx={6} fill="none" stroke={GREEN} strokeWidth={3} /></g> : null}
       {doneGate > 0 ? <g opacity={doneGate}><Check x={70} y={352} size={16} color={GREEN} /><Check x={258} y={352} size={16} color={GREEN} /></g> : null}
       {verdict > 0 ? <motion.g animate={{ opacity: verdict, scale: 0.85 + 0.15 * verdict }} transition={{ duration: 0 }} style={{ transformOrigin: "195px 428px" }}><Chip x={195} y={428} label={L.withCloses} color={GREEN} fontSize={16} h={30} /></motion.g> : null}
-      <MCard>
-        <Lbl x={195} y={478} size={16} weight={700} fill={GREEN}>{L.withCloses}</Lbl>
+      </g>
+      <MCard y={486} h={150}>
+        <Lbl x={195} y={514} size={16} weight={700} fill={GREEN}>{L.withCloses}</Lbl>
         {/* string children → Lbl textDir rtl (the tspan rows above
             inherited ltr and tripped the vt bidi check) */}
-        <Lbl x={195} y={516} size={16} fill={GREEN} weight={700}>{`✓ ${L.laneOk}`}</Lbl>
-        <Lbl x={195} y={554} size={16} fill={GREEN} weight={700}>{`✓ ${L.laneErr}`}</Lbl>
-        <Lbl x={195} y={592} size={16} fill={INK2}>{L.evenOnError}</Lbl>
+        <Lbl x={195} y={544} size={16} fill={GREEN} weight={700}>{`✓ ${L.laneOk}`}</Lbl>
+        <Lbl x={195} y={574} size={16} fill={GREEN} weight={700}>{`✓ ${L.laneErr}`}</Lbl>
+        <Lbl x={195} y={604} size={16} fill={INK2}>{L.evenOnError}</Lbl>
       </MCard>
     </motion.g>
   );
@@ -344,6 +358,21 @@ function StepEncoding({ labels: L }: { labels: PyFilesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s5Hint} />
+      {/* D15-line: the encode statement RUNS (bar); the Arabic literal keeps
+          its Q3.5 CodeTspan island. python3: "..." .encode("utf-8") is
+          10 bytes (2 per letter) */}
+      <PyCodePanel x={16} y={108} w={358} lineNumbers={false} size={16} active={0} lines={[
+        <text key="enc-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
+          <tspan fill={VIOLET}>b</tspan><tspan fill={INK2}> = </tspan><tspan fill={GREEN}>&quot;</tspan>
+          <tspan fill={GREEN}><CodeTspan text={word} /></tspan><tspan fill={GREEN}>&quot;</tspan>
+          <tspan fill={INK2}>.encode(</tspan><tspan fill={CYAN}>&quot;utf-8&quot;</tspan><tspan fill={INK2}>)</tspan>
+        </text>,
+      ]} />
+      <Fade delay={2.4}>
+        <PyVarsTable x={16} y={146} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+          rows={[{ name: "b", value: "b'\\xd9\\x85\\xd8\\xb1…'", fresh: true }, { name: "len(b)", value: "10" }]} />
+      </Fade>
+      <g transform="translate(0 90)">
       {/* UTF-8 lane: the word dissolves into ordered byte tiles, reassembles intact */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: 1.2, times: [0, 0.2, 0.75, 1] }}><Chip x={80} y={190} label={word} color={GREEN} fontSize={16} h={30} /></motion.g>
       <Fade delay={0.4}><GateM y={190} label={L.utf8Chip} color={GREEN} /></Fade>
@@ -363,13 +392,14 @@ function StepEncoding({ labels: L }: { labels: PyFilesLabels }) {
       <Pop x={352} y={330} delay={2.85}><Cross x={352} y={330} size={17} color={DANGER} /></Pop>
       <Fade delay={2.95}><Lbl x={310} y={364} size={16} fill={DANGER}>{L.brokenText}</Lbl></Fade>
       <Fade delay={3.2}><Lbl x={195} y={416} size={16} fill={INK2}>{L.agreeVsGuess}</Lbl></Fade>
-      <MCard>
-        <Lbl x={36} y={478} size={16} weight={700} anchor="start" fill={GREEN}>{L.utf8Chip}</Lbl>
-        <Check x={350} y={478} size={16} color={GREEN} />
-        <Lbl x={36} y={516} size={16} anchor="start" fill={INK2}>{L.safeArabic}</Lbl>
-        <Lbl x={36} y={554} size={16} weight={700} anchor="start" fill={DANGER}>cp1252</Lbl>
-        <Cross x={350} y={554} size={16} color={DANGER} />
-        <Lbl x={36} y={592} size={16} anchor="start" fill={INK2}>{L.agreeVsGuess}</Lbl>
+      </g>
+      <MCard y={524} h={112}>
+        <Lbl x={36} y={548} size={16} weight={700} anchor="start" fill={GREEN}>{L.utf8Chip}</Lbl>
+        <Check x={350} y={548} size={16} color={GREEN} />
+        <Lbl x={36} y={574} size={16} anchor="start" fill={INK2}>{L.safeArabic}</Lbl>
+        <Lbl x={36} y={600} size={16} weight={700} anchor="start" fill={DANGER}>cp1252</Lbl>
+        <Cross x={350} y={600} size={16} color={DANGER} />
+        <Lbl x={36} y={626} size={16} anchor="start" fill={INK2}>{L.agreeVsGuess}</Lbl>
       </MCard>
     </motion.g>
   );

@@ -1,0 +1,12 @@
+✓ both locales author six ring tags
+✓ tag sizes run 100,100,120,140,158,158 (100,100,120,140,158,158)
+✓ tag headers added: 0,0,20,20,18 (TCP 20, IP 20, Eth 14+4) (0,0,20,20,18,)
+✓ L4/L3/L2 tags name TCP/IP/Eth
+✓ tag sizes run 100,100,120,140,158,158 (100,100,120,140,158,158)
+✓ tag headers added: 0,0,20,20,18 (TCP 20, IP 20, Eth 14+4) (0,0,20,20,18,)
+✓ L4/L3/L2 tags name TCP/IP/Eth
+✓ desktop s4 and s5 draw the ring tags
+✓ phone chips carry the size chains
+✓ narration states the same 158 B frame in the worked example
+✓ narration no longer claims the stage draws no sizes
+✓ narration says the rings are tagged with sizes

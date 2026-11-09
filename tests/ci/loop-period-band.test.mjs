@@ -20,13 +20,6 @@ import { ok, failures } from "./assert.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const base = join(root, "src", "components", "animations", "ambient");
-/* Six robotics loops whose DUR is pinned EXACTLY by another lane's law
-   (tests/ci/rb-d13.test.mjs DUR_PINNED, D13 package). D14 may not edit that
-   law, so these rows are exempt ONLY while the pin exists: the row below
-   asserts the pin still reads the same value, and fails the moment the pin is
-   lifted (the exemption must then be deleted and the loop retimed). */
-const PINNED = { "rb-fsm": 12, "rb-see-think-act": 9, "rb-safety": 12, "rb-ros": 12, "rb-vision": 12, "rb-ai": 12 };
-const d13 = readFileSync(join(root, "tests", "ci", "rb-d13.test.mjs"), "utf8");
 let loops = 0;
 for (const course of ["networking", "robotics"]) {
   const dir = join(base, course);
@@ -45,11 +38,6 @@ for (const course of ["networking", "robotics"]) {
     ok(`${label}: declares a DUR`, durs.length > 0);
     ok(`${label}: one period across the file set (${durs.join(",")})`, new Set(durs).size === 1);
     const n = durs[0];
-    const pinId = name.replace(/-loop$/, "");
-    if (course === "robotics" && pinId in PINNED) {
-      ok(`${label}: exempt only while rb-d13 pins DUR == ${n}`, n === PINNED[pinId] && d13.includes(`"${pinId}": ${n}`));
-      continue;
-    }
     ok(`${label}: period ${n} s in the 20-40 s band`, n >= 20 && n <= 40);
     const head = readFileSync(join(dir, main), "utf8").match(/\/\*[\s\S]*?\*\//)?.[0].split("\n").slice(0, 3).join(" ") ?? "";
     const stated = [...head.matchAll(/(?<![\w.])(\d+(?:\.\d+)?)\s?s\b/g)].map((m) => Number(m[1]));

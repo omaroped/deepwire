@@ -1,14 +1,14 @@
 "use client";
 
 /* ============================================================
-   Rb-vision ambient loop (480×270, pure SMIL, 12s)
-   One frame's journey in five Timed windows on the 12s clock:
+   Rb-vision ambient loop (480×270, pure SMIL, 24 s)
+   One frame's journey in five Timed windows on the 24 s clock:
    the photo slides in (W1 0.02–0.16), the pixel grid fills in
    two waves (W2 0.18–0.34), the mug's edges glow (W3 0.36–0.52),
    feature crosses match against the reference chip (W4 0.54–0.70),
    the detection box snaps on while the decision arrow fires
    (W5 0.72–0.94). The whole board fades 0.94–0.97 (engine rule 3)
-   and the next frame slides in — a seamless reset every 12s.
+   and the next frame slides in — a seamless reset every 24 s.
    ============================================================ */
 
 import React from "react";
@@ -17,7 +17,7 @@ import { Amb, ALbl, Timed, AChip, PhaseDot, Ripple, pulseAnim } from "../shared"
 import type { AmbientSceneProps } from "../../registry";
 import { RB_VISION_LOOP_TEXTS, RB_VISION_LOOP_LABELS } from "./rb-vision-loop-texts";
 
-const DUR = 12;
+const DUR = 24; /* L6 period: 24 s (was 12 s; every beat is a fraction of DUR) */
 
 /* four pulses per period (one per 3 s) — the decision node's exact old
    rhythm (a GlowNode dur={3} would be a second clock), restated as

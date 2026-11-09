@@ -1,20 +1,20 @@
 "use client";
 
 /* ============================================================
-   Rb-fsm ambient loop (480×270, pure SMIL, 12s)
+   Rb-fsm ambient loop (480×270, pure SMIL, 24 s)
    The state map turning: an active glow occupies exactly one
    pill per fifth of the clock — idle → patrol → obstacle →
    avoid → resume — and a named event chip rides each arrow
    just before the glow hops (the event carries the jump). The
    fifth chip, mission done, returns to idle so the cycle
-   closes on the 12s seam: five hops × 2.4s, tiled edge to edge.
+   closes on the 24 s seam: five hops × 4.8 s, tiled edge to edge.
    P1 (16:16Z, ORDERS 15:55 "fixes after the table"): the pills
    and chips rendered 8.5 px at 390 (12 u on the measured 0.708
    shell scale). Pills grow to hold 18 u text (PILL_H 32, widths
    per the widest lang string + 14 u padding), every ALbl and
    AChip is 18 u = 12.7 px rendered, and the arrows re-derive
    from the new pill edges — the ring topology, the one-glow-per-
-   fifth clock and the 12s seam are unchanged.
+   fifth clock and the 24 s seam are unchanged.
    ============================================================ */
 
 import React from "react";
@@ -23,7 +23,7 @@ import { Amb, ALbl, AChip, Timed, windowKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_FSM_LOOP_TEXTS, RB_FSM_LOOP_LABELS } from "./rb-fsm-loop-texts";
 
-const DUR = 12;
+const DUR = 24;
 const ACC = "var(--mod-robotics)";
 const GREEN = "var(--net-green)";
 const CYAN = "var(--net-cyan)";
@@ -79,7 +79,7 @@ function headD(a: Arrow): string {
 
 /* hop k fires at k·0.2 — its chip departs 0.05 earlier and lands as the
    glow arrives (the last hop is compressed to 0.89 so it lands before
-   the seam and the map closes back on idle at exactly 12s) */
+   the seam and the map closes back on idle at exactly 24 s) */
 const HOPS = [0.15, 0.35, 0.55, 0.75, 0.89];
 
 export function RbFsmLoop({ lang }: AmbientSceneProps) {

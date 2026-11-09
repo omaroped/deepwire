@@ -430,7 +430,7 @@ ok(`the tick density rises with the loop rate (${CLOCK_ROWS.map((r) => r.ticks).
     JSON.stringify(loopKeys) === JSON.stringify(["act", "see", "theLoopNever", "think"])
     && JSON.stringify(Object.keys(RB_SEE_THINK_ACT_LOOP_TEXTS.en).sort()) === JSON.stringify(loopKeys));
   const m = loopSrc.match(/const DUR = (\d+(?:\.\d+)?)/);
-  strictEq("the loop keeps its pre-D13 legacy clock: const DUR == 9", m ? Number(m[1]) : null, 9);
+  strictEq("the loop keeps its D14b L6 clock: const DUR == 27", m ? Number(m[1]) : null, 27);
 }
 
 /* ---------- H. HYGIENE: no "drone" anywhere in the sta stack ---------- */

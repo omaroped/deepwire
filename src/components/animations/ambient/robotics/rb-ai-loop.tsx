@@ -1,9 +1,9 @@
 "use client";
 
 /* ============================================================
-   Rb-ai ambient loop (480×270, pure SMIL, 12s)
+   Rb-ai ambient loop (480×270, pure SMIL, 24 s)
    A running timeline in quarters, every beat locked to the
-   12s clock (each quarter = 0.25 of the cycle):
+   24 s clock (each quarter = 0.25 of the cycle):
    1. SCRIPTED (0–0.25) — a 2-link production arm repeats its
       written pick-place: shoulder/elbow rotate on explicit
       values while the payload rides the lift arc.
@@ -25,7 +25,7 @@ import type { AmbientSceneProps } from "../../registry";
 import { RB_AI_LOOP_TEXTS, RB_AI_LOOP_LABELS } from "./rb-ai-loop-texts";
 import { MobileRobotSide, fitView, makeView } from "../../robotics/rb-kit";
 
-const DUR = 12;
+const DUR = 24; /* L6 period: 24 s (was 12 s; every beat is a fraction of DUR) */
 
 /* four pulses per period (one per 3 s) — the two glow nodes' exact old
    rhythm (a GlowNode dur={3} would be a second clock), restated as

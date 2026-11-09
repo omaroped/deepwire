@@ -1,15 +1,15 @@
 "use client";
 
 /* ============================================================
-   Rb-safety ambient loop (480×270, pure SMIL, 12s)
-   Two facing panels + one verdict, all on the 12s clock:
+   Rb-safety ambient loop (480×270, pure SMIL, 24 s)
+   Two facing panels + one verdict, all on the 24 s clock:
    LEFT — the industrial giant: an amber arm swings at full
-   speed forever (6 integer swings tile the 12 s period — the
+   speed forever (12 integer swings tile the 24 s period — the
    same 2 s beat, one clock, seamless at the wrap)
    inside a hatched fence zone (pattern id rb-safety-hatch),
    speed streaks constant.
    RIGHT — the fenceless colleague: the worker dot walks in on
-   its 12s window (nearest ≈ 0.50, then away); the cobot's
+   its 24 s window (nearest ≈ 0.50, then away); the cobot's
    rotate values ride the same window — wide fast swings shrink
    to a full stop while the worker is close, then ramp back up.
    LAST QUARTER — the verdict chip fades in under both panels:
@@ -22,21 +22,21 @@ import { Amb, ALbl, AChip, Timed, PhaseDot, Ripple } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_SAFETY_LOOP_TEXTS, RB_SAFETY_LOOP_LABELS } from "./rb-safety-loop-texts";
 
-const DUR = 12;
+const DUR = 24;
 const ACC = "var(--mod-robotics)";
 const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
 const CYAN = "var(--net-cyan)";
 
-/* LEFT panel — fenced industrial arm: 6 integer swings per the ONE 12 s
-   period (keyTimes = k/12, same 2 s beat; first key = last key closes
+/* LEFT panel — fenced industrial arm: 12 integer swings per the ONE 24 s
+   period (keyTimes = k/24, same 2 s beat; first key = last key closes
    the wrap, so the constant speed is seamless by construction) */
-const IND_T = "0;0.0833;0.1667;0.25;0.3333;0.4167;0.5;0.5833;0.6667;0.75;0.8333;0.9167;1";
-const IND_SH = "-28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198";
-const IND_EL = "22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168";
+const IND_T = "0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;0.5417;0.5833;0.625;0.6667;0.7083;0.75;0.7917;0.8333;0.875;0.9167;0.9583;1";
+const IND_SH = "-28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198";
+const IND_EL = "22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168";
 
-/* RIGHT panel — cobot rotate values keyed to the worker's 12s window:
-   fast (±24, 1.92s period) → shrinking swings → full stop 0.47–0.58 → ramp back */
+/* RIGHT panel — cobot rotate values keyed to the worker's 24 s window:
+   fast (±24, 3.84 s period) → shrinking swings → full stop 0.47–0.58 → ramp back */
 const COBOT_T = "0;0.08;0.16;0.24;0.32;0.4;0.47;0.58;0.66;0.74;0.8;0.88;0.96;1";
 const COBOT_SH =
   "-24 336 198; 24 336 198; -24 336 198; 24 336 198; -18 336 198; 10 336 198; 0 336 198; 0 336 198; 6 336 198; -14 336 198; 20 336 198; -24 336 198; 24 336 198; -24 336 198";
@@ -110,14 +110,14 @@ export function RbSafetyLoop({ lang }: AmbientSceneProps) {
       </g>
       {/* the safety stop moment */}
       <Ripple x={336} y={160} start={0.47} dur={DUR} color={GREEN} maxR={26} />
-      {/* the worker: walks in on the 12s window, nearest ≈ 0.50, then away */}
+      {/* the worker: walks in on the 24 s window, nearest ≈ 0.50, then away */}
       <PhaseDot path={WORKER} start={0.06} travel={0.88} dur={DUR} color={ACC} r={4.5} trail={false} />
 
       {/* ---------- panel captions ---------- */}
-      <ALbl x={135} y={88} size={12} fill="var(--ink-2)">
+      <ALbl x={126} y={88} size={12} fill="var(--ink-2)">
         {L.capCaged}
       </ALbl>
-      <ALbl x={344} y={88} size={12} fill="var(--ink-2)">
+      <ALbl x={354} y={88} size={12} fill="var(--ink-2)">
         {L.capCobot}
       </ALbl>
 

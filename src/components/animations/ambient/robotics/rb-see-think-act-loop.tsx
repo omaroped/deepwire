@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   Rb-see-think-act ambient loop (480×270, pure SMIL, 9s)
+   Rb-see-think-act ambient loop (480×270, pure SMIL, 27 s)
    The perpetual cycle: a signal dot circulates the
    eye → chip → motor triangle forever. Each node glows exactly
    when the dot arrives (pulse phases = the MODULE's ring arrival
@@ -9,9 +9,9 @@
    and the feedback edge returns the dot to the eye.
    D13: the ring nodes, the closed ring path, the arrival
    fractions and the rotor lap come from src/lib/sta/sta.ts —
-   the drawn cycle and the laws cannot disagree. DUR 9 is
-   pre-D13 legacy and stays; the rotor rides the ONE DUR clock
-   at the module's lap speed — DUR/ROTOR_LAP_S = 4 integer laps
+   the drawn cycle and the laws cannot disagree. DUR 27 s (L6
+   band, was 9) and the rotor rides the ONE DUR clock
+   at the module's lap speed — DUR/ROTOR_LAP_S = 12 integer laps
    per period (360°/rev closes at the wrap, same 2.25 s beat).
    P1 (16:16Z, ORDERS 15:55 "fixes after the table"): the loop's
    labels rendered 8.5 px at 390 (12 u on the measured 0.708
@@ -29,7 +29,7 @@ import type { AmbientSceneProps } from "../../registry";
 import { RB_SEE_THINK_ACT_LOOP_TEXTS, RB_SEE_THINK_ACT_LOOP_LABELS } from "./rb-see-think-act-loop-texts";
 import { ARRIVAL, LOOP_NODES, LOOP_RING_D, ROTOR_LAP_S } from "@/lib/sta/sta";
 
-const DUR = 9;
+const DUR = 27;
 const CYAN = "var(--net-cyan)";
 const GREEN = "var(--net-green)";
 const VIOLET = "var(--net-violet)";
@@ -102,7 +102,7 @@ export function RbSeeThinkActLoop({ lang }: AmbientSceneProps) {
             />
           ))}
           {/* the MODULE's rotor lap tiles DUR exactly: the spin rides the ONE
-              DUR clock at ROTOR_LAP_S pace — DUR/ROTOR_LAP_S = 4 integer laps
+              DUR clock at ROTOR_LAP_S pace — DUR/ROTOR_LAP_S = 12 integer laps
               per period (1440° % 360° = 0 closes at the wrap, same speed) */}
           <animateTransform attributeName="transform" type="rotate" from={`0 ${MOTOR.x} ${MOTOR.y}`} to={`${(DUR / ROTOR_LAP_S) * 360} ${MOTOR.x} ${MOTOR.y}`} dur={`${DUR}s`} repeatCount="indefinite" />
         </g>

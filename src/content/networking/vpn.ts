@@ -91,14 +91,14 @@ export const vpn: BilingualConcept = {
         id: "seal",
         title: "الختم والتغليف",
         narration:
-          "الفكرة: الـVPN يضع الحزمة الأصلية داخل حزمة خارجية جديدة وجهتها بوابة الشركة لا الخادم، فلا يرى الطريق إلا الغلاف: على المسرح حزمتان متداخلتان، الخارجية نحو ⁦203.0.113.7⁩ (بوابة VPN) والداخلية نائمة داخلها نحو ⁦10.0.1.20⁩. مثال بالأرقام: حزمة واحدة بعنوانين: وجهة الغلاف ⁦203.0.113.7⁩ وهي التي يقرؤها كل موجِّه في الطريق، ووجهة الداخل ⁦10.0.1.20⁩ وهي مخفية. خطأ شائع: أن الغلاف يغيّر الحزمة الأصلية — لا؛ تبقى كما هي بعنوانها ومحتواها، ويُضاف حولها غلاف فقط. في الواقع: ⁦WireGuard⁩ يغلّف الحزم داخل ⁦UDP⁩ ومنفذه الافتراضي ⁦51820⁩، وتفعل ⁦IPsec⁩ و⁦OpenVPN⁩ الشيء نفسه بأشكال مختلفة.",
+          "الفكرة: الـVPN يضع الحزمة الأصلية داخل حزمة خارجية جديدة وجهتها بوابة الشركة لا الخادم، فلا يرى الطريق إلا الغلاف: على المسرح حزمتان متداخلتان، الخارجية نحو ⁦203.0.113.7⁩ (بوابة VPN) والداخلية نائمة داخلها نحو ⁦10.0.1.20⁩. مثال بالأرقام: حزمة واحدة بعنوانين: وجهة الغلاف ⁦203.0.113.7⁩ وهي التي يقرؤها كل موجِّه في الطريق، ووجهة الداخل ⁦10.0.1.20⁩ وهي مخفية؛ ومصدر الغلاف هو العنوان العام للمقهى ⁦198.51.100.23⁩، وغلاف ⁦WireGuard⁩ حزمة ⁦UDP⁩ إلى المنفذ ⁦51820⁩. خطأ شائع: أن الغلاف يغيّر الحزمة الأصلية — لا؛ تبقى كما هي بعنوانها ومحتواها، ويُضاف حولها غلاف فقط. في الواقع: ⁦WireGuard⁩ يغلّف الحزم داخل ⁦UDP⁩ ومنفذه الافتراضي ⁦51820⁩، وتفعل ⁦IPsec⁩ و⁦OpenVPN⁩ الشيء نفسه بأشكال مختلفة.",
         duration: 12,
       },
       {
         id: "tunnel",
         title: "عبور النفق",
         narration:
-          "الفكرة: النفق ليس كابلًا خاصًا، بل مسار عبر الإنترنت نفسه لكن محتواه مشفَّر من أوله إلى آخره: على المسرح شريط تشفير يمتد على طول الطريق بين المقهى والبوابة دون فجوة، والمتلصص لا يرى إلا بايتات مبهمة. مثال بالأرقام: كان المتلصص يقرأ 3 أشياء في الخطوة الأولى (⁦10.0.5.7⁩ و⁦10.0.1.20⁩ و⁦GET /report⁩)، والآن يقرأ صفرًا منها، ويبقى أمامه وجهة واحدة هي ⁦203.0.113.7⁩. خطأ شائع: أن الـVPN يجعل صاحبه مجهولًا تمامًا — لا؛ الشبكة ما زالت ترى أنكم تتصلون بالبوابة ⁦203.0.113.7⁩ وتعرف حجم الحزم وتوقيتها، والمخفي هو المحتوى والوجهة الحقيقية. في الواقع: ⁦WireGuard⁩ يشفّر بخوارزمية ⁦ChaCha20⁩ بينما يستخدم ⁦IPsec⁩ غالبًا ⁦AES⁩.",
+          "الفكرة: النفق ليس كابلًا خاصًا، بل مسار عبر الإنترنت نفسه لكن محتواه مشفَّر من أوله إلى آخره: على المسرح شريط تشفير يمتد على طول الطريق بين المقهى والبوابة دون فجوة، والمتلصص لا يرى إلا بايتات مبهمة. مثال بالأرقام: كان المتلصص يقرأ 3 أشياء في الخطوة الأولى (⁦10.0.5.7⁩ و⁦10.0.1.20⁩ و⁦GET /report⁩)، والآن يقرأ صفرًا منها، ويبقى أمامه وجهة واحدة هي ⁦203.0.113.7⁩، في الترويسة الخارجية المقروءة ⁦198.51.100.23 ← 203.0.113.7 · UDP 51820⁩. خطأ شائع: أن الـVPN يجعل صاحبه مجهولًا تمامًا — لا؛ الشبكة ما زالت ترى أنكم تتصلون بالبوابة ⁦203.0.113.7⁩ وتعرف حجم الحزم وتوقيتها، والمخفي هو المحتوى والوجهة الحقيقية. في الواقع: ⁦WireGuard⁩ يشفّر بخوارزمية ⁦ChaCha20⁩ بينما يستخدم ⁦IPsec⁩ غالبًا ⁦AES⁩.",
         duration: 11,
       },
       {
@@ -128,14 +128,14 @@ export const vpn: BilingualConcept = {
         id: "seal",
         title: "Sealing and wrapping",
         narration:
-          "The idea: the VPN places the original packet inside a new outer packet addressed to the company gateway, not the server, so the road sees only the wrapper: on stage two nested packets, the outer one toward ⁦203.0.113.7⁩ (the VPN gateway) and the inner one asleep inside it toward ⁦10.0.1.20⁩. Worked example: one packet, two addresses: the wrapper's destination ⁦203.0.113.7⁩ is what every router on the path reads, and the inside destination ⁦10.0.1.20⁩ is hidden. Common mistake: that the wrapper changes the original packet — no; it stays as it was, address and contents, and a wrapper is merely added around it. In real life: ⁦WireGuard⁩ wraps packets inside ⁦UDP⁩ with the default port ⁦51820⁩, and ⁦IPsec⁩ and ⁦OpenVPN⁩ do the same in different forms.",
+          "The idea: the VPN places the original packet inside a new outer packet addressed to the company gateway, not the server, so the road sees only the wrapper: on stage two nested packets, the outer one toward ⁦203.0.113.7⁩ (the VPN gateway) and the inner one asleep inside it toward ⁦10.0.1.20⁩. Worked example: one packet, two addresses: the wrapper's destination ⁦203.0.113.7⁩ is what every router on the path reads, and the inside destination ⁦10.0.1.20⁩ is hidden; the wrapper's source is the café's public address ⁦198.51.100.23⁩, and a WireGuard wrapper is a ⁦UDP⁩ packet to port ⁦51820⁩. Common mistake: that the wrapper changes the original packet — no; it stays as it was, address and contents, and a wrapper is merely added around it. In real life: ⁦WireGuard⁩ wraps packets inside ⁦UDP⁩ with the default port ⁦51820⁩, and ⁦IPsec⁩ and ⁦OpenVPN⁩ do the same in different forms.",
         duration: 12,
       },
       {
         id: "tunnel",
         title: "Crossing the tunnel",
         narration:
-          "The idea: the tunnel is not a private cable but a path across the same internet whose contents are encrypted end to end: on stage an encryption band runs the whole road between café and gateway with no gap, and the snoop sees only scrambled bytes. Worked example: the snoop read 3 things in step one (⁦10.0.5.7⁩, ⁦10.0.1.20⁩ and ⁦GET /report⁩); now he reads zero of them, and one destination remains in front of him: ⁦203.0.113.7⁩. Common mistake: that a VPN makes you fully anonymous — no; the network still sees you talking to the gateway ⁦203.0.113.7⁩ and still knows packet sizes and timing; what is hidden is the content and the real destination. In real life: ⁦WireGuard⁩ encrypts with the ⁦ChaCha20⁩ cipher while ⁦IPsec⁩ most often uses ⁦AES⁩.",
+          "The idea: the tunnel is not a private cable but a path across the same internet whose contents are encrypted end to end: on stage an encryption band runs the whole road between café and gateway with no gap, and the snoop sees only scrambled bytes. Worked example: the snoop read 3 things in step one (⁦10.0.5.7⁩, ⁦10.0.1.20⁩ and ⁦GET /report⁩); now he reads zero of them, and one destination remains in front of him: ⁦203.0.113.7⁩, in the readable outer header ⁦198.51.100.23 → 203.0.113.7 · UDP 51820⁩. Common mistake: that a VPN makes you fully anonymous — no; the network still sees you talking to the gateway ⁦203.0.113.7⁩ and still knows packet sizes and timing; what is hidden is the content and the real destination. In real life: ⁦WireGuard⁩ encrypts with the ⁦ChaCha20⁩ cipher while ⁦IPsec⁩ most often uses ⁦AES⁩.",
         duration: 11,
       },
       {

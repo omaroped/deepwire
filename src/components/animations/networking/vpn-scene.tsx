@@ -159,6 +159,9 @@ function StepSeal({ labels }: { labels: VpnLabels }) {
           {labels.outerDst}
         
             </Lbl>
+        <Lbl x={480} y={270} size={12} weight={700} anchor="middle" fill={VIOLET}>
+          {labels.outerSrc}
+        </Lbl>
       </motion.g>
 
       {/* the inner packet asleep inside */}
@@ -229,6 +232,9 @@ function StepTunnel({ labels }: { labels: VpnLabels }) {
         ))}
         <Lbl x={560} y={410} size={11.5} fill="var(--ink-2)">
           {labels.encryptedBand} · {labels.noGap}
+        </Lbl>
+        <Lbl x={480} y={474} size={12} weight={700} fill="var(--ink-2)">
+          {labels.snoopHdr}
         </Lbl>
       </motion.g>
     </motion.g>

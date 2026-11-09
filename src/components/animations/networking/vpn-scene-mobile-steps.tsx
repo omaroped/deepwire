@@ -153,6 +153,7 @@ export function MStepSeal({ labels: L }: { labels: VpnLabels }) {
         <MHint text={L.sealHint} />
         <MRow label={L.outerPacket} value={L.outerPacketValue} color={VIOLET} />
         <MRow label={L.innerPacket} value={L.innerPacketValue} color={CYAN} />
+        <MHint text={L.outerSrc} />
       </MPanel>
     </motion.div>
   );
@@ -207,6 +208,7 @@ export function MStepTunnel({ labels: L }: { labels: VpnLabels }) {
       <MPanel>
         <MHint text={L.tunnelHint} />
         <MRow label={L.encryptedBand} value={L.noGap} color={VIOLET} />
+        <MHint text={L.snoopHdr} />
       </MPanel>
     </motion.div>
   );

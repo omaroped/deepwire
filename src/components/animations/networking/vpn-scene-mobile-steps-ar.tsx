@@ -160,6 +160,7 @@ export function MStepTunnel({ labels: L }: { labels: VpnLabels }) {
       <MPanel>
         <MHint text={L.tunnelHint} />
         <MRow label={L.encryptedBand} value={L.noGap} color={VIOLET} />
+        <MHint text={L.snoopHdr} />
       </MPanel>
     </motion.div>
   );

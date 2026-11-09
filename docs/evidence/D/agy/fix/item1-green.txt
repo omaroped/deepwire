@@ -1,0 +1,35 @@
+✓ the scene owns the SSR-safe narrow branch (useNarrowViewport 640)
+✓ the mobile composition renders the 390×680 Scene
+✓ the census-red steps ride the compact 390×230 bounded-fit redraw (routed)
+✓ every authored Lbl size ≥ 16 u (min 16)
+✓ every authored chip fontSize ≥ 16 u (min 16)
+✓ all 5 literal x coordinates inside 0..390
+✓ all 11 literal y coordinates inside 0..680
+✓ the mobile file imports the typed labels (no inline catalog)
+✓ py-lists EN label lang carries no Arabic-Indic digits
+✓ py-lists EN label title carries no Arabic-Indic digits
+✓ py-lists EN label s1Hint carries no Arabic-Indic digits
+✓ py-lists EN label s2Hint carries no Arabic-Indic digits
+✓ py-lists EN label s3Hint carries no Arabic-Indic digits
+✓ py-lists EN label s4Hint carries no Arabic-Indic digits
+✓ py-lists EN label s5Hint carries no Arabic-Indic digits
+✓ py-lists EN label indexFromZero carries no Arabic-Indic digits
+✓ py-lists EN label positiveIndex carries no Arabic-Indic digits
+✓ py-lists EN label negativeIndex carries no Arabic-Indic digits
+✓ py-lists EN label directJump carries no Arabic-Indic digits
+✓ py-lists EN label reverseJump carries no Arabic-Indic digits
+✓ py-lists EN label appendChip carries no Arabic-Indic digits
+✓ py-lists EN label popChip carries no Arabic-Indic digits
+✓ py-lists EN label sliceSyntax carries no Arabic-Indic digits
+✓ py-lists EN label excluded carries no Arabic-Indic digits
+✓ py-lists EN label s4CardLine carries no Arabic-Indic digits
+✓ py-lists EN label gateIn carries no Arabic-Indic digits
+✓ py-lists EN label gateOut carries no Arabic-Indic digits
+✓ py-lists EN label inPlace carries no Arabic-Indic digits
+✓ py-lists EN label originalStays carries no Arabic-Indic digits
+✓ py-lists EN label comprehension carries no Arabic-Indic digits
+✓ py-lists EN label bornInOneLine carries no Arabic-Indic digits
+✓ py-lists EN label varsTitle carries no Arabic-Indic digits
+✓ py-lists is NOT phoneHidden in the generated manifest (its P1 row passes AR+EN at 390)
+✓ py-lists file py-lists-scene.tsx ≤ 400 lines (396)
+✓ py-lists file py-lists-scene-mobile.tsx ≤ 400 lines (123)

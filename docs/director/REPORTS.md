@@ -2,6 +2,10 @@
 
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 line
 
+### d14 — D14 loop sweep (networking + robotics) §6: audit + worst-first order
+- Audit of all 15 networking + 20 robotics loops against §6 by static law (tests/ci/loop-period-band.test.mjs): L6 is the failing clause; 9 loops run below the 20-40 s band: rb-see-think-act 9 s, rb-safety/rb-ros/rb-ai/rb-vision/rb-fsm/osi/vpn/router-switch 12 s. The other 26 hold 24-32 s with a header stating it. Python loops are D15's.
+- Worst-first order (fix = retime to one 24 s DUR, one commit + one strip per loop): 1 rb-see-think-act, 2 rb-safety, 3 rb-ros, 4 rb-ai, 5 rb-vision, 6 rb-fsm, 7 osi, 8 vpn, 9 router-switch. Law born RED 9 rows (docs/evidence/D/sub/d14/law-red.txt).
+
 ### 0340Z w1i — D15-line round 10/15: py-dicts census CLOSED (4 extractor false negatives on the accepted s4 wrap) + the rects-390.json merge fix
 - The Director's 00:58+01:18 owed item first (its own commit 4532a82f): rects-390.json restored BY MERGE — the 16 lost keys (s1-s3 + s5, the Director named s1-s3; s5 was lost the same way) from e878f6b9^ verbatim, the 4 re-shot s4 keys kept (values byte-identical to the parent's — the stamp fix moved things INSIDE the same svg bands); the shooter now merge-protects rects-390.json exactly like rects.json, verified live: a s4-slice re-run left the file at 20 keys.
 - Round 10: py-dicts was down to 4 frozen-oracle rows (s4 ar/en @390 × line/vars) — EXTRACTOR false negatives against the ACCEPTED composition (484b497d, your 00:58 "the highlight on row 1 matches the step"): the s4 statement is ONE logical line wrapped across 2 panel rows (bar on row 1) and the value ONE dict across 3 table bands (empty-name continuation rows the extractor skipped). No pixel was wrong; the reading was incomplete.

@@ -1,0 +1,9 @@
+✗ networking/vpn-loop: period 12 s in the 20-40 s band — got false, want true
+✗ networking/router-switch-loop: period 12 s in the 20-40 s band — got false, want true
+✗ networking/osi-loop: period 12 s in the 20-40 s band — got false, want true
+✗ robotics/rb-ai-loop: period 12 s in the 20-40 s band — got false, want true
+✗ robotics/rb-see-think-act-loop: period 9 s in the 20-40 s band — got false, want true
+✗ robotics/rb-safety-loop: period 12 s in the 20-40 s band — got false, want true
+✗ robotics/rb-ros-loop: period 12 s in the 20-40 s band — got false, want true
+✗ robotics/rb-fsm-loop: period 12 s in the 20-40 s band — got false, want true
+✗ robotics/rb-vision-loop: period 12 s in the 20-40 s band — got false, want true

@@ -73,7 +73,7 @@ export function StageBg() {
     exactly as before. *-scene-mobile authors: keep using <MPanel>
     as-is — the docking is automatic. Announced to w5 (this file),
     w2c (networking scene laws), w3b (dns), w7c (r4 reserve). */
-export function MPanel({ children }: { children: ReactNode }) {
+export function MPanel({ children, className }: { children: ReactNode; className?: string }) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const [narr, setNarr] = useState<HTMLElement | null>(null);
   useEffect(() => {
@@ -86,9 +86,9 @@ export function MPanel({ children }: { children: ReactNode }) {
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.35, ...EASE }}
-      className="dw-scene-cap px-3 pb-3"
+      className={`dw-scene-cap ${className ?? "px-3 pb-3"}`}
     >
-      <div className="rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-4">{children}</div>
+      <div className={`rounded-xl border border-[var(--hairline)] bg-[var(--card)] ${className ? "p-2.5" : "p-4"}`}>{children}</div>
     </motion.div>
   );
   return narr ? createPortal(body, narr) : body;

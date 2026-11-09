@@ -1,0 +1,15 @@
+✓ py-functions file py-functions-scene-mobile-parts.tsx ≤ 400 lines (398)
+✓ the scene owns the SSR-safe narrow branch (useNarrowViewport 640)
+✓ the mobile composition renders the 390×680 Scene
+48 | ok("the mobile composition renders the 390×680 Scene",
+49 |   mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
+50 | /* FL65-w8b: the census-red s1+s3 ride the compact 390×230 bounded-fit
+51 |    redraw (the FL27/w7c pattern) — the whole body fits the band frame */
+52 | ok("the census-red steps ride the compact 390×230 bounded-fit redraw (routed)",
+53 |   mobStepsSrc.includes("w={390}") && mobStepsSrc.includes("h={230}")
+       ^
+ReferenceError: mobStepsSrc is not defined
+      at /home/omar/Desktop/Daily activities/deepwire-agy/rb/tests/ci/py-lists-scene-phone.test.mjs:53:3
+
+Bun v1.3.14 (Linux x64)
+error: script "test:ci" exited with code 1

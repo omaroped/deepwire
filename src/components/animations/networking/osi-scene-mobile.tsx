@@ -32,7 +32,7 @@ export {
   MStepTower, MStepUpper, MStepLower, MStepDown, MStepUp,
 } from "./osi-scene-mobile-steps";
 
-/** Phone chrome for the OSI scene: 16 px title header + DWG tag,
+/** Phone chrome for the OSI scene: 16 px title header + DWG tag (DWG NET-08 · OSI),
  * then the active M-step (stage SVG over teaching panel). */
 export function MOsiStage({ labels: L, children }: { labels: OsiLabels; children: ReactNode }) {
   return (

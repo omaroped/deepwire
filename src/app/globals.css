@@ -1423,6 +1423,22 @@ body:has(.dw-land-player) .concept-overlay-dialog .dw-narr-card .dw-scene-cap {
   margin-top: 0.75rem;
 }
 
+body:has(.dw-land-player) .concept-overlay-dialog .dw-narr-card:has(.dw-scene-cap-compact) {
+  display: flex;
+  flex-direction: column;
+}
+body:has(.dw-land-player) .concept-overlay-dialog .dw-narr-card:has(.dw-scene-cap-compact) .dw-narr-flow {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none !important;
+  overflow-y: auto;
+}
+body:has(.dw-land-player) .concept-overlay-dialog .dw-narr-card:has(.dw-scene-cap-compact) .dw-scene-cap-compact {
+  flex: 0 0 auto;
+  margin-top: 0.15rem;
+  padding: 0;
+}
+
 /* ============================================================
    FL65-w3e (w3e) — ORDERS 21:58 class 2: at 360 the notes
    frame's floating tutor/feedback buttons covered note row 3

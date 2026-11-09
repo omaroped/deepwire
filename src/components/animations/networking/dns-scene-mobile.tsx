@@ -35,7 +35,7 @@ export {
   MStepName, MStepChain, MStepRoot, MStepAuth, MStepCache,
 } from "./dns-scene-mobile-steps";
 
-/** Phone chrome for the dns scene: 16 px title header + DWG tag,
+/** Phone chrome for the dns scene: 16 px title header + DWG tag (DWG NET-02 · DNS RESOLUTION),
  * then the active M-step (stage SVG over teaching panel). */
 export function MDnsStage({ labels: L, children }: { labels: DNSLabels; children: ReactNode }) {
   return (

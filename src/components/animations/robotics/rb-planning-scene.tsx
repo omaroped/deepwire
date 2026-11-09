@@ -59,6 +59,7 @@ import { manhattan } from "@/lib/planning/astar";
 import {
   ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, INK3, VIEW,
   clamp01, lerp, smooth, StageGrid, StageBadges, CellRect, WorldPath, fillTpl, fmtCount,
+  WALL_HIT_W, WALL_HIT_SCREEN,
 } from "./rb-planning-scene-parts";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
@@ -210,8 +211,8 @@ function StepMap({ labels: L }: { labels: RbPlanningLabels }) {
 /* ---------- Step 2: A* expands — the frontier floods the walls ---------- */
 
 function StepExpand({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: number }) {
-  /* the replay clock: k closes revealed by the player clock (scenario law) */
-  const k = Math.max(0, Math.min(COST, Math.floor(smooth(stepT) * COST)));
+  /* the replay clock: k closes revealed by the player clock (k >= 1 so closed and open both show at rest) */
+  const k = Math.max(1, Math.min(COST, Math.floor(smooth(stepT) * COST)));
   const st = expansionAt(k);
   const few = labelledCells(k);
   return (
@@ -219,10 +220,10 @@ function StepExpand({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: num
       <StageGrid labels={L} />
       {/* closed green / open amber — plain rects, recomputed per render */}
       {st.closedCells.map((c, i) => (
-        <CellRect key={`cl${i}`} c={c.c} r={c.r} fill={GREEN} opacity={0.18} />
+        <CellRect key={`cl${i}`} c={c.c} r={c.r} fill={GREEN} opacity={0.35} kind="closed-cell" />
       ))}
       {st.openCells.map((o, i) => (
-        <CellRect key={`op${i}`} c={o.cell.c} r={o.cell.r} fill={AMBER} opacity={0.24} />
+        <CellRect key={`op${i}`} c={o.cell.c} r={o.cell.r} fill={AMBER} opacity={0.45} stroke={AMBER} strokeWidth={1.5} kind="open-cell" />
       ))}
       {/* the g/h labels — ≤ 6, each inside its own cell (lane law).
           The A/B badge cells keep their pair too (Director 16:22 — the
@@ -264,9 +265,9 @@ function StepExpand({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: num
         );
       })}
       {/* the legend — the replay's LIVE open/closed counts */}
-      <rect x={930} y={133} width={14} height={14} rx={3} fill={GREEN} opacity={0.35} stroke={GREEN} strokeWidth={1.2} />
+      <rect data-kind="closed-legend" x={930} y={133} width={14} height={14} rx={3} fill={GREEN} opacity={0.8} stroke={GREEN} strokeWidth={1.2} />
       <Lbl x={870} y={141} size={14} weight={700} fill={GREEN}>{fillTpl(L.closedLegend, { n: fmtCount(st.closedCells.length, L.lang) })}</Lbl>
-      <rect x={930} y={163} width={14} height={14} rx={3} fill={AMBER} opacity={0.4} stroke={AMBER} strokeWidth={1.2} />
+      <rect data-kind="open-legend" x={930} y={163} width={14} height={14} rx={3} fill={AMBER} opacity={0.8} stroke={AMBER} strokeWidth={1.2} />
       <Lbl x={870} y={171} size={14} weight={700} fill={AMBER}>{fillTpl(L.openLegend, { n: fmtCount(st.openCells.length, L.lang) })}</Lbl>
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, ...EASE }}>
         <Chip x={870} y={216} label={L.ghLegend} color={AMBER} fontSize={14} h={30} />
@@ -289,9 +290,9 @@ function StepPath({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: numbe
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <StageGrid labels={L} />
       {R.path.slice(0, lit).map((c, i) => (
-        <CellRect key={`p${i}`} c={c.c} r={c.r} fill={VIOLET} opacity={0.4} />
+        <CellRect key={`p${i}`} c={c.c} r={c.r} fill={VIOLET} opacity={0.4} kind="path-cell" />
       ))}
-      <WorldPath pts={drawnPath(upto, frac)} color={VIOLET} width={3} opacity={0.9} />
+      <WorldPath pts={drawnPath(upto, frac)} color={VIOLET} width={3} opacity={0.9} kind="found-path" />
       {/* the honest readout: cost vs manhattan — both computed */}
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, ...EASE }}>
         <Chip x={870} y={140} label={cost} color={VIOLET} fontSize={14} h={30} glow />
@@ -348,14 +349,14 @@ function StepDrive({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: numb
 /* ---------- Step 5: greedy fails, A* went around ---------- */
 
 function StepGreedy({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: number }) {
-  /* the straight line draws, then slams: the X lands on the hit cell */
+  /* the straight line draws, then slams: it stops at the wall surface */
   const drawT = smooth(clamp01(stepT / 0.45));
-  const end = HIT_W
-    ? { x: q2(lerp(START_W.x, HIT_W.x, drawT)), y: q2(lerp(START_W.y, HIT_W.y, drawT)) }
+  const end = WALL_HIT_W
+    ? { x: q2(lerp(START_W.x, WALL_HIT_W.x, drawT)), y: q2(lerp(START_W.y, WALL_HIT_W.y, drawT)) }
     : { x: START_W.x, y: START_W.y };
   const a = VIEW.toScreen(START_W);
   const e = VIEW.toScreen(end);
-  const hs = HIT_W ? VIEW.toScreen(HIT_W) : null;
+  const hs = WALL_HIT_SCREEN;
   const xOp = clamp01((stepT - 0.5) / 0.15);
   const astar = fillTpl(L.astarChip, { n: fmtCount(COST, L.lang) });
   return (
@@ -367,9 +368,10 @@ function StepGreedy({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: num
       ))}
       <WorldPath pts={trimEnds(R.path.map((_, j) => pathCenter(j)))} color={VIOLET} width={2.4} opacity={0.34} />
       {/* the greedy line — it stops at the wall, it never reaches B */}
-      <line x1={a.x} y1={a.y} x2={e.x} y2={e.y} stroke={DANGER} strokeWidth={3} strokeLinecap="round" opacity={0.9} />
+      <line data-kind="greedy-line" data-target-x={WALL_HIT_SCREEN.x} x1={a.x} y1={a.y} x2={e.x} y2={e.y} stroke={DANGER} strokeWidth={3} strokeLinecap="round" opacity={0.9} />
+      <polyline data-kind="greedy-polyline" points={`${a.x},${a.y} ${e.x},${e.y}`} stroke={DANGER} strokeWidth={3} strokeLinecap="round" opacity={0.9} />
       {hs && (
-        <g opacity={xOp}>
+        <g opacity={xOp} data-kind="greedy-hit">
           <circle cx={hs.x} cy={hs.y} r={13} fill="var(--card)" stroke={DANGER} strokeWidth={1.4} />
           <line x1={q2(hs.x - 7)} y1={q2(hs.y - 7)} x2={q2(hs.x + 7)} y2={q2(hs.y + 7)} stroke={DANGER} strokeWidth={3.4} strokeLinecap="round" />
           <line x1={q2(hs.x + 7)} y1={q2(hs.y - 7)} x2={q2(hs.x - 7)} y2={q2(hs.y + 7)} stroke={DANGER} strokeWidth={3.4} strokeLinecap="round" />

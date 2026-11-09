@@ -70,7 +70,7 @@ export const GRID_CELLS: ReadonlyArray<0 | 1 | 2> = (() => {
 
 /* ---------- CellRect — one cell's tint, recomputed per render ---------- */
 
-export function CellRect({ c, r, fill, opacity = 1, inset = 3, stroke, strokeWidth }: {
+export function CellRect({ c, r, fill, opacity = 1, inset = 3, stroke, strokeWidth, kind }: {
   c: number;
   r: number;
   fill: string;
@@ -78,11 +78,15 @@ export function CellRect({ c, r, fill, opacity = 1, inset = 3, stroke, strokeWid
   inset?: number;
   stroke?: string;
   strokeWidth?: number;
+  kind?: string;
 }) {
   /* scenario cell (c, r) spans world x [c·res, (c+1)·res], y [(rows−r−1)·res, (rows−r)·res] */
   const tl = VIEW.toScreen({ x: c * RES, y: (ROWS - r) * RES });
   return (
     <rect
+      data-kind={kind}
+      data-col={c}
+      data-row={r}
       x={q2(tl.x + inset)}
       y={q2(tl.y + inset)}
       width={q2(CELL_PX - 2 * inset)}
@@ -99,12 +103,13 @@ export function CellRect({ c, r, fill, opacity = 1, inset = 3, stroke, strokeWid
 /* ---------- WorldPath — a polyline through world metres (the
    path's own answer, mapped through the one VIEW) ---------- */
 
-export function WorldPath({ pts, color, width, opacity = 1, dash }: {
+export function WorldPath({ pts, color, width, opacity = 1, dash, kind }: {
   pts: ReadonlyArray<WorldPt>;
   color: string;
   width: number;
   opacity?: number;
   dash?: string;
+  kind?: string;
 }) {
   const d = pts
     .map((w) => {
@@ -114,6 +119,7 @@ export function WorldPath({ pts, color, width, opacity = 1, dash }: {
     .join(" ");
   return (
     <polyline
+      data-kind={kind}
       points={d}
       fill="none"
       stroke={color}
@@ -125,6 +131,16 @@ export function WorldPath({ pts, color, width, opacity = 1, dash }: {
     />
   );
 }
+
+/** The point where the greedy straight line from START_W to GOAL_W hits the
+ *  outer boundary of Wall B (col 3 west face at x = 1.50 m, y ≈ 1.05 m).
+ *  The line stops HERE so it touches the wall surface without penetrating
+ *  into the wall rect. */
+export const WALL_HIT_W: WorldPt = {
+  x: 1.50,
+  y: q2(0.25 + ((1.50 - 0.25) / 5.5) * 3.5),
+};
+export const WALL_HIT_SCREEN = VIEW.toScreen(WALL_HIT_W);
 
 /* ---------- StageGrid — the persistent board every step shares:
    the kit occupancy grid (KNOWN map: free white, blocked dark),

@@ -181,18 +181,18 @@ export function MStepGeometry({ labels: L }: { labels: RbIkLabels }) {
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.5 }}>
           <line x1={b.x} y1={b.y} x2={t.x} y2={t.y} stroke={AMBER} strokeWidth={1.8} strokeDasharray="6 6" />
           <DimLine x1={b.x} y1={b.y + 16} x2={t.x} y2={t.y + 16} color={AMBER} />
-          <Lbl x={t.x + 6} y={b.y + 26} size={16} weight={700} anchor="start" fill={AMBER}>{`⁦d = ${fmtM(GEO.d, L.lang, L.unitM)}⁩`}</Lbl>
-          <Lbl x={b.x - 12} y={b.y - 40} size={16} weight={700} anchor="end" fill={CYAN}>{`⁦l1 = ${fmtM(ARM.l1, L.lang, L.unitM)}⁩`}</Lbl>
-          <Lbl x={t.x + 14} y={t.y - 30} size={16} weight={700} anchor="start" fill={GREEN}>{`⁦l2 = ${fmtM(ARM.l2, L.lang, L.unitM)}⁩`}</Lbl>
+          <Lbl x={t.x + 6} y={b.y + 26} size={16} weight={700} anchor="start" fill={AMBER}>{`\u2066d = ${fmtM(GEO.d, L.lang, L.unitM)}\u2069`}</Lbl>
+          <Lbl x={b.x - 12} y={b.y - 40} size={16} weight={700} anchor="end" fill={CYAN}>{`\u2066l1 = ${fmtM(ARM.l1, L.lang, L.unitM)}\u2069`}</Lbl>
+          <Lbl x={t.x + 14} y={t.y - 30} size={16} weight={700} anchor="start" fill={GREEN}>{`\u2066l2 = ${fmtM(ARM.l2, L.lang, L.unitM)}\u2069`}</Lbl>
           <path d={`M ${b.x + rArc} ${b.y} A ${rArc} ${rArc} 0 0 0 ${b.x + rArc * Math.cos(up.a1)} ${b.y - rArc * Math.sin(up.a1)}`} fill="none" stroke={CYAN} strokeWidth={1.8} />
-          <Lbl x={b.x - 6} y={b.y + 26} size={16} anchor="end" fill={CYAN}>{`⁦θ1 = ${num(`${GEO.th1.toFixed(1)}°`, L.lang)}⁩`}</Lbl>
+          <Lbl x={b.x - 6} y={b.y + 26} size={16} anchor="end" fill={CYAN}>{`\u2066θ1 = ${num(`${GEO.th1.toFixed(1)}°`, L.lang)}\u2069`}</Lbl>
           <Arm2 pose={up} color={ACC} oy={v.oy} sc={v.sc} ox={v.ox} />
           <circle cx={t.x} cy={t.y} r={6} fill={AMBER} className="dw-glow-robotics" />
           <Check x={t.x + 30} y={t.y - 8} size={16} color={GREEN} />
         </motion.g>
         {law.map((line, i) => (
           <motion.g key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.55, duration: 0.4 }}>
-            <Lbl x={36} y={174 + i * 22} size={16} anchor="start" fill={i === 2 ? VIOLET : "var(--ink)"}>{`⁦${num(line, L.lang)}⁩`}</Lbl>
+            <Lbl x={36} y={174 + i * 22} size={16} anchor="start" fill={i === 2 ? VIOLET : "var(--ink)"}>{`\u2066${num(line, L.lang)}\u2069`}</Lbl>
           </motion.g>
         ))}
       </IkStage>
@@ -334,7 +334,7 @@ export function MStepMotion({ labels: L, stepT }: { labels: RbIkLabels; stepT: n
             </g>
           );
         })()}
-        <Lbl x={51} y={214} size={16} fill={CYAN}>{L.lang === "en" ? `⁦${L.pathLabel}⁩` : L.pathLabel}</Lbl>
+        <Lbl x={51} y={214} size={16} fill={CYAN}>{L.lang === "en" ? `\u2066${L.pathLabel}\u2069` : L.pathLabel}</Lbl>
         <Arm2 pose={cur.pose} color={ACC} oy={S5M.oy} sc={S5M.sc} ox={S5M.ox} />
         <circle cx={t.x} cy={t.y} r={6} fill={AMBER} className="dw-glow-robotics" />
         {/* chip lifted 36 -> 48: at -36 the text box grazed the path's

@@ -1,4 +1,4 @@
-# rb-vision-phone-fit green — 2026-11-06T10:08:06.341Z
+# rb-vision-phone-fit green — 2026-11-06T18:52:13.075Z
 contract: the rb-vision stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × steps 1..5
 slices: RB_VS_VW=* RB_VS_LOC=* RB_VS_STEPS=*
 ROW COUNT: 20 rows, 0 red

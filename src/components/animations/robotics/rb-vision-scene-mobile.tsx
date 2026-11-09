@@ -97,22 +97,6 @@ export function RbVisionMobileScene({ labels: L, children }: { labels: RbVisionL
   );
 }
 
-/** the teaching panel's head row: title + DWG tag (15/12 px) — the
- *  chrome the short band no longer carries (the ACapHead pattern). */
-function VCapHead({ labels: L }: { labels: RbVisionLabels }) {
-  return (
-    <div className="mb-2 flex items-baseline justify-between gap-3">
-      <h3 dir="auto" className="text-[15px] font-bold leading-snug text-[var(--ink)]">{L.title}</h3>
-      <span className="shrink-0 font-mono text-[12px] text-[var(--ink-3)]">DWG RBT-11 · VISION</span>
-    </div>
-  );
-}
-
-/* a muted footer line in the panel (12.5 px, the accepted MNote shape) */
-function VNote({ children }: { children: React.ReactNode }) {
-  return <p dir="auto" className="mt-1 text-[12.5px] leading-relaxed text-[var(--ink-3)]">{children}</p>;
-}
-
 /* ---------- the phone pixel grid: the kit's values through
    levelFill, centred, one row of digits on the strong cells ---------- */
 function MGrid({ values }: { values: number[] }) {
@@ -143,14 +127,14 @@ export function MVStepPixels({ labels: L }: { labels: RbVisionLabels }) {
       <VisionStage ariaLabel={L.title}>
         <MGrid values={PIX} />
       </VisionStage>
-      <MPanel>
-        <VCapHead labels={L} />
-        <MHint text={L.s1Hint} />
-        <div className="flex flex-wrap gap-2">
-          <MPill label={L.stateObject} color={CYAN} />
-          <MPill label={L.rawNumbers} color={CYAN} />
+      <MPanel className="dw-scene-cap-compact">
+        <div className="flex items-center justify-between gap-1.5">
+          <div className="flex items-center gap-1.5">
+            <MPill label={L.stateObject} color={CYAN} />
+            <MPill label={L.rawNumbers} color={CYAN} />
+          </div>
+          <span dir="auto" className="truncate text-[11.5px] text-[var(--ink-3)]">{L.pixelNote}</span>
         </div>
-        <VNote>{L.pixelNote}</VNote>
       </MPanel>
     </motion.div>
   );
@@ -163,22 +147,22 @@ export function MVStepEdges({ labels: L }: { labels: RbVisionLabels }) {
       <VisionStage ariaLabel={L.title}>
         <MGrid values={sobelEdges()} />
       </VisionStage>
-      <MPanel>
-        <VCapHead labels={L} />
-        <MHint text={L.s2Hint} />
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <MPill label={L.edgeChip} color={VIOLET} />
-          {/* the gradient legend: the kit's own level ramp, dark → light */}
-          <span className="inline-flex items-center gap-1">
-            {[0, 1, 2, 3, 4].map((v) => {
-              const f = levelFill(v);
-              return <span key={v} className="inline-block h-3 w-3 rounded-[3px] border border-[var(--hairline)]" style={{ background: f.fill, opacity: Math.min(1, f.op + 0.25) }} />;
-            })}
-          </span>
-          <MSwatch color="var(--ink-3)" label={L.gradDark} />
-          <MSwatch color={VIOLET} label={L.gradLight} />
+      <MPanel className="dw-scene-cap-compact">
+        <div className="flex items-center justify-between gap-1.5">
+          <div className="flex items-center gap-1.5">
+            <MPill label={L.edgeChip} color={VIOLET} />
+            <span className="inline-flex items-center gap-0.5">
+              {[0, 1, 2, 3, 4].map((v) => {
+                const f = levelFill(v);
+                return <span key={v} className="inline-block h-2 w-2 rounded-[2px] border border-[var(--hairline)]" style={{ background: f.fill, opacity: Math.min(1, f.op + 0.25) }} />;
+              })}
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <MSwatch color="var(--ink-3)" label={L.gradDark} />
+            <MSwatch color={VIOLET} label={L.gradLight} />
+          </div>
         </div>
-        <VNote>{L.edgeNote}</VNote>
       </MPanel>
     </motion.div>
   );
@@ -224,10 +208,14 @@ export function MVStepFeatures({ labels: L }: { labels: RbVisionLabels }) {
           })}
         </motion.g>
       </VisionStage>
-      <MPanel>
-        <VCapHead labels={L} />
-        <MHint text={L.s3Hint} />
-        <p dir="auto" className="text-[13px] font-bold" style={{ color: GREEN }}>{L.matchNote}</p>
+      <MPanel className="dw-scene-cap-compact">
+        <div className="flex items-center justify-between gap-2">
+          <span dir="auto" className="text-[12.5px] font-bold" style={{ color: GREEN }}>{L.matchNote}</span>
+          <div className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full" style={{ background: CYAN }} />
+            <span className="h-2 w-2 rounded-full" style={{ background: VIOLET }} />
+          </div>
+        </div>
       </MPanel>
     </motion.div>
   );
@@ -255,20 +243,17 @@ export function MVStepDetect({ labels: L }: { labels: RbVisionLabels }) {
           initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.8, ...EASE }} style={{ transformOrigin: `${bx + bw / 2}px ${by + bh / 2}px` }} />
       </VisionStage>
-      <MPanel>
-        <VCapHead labels={L} />
-        <MHint text={L.s4Hint} />
-        <div className="flex flex-wrap items-center gap-2">
+      <MPanel className="dw-scene-cap-compact">
+        <div className="flex items-center justify-between gap-2">
           <MPill label={L.detectChip} color={GREEN} />
-        </div>
-        {/* the module's real confidence — a value + a bar, never a "?" */}
-        <div className="mt-1.5">
-          <MRow label={L.confLabel} value={DETECT_CONFIDENCE.toFixed(2)} color={GREEN} />
-          <div className="mt-1 h-2.5 w-full overflow-hidden rounded-full border border-[var(--hairline)] bg-[var(--panel)]">
-            <div className="h-full rounded-full" style={{ width: `${DETECT_CONFIDENCE * 100}%`, background: GREEN }} />
+          <div className="flex items-center gap-2">
+            <span dir="auto" className="text-[12px] text-[var(--ink-3)]">{L.confLabel}</span>
+            <span dir="auto" className="font-mono text-[13px] font-bold text-[var(--net-green)]">{DETECT_CONFIDENCE.toFixed(2)}</span>
+            <div className="h-2 w-14 overflow-hidden rounded-full border border-[var(--hairline)] bg-[var(--panel)]">
+              <div className="h-full rounded-full" style={{ width: `${DETECT_CONFIDENCE * 100}%`, background: GREEN }} />
+            </div>
           </div>
         </div>
-        <VNote>{L.detectNote}</VNote>
       </MPanel>
     </motion.div>
   );
@@ -292,13 +277,11 @@ export function MVStepDecide({ labels: L }: { labels: RbVisionLabels }) {
           </motion.g>
         ))}
       </VisionStage>
-      <MPanel>
-        <VCapHead labels={L} />
-        <MHint text={L.s5Hint} />
-        <div className="flex flex-wrap items-center gap-2">
+      <MPanel className="dw-scene-cap-compact">
+        <div className="flex items-center justify-between gap-2">
           <MPill label={L.grabVerdict} color={GREEN} />
+          <span dir="auto" className="text-[12px] text-[var(--ink-3)]">{L.decideNote}</span>
         </div>
-        <VNote>{L.decideNote}</VNote>
       </MPanel>
     </motion.div>
   );

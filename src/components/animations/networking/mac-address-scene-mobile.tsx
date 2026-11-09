@@ -33,7 +33,7 @@ export {
 } from "./mac-address-scene-mobile-steps";
 
 /** Phone chrome for the mac-address scene: 16 px title header +
- * DWG tag, then the active M-step (stage SVG over teaching panel). */
+ * DWG tag (DWG NET-04 · MAC ADDRESS), then the active M-step (stage SVG over teaching panel). */
 export function MMacStage({ labels: L, children }: { labels: MacLabels; children: ReactNode }) {
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)]">

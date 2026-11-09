@@ -57,6 +57,8 @@ export function MStepProtocols({ labels: L }: { labels: TcpUdpLabels }) {
       <MPanel>
         <MRow label="TCP" value={L.tcpTraits} color={GREEN} />
         <MRow label="UDP" value={L.udpTraits} color={AMBER} />
+        <MRow label="TCP" value={L.tcpHeader} color={GREEN} />
+        <MRow label="UDP" value={L.udpHeader} color={AMBER} />
         <MHint text={L.ordered} />
         <MHint text={L.unordered} />
       </MPanel>
@@ -221,6 +223,7 @@ export function MStepSpeed({ labels: L }: { labels: TcpUdpLabels }) {
         ))}
       </MStage>
       <MPanel>
+        <MRow label="UDP" value={L.udpHeader} color={AMBER} />
         <MHint text={L.udpHint} />
       </MPanel>
     </motion.div>
@@ -256,9 +259,9 @@ export function MStepUseCases({ labels: L }: { labels: TcpUdpLabels }) {
                   edge. The badge is content-sized now: 745..895 × y+2..y+58
                   carries the y+30-centred label (8u side margins, nested in
                   the 60-tall row). */}
-              <rect x={745} y={y + 2} width={150} height={56} rx={20} fill={c.color} opacity={0.18} />
-              <text x={820} y={y + 30} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={c.color}>
-                {c.use}
+              <rect x={640} y={y + 2} width={255} height={56} rx={20} fill={c.color} opacity={0.18} />
+              <text x={768} y={y + 30} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={c.color}>
+                {L.portTags[i]}
               </text>
             </g>
           );

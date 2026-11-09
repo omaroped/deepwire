@@ -16,7 +16,7 @@
 
 import { motion } from "framer-motion";
 import { Device, Lbl, Chip, Check, Cross } from "../shared";
-import { MStage, StageBg, MPanel, MHint } from "../robotics/rb-mobile-stage";
+import { MStage, StageBg, MPanel, MHint, MRow } from "../robotics/rb-mobile-stage";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import type { TcpUdpLabels } from "./tcp-udp-labels";
 
@@ -169,6 +169,7 @@ export function MStepSpeed({ labels: L }: { labels: TcpUdpLabels }) {
         ))}
       </MStage>
       <MPanel>
+        <MRow label="UDP" value={L.udpHeader} color={AMBER} />
         <MHint text={L.udpHint} />
       </MPanel>
     </motion.div>

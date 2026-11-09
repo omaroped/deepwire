@@ -215,7 +215,7 @@ function StepKeys({ labels }: { labels: TlsLabels }) {
           {labels.clientPrivate}
         </Lbl>
         <Lbl x={225} y={222} size={13} fill="var(--ink-2)">
-          {`${labels.sendsLabel}: A = g^a`}
+          {`${labels.sendsLabel}: ${labels.aWire}`}
         </Lbl>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.4 }}>
           <rect x={130} y={244} width={190} height={30} rx={8} fill={`color-mix(in srgb, ${GREEN} 14%, var(--card))`} stroke={GREEN} strokeWidth={1.6} />
@@ -233,7 +233,7 @@ function StepKeys({ labels }: { labels: TlsLabels }) {
           {labels.serverPrivate}
         </Lbl>
         <Lbl x={735} y={222} size={13} fill="var(--ink-2)">
-          {`${labels.sendsLabel}: B = g^b`}
+          {`${labels.sendsLabel}: ${labels.bWire}`}
         </Lbl>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.4 }}>
           <rect x={640} y={244} width={190} height={30} rx={8} fill={`color-mix(in srgb, ${GREEN} 14%, var(--card))`} stroke={GREEN} strokeWidth={1.6} />
@@ -247,9 +247,9 @@ function StepKeys({ labels }: { labels: TlsLabels }) {
       {/* the wire + what crosses it */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.35 }}>
         <path d="M 366 190 C 430 176 530 176 594 190" fill="none" stroke={CYAN} strokeWidth={2} strokeDasharray="6 5" />
-        <Chip x={430} y={158} label="A = g^a" color={CYAN} fontSize={12.5} h={26} />
+        <Chip x={430} y={158} label={labels.aWire} color={CYAN} fontSize={12.5} h={26} />
         <path d="M 594 220 C 530 234 430 234 366 220" fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="6 5" />
-        <Chip x={530} y={240} label="B = g^b" color={GREEN} fontSize={12.5} h={26} />
+        <Chip x={530} y={240} label={labels.bWire} color={GREEN} fontSize={12.5} h={26} />
       </motion.g>
 
       {/* the tap in the middle sees nothing */}
@@ -293,6 +293,9 @@ function StepSession({ labels }: { labels: TlsLabels }) {
           <rect key={i} x={420 + bx} y={272 + by} width={bw} height={8} rx={2} fill={i % 2 ? VIOLET : "var(--ink-3)"} opacity={0.6} />
         ))}
         <Chip x={480} y={372} label={labels.scrambledPacket} color={VIOLET} fontSize={11} h={24} glow />
+        <Lbl x={480} y={404} size={12} weight={700} fill="var(--ink-2)">
+          {labels.recordLine}
+        </Lbl>
       </motion.g>
 
       {/* symmetric encryption chips at both ends */}
@@ -331,14 +334,14 @@ function StepFinished({ labels }: { labels: TlsLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.3 }}>
         <line x1={740} y1={t0} x2={220} y2={t1} stroke={GREEN} strokeWidth={2.6} />
         <path d={`M 232 ${t1 - 7} L 220 ${t1} L 232 ${t1 + 7}`} fill="none" stroke={GREEN} strokeWidth={2.6} strokeLinecap="round" />
-        <Chip x={480} y={t0 - 26} label={labels.finishedMsg} color={GREEN} fontSize={13} h={28} w={150} glow />
+        <Chip x={480} y={t0 - 26} label={labels.finishedMac} color={GREEN} fontSize={13} h={28} w={200} glow />
       </motion.g>
 
       {/* client Finished — departs exactly on arrival */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.3 }}>
         <line x1={220} y1={t1} x2={740} y2={t2} stroke={CYAN} strokeWidth={2.6} />
         <path d={`M 728 ${t2 - 7} L 740 ${t2} L 728 ${t2 + 7}`} fill="none" stroke={CYAN} strokeWidth={2.6} strokeLinecap="round" />
-        <Chip x={480} y={(t1 + t2) / 2 - 26} label={labels.finishedMsg} color={CYAN} fontSize={13} h={28} w={150} />
+        <Chip x={480} y={(t1 + t2) / 2 - 26} label={labels.finishedMac} color={CYAN} fontSize={13} h={28} w={200} />
       </motion.g>
 
       {/* integrity seal */}

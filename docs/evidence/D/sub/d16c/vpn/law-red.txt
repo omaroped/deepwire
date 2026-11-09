@@ -1,0 +1,11 @@
+{"type":"message","message":"Detected an AI agent environment, printing as NDJSON. Trace logs are written to stderr, while user-facing logs are written to stdout."}
+✗ ar: outerSrc names 198.51.100.23
+✗ ar: snoop header = src, gateway dst, UDP 51820
+✓ ar: outerDst is the same gateway 203.0.113.7
+✗ en: outerSrc names 198.51.100.23
+✗ en: snoop header = src, gateway dst, UDP 51820
+✓ en: outerDst is the same gateway 203.0.113.7
+✗ desktop s2 draws outerSrc, s3 draws snoopHdr
+✗ phone s2 shows outerSrc; s3 (EN+AR) shows snoopHdr
+✓ narration EN: source 198.51.100.23 + UDP port 51820 + outer header line
+✓ narration AR: same source and header

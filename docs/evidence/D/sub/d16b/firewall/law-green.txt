@@ -1,0 +1,8 @@
+✓ both locales author the request tuple
+✓ both locales author the reply tuple
+✓ connection row names source ip:port, destination ip:port, protocol (x2)
+✓ desktop s3 draws request and reply fields
+✓ firewall-scene-mobile-steps.tsx: phone tables render
+✓ firewall-scene-mobile-steps-ar.tsx: phone tables render
+✓ narration (EN) states the s3 and s4 tuples
+✓ narration (AR) states the reply tuple

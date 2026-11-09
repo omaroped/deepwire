@@ -154,7 +154,7 @@ function StepDiscover({ labels }: { labels: DhcpLabels }) {
         {[100, 170, 240].map((r, i) => (
           <path
             key={r}
-            d={`M 250 180 L ${760 - r * 0.42} ${180 - r * 0.62} M 250 180 L ${760 - r * 0.42} ${180 + r * 0.62}`}
+            d={`M 250 180 L ${760 - r * 0.42} ${180 - r * 0.26} M 250 180 L ${760 - r * 0.42} ${180 + r * 0.26}`}
             stroke={CYAN}
             strokeWidth={1.6}
             opacity={0.5 - i * 0.13}
@@ -257,7 +257,7 @@ function StepRequest({ labels }: { labels: DhcpLabels }) {
       <Device x={200} y={160} kind="phone" color={ACC} scale={1.3} />
       <Device x={760} y={160} kind="server" label="DHCP" color={GREEN} scale={1.3} />
       <line x1={200} y1={205} x2={200} y2={420} stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 6" />
-      <line x1={760} y1={205} x2={760} y2={420} stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 6" />
+      <line x1={760} y1={236} x2={760} y2={420} stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 6" />
 
       {/* REQUEST — broadcast, client → server */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.35 }}>

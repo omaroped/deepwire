@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   Router vs Switch ambient loop (480×270, pure SMIL, 12s)
+   Router vs Switch ambient loop (480×270, pure SMIL, 24 s)
    Two phases, causally timed:
    Phase A (0–0.5): UNICAST — a frame dot rides device2 →
    switch → device3; only device3's ring pulses at arrival.
@@ -17,7 +17,7 @@ import { Device } from "../../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { ROUTER_SWITCH_LOOP_LABELS, ROUTER_SWITCH_LOOP_T1 } from "./router-switch-loop-texts";
 
-const DUR = 12;
+const DUR = 24;
 
 const SW = { x: 150, y: 140 };
 const DEVS = [

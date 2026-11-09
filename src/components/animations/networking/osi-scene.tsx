@@ -118,7 +118,7 @@ function StepTower({ labels }: { labels: OsiLabels }) {
         {labels.towerHint}
       </Lbl>
       <Tower x={330} w={300} labels={labels} />
-      <Lbl x={480} y={TOWER_TOP + TOWER_H + 30} size={13} fill="var(--ink-2)">
+      <Lbl x={480} y={TOWER_TOP + TOWER_H + 20} size={13} fill="var(--ink-2)">
         {labels.oneFunction}
       </Lbl>
     </motion.g>

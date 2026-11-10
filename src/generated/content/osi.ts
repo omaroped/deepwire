@@ -158,13 +158,13 @@ export const osi: BilingualConcept = {
       },
       {
         "id": "top",
-        "title": "The upper floors: the world of software",
+        "title": "Upper floors: the world of software",
         "narration": "The idea: the top three floors are the world of software: on stage floors 7, 6 and 5 glow, each with a plate naming its job — your browser, then format translation and encryption, then managing the dialogue and closing it. Worked example: 3 floors out of 7 work inside the program itself, and none of them writes a network address; the address is written lower in the tower, at layer 3. Common mistake: that the browser itself is layer 7 — no; the browser is a program, and layer 7 is the protocol it speaks, such as HTTP, while a mail program speaks another protocol on the same layer. In real life: when you open a secure page, HTTP runs at layer 7 on top of TLS encryption, and that encryption is usually assigned to layer 6 of the model.",
         "duration": 11
       },
       {
         "id": "bottom",
-        "title": "The lower floors: the world of wires",
+        "title": "Lower floors: the world of wires",
         "narration": "The idea: the four lower floors are the world of wires: on stage floors 4, 3, 2 and 1 glow, each with its job beside it — ordering segments, then the IP address and the route, then the frame and the MAC around the neighborhood, then bits as pulses on the wire. Worked example: an IPv4 address at layer 3 is 32 bits long, a MAC address at layer 2 is 48 bits, i.e. 6 bytes, and the unit is called a segment at layer 4, a packet at 3, a frame at 2 and bits at 1. Common mistake: that the MAC address travels with the message from sender to final receiver — no; it changes at every hop between two neighbors, while the IP address stays the same. In real life: one Ethernet frame carries up to 1500 bytes of data, which is the usual MTU limit.",
         "duration": 12
       },

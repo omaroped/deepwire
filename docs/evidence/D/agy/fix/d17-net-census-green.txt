@@ -1,0 +1,30 @@
+✓ selftest clean
+✓ selftest AR idea fires
+✓ selftest AR stage fires
+✓ selftest AR ex fires
+✓ selftest AR ex-no-digit fires
+✓ selftest AR real fires
+✓ selftest AR quiz fires
+✓ selftest EN idea fires
+✓ selftest EN stage fires
+✓ selftest EN ex fires
+✓ selftest EN ex-no-digit fires
+✓ selftest EN real fires
+✓ selftest EN quiz fires
+✓ 15 networking concepts (fail-closed floor)
+✓ dhcp: AR and EN step counts match (R7)
+✓ dns: AR and EN step counts match (R7)
+✓ firewall: AR and EN step counts match (R7)
+✓ http-https: AR and EN step counts match (R7)
+✓ ip-address: AR and EN step counts match (R7)
+✓ mac-address: AR and EN step counts match (R7)
+✓ nat: AR and EN step counts match (R7)
+✓ osi: AR and EN step counts match (R7)
+✓ packets: AR and EN step counts match (R7)
+✓ ports: AR and EN step counts match (R7)
+✓ router-switch: AR and EN step counts match (R7)
+✓ subnetting: AR and EN step counts match (R7)
+✓ tcp-udp: AR and EN step counts match (R7)
+✓ tls: AR and EN step counts match (R7)
+✓ vpn: AR and EN step counts match (R7)
+d17-net-census: 15 networking concepts (ALL 15), every step carries full §8 text (why, stage, number, mistake, real-world, quiz) — PASS

@@ -1,0 +1,51 @@
+✓ selftest: a parenthetical English gloss is a violation («المُشفِّر (Encoder)»)
+✓ selftest: an untranslatable acronym passes
+✓ selftest: an isolated code expression is one token and passes
+✓ selftest: a MAC string is one token and passes
+✓ selftest: Arabic prose with no Latin passes clean
+✓ selftest: a parenthetical English gloss in a stage label is a violation («المقبس (Socket)»)
+✓ selftest: the frozen whitelist floor holds (may only grow)
+✓ selftest: the four AR body-gloss pins are mounted (ports/nat/vpn)
+✓ selftest: the networking body corpus is fully mounted (15 concepts)
+✓ selftest: the networking body string corpus is fully mounted (floor 150, may only grow)
+✓ selftest: the on-stage labels corpus is fully mounted (45 trees)
+✓ selftest: the AR title corpus is fully mounted (one title per narration step)
+✓ selftest: the quiz corpus is fully mounted (both corpora, 45 concepts)
+ar-latin-census: 37 Latin word(s) in AR narration/§8/stage-label/title/quiz/networking-body text outside the whitelist — FINISH-LINE line 38 (born RED, Director IM ORDERS 22:30; labels scope ORDERS 23:40; titles+quiz scope ORDERS 00:20):
+  ✗ networking/dns s2 (chain) — «NS»
+  ✗ networking/dns s2 (chain) — «com. NS»
+  ✗ networking/dns s2 (chain) — «example.com. NS»
+  ✗ networking/dns s2 (chain) — «example.com. A»
+  ✗ networking/dns s3 (root) — «NS»
+  ✗ networking/dns s3 (root) — «a.gtld-servers.net»
+  ✗ networking/mac-address s4 (local) — «A4:E9:1C:07:5D:33»
+  ✗ networking/mac-address s4 (local) — «68:11:7B:2A:C4:90»
+  ✗ networking/mac-address s4 (local) — «E2:8F:44:B1:06:7E»
+  ✗ networking/dhcp s4 (request) — «yiaddr»
+  ✗ networking/firewall s4 (stateful) — «conn 1 · 192.168.1.20:52113 → 93.184.216.34:443 · TCP»
+  ✗ networking/vpn s3 (tunnel) — «198.51.100.23 ← 203.0.113.7 · UDP 51820»
+  ✗ networking/dhcp-labels.ts — «⁦REQUEST: requested IP 192.168.1.50 · server ID 192.168.1.1⁩» → «REQUEST: requested IP 192.168.1.50 · server ID 192.168.1.1»
+  ✗ networking/dhcp-labels.ts — «⁦ACK: yiaddr 192.168.1.50 · server ID 192.168.1.1 · lease 86400 s⁩» → «ACK: yiaddr 192.168.1.50 · server ID 192.168.1.1 · lease 86400 s»
+  ✗ networking/dhcp-labels.ts — «⁦ACK⁩ · عنوانك (yiaddr)» → «yiaddr»
+  ✗ networking/dhcp-labels.ts — «⁦86400 s = 24h⁩» → «86400 s = 24h»
+  ✗ networking/dns-labels.ts — «من يعرف نطاق ⁦.com⁩ ؟ (⁦com. NS⁩)» → «com. NS»
+  ✗ networking/dns-labels.ts — «من يعرف example.com ؟ (⁦example.com. NS⁩)» → «example.com. NS»
+  ✗ networking/dns-labels.ts — «ما عنوانه؟ (⁦example.com. A⁩)» → «example.com. A»
+  ✗ networking/dns-labels.ts — «⁦1⁩ · QTYPE ⁦NS⁩» → «NS»
+  ✗ networking/dns-labels.ts — «⁦1⁩ · QTYPE ⁦NS⁩» → «QTYPE»
+  ✗ networking/dns-labels.ts — «⁦com.⁩» → «com.»
+  ✗ networking/dns-labels.ts — «⁦2⁩ · QTYPE ⁦NS⁩» → «NS»
+  ✗ networking/dns-labels.ts — «⁦2⁩ · QTYPE ⁦NS⁩» → «QTYPE»
+  ✗ networking/dns-labels.ts — «⁦example.com.⁩» → «example.com.»
+  ✗ networking/dns-labels.ts — «⁦3⁩ · QTYPE ⁦A⁩» → «QTYPE»
+  ✗ networking/dns-labels.ts — «⁦example.com.⁩» → «example.com.»
+  ✗ networking/dns-labels.ts — «⁦NS a.gtld-servers.net · 192.5.6.30⁩» → «NS a.gtld-servers.net · 192.5.6.30»
+  ✗ networking/dns-labels.ts — «سجل ⁦NS⁩» → «NS»
+  ✗ networking/dns-labels.ts — «⁦a.gtld-servers.net⁩» → «a.gtld-servers.net»
+  ✗ networking/firewall-labels.ts — «⁦conn 1 · 192.168.1.20:52113 → 93.184.216.34:443 · TCP⁩» → «conn 1 · 192.168.1.20:52113 → 93.184.216.34:443 · TCP»
+  ✗ networking/firewall-labels.ts — «⁦conn 1 · :52113 → :443⁩» → «conn 1 · :52113 → :443»
+  ✗ networking/mac-address-labels.ts — «⁦A4:E9:1C:07:5D:33⁩» → «A4:E9:1C:07:5D:33»
+  ✗ networking/mac-address-labels.ts — «⁦68:11:7B:2A:C4:90⁩» → «68:11:7B:2A:C4:90»
+  ✗ networking/mac-address-labels.ts — «⁦E2:8F:44:B1:06:7E⁩» → «E2:8F:44:B1:06:7E»
+  ✗ networking/tls-labels.ts — «TLS_AES_128_GCM_SHA256 (0x1301)» → «x1301»
+  ✗ networking/vpn-labels.ts — «الترويسة الخارجية المقروءة: ⁦198.51.100.23 ← 203.0.113.7 · UDP 51820⁩» → «198.51.100.23 ← 203.0.113.7 · UDP 51820»

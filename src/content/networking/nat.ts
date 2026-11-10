@@ -174,7 +174,7 @@ export const nat: BilingualConcept = {
       },
       {
         "id": "walls",
-        "title": "A gate that won't open from outside",
+        "title": "Gate that won't open from outside",
         "narration": "The idea: a packet whose conversation did not begin inside has no row in the table, so the router does not know who to hand it to and it bounces off the gateway: on stage an unsolicited stranger packet knocks on port ⁦51400⁩, which has no counterpart in the table, so it bounces. Worked example: the table holds only 3 rows, ⁦40001⁩, ⁦40002⁩ and ⁦40003⁩, and port ⁦51400⁩ matches none of them. Common mistake: that NAT is a full firewall — no; blocking the unrequested is a side effect of how it works, not a security guarantee. In real life: anyone hosting a service at home adds a ⁦Port Forwarding⁩ rule by hand, or has their device request one automatically through ⁦UPnP⁩. Quick check: a reply addressed to ⁦203.0.113.7:40003⁩ — how does the router know its owner? a) from the public address alone b) from port ⁦40003⁩ through the table row c) from the server's address. Answer: b — row three reads ⁦40003 → 192.168.1.30:49152⁩, so it enters to the console.",
         "duration": 12
       }

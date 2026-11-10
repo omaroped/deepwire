@@ -11,6 +11,7 @@
    ============================================================ */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, Clock, BarChart3, Sparkles } from "lucide-react";
 import { PauseButton } from "@/components/platform/pause-control";
@@ -29,8 +30,8 @@ import { useBelowFoldReady } from "@/hooks/useBelowFoldReady";
 import { CameraStage } from "./camera-stage";
 import { focusRectFor } from "@/content/focus-rects";
 import { TerminalFrame, PlayerBar, NarrationPanel, LoopPanel } from "./terminal-frame";
-import { DeepDive } from "./deep-dive";
-import { QuizPanel } from "./quiz/quiz-panel";
+const DeepDive = dynamic(() => import("./deep-dive").then((m) => m.DeepDive), { ssr: false });
+const QuizPanel = dynamic(() => import("./quiz/quiz-panel").then((m) => m.QuizPanel), { ssr: false });
 import { track } from "@vercel/analytics/react"; /* P2 (PRODUCT.md §3): N1/N2 events, no personal data */
 import { TutorPanel } from "./tutor-panel";
 

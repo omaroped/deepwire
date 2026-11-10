@@ -10,7 +10,9 @@ import { useEffect, useState } from "react";
  * usePrefersReducedMotion already makes.
  */
 export function useNarrowViewport(maxWidth: number): boolean {
-  const [narrow, setNarrow] = useState(false);
+  const [narrow, setNarrow] = useState<boolean>(
+    () => typeof window !== "undefined" && window.matchMedia(`(max-width: ${maxWidth}px)`).matches
+  );
   useEffect(() => {
     const mq = window.matchMedia(`(max-width: ${maxWidth}px)`);
     const on = () => setNarrow(mq.matches);

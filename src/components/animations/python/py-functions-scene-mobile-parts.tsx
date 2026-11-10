@@ -61,8 +61,8 @@ const wrapLines = (s: string): string[] => {
 const noteFootY = (text: string): number => 508 + wrapLines(text).slice(0, 3).length * 24;
 
 function Hint({ text }: { text: string }) {
-  const lines = wrapLines(text).slice(0, 3);
-  const ys = lines.length >= 3 ? [54, 76, 98] : lines.length === 2 ? [58, 80] : [62];
+  const lines = wrapLines(text, 36).slice(0, 2);
+  const ys = lines.length >= 2 ? [18, 36] : [27];
   return (
     <>
       {lines.map((ln, i) => (
@@ -123,7 +123,7 @@ export function StepDef({ labels: L }: { labels: PyFunctionsLabels }) {
       <Hint text={L.s1Hint} />
       {/* D15-line: the def line RUNS (bar on it); s1 has no variable
           state — no table renders (the census n/a rule) */}
-      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0}
+      <PyCodePanel x={16} y={48} w={358} lineNumbers={false} size={16} active={0}
         lines={[[["def ", AMBER], ["greet", CYAN], ["(", INK2], ["name", VIOLET], ["):", INK2]]]} />
       {/* the chassis draws itself, piece by piece (pathLength) */}
       <motion.rect x={70} y={240} width={250} height={140} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2.4}
@@ -164,25 +164,25 @@ export function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
       {/* D15-line: the call row RUNS (its Q3.5 CodeTspan island rides a
           ReactNode row, the desktop idiom) + the §8 table carries the
           binding the call just made */}
-      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0}
+      <PyCodePanel x={16} y={48} w={358} lineNumbers={false} size={16} active={0}
         lines={[
           <text key="call-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
             <tspan fill={CYAN}>greet</tspan><tspan fill={INK2}>(</tspan><tspan fill={GREEN}><CodeTspan text={PY_FUNCTIONS_SCENE_X1} /></tspan><tspan fill={INK2}>)</tspan>
           </text>,
         ]} />
-      <PyVarsTable x={16} y={150} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={16} y={98} w={358} rowH={20} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "name", value: PY_FUNCTIONS_SCENE_X1, fresh: true }]} />
       <Fade delay={0.4} y={14}>
         <MMachine x={195} y={305} w={250} h={130} label={L.machineName} />
       </Fade>
       {/* the argument chip rides into the funnel (linear + times) */}
-      <motion.g initial={{ opacity: 0, x: 219, y: 146 }}
-        animate={{ opacity: [0, 1, 1, 0], x: [219, 160, 105, 70], y: [146, 225, 275, 305] }}
+      <motion.g initial={{ opacity: 0, x: 219, y: 164 }}
+        animate={{ opacity: [0, 1, 1, 0], x: [219, 160, 105, 70], y: [164, 225, 275, 305] }}
         transition={{ delay: 0.75, duration: 1.15, times: [0, 0.4, 0.75, 1], ease: "linear", opacity: { delay: 0.75, duration: 1.15, times: [0, 0.06, 0.9, 1] } }}>
         <Chip x={0} y={0} label={PY_FUNCTIONS_SCENE_T2} color={GREEN} fontSize={16} h={28} lift />
       </motion.g>
       {/* the call arrow draws itself into the funnel */}
-      <motion.path d="M 219 154 C 185 205 130 260 78 295" fill="none" stroke={GREEN} strokeWidth={2} strokeLinecap="round"
+      <motion.path d="M 219 170 C 185 208 130 260 78 295" fill="none" stroke={GREEN} strokeWidth={2} strokeLinecap="round"
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.2, duration: 0.55, ease: "linear" }} />
       <Pop x={78} y={295} delay={1.72}>{arrowHead(78, 295, 135, GREEN)}</Pop>
       {/* the machine flashes as the call lands */}
@@ -233,7 +233,7 @@ export function StepReturn({ labels: L, stepT }: { labels: PyFunctionsLabels; st
       {/* D15-line: the body RUNS — the bar marks the return line, the
           line after it dims to 0.35 as return stops execution (the
           desktop panel's own choreography) */}
-      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0}
+      <PyCodePanel x={16} y={48} w={358} lineNumbers={false} size={16} active={0} rowH={22}
         lines={[
           [["return ", AMBER], ["greeting", CYAN]],
           <g key="dead" opacity={1 - 0.65 * clamp01((s - 0.32) / 0.04)}>
@@ -242,7 +242,7 @@ export function StepReturn({ labels: L, stepT }: { labels: PyFunctionsLabels; st
         ]} />
       {/* D15 §8: result binds the moment the ribbon docks (the desktop
           ReturnVars growth, mirrored) */}
-      <PyVarsTable x={16} y={176} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[{
+      <PyVarsTable x={16} y={114} w={358} rowH={20} size={16} titleSize={16} title={L.varsTitle} rows={[{
         name: "result", value: RESULT_REPR, fresh: s >= 0.36,
         valueNode: <CodeTspan text={RESULT_REPR} />,
       }]} />
@@ -297,11 +297,11 @@ export function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
       {/* D15-line: TWO panels (the desktop idiom) — the def line sits
           IDLE (the default lives there, active={-1} explicit), the call
           line RUNS; the §8 table grows count → cups → total */}
-      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={-1}
+      <PyCodePanel x={16} y={48} w={358} lineNumbers={false} size={16} active={-1} rowH={20}
         lines={[[["def ", AMBER], ["tea", CYAN], ["(", INK2], ["count", VIOLET], [", ", INK2], ["cups", VIOLET], [" = ", INK2], ["3", CYAN], ["):", INK2]]]} />
-      <PyCodePanel x={16} y={150} w={358} lineNumbers={false} size={16} active={0}
+      <PyCodePanel x={16} y={86} w={358} lineNumbers={false} size={16} active={0} rowH={20}
         lines={[[["tea", CYAN], ["(", INK2], ["2", CYAN], [")", INK2], ["   # cups = 3", GREEN]]]} />
-      <PyVarsTable x={16} y={184} w={358} rowH={20} size={16} titleSize={16} title={L.varsTitle} rows={[
+      <PyVarsTable x={16} y={124} w={358} rowH={18} size={16} titleSize={16} title={L.varsTitle} rows={[
         { name: "count", value: "2", fresh: phase === 0 },
         ...(phase >= 1 ? [{ name: "cups", value: "3", fresh: phase === 1 }] : []),
         ...(phase >= 2 ? [{ name: "total", value: "5", fresh: true }] : []),
@@ -364,7 +364,7 @@ export function StepDoc({ labels: L }: { labels: PyFunctionsLabels }) {
       {/* D15-line: 4 rows, the docstring line is the running line (the
           bar on row 1 — the desktop panel's own state); s5 has no
           variable state — no table renders */}
-      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={1}
+      <PyCodePanel x={16} y={48} w={358} lineNumbers={false} size={16} active={1} rowH={22}
         lines={[
           [["def ", AMBER], ["greet", CYAN], ["(", INK2], ["name", VIOLET], ["):", INK2]],
           <text key="doc-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={GREEN}><CodeTspan text={DOC} /></text>,

@@ -41,7 +41,6 @@ export function PyFunctionsMobileScene({ step, stepT = 0, labels: L }: {
 }) {
   return (
     <Scene title={L.title} dwg="DWG PY-06 · FUNCTIONS" accentVar={ACC} w={390} h={680}>
-      <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
       {step === 0 ? <StepDef labels={L} /> : null}
       {step === 1 ? <StepCall labels={L} /> : null}
       {step === 2 ? <StepReturn labels={L} stepT={stepT} /> : null}

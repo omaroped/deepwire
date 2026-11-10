@@ -57,7 +57,6 @@ export function PySetsMobileScene({ step, stepT = 0, labels: L }: {
 }) {
   return (
     <Scene title={L.title} dwg="DWG PY-09 · SETS" accentVar={ACC} w={390} h={680}>
-      <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
       {step === 0 ? <StepDissolve labels={L} /> : null}
       {step === 1 ? <StepAddDiscard labels={L} /> : null}
       {step === 2 ? <StepUnion labels={L} /> : null}
@@ -84,9 +83,9 @@ function StepDissolve({ labels: L }: { labels: PySetsLabels }) {
       <Hint text={L.s1Hint} />
       {/* D15-line: the settled binding line RUNS (bar on it) + the §8 table —
           the fake MCode band retires (the py-dicts phone idiom) */}
-      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0}
+      <PyCodePanel x={16} y={48} w={358} lineNumbers={false} size={16} active={0}
         lines={[[["my_set = {3, 7, 9}", "var(--stage-ink)"]]]} />
-      <PyVarsTable x={16} y={150} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={16} y={98} w={358} rowH={20} size={16} titleSize={16} title={L.varsTitle}
         rows={[{ name: "my_set", value: "{3, 7, 9}" }]} />
       {/* the set body draws itself; the my_set tag drops onto it */}
       <motion.ellipse cx={252} cy={350} rx={105} ry={62} fill="var(--card)" stroke={ACC} strokeWidth={2.4}
@@ -142,11 +141,11 @@ function StepAddDiscard({ labels: L }: { labels: PySetsLabels }) {
       {/* D15-line: the add/discard pair RUNS (the bar follows the flights)
           + the §8 table rides the dis swap — the MCard len rows retire,
           the table owns len now (python3 CPython repr order) */}
-      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={dis ? 1 : 0} lines={[
+      <PyCodePanel x={16} y={48} w={358} lineNumbers={false} size={16} active={dis ? 1 : 0} rowH={22} lines={[
         [["my_set", VIOLET], [".add(5)", GREEN]],
         [["my_set", VIOLET], [".discard(7)", DANGER]],
       ]} />
-      <PyVarsTable x={16} y={176} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
+      <PyVarsTable x={16} y={114} w={358} rowH={18} size={16} titleSize={16} title={L.varsTitle} rows={[
         { name: "my_set", value: dis ? "{9, 3, 5}" : "{9, 3, 5, 7}", fresh: true },
         { name: "len(my_set)", value: dis ? "3" : "4" },
       ]} />

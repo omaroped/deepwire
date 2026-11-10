@@ -42,6 +42,8 @@ export interface MacLabels {
   originalMac: string;
   randomTag: string;
   noTracking: string;
+  /* D16 (d16a): the full 6-byte MACs behind the OUI shorthand on the s4 chips (phone field table) */
+  rowsMacs: [string, string][];
 }
 
 export const MAC_ADDRESS_SCENE_LABELS: Record<"ar" | "en", MacLabels> = {
@@ -74,11 +76,11 @@ export const MAC_ADDRESS_SCENE_LABELS: Record<"ar" | "en", MacLabels> = {
     laptop: "الحاسوب",
     router: "الموجِّه",
     internet: "الإنترنت",
-    tableRowPhone: "MAC الهاتف ← منفذ 2",
-    tableRowLaptop: "MAC الحاسوب ← منفذ 5",
-    frameLan: "الإطار: MAC الهاتف ← MAC الحاسوب",
-    frameHop1: "MAC الهاتف ← MAC الموجِّه",
-    frameHop2: "MAC الموجِّه ← MAC البوابة",
+    tableRowPhone: "⁦3C:5A:B4⁩ ← منفذ 2",
+    tableRowLaptop: "⁦A4:E9:1C⁩ ← منفذ 5",
+    frameLan: "الإطار: ⁦3C:5A:B4⁩ ← ⁦A4:E9:1C⁩",
+    frameHop1: "⁦3C:5A:B4⁩ ← ⁦68:11:7B⁩",
+    frameHop2: "⁦68:11:7B⁩ ← ⁦E2:8F:44⁩",
     macReplaced: "استُبدل العنوان",
     ipConstant: "عنوان IP: ثابت عبر كل القفزات",
     localHint: "داخل الحي يقرأ المبدِّل عنوان MAC — وعند كل قفزة نحو الخارج يُستبدل",
@@ -87,6 +89,7 @@ export const MAC_ADDRESS_SCENE_LABELS: Record<"ar" | "en", MacLabels> = {
     randomTag: "عشوائي مؤقت",
     noTracking: "لا أحد يتتبع خطواتكم بين الأحياء بعد الآن",
     ipPath: "203.0.113.7 ← 10.0.0.5 ← 192.168.1.20",
+    rowsMacs: [["MAC الهاتف", "⁦3C:5A:B4:9F:1E:02⁩"], ["MAC الحاسوب", "⁦A4:E9:1C:07:5D:33⁩"], ["MAC الموجِّه", "⁦68:11:7B:2A:C4:90⁩"], ["MAC البوابة", "⁦E2:8F:44:B1:06:7E⁩"]],
   },
   en: {
     lang: "en",
@@ -117,11 +120,11 @@ export const MAC_ADDRESS_SCENE_LABELS: Record<"ar" | "en", MacLabels> = {
     laptop: "laptop",
     router: "router",
     internet: "internet",
-    tableRowPhone: "phone MAC → port 2",
-    tableRowLaptop: "laptop MAC → port 5",
-    frameLan: "frame: phone MAC → laptop MAC",
-    frameHop1: "phone MAC → router MAC",
-    frameHop2: "router MAC → gateway MAC",
+    tableRowPhone: "3C:5A:B4 → port 2",
+    tableRowLaptop: "A4:E9:1C → port 5",
+    frameLan: "frame: 3C:5A:B4 → A4:E9:1C",
+    frameHop1: "3C:5A:B4 → 68:11:7B",
+    frameHop2: "68:11:7B → E2:8F:44",
     macReplaced: "address replaced",
     ipConstant: "IP address: fixed across every hop",
     localHint: "inside the neighborhood the switch reads the MAC — toward the outside it is replaced each hop",
@@ -130,5 +133,6 @@ export const MAC_ADDRESS_SCENE_LABELS: Record<"ar" | "en", MacLabels> = {
     randomTag: "random temporary",
     noTracking: "no one can follow your footsteps between neighborhoods anymore",
     ipPath: "192.168.1.20 → 10.0.0.5 → 203.0.113.7",
+    rowsMacs: [["phone MAC", "3C:5A:B4:9F:1E:02"], ["laptop MAC", "A4:E9:1C:07:5D:33"], ["router MAC", "68:11:7B:2A:C4:90"], ["gateway MAC", "E2:8F:44:B1:06:7E"]],
   },
 };

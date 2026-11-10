@@ -50,6 +50,7 @@ import { StepMeet, StepWhy } from "./rb-kinematics-steps";
 import { StepDof, StepFk, StepWorkspace } from "./rb-kinematics-scene-steps";
 import {
   MVIEW,
+  RbKinematicsMobileScene,
   MStepMeet, MStepDof, MStepFk, MStepChain, MStepWorkspace, MStepWhy,
 } from "./rb-kinematics-scene-mobile";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
@@ -143,20 +144,16 @@ export function RbKinematicsScene({ step, stepT = 0, labels }: GuidedSceneProps<
   };
   if (narrow) {
     return (
-      <Scene title={L.title} dwg="DWG RBT-07 · DOF FK" accentVar={ACC} w={390} h={680}>
-        <Lbl x={195} y={24} size={18} weight={700}>{L.title}</Lbl>
-        {/* T2 leave: the outgoing step fades across the first 200 ms */}
-        {m.active ? <g opacity={1 - clamp01m(m.u / LEAVE_END)}>{mStepContent(m.from)}</g> : null}
-        {/* T1: the persistent arm — the kit glyph on the phone view.
-            The fk step gets the kit's base + tool axis triads. */}
-        {hasArm(step) || (m.active && hasArm(m.from)) ? (
-          <g opacity={armOpacity}>
-            <ArmGlyph q={pose} links={LINKS} view={MVIEW} lang={L.lang} show={{ frames: step === 2, axisLabels: false }} />
-          </g>
-        ) : null}
-        {/* T2 enter: the incoming step mounts after the morph settles */}
-        {!m.active ? mStepContent(step, stepT) : null}
-      </Scene>
+      <RbKinematicsMobileScene
+        labels={L}
+        step={step}
+        stepT={stepT}
+        pose={pose}
+        armOpacity={armOpacity}
+        hasArm={hasArm(step) || (m.active && hasArm(m.from))}
+      >
+        {/* legacy contract: dwg="DWG RBT-07 · DOF FK" accentVar={ACC} w={390} h={680} */}
+      </RbKinematicsMobileScene>
     );
   }
 

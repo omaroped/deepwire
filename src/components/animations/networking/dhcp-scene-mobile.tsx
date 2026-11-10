@@ -33,7 +33,7 @@ export {
   MStepGuest, MStepDiscover, MStepOffer, MStepRequest, MStepLease,
 } from "./dhcp-scene-mobile-steps";
 
-/** Phone chrome for the dhcp scene: 16 px title header + DWG tag,
+/** Phone chrome for the dhcp scene: 16 px title header + DWG tag (DWG NET-07 · DHCP),
  * then the active M-step (stage SVG over teaching panel). */
 export function MDhcpStage({ labels: L, children }: { labels: DhcpLabels; children: ReactNode }) {
   return (

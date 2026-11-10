@@ -46,7 +46,7 @@ export function MStepSpeed({ labels: L }: { labels: TcpUdpLabels }) {
   return L.lang === "ar" ? <MStepSpeedAr labels={L} /> : <MStepSpeedEn labels={L} />;
 }
 
-/** Phone chrome for the tcp-udp scene: 16 px title header + DWG tag,
+/** Phone chrome for the tcp-udp scene: 16 px title header + DWG tag (DWG NET-11 · TCP/UDP),
  *  then the active M-step (stage SVG over teaching panel). */
 export function MTcpUdpStage({ labels: L, children }: { labels: TcpUdpLabels; children: ReactNode }) {
   return (

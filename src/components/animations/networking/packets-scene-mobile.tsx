@@ -38,7 +38,7 @@ export function MPacketsStage({ labels: L, children }: { labels: PacketsLabels; 
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)]">
       {/* one-line header (fl65-langshift-390, the 19:20 fleet-wide
-          assignment on w0b's 97e3b1f7 pattern): the DWG tag leaves the
+          assignment on w0b's 97e3b1f7 pattern): the DWG tag (DWG NET-05 · PACKETS) leaves the
           header row (a drawing number, not teaching content — it stays
           on the desktop composition and in the svg's aria-label; the
           flex-row tag ~130 px forced the long EN title onto a 2nd line,

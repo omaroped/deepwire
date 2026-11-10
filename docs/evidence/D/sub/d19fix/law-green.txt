@@ -1,0 +1,11 @@
+ok judge control flags the pre-fix shapes (7/8)
+ok StepCrossfade: no layout effect clones the stage synchronously
+ok StepCrossfade: cloneNode lives in ONE function
+ok StepCrossfade: refresh throttle >= 400 ms (is 500)
+ok overlay: DeepDive gated by useBelowFoldReady
+ok overlay: QuizPanel gated by useBelowFoldReady
+ok hook: open at first render on wide viewports (desktop unchanged)
+ok hook: phones open in a later task (idle callback / timer)
+ok NoteCard: fitting lines are measured in place (no per-line textContent write)
+
+ok d19-main-thread-boot: all rows hold

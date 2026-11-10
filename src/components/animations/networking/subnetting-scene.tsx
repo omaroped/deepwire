@@ -133,12 +133,15 @@ function StepBorrow({ labels }: { labels: SubnettingLabels }) {
       {/* mask chips appearing per state */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1] }} transition={{ duration: 1.7, times: [0, 0.08, 1] }}>
         <Chip x={200} y={330} label="/24" color="var(--ink-3)" fontSize={13} h={28} />
+        <Lbl x={200} y={358} size={12} fill="var(--ink-3)">{labels.maskOf(0)}</Lbl>
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }} transition={{ duration: 1.7, times: [0, 0.45, 0.55, 1] }}>
         <Chip x={360} y={330} label="/25" color={AMBER} fontSize={13} h={28} />
+        <Lbl x={360} y={358} size={12} fill={AMBER}>{labels.maskOf(1)}</Lbl>
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }} transition={{ duration: 1.7, times: [0, 0.68, 0.78, 1] }}>
         <Chip x={520} y={330} label="/26" color={GREEN} fontSize={13} h={28} />
+        <Lbl x={520} y={358} size={12} fill={GREEN}>{labels.maskOf(2)}</Lbl>
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }} transition={{ duration: 1.7, times: [0, 0.78, 0.9, 1] }}>
         <Chip x={720} y={330} label={labels.subnetsCount} color={GREEN} fontSize={13} h={28} />
@@ -304,9 +307,10 @@ function StepMap({ labels }: { labels: SubnettingLabels }) {
               {q.name}
             </Lbl>
             <Chip x={cx} y={q.y + 58} label={labels.rangeOf(q.i)} color="var(--ink-2)" fontSize={12} h={25} />
+            <Lbl x={cx} y={q.y + 84} size={12} fill="var(--ink-2)">{labels.cidrOf(q.i)}</Lbl>
             {/* two resident devices */}
-            <Device x={cx - 70} y={q.y + 98} kind="pc" color={q.color} scale={0.8} />
-            <Device x={cx + 70} y={q.y + 98} kind="laptop" color={q.color} scale={0.8} />
+            <Device x={cx - 92} y={q.y + 98} kind="pc" color={q.color} scale={0.8} />
+            <Device x={cx + 92} y={q.y + 98} kind="laptop" color={q.color} scale={0.8} />
             {/* router wire */}
             <Wire
               d={`M ${cx + (k % 2 ? -150 : 150)} ${cy} C ${cx + (k % 2 ? -80 : 80)} ${cy} ${480 + (k % 2 ? 60 : -60)} ${310 + (k < 2 ? -30 : 30)} ${k < 2 ? 480 : 480} ${k < 2 ? 280 : 340}`}

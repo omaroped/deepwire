@@ -24,7 +24,7 @@
 
 import { motion } from "framer-motion";
 import { Device, Wire, Lbl, Chip, Check, Cross } from "../shared";
-import { MStage, StageBg, MPanel, MHint } from "../robotics/rb-mobile-stage";
+import { MStage, StageBg, MPanel, MHint, MRow } from "../robotics/rb-mobile-stage";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import type { RouterSwitchLabels } from "./router-switch-labels";
 
@@ -84,6 +84,7 @@ export function MStepLan({ labels: L }: { labels: RouterSwitchLabels }) {
       </MStage>
       <MPanel>
         <MHint text={L.lanHint} />
+        {L.rowsLan.map(([k, v]) => <MRow key={k} label={k} value={v} />)}
       </MPanel>
     </motion.div>
   );
@@ -235,6 +236,7 @@ export function MStepFlood({ labels: L }: { labels: RouterSwitchLabels }) {
       </MStage>
       <MPanel>
         <MHint text={L.floodHint} />
+        {L.rowsFlood.map(([k, v]) => <MRow key={k} label={k} value={v} />)}
       </MPanel>
     </motion.div>
   );
@@ -295,6 +297,7 @@ export function MStepGateway({ labels: L }: { labels: RouterSwitchLabels }) {
       </MStage>
       <MPanel>
         <MHint text={L.gatewayHint} />
+        {L.rowsGateway.map(([k, v]) => <MRow key={k} label={k} value={v} />)}
       </MPanel>
     </motion.div>
   );

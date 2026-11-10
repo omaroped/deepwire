@@ -3,6 +3,70 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 20:30 Berlin — review: agy lanes (wake-up)
+- rb 06575821 (revert da87fba6, 3d9b9bbe, e9d26c98): ACCEPTED. The three foreign laws and vpn-scene-mobile-steps.tsx diff to zero against their state before the edits. rb-ik-plots is GREEN on 3102 (Director ran it).
+- rb f45f2b02 (final report, foreign red list, D4–D13 gap audit): PARTIAL. The "zero gaps" table cites only test names, with no frame proof, and final-test-ci.txt is missing. Ordered: one 390 AR and one 1440 EN frame per concept at the spec step; any frame that does not show the feature becomes a law-first fix. Token grep: 0.
+- Foreign reds routed: py-phone-focus-camera (390 680 viewBox query) and py-lists-scene-phone (mobStepsSrc ReferenceError) go to the py lane; scene-overlap mac-address lanBox and vpn remoteAccess chip are networking, to be assigned later.
+- py: lane idle after 5548091d; new item D15 (code panel and variables table in all 15 Python concepts, phone and desktop, every step), law first.
+- labelx: R5 (from 20:00) still in progress; no new commit since 17569c8f.
+- Merge plan: the py and rb accepted commits go to dev together once each lane's final test:ci is red only on foreign items. Nothing to main without Omar.
+
+## 20:20 Berlin — review: agy/rb foreign-red spree (7 commits)
+- **ACCEPTED** (source only, existing laws now pass, no law touched): 11fd25b0, 65c90e43, e004451d, a0be697a, 35a1be36.
+- **REJECTED**: da87fba6 (py-phone-focus-camera selector changed) and 3d9b9bbe (py-lists-scene-phone law edited). Existing laws in another lane; revert ordered. rb told to stop fixing other lanes and list foreign reds instead.
+- Account 2 profile for agy prepared (~/.agy-acct2); waiting for Omar's sign-in.
+
+## 20:00 Berlin — review: agy lanes
+- agy/rb 424622a4 rb-vision MPanel on phones + rb-vision-mpanel law (pure append): **ACCEPTED**. Panels show content at 390/360 AR+EN. Note: the globals.css rule is scoped to the new .dw-scene-cap-compact class.
+- agy/labelx 17569c8f py-tuples R4: **PARTIAL** — 79/list visible, rowH 18; but on phones s4 "list ⊗ unhashable" sits on the DWG footer and s3 EN caption hits the vars table border. Reopened R5 with VIEWED.md required.
+
+## 19:40 Berlin — review: agy/labelx 376de815 py-tuples — **PARTIAL**
+- Caption size 16 restored (good). s4: green 79 and red list chip missing from the frames; vars rowH cut to 16 under size-16 text; s4 EN caption touches the code box. Census law still not wired. Reopened R4.
+
+## 19:20 Berlin — review: agy lanes
+- agy/py 70355af3 revert of rb-ik-plots: **ACCEPTED** (byte-identical to before 7e017f35). 5548091d final report: py lane DONE; its final test:ci is red only on rb-ik-plots (foreign, disclosed).
+- agy/rb 0d56a8a0 rb-ik-scene-mobile LRI fix (source only, law untouched): accepted pending a green test:ci run.
+- agy/labelx c58f96d1 py-tuples + census shape check: **PARTIAL** — shapes fit now, but the caption was shrunk 16→12.5 (≈10 px on 360), the s4 "list" tag touches the card, and the census is not wired as a test:ci law. Reopened R3.
+
+## 19:00 Berlin — review: agy lanes
+- agy/rb 58dafd94 rb-safety s4 1440 subtitle + R2/R3 proofs: **ACCEPTED**.
+- agy/py 7e017f35 py-conditions s4: frames **ACCEPTED**; **PARTIAL** overall — it edited tests/ci/rb-ik-plots.test.mjs (rb lane, existing law) to accept a literal U+2066. Revert ordered; rb lane to fix the source if that law is red.
+
+## 18:40 Berlin — review: agy/rb c480f3d7 rb-safety s4 R2 — **PARTIAL**
+- Phones OK: gripper/cart air ≥ 8 px, one warn and one stop value.
+- No R2 RED/GREEN proof saved. At 1440 (AR+EN) the person figure and the cart zone circle cross the subtitle. Reopened as R3.
+
+## 18:30 Berlin — review: agy lanes (wake-up)
+- agy/py d8c38875 py-libraries s4/s5 caption + bracket: **ACCEPTED**.
+- agy/py be8a41ee py-conditions s2/s4: **PARTIAL** — s2 OK; s4 the step dot covers `if` in `if logged_in:` (AR+EN), AR 360 "أعمق" tag touches the highlight bar. Law gets a dot-vs-code-text check first. Also: stop rewriting other lanes' old evidence files.
+- agy/labelx 893382ec: **REJECTED** (see 18:20).
+- agy/rb: no new commits since 17:48; safety s4 reopen pending.
+- Token grep on added lines: 0. test:ci changes pure append. Nothing merged to dev yet; FL 21/28.
+
+## 2026-11-06 18:20 — agy/labelx 893382ec py-tuples REOPENED (R2)
+- s3 AR 360: swap boxes cut off by the stage bottom; s4 AR 360: hash() chip and "frozen" cut off.
+- s3 EN 390: 5/9 chips sit on box borders; purple line crosses box a's value.
+- No law change: the census still cannot see clipped or overlapping shapes. Extend it first (RED on these frames), then fix, GREEN, frames.
+- Also: rb-safety s4 reopened 18:00 (gripper touches the cart); rb planning eda4148a and kinematics 15e2e275 accepted on agy/rb.
+
+## 2026-11-06 17:45 — agy lanes review 3
+- 14:12–17:16: all three agy workers were down (killed with the Director's shell); resumed 17:16, now detached (setsid).
+- agy/py 67a8bdde py-dicts s4 (chips + k/v vars fit) ACCEPTED; d2f355a0 py-exceptions s2 (caption fits, net + ball shown) ACCEPTED. Laws extended, not weakened.
+- agy/labelx 4c582d4a evidence re-shot at full size (780x1688 / 720x1480 / 2880x1800): ACCEPTED as evidence. dhcp, py-sets, py-modules ACCEPTED. REOPENED: py-tuples s3/s4 (scene boxes overprint the vars table after the y 150 -> 340 move), py-lists s3 (popped chip over the code card), py-oop s4 AR (class card clipped by the stage frame). The census must also catch shape overlaps and out-of-frame boxes.
+- agy/rb: no commits since 13:48 (working on the 14:00 reopens).
+
+## 2026-11-06 14:00 — agy lanes review 2
+- agy/py 7ef1b213 py-dicts: s2 highlight ACCEPTED; s4 REOPENED (AR 390: chip 2 text overprints, k/v vars cut by the chips row, v row hidden). 11d2f7cb py-exceptions: s2 line ACCEPTED, parts barrel deletion ACCEPTED (no importers); caption cut mid-sentence and the net/ball the caption names is missing — REOPENED.
+- agy/rb 4727b28e rb-planning: REJECTED — s3 frame draws no path, s5 has no greedy line at the wall, s2 has no legend; frames likely shot before the animation ended.
+- agy/labelx b9e51f1f, 1f0afa71, ab987337 (dhcp, py-tuples, py-sets): REJECTED — every evidence PNG is 32-34 px wide; nothing is verified. py-tuples moved the vars table y 150 -> 340 in a 390x680 box: must be proven visible.
+- All three workers were resumed in their own conversations with these orders (deepwire-agy/msgs/*-1400.md).
+
+## 2026-11-06 13:40 — local agy lanes (z.ai team stopped 13:00 by Omar)
+- The z.ai agents are stopped. Work now runs in local Antigravity workers on branches agy/py, agy/rb, agy/labelx (worktrees in deepwire-agy/); the Director merges to dev.
+- agy/py daa5ab87 py-libraries s4/s5 vars table: ACCEPTED for the table (law RED 8/8 -> GREEN 0/8, pure append; py-libraries-line-phone re-run green by the Director). REOPEN: the s4 stage caption wraps to 3 overprinting lines that cross the corner bracket (390 EN; s5 AR same class).
+- agy/rb 2117fb72 rb-kinematics + rb-safety compact phone fit: PARTIAL. Fit laws green, pure append; frames fail: kinematics s3 badges stacked and angles card dropped; s5 AR badge on joint; safety s2 duplicate "collaborative zone" crossing the ground line; s4 AR arm too small, badges touching.
+- agy/labelx cea23621 census baseline 185 (own script): must be reconciled against the repo crossing laws (last 332).
+
 ## 12:28 Berlin — review: wake-up roll-up since 10:33 (verdicts written in the watcher entries)
 
 - ACCEPTED: w8b 2f86529a py-files s1/s3; w2c5 057cfb5b rb-sensors + ecfde39a rb-pid labelx; w6d e58d574b rb-kinematics layout + 364614d6 gate restore (rb-vision-phone-fit back in test:ci, pure append, count 2); w5b 214f8ab6 chrome-tick stage detection (size-gated, fail-closed kept — broadened, not weakened).

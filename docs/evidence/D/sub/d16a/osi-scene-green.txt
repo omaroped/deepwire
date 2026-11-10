@@ -1,0 +1,60 @@
+{"type":"message","message":"Detected an AI agent environment, printing as NDJSON. Trace logs are written to stderr, while user-facing logs are written to stdout."}
+✓ the scene switches to the phone composition below 640 px
+✓ the scene renders MOsiStage when narrow
+✓ the barrel carries the DWG tag
+✓ five mobile steps exist
+✓ the steps author 10 sized text sites
+✓ text 0 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 1 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 2 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 3 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 4 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 5 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 6 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 7 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 8 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ text 9 is 38 u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)
+✓ the floors ride the labels contract (one map over labels.floors)
+✓ the phone floor is 56 u tall (7 floors + gaps fit 540)
+✓ the tower reads L7 summit → L1 base (num = 7 - i)
+✓ every floor carries a number and a name at the floor
+✓ all five tower compositions are authored (s1/s2/s3 + s4 + s5)
+✓ the 300×360 tower carries «Presentation» ≥ 12 u off the digit, ≥ 20 u off the rect
+✓ the 300×360 tower carries «ربط البيانات» ≥ 12 u off the digit, ≥ 20 u off the rect
+✓ the 300×360 tower carries «Presentation» ≥ 12 u off the digit, ≥ 20 u off the rect
+✓ the 300×360 tower carries «ربط البيانات» ≥ 12 u off the digit, ≥ 20 u off the rect
+✓ the 300×360 tower carries «Presentation» ≥ 12 u off the digit, ≥ 20 u off the rect
+✓ the 300×360 tower carries «ربط البيانات» ≥ 12 u off the digit, ≥ 20 u off the rect
+✓ the 40×320 tower carries «Presentation» ≥ 12 u off the digit, ≥ 20 u off the rect
+✓ the 40×320 tower carries «ربط البيانات» ≥ 12 u off the digit, ≥ 20 u off the rect
+✓ the 600×320 tower carries «Presentation» ≥ 12 u off the digit, ≥ 20 u off the rect
+✓ the 600×320 tower carries «ربط البيانات» ≥ 12 u off the digit, ≥ 20 u off the rect
+✓ the s4 and s5 rows are widened to 320 (ORDERS 03:05: the tower filled under half the scene width)
+✓ the upper step lights L7–L5
+✓ the lower step lights L4–L1
+✓ lit floors carry the callout anchor dot
+✓ seven rings (core + 6 wrappers)
+✓ the core is the message
+✓ the phone omits the ring tags — 27 u ring spacing cannot carry the 38 u text floor; the tower's color match (same scheme, same order) carries the mapping
+✓ the descent arrow rides the tower's left edge
+✓ the climb arrow rides the tower's RIGHT edge — the exact s4 mirror (ORDERS 03:05: it read glued to row 6 at x=620)
+✓ the peel fades outer rings first
+✓ the encapsulation chip rides the onion
+✓ the decapsulation chip rides the peel
+✓ the bare message arrives exactly as written
+✓ the onion clears the encapsulation chip (onion bottom < chip top)
+✓ the onion clears the s4 tower (onion left > tower right 360)
+✓ the onion clears the s5 tower (onion right < tower left 600)
+✓ the s5 bare-message card is authored (x, y=240, w, h=112)
+✓ the bare-message card clears the decapsulation chip (card bottom < chip top)
+✓ the bare-message card fits the EN asWritten line with ≥ 20 u per side
+✓ the s5 labels are centred on the card
+✓ the s5 check icon clears the bare-message card (icon left > card right)
+✓ the s5 check icon clears the widened s5 tower (icon right + 12 ≤ tower left 600)
+✓ the climb arrow keeps ≥ 20 u off the widest row name («Presentation»)
+✓ the climb arrow keeps ≥ 20 u off the row numbers
+✓ the climb arrow head stays inside the viewBox (head right ≤ 952)
+✓ no Math.random anywhere in the mobile steps
+✓ the barrel re-exports every step the scene wires
+✓ the desktop scene stays within its 400-line budget
+✓ no mobile-steps line exceeds 160 chars (readable headers law)

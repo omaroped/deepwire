@@ -1,0 +1,13 @@
+✓ tableRowPhone: both locales carry 3C:5A:B4
+✓ tableRowPhone: no placeholder wording ("MAC الهاتف", "phone MAC", "router MAC"...)
+✓ tableRowLaptop: both locales carry A4:E9:1C
+✓ tableRowLaptop: no placeholder wording ("MAC الهاتف", "phone MAC", "router MAC"...)
+✓ frameLan: both locales carry 3C:5A:B4 + A4:E9:1C
+✓ frameLan: no placeholder wording ("MAC الهاتف", "phone MAC", "router MAC"...)
+✓ frameHop1: both locales carry 3C:5A:B4 + 68:11:7B
+✓ frameHop1: no placeholder wording ("MAC الهاتف", "phone MAC", "router MAC"...)
+✓ frameHop2: both locales carry 68:11:7B + E2:8F:44
+✓ frameHop2: no placeholder wording ("MAC الهاتف", "phone MAC", "router MAC"...)
+✓ phone rowsMacs: both locales carry the four full MACs
+✓ phone panel renders rowsMacs as MRow
+✓ narration (EN) names the shorthand hops and full MACs

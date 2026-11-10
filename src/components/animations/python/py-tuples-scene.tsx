@@ -81,7 +81,7 @@ function StepFreeze({ labels: L }: { labels: PyTuplesLabels }) {
       </Fade>
 
       {/* the seal band wraps around the row (draws itself) */}
-      <motion.rect x={318} y={176} width={328} height={68} rx={14} fill="var(--card)" stroke={CYAN} strokeWidth={2.6}
+      <motion.rect x={318} y={176} width={342} height={68} rx={14} fill="var(--card)" stroke={CYAN} strokeWidth={2.6}
         initial={{ pathLength: 0, fillOpacity: 0 }} animate={{ pathLength: 1, fillOpacity: 1 }}
         transition={{ pathLength: { delay: 0.35, duration: 0.7, ease: "linear" }, fillOpacity: { delay: 0.6, duration: 0.4 } }} />
 
@@ -142,10 +142,10 @@ function StepRead({ labels: L }: { labels: PyTuplesLabels }) {
       <Stamp x={292} y={362} delay={1.35} from={1.4}>
         <Lbl x={292} y={362} size={15} weight={800} anchor="middle" fill={GREEN}>10</Lbl>
       </Stamp>
-      <motion.path d="M 300 332 C 302 302 305 276 308 251" fill="none" stroke={GREEN} strokeWidth={2}
+      <motion.path d="M 284 332 L 284 251" fill="none" stroke={GREEN} strokeWidth={2}
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.75, duration: 0.5, ease: "linear" }} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.15 }}>
-        {arrowHead(308, 248, -87, GREEN)}
+        {arrowHead(284, 248, -90, GREEN)}
       </motion.g>
       <motion.rect x={272} y={187} width={76} height={58} rx={8} fill="none" stroke={GREEN} strokeWidth={2.4}
         initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1, 0] }} transition={{ delay: 1.3, duration: 0.9, times: [0, 0.25, 0.45, 0.75, 1] }} />
@@ -283,9 +283,9 @@ function StepSwap({ labels: L, stepT }: { labels: PyTuplesLabels; stepT: number 
   const dotOp = Math.min(clamp01((u - 0.05) * 14), clamp01((0.96 - u) * 14));
   /* the X-crossing: both dots airborne on one beat, paths mirrored */
   const x5 = q2(390 + 180 * u);
-  const y5 = q2(292 - 34 * Math.sin(Math.PI * u));
+  const y5 = q2(246 - 40 * Math.sin(Math.PI * u));
   const x9 = q2(570 - 180 * u);
-  const y9 = q2(292 + 34 * Math.sin(Math.PI * u));
+  const y9 = q2(334 + 40 * Math.sin(Math.PI * u));
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill={INK2}>{L.s4Hint}</Lbl>

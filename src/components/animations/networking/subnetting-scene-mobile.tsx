@@ -34,7 +34,7 @@ export {
 } from "./subnetting-scene-mobile-steps";
 
 /** Phone chrome for the subnetting scene: 16 px title header +
- * DWG tag, then the active M-step (stage SVG over teaching panel). */
+ * DWG tag (DWG NET-09 · SUBNETTING), then the active M-step (stage SVG over teaching panel). */
 export function MSubnetStage({ labels: L, children }: { labels: SubnettingLabels; children: ReactNode }) {
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)]">

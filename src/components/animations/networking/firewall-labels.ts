@@ -28,6 +28,10 @@ export interface FirewallLabels {
   statefulHint: string;
   connTable: string;
   connRow: string;
+  connRowShort: string;
+  reqFields: string;
+  replyFields: string;
+  rowsStateless: [string, string][];
   connMatched: string;
   fakeReply: string;
   stoppedAtThreshold: string;
@@ -67,7 +71,11 @@ export const FIREWALL_SCENE_LABELS: Record<"ar" | "en", FirewallLabels> = {
     judgedAlone: "كل حزمة تُحكم عليها وحدها",
     statefulHint: "جدول الاتصالات يتذكّر — فالرد المطابق يعبر فورًا",
     connTable: "جدول الاتصالات",
-    connRow: "⁦93.184.216.34 ← :443 · conn 1⁩",
+    connRow: "⁦conn 1 · 192.168.1.20:52113 → 93.184.216.34:443 · TCP⁩",
+    connRowShort: "⁦conn 1 · :52113 → :443⁩",
+    reqFields: "⁦192.168.1.20:52113 → 93.184.216.34:443⁩",
+    replyFields: "⁦93.184.216.34:443 → 192.168.1.20:52113⁩",
+    rowsStateless: [["طلب خارج · من", "⁦192.168.1.20:52113⁩"], ["طلب خارج · إلى", "⁦93.184.216.34:443⁩"], ["الرد الموقوف · من", "⁦93.184.216.34:443⁩"], ["الرد الموقوف · إلى", "⁦192.168.1.20:52113⁩"]],
     connMatched: "الرقم طابق الدفتر",
     fakeReply: "رد مزعوم",
     stoppedAtThreshold: "أُوقفت عند العتبة",
@@ -102,7 +110,11 @@ export const FIREWALL_SCENE_LABELS: Record<"ar" | "en", FirewallLabels> = {
     judgedAlone: "every packet is judged alone",
     statefulHint: "the connection table remembers — the matching reply crosses instantly",
     connTable: "connection table",
-    connRow: "conn 1 · :443 → 93.184.216.34",
+    connRow: "conn 1 · 192.168.1.20:52113 → 93.184.216.34:443 · TCP",
+    connRowShort: "conn 1 · :52113 → :443",
+    reqFields: "192.168.1.20:52113 → 93.184.216.34:443",
+    replyFields: "93.184.216.34:443 → 192.168.1.20:52113",
+    rowsStateless: [["request out · from", "192.168.1.20:52113"], ["request out · to", "93.184.216.34:443"], ["reply stopped · from", "93.184.216.34:443"], ["reply stopped · to", "192.168.1.20:52113"]],
     connMatched: "the number matched the ledger",
     fakeReply: "a fake reply",
     stoppedAtThreshold: "stopped at the threshold",

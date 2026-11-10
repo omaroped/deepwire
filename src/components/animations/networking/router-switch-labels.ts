@@ -30,6 +30,13 @@ export interface RouterSwitchLabels {
   insideSwitch: string;
   insideRouter: string;
   toInternet: string;
+  /* D16 (d16a): the real header fields the narration names, as chip text (desktop) and byte rows (phone) */
+  frameDstChip: string;
+  bcastDstChip: string;
+  nextHopChip: string;
+  rowsLan: [string, string][];
+  rowsFlood: [string, string][];
+  rowsGateway: [string, string][];
 }
 
 export const ROUTER_SWITCH_SCENE_LABELS: Record<"ar" | "en", RouterSwitchLabels> = {
@@ -60,6 +67,12 @@ export const ROUTER_SWITCH_SCENE_LABELS: Record<"ar" | "en", RouterSwitchLabels>
     insideSwitch: "مبدِّل داخلي",
     insideRouter: "موجِّه",
     toInternet: "إلى الإنترنت",
+    frameDstChip: "إطار إلى MAC ⁦3C:5A:B4⁩",
+    bcastDstChip: "MAC الوجهة ⁦FF:FF:FF:FF:FF:FF⁩",
+    nextHopChip: "الخطوة التالية ⁦192.168.1.1⁩",
+    rowsLan: [["MAC الوجهة", "⁦3C:5A:B4⁩"], ["المنفذ", "⁦1⁩ من ⁦5⁩"]],
+    rowsFlood: [["MAC الوجهة", "⁦FF:FF:FF:FF:FF:FF⁩"], ["المنافذ", "⁦5⁩ من ⁦5⁩"]],
+    rowsGateway: [["IP الوجهة", "⁦93.184.216.34⁩"], ["الخطوة التالية", "⁦192.168.1.1⁩"]],
   },
   en: {
     lang: "en",
@@ -88,5 +101,11 @@ export const ROUTER_SWITCH_SCENE_LABELS: Record<"ar" | "en", RouterSwitchLabels>
     insideSwitch: "internal switch",
     insideRouter: "router",
     toInternet: "to the internet",
+    frameDstChip: "frame → dst MAC 3C:5A:B4",
+    bcastDstChip: "dst MAC FF:FF:FF:FF:FF:FF",
+    nextHopChip: "next hop 192.168.1.1",
+    rowsLan: [["dst MAC", "3C:5A:B4"], ["port", "1 of 5"]],
+    rowsFlood: [["dst MAC", "FF:FF:FF:FF:FF:FF"], ["ports", "5 of 5"]],
+    rowsGateway: [["dst IP", "93.184.216.34"], ["next hop", "192.168.1.1"]],
   },
 };

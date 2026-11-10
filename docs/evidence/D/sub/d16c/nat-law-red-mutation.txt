@@ -1,0 +1,37 @@
+✓ ip:port 192.168.1.10:51034 is a table endpoint
+✓ ip:port 203.0.113.7:40001 is a table endpoint
+✓ ip:port 93.184.216.34:443 is a table endpoint
+✗ ip:port 203.0.113.7:40002 is a table endpoint
+✓ ip:port 192.168.1.20:52880 is a table endpoint
+✓ ip:port 203.0.113.7:40003 is a table endpoint
+✓ ip:port 192.168.1.30:49152 is a table endpoint
+✓ address 10.0.0.0 is in the table / RFC 1918 range
+✓ address 172.16.0.0 is in the table / RFC 1918 range
+✓ address 192.168.0.0 is in the table / RFC 1918 range
+✓ address 192.168.1.1 is in the table / RFC 1918 range
+✓ address 192.168.1.10 is in the table / RFC 1918 range
+✓ address 192.168.1.20 is in the table / RFC 1918 range
+✓ address 192.168.1.30 is in the table / RFC 1918 range
+✓ address 203.0.113.7 is in the table / RFC 1918 range
+✓ port 51034 is a table port, stray or 65536
+✓ port 52880 is a table port, stray or 65536
+✓ port 65536 is a table port, stray or 65536
+✓ port 49152 is a table port, stray or 65536
+✗ port 40002 is a table port, stray or 65536
+✓ port 40003 is a table port, stray or 65536
+✓ port 51400 is a table port, stray or 65536
+✓ port 40001 is a table port, stray or 65536
+✓ 203.0.113.7:40002 pairs with 192.168.1.20:52880 (inverse map)
+✓ 203.0.113.7:40003 pairs with 192.168.1.30:49152 (inverse map)
+✓ 203.0.113.7:40002 pairs with 192.168.1.20:52880 (inverse map)
+✓ laptop: private 192.168.1.10:51034 quoted in step 2 (laptop) or step list
+✓ laptop: pub port 40001 quoted in the narration
+✓ laptop: private port 51034 quoted in step 2
+✓ phone: private 192.168.1.20:52880 quoted in step 2 (laptop) or step list
+✗ phone: pub port 40009 quoted in the narration
+✓ phone: private port 52880 quoted in step 2
+✓ console: private 192.168.1.30:49152 quoted in step 2 (laptop) or step list
+✓ console: pub port 40003 quoted in the narration
+✓ console: private port 49152 quoted in step 2
+✓ stray port 51400 is quoted and has no inverse entry
+✓ the narration has the same tokens in AR and EN (same count of endpoints)

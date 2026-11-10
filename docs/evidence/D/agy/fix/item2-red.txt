@@ -1,0 +1,7 @@
+✗ CONTAIN dhcp MStepOffer [en]: «Dot@160,320» sits on rect@140,299 680×42 (12×12u) — not allow-listed — got false, want true
+✗ CONTAIN mac-address MStepLocal [en]: «Dot@470,326» sits on rect@36,64 888×284 (17×17u) — not allow-listed — got false, want true
+✗ CONTAIN mac-address MStepLocal [en]: «Dot@770,326» sits on rect@36,64 888×284 (17×17u) — not allow-listed — got false, want true
+✗ CONTAIN mac-address MStepLocal [ar]: «L:lanBox» pokes 5.8u out of rect@36,64 888×284 — not allow-listed — got false, want true
+✗ CONTAIN vpn MStepMap [ar]: «L:remoteAccess» breaks the pill contract in Chip@370,176 by 17.4u (label + 22u padding > w) — not allow-listed — got false, want true
+✗ no un-allow-listed containment violation in any networking phone scene (AR+EN) — text fits its card/pill, panel rows fit the card — got false, want true
+✓ selftest (fixture): the stale-geometry patch applied (icon 604 / label 740 — the ORDERS 14:07 PNG)

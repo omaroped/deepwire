@@ -54,7 +54,7 @@ export function MStepHttps({ labels: L }: { labels: HttpHttpsLabels }) {
 }
 
 /** Phone chrome for the http-https scene: 16 px title header +
- * DWG tag, then the active M-step (stage SVG over teaching panel). */
+ * DWG tag (DWG NET-12 · HTTP/HTTPS), then the active M-step (stage SVG over teaching panel). */
 export function MHttpStage({ labels: L, children }: { labels: HttpHttpsLabels; children: ReactNode }) {
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)]">

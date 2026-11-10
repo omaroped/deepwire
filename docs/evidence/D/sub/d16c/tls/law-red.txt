@@ -1,0 +1,23 @@
+{"type":"message","message":"Detected an AI agent environment, printing as NDJSON. Trace logs are written to stderr, while user-facing logs are written to stdout."}
+✓ toy DH recomputed: A=8 B=19 key=2=2
+✗ ar: suite shows 0x1301
+✗ ar: wire A=8, B=19
+✗ ar: shared key = 2
+✗ ar: tap sees A=8 B=19
+✗ ar: record line 5+100+1+16=122
+✗ ar: scrambled chip says 122
+✗ ar: phone rows 5,100,1,16 sum to 122 ()
+✗ ar: Finished chip says HMAC 32
+✗ en: suite shows 0x1301
+✗ en: wire A=8, B=19
+✗ en: shared key = 2
+✗ en: tap sees A=8 B=19
+✗ en: record line 5+100+1+16=122
+✗ en: scrambled chip says 122
+✗ en: phone rows 5,100,1,16 sum to 122 ()
+✗ en: Finished chip says HMAC 32
+✗ desktop uses wire/record/finished labels
+✗ desktop no longer hardcodes g^a chips
+✗ phone renders record rows + MAC row + wire values
+✓ narration EN: 0x1301, A = 8, B = 19, 122-byte record, 32 bytes
+✓ narration AR: same numbers

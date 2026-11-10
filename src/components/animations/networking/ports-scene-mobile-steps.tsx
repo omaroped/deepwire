@@ -88,6 +88,9 @@ export function MStepWhy({ labels: L }: { labels: PortsLabels }) {
             <MSwatch key={p.key} color={p.color} label={L[p.key]} />
           ))}
         </div>
+        {programs.map((p, i) => (
+          <MRow key={p.key} label={L[p.key]} value={L.dstSockets[i]} color={p.color} />
+        ))}
       </MPanel>
     </motion.div>
   );

@@ -1,0 +1,15 @@
+✓ rb-ik rb-ik-scene.tsx: formula line carries the LRI...PDI isolate (or rides the render wrap)
+✗ rb-ik rb-ik-scene-mobile.tsx: formula line carries the LRI...PDI isolate (or rides the render wrap) — got false, want true
+✗ rb-ik rb-ik-scene-mobile.tsx: formula line carries the LRI...PDI isolate (or rides the render wrap) — got false, want true
+✗ rb-ik rb-ik-scene-mobile.tsx: formula line carries the LRI...PDI isolate (or rides the render wrap) — got false, want true
+✗ rb-ik rb-ik-scene-mobile.tsx: formula line carries the LRI...PDI isolate (or rides the render wrap) — got false, want true
+✗ rb-ik rb-ik-scene-mobile.tsx: formula line carries the LRI...PDI isolate (or rides the render wrap) — got false, want true
+✗ rb-ik rb-ik-scene-mobile.tsx: formula line carries the LRI...PDI isolate (or rides the render wrap) — got false, want true
+✗ rb-ik rb-ik-scene-mobile.tsx: formula line carries the LRI...PDI isolate (or rides the render wrap) — got false, want true
+✓ rb-ik rb-ik-scene-mobile.tsx: formula line carries the LRI...PDI isolate (or rides the render wrap)
+✓ rb-ik rb-ik-scene-mobile.tsx: formula line carries the LRI...PDI isolate (or rides the render wrap)
+✓ rb-ik rb-ik-scene-mobile.tsx: formula line carries the LRI...PDI isolate (or rides the render wrap)
+✓ the law binds actual formula lines (20 found)
+✓ every rb-ik mobile Lbl size >= 16 u (min 16)
+✓ every rb-ik mobile chip fontSize >= 16 u (min 16)
+error: script "test:ci" exited with code 1

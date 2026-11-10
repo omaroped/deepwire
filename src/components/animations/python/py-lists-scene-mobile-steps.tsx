@@ -69,8 +69,8 @@ const wrapLines = (s: string): string[] => {
 
 function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? [18, 36] : [26];
-  return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
+  const ys = lines.length >= 2 ? [19, 40] : [26];
+  return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={15} fill={INK2}>{ln}</Lbl>))}</>;
 }
 
 /* the §8 row (data-dw-vars; the PyVarsTable valueNode shape: the value
@@ -106,7 +106,7 @@ function CellM({ x, y, w = 88, label, hot = false, dim = false }: {
     <g opacity={dim ? 0.6 : 1}>
       <rect x={x} y={y} width={w} height={24} rx={8} fill={hot ? ACC : "var(--card)"} opacity={hot ? 0.12 : 1} />
       <rect x={x} y={y} width={w} height={24} rx={8} fill="none" stroke={hot ? ACC : "var(--hairline)"} strokeWidth={hot ? 2.2 : 1.6} />
-      <Lbl x={x + w / 2} y={y + 16} size={16} weight={600} fill={hot ? ACC : INK2}>{label}</Lbl>
+      <Lbl x={x + w / 2} y={y + 12} size={16} weight={600} fill={hot ? ACC : INK2}>{label}</Lbl>
     </g>
   );
 }
@@ -161,7 +161,7 @@ export function PyListsGrowFit({ labels: L }: { labels: PyListsLabels }) {
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
         <Hint text={L.s3Hint} />
         {/* D15-line: append then pop run (the bar ON `last = fruits.pop()`) */}
-        <PyCodePanel x={16} y={52} w={358} lineNumbers={false} size={16} active={1}
+        <PyCodePanel x={16} y={54} w={358} lineNumbers={false} size={16} active={1}
           lines={[
             <text key="app-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
               <tspan fill={VIOLET}>fruits</tspan><tspan fill={GREEN}>.append</tspan>
@@ -173,34 +173,34 @@ export function PyListsGrowFit({ labels: L }: { labels: PyListsLabels }) {
           ]} />
         {/* the shelf row: 3 cells + the dashed dock; the len swaps ride left */}
         <Fade delay={0.25}>
-          {FRUITS.map((it, i) => (<CellM key={it} x={63 + i * 76} y={116} w={68} label={it} />))}
+          {FRUITS.map((it, i) => (<CellM key={it} x={63 + i * 76} y={106} w={68} label={it} />))}
         </Fade>
         <motion.g initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0, 0, 0.6] }}
           transition={{ duration: 4.3, times: [0, 0.35, 0.42, 0.9, 1] }}>
-          <rect x={291} y={116} width={68} height={24} rx={8} fill="none" stroke={INK3} strokeWidth={1.4} strokeDasharray="4 4" opacity={0.6} />
+          <rect x={291} y={106} width={68} height={24} rx={8} fill="none" stroke={INK3} strokeWidth={1.4} strokeDasharray="4 4" opacity={0.6} />
         </motion.g>
         <motion.g initial={{ opacity: 0, x: 30 }} animate={{ opacity: [0, 1, 1, 0], x: [30, 0, 0, 0] }}
           transition={{ delay: 1.2, duration: 1.3, times: [0, 0.15, 0.8, 1] }}>
-          <CellM x={291} y={116} w={68} label={PY_LISTS_SCENE_T12.slice(1, -1)} hot />
+          <CellM x={291} y={106} w={68} label={PY_LISTS_SCENE_T12.slice(1, -1)} hot />
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [0, 0, 12, 24], y: [0, 0, -22, -44] }}
           transition={{ delay: 2.55, duration: 1.3, times: [0, 0.08, 0.5, 1] }}>
-          <CellM x={291} y={116} w={68} label={PY_LISTS_SCENE_T12.slice(1, -1)} />
+          <CellM x={291} y={106} w={68} label={PY_LISTS_SCENE_T12.slice(1, -1)} />
         </motion.g>
         {/* the DISCRETE len swaps: 3 → 4 → 3 */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ delay: 0.25, duration: 1.4, times: [0, 0.15, 0.9, 1] }}>
-          <Lbl x={44} y={132} size={16} weight={700} fill={INK2} anchor="end">len 3</Lbl>
+          <Lbl x={24} y={118} size={16} weight={700} fill={INK2} anchor="start">len 3</Lbl>
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ delay: 1.75, duration: 1.15, times: [0, 0.09, 0.85, 1] }}>
-          <Lbl x={44} y={132} size={16} weight={800} fill={GREEN} anchor="end">len 4</Lbl>
+          <Lbl x={24} y={118} size={16} weight={800} fill={GREEN} anchor="start">len 4</Lbl>
         </motion.g>
-        <Pop x={44} y={132} delay={3.0}><Lbl x={44} y={132} size={16} weight={800} fill={AMBER} anchor="end">len 3</Lbl></Pop>
+        <Pop x={24} y={118} delay={3.0}><Lbl x={24} y={118} size={16} weight={800} fill={AMBER} anchor="start">len 3</Lbl></Pop>
         {/* the TWO §8 rows (one data-dw-vars group, the 22 u pitch) */}
         <g data-dw-vars="true">
-          <VarsRow y={150} name="fruits"
+          <VarsRow y={146} name="fruits"
             valueNode={<PyLitValue open="[" close="]" items={[PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3]} />}
             value={`[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]`} />
-          <VarsRow y={172} name="last" value={`\u2066${PY_LISTS_SCENE_T12}\u2069`} fresh />
+          <VarsRow y={168} name="last" value={`\u2066${PY_LISTS_SCENE_T12}\u2069`} fresh />
         </g>
       </motion.g>
     </Scene>

@@ -42,8 +42,8 @@
  *     once" everywhere — the tree's audited truth is pinned instead).
  *   - LOOP CLOCKS: the six ambient loops keep a module-local `const DUR`
  *     (none export it — the parse below is the only access); values
- *     pinned EXACTLY as read: fsm 12, see-think-act 9, safety 12,
- *     ros 12, vision 12, ai 12. The brief's assumed 12..28 band is
+ *     pinned EXACTLY as read: fsm 24, see-think-act 27, safety 24,
+ *     ros 24, vision 24, ai 24 (D14b retime into the L6 20-40 s band). The brief's assumed 12..28 band is
  *     NOT asserted: see-think-act's DUR 9 predates D13 (loop untouched
  *     by the swap) — flagged for the parent instead of inventing a law.
  *   - FILE BUDGET: every file of the six concepts ≤ 400 lines by direct
@@ -157,7 +157,7 @@ strictEq("detectBox() deep-equals the audited rect {x:396, y:188, w:186, h:186}"
 }
 
 /* ---------- E. LOOP CLOCKS: the six ambient DURs, pinned exactly ---------- */
-const DUR_PINNED = { "rb-fsm": 12, "rb-see-think-act": 9, "rb-safety": 12, "rb-ros": 12, "rb-vision": 12, "rb-ai": 12 };
+const DUR_PINNED = { "rb-fsm": 24, "rb-see-think-act": 27, "rb-safety": 24, "rb-ros": 24, "rb-vision": 24, "rb-ai": 24 };
 for (const [p, want] of Object.entries(DUR_PINNED)) {
   const s = src(join(LOOP_DIR, `${p}-loop.tsx`)) ?? "";
   const m = s.match(/const DUR = (\d+(?:\.\d+)?)/);

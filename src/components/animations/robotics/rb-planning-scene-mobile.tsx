@@ -26,6 +26,7 @@ import {
   ACC, AMBER, INK3, VIEW, VIOLET, DANGER,
   CellRect, WorldPath,
   clamp01, smooth, fillTpl, fmtCount,
+  WALL_HIT_W, WALL_HIT_SCREEN,
 } from "./rb-planning-scene-parts";
 import { MStage, StageBg, MPanel, MHint, MRow, MPill } from "./rb-mobile-stage";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
@@ -72,9 +73,9 @@ export function MStepPath({ labels: L, stepT }: { labels: RbPlanningLabels; step
         <StageBg />
         <MStageGrid labels={L} />
         {R.path.slice(0, lit).map((c, i) => (
-          <CellRect key={`p${i}`} c={c.c} r={c.r} fill={VIOLET} opacity={0.4} />
+          <CellRect key={`p${i}`} c={c.c} r={c.r} fill={VIOLET} opacity={0.4} kind="path-cell" />
         ))}
-        <WorldPath pts={mDrawnPath(upto, frac)} color={VIOLET} width={8} opacity={0.9} />
+        <WorldPath pts={mDrawnPath(upto, frac)} color={VIOLET} width={8} opacity={0.9} kind="found-path" />
         <MStageBadges labels={L} />
       </MStage>
       <MPanel>
@@ -139,14 +140,14 @@ export function MStepDrive({ labels: L, stepT }: { labels: RbPlanningLabels; ste
 /* ---------- step 5 — greedy fails, A* went around ---------- */
 
 export function MStepGreedy({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: number }) {
-  /* the straight line draws, then slams: the X lands on the hit cell */
+  /* the straight line draws, then slams: it stops at the wall surface */
   const drawT = smooth(clamp01(stepT / 0.45));
-  const end = HIT_W
-    ? { x: q2(START_W.x + (HIT_W.x - START_W.x) * drawT), y: q2(START_W.y + (HIT_W.y - START_W.y) * drawT) }
+  const end = WALL_HIT_W
+    ? { x: q2(START_W.x + (WALL_HIT_W.x - START_W.x) * drawT), y: q2(START_W.y + (WALL_HIT_W.y - START_W.y) * drawT) }
     : { x: START_W.x, y: START_W.y };
   const a = VIEW.toScreen(START_W);
   const e = VIEW.toScreen(end);
-  const hs = HIT_W ? VIEW.toScreen(HIT_W) : null;
+  const hs = WALL_HIT_SCREEN;
   const xOp = clamp01((stepT - 0.5) / 0.15);
   const astar = fillTpl(L.astarChip, { n: fmtCount(COST, L.lang) });
   return (
@@ -160,9 +161,10 @@ export function MStepGreedy({ labels: L, stepT }: { labels: RbPlanningLabels; st
         ))}
         <WorldPath pts={R.path.map((_, j) => mPathCenter(j))} color={VIOLET} width={7} opacity={0.34} />
         {/* the greedy line — it stops at the wall, it never reaches B */}
-        <line x1={a.x} y1={a.y} x2={e.x} y2={e.y} stroke={DANGER} strokeWidth={7} strokeLinecap="round" opacity={0.9} />
+        <line data-kind="greedy-line" data-target-x={WALL_HIT_SCREEN.x} x1={a.x} y1={a.y} x2={e.x} y2={e.y} stroke={DANGER} strokeWidth={7} strokeLinecap="round" opacity={0.9} />
+        <polyline data-kind="greedy-polyline" points={`${a.x},${a.y} ${e.x},${e.y}`} stroke={DANGER} strokeWidth={7} strokeLinecap="round" opacity={0.9} />
         {hs ? (
-          <g opacity={xOp}>
+          <g opacity={xOp} data-kind="greedy-hit">
             <circle cx={hs.x} cy={hs.y} r={24} fill="var(--card)" stroke={DANGER} strokeWidth={2.5} />
             <line x1={hs.x - 13} y1={hs.y - 13} x2={hs.x + 13} y2={hs.y + 13} stroke={DANGER} strokeWidth={6} strokeLinecap="round" />
             <line x1={hs.x + 13} y1={hs.y - 13} x2={hs.x - 13} y2={hs.y + 13} stroke={DANGER} strokeWidth={6} strokeLinecap="round" />

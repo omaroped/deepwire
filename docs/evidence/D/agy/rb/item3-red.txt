@@ -1,0 +1,6 @@
+# rb-vision-mpanel red — 2026-11-06T18:38:21.461Z
+contract: MPanel non-empty text/children and visible inside viewport/card at rest — AR+EN x 390+360 x steps 1..5
+ROW COUNT: 20 rows, 2 red
+failures: 2
+rbvision-mpanel-en-360-s1: cap below card fold (cap: 435.0..541.0, card: 386.0..538.0)
+rbvision-mpanel-en-360-s2: cap below card fold (cap: 463.0..549.5, card: 386.0..538.0)

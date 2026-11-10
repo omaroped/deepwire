@@ -257,8 +257,10 @@ export function MStepLocal({ labels: L }: { labels: MacLabels }) {
         {/* the LAN box: switch + table + the two members (text rows) */}
         <rect x={36} y={64} width={888} height={284} rx={18} fill="none" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="9 8" />
         {/* FL1 s4 class B (w2c5): 94 → 84 so the card's raised top (108)
-            keeps the 7b disjointness the L10 reject guards. */}
-        <Lbl x={60} y={84} size={38} fill="var(--ink-2)" anchor="start">
+            keeps the 7b disjointness the L10 reject guards.
+            fix lane (Item 2): y 84 → 90 so lanBox stays inside rect@36,64 (no top poke);
+            card 108..271 → 114..271 so lanBox clears card top per Law 7b. */}
+        <Lbl x={60} y={90} size={38} fill="var(--ink-2)" anchor="start">
           {L.lanBox}
         </Lbl>
         <Device x={120} y={168} kind="switch" color="var(--mod-networking)" scale={1.8} />
@@ -286,8 +288,8 @@ export function MStepLocal({ labels: L }: { labels: MacLabels }) {
               108..271 (bottom ≤ 271 keeps law 7d's +6 u inflated box under
               the wires' 278 corridor), and the title/rows re-space to
               139/192/245 — rendered-box gaps 2 u / 2 u, 12 u to the wires. */}
-          <rect x={250} y={108} width={670} height={163} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-          <Lbl x={525} y={139} size={38} weight={700} fill="var(--ink)">
+          <rect x={250} y={114} width={670} height={157} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+          <Lbl x={525} y={142} size={38} weight={700} fill="var(--ink)">
             {L.switchTable}
           </Lbl>
           <Lbl x={282} y={192} size={38} anchor="start" fill="var(--ink-2)">
@@ -341,17 +343,18 @@ export function MStepLocal({ labels: L }: { labels: MacLabels }) {
         {/* the LAN frame, then the two hops — the chips keep >= 24 u
             clearance from the member labels above */}
         <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0, ...EASE }}>
-          <Chip x={480} y={384} label={L.frameLan} color={GREEN} fontSize={38} h={52} w={700} />
+          <Chip x={480} y={384} label={L.frameLan} color={GREEN} fontSize={38} h={52} w={640} />
         </motion.g>
         <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4, ...EASE }}>
-          <Chip x={480} y={446} label={L.frameHop1} color="var(--ink-2)" fontSize={38} h={52} w={640} filled={false} />
+          <Chip x={480} y={446} label={L.frameHop1} color="var(--ink-2)" fontSize={38} h={52} w={520} filled={false} />
         </motion.g>
         <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.8, ...EASE }}>
-          <Chip x={480} y={508} label={L.frameHop2} color={GOLD} fontSize={38} h={52} w={680} glow />
+          <Chip x={480} y={508} label={L.frameHop2} color={GOLD} fontSize={38} h={52} w={520} glow />
         </motion.g>
       </MStage>
       <MPanel>
         <MHint text={L.localHint} />
+        {L.rowsMacs.map(([k, v]) => <MRow key={k} label={k} value={v} />)}
         <MRow label={L.macReplaced} value={L.frameHop2} color={GOLD} />
         <MRow label={L.ipConstant} value="IP ✕ 3 hops" color="var(--mod-networking)" />
       </MPanel>

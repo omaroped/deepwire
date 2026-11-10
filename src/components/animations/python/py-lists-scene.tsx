@@ -104,7 +104,7 @@ function StepShelf({ labels: L }: { labels: PyListsLabels }) {
             read [ first in code order in BOTH locales (a bare string
             merges the items into one RTL run, UAX#9 N1 — the reopened
             mirror; born RED in py-lists-cell-order). */}
-        <PyVarsTable x={690} y={396} w={180} size={12.5} titleSize={13.5} title={L.varsTitle}
+        <PyVarsTable x={680} y={396} w={250} size={12.5} titleSize={13.5} title={L.varsTitle}
           rows={[{ name: "fruits", value: `[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]`,
             valueNode: <PyLitValue open="[" close="]" items={[PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3]} /> }]} />
       </Fade>
@@ -349,9 +349,9 @@ function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: number 
       </Lbl>
 
       {/* ghost copies rise to a newborn shelf on the right */}
-      <motion.path d="M 419 240 C 480 154 540 134 598 146" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="5 4"
+      <motion.path d="M 419 210 C 480 154 540 134 598 146" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="5 4"
         initial={{ pathLength: 0 }} animate={{ pathLength: connectors }} transition={{ duration: 0 }} />
-      <motion.path d="M 515 240 C 570 170 640 150 694 146" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="5 4"
+      <motion.path d="M 515 210 C 570 170 640 150 694 146" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="5 4"
         initial={{ pathLength: 0 }} animate={{ pathLength: connectors }} transition={{ duration: 0 }} />
       {/* ORDERS 01:16: the copied cards ride 16 u higher so their index
           labels clear row 0 (the «0» tag touched the سكر box top edge) */}

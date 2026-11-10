@@ -1,0 +1,26 @@
+✓ the scene owns the SSR-safe narrow branch (useNarrowViewport 640)
+✓ the mobile composition renders the 390×680 Scene
+✓ every authored Lbl size ≥ 16 u (min 16)
+✓ every authored chip fontSize ≥ 16 u (min 16)
+✓ all 29 literal x coordinates inside 0..390
+✓ all 32 literal y coordinates inside 0..680
+✓ the mobile file imports the typed labels (no inline catalog)
+✓ py-tuples EN label title carries no Arabic-Indic digits
+✓ py-tuples EN label s1Hint carries no Arabic-Indic digits
+✓ py-tuples EN label s2Hint carries no Arabic-Indic digits
+✓ py-tuples EN label s3Hint carries no Arabic-Indic digits
+✓ py-tuples EN label s4Hint carries no Arabic-Indic digits
+✓ py-tuples EN label s5Hint carries no Arabic-Indic digits
+✓ py-tuples EN label frozen carries no Arabic-Indic digits
+✓ py-tuples EN label iceLock carries no Arabic-Indic digits
+✓ py-tuples EN label mutationRejected carries no Arabic-Indic digits
+✓ py-tuples EN label staysUnchanged carries no Arabic-Indic digits
+✓ py-tuples EN label readByIndex carries no Arabic-Indic digits
+✓ py-tuples EN label packing carries no Arabic-Indic digits
+✓ py-tuples EN label unpacking carries no Arabic-Indic digits
+✓ py-tuples EN label swapChip carries no Arabic-Indic digits
+✓ py-tuples EN label dictKeyChip carries no Arabic-Indic digits
+✓ py-tuples EN label hashable carries no Arabic-Indic digits
+✓ py-tuples EN label varsTitle carries no Arabic-Indic digits
+✓ py-tuples file py-tuples-scene.tsx ≤ 400 lines (341)
+✓ py-tuples file py-tuples-scene-mobile.tsx ≤ 400 lines (162)

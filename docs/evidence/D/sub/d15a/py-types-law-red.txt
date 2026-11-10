@@ -1,0 +1,24 @@
+{"type":"message","message":"Detected an AI agent environment, printing as NDJSON. Trace logs are written to stderr, while user-facing logs are written to stdout."}
+✓ the server is up
+D15a: 20 red rows {"py-types":20}
+   ✗ py-types s1 ar@390 bar: no highlighted code line
+   ✗ py-types s1 ar@390 vars: no variables table
+   ✗ py-types s2 ar@390 bar: no highlighted code line
+   ✗ py-types s2 ar@390 vars: no variables table
+   ✗ py-types s3 ar@390 bar: no highlighted code line
+   ✗ py-types s3 ar@390 vars: no variables table
+   ✗ py-types s4 ar@390 bar: no highlighted code line
+   ✗ py-types s4 ar@390 vars: no variables table
+   ✗ py-types s5 ar@390 bar: no highlighted code line
+   ✗ py-types s5 ar@390 vars: no variables table
+   ✗ py-types s1 en@390 bar: no highlighted code line
+   ✗ py-types s1 en@390 vars: no variables table
+   ✗ py-types s2 en@390 bar: no highlighted code line
+   ✗ py-types s2 en@390 vars: no variables table
+   ✗ py-types s3 en@390 bar: no highlighted code line
+   ✗ py-types s3 en@390 vars: no variables table
+   ✗ py-types s4 en@390 bar: no highlighted code line
+   ✗ py-types s4 en@390 vars: no variables table
+   ✗ py-types s5 en@390 bar: no highlighted code line
+   ✗ py-types s5 en@390 vars: no variables table
+✗ D15a panel+vars at every step (1440+390, AR+EN, 1 concepts) — got false, want true

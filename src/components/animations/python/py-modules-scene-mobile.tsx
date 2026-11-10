@@ -69,15 +69,15 @@ function StepImport({ labels: L }: { labels: PyModulesLabels }) {
       <Fade delay={0.5}><MVars x={252} y={180} w={114} title={L.varsTitle} rows={[{ name: "math", value: "module" }]} /></Fade>
       {/* the math crate drops onto the namespace shelf + settles */}
       <motion.g initial={{ opacity: 0, y: -150 }} animate={{ opacity: [0, 1, 1, 1], y: [-150, 6, -12, 0] }} transition={{ delay: 0.6, duration: 1.15, times: [0, 0.62, 0.8, 1], ease: "linear" }}>
-        <MCrate x={36} y={232} w={196} h={124} label="math" slot="left" />
+        <MCrate x={36} y={232} w={196} h={124} label="math" slot="right" />
       </motion.g>
       {["pi", "sqrt()", "floor()", "sin()"].map((nm, i) => (
         <Stamp key={nm} x={134} y={254 + i * 26} delay={1.8 + i * 0.25}><MRow x={50} y={254 + i * 26} w={168} label={nm} color={GREEN} /></Stamp>
       ))}
       <motion.path d="M 24 368 L 244 368" fill="none" stroke="var(--ink-3)" strokeWidth={2.4} strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.35, duration: 0.5, ease: "linear" }} />
       <Fade delay={0.7}><Lbl x={134} y={390} size={16} fill={INK2}>{L.namespaceShelf}</Lbl></Fade>
-      <motion.path d="M 40 292 L 110 292 L 140 320 L 140 392" fill="none" stroke={VIOLET} strokeWidth={2} strokeDasharray="6 5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 2.45, duration: 0.45, ease: "linear" }} />
-      <Flight xs={[40, 110, 140, 140]} ys={[292, 292, 320, 392]} times={[0, 0.42, 0.72, 1]} delay={2.8} dur={1.05}>
+      <motion.path d="M 200 280 L 236 280 L 290 310 L 290 360" fill="none" stroke={VIOLET} strokeWidth={2} strokeDasharray="6 5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 2.45, duration: 0.45, ease: "linear" }} />
+      <Flight xs={[200, 236, 290, 290]} ys={[280, 280, 310, 360]} times={[0, 0.42, 0.72, 1]} delay={2.8} dur={1.05}>
         <Chip x={0} y={0} label="sqrt" color={GREEN} fontSize={16} h={28} lift />
       </Flight>
       <MCard>

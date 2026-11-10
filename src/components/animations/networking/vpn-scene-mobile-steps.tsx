@@ -153,6 +153,7 @@ export function MStepSeal({ labels: L }: { labels: VpnLabels }) {
         <MHint text={L.sealHint} />
         <MRow label={L.outerPacket} value={L.outerPacketValue} color={VIOLET} />
         <MRow label={L.innerPacket} value={L.innerPacketValue} color={CYAN} />
+        <MHint text={L.outerSrc} />
       </MPanel>
     </motion.div>
   );
@@ -207,6 +208,7 @@ export function MStepTunnel({ labels: L }: { labels: VpnLabels }) {
       <MPanel>
         <MHint text={L.tunnelHint} />
         <MRow label={L.encryptedBand} value={L.noGap} color={VIOLET} />
+        <MHint text={L.snoopHdr} />
       </MPanel>
     </motion.div>
   );
@@ -302,7 +304,7 @@ export function MStepMap({ labels: L }: { labels: VpnLabels }) {
         <motion.g initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, ...EASE }}>
           <rect x={60} y={140} width={540} height={72} rx={26} fill="var(--card)" stroke={VIOLET} strokeWidth={2.2} strokeDasharray="8 6" />
           <Device x={130} y={176} kind="laptop" color={CYAN} scale={1.2} />
-          <Chip x={370} y={176} label={L.remoteAccess} color={VIOLET} fontSize={38} h={54} w={330} />
+          <Chip x={370} y={176} label={L.remoteAccess} color={VIOLET} fontSize={38} h={54} w={360} />
           <Wire d="M 604 176 C 620 176 626 190 640 200" color={VIOLET} width={2} />
         </motion.g>
         {/* Site-to-Site — a whole branch */}

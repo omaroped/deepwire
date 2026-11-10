@@ -28,6 +28,9 @@ export interface VpnLabels {
   tunnelLabel: string;
   encryptedBand: string;
   noGap: string;
+  /* D16: outer-header values the narration states */
+  outerSrc: string;
+  snoopHdr: string;
   snoopSees: string;
   unwrapHint: string;
   gateway: string;
@@ -64,6 +67,8 @@ export const VPN_SCENE_LABELS: Record<"ar" | "en", VpnLabels> = {
     tunnelLabel: "نفق مشفَّر",
     encryptedBand: "شريط التشفير",
     noGap: "لا فجوة فيه",
+    outerSrc: "المصدر: ⁦198.51.100.23⁩ (عنوان المقهى العام)",
+    snoopHdr: "الترويسة الخارجية المقروءة: ⁦198.51.100.23 ← 203.0.113.7 · UDP 51820⁩",
     snoopSees: "بايتات مبهمة فقط",
     unwrapHint: "الفتح عند البوابة — والرد يعود بالطريقة نفسها",
     gateway: "بوابة VPN",
@@ -100,6 +105,8 @@ export const VPN_SCENE_LABELS: Record<"ar" | "en", VpnLabels> = {
     tunnelLabel: "encrypted tunnel",
     encryptedBand: "encryption band",
     noGap: "not one gap in it",
+    outerSrc: "source: 198.51.100.23 (the café's public address)",
+    snoopHdr: "readable outer header: 198.51.100.23 → 203.0.113.7 · UDP 51820",
     snoopSees: "scrambled bytes only",
     unwrapHint: "unwrapping at the gateway — the reply returns the same way",
     gateway: "VPN gateway",

@@ -25,6 +25,7 @@ import { CONCEPT_SEEDS } from "@/content/seeds";
 import { usePlayer } from "@/hooks/usePlayer";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
+import { useBelowFoldReady } from "@/hooks/useBelowFoldReady";
 import { CameraStage } from "./camera-stage";
 import { focusRectFor } from "@/content/focus-rects";
 import { TerminalFrame, PlayerBar, NarrationPanel, LoopPanel } from "./terminal-frame";
@@ -82,6 +83,8 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
 
   const [mode, setMode] = useState<"guided" | "loop">(initialMode ?? defaultMode);
   const [tutorOpen, setTutorOpen] = useState(false);
+  /* D19: deep-dive + quiz sit under the fold on phones — mount them in a later task */
+  const belowFoldReady = useBelowFoldReady();
   const steps = useMemo(
     () => (content ? content.steps[lang] : []),
     [content, lang]
@@ -485,8 +488,8 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
 
         {/* deep-dive + quiz */}
         <div className="mt-12 space-y-14">
-          <DeepDive content={localeContent} dict={d} />
-          {quiz ? (
+          {belowFoldReady ? <DeepDive content={localeContent} dict={d} /> : null}
+          {belowFoldReady && quiz ? (
             <QuizPanel
               questions={quiz}
               lang={lang}

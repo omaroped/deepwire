@@ -1,0 +1,4 @@
+# rb-vision-mpanel green — 2026-11-06T18:49:49.374Z
+contract: MPanel non-empty text/children and visible inside viewport/card at rest — AR+EN x 390+360 x steps 1..5
+ROW COUNT: 20 rows, 0 red
+failures: 0

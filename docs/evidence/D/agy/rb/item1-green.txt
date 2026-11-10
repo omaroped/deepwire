@@ -1,0 +1,48 @@
+✓ rbkin-ar-390-s1
+✓ rbkin-ar-390-s2
+✓ rbkin-ar-390-s3
+✓ rbkin-ar-390-s4
+✓ rbkin-ar-390-s5
+✓ rbkin-ar-390-s6
+✓ rbkin-en-390-s1
+✓ rbkin-en-390-s2
+✓ rbkin-en-390-s3
+✓ rbkin-en-390-s4
+✓ rbkin-en-390-s5
+✓ rbkin-en-390-s6
+✓ rbkin-ar-360-s1
+✓ rbkin-ar-360-s2
+✓ rbkin-ar-360-s3
+✓ rbkin-ar-360-s4
+✓ rbkin-ar-360-s5
+✓ rbkin-ar-360-s6
+✓ rbkin-en-360-s1
+✓ rbkin-en-360-s2
+✓ rbkin-en-360-s3
+✓ rbkin-en-360-s4
+✓ rbkin-en-360-s5
+✓ rbkin-en-360-s6
+
+rb-kinematics-phone-fit: PASS (24/24 passed, 0 red)
+✓ rbsafety-ar-390-s1
+✓ rbsafety-ar-390-s2
+✓ rbsafety-ar-390-s3
+✓ rbsafety-ar-390-s4
+✓ rbsafety-ar-390-s5
+✓ rbsafety-en-390-s1
+✓ rbsafety-en-390-s2
+✓ rbsafety-en-390-s3
+✓ rbsafety-en-390-s4
+✓ rbsafety-en-390-s5
+✓ rbsafety-ar-360-s1
+✓ rbsafety-ar-360-s2
+✓ rbsafety-ar-360-s3
+✓ rbsafety-ar-360-s4
+✓ rbsafety-ar-360-s5
+✓ rbsafety-en-360-s1
+✓ rbsafety-en-360-s2
+✓ rbsafety-en-360-s3
+✓ rbsafety-en-360-s4
+✓ rbsafety-en-360-s5
+
+rb-safety-phone-fit: PASS (20/20 passed, 0 red)

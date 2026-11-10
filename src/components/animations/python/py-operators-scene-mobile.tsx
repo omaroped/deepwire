@@ -26,7 +26,7 @@ import { Stamp, Dot, clamp01, q2, smooth } from "./py-operators-kit";
 import { PyOperatorsArithFit, PyOperatorsPowerFit } from "./py-operators-scene-mobile-steps";
 import type { PyOperatorsLabels } from "./py-operators-labels";
 import { PyCodePanel, PyVarsTable } from "./py-code-panel"; /* D15-line: the running line + bar + the bindings table, same machinery as desktop */
-import { Hint, MCard, wrapLines, asg, StepParens } from "./py-operators-scene-mobile-parts";
+import { Hint, HintC, MCard, wrapLines, asg, StepParens } from "./py-operators-scene-mobile-parts";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 const ACC = "var(--mod-python)";
@@ -117,9 +117,11 @@ function StepFloor({ labels: L }: { labels: PyOperatorsLabels }) {
   );
 }
 
-const rungY = (i: number) => q2(322 - i * 24);
+/* ---------- step 3 (compact 390x230): the value rows ---------- */
+
 const HOP_W: Array<[number, number]> = [[0.3, 0.38], [0.42, 0.5], [0.54, 0.62]];
-const RUNGS = ["2", "4", "8", "16", "64", "256", "1024"]; /* 7 of 10 — 24 u pitch */
+const RUNGS = ["2", "4", "8", "16", "64", "256", "1024"]; /* 7 of 10 */
+const padX = (i: number) => 42 + i * 51;
 
 function climberPose(t: number): [number, number] {
   let lvl = 0, u = 0;
@@ -127,8 +129,7 @@ function climberPose(t: number): [number, number] {
     if (t >= HOP_W[k][1]) lvl = k + 1;
     else if (t >= HOP_W[k][0]) { lvl = k; u = clamp01((t - HOP_W[k][0]) / (HOP_W[k][1] - HOP_W[k][0])); }
   }
-  const y = rungY(lvl) - 10 + (rungY(Math.min(lvl + 1, 6)) - rungY(lvl)) * smooth(u);
-  return [q2(74 - 12 * Math.sin(Math.PI * u)), q2(y)];
+  return [q2(padX(lvl) + (padX(lvl + 1) - padX(lvl)) * smooth(u)), q2(147 - 7 * Math.sin(Math.PI * u))];
 }
 
 function StepLogic({ labels: L }: { labels: PyOperatorsLabels }) {

@@ -29,6 +29,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Lbl, Chip, Check, Cross, Aura, MotionTrail } from "../shared";
 import { TypedValue, SealMark } from "./py-types-kit";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 import type { PyTypesLabels } from "./py-types-labels";
 import { PY_TYPES_SCENE_T1, PY_TYPES_SCENE_T2, PY_TYPES_SCENE_X4, PY_TYPES_SCENE_T5 } from "./py-types-scene-texts";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, STAGGER } from "../motion";

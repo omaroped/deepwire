@@ -1,0 +1,7 @@
+✓ rb-vision: phone grid span (318 px) >= 80 % of 390 (312 px)
+✓ rb-vision: s5 chain card width (312 px) >= 80 % of 390 (312 px)
+✓ rb-ai: s1 conveyor belt span (768 u) >= 80 % of 960 (768 u)
+✓ rb-ai: s2 sim card width (768 u) >= 80 % of 960 (768 u)
+✓ rb-ai: s3 sim-to-real total span (780 u) >= 80 % of 960 (768 u)
+✓ rb-ai: s4 eye-to-arm span (790 u) >= 80 % of 960 (768 u)
+✓ rb-ai: s5 timeline axis span (768 u) >= 80 % of 960 (768 u)

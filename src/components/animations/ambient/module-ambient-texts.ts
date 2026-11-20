@@ -28,3 +28,9 @@ export const MODULE_AMBIENT_T5 = "أسطر برمجية تُنفَّذ سطرً�
 
 export const MODULE_AMBIENT_T6 = "كوادكوبتر يتحرك والمراوح تدور بمحاور متعاكسة";
 
+
+/* Hero node captions (networking ambient) — Arabic truth + EN mirror. */
+export const NET_NODE_LABELS = {
+  ar: { device: "جهاز", router: "موجِّه", server: "خادم" },
+  en: { device: "Device", router: "Router", server: "Server" },
+};

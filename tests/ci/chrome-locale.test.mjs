@@ -122,7 +122,7 @@ function chrome(locale) {
     ok("chrome ar: footer tagline الدقة هي المنتج", html.includes("الدقة هي المنتج"));
     ok("chrome ar: footer rights + madeWith", html.includes("ديب وير عربي — نسخة تعليمية") && html.includes("مبنيّة بحبٍّ ودقة"));
     ok(`chrome ar: footer year ${new Date().getFullYear()}`, html.includes(`· ${new Date().getFullYear()}`));
-    ok("chrome ar: DW monogram", html.includes(">DW<"));
+    ok("chrome ar: DeepWire logo mark (wire W)", html.includes('viewBox="48 160 416 232"'));
 
     /* RTL discipline: logical utilities present, physical never */
     ok("chrome ar: logical ms-auto utility (toggles row hugs the inline-end)", html.includes("ms-auto"));

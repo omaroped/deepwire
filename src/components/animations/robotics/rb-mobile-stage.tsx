@@ -75,11 +75,15 @@ export function StageBg() {
     w2c (networking scene laws), w3b (dns), w7c (r4 reserve). */
 export function MPanel({ children, className }: { children: ReactNode; className?: string }) {
   const hostRef = useRef<HTMLDivElement | null>(null);
-  const [narr, setNarr] = useState<HTMLElement | null>(null);
+  const [narr, setNarr] = useState<HTMLElement | null>(
+    () => typeof document !== "undefined" ? (document.querySelector(".concept-overlay-dialog .dw-narr-card") as HTMLElement | null) : null
+  );
   useEffect(() => {
-    const dlg = hostRef.current?.closest(".concept-overlay-dialog");
-    setNarr(dlg ? (dlg.querySelector(".dw-narr-card") as HTMLElement | null) : null);
-  }, []);
+    if (!narr) {
+      const dlg = hostRef.current?.closest(".concept-overlay-dialog");
+      setNarr(dlg ? (dlg.querySelector(".dw-narr-card") as HTMLElement | null) : null);
+    }
+  }, [narr]);
   const body = (
     <motion.div
       ref={hostRef}

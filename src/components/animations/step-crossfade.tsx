@@ -45,7 +45,7 @@ import { useLayoutEffect, useRef } from "react";
 
 export const STEP_LEAVE_MS = 200;
 export const STEP_ENTER_MS = 250;
-const STASH_REFRESH_MS = 500;
+const STASH_REFRESH_MS = 1000;
 const SETTLE_CLONE_MS = 650;
 
 export function StepCrossfade({ stepKey, children }: { stepKey: string | number; children: React.ReactNode }) {

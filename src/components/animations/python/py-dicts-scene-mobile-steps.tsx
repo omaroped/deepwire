@@ -241,9 +241,9 @@ const JUMP_X = [16, 140, 264];
 export function PyDictsJumpFit({ labels: L }: { labels: PyDictsLabels }) {
   const T = pyDictsTexts(L.lang);
   const drawers = [
-    { k: T.T9, rawK: L.lang === "ar" ? "الاسم" : "name", v: T.T3[0].v },
-    { k: T.T10, rawK: L.lang === "ar" ? "المدينة" : "city", v: T.T3[1].v },
-    { k: T.T11, rawK: L.lang === "ar" ? "العمر" : "age", v: T.T3[2].v },
+    { k: T.T9, rawK: T.T3[0].k, v: T.T3[0].v },
+    { k: T.T10, rawK: T.T3[1].k, v: T.T3[1].v },
+    { k: T.T11, rawK: T.T3[2].k, v: T.T3[2].v },
   ];
   const hot = drawers[1]; /* city / المدينة */
   return (

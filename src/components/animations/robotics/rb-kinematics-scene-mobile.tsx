@@ -295,7 +295,7 @@ export function RbKinematicsMobileScene({
           {step === 5 ? (
             (() => {
               const chips = ["x", "y", "z", "R", "P", "Y"];
-              const counter = L.lang === "ar" ? "٦" : "6";
+              const counter = new Intl.NumberFormat(L.lang).format(chips.length);
               return (
                 <g>
                   <Lbl x={195} y={120} size={28} weight={800} fill={ACC}>{counter}</Lbl>

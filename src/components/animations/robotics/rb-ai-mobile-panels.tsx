@@ -74,8 +74,8 @@ export function MStepScripted({ labels: L }: { labels: RbAiLabels }) {
       <MStage ariaLabel={L.title}>
         <StageBg />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15, duration: 0.5 }}>
-          <line x1={160} y1={346} x2={800} y2={346} stroke="var(--ink-3)" strokeWidth={2.5} />
-          {[186, 258, 330, 402, 474, 546, 618, 690, 762].map((x) => (
+          <line x1={96} y1={346} x2={864} y2={346} stroke="var(--ink-3)" strokeWidth={2.5} />
+          {[120, 192, 264, 336, 408, 480, 552, 624, 696, 768, 840].map((x) => (
             <circle key={x} cx={x} cy={352} r={7} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.8} />
           ))}
         </motion.g>
@@ -137,9 +137,9 @@ export function MStepRl({ labels: L, stepT = 0 }: { labels: RbAiLabels; stepT?: 
       <MStage ariaLabel={L.title}>
         <StageBg />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.5 }}>
-          <rect x={120} y={130} width={720} height={290} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
+          <rect x={96} y={130} width={768} height={290} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
         </motion.g>
-        <Lbl x={500} y={170} size={M_TXT_U} weight={700} fill={CYAN}>{L.simCard}</Lbl>
+        <Lbl x={480} y={170} size={M_TXT_U} weight={700} fill={CYAN}>{L.simCard}</Lbl>
         {M_GHOST_PATHS.map((pts, i) =>
           i < drawn ? (
             <g key={i}>
@@ -266,16 +266,16 @@ export function MStepVla({ labels: L }: { labels: RbAiLabels }) {
         <StageBg />
         <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15, ...EASE }}
           style={{ transformOrigin: "480px 250px" }}>
-          <rect x={360} y={190} width={240} height={120} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={2.2} />
+          <rect x={340} y={190} width={280} height={120} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={2.2} />
           <Lbl x={480} y={230} size={M_TXT_U} weight={700} fill={VIOLET}>{L.vlaModel}</Lbl>
           <Chip x={480} y={276} label="VLA" color={VIOLET} fontSize={M_CAP_U} h={56} />
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.45 }}>
-          <EyeGlyph x={150} y={244} />
-          <Lbl x={150} y={330} size={M_TXT_U} fill={INK2}>{L.imageCap}</Lbl>
+          <EyeGlyph x={110} y={244} />
+          <Lbl x={110} y={330} size={M_TXT_U} fill={INK2}>{L.imageCap}</Lbl>
         </motion.g>
         <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, ...EASE }}>
-          <Chip x={210} y={408} label={L.command} color={AMBER} fontSize={M_CAP_U} h={56} />
+          <Chip x={180} y={408} label={L.command} color={AMBER} fontSize={M_CAP_U} h={56} />
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.45 }}>
           <ArmGlyph q={VLA_Q} links={ARM_LINKS} view={M_VLA_VIEW} lang={L.lang} badges={false} />
@@ -284,9 +284,9 @@ export function MStepVla({ labels: L }: { labels: RbAiLabels }) {
           <Lbl x={800} y={444} size={M_TXT_U} fill={INK2}>{L.motionCap}</Lbl>
         </motion.g>
         <MCup x={M_VLA_TIP_PX.x + 9} y={M_VLA_TIP_PX.y - 5} />
-        <FlowDot delay={0.9} from={[178, 240]} to={[356, 252]} color={CYAN} />
-        <FlowDot delay={1.15} from={[240, 380]} to={[368, 296]} color={AMBER} />
-        <FlowDot delay={1.5} from={[604, 266]} to={[706, 250]} color={GREEN} />
+        <FlowDot delay={0.9} from={[138, 240]} to={[336, 252]} color={CYAN} />
+        <FlowDot delay={1.15} from={[200, 380]} to={[348, 296]} color={AMBER} />
+        <FlowDot delay={1.5} from={[624, 266]} to={[706, 250]} color={GREEN} />
       </MStage>
       <MPanel>
         <ACapHead labels={L} />
@@ -329,10 +329,10 @@ export function MStepToday({ labels: L }: { labels: RbAiLabels }) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <motion.path d="M 130 290 L 870 290" fill="none" stroke="var(--ink-3)" strokeWidth={2.5}
+        <motion.path d="M 96 290 L 864 290" fill="none" stroke="var(--ink-3)" strokeWidth={2.5}
           initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.15, duration: 0.7, ease: "linear" }} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85, duration: 0.3 }}>
-          {arrowHead(876, 290, 0, "var(--ink-3)", 12)}
+          {arrowHead(870, 290, 0, "var(--ink-3)", 12)}
         </motion.g>
         {M_MILESTONES.map((m, i) => (
           <motion.g key={m.tag} initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }}

@@ -60,8 +60,9 @@ const INK2 = "var(--ink-2)";
 
 /* ---------- the phone grid geometry (the band's own map) ---------- */
 /* the desktop pitch (38) cannot fit the band next to its air: the
-   phone derives its own pitch, the DATA stays the kit's */
-const M_CELL = 22;
+   phone derives its own pitch, the DATA stays the kit's.
+   Recomposed to span >= 80% stage width at 390 (318 px / 81.5%). */
+const M_CELL = 30;
 const M_GAP = 2;
 export const M_PITCH = M_CELL + M_GAP;
 const M_COLS_SPAN = PIX_COLS * M_PITCH - M_GAP;
@@ -261,6 +262,8 @@ export function MVStepDetect({ labels: L }: { labels: RbVisionLabels }) {
 
 /* ---------- s5 — the chain — see → decide → act ---------- */
 export function MVStepDecide({ labels: L }: { labels: RbVisionLabels }) {
+  const BOX_W = 312;
+  const BOX_X = Math.round((390 - BOX_W) / 2);
   const chain = [
     { label: L.chainSee, color: CYAN, y: 44 },
     { label: L.chainDecide, color: VIOLET, y: 110 },
@@ -271,7 +274,7 @@ export function MVStepDecide({ labels: L }: { labels: RbVisionLabels }) {
       <VisionStage ariaLabel={L.title}>
         {chain.map((c, i) => (
           <motion.g key={c.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.3, ...EASE }}>
-            <rect x={95} y={c.y - 20} width={200} height={40} rx={10} fill="var(--card)" stroke={c.color} strokeWidth={2} />
+            <rect x={BOX_X} y={c.y - 20} width={BOX_W} height={40} rx={10} fill="var(--card)" stroke={c.color} strokeWidth={2} />
             <Lbl x={195} y={c.y + 1} size={16} weight={700} fill={c.color}>{c.label}</Lbl>
             {i < 2 ? <line x1={195} y1={c.y + 20} x2={195} y2={c.y + 46} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="3 5" /> : null}
           </motion.g>

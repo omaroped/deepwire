@@ -40,13 +40,13 @@ const PRINT_LN = PY_FUNCTIONS_SCENE_X4.trim();
 const RESULT_REPR = `'${RESULT.slice(1, -1)}'`;
 
 /* greedy wrap at 40 chars — lines stay ≤ 333 px inside the 358 px stage */
-const wrapLines = (s: string): string[] => {
-  if (s.length <= 40) return [s];
+const wrapLines = (s: string, max = 40): string[] => {
+  if (s.length <= max) return [s];
   const out: string[] = [];
   let cur = "";
   for (const w of s.split(" ")) {
     const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 40 && cur) {
+    if (cand.length > max && cur) {
       out.push(cur);
       cur = w;
     } else {

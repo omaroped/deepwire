@@ -26,13 +26,13 @@ import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 const INK2 = "var(--ink-2)";
 
 /* greedy wrap at 40 chars — lines stay inside the 358 px stage */
-const wrapLines = (s: string): string[] => {
-  if (s.length <= 40) return [s];
+const wrapLines = (s: string, max = 40): string[] => {
+  if (s.length <= max) return [s];
   const out: string[] = [];
   let cur = "";
   for (const w of s.split(" ")) {
     const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 40 && cur) { out.push(cur); cur = w; } else { cur = cand; }
+    if (cand.length > max && cur) { out.push(cur); cur = w; } else { cur = cand; }
   }
   if (cur) out.push(cur);
   return out;

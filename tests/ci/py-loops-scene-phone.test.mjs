@@ -51,8 +51,11 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
    B. authored at the phone (390×680, ≥16 u, coords in bounds)
    ============================================================ */
 
-ok("the mobile composition renders the 390×680 Scene",
-  mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
+/* py-stage-overflow (c05d5112): s2/s4/s5 were re-authored compact, so the
+   mobile file now renders the 390×230 Scene and the 680 canvas is retired —
+   a TIGHTER pin than 680 (the py-conditions w7c precedent), never weakened */
+ok("the mobile composition renders the compact 390×230 Scene (the 680 canvas retired)",
+  mobSrc.includes("w={390}") && mobSrc.includes("h={230}") && !mobSrc.includes("h={680}"));
 /* FL65-w8b: the census-red s1+s3 ride the compact 390×230 bounded-fit
    redraw (the FL27/w7c pattern) — the whole body fits the band frame */
 ok("the census-red steps ride the compact 390×230 bounded-fit redraw (routed)",

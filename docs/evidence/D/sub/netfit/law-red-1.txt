@@ -1,0 +1,6 @@
+✗ ar 390x844 ip-address s1 one screen — ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d
+✗ ar 390x844 ip-address s2 one screen — ERROR TimeoutError: waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('[role="d

@@ -11,6 +11,7 @@
    ============================================================ */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, Clock, BarChart3, Sparkles } from "lucide-react";
 import { PauseButton } from "@/components/platform/pause-control";
@@ -29,8 +30,8 @@ import { useBelowFoldReady } from "@/hooks/useBelowFoldReady";
 import { CameraStage } from "./camera-stage";
 import { focusRectFor } from "@/content/focus-rects";
 import { TerminalFrame, PlayerBar, NarrationPanel, LoopPanel } from "./terminal-frame";
-import { DeepDive } from "./deep-dive";
-import { QuizPanel } from "./quiz/quiz-panel";
+const DeepDive = dynamic(() => import("./deep-dive").then((m) => m.DeepDive), { ssr: false });
+const QuizPanel = dynamic(() => import("./quiz/quiz-panel").then((m) => m.QuizPanel), { ssr: false });
 import { track } from "@vercel/analytics/react"; /* P2 (PRODUCT.md §3): N1/N2 events, no personal data */
 import { TutorPanel } from "./tutor-panel";
 
@@ -83,8 +84,6 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
 
   const [mode, setMode] = useState<"guided" | "loop">(initialMode ?? defaultMode);
   const [tutorOpen, setTutorOpen] = useState(false);
-  /* D19: deep-dive + quiz sit under the fold on phones — mount them in a later task */
-  const belowFoldReady = useBelowFoldReady();
   const steps = useMemo(
     () => (content ? content.steps[lang] : []),
     [content, lang]
@@ -487,46 +486,18 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
         </div>
 
         {/* deep-dive + quiz */}
-        <div className="mt-12 space-y-14">
-          {belowFoldReady ? <DeepDive content={localeContent} dict={d} /> : null}
-          {belowFoldReady && quiz ? (
-            <QuizPanel
-              questions={quiz}
-              lang={lang}
-              dict={d}
-              accentVar={accentVar}
-              bestScore={best}
-              onAttempt={(passed, score) => {
-                /* P2/N2 firstTry (ORDERS 14:51 must-fix): read the attempt
-                   count BEFORE recordQuizAttempt writes — after the write
-                   every submit would look like a retake and N2 (first-try
-                   pass rate) could never be computed. */
-                const firstTry = (useAnalyticsStore.getState().quizAttempts[conceptId] ?? 0) === 0;
-                recordQuizAttempt(conceptId, passed);
-                /* P2/N2: first-try pass rate needs the score + the first-try flag; no personal data */
-                track("quiz_submit", { conceptId, score, firstTry });
-              }}
-              onPass={(score) => {
-                /* firstTry read BEFORE recordQuizAttempt writes — the panel
-                   fires onPass before onAttempt, so the attempt count still
-                   holds previous attempts only (same rule as quiz_submit). */
-                const firstTry = (useAnalyticsStore.getState().quizAttempts[conceptId] ?? 0) === 0;
-                markSeen(conceptId);
-                recordBest(conceptId, 1);
-                /* P2/N1: steps + quiz done — the finish number */
-                track("concept_complete", { conceptId });
-                /* P2b (ORDERS 16:47): Hobby drops custom events, so the
-                   durable N1/N2 counters live in Upstash via /api/event.
-                   Fire-and-forget — analytics must never break the quiz. */
-                void fetch("/api/event", {
-                  method: "POST",
-                  headers: { "content-type": "application/json" },
-                  body: JSON.stringify({ conceptId, firstTry, score, lang }),
-                }).catch(() => {});
-              }}
-            />
-          ) : null}
-        </div>
+        <BelowFoldSection
+          content={localeContent}
+          dict={d}
+          quiz={quiz}
+          lang={lang}
+          accentVar={accentVar}
+          conceptId={conceptId}
+          best={best}
+          markSeen={markSeen}
+          recordBest={recordBest}
+          recordQuizAttempt={recordQuizAttempt}
+        />
 
         {/* AI tutor: knows the concept, the step, and the mode */}
         <TutorPanel
@@ -564,6 +535,64 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
       </div>
       </motion.div>
     </MotionConfig>
+  );
+}
+
+/* ---------- below-fold deferral (D19) ---------- */
+
+function BelowFoldSection({
+  content,
+  dict,
+  quiz,
+  lang,
+  accentVar,
+  conceptId,
+  best,
+  markSeen,
+  recordBest,
+  recordQuizAttempt,
+}: {
+  content: any;
+  dict: any;
+  quiz?: any;
+  lang: "ar" | "en";
+  accentVar: string;
+  conceptId: string;
+  best: number;
+  markSeen: (id: string) => void;
+  recordBest: (id: string, score: number) => void;
+  recordQuizAttempt: (id: string, passed: boolean) => void;
+}) {
+  const belowFoldReady = useBelowFoldReady();
+  return (
+    <div className="mt-12 space-y-14">
+      {belowFoldReady ? <DeepDive content={content} dict={dict} /> : null}
+      {belowFoldReady && quiz ? (
+        <QuizPanel
+          questions={quiz}
+          lang={lang}
+          dict={dict}
+          accentVar={accentVar}
+          bestScore={best}
+          onAttempt={(passed, score) => {
+            const firstTry = (useAnalyticsStore.getState().quizAttempts[conceptId] ?? 0) === 0;
+            recordQuizAttempt(conceptId, passed);
+            track("quiz_submit", { conceptId, score, firstTry });
+          }}
+          onPass={(score) => {
+            const firstTry = (useAnalyticsStore.getState().quizAttempts[conceptId] ?? 0) === 0;
+            markSeen(conceptId);
+            recordBest(conceptId, 1);
+            track("concept_complete", { conceptId });
+            void fetch("/api/event", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ conceptId, firstTry, score, lang }),
+            }).catch(() => {});
+          }}
+        />
+      ) : null}
+    </div>
   );
 }
 

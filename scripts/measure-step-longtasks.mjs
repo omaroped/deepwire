@@ -34,7 +34,8 @@ const NEXT_LABELS = D19.nextStepLabels ?? ["الخطوة التالية", "Next 
 const browser = await chromium.launch();
 const results = [];
 
-for (const route of D19.stepRoutes) {
+const ROUTES = process.env.D19_ROUTES ? process.env.D19_ROUTES.split(",") : D19.stepRoutes;
+for (const route of ROUTES) {
   const ctx = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,

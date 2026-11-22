@@ -26,7 +26,7 @@ export function useBelowFoldReady(): boolean {
       cancelIdleCallback?: (h: number) => void;
     };
     if (w.requestIdleCallback) {
-      const h = w.requestIdleCallback(() => setReady(true), { timeout: 1200 });
+      const h = w.requestIdleCallback(() => setReady(true), { timeout: 2500 });
       return () => w.cancelIdleCallback?.(h);
     }
     const t = window.setTimeout(() => setReady(true), 200);

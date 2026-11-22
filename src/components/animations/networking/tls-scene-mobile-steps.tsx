@@ -157,8 +157,8 @@ export function MStepKeys({ labels: L }: { labels: TlsLabels }) {
         {/* what crosses the wire — A and B, never g^ab. The wire shows in
             the 60 u gap between the chips (450–510) */}
         <line x1={140} y1={416} x2={820} y2={416} stroke="var(--ink-3)" strokeWidth={2.6} />
-        <Chip x={300} y={416} label={`A = ${L.aWire.split("= ").pop()}`} color={CYAN} fontSize={40} h={66} w={300} />
-        <Chip x={660} y={416} label={`B = ${L.bWire.split("= ").pop()}`} color={GREEN} fontSize={40} h={66} w={300} />
+        <Chip x={300} y={416} label="A = 8" color={CYAN} fontSize={40} h={66} w={300} />
+        <Chip x={660} y={416} label="B = 19" color={GREEN} fontSize={40} h={66} w={300} />
         {/* ORDERS 16:33 must-fix 1: the leader STOPS at chipTop − 4
             (466) and is painted BEFORE the box — no dash ever touches
             the label. The tap's scrambled-bytes strip is gone: at 390

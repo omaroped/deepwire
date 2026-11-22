@@ -148,7 +148,7 @@ export function PyOperatorsPowerFit({ labels: L, stepT = 1 }: { labels: PyOperat
     else if (t >= HOP_W[k][0]) { lvl = k; hu = clamp01((t - HOP_W[k][0]) / (HOP_W[k][1] - HOP_W[k][0])); }
   }
   const hx = 40 + (lvl + smoothHop(hu)) * 50;
-  const hy = 128 - 10 * Math.sin(Math.min(1, hu) * Math.PI);
+  const hy = 125 - 10 * Math.sin(Math.min(1, hu) * Math.PI);
   return (
     <Scene title={L.title} dwg="DWG PY-03 · OPERATORS" accentVar={ACC} w={390} h={230}>
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -167,12 +167,12 @@ export function PyOperatorsPowerFit({ labels: L, stepT = 1 }: { labels: PyOperat
           <Lbl x={360} y={109} size={16} anchor="end" fill={t < 0.5 ? INK2 : GREEN}>True</Lbl>
         </g>
         {/* the power wire (the ladder re-laid horizontal): 2 .. 1024 */}
-        <line x1={20} y1={140} x2={368} y2={140} stroke={INK3} strokeWidth={2} />
+        <line x1={20} y1={137} x2={368} y2={137} stroke={INK3} strokeWidth={2} />
         {RUNGS.map((v, i) => (
           <g key={v}>
-            <rect x={18 + i * 50} y={128} width={44} height={24} rx={8} fill={i === 6 ? ACC : "var(--card)"} opacity={i === 6 ? 0.14 : 1} />
-            <rect x={18 + i * 50} y={128} width={44} height={24} rx={8} fill="none" stroke={i === 6 ? ACC : "var(--hairline)"} strokeWidth={i === 6 ? 2.4 : 1.6} />
-            <Lbl x={40 + i * 50} y={144} size={16} weight={i === 6 ? 800 : 600} fill={i === 6 ? ACC : INK2}>{v}</Lbl>
+            <rect x={18 + i * 50} y={125} width={44} height={24} rx={8} fill={i === 6 ? ACC : "var(--card)"} opacity={i === 6 ? 0.14 : 1} />
+            <rect x={18 + i * 50} y={125} width={44} height={24} rx={8} fill="none" stroke={i === 6 ? ACC : "var(--hairline)"} strokeWidth={i === 6 ? 2.4 : 1.6} />
+            <Lbl x={40 + i * 50} y={141} size={16} weight={i === 6 ? 800 : 600} fill={i === 6 ? ACC : INK2}>{v}</Lbl>
           </g>
         ))}
         {/* the hopper (the climber keeps its HOP_W beats) */}
@@ -184,18 +184,18 @@ export function PyOperatorsPowerFit({ labels: L, stepT = 1 }: { labels: PyOperat
             COMPARISON FIRST (the 02:25 reopen: the ok = 7 >= 7 line's
             gate must read 7 >= 7 -> True like the code; the desktop's
             third == gate retires disclosed — the narration card names
-            == verbatim). The row re-lays at y 170 with each badge AFTER
+            == verbatim). The row re-lays at y 166 with each badge AFTER
             its verdict chip (>= 3 u air): the old x0+164 badge sat
             7 u INSIDE the True/False chip (the 02:25 cover). The
             connector stubs retire — the row had 12 spare units, the
             chips ride adjacent, the flow reads through adjacency. */}
-        {([[{ expr: "7 >= 7", op: ">=", ok: true, res: "True", at: 1.7, xExpr: 64, xOp: 90, xRes: 142, xB: 182 },
-           { expr: "7 < 3", op: "<", ok: false, res: "False", at: 2.25, xExpr: 246, xOp: 270, xRes: 324, xB: 365.5 }]][0]).map((r) => (
+        {([[{ expr: "7 >= 7", op: ">=", ok: true, res: "True", at: 1.7, xExpr: 64, xOp: 90, xRes: 142, xB: 182, wRes: 54 },
+           { expr: "7 < 3", op: "<", ok: false, res: "False", at: 2.25, xExpr: 246, xOp: 270, xRes: 324, xB: 365.5, wRes: 60 }]][0]).map((r) => (
           <g key={r.op}>
-            <Lbl x={r.xExpr} y={170} size={16} weight={700} anchor="end" fill={STAGE}>{r.expr}</Lbl>
-            <Stamp at={r.at} ox={r.xOp} oy={170} from={0.6}><Chip x={r.xOp} y={170} label={r.op} color={VIOLET} fontSize={16} h={24} /></Stamp>
-            <Stamp at={r.at + 0.7} ox={r.xRes} oy={170}><Chip x={r.xRes} y={170} label={r.res} color={r.ok ? GREEN : DANGER} fontSize={16} h={24} /></Stamp>
-            <Stamp at={r.at + 0.95} ox={r.xB} oy={170} from={0.3}>{r.ok ? <Check x={r.xB} y={170} size={16} color={GREEN} /> : <Cross x={r.xB} y={170} size={16} color={DANGER} />}</Stamp>
+            <Lbl x={r.xExpr} y={166} size={16} weight={700} anchor="end" fill={STAGE}>{r.expr}</Lbl>
+            <Stamp at={r.at} ox={r.xOp} oy={166} from={0.6}><Chip x={r.xOp} y={166} label={r.op} color={VIOLET} fontSize={16} h={24} w={44} /></Stamp>
+            <Stamp at={r.at + 0.7} ox={r.xRes} oy={166}><Chip x={r.xRes} y={166} label={r.res} color={r.ok ? GREEN : DANGER} fontSize={16} h={24} w={r.wRes} /></Stamp>
+            <Stamp at={r.at + 0.95} ox={r.xB} oy={166} from={0.3}>{r.ok ? <Check x={r.xB} y={166} size={16} color={GREEN} /> : <Cross x={r.xB} y={166} size={16} color={DANGER} />}</Stamp>
           </g>
         ))}
       </motion.g>

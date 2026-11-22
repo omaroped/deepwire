@@ -26,21 +26,21 @@ import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 const INK2 = "var(--ink-2)";
 
 /* greedy wrap at 40 chars — lines stay inside the 358 px stage */
-const wrapLines = (s: string): string[] => {
-  if (s.length <= 40) return [s];
+const wrapLines = (s: string, max = 40): string[] => {
+  if (s.length <= max) return [s];
   const out: string[] = [];
   let cur = "";
   for (const w of s.split(" ")) {
     const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 40 && cur) { out.push(cur); cur = w; } else { cur = cand; }
+    if (cand.length > max && cur) { out.push(cur); cur = w; } else { cur = cand; }
   }
   if (cur) out.push(cur);
   return out;
 };
 
 export function Hint({ text }: { text: string }) {
-  const lines = wrapLines(text).slice(0, 3);
-  const ys = lines.length >= 3 ? [54, 76, 98] : lines.length === 2 ? [58, 80] : [62];
+  const lines = wrapLines(text, 36).slice(0, 2);
+  const ys = lines.length >= 2 ? [18, 36] : [27];
   return (
     <>
       {lines.map((ln, i) => (
@@ -102,10 +102,10 @@ export function StepUnion({ labels: L }: { labels: PySetsLabels }) {
       <Hint text={L.s3Hint} />
       {/* D15-line: the union statement RUNS (bar on it) + the §8 table —
           the fake MCode band retires (the py-dicts phone idiom) */}
-      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0} lines={[
+      <PyCodePanel x={16} y={48} w={358} lineNumbers={false} size={16} active={0} lines={[
         [["result", "var(--stage-ink)"], [" = ", "var(--ink-2)"], ["s1", CYAN], [" | ", AMBER], ["s2", VIOLET]],
       ]} />
-      <PyVarsTable x={16} y={150} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
+      <PyVarsTable x={16} y={98} w={358} rowH={18} size={16} titleSize={16} title={L.varsTitle} rows={[
         { name: "s1", value: "{1, 2, 3}" }, { name: "s2", value: "{3, 4, 5}" },
         { name: "result", value: "{1, 2, 3, 4, 5}", fresh: true },
       ]} />
@@ -156,10 +156,10 @@ export function StepIntersection({ labels: L }: { labels: PySetsLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s4Hint} />
       {/* D15-line: the intersection statement RUNS (bar on it) + the §8 table */}
-      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0} lines={[
+      <PyCodePanel x={16} y={48} w={358} lineNumbers={false} size={16} active={0} lines={[
         [["result", "var(--stage-ink)"], [" = ", "var(--ink-2)"], ["s1", CYAN], [" & ", AMBER], ["s2", VIOLET]],
       ]} />
-      <PyVarsTable x={16} y={150} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
+      <PyVarsTable x={16} y={98} w={358} rowH={18} size={16} titleSize={16} title={L.varsTitle} rows={[
         { name: "s1", value: "{1, 2, 3}" }, { name: "s2", value: "{3, 4, 5}" },
         { name: "result", value: "{3}", fresh: true },
       ]} />
@@ -235,11 +235,11 @@ export function StepRace({ labels: L, stepT }: { labels: PySetsLabels; stepT: nu
       <Hint text={L.s5Hint} />
       {/* D15-line: both membership lines RUN (the bar follows the race:
           set first, the list scan after) + the §8 table grows with it */}
-      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={setVerdict < 1 ? 0 : 1} lines={[
+      <PyCodePanel x={16} y={48} w={358} lineNumbers={false} size={16} active={setVerdict < 1 ? 0 : 1} rowH={22} lines={[
         [["in_set", "var(--stage-ink)"], [" = ", "var(--ink-2)"], ["5 in my_set", GREEN]],
         [["in_list", "var(--stage-ink)"], [" = ", "var(--ink-2)"], ["5 in my_list", DANGER]],
       ]} />
-      <PyVarsTable x={16} y={176} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
+      <PyVarsTable x={16} y={114} w={358} rowH={18} size={16} titleSize={16} title={L.varsTitle} rows={[
         { name: "in_set", value: "True", fresh: trueOp > 0 && !found },
         ...(found ? [{ name: "in_list", value: "True", fresh: true }] : []),
       ]} />

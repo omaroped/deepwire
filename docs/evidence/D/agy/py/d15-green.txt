@@ -1,0 +1,3 @@
+# py-d15-panel-everywhere law green — 2026-11-22T23:12:49.890Z
+FAILURES: 0 / 300
+All 15 Python concepts show code panel + highlight + matching code line + vars table across 300 states.

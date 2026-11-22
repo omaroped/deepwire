@@ -1,0 +1,57 @@
+✓ the server is up
+PY-STAGE-OVERFLOW: 54 red rows
+   x py-loops s2 ar@390 FIT: svg ends 353px below the frame
+   x py-loops s2 ar@390 FIT: frame scrolls 353px
+   x py-loops s2 ar@390 LEAF: 19 drawn: rect@353px below, path@341px below, path@335px below, line@348px below, line@56px below, circle@344px below
+   x py-loops s4 ar@390 FIT: svg ends 353px below the frame
+   x py-loops s4 ar@390 FIT: frame scrolls 353px
+   x py-loops s4 ar@390 LEAF: 46 drawn: rect@353px below, path@341px below, path@335px below, line@348px below, line@56px below, circle@344px below
+   x py-loops s5 ar@390 FIT: svg ends 353px below the frame
+   x py-loops s5 ar@390 FIT: frame scrolls 353px
+   x py-loops s5 ar@390 LEAF: 40 drawn: rect@353px below, path@341px below, path@335px below, line@348px below, line@56px below, circle@344px below
+   x py-operators s3 ar@390 FIT: svg ends 353px below the frame
+   x py-operators s3 ar@390 FIT: frame scrolls 353px
+   x py-operators s3 ar@390 LEAF: 30 drawn: rect@353px below, path@341px below, path@335px below, line@348px below, line@56px below, circle@344px below
+   x py-types s2 ar@390 DIGITS: digit-count readout not on the stage
+   x py-loops s2 en@390 FIT: svg ends 353px below the frame
+   x py-loops s2 en@390 FIT: frame scrolls 353px
+   x py-loops s2 en@390 LEAF: 19 drawn: rect@353px below, path@341px below, path@335px below, line@348px below, line@56px below, circle@344px below
+   x py-loops s4 en@390 FIT: svg ends 353px below the frame
+   x py-loops s4 en@390 FIT: frame scrolls 353px
+   x py-loops s4 en@390 LEAF: 46 drawn: rect@353px below, path@341px below, path@335px below, line@348px below, line@56px below, circle@344px below
+   x py-loops s5 en@390 FIT: svg ends 353px below the frame
+   x py-loops s5 en@390 FIT: frame scrolls 353px
+   x py-loops s5 en@390 LEAF: 40 drawn: rect@353px below, path@341px below, path@335px below, line@348px below, line@56px below, circle@344px below
+   x py-operators s3 en@390 FIT: svg ends 353px below the frame
+   x py-operators s3 en@390 FIT: frame scrolls 353px
+   x py-operators s3 en@390 LEAF: 30 drawn: rect@353px below, path@341px below, path@335px below, line@348px below, line@56px below, circle@344px below
+   x py-types s2 en@390 DIGITS: digit-count readout not on the stage
+   x py-loops s2 ar@360 FIT: svg ends 357px below the frame
+   x py-loops s2 ar@360 FIT: frame scrolls 357px
+   x py-loops s2 ar@360 LEAF: 42 drawn: rect@357px below, path@345px below, path@341px below, line@352px below, line@86px below, circle@348px below
+   x py-loops s4 ar@360 FIT: svg ends 357px below the frame
+   x py-loops s4 ar@360 FIT: frame scrolls 357px
+   x py-loops s4 ar@360 LEAF: 50 drawn: rect@357px below, path@345px below, path@341px below, line@352px below, line@86px below, circle@348px below
+   x py-loops s5 ar@360 FIT: svg ends 357px below the frame
+   x py-loops s5 ar@360 FIT: frame scrolls 357px
+   x py-loops s5 ar@360 LEAF: 40 drawn: rect@357px below, path@345px below, path@341px below, line@352px below, line@86px below, circle@348px below
+   x py-operators s3 ar@360 FIT: svg ends 357px below the frame
+   x py-operators s3 ar@360 FIT: frame scrolls 357px
+   x py-operators s3 ar@360 LEAF: 35 drawn: rect@357px below, path@345px below, path@341px below, line@352px below, line@86px below, circle@348px below
+   x py-operators s3 ar@360 LEAF: 40 drawn: rect@357px below, path@345px below, path@341px below, line@352px below, line@86px below, circle@348px below
+   x py-types s2 ar@360 DIGITS: digit-count readout not on the stage
+   x py-loops s2 en@360 FIT: svg ends 357px below the frame
+   x py-loops s2 en@360 FIT: frame scrolls 357px
+   x py-loops s2 en@360 LEAF: 42 drawn: rect@357px below, path@345px below, path@341px below, line@352px below, line@86px below, circle@348px below
+   x py-loops s4 en@360 FIT: svg ends 357px below the frame
+   x py-loops s4 en@360 FIT: frame scrolls 357px
+   x py-loops s4 en@360 LEAF: 50 drawn: rect@357px below, path@345px below, path@341px below, line@352px below, line@86px below, circle@348px below
+   x py-loops s5 en@360 FIT: svg ends 357px below the frame
+   x py-loops s5 en@360 FIT: frame scrolls 357px
+   x py-loops s5 en@360 LEAF: 40 drawn: rect@357px below, path@345px below, path@341px below, line@352px below, line@86px below, circle@348px below
+   x py-operators s3 en@360 FIT: svg ends 357px below the frame
+   x py-operators s3 en@360 FIT: frame scrolls 357px
+   x py-operators s3 en@360 LEAF: 35 drawn: rect@357px below, path@345px below, path@341px below, line@352px below, line@86px below, circle@348px below
+   x py-operators s3 en@360 LEAF: 40 drawn: rect@357px below, path@345px below, path@341px below, line@352px below, line@86px below, circle@348px below
+   x py-types s2 en@360 DIGITS: digit-count readout not on the stage
+✗ py stage drawings fit the phone stage (390+360, AR+EN) — got false, want true

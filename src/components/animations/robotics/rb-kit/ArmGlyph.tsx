@@ -37,6 +37,9 @@ export interface ArmGlyphProps {
      compositions: at the 0.352 mobile scale 10.5 u renders 3.7 px —
      an invisible smudge and a textsize violation. */
   badges?: boolean;
+  /** screen-space scene strokes the badges must also keep clear of (e.g.
+   *  a reach-ring polyline drawn by the host scene); half-ink 1 u each. */
+  avoid?: ReadonlyArray<{ a: { x: number; y: number }; b: { x: number; y: number } }>;
   view?: View;
   /** L6 (Director 14:05): REQUIRED, no default — a silently-"ar" default
    *  rendered Arabic-Indic digits on EN pages. tsc now catches every caller. */
@@ -129,6 +132,7 @@ export function ArmGlyph({
   gripper = "open",
   show = {},
   badges = true,
+  avoid = [],
   view = makeView({ x: 70, y: 250 }, 150),
   lang,
 }: ArmGlyphProps) {
@@ -231,6 +235,7 @@ export function ArmGlyph({
           { a: { x: base.x - 30, y: base.y }, b: { x: base.x - 20, y: base.y + 24 }, hw: 0.7 },
           { a: { x: base.x + 30, y: base.y }, b: { x: base.x + 20, y: base.y + 24 }, hw: 0.7 },
           { a: { x: base.x - 62, y: base.y + 24 }, b: { x: base.x + 62, y: base.y + 24 }, hw: 1 },
+          ...avoid.map((v) => ({ a: v.a, b: v.b, hw: 1 })),
         ];
         const circles: BadgeCirc[] = joints.map((_, k) => ({
           c: view.toScreen(joints[k]),

@@ -144,6 +144,7 @@ const closeHard = async (b, label) => {
    poisoned party (a font request that never completes stalls every later
    page); stop it and spawn a fresh one (the build is reused, ~3 s). */
 const restartServer = async () => {
+  if (process.env.RB_BASE_URL) return true; // an external (dev) server is not ours to restart
   try { await server.stop(); } catch {}
   const fresh = await ensureStandaloneServer();
   server.base = fresh.base;
@@ -371,7 +372,12 @@ const selftestFn = new Function(
 );
 
 /* ---------- driver ---------- */
-const server = await ensureStandaloneServer();
+/* RB_BASE_URL=http://localhost:3114 — judge an already-running (dev) server
+   instead of building the standalone one; driver knob only, the detector is
+   identical. Unset (CI) = the production standalone server as before. */
+const server = process.env.RB_BASE_URL
+  ? { base: process.env.RB_BASE_URL, up: true, logs: [], stop: async () => {} }
+  : await ensureStandaloneServer();
 ok(`the standalone production server is up`, server.up);
 ok(
   `the robotics corpus is present (15 concepts, ${concepts.length} in this run)`,

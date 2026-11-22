@@ -58,7 +58,11 @@ import {
   ACC, AMBER, GREEN,
   STAMP, VIEW, arcPathW, fmtPt, fk, poseArcs, Triad,
 } from "./rb-kinematics-kit";
-import { ANCHORS, CHAIN, LINKS, poseAt, sway } from "./rb-kinematics-poses";
+import { ANCHORS, CHAIN, DOME, LINKS, poseAt, sway } from "./rb-kinematics-poses";
+
+/* the workspace step's dome polyline (screen space): the arm's joint badges
+   keep clear of it (label-crossing law, rb-kinematics s5 badge 3) */
+const DOME_AVOID = DOME.slice(1).map((p, i) => ({ a: VIEW.toScreen(DOME[i]), b: VIEW.toScreen(p) }));
 
 /* ---------- §7 D3: the step-morph adoption (T1/T2/T5) ----------
    The arm is ONE persistent object across steps 0–4 — a single
@@ -167,7 +171,7 @@ export function RbKinematicsScene({ step, stepT = 0, labels }: GuidedSceneProps<
       {hasArm(step) || (m.active && hasArm(m.from)) ? (
         <g opacity={armOpacity}>
           {/* the shared rb-kit glyph pinned to the ONE derived view of the kit */}
-          <ArmGlyph q={pose} links={LINKS} view={VIEW} lang={L.lang} show={{ frames: step === 2 }} />
+          <ArmGlyph q={pose} links={LINKS} view={VIEW} lang={L.lang} show={{ frames: step === 2 }} avoid={step === 4 ? DOME_AVOID : undefined} />
         </g>
       ) : null}
       {/* T2 enter: the incoming step mounts after the morph settles */}

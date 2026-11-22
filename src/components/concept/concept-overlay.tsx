@@ -552,9 +552,9 @@ function BelowFoldSection({
   recordBest,
   recordQuizAttempt,
 }: {
-  content: any;
-  dict: any;
-  quiz?: any;
+  content: React.ComponentProps<typeof DeepDive>["content"];
+  dict: React.ComponentProps<typeof DeepDive>["dict"];
+  quiz?: React.ComponentProps<typeof QuizPanel>["questions"];
   lang: "ar" | "en";
   accentVar: string;
   conceptId: string;

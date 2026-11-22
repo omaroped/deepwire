@@ -297,11 +297,11 @@ export function RbKinematicsMobileScene({
               const chips = ["x", "y", "z", "R", "P", "Y"];
               return (
                 <g>
-                  <Lbl x={195} y={120} size={28} weight={800} fill={ACC}>{L.counter}</Lbl>
+                  <Lbl x={195} y={126} size={28} weight={800} fill={ACC}>{L.counter}</Lbl>
                   {chips.map((c, i) => (
-                    <Chip key={c} x={45 + i * 60} y={150} label={c} color={i < 3 ? CYAN : AMBER} fontSize={16} h={26} />
+                    <Chip key={c} x={45 + i * 60} y={155} label={c} color={i < 3 ? CYAN : AMBER} fontSize={16} h={26} />
                   ))}
-                  <Chip x={183} y={190} w={150} label={L.verdict} color={GREEN} fontSize={16} h={28} />
+                  <Chip x={183} y={192} label={L.verdict} color={GREEN} fontSize={16} h={28} />
                   <Check x={347} y={190} size={15} color={GREEN} />
                 </g>
               );

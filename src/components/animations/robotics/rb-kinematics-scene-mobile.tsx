@@ -295,10 +295,9 @@ export function RbKinematicsMobileScene({
           {step === 5 ? (
             (() => {
               const chips = ["x", "y", "z", "R", "P", "Y"];
-              const counter = L.lang === "ar" ? "٦" : "6";
               return (
                 <g>
-                  <Lbl x={195} y={120} size={28} weight={800} fill={ACC}>{counter}</Lbl>
+                  <Lbl x={195} y={120} size={28} weight={800} fill={ACC}>{L.counter}</Lbl>
                   {chips.map((c, i) => (
                     <Chip key={c} x={45 + i * 60} y={150} label={c} color={i < 3 ? CYAN : AMBER} fontSize={16} h={26} />
                   ))}

@@ -139,7 +139,7 @@ export const macAddress: BilingualConcept = {
       },
       {
         id: "oui",
-        title: "The maker half and the card half",
+        title: "Maker half and the card half",
         narration:
           "The idea: a dividing line cuts the address in two: one half names the manufacturer and the other names the card itself: on stage three green pairs 3C:5A:B4 labelled OUI and three violet pairs 9F:1E:02 labelled the card's number. Worked example: 3 pairs × 8 bits = 24 bits for the maker and 24 bits for the card, so each maker can produce 16,777,216 cards (two raised to the power 24) under its single identifier. Common mistake: that the OUI reveals who owns the device or where it is — no; it reveals only the manufacturer, and who uses the card and where does not appear in the address. In real life: the IEEE grants the identifiers to companies and publishes the list openly, and tools such as Wireshark turn the first three pairs into the company name.",
         duration: 12,

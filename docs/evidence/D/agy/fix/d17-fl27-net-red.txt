@@ -1,0 +1,27 @@
+FL27-net — §8 teaching text on every step of the 15 networking concepts (AR first, no English in AR)
+✓ http-https: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ ip-address: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ nat: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ osi: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ packets: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ ports: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ router-switch: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ subnetting: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ tcp-udp: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ tls: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+— the missing-fields census (the worklist; RED until empty)
+  ✗ dhcp s4 AR unknown Latin: yiaddr
+  ✗ dns s2 AR unknown Latin: NS | com. NS | example.com. NS | example.com. A
+  ✗ dns s3 AR unknown Latin: NS | a.gtld-servers.net
+  ✗ firewall s4 AR unknown Latin: conn 1 · 192.168.1.20:52113 → 93.184.216.34:443 · TCP
+  ✗ mac-address s4 AR unknown Latin: A4:E9:1C:07:5D:33 | 68:11:7B:2A:C4:90 | E2:8F:44:B1:06:7E
+  ✗ vpn s3 AR unknown Latin: 198.51.100.23 ← 203.0.113.7 · UDP 51820
+✓ ALLOW floor (may only grow)
+✓ selftest: an un-isolated stray English word is a token and fails ALLOW
+✓ selftest: a stray English word inside an isolate still fails ALLOW (no code-span exemption)
+✓ selftest: a bare MAC string is one token
+✓ selftest: an isolated code expression is one token
+✓ selftest: an underscore identifier is one token
+✓ every networking concept audited
+— summary
+fl27-net-teaching: 6 missing-field row(s) across 5 concept(s) — RED

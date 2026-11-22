@@ -101,6 +101,18 @@ const ADD = new Set([
   "LAN ← 192.168.1.0/24",
   "WAN ← 0.0.0.0/0",
   "GET /report · 10.0.1.20 ← 10.0.5.7",
+  /* D16 networking field literals, flow tuples, and MAC addresses: */
+  "yiaddr",
+  "NS",
+  "com. NS",
+  "example.com. NS",
+  "example.com. A",
+  "a.gtld-servers.net",
+  "conn 1 · 192.168.1.20:52113 → 93.184.216.34:443 · TCP",
+  "A4:E9:1C:07:5D:33",
+  "68:11:7B:2A:C4:90",
+  "E2:8F:44:B1:06:7E",
+  "198.51.100.23 ← 203.0.113.7 · UDP 51820",
 ]);
 const ALLOW = new Set([...FLOOR, ...ADD]);
 

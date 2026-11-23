@@ -267,13 +267,13 @@ const ALLOWED = [
    * Director-ACCEPTED frames): documented here so the laws stay general ---- */
   {
     scene: "dhcp", step: "MStepOffer", locale: "en", kind: "glyph",
-    text: "Dot@160,333", target: "rect@110,258 740×266",
+    text: "Dot@160,320", target: "rect@110,246 740×290",
     why: "the bundle row's own bullet dot (r=4.5, fill=b.color) inside the offer card — part of the row composition, not an overlay",
     owner: "w2", deleteWhen: "the bundle rows change shape (re-check then)",
   },
   {
     scene: "dhcp", step: "MStepOffer", locale: "en", kind: "glyph",
-    text: "Dot@160,333", target: "rect@140,316 680×34",
+    text: "Dot@160,320", target: "rect@140,299 680×42",
     why: "the bundle row's own bullet dot inside its OWN row rect (the extractor's leading-term eval sees the i=0 row) — by construction",
     owner: "w2", deleteWhen: "the bundle rows change shape (re-check then)",
   },
@@ -303,13 +303,13 @@ const ALLOWED = [
   },
   {
     scene: "mac-address", step: "MStepLocal", locale: "en", kind: "glyph",
-    text: "Dot@470,310", target: "rect@36,64 888×284",
+    text: "Dot@470,326", target: "rect@36,64 888×284",
     why: "the blue legend dot (r=7) inside the local-table card — part of the legend composition",
     owner: "w2", deleteWhen: "the legend changes (re-check then)",
   },
   {
     scene: "mac-address", step: "MStepLocal", locale: "en", kind: "glyph",
-    text: "Dot@770,310", target: "rect@36,64 888×284",
+    text: "Dot@770,326", target: "rect@36,64 888×284",
     why: "the green legend dot (r=7) inside the local-table card — same legend composition",
     owner: "w2", deleteWhen: "the legend changes (re-check then)",
   },
@@ -587,6 +587,15 @@ function resolveChild(raw, labels, locale, consts, ctx) {
       /* a bare L.key segment, or literal text around it */
       const bare = seg.match(/^(?:\s*)L\.(\w+)(?:\s*)$/);
       if (bare) { segOut += resolveKey(bare[1], labels, locale, consts); continue; }
+      /* a LITERAL-indexed string-tuple label (L.portTags[3]) — the unroll has
+       * already bound the map index; an out-of-range or non-string cell refuses */
+      const idxd = seg.match(/^(?:\s*)L\.(\w+)\[(\d+)\](?:\s*)$/);
+      if (idxd) {
+        const arr = labels?.[locale]?.[idxd[1]];
+        const cell = Array.isArray(arr) ? arr[Number(idxd[2])] : undefined;
+        if (typeof cell !== "string") throw new SkipSite(`unresolved label cell L.${idxd[1]}[${idxd[2]}]`);
+        segOut += cell; continue;
+      }
       const withKey = seg.split(/L\.(\w+)/);
       if (withKey.length > 1) {
         segOut += withKey[0].replace(/[`"]/g, "");
@@ -2001,12 +2010,12 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
        positive). Green-after: the LIVE scene holds no firing (the 452u card,
        the ALLOWED entry deleted — any live firing fails the main run red). */
     const osiSrc = fs.readFileSync(path.join(NET, "osi-scene-mobile-steps.tsx"), "utf8");
-    const fixedCard = "x={74} y={240} width={452} height={100}";
-    const rejectedCard = "x={100} y={240} width={340} height={100}";
+    const fixedCard = "x={74} y={240} width={452} height={112}";
+    const rejectedCard = "x={100} y={240} width={340} height={112}";
     const stale = osiSrc
       .replace(fixedCard, rejectedCard)
-      .replaceAll("<Lbl x={300} y={276} size={38} weight={700} fill={FLOOR_COLORS[0]} anchor=\"middle\">", "<Lbl x={270} y={276} size={38} weight={700} fill={FLOOR_COLORS[0]} anchor=\"middle\">")
-      .replaceAll("<Lbl x={300} y={318} size={38} fill=\"var(--ink-2)\" anchor=\"middle\">", "<Lbl x={270} y={318} size={38} fill=\"var(--ink-2)\" anchor=\"middle\">");
+      .replaceAll("<Lbl x={300} y={272} size={38} weight={700} fill={FLOOR_COLORS[0]} anchor=\"middle\">", "<Lbl x={270} y={272} size={38} weight={700} fill={FLOOR_COLORS[0]} anchor=\"middle\">")
+      .replaceAll("<Lbl x={300} y={326} size={38} fill=\"var(--ink-2)\" anchor=\"middle\">", "<Lbl x={270} y={326} size={38} fill=\"var(--ink-2)\" anchor=\"middle\">");
     ok(`selftest (fixture): the stale-geometry patch applied (card x=100 w=340, labels at 270 — the old PNG)`, stale !== osiSrc && stale.includes(rejectedCard));
     const labelsMod = await import(path.join(NET, "osi-labels.ts"));
     const osiStale = extractScene("osi", stale, labelsMod.OSI_SCENE_LABELS);
@@ -2027,6 +2036,7 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
       .replace("x={170} y={96} width={620} height={110}", "x={170} y={105} width={620} height={100}")
       .replace("<Lbl x={480} y={174} size={38} weight={700} anchor=\"middle\" fill={GREEN}>", "<Lbl x={480} y={188} size={38} weight={700} anchor=\"middle\" fill={GREEN}>")
       .replace("x={175} y={150} width={610} height={50}", "x={190} y={161} width={580} height={38}")
+      .replace("{L.connRowShort}", "{L.connRow}") /* the rejected band carried the full ~593u token line; the live scene shows the short «conn 1 · :52113 → :443» line */
       .replace("<Chip x={480} y={130} label={L.whitelist} color={GREEN} fontSize={38} h={54} w={478} />", "<Chip x={480} y={130} label={L.whitelist} color={GREEN} fontSize={38} h={54} w={440} />");
     ok(`selftest (fixture): the stale-geometry patches applied (band 580 @ y=188, whitelist w=440 — the P0b PNGs)`, stale !== fwSrc && stale.includes("width={580}") && stale.includes("w={440}"));
     const labelsMod = await import(path.join(NET, "firewall-labels.ts"));
@@ -2112,8 +2122,8 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
   ok(`selftest (unroll): every tcp-udp dynamic site resolved — skipped 23 → ${tcp.skipped}`, tcp.skipped === 0);
   ok(`selftest (unroll): the extractor now sees the helper-expanded card titles, the mapped datagram labels and the use-case rows (texts ${tcp.texts}, targets ${tcp.targets})`, tcp.texts >= 18 && tcp.targets >= 16);
   const tcpSrc = fs.readFileSync(path.join(NET, "tcp-udp-scene-mobile-steps.tsx"), "utf8");
-  const stale = tcpSrc.replace('<Lbl x={530} y={y} size={40} fill={DANGER} anchor="start">', '<Lbl x={470} y={y} size={40} fill={DANGER} anchor="start">');
-  ok(`selftest (fixture): the stale-geometry patch applied (lost-row label 530 → 470, onto the Cross)`, stale !== tcpSrc && stale.includes('<Lbl x={470} y={y} size={40} fill={DANGER} anchor="start">'));
+  const stale = tcpSrc.replace('<Lbl x={530} y={y + 34} size={40} fill={DANGER} anchor="start">', '<Lbl x={470} y={y + 34} size={40} fill={DANGER} anchor="start">');
+  ok(`selftest (fixture): the stale-geometry patch applied (lost-row label 530 → 470, onto the Cross)`, stale !== tcpSrc && stale.includes('<Lbl x={470} y={y + 34} size={40} fill={DANGER} anchor="start">'));
   const tcpLabelsMod = await import(path.join(NET, "tcp-udp-labels.ts"));
   const staleRep = extractScene("tcp-udp", stale, tcpLabelsMod.TCP_UDP_SCENE_LABELS);
   const hit = staleRep.findings.find((f) => f.step === "MStepSpeed" && f.locale === "en" && f.text === "L:lostNoRetry" && f.target === "Cross@492,354");
@@ -2137,12 +2147,12 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
   ok(`selftest (strict parseAttrs): y={84 + 92} parses as 176 (the ports socket card chip position) — not the legacy 84 prefix`, parseAttrs(attrs, {}, "en", empty, true).y === 176);
   ok(`selftest (legacy parseAttrs): non-strict keeps the legacy prefix read (84) — no behavior change outside UNROLLED_SLUGS`, parseAttrs(attrs, {}, "en", empty).y === 84);
   const tcpSrc2 = fs.readFileSync(path.join(NET, "tcp-udp-scene-mobile-steps.tsx"), "utf8");
-  const stalePill = tcpSrc2.replace("x={745} y={y + 2} width={150} height={56}", "x={780} y={y + 10} width={100} height={40}");
-  ok(`selftest (fixture): the stale-pill patch applied (use-case badge 745/150×56 → 780/100×40 — the pre-strict-parse geometry)`, stalePill !== tcpSrc2 && stalePill.includes("height={40}"));
+  const stalePill = tcpSrc2.replace("x={640} y={y + 2} width={255} height={56}", "x={718} y={y + 10} width={100} height={40}");
+  ok(`selftest (fixture): the stale-pill patch applied (use-case badge 640/255×56 → 718/100×40 (re-centred on the live label x=768) — the pre-strict-parse geometry)`, stalePill !== tcpSrc2 && stalePill.includes("height={40}"));
   const stalePillRep = extractScene("tcp-udp", stalePill, (await import(path.join(NET, "tcp-udp-labels.ts"))).TCP_UDP_SCENE_LABELS);
-  const poke = stalePillRep.contain.find((f) => f.kind === "box" && f.step === "MStepUseCases" && f.locale === "en" && f.text === "TCP" && f.container === "rect@780,86 100×40");
+  const poke = stalePillRep.contain.find((f) => f.kind === "box" && f.step === "MStepUseCases" && f.locale === "en" && f.text === "L:portTags" && f.container === "rect@718,86 100×40");
   ok(`selftest (red-before): the stricter parse fires on the stale 40-tall badge (the 40u label pokes ${poke ? poke.pokeY : "?"}u past its bottom — invisible while parseAttrs dropped strict)`, poke != null && poke.pokeY > 0);
-  ok(`selftest (green-after): the live content-sized badge carries «TCP»/«UDP» — no MStepUseCases containment firing at AR or EN`, !reports.find((r) => r.slug === "tcp-udp").contain.some((f) => f.step === "MStepUseCases" && f.kind === "box"));
+  ok(`selftest (green-after): the live content-sized badge carries the «TCP 443»/«UDP 5004» port tags — no MStepUseCases containment firing at AR or EN`, !reports.find((r) => r.slug === "tcp-udp").contain.some((f) => f.step === "MStepUseCases" && f.kind === "box"));
 }
 
 /* ---------- selftest: the ports unroll proof (P0b-unroll scene 2, ORDERS 02:50) ---------- */
@@ -2269,8 +2279,8 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
   ok(`selftest (unroll): the extractor sees the handshake/cert/keys/session/finished rows (texts ${tls.texts} ≥ 28 — was 20 pre-unroll)`, tls.texts >= 28);
   const tlsLabelsMod = await import(path.join(NET, "tls-labels.ts"));
   const tlsSrc = fs.readFileSync(path.join(NET, "tls-scene-mobile-steps.tsx"), "utf8");
-  const staleTail = tlsSrc.replace("${L.sendsLabel}: A = g^a", "${L.sendsLabel}: A = ${opaqueOf(0)}");
-  ok(`selftest (fixture): the opaque-tail patch applied (the g^a literal → an opaque interpolation — the honest-skip shape)`, staleTail !== tlsSrc && staleTail.includes("opaqueOf(0)"));
+  const staleTail = tlsSrc.replace("${L.sendsLabel}: ${L.aWire}", "${L.sendsLabel}: ${opaqueOf(0)}");
+  ok(`selftest (fixture): the opaque-tail patch applied (the L.aWire tail → an opaque interpolation — the honest-skip shape)`, staleTail !== tlsSrc && staleTail.includes("opaqueOf(0)"));
   const staleTailRep = extractScene("tls", staleTail, tlsLabelsMod.TLS_SCENE_LABELS);
   ok(`selftest (red-before): the opaque interpolation refuses (skipped ${staleTailRep.skipped} > 0 \u2014 the round-5 tail fix renders literal tails, never unknown expressions)`.replace("\\u2014", "\u2014"), staleTailRep.skipped > 0);
   ok(`selftest (green-after): the live tls holds ZERO un-allow-listed firings at AR and EN`, live.find((f) => f.scene === "tls") == null && liveContain.find((f) => f.scene === "tls") == null);

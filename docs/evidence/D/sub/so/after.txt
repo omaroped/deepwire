@@ -1,0 +1,159 @@
+✓ dhcp: the steps file imports its labels module
+✓ dhcp: labels export DHCP_SCENE_LABELS carries ar + en
+✓ dns: the steps file imports its labels module
+✓ dns: labels export DNS_SCENE_LABELS carries ar + en
+✓ firewall: the steps file imports its labels module
+✓ firewall: labels export FIREWALL_SCENE_LABELS carries ar + en
+✓ http-https: the steps file imports its labels module
+✓ http-https: labels export HTTP_HTTPS_SCENE_LABELS carries ar + en
+✓ ip-address: the steps file imports its labels module
+✓ ip-address: labels export IP_ADDRESS_SCENE_LABELS carries ar + en
+✓ mac-address: the steps file imports its labels module
+✓ mac-address: labels export MAC_ADDRESS_SCENE_LABELS carries ar + en
+✓ nat: the steps file imports its labels module
+✓ nat: labels export NAT_SCENE_LABELS carries ar + en
+✓ osi: the steps file imports its labels module
+✓ osi: labels export OSI_SCENE_LABELS carries ar + en
+✓ packets: the steps file imports its labels module
+✓ packets: labels export PACKETS_SCENE_LABELS carries ar + en
+✓ ports: the steps file imports its labels module
+✓ ports: labels export PORTS_SCENE_LABELS carries ar + en
+✓ router-switch: the steps file imports its labels module
+✓ router-switch: labels export ROUTER_SWITCH_SCENE_LABELS carries ar + en
+✓ subnetting: the steps file imports its labels module
+✓ subnetting: labels export SUBNETTING_SCENE_LABELS carries ar + en
+✓ tcp-udp: the steps file imports its labels module
+✓ tcp-udp: labels export TCP_UDP_SCENE_LABELS carries ar + en
+✓ tls: the steps file imports its labels module
+✓ tls: labels export TLS_SCENE_LABELS carries ar + en
+✓ vpn: the steps file imports its labels module
+✓ vpn: labels export VPN_SCENE_LABELS carries ar + en
+✓ skipped-sites ratchet: 56 ≤ 57 (the count may only go down — ORDERS 2026-10-29 (c))
+✓ every networking phone scene parsed (15 files)
+✓ the gate resolves real geometry: 407 text sites × 185 boxes (56 dynamic sites skipped)
+✓ dhcp: coverage floor (≥10 texts, ≥3 boxes) — got 16/13
+✓ dns: coverage floor (≥15 texts, ≥5 boxes) — got 21/17
+✓ firewall: coverage floor (≥8 texts, ≥3 boxes) — got 18/22
+✓ http-https: coverage floor (≥12 texts, ≥4 boxes) — got 44/6
+✓ ip-address: coverage floor (≥10 texts, ≥2 boxes) — got 49/5
+✓ mac-address: coverage floor (≥20 texts, ≥7 boxes) — got 54/11
+✓ nat: coverage floor (≥10 texts, ≥2 boxes) — got 14/3
+✓ osi: coverage floor (≥7 texts, ≥3 boxes) — got 7/3
+✓ packets: coverage floor (≥8 texts, ≥3 boxes) — got 23/8
+✓ ports: coverage floor (≥10 texts, ≥3 boxes) — got 33/10
+✓ router-switch: coverage floor (≥8 texts, ≥3 boxes) — got 16/17
+✓ subnetting: coverage floor (≥8 texts, ≥3 boxes) — got 23/7
+✓ tcp-udp: coverage floor (≥7 texts, ≥5 boxes) — got 36/23
+✓ tls: coverage floor (≥18 texts, ≥9 boxes) — got 28/15
+✓ vpn: coverage floor (≥22 texts, ≥10 boxes) — got 25/25
+✓ no un-allow-listed text×icon/chip/glyph intersection in any networking phone scene (AR+EN)
+✓ the containment law resolves real parents: 402 text-in-box checks + 160 pill contracts + 136 panel rows (AR+EN)
+✓ the metric tables cover the actual strings: 0 unmodeled char(s) []
+✓ dhcp: containment floor (≥20 text-in-box checks, ≥0 panel rows) — got 20/2
+✓ dns: containment floor (≥2 text-in-box checks, ≥10 panel rows) — got 2/14
+✓ firewall: containment floor (≥6 text-in-box checks, ≥0 panel rows) — got 6/4
+✓ http-https: containment floor (≥8 text-in-box checks, ≥16 panel rows) — got 62/16
+✓ ip-address: containment floor (≥4 text-in-box checks, ≥16 panel rows) — got 62/16
+✓ mac-address: containment floor (≥24 text-in-box checks, ≥14 panel rows) — got 78/18
+✓ nat: containment floor (≥0 text-in-box checks, ≥0 panel rows) — got 0/0
+✓ osi: containment floor (≥4 text-in-box checks, ≥0 panel rows) — got 4/4
+✓ packets: containment floor (≥4 text-in-box checks, ≥0 panel rows) — got 20/0
+✓ ports: containment floor (≥2 text-in-box checks, ≥8 panel rows) — got 34/10
+✓ router-switch: containment floor (≥14 text-in-box checks, ≥0 panel rows) — got 14/6
+✓ subnetting: containment floor (≥16 text-in-box checks, ≥4 panel rows) — got 16/12
+✓ tcp-udp: containment floor (≥2 text-in-box checks, ≥4 panel rows) — got 30/10
+✓ tls: containment floor (≥12 text-in-box checks, ≥8 panel rows) — got 24/12
+✓ vpn: containment floor (≥30 text-in-box checks, ≥11 panel rows) — got 30/12
+✓ no un-allow-listed containment violation in any networking phone scene (AR+EN) — text fits its card/pill, panel rows fit the card
+✓ selftest (fixture): the stale-geometry patch applied (icon 604 / label 740 — the ORDERS 14:07 PNG)
+✓ selftest (red-before): the detector fires on the rejected vpn EN s4 geometry (Check 604 ∩ «wrapper removed», ORDERS 14:07 PNG)
+✓ selftest (precision): the shorter AR string «نُزع الغلاف» clears the icon — no false positive
+✓ selftest (green-after): the live vpn scene has no Check ∩ «wrapper removed» finding in either locale (w2's Law-7c fix holds)
+✓ calibration: «the reply returns wrappe…» measures 11.69em (canvas 11.68em ±0.15) — the vpn s4 pill string — the pill contract must fire on it
+✓ calibration: «… silence … no retransmi…» measures 22.81em (canvas 22.79em ±0.15) — the tcp-udp s3 banner string — must stay within CONTAIN_TOL of its banner
+✓ calibration: «exactly as it was writte…» measures 10.79em (canvas 10.75em ±0.15) — the osi s5 line — must fire (visible poke in the PNG)
+✓ selftest (fixture): the stale-geometry patch applied (reply pill x=440 w=440 — the ORDERS 16:49 PNG)
+✓ selftest (red-before): the pill contract fires on the rejected vpn EN s4 fixture (label + 22u exceeds the w=440 pill by 26.2u — the ORDERS 16:49 PNG)
+✓ selftest (red-before): the panel-row law fires on the rejected EN label fixture (label+value overflow the 296px card by 23px — the clipped «10.0.1.2(»)
+✓ selftest (precision): the AR pill string «الرد يعود مغلفًا» satisfies the pill contract — no false positive
+✓ selftest (precision): the AR panel row fits the card — no false positive
+✓ selftest (precision): the tcp-udp s3 banner is the NAMED CONTAIN_TOL=4 rider (the ORDERS 16:44 (b) protocol — 13u over, canvas-measured, passed by eye twice)
+✓ selftest (fixture): the stale-geometry patch applied (card x=100 w=340, labels at 270 — the old PNG)
+✓ selftest (red-before): the detector fires on the rejected osi EN s5 card (340u card vs the 408.5u line — the old PNG)
+✓ selftest (precision): the shorter AR «كما كُتبت تمامًا» clears the old card — no false positive
+✓ selftest (green-after): the live osi s5 holds NO containment firing for the bare-message card (the 452u card carries the 408.5u line — the un-hide audit fix)
+✓ selftest (fixture): the stale-geometry patches applied (band 580 @ y=188, whitelist w=440 — the P0b PNGs)
+✓ selftest (red-before): the detector fires on the rejected firewall EN connRow band (580u band vs the ~593u line)
+✓ selftest (red-before): the AR connRow rider fires on the same fixture
+✓ selftest (red-before): the AR whitelist pill contract fires on the rejected w=440 chip (label+22 > 440 by 32.3u)
+✓ selftest (green-after): the live firewall holds NONE of the three rejected firings (the 610u band + the w=478 chip — the un-hide audit fix)
+✓ selftest (green-after): the live vpn s4 holds NONE of the rejected firings (the pill contract + the panel row died with the re-land)
+✓ selftest (list tightness): every live vpn containment firing is a named ALLOWED entry — nothing un-listed
+✓ selftest (green-after): the SSR-floor law is silent on nat s1/s2 AR+EN — the chips author w (was: the 46u first-paint pill vs a ~96u label, the nat-s1-ar-zoom.png defect)
+✓ selftest (fixture): the packets stale-geometry patch applied (chips 452/340 + the timer arc restored — the ORDERS 16:44 PNG)
+✓ selftest (red-before): the pair law sees the packets s5 «حزمة بديلة» pill 80×15u INTO the timeout card (on the rejected fixture)
+✓ selftest (red-before): the pair law sees the retransmit↔replacement pills merged (2u gap < 4u — they read as overlap at the review width; on the fixture)
+✓ selftest (red-before): the glyph law sees the timer dot sitting ON the «مهلة… لا حزمة #3» card (on the fixture)
+✓ selftest (green-after): the LIVE packets s5 holds none of the three rejected firings — w2's fix holds
+✓ selftest (unroll): every tcp-udp dynamic site resolved — skipped 23 → 0
+✓ selftest (unroll): the extractor now sees the helper-expanded card titles, the mapped datagram labels and the use-case rows (texts 36, targets 23)
+✓ selftest (fixture): the stale-geometry patch applied (lost-row label 530 → 470, onto the Cross)
+✓ selftest (red-before): the unrolled gate fires on the fixture (the lost label pushed onto the Cross — a class invisible before the unroll)
+✓ selftest (green-after): the live tcp-udp holds ZERO un-allow-listed firings — the authored geometry is clean under the six laws
+✓ selftest (strict parseAttrs): y={84 + 92} parses as 176 (the ports socket card chip position) — not the legacy 84 prefix
+✓ selftest (legacy parseAttrs): non-strict keeps the legacy prefix read (84) — no behavior change outside UNROLLED_SLUGS
+✓ selftest (fixture): the stale-pill patch applied (use-case badge 640/255×56 → 718/100×40 (re-centred on the live label x=768) — the pre-strict-parse geometry)
+✓ selftest (red-before): the stricter parse fires on the stale 40-tall badge (the 40u label pokes 4.8u past its bottom — invisible while parseAttrs dropped strict)
+✓ selftest (green-after): the live content-sized badge carries the «TCP 443»/«UDP 5004» port tags — no MStepUseCases containment firing at AR or EN
+✓ selftest (unroll): ports skips 16 → 4 — only the 4 runtime-animated sites remain (s2 bit rect+digit, s2 counter, s5 incoming port)
+✓ selftest (unroll): the extractor sees the static Dispatch lanes (texts 33 ≥ 33 — was 30 pre-unroll)
+✓ selftest (fixture): the stale-name patch applied (socket card name 140 → 100 — the pre-unroll position)
+✓ selftest (red-before): the gate fires on the stale socket name (L:server pokes 18.5u past the card's left edge)
+✓ selftest (fixture): the stale-dot patch applied (the s3 row dot restored — the pre-unroll geometry)
+✓ selftest (red-before): the glyph law fires on the stale s3 row dot (Dot@856,166 sits INSIDE rect@60,124 840×84 — the unroll removed the dots instead of allow-listing them)
+✓ selftest (green-after): the live ports holds ZERO un-allow-listed firings at AR and EN
+✓ selftest (unroll): mac-address skips 13 → 0 — every dynamic site resolved
+✓ selftest (unroll): the extractor sees the expanded rows (texts 54 ≥ 54 — was 27 pre-unroll)
+✓ selftest (fixture): the row-dot patch applied (the TwoCards network bullet restored — the pre-unroll geometry)
+✓ selftest (red-before): the glyph law fires on the restored row bullet (Dot@92,300 sits INSIDE rect@60,270 320×60)
+✓ selftest (fixture): the radar patch applied (the outer ring back to r=130 — the pre-unroll sweep)
+✓ selftest (red-before): the glyph law fires on the restored r=130 ring (it swept 37.5u INTO the first SSIDS row)
+✓ selftest (fixture): the hex-compute patch applied (PAIR_BITS back to the computed form — the honest-skip shape)
+✓ selftest (red-before): the computed PAIR_BITS refuses the indexed expansion (skipped 6 = the 6 bit-row sites — why the table is authored literally)
+✓ selftest (green-after): the live mac-address holds ZERO un-allow-listed firings at AR and EN
+✓ selftest (unroll): ip-address skips 12 → 2 — only the 2 sandbox live-state texts remain
+✓ selftest (unroll): the extractor sees the octet/binary/split rows (texts 49 ≥ 49 — was 13 pre-unroll)
+✓ selftest (unroll): the containment pairs jumped with the resolved rows (pairs 59 ≥ 50 — was 2)
+✓ selftest (fixture): the opaque-weight patch applied (Math.pow → an unreadable helper call — the pre-round-3.5 shape)
+✓ selftest (red-before): the opaque weight refuses the binary rows (skipped 10 > 2 — the honest-skip shape)
+✓ selftest (green-after): the live ip-address holds ZERO un-allow-listed firings at AR and EN
+✓ selftest (unroll): http-https skips 11 → 0 — every dynamic site resolved
+✓ selftest (unroll): the extractor sees the request/response/methods/codes/https rows (texts 44 ≥ 44 — was 17 pre-unroll)
+✓ selftest (fixture): the opaque-rows patch applied (the L.* array → helper calls — the honest-skip shape)
+✓ selftest (red-before): the opaque rows refuse (skipped 1 > 0)
+✓ selftest (green-after): the live http-https holds ZERO un-allow-listed firings at AR and EN
+✓ selftest (unroll): tls skips 9 → 0 — every dynamic site resolved
+✓ selftest (unroll): the extractor sees the handshake/cert/keys/session/finished rows (texts 28 ≥ 28 — was 20 pre-unroll)
+✓ selftest (fixture): the opaque-tail patch applied (the L.aWire tail → an opaque interpolation — the honest-skip shape)
+✓ selftest (red-before): the opaque interpolation refuses (skipped 1 > 0 — the round-5 tail fix renders literal tails, never unknown expressions)
+✓ selftest (green-after): the live tls holds ZERO un-allow-listed firings at AR and EN
+✓ selftest (live): router-switch stays legacy at 8 honest skips (device=5 lbl-label=2 circle-pos=1) — strict blocked on w2b's MAC-row label centering
+✓ selftest (green-after): the live router-switch holds ZERO un-allow-listed firings at AR and EN
+✓ selftest (unroll): router-switch strict skips 8 → 0 — the round-6 machinery resolves every dynamic site
+✓ selftest (unroll): the 5 MAC rows + 5 port labels resolved (texts 26 ≥ 26 — was 16 pre-unroll)
+✓ selftest (unroll): the mapped devices joined the overlap surface (targets 34 ≥ 34 — was 17)
+✓ selftest (fixture): the opaque-kind patch applied (the Lan devs member → laptopKind() — the pre-round-6 refusal shape)
+✓ selftest (red-before): the opaque member refuses the as-const strip (skipped 1 = the unexpanded Lan map's device site)
+✓ selftest (fixture): the opaque-SW patch applied (swPos() — the pre-round-6 shape)
+✓ selftest (red-before): the opaque SW refuses the member attr x={SW.x} (skipped 1 = the Flood switch alone)
+✓ selftest (fixture): the opaque-ternary patch applied (altKind(i) — the honest-skip shape)
+✓ selftest (red-before): the opaque condition refuses the arithmetic fold (skipped 5 = the 5 Flood map devices)
+✓ selftest (fixture): the bare-value patch applied (Team color={d} — a real bare usage of the bound element)
+✓ selftest (red-before): the bare usage still refuses (skipped 1 = the unexpanded Team map's device site)
+✓ selftest (unroll): packets skips 6 → 0 — every dynamic site resolved gate-side, ZERO scene edits
+✓ selftest (unroll): the extractor sees the header rows + arrivals + slots (texts 23 ≥ 23 — was 12 pre-unroll)
+✓ selftest (fixture): the opaque-waypoint patch applied (routers[0][0] → wp0() — the pre-round-7 shape)
+✓ selftest (red-before): the opaque cell refuses the indexed binding (skipped 2 = the 2 unexpanded waypoint circle sites)
+✓ selftest (green-after): the live packets holds ZERO un-allow-listed firings at AR and EN (the 6 router dots joined the glyph class cleanly)
+scene-overlap: 15 scenes · 407 texts × 185 boxes checked (AR+EN) · 0 un-allow-listed overlap(s) · 402 containment + 160 pill contracts + 136 panel rows · 467 container pairs + 8 glyph checks (0 un-allow-listed) · 56 dynamic sites skipped (ratchet 57)
+scene-overlap: ✓ all pairs clear or explicitly allow-listed (entries carry why+owner); containment: text fits its card/pill

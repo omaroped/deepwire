@@ -63,6 +63,9 @@ const ALLOWLIST = [
   { file: /^docs\/AGENT-RULES\.md$/, reason: "'5–20 concepts per phase' is the prescriptive outline range for future courses, not a catalog-total claim" },
   { file: /^(worklog\.md|download\/|upload\/|tests\/|contracts\/)/, reason: "ledger/data/transfer artifacts" },
   { file: /^docs\/evidence\/worklog-archive-/, reason: "rotated worklog archive — byte-preserved per Q9.5; historical counts are the point (live numbers live in the fresh worklog + STATUS.generated.md)" },
+  { file: /^docs\/director\/(REPORTS|ORDERS)\.md$/, reason: "append-only Director order/report logs — each entry's 'N concepts' is the scope of that dated census/claim (affected or measured slice, e.g. '30 concepts (robotics + python)'), not the catalog total; entries are history and are not rewritten" },
+  { file: /^docs\/team\/claims\/[^/]+\.md$/, reason: "per-claim worker records — 'N concepts' is the slice that claim covered (rows/concepts it touched), written at claim time; claims are history" },
+  { file: /^docs\/evidence\/D\/(LABELX|FL65)\//, reason: "dated evidence READMEs/RED-ROWS for one measurement run — 'N concepts' is that run's scope (e.g. 30 = robotics+python, 14 = RED-class subset), byte-preserved evidence" },
   { file: /^\.github\/workflows\/ci\.yml$/, line: null, reason: "(unused — ci.yml fixed in S025)" },
 ];
 

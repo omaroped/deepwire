@@ -1,0 +1,2 @@
+$ bun scripts/gen-checklists.ts
+✓ gen-checklists: 45 files rendered to docs/checklists/ (from 45 manifest concepts; one shared builder with the S171 scaffolder)

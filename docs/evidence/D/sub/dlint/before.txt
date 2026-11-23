@@ -1,0 +1,187 @@
+docs-lint: 31 stale count(s) found — hand-typed numbers are forbidden (F38, ADR-0002):
+
+  ✗ Found stale concepts at docs/director/ORDERS.md:198 (says 10, producer says 45)
+    "- **w7c 42ffcb74** FL52 claim (38 Python rows, 10 concepts) — noted."
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/director/ORDERS.md:239 (says 44, producer says 45)
+    "- **w3e 3bb4b1f6 one-screen census: ACCEPTED as a step-3 census only.** The README says d18-fit deep"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale /45 coverage at docs/director/ORDERS.md:327 (retired denominator 45 — use docs/STATUS.generated.md)
+    "- **w5b bbbd81f6 — FL65 condition (svg~* census): ACCEPTED.** 450 rows @360x740 (45 concepts × s1..s"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/director/REPORTS.md:59 (says 7, producer says 45)
+    "- **FIX B — my labelx-chrome-tick law (shared chrome, mine)**: born RED on the tip — deterministic S"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/director/REPORTS.md:64 (says 5, producer says 45)
+    "- **w3e**: docs-lint RED — `docs/team/claims/FL65-NET390-w3e.md:22` types "5 concepts", the producer"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/director/REPORTS.md:74 (says 13, producer says 45)
+    "- v2 measured 485 rows: 332 RED (1440→104, 390→110, 360→118; ar→155, en→177), 153 stage-missing = at"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/director/REPORTS.md:120 (says 30, producer says 45)
+    "- Scope honored: 30 concepts (robotics 15 + python 15) × s1..s5 × 3 widths × ar/en = 900 pages, netw"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/director/REPORTS.md:121 (says 30, producer says 45)
+    "- **Result: 911 rows measured (11 multi-finding pages), 0 probe-error, 791 geometry RED rows banked "
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/director/REPORTS.md:122 (says 12, producer says 45)
+    "- Disclosed: **120 stage-missing rows = attempts, never findings (w5c convention)** — the runner's v"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/director/REPORTS.md:332 (says 10, producer says 45)
+    "- **Frames: all 8 opened literal** (docs/evidence/D/FL65/w8b/frames/py-conditions/, `frames-report-A"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale /45 coverage at docs/director/REPORTS.md:369 (retired denominator 45 — use docs/STATUS.generated.md)
+    "## 2026-11-05T1917Z — w5b: FL65 CONDITION MET — the svg~* census: the rule hides NOTHING in 44/45 co"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/director/REPORTS.md:372 (says 44, producer says 45)
+    "- **Finding**: 44 concepts (440 rows) — **zero matches, the rule hides nothing** (robotics non-slam "
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/director/REPORTS.md:392 (says 14, producer says 45)
+    "- **The class, from w0b's census as ordered (7e7136a9 before-data)**: 14 concepts (13 networking + r"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/director/REPORTS.md:466 (says 42, producer says 45)
+    "- **THE DISCLOSED REMAINDER (a separate Director assignment)**: the same three paragraphs carry OTHE"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/director/REPORTS.md:478 (says 14, producer says 45)
+    "- **docs-lint**: my two standing punch-list rows healed by wording only (same numbers): phone-fit-ce"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale /45 coverage at docs/director/REPORTS.md:478 (retired denominator 45 — use docs/STATUS.generated.md)
+    "- **docs-lint**: my two standing punch-list rows healed by wording only (same numbers): phone-fit-ce"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/director/REPORTS.md:3391 (says 15, producer says 45)
+    "- **GREEN + battery**: census **exit 0** — 150 AR networking body strings across 15 concepts, 0 Lati"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/director/REPORTS.md:3393 (says 15, producer says 45)
+    "- Frames commit follows: AR+EN × 390/360 × 15 concepts on the served standalone + VIEWED.md + MD5SUM"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/director/REPORTS.md:3475 (says 5, producer says 45)
+    "- **w5c LABELX fix-3 (the d6476521 redo + the 01:42 owed frames)**: the TickCloud clamp redone HEADI"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/evidence/D/FL65/w5b/VIEWED-stage-band.md:34 (says 14, producer says 45)
+    "- BORN RED: 56/56 rows (14 concepts = 13 networking + rb-slam, s1+s3, AR+EN,"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/evidence/D/LABELX/w3e/README.md:48 (says 30, producer says 45)
+    "- 23 of 30 concepts have ≥1 RED row. Fully clean (no finding on any of"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/evidence/D/LABELX/w3e/README.md:54 (says 12, producer says 45)
+    "390×230 stages (the landed FL52/FL65 retires): 12 concepts × 5 steps ×"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/evidence/D/LABELX/w3e/RED-ROWS.md:4 (says 30, producer says 45)
+    "scope: 30 concepts (robotics + python) × s1..s5 × 1440/390/360 × ar/en = 900 pages planned · 911 row"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/evidence/D/LABELX/w3e/v2/README.md:57 (says 13, producer says 45)
+    "allow-list. 13 concepts on the phone cells (rb-ros JOINED the list — its"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/evidence/D/LABELX/w3e/v2/RED-ROWS.md:4 (says 30, producer says 45)
+    "scope: 30 concepts (robotics + python) × s1..s5 × 1440/390/360 × ar/en = 900 pages planned · 485 row"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/evidence/D/LABELX/w5c/fix-3/README.md:60 (says 5, producer says 45)
+    "- the labelx law: 15 chunked runs (5 concepts × 3 widths × ar+en, the"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/team/claims/CHROME-TOOLBAR-w5b.md:4 (says 3, producer says 45)
+    "status: done — born RED 40f94f28 (6 rows one class, 3/3 concepts at ar@360, take2 byte-identical, fr"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/team/claims/FL1-w2c5.md:61 (says 15, producer says 45)
+    "- 1944Z: NET3 AR BODY-GLOSS CLASS CLAIMED + CLOSED (Director IM 20:30, ORDERS 47782fc2) — the disclo"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/team/claims/FL1-w2c5.md:65 (says 15, producer says 45)
+    "- 0150Z: D17-NET-REMAIN COMPLETE — both laws GREEN law-side, ZERO copy/scene/mirror edits: teaching-"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/team/claims/FL52-rows-w7c.md:6 (says 10, producer says 45)
+    "- DISCLOSED post-census retirements already on the pulled tip f9727a4: w8b's FL65 compact s1+s3 fits"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/team/claims/FL65-NET390-w3e.md:22 (says 5, producer says 45)
+    "14 rows / 5 concepts. NOT claimed here: nat red-by-design (stage hidden on phone - the GAPS-87"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).

@@ -118,7 +118,7 @@
       "titleEn": "The OSI Model",
       "minutes": 9,
       "difficulty": 2,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "subnetting",
@@ -146,7 +146,7 @@
       "titleEn": "Router vs Switch",
       "minutes": 7,
       "difficulty": 2,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "tcp-udp",
@@ -216,7 +216,7 @@
       "titleEn": "Virtual Private Network",
       "minutes": 8,
       "difficulty": 2,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "rb-see-think-act",
@@ -230,7 +230,7 @@
       "titleEn": "The Sense–Think–Act Loop",
       "minutes": 6,
       "difficulty": 1,
-      "loopPeriodSec": 9
+      "loopPeriodSec": 27
     },
     {
       "id": "rb-actuators",
@@ -286,7 +286,7 @@
       "titleEn": "State Machines & Behavior",
       "minutes": 6,
       "difficulty": 2,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "rb-frames",
@@ -384,7 +384,7 @@
       "titleEn": "Computer Vision",
       "minutes": 7,
       "difficulty": 2,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "rb-ros",
@@ -398,7 +398,7 @@
       "titleEn": "ROS 2 & Simulation",
       "minutes": 8,
       "difficulty": 2,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "rb-ai",
@@ -412,7 +412,7 @@
       "titleEn": "AI in Robotics",
       "minutes": 8,
       "difficulty": 3,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "rb-safety",
@@ -426,7 +426,7 @@
       "titleEn": "Safety, Applications & Ethics",
       "minutes": 6,
       "difficulty": 1,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "py-variables",

@@ -173,5 +173,19 @@ export const rbRos: BilingualConcept = {
     "loop": {
       "ar": "سلكان بين ثلاث عقد: صورة تجري من الكاميرا إلى المخطِّط، فأوامر سرعة تجري منه إلى المشغّل، فيدور الروبوت — ونقاط الرسائل لا تتوقف",
       "en": "Two wires between three nodes: an image runs from the camera to the planner, speed commands run from it to the driver, the robot turns — and the message dots never stop"
-    }
+    },
+    "motionIdeas": [
+      {
+        "id": "message-lap",
+        "ar": "نقطة الرسالة تدور حول سلكها دورة بعد دورة وتخبو عند الوصلة — الرسائل لا تتوقف",
+        "en": "each message dot laps its wire again and again, fading at the seam — the messages never stop",
+        "steps": []
+      },
+      {
+        "id": "hub-beat",
+        "ar": "وهج مشغّل العجلة ينبض بانتظام — العقدة حيّة تنتظر الأمر التالي",
+        "en": "the driver hub's glow beats steadily — the node is alive and waiting for the next command",
+        "steps": []
+      }
+    ]
   };

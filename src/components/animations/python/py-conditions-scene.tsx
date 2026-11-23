@@ -227,7 +227,7 @@ function StepChain({ labels: L }: { labels: PyConditionsLabels }) {
         <motion.g initial={{ opacity: 1 }} animate={{ opacity: 0.55 }} transition={{ delay: 2.4, duration: 0.5 }}>
           <GateBand y={146} parts={[["if ", AMBER], ["score >= 90", CYAN], [":", INK2]]} />
         </motion.g>
-        <motion.rect x={140} y={146} width={310} height={52} rx={10} fill="none" stroke={DANGER} strokeWidth={2}
+        <motion.rect data-motion-map="test-flash:failed-test-flash" x={140} y={146} width={310} height={52} rx={10} fill="none" stroke={DANGER} strokeWidth={2}
           initial={{ opacity: 0 }} animate={{ opacity: [0, 0.9, 0] }} transition={{ delay: 1.2, duration: 0.7, times: [0, 0.4, 1] }} />
         <Valve x={110} y={172} />
         <Stamp x={110} y={172} delay={1.2}>

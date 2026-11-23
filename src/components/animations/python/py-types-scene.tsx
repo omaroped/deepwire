@@ -391,7 +391,7 @@ function StepDynamic({ labels: L }: { labels: PyTypesLabels }) {
         <Check x={480} y={386} size={20} color={GREEN} />
       </motion.g>
 
-      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.35, ...EASE }}>
+      <motion.g data-motion-map="rule-chip:type-follows-value" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.35, ...EASE }}>
         <Chip x={480} y={442} label={L.typeFollowsValue} color={ACC} fontSize={12} h={27} />
       </motion.g>
       <Lbl x={480} y={490} size={12.5} fill="var(--ink-2)">{L.dynamicChip}</Lbl>

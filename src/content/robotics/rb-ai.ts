@@ -173,5 +173,19 @@ export const rbAi: BilingualConcept = {
     "loop": {
       "ar": "شريط زمني يجري: ذراع مبرمجة على خط إنتاج، فشبكة تتدرب في المحاكاة بالمكافأة، فروبوت ينقل مهارته إلى الواقع، ثم نموذج واحد يستقبل صورة وأمرًا لغويًا فيتحرك",
       "en": "A timeline running: a scripted arm on a production line, then a network training in simulation by reward, then a robot moving its skill into the real world, then one model taking an image and a language command and moving"
-    }
+    },
+    "motionIdeas": [
+      {
+        "id": "policy-glow",
+        "ar": "وسط الأشباح الفاشلة تتوهج سياسة واحدة رابحة — السلوك المتعلَّم هو الذي يعيش",
+        "en": "among the failed ghosts one winning policy glows — the learned behaviour is the one that lives",
+        "steps": []
+      },
+      {
+        "id": "vla-beat",
+        "ar": "النموذج الواحد ينبض في المركز حيث تلتقي الصورة واللغة والحركة",
+        "en": "the single model beats at the centre where image, language and motion meet",
+        "steps": []
+      }
+    ]
   };

@@ -175,5 +175,13 @@ export const rbVision: BilingualConcept = {
   "loop": {
     "ar": "صورة تدخل: بكسلات، فحواف مضيئة، فملامح تُطابق، فصندوق تعرف يحتضن الكوب، ثم سهم قرار — وتتكرر الدورة مع كل إطار جديد",
     "en": "A frame enters: pixels, then glowing edges, then matching features, then a detection box embracing the cup, then an arrow of decision — and the cycle repeats with every new frame"
-  }
+  },
+  "motionIdeas": [
+    {
+      "id": "decision-beat",
+      "ar": "عقدة القرار تنبض بعد أن يحطّ السهم — الحكم يبقى حيًّا حتى يصل الإطار التالي",
+      "en": "the decision node beats once the arrow lands — the verdict stays live until the next frame arrives",
+      "steps": []
+    }
+  ]
 };

@@ -1,0 +1,4 @@
+layout: ✓ stackBounds: Stack container outline = union of translated child rects
+prims-snapshot: skips: none — every primitive rendered its SSR-stable markup
+scene-text: scene-text laws: PASS
+typecheck clean; lint 0 errors/11 pre-existing warnings; other ci tests that fail also fail on the untouched baseline with identical failures (chrome-toolbar-bounds dock-clearance a11y-chrome fl65 fl18 rtl-progress-stepper scene-overlap d19-cwv)

@@ -1,0 +1,15 @@
+file-size ratchet: FAIL — 13 file(s) over budget:
+  653 L (budget 493)  src/components/concept/concept-overlay.tsx
+  591 L (budget 540)  src/components/animations/ambient/shared.tsx
+  545 L (budget 508)  src/components/animations/networking/ports-scene.tsx
+  529 L (budget 477)  src/components/animations/scene-text.tsx
+  479 L (budget 474)  src/components/platform/analytics-dashboard.tsx
+  465 L (budget 400)  src/components/concept/terminal-frame.tsx
+  456 L (budget 420)  src/components/platform/header.tsx
+  437 L (budget 423)  src/components/animations/networking/ip-address-scene.tsx
+  430 L (budget 400)  src/components/animations/networking/mac-address-scene-mobile-steps.tsx
+  419 L (budget 400)  src/components/animations/robotics/rb-kinematics-mobile-steps.tsx
+  414 L (budget 400)  src/components/animations/robotics/rb-kit/ArmGlyph.tsx
+  411 L (budget 400)  src/components/animations/networking/subnetting-scene-mobile-steps.tsx
+  401 L (budget 400)  src/components/animations/python/py-types-scene.tsx
+split the file (barrel pattern, see W6-P6.1) or shrink it

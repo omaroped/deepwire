@@ -1,29 +1,9 @@
 "use client";
 
-/* ============================================================
-   Subnetting scene — MOBILE step views (L13; ORDERS 17:11
-   phone-scenes lane, w2 slice — claim D14-net-phone-w2). See
-   subnetting-scene-mobile.tsx for the contract. Five authored
-   vertical compositions in the desktop 960×540 viewBox (rendered
-   ≈ 340 px wide at 390 → in-SVG text ≥ 38 u ≥ 12.7 px at 390 /
-   ≥ 12.3 px at 360). Long hint prose lives in the HTML panel
-   (MHint wraps); in-SVG text stays short (part labels, chips,
-   addresses). All prose from subnetting-labels.ts existing keys
-   only (AR first); ranges and addresses are direction-neutral
-   tokens.
-
-   Step truths carried from the desktop scene unchanged: the one
-   /24 broadcast domain (8 host cards light together, 256
-   addresses), the borrow (divider 24→25→26, two host cells flip,
-   /24→/25→/26 with ×2/×4), the arithmetic panel (2 bits → 4
-   subnets; 256 ÷ 4 = 64; 4 × 64 = 256), the two reserved
-   addresses per subnet (.0 network, .63 broadcast, 62 usable),
-   and the four-fence neighborhood map under one router (ranges
-   .0–.63 … .192–.255, broadcast contained). Phone omissions,
-   documented: the desktop s3 ✓ mark, the desktop s5 resident
-   devices and the contained-broadcast pulse — the fences, ranges
-   and the MRow carry those truths at this size.
-   ============================================================ */
+/* Subnetting scene — MOBILE step views (L13; claim D14-net-phone-w2); contract in subnetting-scene-mobile.tsx. Five vertical compositions in
+   the 960×540 viewBox; long hint prose lives in the HTML panel, in-SVG text stays short. Truths match the desktop scene: one /24 broadcast
+   domain, the borrow 24→25→26, the arithmetic panel, the two reserved addresses per subnet, the four-fence map under one router. Phone
+   omissions: desktop s3 check mark, s5 resident devices and the contained-broadcast pulse. */
 
 import { motion } from "framer-motion";
 import { Device, Wire, Lbl, Chip } from "../shared";
@@ -47,20 +27,14 @@ export function MStepOne({ labels: L }: { labels: SubnettingLabels }) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        {/* the one broadcast domain — the card carries the /24 · 256 chip
-            fully inside its stroke (un-hide audit 2026-10-30: the chip's
-            right edge is 915 u, the old 840 u card ended at 900 u — a 15 u
-            poke that read as the pill crossing the zone border; 880 u puts
-            the edge at 940 with 25 u of clearance and 20 u of stage) */}
+        {/* the one broadcast domain — the card carries the /24 · 256 chip fully inside its stroke (un-hide audit 2026-10-30: the chip's right edge is
+           915 u, the old 840 u card ended at 900 u — a 15 u poke that read as the pill crossing the zone border; 880 u puts the edge at 940 with 25
+           u of clearance and 20 u of stage) */}
         <rect x={60} y={125} width={880} height={335} rx={18} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} strokeDasharray="8 6" />
-        {/* the broadcast ripple from the middle — painted BEFORE the host
-            cards and the title (FL1 s1-s4 addendum, w2c5): the ripple is
-            the domain-wide flush UNDER the devices; its stroke hides
-            behind every opaque host card (the law's occlusion truth) and
-            shows only in the inter-card gaps, and its largest ring is
-            capped at r=92 so the arc never reaches the title band
-            (y ≈ 166..217 at the old r=130 top 166) — no label is crossed
-            by a visible stroke */}
+        {/* the broadcast ripple from the middle — painted BEFORE the host cards and the title (FL1 s1-s4 addendum, w2c5): the ripple is the domain-
+           wide flush UNDER the devices; its stroke hides behind every opaque host card (the law's occlusion truth) and shows only in the inter-card
+           gaps, and its largest ring is capped at r=92 so the arc never reaches the title band (y ≈ 166..217 at the old r=130 top 166) — no label is
+           crossed by a visible stroke */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.3 }}>
           <circle cx={480} cy={296} r={10} fill={DANGER} opacity={0.9} />
           {[45, 68, 92].map((r) => (
@@ -246,11 +220,8 @@ export function MStepMath({ labels: L }: { labels: SubnettingLabels }) {
           <rect x={100} y={150} width={760} height={250} rx={16} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
           {lines.map((l, i) => (
             <motion.g key={l.y} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.55 + i * 0.3, ...EASE }}>
-              {/* Law 10 (w4's 0310Z finding 4): the rect grew 48 → 54 (top
-                  l.y − 27) and the label re-centers at l.y — the measured
-                  38 u ink band [y−30, y+13] poked 5 u above the old
-                  48 u rows (TOL 4); now the worst poke is 3 u ≤ 4 and
-                  w4's strict-model box sits fully inside. */}
+              {/* Law 10 (w4's 0310Z finding 4): the rect grew 48 → 54 (top l.y − 27) and the label re-centers at l.y — the measured 38 u ink band
+                 [y−30, y+13] poked 5 u above the old 48 u rows (TOL 4); now the worst poke is 3 u ≤ 4 and w4's strict-model box sits fully inside. */}
               <rect x={112} y={l.y - 27} width={736} height={54} rx={10} fill="var(--panel)" />
               <Lbl x={480} y={l.y} size={38} weight={700} anchor="middle" fill={l.color}>
                 {l.text}
@@ -315,12 +286,9 @@ export function MStepReserved({ labels: L }: { labels: SubnettingLabels }) {
             .63
           </Lbl>
         </motion.g>
-        {/* the two reserved cards — 180 u tall with a 60 u row rhythm
-            (FL1 s1-s4 addendum, w2c5): the old 44 u rhythm was tighter
-            than the ~50 u bbox of 38 u text, so tag/address/role
-            intruded ~3 px on each other at 390; 60 u rows clear every
-            bbox with ~2.5 px to spare and the taller card still fits
-            the stage (bottom 510, tick band below) */}
+        {/* the two reserved cards — 180 u tall with a 60 u row rhythm (FL1 s1-s4 addendum, w2c5): the old 44 u rhythm was tighter than the ~50 u bbox
+           of 38 u text, so tag/address/role intruded ~3 px on each other at 390; 60 u rows clear every bbox with ~2.5 px to spare and the taller
+           card still fits the stage (bottom 510, tick band below) */}
         <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, ...EASE }}>
           <rect x={70} y={330} width={390} height={180} rx={14} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} />
           <Lbl x={265} y={358} size={38} weight={700} fill={DANGER} anchor="middle">
@@ -388,8 +356,7 @@ export function MStepMap({ labels: L }: { labels: SubnettingLabels }) {
             </motion.g>
           );
         })}
-        {/* router wires: fan to the top row, one trunk through the
-            center channel, elbows into the bottom row */}
+        {/* router wires: fan to the top row, one trunk through the center channel, elbows into the bottom row */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.35 }}>
           <Wire d="M 452 128 C 380 145, 310 158, 250 170" color="var(--ink-3)" width={1.6} opacity={0.7} />
           <Wire d="M 508 128 C 580 145, 650 158, 710 170" color="var(--ink-3)" width={1.6} opacity={0.7} />

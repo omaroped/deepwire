@@ -1,15 +1,7 @@
 "use client";
 
-/* ============================================================
-   Rb-kinematics MOBILE STEP PANELS — file-size ratchet split
-   (W6-P6.1 barrel pattern): the six MStep* components and the
-   MPair helper moved VERBATIM out of
-   rb-kinematics-scene-mobile.tsx (492 L > 400 budget). They
-   render through the phone MVIEW + arcPathM twin and the shared
-   phone furniture (Hint / Panel / DotRow / Row), which stay in
-   the mobile module. One importer:
-   rb-kinematics-scene-mobile.tsx (barrel re-export).
-   ============================================================ */
+/* Rb-kinematics MOBILE STEP PANELS — file-size ratchet split (W6-P6.1 barrel pattern): the six MStep* components and the MPair helper, moved
+   VERBATIM out of rb-kinematics-scene-mobile.tsx. Phone furniture (Hint / Panel / DotRow / Row) stays in the mobile module, its only importer. */
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -51,8 +43,7 @@ export function MStepMeet({ labels: L }: { labels: RbKinematicsLabels }) {
 /* ---------- step 1 — count the DOF: arcs wake on the phone band ---------- */
 
 export function MStepDof({ labels: L, stepT }: { labels: RbKinematicsLabels; stepT: number }) {
-  /* arcs FROM the previous link's direction — poseArcs shares fk(REST)
-     with the drawn sweep, so the deg() readout and the arc agree */
+  /* arcs FROM the previous link's direction — poseArcs shares fk(REST) with the drawn sweep, so the deg() readout and the arc agree */
   const arcs = poseArcs(ANCHORS[1]);
   const dof = stepT < 1 / 3 ? 1 : stepT < 2 / 3 ? 2 : 3;
   return (
@@ -124,21 +115,14 @@ export function MStepFk({ labels: L, stepT }: { labels: RbKinematicsLabels; step
       {/* angles in: the chip points at the base joint */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.4 }}>
         <Chip x={108} y={190} label={L.anglesIn} color={CYAN} fontSize={16} h={26} />
-        {/* FL17-r2 (ORDERS 06:58 item 2): the arrow used to end at (186, 250) —
-            INSIDE the base joint's number badge (badge centre (178.66, 245.74),
-            circle r 14 at REST; the tip sat 7.9 px from the centre) and hid the
-            digit. The tip now stops 2 px short of the badge rim: worst-case
-            17.9 px from the badge centre across the WHOLE REST→TARGET sweep
-            (the pause at stepT 0 included). rb-kinematics.test.mjs section N
-            re-derives the badge from the mobile MVIEW constants + the kit
-            geometry and holds both tips >= 16 px — born RED, green after this. */}
-        {/* LABELX (w6d, the 52a2a6e6 tip re-probe): the tuned tip (169.29, 230.21)
-            cleared the DISC rim but the rendered digit's em box pokes past it —
-            the badge candidate algorithm parks the badge up-left of the joint
-            and the tip landed 2.6 px off the digit's box corner. The tip now
-            stops at (158, 216.5) on the same approach line: 35.7 px worst-case
-            from the section-N derived badge centre (>= 16 kept) and 7.8 px
-            clear of the measured digit box. */}
+        {/* FL17-r2 (ORDERS 06:58 item 2): the arrow used to end at (186, 250) — INSIDE the base joint's number badge (badge centre (178.66, 245.74),
+           circle r 14 at REST; the tip sat 7.9 px from the centre) and hid the digit. The tip now stops 2 px short of the badge rim: worst-case 17.9
+           px from the badge centre across the WHOLE REST→TARGET sweep (the pause at stepT 0 included). rb-kinematics.test.mjs section N re-derives
+           the badge from the mobile MVIEW constants + the kit geometry and holds both tips >= 16 px — born RED, green after this. */}
+        {/* LABELX (w6d, the 52a2a6e6 tip re-probe): the tuned tip (169.29, 230.21) cleared the DISC rim but the rendered digit's em box pokes past it
+           — the badge candidate algorithm parks the badge up-left of the joint and the tip landed 2.6 px off the digit's box corner. The tip now
+           stops at (158, 216.5) on the same approach line: 35.7 px worst-case from the section-N derived badge centre (>= 16 kept) and 7.8 px clear
+           of the measured digit box. */}
         <line x1={148} y1={205} x2={158} y2={216.5} stroke={CYAN} strokeWidth={2} />
         <path d="M 158 216.5 L 149.1 210.9 L 154 206.8 Z" fill={CYAN} />
       </motion.g>
@@ -180,13 +164,9 @@ export function MStepFk({ labels: L, stepT }: { labels: RbKinematicsLabels; step
             </g>
           );
         })}
-        {/* LABELX: 576/598/618 -> 575/599/622 — the AR descender boxes
-            overlapped the next line by ~3 px at both phone widths.
-            Round 2 (the rb-kinematics node law's air check caught the
-            overshoot): 575/599/622 -> 572/595/618 — the descender-safe
-            23 u pair gaps are KEPT (no AR graze returns) and the
-            oneAnswer line's box bottom clears the card's bottom border
-            by exactly the law's 4 px again. */}
+        {/* LABELX: 576/598/618 -> 575/599/622 — the AR descender boxes overlapped the next line by ~3 px at both phone widths. Round 2 (the rb-
+           kinematics node law's air check caught the overshoot): 575/599/622 -> 572/595/618 — the descender-safe 23 u pair gaps are KEPT (no AR
+           graze returns) and the oneAnswer line's box bottom clears the card's bottom border by exactly the law's 4 px again. */}
         <Lbl x={195} y={572} size={17} weight={800} fill={ACC}>{fmtPt(tip, L.lang, L.unitM)}</Lbl>
         <Lbl x={195} y={595} size={16} fill="var(--ink-3)">{L.toolPosM}</Lbl>
         <Lbl x={195} y={618} size={16} fill="var(--ink-2)">{L.oneAnswer}</Lbl>
@@ -321,19 +301,13 @@ export function MStepWorkspace({ labels: L, stepT }: { labels: RbKinematicsLabel
           return <circle key={i} cx={s.x} cy={s.y} r={2.4} fill={ACC} opacity={i <= paint ? 0.6 : 0} />;
         })}
       </g>
-      {/* the radius, in metres (the reach comes from reachAnnulus) —
-         the label is authored ≥ 13.5 u, the DimLine's own 12 u label
-         would render under the 12 px law at phone width */}
+      {/* the radius, in metres (the reach comes from reachAnnulus) — the label is authored ≥ 13.5 u, the DimLine's own 12 u label would render under
+         the 12 px law at phone width */}
       <DimLine x1={base.x} y1={base.y + 56} x2={rimR.x} y2={base.y + 56} color={GREEN} />
-      {/* LABELX: 44 -> 32 — the DimLine end-tick (6x8) rose into the
-          label box; the dome arc and dots stay clear above. ROUND 2
-          (the 52a2a6e6 tip re-probe): 32 -> 80 — at 32 the box's TOP
-          crossed the glyph's ground line (base.y+24) and the two hatch
-          strokes under the base; the corridor between the hatching
-          (bottom base.y+33) and the dim run (base.y+56) is narrower
-          than the em box, so the label now rides BELOW the dimension
-          run (centre base.y+80, clear of the run, its end ticks and
-          the hatching alike — re-probed GREEN at both phone widths). */}
+      {/* LABELX: 44 -> 32 — the DimLine end-tick (6x8) rose into the label box; the dome arc and dots stay clear above. ROUND 2 (the 52a2a6e6 tip re-
+         probe): 32 -> 80 — at 32 the box's TOP crossed the glyph's ground line (base.y+24) and the two hatch strokes under the base; the corridor
+         between the hatching (bottom base.y+33) and the dim run (base.y+56) is narrower than the em box, so the label now rides BELOW the dimension
+         run (centre base.y+80, clear of the run, its end ticks and the hatching alike — re-probed GREEN at both phone widths). */}
       <MixedLbl x={(base.x + rimR.x) / 2} y={base.y + 80} size={16} fill={GREEN} text={`R = ${fmtM(REACH.outer, L.lang, L.unitM)}`} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, ...EASE }}>
         <Chip x={100} y={150} label={L.reachRing} color={GREEN} fontSize={16} h={26} />

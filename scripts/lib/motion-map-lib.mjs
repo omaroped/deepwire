@@ -52,6 +52,8 @@ export const ANIM_IN_BODY = /<animate[\s>]|<animateTransform[\s>]|<animateMotion
    detector keeps seeing every usage. (D8 lead — GlowNode split.) */
 export const REGISTRY_BODY_REDIRECT = {
   "animations/ambient/shared/GlowNode": "src/components/animations/ambient/shared-glow.tsx",
+  "animations/ambient/shared/Timed": "src/components/animations/ambient/shared-timing.tsx",
+  "animations/ambient/shared/Ripple": "src/components/animations/ambient/shared-timing.tsx",
 };
 
 /* self-check: split each shared file on export boundaries and compare

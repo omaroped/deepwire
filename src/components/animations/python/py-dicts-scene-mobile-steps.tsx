@@ -71,9 +71,12 @@ const wrapLines = (s: string): string[] => {
   return out;
 };
 
-function Hint({ text }: { text: string }) {
+/* two-line lane: [19, 36] keeps >= 4 px to the stage top (the tall
+   mixed-script AR line reaches 12.5 u above its centre); a step whose
+   card rides high (s4, card y=46) passes the tight [14.5, 32.5] pitch */
+function Hint({ text, tight = false }: { text: string; tight?: boolean }) {
   const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? [18, 36] : [26];
+  const ys = lines.length >= 2 ? (tight ? [14.5, 32.5] : [19, 36]) : [26];
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
 }
 
@@ -292,22 +295,22 @@ export function PyDictsOrderFit({ labels: L, stepT }: { labels: PyDictsLabels; s
   return (
     <Scene title={L.title} dwg="DWG PY-08 · DICTS" accentVar={ACC} w={390} h={230}>
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-        <Hint text={L.s4Hint} />
+        <Hint text={L.s4Hint} tight />
         {/* D15-line: the for-loop row RUNS */}
-        <PyCodePanel x={16} y={44} w={358} lineNumbers={false} size={16} active={0}
+        <PyCodePanel x={16} y={46} w={358} lineNumbers={false} size={16} active={0}
           lines={[<text key="order-loop" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
             <tspan fill={AMBER}>for </tspan><tspan fill={VIOLET}>k</tspan><tspan fill={INK2}>, </tspan><tspan fill={VIOLET}>v</tspan>
             <tspan fill={AMBER}> in </tspan><tspan fill={VIOLET}>user</tspan><tspan fill={CYAN}>.items()</tspan><tspan fill={INK2}>:</tspan>
           </text>]} />
         {/* D15 §8: variables panel showing k and v at rest & during walk (left column) */}
-        <PyVarsTable x={16} y={84} w={158} rowH={24} size={16} titleSize={16} title={L.varsTitle}
+        <PyVarsTable x={16} y={86} w={158} rowH={24} size={16} titleSize={16} title={L.varsTitle}
           rows={[
             { name: "k", value: keys[cur], valueNode: <CodeTspan text={keys[cur]} fill={GREEN} />, fresh: true },
             { name: "v", value: pairs[cur].v, valueNode: <CodeTspan text={pairs[cur].v} fill={CYAN} />, fresh: true },
           ]} />
         {/* visited drawers in insertion order 1-2-3 (right column: 3 stacked drawers, generous air) */}
         {pairs.map((p, i) => {
-          const dy = 84 + i * 30;
+          const dy = 86 + i * 30;
           return (
             <g key={p.k} data-dw-chip="true">
               <rect x={184} y={dy} width={190} height={28} rx={8} fill={CARD}

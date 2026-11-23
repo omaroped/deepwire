@@ -51,3 +51,18 @@ export const wrapHintLines = (s: string): string[] => {
   }
   return [words.slice(0, best).join(" "), words.slice(best).join(" ")];
 };
+
+/* greedy wrap by ESTIMATED width — each line <= 0.95 x the bracket-clear
+   limit at the rendered font size (a 5% margin over the estimator's
+   error), so any number of lines stays clear of the corner brackets */
+export const wrapHintWidth = (s: string, size = 16): string[] => {
+  const limit = ((296 * 16) / size) * 0.95;
+  const out: string[] = [];
+  let cur = "";
+  for (const w of s.split(" ")) {
+    const cand = cur ? `${cur} ${w}` : w;
+    if (estW(cand) > limit && cur) { out.push(cur); cur = w; } else { cur = cand; }
+  }
+  if (cur) out.push(cur);
+  return out;
+};

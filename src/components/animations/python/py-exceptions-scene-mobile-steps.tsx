@@ -52,6 +52,7 @@ import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 import { PY_EXCEPTIONS_SCENE_X1, PY_EXCEPTIONS_SCENE_X2 } from "./py-exceptions-scene-texts";
 import { CodeTspan } from "../scene-text";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { wrapHintWidth } from "./py-hint-wrap";
 
 const INK2 = "var(--ink-2)", INK3 = "var(--ink-3)", INKAN = "var(--ink-3)";
 const STAGE = "var(--stage-ink)";
@@ -63,6 +64,12 @@ const STAGE = "var(--stage-ink)";
    <= 2 lines above the geometry band; the narrower AR wrap keeps the AR
    line-1 clear of the stage's top corner brackets */
 const wrapLines = (s: string): string[] => {
+  if (!/[\u0600-\u06FF]/.test(s)) {
+    /* EN: width-aware — 2 lines at 13.5 u when they fit, else 3 lines at 12.5 u;
+       every line clears the corner brackets (the title-card-air law) */
+    const two = wrapHintWidth(s, 13.5);
+    return two.length <= 2 ? two : wrapHintWidth(s, 12.5);
+  }
   const budget = /[\u0600-\u06FF]/.test(s) ? 38 : 54;
   if (s.length <= budget) return [s];
   const out: string[] = [];

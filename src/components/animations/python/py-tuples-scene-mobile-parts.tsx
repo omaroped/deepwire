@@ -51,7 +51,7 @@ const wrapLines = (s: string): string[] => {
 
 export function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? [17, 39] : [24];
+  const ys = lines.length >= 2 ? [14.5, 32.5] : [24];
   return (
     <>
       {lines.map((ln, i) => (
@@ -127,8 +127,8 @@ export function StepPack({ labels: L }: { labels: PyTuplesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s3Hint} />
-      {/* Code panel at y=44..108 */}
-      <PyCodePanel x={16} y={44} w={358} lineNumbers={false} size={16} active={unpacked ? 1 : 0} lines={[
+      {/* Code panel at y=46..110 (>= 4 px under the 2-line hint lane) */}
+      <PyCodePanel x={16} y={46} w={358} lineNumbers={false} size={16} active={unpacked ? 1 : 0} lines={[
         [["point", VIOLET], [" = ", INK2], ["10, 20, 30", CYAN]],
         [["x, y, z", VIOLET], [" = ", INK2], ["point", CYAN]],
       ]} />
@@ -155,9 +155,9 @@ export function StepSwap({ labels: L, stepT }: { labels: PyTuplesLabels; stepT: 
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s4Hint} />
       {/* Upper band: side-by-side code panel + vars table (y=44..122) */}
-      <PyCodePanel x={16} y={44} w={186} lineNumbers={false} size={16} active={0}
+      <PyCodePanel x={16} y={46} w={186} lineNumbers={false} size={16} active={0}
         lines={[[["a", VIOLET], [", ", INK2], ["b", CYAN], [" = ", INK2], ["b", CYAN], [", ", INK2], ["a", VIOLET]]]} />
-      <PyVarsTable x={212} y={44} w={162} rowH={19} size={16} titleSize={16} title={L.varsTitle}
+      <PyVarsTable x={212} y={46} w={162} rowH={18} size={16} titleSize={16} title={L.varsTitle}
         rows={[
           { name: "a", value: u >= 0.97 ? "9" : "5", fresh: u >= 0.97 },
           { name: "b", value: u >= 0.97 ? "5" : "9", fresh: u >= 0.97 },

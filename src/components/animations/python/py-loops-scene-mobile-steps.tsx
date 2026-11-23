@@ -56,7 +56,7 @@ const win = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
 
 function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? [17, 37] : [26];
+  const ys = lines.length >= 2 ? [18.7, 37.7] : [26];
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
 }
 

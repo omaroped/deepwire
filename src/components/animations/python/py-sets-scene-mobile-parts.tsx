@@ -40,7 +40,7 @@ const wrapLines = (s: string, max = 40): string[] => {
 
 export function Hint({ text }: { text: string }) {
   const lines = wrapLines(text, 36).slice(0, 2);
-  const ys = lines.length >= 2 ? [18, 36] : [27];
+  const ys = lines.length >= 2 ? [14.5, 32.5] : [27];
   return (
     <>
       {lines.map((ln, i) => (

@@ -372,13 +372,13 @@ function StepElse({ labels: L }: { labels: PyLoopsLabels }) {
         </Stamp>
       ))}
       {[0, 1, 2, 3].map((i) => (
-        <motion.g key={`x-${i}`} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.9 + i * 0.38, duration: 0.3, ...EASE }} style={{ transformOrigin: `${272 + i * 150}px 302px` }}>
+        <motion.g key={`x-${i}`} data-motion-map="miss-cross:search-miss" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.9 + i * 0.38, duration: 0.3, ...EASE }} style={{ transformOrigin: `${272 + i * 150}px 302px` }}>
           <Cross x={272 + i * 150} y={302} size={13} />
         </motion.g>
       ))}
 
       {/* the magnifier hunts along the lane below the cells */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [250, 400, 550, 700], y: [384, 384, 384, 384] }}
+      <motion.g data-motion-map="magnifier:magnifier-scan" initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [250, 400, 550, 700], y: [384, 384, 384, 384] }}
         transition={{ delay: 0.7, duration: 1.7, times: [0, 0.33, 0.66, 1], ease: "linear", opacity: { delay: 0.7, duration: 1.7, times: [0, 0.1, 0.9, 1] } }}>
         <Magnifier />
       </motion.g>
@@ -388,7 +388,7 @@ function StepElse({ labels: L }: { labels: PyLoopsLabels }) {
       <motion.path d="M 438 452 L 494 452" stroke={GREEN} strokeWidth={2} strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 3.45, duration: 0.3, ease: "linear" }} />
       <path d="M 506 452 L 492 445 L 492 459 Z" fill={GREEN} />
       <FooterChip x={600} y={452} label={L.elseRuns} color={GREEN} delay={3.6} fontSize={11.5} />
-      <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 3.9, duration: 0.3, ...EASE }} style={{ transformOrigin: "700px 452px" }}>
+      <motion.g data-motion-map="else-check:else-verdict" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 3.9, duration: 0.3, ...EASE }} style={{ transformOrigin: "700px 452px" }}>
         <Check x={700} y={452} size={17} color={GREEN} />
       </motion.g>
     </motion.g>

@@ -72,7 +72,7 @@ function LapConvoy({
 }) {
   const begin = -(index * (DUR / (laps * count)));
   return (
-    <circle r={r} fill={color} cx={0} cy={0}>
+    <circle data-motion-map="msg-dot:message-lap" r={r} fill={color} cx={0} cy={0}>
       <animateMotion
         dur={`${DUR}s`}
         repeatCount="indefinite"
@@ -152,11 +152,11 @@ export function RbRosLoop({ lang }: AmbientSceneProps) {
             <line key={a} x1={0} y1={-4.5} x2={0} y2={-13} stroke={AMBER} strokeWidth={2.2} strokeLinecap="round" transform={`rotate(${a})`} />
           ))}
         </g>
-        <circle cx={0} cy={0} r={4.5} fill={AMBER}>
+        <circle data-motion-map="hub-core:hub-beat" cx={0} cy={0} r={4.5} fill={AMBER}>
           <animate attributeName="r" values="4.5;6.525;4.5;6.525;4.5;6.525;4.5;6.525;4.5;6.525;4.5;6.525;4.5;6.525;4.5;6.525;4.5" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
           <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1;.45;1;.45;1;.45;1;.45;1;.45;1" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
         </circle>
-        <circle cx={0} cy={0} r={10.8} fill="none" stroke={AMBER} strokeWidth={1} opacity={0.25}>
+        <circle data-motion-map="hub-halo:hub-beat" cx={0} cy={0} r={10.8} fill="none" stroke={AMBER} strokeWidth={1} opacity={0.25}>
           <animate attributeName="r" values="9;14.4;9;14.4;9;14.4;9;14.4;9;14.4;9;14.4;9;14.4;9;14.4;9" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
           <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35;0;.35;0;.35;0;.35;0;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
         </circle>

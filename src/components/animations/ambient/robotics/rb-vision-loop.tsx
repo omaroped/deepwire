@@ -162,11 +162,11 @@ export function RbVisionLoop({ lang }: AmbientSceneProps) {
           </Timed>
           <Timed start={0.86} end={0.94} dur={DUR}>
             <g>
-              <circle cx={NODE[0]} cy={NODE[1]} r={5} fill={GREEN}>
+              <circle data-motion-map="node-core:decision-beat" cx={NODE[0]} cy={NODE[1]} r={5} fill={GREEN}>
                 <animate attributeName="r" values="5;7.25;5;7.25;5;7.25;5;7.25;5" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
                 <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1;.45;1" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
               </circle>
-              <circle cx={NODE[0]} cy={NODE[1]} r={12} fill="none" stroke={GREEN} strokeWidth={1} opacity={0.25}>
+              <circle data-motion-map="node-halo:decision-beat" cx={NODE[0]} cy={NODE[1]} r={12} fill="none" stroke={GREEN} strokeWidth={1} opacity={0.25}>
                 <animate attributeName="r" values="10;16;10;16;10;16;10;16;10" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
                 <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
               </circle>

@@ -154,11 +154,11 @@ export function RbFramesLoop({ lang }: AmbientSceneProps) {
           its glow pulses once per beat: 3 pulses per period on the
           ONE clock (GlowNode's own dur={8} would be a second clock) */}
       <g>
-        <circle cx={P_PX.x} cy={P_PX.y} r={4.5} fill={FRAME_COLORS.world}>
+        <circle data-motion-map="p-core:world-beacon" cx={P_PX.x} cy={P_PX.y} r={4.5} fill={FRAME_COLORS.world}>
           <animate attributeName="r" values="4.5;6.525;4.5;6.525;4.5;6.525;4.5" keyTimes={PULSE_3_KT} dur={`${DUR}s`} repeatCount="indefinite" />
           <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1" keyTimes={PULSE_3_KT} dur={`${DUR}s`} repeatCount="indefinite" />
         </circle>
-        <circle cx={P_PX.x} cy={P_PX.y} r={10.8} fill="none" stroke={FRAME_COLORS.world} strokeWidth={1} opacity={0.25}>
+        <circle data-motion-map="p-halo:world-beacon" cx={P_PX.x} cy={P_PX.y} r={10.8} fill="none" stroke={FRAME_COLORS.world} strokeWidth={1} opacity={0.25}>
           <animate attributeName="r" values="9;14.4;9;14.4;9;14.4;9" keyTimes={PULSE_3_KT} dur={`${DUR}s`} repeatCount="indefinite" />
           <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35" keyTimes={PULSE_3_KT} dur={`${DUR}s`} repeatCount="indefinite" />
         </circle>
@@ -219,11 +219,11 @@ export function RbFramesLoop({ lang }: AmbientSceneProps) {
               motion-map claim rides this carrier g exactly as the
               helper emitted it */}
           <g data-motion-map="base-pulse:rover-lap">
-            <circle cx={0} cy={0} r={4} fill={FRAME_COLORS.base}>
+            <circle data-motion-map="base-core:base-beat" cx={0} cy={0} r={4} fill={FRAME_COLORS.base}>
               <animate attributeName="r" values="4;5.8;4;5.8;4;5.8;4;5.8;4" keyTimes={PULSE_4_KT} dur={`${DUR}s`} repeatCount="indefinite" />
               <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1;.45;1" keyTimes={PULSE_4_KT} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>
-            <circle cx={0} cy={0} r={9.6} fill="none" stroke={FRAME_COLORS.base} strokeWidth={1} opacity={0.25}>
+            <circle data-motion-map="base-halo:base-beat" cx={0} cy={0} r={9.6} fill="none" stroke={FRAME_COLORS.base} strokeWidth={1} opacity={0.25}>
               <animate attributeName="r" values="8;12.8;8;12.8;8;12.8;8;12.8;8" keyTimes={PULSE_4_KT} dur={`${DUR}s`} repeatCount="indefinite" />
               <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35;0;.35" keyTimes={PULSE_4_KT} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>

@@ -198,6 +198,18 @@ export const rbFrames: BilingualConcept = {
       "ar": "رقعة القراءة المرافقة تبقى أُفقية داخل إطار المركبة الدوّار",
       "en": "the riding readout chip stays level inside the rover's rotating frame",
       "steps": []
+    },
+    {
+      "id": "world-beacon",
+      "ar": "نقطة P في الغرفة تنبض في مكانها بينما كل شيء يتحرك حولها — الحقيقة الثابتة لا تتحرك",
+      "en": "the room point P beats in place while everything moves around it — the fixed truth does not move",
+      "steps": []
+    },
+    {
+      "id": "base-beat",
+      "ar": "أصل إطار القاعدة ينبض وهو يرافق المركبة — إطار المركبة حيّ يقيس من موضعها هي",
+      "en": "the base frame's origin beats as it rides with the rover — the rover's own frame is alive and measures from where it stands",
+      "steps": []
     }
   ]
 };

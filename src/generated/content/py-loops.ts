@@ -210,6 +210,24 @@ export const pyLoops: BilingualConcept = {
       "ar": "المخرجات تتراكم: سطر واحد يُطبع مع كل بند تكتمل دورته، ولا يُمسّ ما سبقه",
       "en": "output accumulates — one printed line per completed bead, earlier lines never touched",
       "steps": []
+    },
+    {
+      "id": "search-miss",
+      "ar": "علامة ✕ تُختم على كل بند لا يطابق البحث — لا كسر يحدث",
+      "en": "an x stamps every item that fails the search — no break ever fires",
+      "steps": []
+    },
+    {
+      "id": "magnifier-scan",
+      "ar": "العدسة تمسح البنود من اليسار إلى اليمين بحثًا عن مطابقة",
+      "en": "the magnifier sweeps the items left to right hunting a match",
+      "steps": []
+    },
+    {
+      "id": "else-verdict",
+      "ar": "علامة الصح تحط حين تنتهي الحلقة دون break — فيعمل else",
+      "en": "the check lands when the loop ends without a break — so else runs",
+      "steps": []
     }
   ]
 };

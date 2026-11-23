@@ -341,7 +341,7 @@ function StepMap({ labels }: { labels: VpnLabels }) {
       </motion.g>
 
       {/* the shared ground */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.4 }}>
+      <motion.g data-motion-map="ground-caption:shared-ground" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.4 }}>
         <Lbl x={480} y={296} size={12.5} fill="var(--ink-2)">
           {labels.sameNetwork}
         </Lbl>

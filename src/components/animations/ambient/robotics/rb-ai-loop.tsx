@@ -134,11 +134,11 @@ export function RbAiLoop({ lang }: AmbientSceneProps) {
           <circle cx={261} cy={118} r={2.2} fill={GREEN} opacity={0.75} />
           <circle cx={278} cy={110} r={2.2} fill={GREEN} opacity={0.75} />
           <g>
-            <circle cx={292} cy={112} r={3.5} fill={GREEN}>
+            <circle data-motion-map="policy-core:policy-glow" cx={292} cy={112} r={3.5} fill={GREEN}>
               <animate attributeName="r" values="3.5;5.075;3.5;5.075;3.5;5.075;3.5;5.075;3.5" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
               <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1;.45;1" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>
-            <circle cx={292} cy={112} r={8.4} fill="none" stroke={GREEN} strokeWidth={1} opacity={0.25}>
+            <circle data-motion-map="policy-halo:policy-glow" cx={292} cy={112} r={8.4} fill="none" stroke={GREEN} strokeWidth={1} opacity={0.25}>
               <animate attributeName="r" values="7;11.2;7;11.2;7;11.2;7;11.2;7" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
               <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>
@@ -185,11 +185,11 @@ export function RbAiLoop({ lang }: AmbientSceneProps) {
           <path d={LANG_IN} fill="none" stroke={VIOLET} strokeWidth={1} strokeDasharray="2 4" opacity={0.35} />
           <path d={MOTION_IN} fill="none" stroke={ACC} strokeWidth={1} strokeDasharray="2 4" opacity={0.35} />
           <g>
-            <circle cx={392} cy={152} r={5} fill={VIOLET}>
+            <circle data-motion-map="vla-core:vla-beat" cx={392} cy={152} r={5} fill={VIOLET}>
               <animate attributeName="r" values="5;7.25;5;7.25;5;7.25;5;7.25;5" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
               <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1;.45;1" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>
-            <circle cx={392} cy={152} r={12} fill="none" stroke={VIOLET} strokeWidth={1} opacity={0.25}>
+            <circle data-motion-map="vla-halo:vla-beat" cx={392} cy={152} r={12} fill="none" stroke={VIOLET} strokeWidth={1} opacity={0.25}>
               <animate attributeName="r" values="10;16;10;16;10;16;10;16;10" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
               <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>

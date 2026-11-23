@@ -185,5 +185,13 @@ export const pyLibraries: BilingualConcept = {
   "loop": {
     "ar": "حزمة تُسحب من سحابة PyPI عبر pip لتستقر داخل بيئة افتراضية معزولة، ثم تُستدعى بـ import",
     "en": "A package is pulled from the PyPI cloud via pip to settle inside an isolated virtual environment, then called with import"
-  }
+  },
+  "motionIdeas": [
+    {
+      "id": "community-check",
+      "ar": "علامة الصح تحط بجانب الحكم الأخير — المجتمع خلفك والمكتبة مجرَّبة",
+      "en": "the check lands beside the final verdict — the community stands behind you and the library is proven",
+      "steps": []
+    }
+  ]
 };

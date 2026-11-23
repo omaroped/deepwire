@@ -175,5 +175,13 @@ export const vpn: BilingualConcept = {
   "loop": {
     "ar": "حزمة داخلية تنغلق داخل غلاف مشفَّر وتعبر النفق بين مقهى وبوابة شركة، والمتلصص في المنتصف لا يرى سوى بايتات مبهمة.",
     "en": "An inner packet seals inside an encrypted wrapper and crosses the tunnel between café and company gateway, while the mid-path snoop sees nothing but scrambled bytes."
-  }
+  },
+  "motionIdeas": [
+    {
+      "id": "shared-ground",
+      "ar": "عبارة (على الشبكة نفسها) تظهر أخيرًا بعد النفقين — الطرفان صارا كأنهما على شبكة واحدة",
+      "en": "the caption (on the same network) fades in last, after both tunnels — the far ends now behave as one network",
+      "steps": []
+    }
+  ]
 };

@@ -183,7 +183,8 @@ ok("state estimate equals the canonical state math for the full catalog", () => 
   // lifecycle with its pure variables-clock module + law test wired
   // into test:ci) raised 10086 → 10198 (+112 = 2 langs × 56 ticks,
   // 10 s → 24 s))
-  assert(r.estimatedStates === 10198, `estimatedStates=${r.estimatedStates}`);
+  // Director merge of D15/D17/D18/D19 lanes + loop rebuilds raised 10198 → 11110 (+912); full test:ci run on int verified the new value
+  assert(r.estimatedStates === 11110, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */

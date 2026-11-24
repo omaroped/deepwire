@@ -96,7 +96,7 @@ export function MStepSense({ labels: L, stepT }: { labels: RbLocalizationLabels;
         <MobileRobotGlyph pose={G.truth1} view={VIEW} />
         <MLandmarks lang={L.lang} />
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s3Hint} />
         <p dir="auto" className="text-[12.5px] font-bold" style={{ color: GREEN }}>{L.mRangesTitle}</p>
@@ -138,7 +138,7 @@ export function MStepResample({ labels: L, stepT }: { labels: RbLocalizationLabe
         <MobileRobotGlyph pose={G.truth1} view={VIEW} />
         <MLandmarks lang={L.lang} />
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s4Hint} />
         <div className="mt-0.5">
@@ -200,7 +200,7 @@ export function MStepRepeat({ labels: L, stepT }: { labels: RbLocalizationLabels
         <MErrorPlot vals={R.fullErrSeries} idx={idx} color={CYAN} />
         <MLandmarks lang={L.lang} />
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s5Hint} />
         <MSwatch color={CYAN} label={L.plotTitle} />

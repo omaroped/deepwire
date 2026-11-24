@@ -145,7 +145,7 @@ export function MStepConvert({ labels: L, stepT }: { labels: RbActuatorsLabels; 
         {caps.map((c) => (
           <Lbl key={c.l} x={c.x} y={432} size={MFONT} weight={700} fill="var(--ink-2)">{c.l}</Lbl>))}
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s1Hint} />
         <MNote body={L.convertLine} color={ACC} />
@@ -174,7 +174,7 @@ export function MStepDc({ labels: L, stepT }: { labels: RbActuatorsLabels; stepT
         <MCutLabelM x={470} y={380} color="var(--ink-2)" label={L.dcShaftLabel} tx={216} ty={292} />
         <MScopeM samples={trace} color={CYAN} />
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s2Hint} />
         <MRow label={L.nameDc} value={readout} color={ACC} />
@@ -208,7 +208,7 @@ export function MStepServo({ labels: L, stepT }: { labels: RbActuatorsLabels; st
         {/* the CURRENT width, marked on the trace (µs → px, honest scale) */}
         <MScopeM samples={trace} color={VIOLET} bandW={q2(bandW)} />
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s3Hint} />
         <MRow label={L.nameServo} value={readout} color={VIOLET} />
@@ -246,7 +246,7 @@ export function MStepStepper({ labels: L, stepT }: { labels: RbActuatorsLabels; 
             fill={k < count ? GREEN : INK3} opacity={k < count ? 0.9 : 0.35} />
         ))}
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s4Hint} />
         <MRow label={L.nameStepper} value={countChip} color={GREEN} />
@@ -310,7 +310,7 @@ export function MStepChoose({ labels: L, stepT }: { labels: RbActuatorsLabels; s
         <MCutLabelM x={655} y={190} color={GREEN} label={L.jobStepper} tx={462} ty={300} />
         <MCutLabelM x={705} y={500} color={CYAN} label={L.jobDc} tx={499} ty={438} />
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s5Hint} />
         <div className="flex flex-wrap gap-1.5">

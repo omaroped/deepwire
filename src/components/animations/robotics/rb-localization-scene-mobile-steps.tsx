@@ -34,6 +34,10 @@ import {
 } from "./rb-localization-scene-mobile";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
+/* The outer SVG must stay in the bounded band during its entrance.
+   At 360 px the 14 px house lift exceeds the 9.8 px spare height. */
+const STAGE_INTRO = { ...INTRO, y: 0 };
+
 /* ---------- the phone error plot (the D4 law at phone scale) ----------
    The desktop MiniErrorPlot's title Lbl is authored 16 u (5.6 px
    rendered here) — under the phone floor, so the PHONE plot carries
@@ -73,7 +77,7 @@ function RangePill({ label, color }: { label: string; color: string }): ReactNod
 export function MStepSense({ labels: L, stepT }: { labels: RbLocalizationLabels; stepT: number }) {
   const o = VIEW.toScreen({ x: G.truth1.x, y: G.truth1.y });
   return (
-    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+    <motion.div initial={STAGE_INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <MStageRoom lang={L.lang} />
         <TickCloud view={VIEW} ticks={mSenseTicks(stepT)} delay={0.2} />
@@ -124,7 +128,7 @@ export function MStepResample({ labels: L, stepT }: { labels: RbLocalizationLabe
   /* the honest readout: computed from the run, never hardcoded */
   const chip = fillTpl(L.fixChip, { e: fmtLen(G.errors.resampled, L.lang), r: fmtLen(G.r60, L.lang) });
   return (
-    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+    <motion.div initial={STAGE_INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <MStageRoom lang={L.lang} />
         <TickCloud view={VIEW} ticks={mResampleTicks(stepT)} delay={0.2} />
@@ -181,7 +185,7 @@ export function MStepRepeat({ labels: L, stepT }: { labels: RbLocalizationLabels
   const idx = u < 0.7 ? 2 + k : 3 + k;
 
   return (
-    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+    <motion.div initial={STAGE_INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <MStageRoom lang={L.lang} />
         <TickCloud view={VIEW} ticks={mCycleTicks(k, u)} delay={0.2} />

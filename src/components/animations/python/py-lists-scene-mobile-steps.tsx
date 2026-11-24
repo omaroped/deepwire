@@ -73,13 +73,13 @@ function Hint({ text }: { text: string }) {
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={15} fill={INK2}>{ln}</Lbl>))}</>;
 }
 
-/* the §8 row (data-dw-vars; the PyVarsTable valueNode shape: the value
+/* the §8 row (the caller marks the table; the PyVarsTable valueNode shape: the value
    as its OWN LTR-isolate text with one CodeTspan island per literal) */
 function VarsRow({ y, name, valueNode, value, fresh = false }: {
   y: number; name: string; valueNode?: React.ReactNode; value: string; fresh?: boolean;
 }) {
   return (
-    <g data-dw-vars="true">
+    <g>
       {fresh ? <rect x={36} y={y - 11} width={4} height={22} rx={2} fill={GREEN} /> : null}
       <g data-dw-code="true">
         <Lbl x={52} y={y} size={16} anchor="start" fill={VIOLET} weight={700}>{name}</Lbl>
@@ -131,9 +131,11 @@ export function PyListsShelfFit({ labels: L }: { labels: PyListsLabels }) {
             </text>,
           ]} />
         {/* the §8 fruits row (the cell-order contract shape) */}
-        <VarsRow y={100} name="fruits"
-          valueNode={<PyLitValue open="[" close="]" items={[PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3]} />}
-          value={`[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]`} />
+        <g data-dw-vars="true">
+          <VarsRow y={100} name="fruits"
+            valueNode={<PyLitValue open="[" close="]" items={[PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3]} />}
+            value={`[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]`} />
+        </g>
         {/* the shelf builds cell by cell (stagger 0.25) */}
         {FRUITS.map((it, i) => (
           <motion.g key={it} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }}

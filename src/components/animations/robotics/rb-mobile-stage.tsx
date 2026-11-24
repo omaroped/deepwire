@@ -20,7 +20,7 @@
    like the slam/sensors families.
    ============================================================ */
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { modTextSafe } from "../shared";
@@ -73,11 +73,21 @@ export function StageBg() {
     exactly as before. *-scene-mobile authors: keep using <MPanel>
     as-is — the docking is automatic. Announced to w5 (this file),
     w2c (networking scene laws), w3b (dns), w7c (r4 reserve). */
-export function MPanel({ children, className }: { children: ReactNode; className?: string }) {
+export function MPanel({ children, className, dockBeforePaint = false }: {
+  children: ReactNode; className?: string; dockBeforePaint?: boolean;
+}) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const [narr, setNarr] = useState<HTMLElement | null>(
-    () => typeof document !== "undefined" ? (document.querySelector(".concept-overlay-dialog .dw-narr-card") as HTMLElement | null) : null
+    () => !dockBeforePaint && typeof document !== "undefined" ? (document.querySelector(".concept-overlay-dialog .dw-narr-card") as HTMLElement | null) : null
   );
+  /* The opted-in phone scenes resolve their own dialog after DOM commit,
+     before the first paint. An inline card would overflow the 390 band. */
+  useLayoutEffect(() => {
+    if (!dockBeforePaint || narr) return;
+    const dlg = hostRef.current?.closest(".concept-overlay-dialog");
+    const target = dlg?.querySelector<HTMLElement>(".dw-narr-card");
+    if (target) setNarr(target);
+  }, [dockBeforePaint, narr]);
   useEffect(() => {
     if (!narr) {
       const dlg = hostRef.current?.closest(".concept-overlay-dialog");

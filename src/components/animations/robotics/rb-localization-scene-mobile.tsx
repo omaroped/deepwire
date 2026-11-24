@@ -301,7 +301,7 @@ export function MStepWhere({ labels: L }: { labels: RbLocalizationLabels }) {
         </motion.g>
         <MLandmarks lang={L.lang} />
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s1Hint} />
         {/* the honest count — the filter's real 200, not the drawn subset */}
@@ -330,7 +330,7 @@ export function MStepMove({ labels: L, stepT }: { labels: RbLocalizationLabels; 
         <MobileRobotGlyph pose={pose} view={VIEW} trail={legTrail(G.truth0, pose)} />
         <MLandmarks lang={L.lang} />
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s2Hint} />
         <MPill label={L.motionNote} color={AMBER} />

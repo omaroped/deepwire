@@ -66,7 +66,7 @@ function StepImport({ labels: L }: { labels: PyModulesLabels }) {
           </text>,
         ]} />
       </Fade>
-      <Fade delay={0.5}><MVars x={252} y={180} w={114} title={L.varsTitle} rows={[{ name: "math", value: "module" }]} /></Fade>
+      <Fade delay={0.5}><MVars x={244} y={180} w={128} title={L.varsTitle} rows={[{ name: "math", value: "module" }]} /></Fade>
       {/* the math crate drops onto the namespace shelf + settles */}
       <motion.g initial={{ opacity: 0, y: -150 }} animate={{ opacity: [0, 1, 1, 1], y: [-150, 6, -12, 0] }} transition={{ delay: 0.6, duration: 1.15, times: [0, 0.62, 0.8, 1], ease: "linear" }}>
         <MCrate x={36} y={232} w={196} h={124} label="math" slot="right" />
@@ -114,15 +114,23 @@ function StepMainGuard({ labels: L }: { labels: PyModulesLabels }) {
       <Stamp x={106} y={254} delay={1.3}><Chip x={106} y={254} label={L.directRun} color={GREEN} fontSize={16} h={28} /></Stamp>
       <MDoor x={16} y={270} w={180} h={126} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1] }} transition={{ delay: 1.5, duration: 0.55, times: [0, 0.25, 1] }}>
-        <MVars x={30} y={282} w={152} title={L.varsTitle} rows={[{ name: "__name__", value: '"__main__"' }]} />
-        <motion.rect x={28} y={312} width={156} height={22} rx={6} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.16, 0.1, 0.16] }} transition={{ delay: 1.9, duration: 1.0, times: [0, 0.3, 0.6, 1] }} />
         <g data-dw-code="true"><Lbl x={106} y={366} size={16} weight={600} fill={GREEN}>run_tests()</Lbl></g>
         <Stamp x={168} y={366} delay={2.5}><Check x={168} y={366} size={16} color={GREEN} /></Stamp>
       </motion.g>
       <motion.g initial={{ scaleX: 1, opacity: 1 }} animate={{ scaleX: [1, 0.72, 0.08], opacity: [1, 1, 0] }} transition={{ delay: 1.15, duration: 0.9, times: [0, 0.45, 1], ease: "linear" }} style={{ transformOrigin: "22px 333px" }}>
         <MFlap x={22} y={276} w={168} h={114} />
       </motion.g>
-      <Fade delay={2.7}><Lbl x={106} y={414} size={16} fill={INK2}>{L.runsMain}</Lbl></Fade>
+      <Fade delay={2.7}><Lbl x={106} y={406} size={16} fill={INK2}>{L.runsMain}</Lbl></Fade>
+      {/* the __name__ binding (the §8 row, full width under the doors: the
+          door is too narrow for name + value on one baseline) */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1] }} transition={{ delay: 1.5, duration: 0.55, times: [0, 0.25, 1] }}>
+        <g data-dw-vars="true">
+          <rect x={16} y={420} width={358} height={22} rx={8} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1} />
+          <motion.rect x={16} y={420} width={358} height={22} rx={8} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.16, 0.1, 0.16] }} transition={{ delay: 1.9, duration: 1.0, times: [0, 0.3, 0.6, 1] }} />
+          <Lbl x={30} y={431} size={16} weight={600} anchor="start" fill={STAGE}>__name__</Lbl>
+          <Lbl x={360} y={431} size={16} weight={600} anchor="end" fill={GREEN}>{'"__main__"'}</Lbl>
+        </g>
+      </motion.g>
       {/* RIGHT — import mytools: the door stays shut */}
       <Stamp x={294} y={254} delay={1.55}><Chip x={294} y={254} label={L.imported} color={VIOLET} fontSize={16} h={28} /></Stamp>
       <MDoor x={204} y={270} w={180} h={126} danger />
@@ -132,7 +140,7 @@ function StepMainGuard({ labels: L }: { labels: PyModulesLabels }) {
       </motion.g>
       <Fade delay={1.95}><Cross x={294} y={342} size={17} color={DANGER} /></Fade>
       <Fade delay={2.2}><Chip x={294} y={378} label={L.skipped} color={DANGER} fontSize={16} h={28} filled={false} /></Fade>
-      <Fade delay={2.7}><Lbl x={294} y={414} size={16} fill={INK2}>{L.staysShut}</Lbl></Fade>
+      <Fade delay={2.7}><Lbl x={294} y={406} size={16} fill={INK2}>{L.staysShut}</Lbl></Fade>
       <MCard>
         <Lbl x={195} y={478} size={16} weight={700} fill={ACC}>{L.mainGuard}</Lbl>
         <g data-dw-code="true"><Lbl x={195} y={516} size={16} fill={STAGE}><tspan fill={GREEN} fontWeight={700}>python mytools.py</tspan></Lbl></g>

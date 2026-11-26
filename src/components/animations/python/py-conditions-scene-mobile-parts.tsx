@@ -50,7 +50,13 @@ export const wrapLines = (s: string): string[] => {
 
 export function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 3);
-  const ys = lines.length >= 3 ? [54, 76, 98] : lines.length === 2 ? [58, 80] : [62];
+  /* air fix: the hint lane sits 4 u lower than before. Line 1 used to ride
+     y 58 — its text box reaches up past the top corner-bracket bottom (y 40)
+     on the wide s2/s4/s5 lines (the bracket spans x 14..40 and 350..376, so
+     a long centred line overlaps it horizontally). y 62 clears that by
+     >= 4 px at 390 and 360. The lane is at most 2 lines here, so line 2 at
+     y 84 keeps its bottom above the card top (y 110) with air to spare. */
+  const ys = lines.length >= 3 ? [62, 84, 106] : lines.length === 2 ? [62, 84] : [66];
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
 }
 

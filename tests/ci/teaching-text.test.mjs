@@ -107,7 +107,7 @@ const CHIP_CARRIER_NO_TABLE = new Set(["py-variables"]);
 /* AUTO-DERIVED from the 16 accepted concepts' AR narrations (2026-10-30,
    dev tip 7813d94) — the frozen §8 vocabulary.
    May only GROW; each added token needs a reviewable diff. */
-const ALLOW_FLOOR = 702; // 194 frozen + 333 D17 + 43 py-dicts/py-functions + 89 py-types..py-lists + 20 w3 http-https + 12 w7c D17-rbpy (the rb-planning/py-operators isolate spans ar-latin-census already freezes) + 5 w2c5 D17-net-remain (the networking ←-span tokens ar-latin-census already freezes) + 6 d17n tcp-udp packet-table tokens (ESTABLISHED, SYN/ACK rows, seq=); may only grow
+const ALLOW_FLOOR = 703; // 194 frozen + 333 D17 + 43 py-dicts/py-functions + 89 py-types..py-lists + 20 w3 http-https + 12 w7c D17-rbpy (the rb-planning/py-operators isolate spans ar-latin-census already freezes) + 5 w2c5 D17-net-remain (the networking ←-span tokens ar-latin-census already freezes) + 6 d17n tcp-udp packet-table tokens (ESTABLISHED, SYN/ACK rows, seq=) + 1 w7c VPN tunnel-step ←-span; may only grow
 const ALLOW = new Set(["a", "A", "AMCL", "AMR", "AprilTag", "Arduino", "ArduPilot", "ArUco", "b", "B", "ball", "base", "BehaviorTree.CPP", "BNO055", "Boost.MSM", "Bosch", "Boston", "BYJ-48", "came_from", "camera", "CAN-bus", "Canny", "Cartographer", "Cascaded", "cmd_vel", "CNC", "Cobot", "cos", "cos(q1+q2", "cos(q1+q2+q3", "costmap", "d", "D", "data2", "DC", "Deadlock", "DeepWire", "delay", "Dijkstra", "Domain", "driver", "Drivers", "DSP", "Dynamics", "Dynamixel", "e", "Encoder", "f", "fiducial", "Figure", "FreeRTOS", "FSM", "g", "Gazebo", "General", "GenICam", "geometry_msgs/TransformStamped", "geometry_msgs/Twist", "GigE", "GMapping", "Google", "Guard", "Gx", "Gy", "Gym", "h", "H-Bridge", "HFSM", "Hz", "I", "IEEE", "image", "image_raw", "IMU", "Integrator", "Interrupt", "Interrupts", "iRobot", "Isaac", "ISO", "k", "Kd", "KDL", "kHz", "Ki", "Kp", "l1", "l1+l2", "l2", "L298N", "l3", "Laser", "Latency", "LiDAR", "list.copy", "lookupTransform", "Motor", "Motors", "MoveIt", "MPU-6050", "N20", "name", "nav2", "Nav2", "nav2_msgs", "NEMA", "NVIDIA", "odom", "Odometry", "OpenCV", "OpenVLA", "ORB", "P", "P-only", "PEP", "PID", "pid_controller", "planner", "Potentiometer", "PPO", "PWM", "PX4", "Python", "q1", "r", "R(q1", "R(q2", "R(q3", "Randomization", "rclcpp", "rclpy", "RL", "RLlib", "Robots", "Roomba", "ROS", "ros2", "ros2_control", "RT-2", "RT-DETR", "run", "S", "SAC", "Safety", "Scanners", "sensor_msgs/Imu", "sensor_msgs/LaserScan", "SG90", "SICK", "SIFT", "Sim", "Sim-to-Real", "Skipped", "SLAM", "SMACH", "snake_case", "Sobel", "SSM", "Stable-Baselines3", "Stepper", "Steps", "STM32", "t", "T", "T_base_camera", "T_camera_ball", "T_world_ball", "T_world_base", "tf", "TF", "tf2", "Timer", "TMC2209", "Transformers", "TS", "TurtleBot", "TurtleBot3", "u", "Unimate", "Universal", "UR5", "user_name", "V", "Velodyne", "Vision", "Visual", "VLA", "Webots", "Windup", "world", "x", "y", "YOLOv8", "Ziegler-Nichols"]);
 
 /* D17 extension (2026-10-30): the tokens of the networking (13) and python
@@ -647,6 +647,10 @@ for (const t of [
   "LAN ← 192.168.1.0/24",
   "WAN ← 0.0.0.0/0",
   "GET /report · 10.0.1.20 ← 10.0.5.7",
+  /* w7c VPN tunnel-step span (courses/networking/concepts/vpn, AR tunnel
+     step): one bidi-isolated ←-span, verbatim, same family as the entries
+     above. May only GROW. */
+  "198.51.100.23 ← 203.0.113.7 · UDP 51820",
 ]) ALLOW.add(t);
 for (const t of ["ESTABLISHED", "SYN seq=1000", "SYN-ACK seq=2000 ack=1001", "ACK ack=2001"]) ALLOW.add(t); // D17-net d17n: verbatim stage/packet-table text
 ALLOW.add("seq=1000"); ALLOW.add("seq=2000"); // D17-net d17n: verbatim stage/packet-table text

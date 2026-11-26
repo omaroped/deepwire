@@ -63,7 +63,7 @@ const noteFootY = (text: string): number => 508 + wrapLines(text).slice(0, 3).le
 
 function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 3);
-  const ys = lines.length >= 3 ? [54, 76, 98] : lines.length === 2 ? [58, 80] : [62];
+  const ys = lines.length >= 3 ? [57, 79, 101] : lines.length === 2 ? [58, 80] : [62];
   return (
     <>
       {lines.map((ln, i) => (

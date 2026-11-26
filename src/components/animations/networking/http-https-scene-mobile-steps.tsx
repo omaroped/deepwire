@@ -105,24 +105,27 @@ export function MStepRequest({ labels: L }: { labels: HttpHttpsLabels }) {
         <Lbl x={480} y={46} size={38} fill="var(--ink-2)">
           {L.requestHint}
         </Lbl>
-        <MBrowser x={40} y={88} w={340} h={162} />
-        <Lbl x={210} y={282} size={38} weight={700} fill="var(--ink)">
+        <MBrowser x={40} y={76} w={340} h={162} />
+        <Lbl x={210} y={270} size={38} weight={700} fill="var(--ink)">
           {L.browser}
         </Lbl>
-        <Wire d="M 392 170 L 728 170" color="var(--ink-3)" width={2.6} flow flowSpeed={3.4} glowClass="dw-glow-networking" />
-        <Device x={800} y={170} kind="server" color={GREEN} scale={2} />
-        <Lbl x={800} y={282} size={38} weight={700} fill="var(--ink)">
+        <Wire d="M 392 158 L 728 158" color="var(--ink-3)" width={2.6} flow flowSpeed={3.4} glowClass="dw-glow-networking" />
+        <Device x={800} y={158} kind="server" color={GREEN} scale={2} />
+        <Lbl x={800} y={270} size={38} weight={700} fill="var(--ink)">
           {L.server}
         </Lbl>
-        {/* the request card: the first line + the headers below */}
+        {/* the request card: the first line + the headers below. Header rows
+            pitch 54 u (was 42 u): at 390 the 38 u row boxes (~50 u tall) met
+            their neighbours with a 3 px y-overlap. The card and the whole top
+            band move up so the taller rhythm still ends above the stage floor. */}
         <motion.g initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-          <rect x={150} y={316} width={660} height={214} rx={16} fill="var(--card)" stroke={CYAN} strokeWidth={2.4} />
-          <text x={186} y={354} className="svg-lbl" fontSize={44} fontWeight={700} dominantBaseline="middle" fill={CYAN}>
+          <rect x={150} y={300} width={660} height={238} rx={16} fill="var(--card)" stroke={CYAN} strokeWidth={2.4} />
+          <text x={186} y={332} className="svg-lbl" fontSize={44} fontWeight={700} dominantBaseline="middle" fill={CYAN}>
             {L.requestLine}
           </text>
-          <line x1={186} y1={382} x2={774} y2={382} stroke="var(--hairline)" strokeWidth={1.6} />
+          <line x1={186} y1={368} x2={774} y2={368} stroke="var(--hairline)" strokeWidth={1.6} />
           {[L.hostRow, L.agentRow, L.langRow].map((row, i) => (
-            <text key={row} x={186} y={414 + i * 42} className="svg-lbl" fontSize={38} dominantBaseline="middle" fill="var(--ink-2)">
+            <text key={row} x={186} y={400 + i * 54} className="svg-lbl" fontSize={38} dominantBaseline="middle" fill="var(--ink-2)">
               {row}
             </text>
           ))}

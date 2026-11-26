@@ -83,8 +83,8 @@ function Hint({ text, tight = false }: { text: string; tight?: boolean }) {
 /* the one-binding §8 row (data-dw-vars; green fresh bar) — the NAME
    and the VALUE ride SEPARATE text nodes (the cell-order probe
    governs the value's brace carrier), the value an LTR island */
-function VarsRow({ y, name, valueNode, value, title }: {
-  y: number; name: string; valueNode?: React.ReactNode; value: string; title?: string;
+function VarsRow({ y, name, valueNode, value }: {
+  y: number; name: string; valueNode?: React.ReactNode; value: string;
 }) {
   return (
     <g data-dw-vars="true">
@@ -102,7 +102,6 @@ function VarsRow({ y, name, valueNode, value, title }: {
           <Lbl x={300} y={y} size={16} anchor="end" fill={GREEN}>{value}</Lbl>
         </g>
       )}
-      {title ? <Lbl x={374} y={y} size={16} anchor="end" fill={INK2}>{title}</Lbl> : null}
     </g>
   );
 }
@@ -162,7 +161,7 @@ export function PyDictsCabinetFit({ labels: L }: { labels: PyDictsLabels }) {
             <tspan fill={INK2}>{": "}</tspan><CodeTspan text={T.T2} fill={CYAN} /><tspan fill={INK2}>{", …}"}</tspan>
           </text>]} />
         {/* the §8 binding row (data-dw-vars): user = {T1: T2} */}
-        <VarsRow y={100} name="user" title={L.varsTitle}
+        <VarsRow y={100} name="user"
           valueNode={<PyLitValue open="{" close="}" items={[T.T1, T.T2]} sep=": " />}
           value={`{${T.T1}: ${T.T2}}`} />
         {/* the cabinet: one drawer row per pair, hot = the first */}
@@ -189,7 +188,7 @@ export function PyDictsGetFit({ labels: L }: { labels: PyDictsLabels }) {
             <tspan fill={CYAN}>{", "}</tspan><tspan fill={GREEN}>{'"\u2014"'}</tspan><tspan fill={CYAN}>{")"}</tspan>
           </text>]} />
         {/* the §8 binding row: the fallback lands in phone */}
-        <VarsRow y={100} name="phone" title={L.varsTitle} value={`\u2066"\u2014"\u2069`} />
+        <VarsRow y={100} name="phone" value={`\u2066"\u2014"\u2069`} />
         {/* the cabinet drawers (left column) */}
         <Cabinet x={16} y={112} w={188} rows={T.T3.map((d) => ({ k: d.k, v: d.v }))} hot={-1} />
         {/* the absent key + the safe pocket (right column) */}

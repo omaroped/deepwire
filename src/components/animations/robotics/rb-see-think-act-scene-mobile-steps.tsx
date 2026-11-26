@@ -188,8 +188,8 @@ export function MStepPure({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
             no longer carries a header — see MStaStage); lines 34 u on
             rows 444/492 keep ≥ 4 px air on every side at 390 + 360 */}
         <rect x={16} y={404} width={322} height={122} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.5} />
-        <Lbl x={177} y={444} size={34} weight={700} fill={INK3}>{fb1}</Lbl>
-        <Lbl x={177} y={492} size={34} weight={700} fill={INK3}>{fb2}</Lbl>
+        <Lbl x={177} y={444} size={35} weight={700} fill={INK3}>{fb1}</Lbl>
+        <Lbl x={177} y={492} size={35} weight={700} fill={INK3}>{fb2}</Lbl>
         {/* the command chip rides think→act on the module's beat window */}
         <motion.g
           initial={{ opacity: 0 }}

@@ -169,10 +169,10 @@ function MStageGrid({ labels: L }: { labels: RbPlanningLabels }) {
       <MCellRect c={GOAL.c} r={GOAL.r} fill="none" stroke={VIOLET} strokeWidth={1.6} />
       <circle cx={sa.x} cy={sa.y} r={9} fill={GREEN} opacity={0.22} />
       <circle cx={sa.x} cy={sa.y} r={9} fill="none" stroke={GREEN} strokeWidth={1.6} />
-      <Lbl x={sa.x} y={q2(sa.y + 0.5)} size={16} weight={800} fill="var(--ink)">{L.startMark}</Lbl>
+      <Lbl x={sa.x} y={q2(sa.y + 0.5)} size={17} weight={800} fill="var(--ink)">{L.startMark}</Lbl>
       <circle cx={ga.x} cy={ga.y} r={9} fill={VIOLET} opacity={0.22} />
       <circle cx={ga.x} cy={ga.y} r={9} fill="none" stroke={VIOLET} strokeWidth={1.6} />
-      <Lbl x={ga.x} y={q2(ga.y + 0.5)} size={16} weight={800} fill="var(--ink)">{L.goalMark}</Lbl>
+      <Lbl x={ga.x} y={q2(ga.y + 0.5)} size={17} weight={800} fill="var(--ink)">{L.goalMark}</Lbl>
     </g>
   );
 }
@@ -189,7 +189,7 @@ function MLaneChip({ y, label, color, glow = false, delay = 0.5 }: {
 }) {
   return (
     <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, ...EASE }}>
-      <Chip x={195} y={y} label={label} color={color} fontSize={16} h={30} glow={glow} />
+      <Chip x={195} y={y} label={label} color={color} fontSize={17} h={30} glow={glow} />
     </motion.g>
   );
 }
@@ -205,7 +205,7 @@ function MLegendPair({ swatchX, textX, color, swatchOp, label }: {
   return (
     <g>
       <rect x={swatchX} y={q2(LANE1 - 6)} width={12} height={12} rx={3} fill={color} opacity={swatchOp} stroke={color} strokeWidth={1.2} />
-      <Lbl x={textX} y={LANE1} size={16} weight={700} fill={color}>{label}</Lbl>
+      <Lbl x={textX} y={LANE1} size={17} weight={700} fill={color}>{label}</Lbl>
     </g>
   );
 }
@@ -226,8 +226,8 @@ function MPanel({ children }: { children: ReactNode }) {
 function MReadout({ y, label, value, color }: { y: number; label: string; value: string; color?: string }) {
   return (
     <g>
-      <Lbl x={36} y={y} size={16} anchor="start" fill="var(--ink-3)">{label}</Lbl>
-      <Lbl x={354} y={y} size={16} weight={700} anchor="end" fill={color ?? "var(--ink)"}>{value}</Lbl>
+      <Lbl x={36} y={y} size={17} anchor="start" fill="var(--ink-3)">{label}</Lbl>
+      <Lbl x={354} y={y} size={17} weight={700} anchor="end" fill={color ?? "var(--ink)"}>{value}</Lbl>
     </g>
   );
 }
@@ -236,7 +236,7 @@ function MReadout({ y, label, value, color }: { y: number; label: string; value:
 function MNote({ title, body, color, delay = 0.6 }: { title: string; body: string; color: string; delay?: number }) {
   return (
     <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, ...EASE }}>
-      <Note x={16} y={PANEL_Y} w={358} title={title} lines={[body]} color={color} size={16} />
+      <Note x={16} y={PANEL_Y} w={358} title={title} lines={[body]} color={color} size={17} />
     </motion.g>
   );
 }
@@ -286,7 +286,7 @@ export function MStepExpand({ labels: L, stepT }: { labels: RbPlanningLabels; st
         label={fillTpl(L.openLegend, { n: fmtCount(st.openCells.length, L.lang) })} />
       <MLaneChip y={LANE2} label={L.ghLegend} color={AMBER} delay={0.5} />
       <MPanel>
-        <Lbl x={36} y={404} size={16} weight={700} anchor="start" fill={AMBER}>{L.mCellTitle}</Lbl>
+        <Lbl x={36} y={404} size={17} weight={700} anchor="start" fill={AMBER}>{L.mCellTitle}</Lbl>
         <MReadout y={440} label={L.mRowG} value={sel ? fmtCount(sel.g, L.lang) : "—"} />
         <MReadout y={476} label={L.mRowH} value={sel ? fmtCount(sel.h, L.lang) : "—"} />
         <MReadout y={512} label={L.ghLegend} value={sel ? fmtCount(sel.f, L.lang) : "—"} color={AMBER} />
@@ -350,7 +350,7 @@ export function MStepDrive({ labels: L, stepT }: { labels: RbPlanningLabels; ste
       <MLaneChip y={LANE2} glow delay={0.6} color={ACC}
         label={fillTpl(L.travelledLbl, { d: fmtLen(s, L.lang) })} />
       <MPanel>
-        <Lbl x={36} y={404} size={16} weight={700} anchor="start" fill={ACC}>{L.mTripTitle}</Lbl>
+        <Lbl x={36} y={404} size={17} weight={700} anchor="start" fill={ACC}>{L.mTripTitle}</Lbl>
         <MReadout y={440} label={L.mTotal} value={fmtLen(TOTAL_M, L.lang)} />
         <MReadout y={476} label={L.mRemaining} value={fmtLen(TOTAL_M - s, L.lang)} color={ACC} />
       </MPanel>

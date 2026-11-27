@@ -326,8 +326,8 @@ function StepMap({ labels }: { labels: SubnettingLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.35 }}>
         <motion.circle
           cx={220}
-          cy={238}
-          r={26}
+          cy={252}
+          r={18}
           fill="none"
           stroke={CYAN}
           strokeWidth={2}

@@ -135,11 +135,7 @@ const CENSUS = {
       vars: { ar: [["phone", `"—"`]], en: [["phone", `"—"`]] } },
     { cap: { ar: ["الأزواج بترتيب الإدراج"], en: ["pairs in insertion order"] },
       line: { ar: `user = {"الاسم": …, "المدينة": …, "العمر": … }`, en: `user = {"name": …, "city": …, "age": … }` },
-      vars: { ar: [["user", `{"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27}`]], en: [["user", `{"name": "سارة", "city": "الرياض", "age": 27}`]] },
-      /* the SHIPPED phone layout (390 only, FL52-rows s4): the loop
-         row runs and the k/v table shows the settled pair ("العمر" =
-         27) — the desktop keeps the whole-dict row above */
-      phone: { line: "for k, v in user.items():", vars: { ar: [["k", `"العمر"`], ["v", "27"]], en: [["k", `"age"`], ["v", "27"]] } } },
+      vars: { ar: [["user", `{"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27}`]], en: [["user", `{"name": "سارة", "city": "الرياض", "age": 27}`]] } },
     { cap: { ar: ["الفهم بالقواميس"], en: ["a comprehension"] }, line: "squares = {n: n**2 for n in (1, 2, 3)}", vars: [["squares", "{1: 1, 2: 4, 3: 9}"]] },
   ],
   "py-sets": [
@@ -365,11 +361,8 @@ try {
             /* line/vars may carry {ar,en} (the py-dicts EN-keys mirror):
                resolve this locale's truth, shared rows pass through */
             const perLang = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] : v);
-            /* py-dicts s4 phone reads the shipped k/v layout (spec.phone,
-               390 only); every other cell reads the authored spec */
-            const eff = w === 390 && spec.phone ? { ...spec, ...spec.phone } : spec;
-            const lineSpec = perLang(eff.line);
-            const varsSpec = perLang(eff.vars);
+            const lineSpec = perLang(spec.line);
+            const varsSpec = perLang(spec.vars);
             const ctx = await browser.newContext({
               viewport: { width: w, height: h },
               deviceScaleFactor: mobile ? 2 : 1,

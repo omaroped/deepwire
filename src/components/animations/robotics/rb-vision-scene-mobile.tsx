@@ -134,7 +134,7 @@ export function MVStepPixels({ labels: L }: { labels: RbVisionLabels }) {
             <MPill label={L.stateObject} color={CYAN} />
             <MPill label={L.rawNumbers} color={CYAN} />
           </div>
-          <span dir="auto" className="truncate text-[11.5px] text-[var(--ink-3)]">{L.pixelNote}</span>
+          <span dir="auto" className="truncate text-[12px] text-[var(--ink-3)]">{L.pixelNote}</span>
         </div>
       </MPanel>
     </motion.div>

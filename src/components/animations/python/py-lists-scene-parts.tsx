@@ -101,7 +101,7 @@ export function StepComprehension({ labels: L }: { labels: PyListsLabels }) {
       </Fade>
 
       <Fade delay={0.8}>
-        <Chip x={480} y={430} label={L.comprehension} color={ACC} fontSize={11.5} h={27} w={170} />
+        <Chip x={480} y={430} label={L.comprehension} color={ACC} fontSize={13} h={27} w={170} />
       </Fade>
       <Lbl x={480} y={474} size={12} fill="var(--ink-2)">
         {L.bornInOneLine}

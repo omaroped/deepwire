@@ -157,7 +157,7 @@ export function MStageBadges({ labels: L }: { labels: RbPlanningLabels }) {
           <rect x={b.c.x - 32} y={b.c.y - 32} width={64} height={64} rx={32} fill="var(--card)" />
           <circle cx={b.c.x} cy={b.c.y} r={32} fill={b.col} opacity={0.22} />
           <circle cx={b.c.x} cy={b.c.y} r={32} fill="none" stroke={b.col} strokeWidth={3} />
-          <Lbl x={b.c.x} y={b.c.y} size={33} weight={800} fill="var(--ink)">{b.mark}</Lbl>
+          <Lbl x={b.c.x} y={b.c.y} size={38} weight={800} fill="var(--ink)">{b.mark}</Lbl>
         </g>
       ))}
     </g>

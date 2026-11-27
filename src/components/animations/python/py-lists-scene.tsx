@@ -66,7 +66,7 @@ function StepShelf({ labels: L }: { labels: PyListsLabels }) {
       </Lbl>
 
       <Fade delay={0.2} y={-8}>
-        <Chip x={480} y={166} label={L.indexFromZero} color={CYAN} fontSize={11.5} h={27} w={200} />
+        <Chip x={480} y={166} label={L.indexFromZero} color={CYAN} fontSize={13} h={27} w={200} />
       </Fade>
 
       {/* the cells slide in left-to-right (stagger 0.25 law) */}
@@ -142,7 +142,7 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
 
       {/* jump 1: the [0] query dot flies dead-straight into cell 0 */}
       <Fade delay={0.2}>
-        <Chip x={180} y={210} label="fruits[0]" color={CYAN} fontSize={11} h={26} w={120} />
+        <Chip x={180} y={210} label="fruits[0]" color={CYAN} fontSize={13} h={26} w={120} />
         <Lbl x={180} y={278} size={12} fill={CYAN}>
           {L.directJump}
         </Lbl>
@@ -157,7 +157,7 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
 
       {/* jump 2: the [-1] dot hops backward cell by cell to the far end */}
       <Fade delay={0.35}>
-        <Chip x={762} y={420} label="fruits[-1]" color={AMBER} fontSize={11} h={26} w={124} />
+        <Chip x={762} y={420} label="fruits[-1]" color={AMBER} fontSize={13} h={26} w={124} />
         <Lbl x={762} y={458} size={12} fill={AMBER}>
           {L.reverseJump}
         </Lbl>
@@ -390,7 +390,7 @@ function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: number 
         }]} />
       </Fade>
 
-      <Chip x={480} y={470} label={L.sliceSyntax} color={GREEN} fontSize={11.5} h={26} w={140} />
+      <Chip x={480} y={470} label={L.sliceSyntax} color={GREEN} fontSize={13} h={26} w={140} />
     </motion.g>
   );
 }

@@ -116,7 +116,7 @@ function StepOctets({ labels }: { labels: SceneLabels }) {
   const startX = (960 - total) / 2;
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <motion.g
+      <motion.g data-motion-map="octet-1:octet-arrival"
         initial={{ opacity: 0, y: -22 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0, ...EASE }}
@@ -150,7 +150,7 @@ function StepOctets({ labels }: { labels: SceneLabels }) {
           0–255
         </Lbl>
       </motion.g>
-      <motion.g
+      <motion.g data-motion-map="octet-2:octet-arrival"
         initial={{ opacity: 0, y: -22 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.12, ...EASE }}
@@ -184,7 +184,7 @@ function StepOctets({ labels }: { labels: SceneLabels }) {
           0–255
         </Lbl>
       </motion.g>
-      <motion.g
+      <motion.g data-motion-map="octet-3:octet-arrival"
         initial={{ opacity: 0, y: -22 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.24, ...EASE }}
@@ -218,7 +218,7 @@ function StepOctets({ labels }: { labels: SceneLabels }) {
           0–255
         </Lbl>
       </motion.g>
-      <motion.g
+      <motion.g data-motion-map="octet-4:octet-arrival"
         initial={{ opacity: 0, y: -22 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.36, ...EASE }}

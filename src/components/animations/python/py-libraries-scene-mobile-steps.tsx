@@ -57,7 +57,7 @@ const wrapLines = (s: string, wrap = 34): string[] => {
 function Hint({ text, wrap = 34, compact = false }: { text: string; wrap?: number; compact?: boolean }) {
   const lines = wrapLines(text, wrap).slice(0, compact ? 2 : 3);
   const ys = compact
-    ? (lines.length === 2 ? [14.6, 38.4] : [23])
+    ? (lines.length === 2 ? [16, 38.4] : [23])
     : (lines.length === 3 ? [19, 36, 52] : lines.length === 2 ? [19, 36] : [27]);
   return <>{lines.map((ln, i) => <Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>)}</>;
 }

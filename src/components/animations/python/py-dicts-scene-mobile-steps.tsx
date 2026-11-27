@@ -59,13 +59,13 @@ const INK2 = "var(--ink-2)", INK3 = "var(--ink-3)", CARD = "var(--card)";
 const STAGE = "var(--stage-ink)";
 
 /* greedy wrap at 40 chars — <= 2 hint lines */
-const wrapLines = (s: string): string[] => {
-  if (s.length <= 40) return [s];
+const wrapLines = (s: string, width = 40): string[] => {
+  if (s.length <= width) return [s];
   const out: string[] = [];
   let cur = "";
   for (const w of s.split(" ")) {
     const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 40 && cur) { out.push(cur); cur = w; } else { cur = cand; }
+    if (cand.length > width && cur) { out.push(cur); cur = w; } else { cur = cand; }
   }
   if (cur) out.push(cur);
   return out;
@@ -73,10 +73,10 @@ const wrapLines = (s: string): string[] => {
 
 /* two-line lane: [19, 36] keeps >= 4 px to the stage top (the tall
    mixed-script AR line reaches 12.5 u above its centre); a step whose
-   card rides high (s4, card y=46) passes the tight [14.5, 32.5] pitch */
-function Hint({ text, tight = false }: { text: string; tight?: boolean }) {
-  const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? (tight ? [14.5, 32.5] : [19, 36]) : [26];
+   card rides high (s4, card y=46) passes the tight [16, 32.5] pitch */
+function Hint({ text, tight = false, wrap = 40 }: { text: string; tight?: boolean; wrap?: number }) {
+  const lines = wrapLines(text, wrap).slice(0, 2);
+  const ys = lines.length >= 2 ? (tight ? [16, 32.5] : [19, 36]) : [26];
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
 }
 
@@ -345,7 +345,7 @@ export function PyDictsComprehensionFit({ labels: L }: { labels: PyDictsLabels }
   return (
     <Scene title={L.title} dwg="DWG PY-08 · DICTS" accentVar={ACC} w={390} h={230}>
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-        <Hint text={L.s5Hint} />
+        <Hint text={L.s5Hint} wrap={36} />
         {/* D15-line: the comprehension line RUNS (bar on it) */}
         <PyCodePanel x={16} y={52} w={358} lineNumbers={false} size={16} active={0}
           lines={[[["squares", VIOLET], [" = {", INK2], ["n", VIOLET], [": ", INK2],

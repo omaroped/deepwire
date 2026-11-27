@@ -54,10 +54,10 @@ const wrapLines = (s: string, wrap = 34): string[] => {
 /* the hint lane:
    - compact (s4/s5): 2 lines max at ys [14.6, 38.4], pitch 23.8 u (the caption-overprint floor), air >= 4.5 px to stage top, content from y=52 (>= 4.5 px under line 2)
    - standard (s1..s3): up to 3 lines at ys [19, 36, 52], clear of content at y 65 */
-function Hint({ text, wrap = 34, compact = false }: { text: string; wrap?: number; compact?: boolean }) {
+function Hint({ text, wrap = 34, compact = false, y2 = 41.5 }: { text: string; wrap?: number; compact?: boolean; y2?: number }) {
   const lines = wrapLines(text, wrap).slice(0, compact ? 2 : 3);
   const ys = compact
-    ? (lines.length === 2 ? [16, 38.4] : [23])
+    ? (lines.length === 2 ? [16, y2] : [23])
     : (lines.length === 3 ? [19, 36, 52] : lines.length === 2 ? [19, 36] : [27]);
   return <>{lines.map((ln, i) => <Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>)}</>;
 }
@@ -212,22 +212,22 @@ function StepGiantsC({ labels: L }: { labels: PyLibrariesLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s4Hint} compact />
       {/* variables table LEFT: all 3 modules bound with pitch 22, inside table box */}
-      <PyVarsTable x={16} y={52} w={174} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
+      <PyVarsTable x={16} y={57} w={174} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
         { name: "requests", value: "module" }, { name: "np", value: "module", fresh: true }, { name: "pd", value: "module" },
       ]} />
       {/* cumulative imports RIGHT: active on numpy, showing pandas to match pd in vars */}
-      <PyCodePanel x={198} y={52} w={176} lineNumbers={false} size={16} rowH={20} active={0} lines={[
+      <PyCodePanel x={198} y={57} w={176} lineNumbers={false} size={16} rowH={20} active={0} lines={[
         [["import ", AMBER], ["numpy", GREEN], [" as ", AMBER], ["np", CYAN]],
         [["import ", AMBER], ["pandas", VIOLET], [" as ", AMBER], ["pd", CYAN]],
       ]} />
       {/* the three one-liner cards below the code panel on the right */}
-      {[102, 130, 158].map((y, k) => (
+      {[105, 132, 159].map((y, k) => (
         <motion.g key={k} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: k * 0.25, duration: 0.45, ease: CURVE.standard }}>
-          <rect x={198} y={y} width={176} height={26} rx={9} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+          <rect x={198} y={y} width={176} height={24} rx={9} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
           <g data-dw-code="true">
-            <Lbl x={276} y={y + 16} size={16} fill="var(--stage-ink)">{GCODE[k].map((p, i) => (<tspan key={i} fill={p[1]}>{p[0]}</tspan>))}</Lbl>
+            <Lbl x={276} y={y + 15.5} size={16} fill="var(--stage-ink)">{GCODE[k].map((p, i) => (<tspan key={i} fill={p[1]}>{p[0]}</tspan>))}</Lbl>
           </g>
-          <Stamp x={360} y={y + 8} delay={2.2 + k * 0.2}><Check x={360} y={y + 8} size={16} color={GREEN} /></Stamp>
+          <Stamp x={360} y={y + 7} delay={2.2 + k * 0.2}><Check x={360} y={y + 7} size={16} color={GREEN} /></Stamp>
         </motion.g>
       ))}
     </motion.g>
@@ -245,13 +245,13 @@ function StepCommunityC({ labels: L }: { labels: PyLibrariesLabels }) {
   const note = wrapLines(L.starsNote, 22).slice(0, 3);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s5Hint} compact />
+      <Hint text={L.s5Hint} compact y2={39.7} />
       {/* the bindings table LEFT, the running import RIGHT — the note
           and the constellation fill the right column below it */}
-      <PyVarsTable x={16} y={52} w={160} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
+      <PyVarsTable x={16} y={53.5} w={160} rowH={22} size={16} titleSize={16} title={L.varsTitle} rows={[
         { name: "requests", value: "module" }, { name: "np", value: "module", fresh: true },
       ]} />
-      <PyCodePanel x={184} y={52} w={190} lineNumbers={false} size={16} rowH={22} active={0} lines={[
+      <PyCodePanel x={184} y={53.5} w={190} lineNumbers={false} size={16} rowH={22} active={0} lines={[
         [["import ", AMBER], ["numpy ", ACC], ["as ", AMBER], ["np", CYAN]],
       ]} />
       {/* the starsNote teaching SURVIVES (the 05:59 order) */}

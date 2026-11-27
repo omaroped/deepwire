@@ -17,7 +17,8 @@ Rollback: main `ed1f16e5b4c0373cf8820541c979da0509ac427c`, int `f1da136eb7994847
 - [done] VERSIONS.md toolchain table from package.json and bun.lock (019d2986) — proof: values read by `node -e require("./package.json")` and `grep bun.lock`; package.json version stays 0.9.1
 
 ## Open
-- [doing] wire py-d15c-panel, py-d15-panel-everywhere, rb-localization-phone-fit at the end of test:ci (4078cf33, pure append) — proof pending: each law run alone on a flock build; pushed only if all three exit 0.
+- [done] wire py-d15c-panel, py-d15-panel-everywhere, rb-localization-phone-fit at the end of test:ci (4078cf33, pure append; pushed in 00d037a4) — proof: each run alone on a flock build of this tree: py-d15c-panel exit 0, py-d15-panel-everywhere exit 0 (300/300), rb-localization-phone-fit exit 0 (20 rows). A first run exited 1 on all three while the disk was full; rerun after freeing space. Note: py-d15c prints "0 red rows across 0 concepts"; the forced-defect proof that the census still fails is tracked under the census item.
+- [done] disk freed: 19 finished agent worktrees removed with `git worktree remove` (34 GB free after, 51% used).
 - [doing] py-phone title-card air (11 rows on finish) and py-libraries line-phone overlaps — agent on branch fix/py-phone-current. 7e5884e4 and cb6b2e7f were made against the 028d986c base and do not apply to finish as-is.
 - [doing] net-label-crossing / fl18 http-https step 1 and step 4 — agent on fix/net-labels-current; 302e6e39 geometry needs the pins at tests/ci/http-https-scene.test.mjs lines ~100/~106 changed, with a forced-defect run (Law changes).
 - [doing] census py-dicts s4 phone (028d986c, reverted by 165995e8) — agent on fix/census-current; needs exit 0 with a non-zero concept count and a forced-defect exit 1.

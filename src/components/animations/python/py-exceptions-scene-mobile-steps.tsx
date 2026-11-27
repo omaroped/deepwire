@@ -68,7 +68,7 @@ const wrapLines = (s: string): string[] => {
     /* EN: width-aware — 2 lines at 13.5 u when they fit, else 3 lines at 12.5 u;
        every line clears the corner brackets (the title-card-air law) */
     const two = wrapHintWidth(s, 13.5);
-    return two.length <= 2 ? two : wrapHintWidth(s, 12.5);
+    return two.length <= 2 ? two : wrapHintWidth(s, 16);
   }
   const budget = /[\u0600-\u06FF]/.test(s) ? 38 : 54;
   if (s.length <= budget) return [s];
@@ -84,7 +84,7 @@ const wrapLines = (s: string): string[] => {
 
 function Hint({ text }: { text: string }) {
   const lines = wrapLines(text);
-  const ys = lines.length <= 1 ? [24] : lines.length === 2 ? [16, 32] : [12, 24, 36];
+  const ys = lines.length <= 1 ? [24] : lines.length === 2 ? [17, 33] : [14.5, 26.5, 38.5];
   const size = 15.5;
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={size} fill={INK2}>{ln}</Lbl>))}</>;
 }
@@ -267,7 +267,7 @@ export function PyExceptionsNetFit({ labels: L, stepT }: { labels: PyExceptionsL
         <Hint text={L.s2Hint} />
         {/* D15-line: the shared panel — the bar rides the except row once
             the catch lands (stepT), exactly like the desktop net step */}
-        <PyCodePanel x={16} y={48} w={358} lineNumbers={false} size={16}
+        <PyCodePanel x={16} y={51} w={358} lineNumbers={false} size={16}
           active={1} lines={[
           <text key="try-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
             <tspan fill={AMBER}>try</tspan><tspan fill={INK2}>:</tspan><tspan fill={CYAN}>  n = int(</tspan><tspan fill={GREEN}>""</tspan><tspan fill={CYAN}>)</tspan>
@@ -277,7 +277,7 @@ export function PyExceptionsNetFit({ labels: L, stepT }: { labels: PyExceptionsL
           </text>,
         ]} />
         {/* the except row flashes green once the catch lands */}
-        <rect x={24} y={77} width={342} height={20} rx={6} fill={GREEN} opacity={0.16 * (isScrubbing ? win(u, 0.62, 0.1) : 1)} />
+        <rect x={24} y={80} width={342} height={20} rx={6} fill={GREEN} opacity={0.16 * (isScrubbing ? win(u, 0.62, 0.1) : 1)} />
         {/* D15 §8: the recovered value */}
         <PyVarsTable x={16} y={114} w={130} rowH={20} size={16} titleSize={16} title={L.varsTitle}
           rows={[{ name: "n", value: "0", fresh: true }]} />
@@ -360,7 +360,7 @@ export function PyExceptionsRaiseFit({ labels: L }: { labels: PyExceptionsLabels
         <Hint text={L.s5Hint} />
         {/* D15-line: the bar rests on the raise row (the deliberate
             throw); the frame's state rides the call card below */}
-        <PyCodePanel x={16} y={48} w={358} lineNumbers={false} size={16} active={2} lines={[
+        <PyCodePanel x={16} y={52} w={358} lineNumbers={false} size={16} active={2} lines={[
           <text key="def-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
             <tspan fill={AMBER}>def</tspan><tspan fill={CYAN}> set_age</tspan><tspan fill={INK2}>(</tspan><tspan fill={VIOLET}>age</tspan><tspan fill={INK2}>):</tspan>
           </text>,
@@ -371,7 +371,7 @@ export function PyExceptionsRaiseFit({ labels: L }: { labels: PyExceptionsLabels
             <tspan fill={DANGER}>        raise</tspan><tspan fill={VIOLET}> ValueError(</tspan><tspan fill={GREEN}><CodeTspan text={PY_EXCEPTIONS_SCENE_X1} /></tspan><tspan fill={VIOLET}>)</tspan>
           </text>,
         ]} />
-        <motion.rect x={24} y={103} width={342} height={20} rx={6} fill={DANGER} initial={{ opacity: 0 }} animate={{ opacity: 0.14 }} transition={{ delay: 1.1, duration: 0.5 }} />
+        <motion.rect x={24} y={107} width={342} height={20} rx={6} fill={DANGER} initial={{ opacity: 0 }} animate={{ opacity: 0.14 }} transition={{ delay: 1.1, duration: 0.5 }} />
         {/* D15 §8: the age argument variable in the frame */}
         <PyVarsTable x={16} y={136} w={150} rowH={20} size={16} titleSize={16} title={L.varsTitle} rows={[{ name: "age", value: "-5" }]} />
         {/* the deliberate throw — the arc to the handler card */}

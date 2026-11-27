@@ -85,7 +85,7 @@ const wrapLines = (s: string): string[] => {
 function Hint({ text }: { text: string }) {
   const lines = wrapLines(text);
   const ys = lines.length <= 1 ? [24] : lines.length === 2 ? [16, 32] : [12, 24, 36];
-  const size = lines.length > 2 ? 12.5 : 13.5;
+  const size = 15.5;
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={size} fill={INK2}>{ln}</Lbl>))}</>;
 }
 

@@ -70,7 +70,7 @@ const wrapLines = (s: string): string[] => {
 function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
   const ys = lines.length >= 2 ? [19, 40] : [26];
-  return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={15} fill={INK2}>{ln}</Lbl>))}</>;
+  return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={15.5} fill={INK2}>{ln}</Lbl>))}</>;
 }
 
 /* the §8 row (data-dw-vars; the PyVarsTable valueNode shape: the value

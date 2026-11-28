@@ -16,7 +16,7 @@ Every run is on a fresh `bun run build` of that commit, Chromium from the pinned
 `gates:fast` is `gates:commit && gates:ci`, and `gates:commit` is typecheck, lint, scan-smil, test:lazy, test:ci. Every part exits 0 above.
 
 ## Evidence laws (D18, D19, landscape, A11Y)
-`exits.tsv` holds the exit code and run time of each; the full output is in the matching `.log`.
+`exits.tsv` holds the exit code and run time of each; the full output is in the matching `.txt`.
 
 | Law | Covers | Exit |
 |---|---|---|

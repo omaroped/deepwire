@@ -62,7 +62,7 @@ says it is done.
   per-concept before/after PNGs read at 100 % in docs/evidence/D/D18/
   (py-operators ×3 chain, rb-actuators/frames/pid/planning/sensors/slam
   text-floor shots, VIEWED.md one line each).
-- [x] The animation, the text and the controls fit on one phone screen without zooming. Where they don't, the layout is redesigned for the phone and not just shrunk. — laws `d18-fit`, `d18-phone`, `d18-landscape`, `d18-cap-occlusion` exit 0 on fa3eeb61; evidence docs/evidence/D/FINISH-fa3eeb61/d18-fit.log, docs/evidence/D/FINISH-fa3eeb61/d18-phone.log, docs/evidence/D/FINISH-fa3eeb61/d18-landscape.log, docs/evidence/D/D18-fit/, docs/evidence/D/D18-land/.
+- [x] The animation, the text and the controls fit on one phone screen without zooming. Where they don't, the layout is redesigned for the phone and not just shrunk. — laws `d18-fit`, `d18-phone`, `d18-landscape`, `d18-cap-occlusion` exit 0 on fa3eeb61; evidence docs/evidence/D/FINISH-fa3eeb61/d18-fit.txt, docs/evidence/D/FINISH-fa3eeb61/d18-phone.txt, docs/evidence/D/FINISH-fa3eeb61/d18-landscape.txt, docs/evidence/D/D18-fit/, docs/evidence/D/D18-land/.
 
   Ticked by w7c (2026-11-01, Director IM 18:02 + 20:35): the d18-fit law
   extended to the full matrix — the main F1–F5 loop now walks ar+en over

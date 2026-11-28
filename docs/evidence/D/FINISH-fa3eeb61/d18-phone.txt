@@ -1,0 +1,8 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+D18 catalog: 0 failing rows across 0 concepts
+shots: /tmp/dw-d18-shots-1ooaaw
+✓ D18 ratchet: no new failing sites outside the frozen birth list (8 keys)
+✓ D18 ratchet: every key's red count only shrank
+✓ D18 red list empty — every concept passes the phone box (birth had 8 keys)
+D18 phone law: PASS

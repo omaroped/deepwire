@@ -19,12 +19,23 @@ Rollback: main `ed1f16e5b4c0373cf8820541c979da0509ac427c`, int `f1da136eb7994847
 ## Open
 - [done] wire py-d15c-panel, py-d15-panel-everywhere, rb-localization-phone-fit at the end of test:ci (4078cf33, pure append; pushed in 00d037a4) — proof: each run alone on a flock build of this tree: py-d15c-panel exit 0, py-d15-panel-everywhere exit 0 (300/300), rb-localization-phone-fit exit 0 (20 rows). A first run exited 1 on all three while the disk was full; rerun after freeing space. Note: py-d15c prints "0 red rows across 0 concepts"; the forced-defect proof that the census still fails is tracked under the census item.
 - [done] disk freed: 19 finished agent worktrees removed with `git worktree remove` (34 GB free after, 51% used).
+- [done] typecheck and lint on 6abba9a3 — proof: `bun run typecheck` exit 0; `bun run lint` exit 0 (0 errors, 11 warnings).
+- [done] scan-smil and test:lazy — proof: `bun scripts/scan-smil.mjs` exit 0; `bun tests/lazy-registry.test.mjs` exit 0.
+- [done] firewall AR tuples read right-to-left (0a55f6eb): LTR isolates around "src إلى dst" reversed the reading order; removed. AR row "conn 1" -> "اتصال 1" (ar-latin-census was red on 0afcf1fb). Law change in net-firewall-fields (see Law changes). Proof: net-firewall-fields 0, ar-latin-census 0, teaching-text 0, fl27-net-teaching 0, course-content-parity 0, gen:registry --check 0.
+- [done] ip-address octet-arrival motion idea and motion-map re-key (88439d4d). gates:ci was red on `gate-motion-map: guided/ip-address unmapped motion.g#14` after fc983348. Proof: gate-motion-map 0; forced defect exit 1.
+
+## Law changes (each with a forced-defect run that exits 1)
+- tests/ci/net-firewall-fields.test.mjs (0a55f6eb): the AR checks required the LTR arrow → inside Arabic strings, which contradicts rtl-arrows. They now require the same exact values joined by إلى, and no LTR isolate around the AR reply tuple. EN checks unchanged. Forced defects: AR narration port 52113 -> 52114 exit 1; AR connection-row port 443 -> 8443 exit 1.
+- tests/motion/motion-map-baseline.json (88439d4d): regenerated; ids are positional, so unrolling the octet cards renumbered them. Tightens the ratchet 1242 -> 1057 known findings (mapped sources 96 -> 100). Forced defect: an unclaimed animated motion.g in the ip-address scene exits 1.
+
+## Process notes
+- Sweep 1 (scratchpad/sweep1) is INVALID from law #122 on: I edited src/ in the same worktree while it ran, so the law helper rebuilt under it and the browser laws failed in 2-4 s. Stopped by PID (6998 tree). Laws #1-#121 ran on the unchanged tree. Next sweeps run in a worktree that is not edited while they run.
 - [doing] py-phone title-card air (11 rows on finish) and py-libraries line-phone overlaps — agent on branch fix/py-phone-current. 7e5884e4 and cb6b2e7f were made against the 028d986c base and do not apply to finish as-is.
 - [doing] net-label-crossing / fl18 http-https step 1 and step 4 — agent on fix/net-labels-current; 302e6e39 geometry needs the pins at tests/ci/http-https-scene.test.mjs lines ~100/~106 changed, with a forced-defect run (Law changes).
 - [doing] census py-dicts s4 phone (028d986c, reverted by 165995e8) — agent on fix/census-current; needs exit 0 with a non-zero concept count and a forced-defect exit 1.
 - [doing] typography scanner, 137 findings — agent on fix/typography-current; narrow the false positives with forced-defect proof (Law changes).
 - [doing] fl88-rtl-arrows-stepper intermittent page-load timeouts — agent on fix/fl88-flake; find the cause, 3 green runs, forced-defect exit 1.
-- [todo] full sweep: every one of the 258 test:ci laws run on its own (scratchpad/slice/run-slices.sh) to get the complete red list; the chain itself stops at the first red.
+- [doing] full sweep: every one of the 258 test:ci laws run on its own (scratchpad/slice/run-slices.sh) to get the complete red list; the chain itself stops at the first red. Partial result on 6abba9a3: laws #1-#121 all exit 0 (scratchpad/sweep1/results.tsv). #122-#258 to rerun on a frozen worktree.
 - [todo] evidence refresh: D18, D19 perf budget, landscape, A11Y (after the fixes land, so evidence matches the shipped tree).
 - [todo] FINISH-LINE ticks: 7 open boxes, law + evidence path each. Omar's phone test stays unticked.
 - [todo] full gate on the merge commit: typecheck, lint, test:ci (every law runs), gates:fast — all exit 0.

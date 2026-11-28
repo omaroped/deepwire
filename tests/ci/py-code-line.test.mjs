@@ -347,6 +347,11 @@ const server = await ensureStandaloneServer();
 let browser = null;
 let skipped = false;
 const rows = []; // { concept, step, w, lang, check, detail }
+/* coverage: a PASS is only real when every cell was actually judged —
+   a zero-concept or partially-run census must never exit 0 */
+let judgedCells = 0;
+const judgedPerViewport = new Map(); // viewport width -> Set(concept)
+const EXPECTED_CELLS = CONCEPTS.reduce((a, c) => a + CENSUS[c].length, 0) * VIEWPORTS.length * LOCALES.length;
 const shotPaths = [];
 
 try {
@@ -370,7 +375,9 @@ try {
             const eff = w === 390 && spec.phone ? { ...spec, ...spec.phone } : spec;
             const lineSpec = perLang(eff.line);
             const varsSpec = perLang(eff.vars);
-            const ctx = await browser.newContext({
+            let ctx = null;
+            try {
+            ctx = await browser.newContext({
               viewport: { width: w, height: h },
               deviceScaleFactor: mobile ? 2 : 1,
               isMobile: mobile,
@@ -481,6 +488,8 @@ try {
             const key = (r) => `${r.check}|${r.detail}`;
             const bKeys = new Set(rb.map(key));
             for (const r of ra) if (bKeys.has(key(r))) rows.push(r);
+            judgedCells++;
+            judgedPerViewport.set(w, (judgedPerViewport.get(w) || new Set()).add(concept));
 
             const bad = rows.filter((r) => r.concept === concept && r.step === s && r.w === w && r.lang === lang);
             if (bad.length) {
@@ -489,6 +498,13 @@ try {
               shotPaths.push(p);
             }
             await ctx.close();
+            } catch (e) {
+              /* a crashed page or dead browser context is a RED row (fail
+                 closed) recorded against its cell — never a thrown abort
+                 that ends the run before any concept is judged */
+              rows.push({ concept, step: s, w, lang, check: "crash", detail: `page crashed: ${String(e).split("\n")[0].slice(0, 160)}` });
+              if (ctx) await ctx.close().catch(() => {});
+            }
           }
         }
       }
@@ -516,6 +532,9 @@ try {
   await server.stop();
 }
 
-const label = `D15 code-line census: ${rows.length === 0 ? "PASS — every py concept, step, viewport and locale shows its running line, its real variables, its caption" : `${rows.length} RED rows (birth catalog / ratchet mode)`}${skipped ? " (env-skip)" : ""}`;
+const coverage = [...judgedPerViewport.entries()].map(([w, set]) => `${w}px: ${set.size} concepts`).join(", ");
+const covered = !skipped && judgedCells === EXPECTED_CELLS;
+if (!skipped) console.log(`coverage: ${judgedCells}/${EXPECTED_CELLS} cells judged (${coverage || "none"})`);
+const label = `D15 code-line census: ${rows.length === 0 && covered ? `PASS — every py concept, step, viewport and locale shows its running line, its real variables, its caption (${judgedCells} cells)` : `${rows.length} RED rows, ${judgedCells}/${EXPECTED_CELLS} cells judged (birth catalog / ratchet mode)`}${skipped ? " (env-skip)" : ""}`;
 console.log(label);
-process.exit(skipped ? 0 : rows.length === 0 ? 0 : 1);
+process.exit(skipped ? 0 : rows.length === 0 && covered ? 0 : 1);

@@ -296,7 +296,10 @@ export default async function LocaleLayout({
           </CatalogProvider>
         </PauseProvider>
       {/* P2 (PRODUCT.md §3 N1–N3): cookieless Vercel Web Analytics — Omar enables it in the dashboard; the component is a no-op until then */}
-      <Analytics />
+      {/* Only on Vercel (VERCEL=1): /_vercel/insights/script.js exists on Vercel
+          hosting alone, so the self-hosted standalone server and Workers answer it
+          with a 404 that every console-error gate (smoke, labs, Gate E) reports */}
+      {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   );

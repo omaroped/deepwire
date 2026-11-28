@@ -10,5 +10,6 @@ git config user.email "omaroped1@gmail.com"
 
 ## 2. Agent Handbook & Laws
 - Read and adhere to [AGENTS.md](AGENTS.md) and [LAWS.md](LAWS.md).
+- Read [docs/director/AGENT-LESSONS.md](docs/director/AGENT-LESSONS.md) (mistakes and the rule that now prevents each); add a row when a mistake costs a rerun.
 - Follow the Three Laws of Precision (No False Geometry, No Unreadable Labels, No Meaningless Motion).
 - Run `npm run gates:fast` or relevant gate checks before pushing.

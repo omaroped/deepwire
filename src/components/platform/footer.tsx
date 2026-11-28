@@ -12,6 +12,7 @@
 import React from "react";
 import { useCatalog } from "@/components/platform/catalog-provider";
 import { useLangStore } from "@/stores/platform";
+import { DeepWireMark } from "./deepwire-mark";
 
 export function Footer() {
   /* UI strings from the provider context instead of the
@@ -23,7 +24,7 @@ export function Footer() {
     <footer className="mt-auto border-t border-[var(--hairline)] bg-[var(--panel)]">
       <div className="mx-auto grid w-full max-w-6xl justify-items-center gap-3 px-4 py-8 text-center sm:px-6">
         <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--ink)] text-[var(--bg)]">
-          <span className="font-mono text-sm font-bold">DW</span>
+          <DeepWireMark className="h-6 w-6" />
         </span>
         <p className="font-serif text-lg font-bold text-[var(--ink)]">{d.footer.tagline}</p>
         <p className="text-xs text-[var(--ink-3)]">

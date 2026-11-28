@@ -20,6 +20,7 @@ reuse a canonical id there when the concept visualizes a canonical idea.
 
 | concept | ideas declared | claims |
 |---|---|---|
+| `ip-address` | `octet-arrival` | 4 |
 | `nat` | `nat-translate`, `chip-swap`, `gateway-pulse`, `caption-beats` | 8 |
 | `http-https` | `tunnel-scramble`, `lock-window` | 3 |
 | `tls` | `cipher-transit`, `lock-settles` | 3 |

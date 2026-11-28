@@ -30,13 +30,15 @@ Rollback: main `ed1f16e5b4c0373cf8820541c979da0509ac427c`, int `f1da136eb7994847
 
 - tests/ci/http-https-scene.test.mjs (3801f010): pins follow the label-collision geometry. s1 header pitch `y={414 + i * 42}` -> `y={414 + i * 46}`; s4 family pill `y={s.y + 54}` -> `y={s.y + 72}` and its label `y={s.y + 79}` -> `y={s.y + 97}`. Why: the old geometry put the header rows and the code/description labels 2 px apart, which net-label-crossing flags. Forced defect: s4 pill rect back at y+54 makes http-https-scene exit 1.
 
+- tests/ci/fl88-rtl-arrows-stepper.test.mjs (469e4b39): timing only, no assertion changed. The terms/settings seed runs via ctx.addInitScript before any page script (no seed-then-reload); readiness waits for the guided player buttons (state attached) instead of the first bare h2; the terms-accept click no longer swallows errors (two empty catches removed). Forced defect: an LTR → in the AR stepper label exits 1 (266 failures).
+
 ## Process notes
 - Sweep 1 (scratchpad/sweep1) is INVALID from law #122 on: I edited src/ in the same worktree while it ran, so the law helper rebuilt under it and the browser laws failed in 2-4 s. Stopped by PID (6998 tree). Laws #1-#121 ran on the unchanged tree. Next sweeps run in a worktree that is not edited while they run.
 - [doing] py-phone title-card air (11 rows on finish) and py-libraries line-phone overlaps — agent on branch fix/py-phone-current. 7e5884e4 and cb6b2e7f were made against the 028d986c base and do not apply to finish as-is.
 - [done] net-label-crossing / fl18 http-https step 1 and step 4 (768e77aa geometry, 3801f010 pins) — proof on the agent's build: net-label-crossing 0, fl18-net-3widths-label-crossing 0, http-https-scene 0, scene-overlap 0; on this tree http-https-scene 0. Browser label laws re-checked by the next full sweep.
 - [doing] census py-dicts s4 phone (028d986c, reverted by 165995e8) — agent on fix/census-current; needs exit 0 with a non-zero concept count and a forced-defect exit 1.
 - [doing] typography scanner, 137 findings — agent on fix/typography-current; narrow the false positives with forced-defect proof (Law changes).
-- [doing] fl88-rtl-arrows-stepper intermittent page-load timeouts — agent on fix/fl88-flake; find the cause, 3 green runs, forced-defect exit 1.
+- [done] fl88-rtl-arrows-stepper intermittent 120 s stall (469e4b39, from 49addce3) — root cause: the loader waited for the first bare "h2" to be visible, and after hydration the hidden narration h2 at 390px could come first. Proof on a flock build of this tree: run A exit 0, run B exit 0 (0 failures, 2 skipped, 45 concepts x 1440/390/360); agent run 1 exit 0 (1670 checks); forced defect (an LTR → in the AR stepOf label in src/lib/i18n/catalog/ar.ts) exit 1 with 266 failures; source restored (0 src diffs).
 - [doing] full sweep: every one of the 258 test:ci laws run on its own (scratchpad/slice/run-slices.sh) to get the complete red list; the chain itself stops at the first red. Partial result on 6abba9a3: laws #1-#121 all exit 0 (scratchpad/sweep1/results.tsv). #122-#258 to rerun on a frozen worktree.
 - [todo] evidence refresh: D18, D19 perf budget, landscape, A11Y (after the fixes land, so evidence matches the shipped tree).
 - [todo] FINISH-LINE ticks: 7 open boxes, law + evidence path each. Omar's phone test stays unticked.

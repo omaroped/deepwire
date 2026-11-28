@@ -34,7 +34,6 @@ function walk(dir) {
     if (!/\.(ts|tsx)$/.test(e.name)) continue;
     const rel = path.relative(REPO, p).replaceAll("\\", "/");
     if (EXEMPT_DIRS.some((d) => rel.startsWith(d))) continue;
-    if (EXEMPT_FILES.has(rel)) return void 0;
     if (EXEMPT_FILES.has(rel)) continue;
     files.push({ rel, lines: fs.readFileSync(p, "utf8").split("\n").length });
   }

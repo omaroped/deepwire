@@ -1,0 +1,317 @@
+{
+  "generatedAt": "2026-11-03T19:50:52.799Z",
+  "surfaces": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "notes"
+  ],
+  "cells": [
+    {
+      "id": "s1",
+      "tag": "390",
+      "viewport": "390x844@2",
+      "url": "?step=1",
+      "bodyRect": {
+        "x": 33,
+        "y": 488,
+        "w": 324,
+        "h": 151
+      },
+      "sites": [],
+      "isolated": {
+        "0.5": 2
+      },
+      "seeded": true,
+      "bar": false,
+      "glyphRect": {
+        "token": "0.5",
+        "x": 46,
+        "y": 411,
+        "w": 22,
+        "h": 22
+      },
+      "bodyLen": 874,
+      "shot": "/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-green/fl18-rb-planning-body-iso-s1-ar-390.png",
+      "fail": 0
+    },
+    {
+      "id": "s2",
+      "tag": "390",
+      "viewport": "390x844@2",
+      "url": "?step=2",
+      "bodyRect": {
+        "x": 33,
+        "y": 488,
+        "w": 324,
+        "h": 151
+      },
+      "sites": [],
+      "isolated": {
+        "f = g + h": 1,
+        "h.": 2,
+        "g = 1": 1,
+        "h = 17": 1,
+        "f = 18": 1,
+        "g = 10": 1,
+        "h = 10": 1,
+        "f = 20": 1,
+        "A*": 3,
+        "h = 0.": 1
+      },
+      "seeded": true,
+      "bar": false,
+      "glyphRect": {
+        "token": "f = g + h",
+        "x": 152,
+        "y": 283,
+        "w": 53,
+        "h": 22
+      },
+      "bodyLen": 720,
+      "shot": "/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-green/fl18-rb-planning-body-iso-s2-ar-390.png",
+      "fail": 0
+    },
+    {
+      "id": "s3",
+      "tag": "390",
+      "viewport": "390x844@2",
+      "url": "?step=3",
+      "bodyRect": {
+        "x": 33,
+        "y": 488,
+        "w": 324,
+        "h": 151
+      },
+      "sites": [],
+      "isolated": {
+        "11 + 7 = 18": 1,
+        "24.": 1,
+        "A*": 1
+      },
+      "seeded": true,
+      "bar": false,
+      "glyphRect": {
+        "token": "11 + 7 = 18",
+        "x": 154,
+        "y": 439,
+        "w": 77,
+        "h": 22
+      },
+      "bodyLen": 679,
+      "shot": "/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-green/fl18-rb-planning-body-iso-s3-ar-390.png",
+      "fail": 0
+    },
+    {
+      "id": "s4",
+      "tag": "390",
+      "viewport": "390x844@2",
+      "url": "?step=4",
+      "bodyRect": {
+        "x": 33,
+        "y": 488,
+        "w": 324,
+        "h": 151
+      },
+      "sites": [],
+      "isolated": {
+        "12.": 1,
+        "0.5": 1
+      },
+      "seeded": true,
+      "bar": false,
+      "glyphRect": {
+        "token": "12.",
+        "x": 163,
+        "y": 368,
+        "w": 22,
+        "h": 22
+      },
+      "bodyLen": 595,
+      "shot": "/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-green/fl18-rb-planning-body-iso-s4-ar-390.png",
+      "fail": 0
+    },
+    {
+      "id": "notes",
+      "tag": "390",
+      "viewport": "390x844@2",
+      "url": "(concept page)",
+      "bodyRect": {
+        "x": 16,
+        "y": 3019,
+        "w": 358,
+        "h": 286
+      },
+      "sites": [],
+      "isolated": {
+        "A*": 2
+      },
+      "seeded": true,
+      "bar": false,
+      "glyphRect": {
+        "token": "A*",
+        "x": 282,
+        "y": 412,
+        "w": 16,
+        "h": 22
+      },
+      "bodyLen": 367,
+      "shot": "/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-green/fl18-rb-planning-body-iso-notes-ar-390.png",
+      "fail": 0
+    },
+    {
+      "id": "s1",
+      "tag": "360",
+      "viewport": "360x740@2",
+      "url": "?step=1",
+      "bodyRect": {
+        "x": 33,
+        "y": 432,
+        "w": 294,
+        "h": 94
+      },
+      "sites": [],
+      "isolated": {
+        "0.5": 2
+      },
+      "seeded": true,
+      "bar": false,
+      "glyphRect": {
+        "token": "0.5",
+        "x": 305,
+        "y": 387,
+        "w": 22,
+        "h": 22
+      },
+      "bodyLen": 874,
+      "shot": "/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-green/fl18-rb-planning-body-iso-s1-ar-360.png",
+      "fail": 0
+    },
+    {
+      "id": "s2",
+      "tag": "360",
+      "viewport": "360x740@2",
+      "url": "?step=2",
+      "bodyRect": {
+        "x": 33,
+        "y": 432,
+        "w": 294,
+        "h": 94
+      },
+      "sites": [],
+      "isolated": {
+        "f = g + h": 1,
+        "h.": 2,
+        "g = 1": 1,
+        "h = 17": 1,
+        "f = 18": 1,
+        "g = 10": 1,
+        "h = 10": 1,
+        "f = 20": 1,
+        "A*": 3,
+        "h = 0.": 1
+      },
+      "seeded": true,
+      "bar": false,
+      "glyphRect": {
+        "token": "f = g + h",
+        "x": 51,
+        "y": 216,
+        "w": 53,
+        "h": 22
+      },
+      "bodyLen": 720,
+      "shot": "/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-green/fl18-rb-planning-body-iso-s2-ar-360.png",
+      "fail": 0
+    },
+    {
+      "id": "s3",
+      "tag": "360",
+      "viewport": "360x740@2",
+      "url": "?step=3",
+      "bodyRect": {
+        "x": 33,
+        "y": 432,
+        "w": 294,
+        "h": 94
+      },
+      "sites": [],
+      "isolated": {
+        "11 + 7 = 18": 1,
+        "24.": 1,
+        "A*": 1
+      },
+      "seeded": true,
+      "bar": false,
+      "glyphRect": {
+        "token": "11 + 7 = 18",
+        "x": 153,
+        "y": 401,
+        "w": 77,
+        "h": 22
+      },
+      "bodyLen": 679,
+      "shot": "/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-green/fl18-rb-planning-body-iso-s3-ar-360.png",
+      "fail": 0
+    },
+    {
+      "id": "s4",
+      "tag": "360",
+      "viewport": "360x740@2",
+      "url": "?step=4",
+      "bodyRect": {
+        "x": 33,
+        "y": 432,
+        "w": 294,
+        "h": 94
+      },
+      "sites": [],
+      "isolated": {
+        "12.": 1,
+        "0.5": 1
+      },
+      "seeded": true,
+      "bar": false,
+      "glyphRect": {
+        "token": "12.",
+        "x": 282,
+        "y": 329,
+        "w": 22,
+        "h": 22
+      },
+      "bodyLen": 595,
+      "shot": "/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-green/fl18-rb-planning-body-iso-s4-ar-360.png",
+      "fail": 0
+    },
+    {
+      "id": "notes",
+      "tag": "360",
+      "viewport": "360x740@2",
+      "url": "(concept page)",
+      "bodyRect": {
+        "x": 16,
+        "y": 3048,
+        "w": 328,
+        "h": 286
+      },
+      "sites": [],
+      "isolated": {
+        "A*": 2
+      },
+      "seeded": true,
+      "bar": false,
+      "glyphRect": {
+        "token": "A*",
+        "x": 199,
+        "y": 360,
+        "w": 16,
+        "h": 22
+      },
+      "bodyLen": 367,
+      "shot": "/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/FL18/frames-green/fl18-rb-planning-body-iso-notes-ar-360.png",
+      "fail": 0
+    }
+  ],
+  "failed": 0
+}

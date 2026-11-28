@@ -51,16 +51,29 @@ export function MStepMap({ labels: L }: { labels: VpnLabels }) {
   return L.lang === "ar" ? <MStepMapAr labels={L} /> : <MStepMapEn labels={L} />;
 }
 
-/** Phone chrome for the vpn scene: 16 px title header + DWG tag,
+/** Phone chrome for the vpn scene: 16 px title header (one line, both
+ * languages - the DWG tag (DWG NET-15 · VPN) stays on the desktop composition),
  * then the active M-step (stage SVG over teaching panel). */
 export function MVpnStage({ labels: L, children }: { labels: VpnLabels; children: ReactNode }) {
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)]">
+            {/* one-line header (vpn-band-fit, the FL65 NET-390 class): the
+          16 px title must render ONE line in BOTH languages at 390 -
+          the flex-row DWG tag forced the EN title to wrap onto a second
+          line, sinking the svg below the bounded frame (w0b's FL65
+          remeasure). The tag is a drawing number, not teaching content -
+          it stays on the desktop composition (vpn-scene.tsx Scene dwg=...); the
+          phone header is the title alone. Layout fix: the title's 16 px
+          size is untouched (never a text shrink). */}
       <header className="flex items-baseline justify-between gap-3 px-3 pb-2 pt-3">
-        <h3 dir="auto" className="text-[16px] font-bold leading-snug text-[var(--ink)]">
+        {/* h-6 leading-6: the header height must be LANG-INDEPENDENT - the
+            Arabic webfont's ascent+descent metrics (~25.6 px) exceed the
+            leading-snug strut (22 px) and inflate the AR line box by 3.6 px
+            over the EN one; a fixed 24 px box paints the Arabic overhang into
+            the 8 px pb-2 padding instead of growing the layout. */}
+        <h3 dir="auto" className="h-6 text-[16px] font-bold leading-6 text-[var(--ink)]">
           {L.title}
         </h3>
-        <span className="shrink-0 font-mono text-[12px] text-[var(--ink-3)]">DWG NET-15 · VPN</span>
       </header>
       {children}
     </section>

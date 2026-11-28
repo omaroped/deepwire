@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   OSI ambient loop (480×270, pure SMIL, 12s)
+   OSI ambient loop (480×270, pure SMIL, 24 s)
    The elevator: a data block descends the sender tower floor
    by floor, crosses the wire as a fully wrapped frame, then
    climbs the receiver tower. Each floor pulses EXACTLY when
@@ -18,7 +18,7 @@ import { Amb, ALbl, PhaseDot, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { OSI_LOOP_LABELS, OSI_LOOP_T1 } from "./osi-loop-texts";
 
-const DUR = 12;
+const DUR = 24;
 
 /* two mini towers */
 const FLOORS = 7;

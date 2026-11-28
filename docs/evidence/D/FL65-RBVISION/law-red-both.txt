@@ -1,0 +1,8 @@
+# rb-vision-phone-fit red — 2026-11-06T18:50:53.320Z
+contract: the rb-vision stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × steps 1..5
+slices: RB_VS_VW=* RB_VS_LOC=* RB_VS_STEPS=*
+ROW COUNT: 20 rows, 3 red
+failures: 3
+rbvision-en-360-s3: ERROR Error: waitForTimeout: Target page, context or browser has been closed
+rbvision-en-360-s4: ERROR Error: goto: Target page, context or browser has been closed
+rbvision-en-360-s5: ERROR Error: goto: Target page, context or browser has been closed

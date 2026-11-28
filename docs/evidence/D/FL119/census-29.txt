@@ -1,0 +1,30 @@
+gate	verdict	duration	first failing line (reds only)
+typecheck	GREEN	45.6s	
+lint	GREEN	144.3s	
+scan-smil	GREEN	0.7s	
+test:lazy	GREEN	2.5s	
+test:ci	RED	42.1s	rb-d13: rb-fsm-scene-mobile-steps.tsx <= 400 lines (417) — chain stopper
+verify:hosts	GREEN	0.2s	
+courses:validate	GREEN	1.1s	
+generate-registry --check	GREEN	0.9s	
+scan-smil-law0	GREEN	0.8s	
+gate-period	GREEN	0.8s	
+gate-velocity	GREEN	0.8s	
+gate-motion-map	RED	0.5s	32 NEW finding(s) (baseline 1242) — first: ambient/rb-frames: unmapped animate:1
+scan-swc-temps	GREEN	1.6s	
+contracts:lint	GREEN	0.2s	
+quiz-census	GREEN	0.2s	
+motion:map	GREEN	3.7s	
+manifest:gen	GREEN	0.5s	
+search:gen	GREEN	1.8s	
+checklists:gen	GREEN	2.3s	
+readme:tokens	GREEN	0.3s	
+git diff --exit-code	GREEN	26.8s	
+secrets-in-bundle	GREEN	0.7s	
+docs-lint	RED	19.0s	199 stale count(s) — first: FINISH-LINE.md:19 (says 13, producer says 45)
+visual-goldens-lint	GREEN	4.5s	
+verify-sources	GREEN	0.3s	
+workflows:lint	GREEN	1.1s	
+scan-file-size	RED	2.3s	15 file(s) over budget — first: concept-overlay.tsx 621 L (budget 493)
+check-worklog	GREEN	0.5s	
+plausibility	GREEN	2.1s	

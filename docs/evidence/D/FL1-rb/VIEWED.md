@@ -5,7 +5,7 @@ owner: w8   lane: robotics   claim: docs/team/claims/FL1-w8.md
 ## Birth — the law is born red (2026-11-01, catalog frozen at 816 geometry findings)
 
 - `law-red.txt` / `law-red-rows.json` — the full-corpus birth catalog: **816 geometry-finding
-  rows across 14 of 15 concepts** (rb-fsm clean; 5→12 probe-error rows are disclosed
+  rows across 14 of the 15 robotics concepts** (rb-fsm clean; 5→12 probe-error rows are disclosed
   environment noise, never frozen). 45 slice run logs (`law-red-run-*.txt`) carry every
   hung-op skip inline (ORDERS 07:27 discipline).
 - Every defect fixed in this lane has its frame pair in `<concept>/before|after/`, opened at

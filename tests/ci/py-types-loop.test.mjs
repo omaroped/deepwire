@@ -150,10 +150,14 @@ ok("3 <animate> elements at source level", (loopSrc.match(/<animate[\s>]/g) || [
 ok("1 <animateMotion> element", (loopSrc.match(/<animateMotion[\s>]/g) || []).length === 1);
 ok("0 <animateTransform> elements", (loopSrc.match(/<animateTransform[\s>]/g) || []).length === 0);
 
-/* motion-map baseline: py-types declares no motionIdeas, so the
-   loop claims none — the unknown-idea gate can never trip */
+/* motion-map baseline: the loop claims no motion idea. py-types declares
+   exactly one (type-follows-value) and the guided scene — not the loop —
+   carries it, so the unknown-idea gate can never trip on the loop */
 const yaml = readFileSync(new URL("../../courses/python/concepts/py-types/content.yaml", import.meta.url), "utf8");
-ok("py-types declares no motionIdeas — the loop holds no motion-map claims", !/motionIdeas:/.test(yaml) && !loopSrc.includes("data-motion-map"));
+const ideaIds = [...yaml.matchAll(/^\s+- id: ([\w-]+)\s*$/gm)].map((m) => m[1]);
+const sceneSrc = readFileSync(new URL("../../src/components/animations/python/py-types-scene.tsx", import.meta.url), "utf8");
+ok("py-types' only motion idea lives in the scene — the loop holds no motion-map claims",
+  ideaIds.includes("type-follows-value") && sceneSrc.includes('data-motion-map="rule-chip:type-follows-value"') && !loopSrc.includes("data-motion-map"));
 
 ok("no user-visible literals — the component holds no Arabic text", !/[\u0600-\u06FF]/.test(loopSrc));
 ok("labels render from the texts file", loopSrc.includes("L.values") && loopSrc.includes("L.onward") && loopSrc.includes("L.theNameOwns") && loopSrc.includes("L.theBadgeRides"));

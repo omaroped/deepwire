@@ -1,0 +1,128 @@
+{
+  "generatedAt": "2026-11-05T16:56:29.849Z",
+  "base": "http://127.0.0.1:3100",
+  "frames": [
+    {
+      "lang": "ar",
+      "concept": "ports",
+      "width": 390,
+      "file": "d17net-ports-ar-390.png",
+      "verdict": "OK",
+      "hostParagraph": "تنتظم المنافذ في ثلاث مجموعات متتابعة: المنافذ المعروفة (Well-Known Ports) من 0 إلى 1023 محجوزة للخدمات الأساسية، فخادم الويب يستمع دائمًا تقريبًا على المنفذ 80 لصفحات HTTP والمنفذ 443 للنسخة المشفّرة HTTPS، ويستقر DNS على المنفذ 53 و SSH على المنفذ 22. تليها المنافذ المسجلة (Registered Ports) من 1024 إلى 49151 للبرمجيات والتطبيقات المعروفة، ثم المنافذ الديناميكية أو المؤقتة (Ephemeral Ports) من 49152 إلى 65535 التي يفتحها نظام التشغيل تلقائيًا للعميل عند بدء كل محادثة جديدة. وبهذا يحمل كل اتصال طرفين محددين بدقة: عنوان العميل ومنفذه المؤقت، وعنوان الخادم ومنفذه المعروف، ويُسمى هذا الزوج مقبسًا.",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "nat",
+      "width": 390,
+      "file": "d17net-nat-ar-390.png",
+      "verdict": "OK",
+      "hostParagraph": "منحت NAT العالم وقتًا ثمينًا لتجاوز أزمة العناوين، لكنها غيّرت طبيعة الإنترنت بطرق يلمسها الجميع: الاتصالات الواردة غير المطلوبة تُحجب تلقائيًا لأن الموجِّه لا يعرف لمن يوجّهها — وهذا حماية غير مقصودة لكنها مريحة. وهي تعني أيضًا أن استضافة خدمة في منزلكم — من خادم ألعاب إلى كاميرا تريدون الوصول إليها من الخارج — تحتاج قاعدة تمرير ثابت تُدوَّن في الموجِّه. بل إن مزودات الخدمة أنفسهم صاروا يطبقون NAT على مستوى الشبكة (CGNAT) فيضعون مئات المشتركين خلف عنوان عام واحد — وهو ما يفسّر أحيانًا تغيّر عنوانكم الظاهر من موقع «ما هو عنواني» خلال الساعات.",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "vpn",
+      "width": 390,
+      "file": "d17net-vpn-ar-390.png",
+      "verdict": "OK",
+      "hostParagraph": "وللأنفاق نوعان يغطيان معظم الاستخدامات: النفق البعيد يمنح الموظف المتنقل عنوانًا داخليًا فتصل أدواته إلى خوادم الشركة وفق صلاحياته، والنفق بين المواقع يصل فرعًا كاملًا بالمقر الرئيسي فيعمل الزميلان في الفرعين وكأنهما على الشبكة نفسها. وحماية النفق مسؤولية بروتوكول التشفير: IPsec حزمة المعايير الكلاسيكية في طبقة IP، وOpenVPN الرائج القائم على TLS، وWireGuard الوافد الجديد الأنيق. والحقيقة التي يجب أن تُقال بوضوح: التشفير يحميكم من عيون الطريق، لكنه ينقل الثقة إلى طرف النفق الآخر — فمزود الخدمة التجاري يرى وجهتكم الحقيقية تمامًا كما كان يراها مزودكم الأصلي.",
+      "latinHits": []
+    },
+    {
+      "lang": "en",
+      "concept": "ports",
+      "width": 390,
+      "file": "d17net-ports-en-390.png",
+      "verdict": "OK",
+      "hostParagraph": "Ports fall into three consecutive groups: the Well-Known Ports from 0 to 1023 are reserved for core services — web servers listen on port 80 for HTTP and port 443 for encrypted HTTPS, while DNS sits on port 53 and SSH on port 22. Next come the Registered Ports from 1024 to 49151 for well-known software and applications, and finally the Ephemeral Ports from 49152 to 65535, which the operating system opens automatically for a client each time a new conversation starts. Every connection therefore carries two precisely identified endpoints: the client's address and temporary port, and the server's address and well-known port — a pairing called a Socket.",
+      "latinHits": [
+        "Socket"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "nat",
+      "width": 390,
+      "file": "d17net-nat-en-390.png",
+      "verdict": "OK",
+      "hostParagraph": "NAT bought the world precious time to work past the address shortage, but it reshaped the internet in ways everyone touches: unsolicited inbound connections are blocked automatically because the router wouldn't know whom to deliver them to — an accidental yet comfortable form of protection. It also means hosting a service at home — a game server, a camera you want to reach from outside — requires a Port Forwarding rule written into the router. Even ISPs themselves now run network-level NAT (CGNAT), placing hundreds of subscribers behind a single public address — which is why the address a \"what is my IP\" site shows you can change from hour to hour.",
+      "latinHits": [
+        "Port Forwarding"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "vpn",
+      "width": 390,
+      "file": "d17net-vpn-en-390.png",
+      "verdict": "OK",
+      "hostParagraph": "Two tunnel types cover most uses: the Remote Access tunnel grants a traveling employee an internal address so their tools reach company servers under their privileges, while the Site-to-Site tunnel links an entire branch to headquarters so two colleagues work as if on one network. Guarding the tunnel is the encryption protocol's job: IPsec, the classic standards suite at the IP layer; OpenVPN, the TLS-based favorite; and WireGuard, the elegant newcomer. And one truth deserves plain words: encryption protects you from eyes on the road, but it transfers trust to the other end of the tunnel — a commercial provider sees your true destination exactly as your original ISP did.",
+      "latinHits": [
+        "Remote Access",
+        "Site-to-Site"
+      ]
+    },
+    {
+      "lang": "ar",
+      "concept": "ports",
+      "width": 360,
+      "file": "d17net-ports-ar-360.png",
+      "verdict": "OK",
+      "hostParagraph": "تنتظم المنافذ في ثلاث مجموعات متتابعة: المنافذ المعروفة (Well-Known Ports) من 0 إلى 1023 محجوزة للخدمات الأساسية، فخادم الويب يستمع دائمًا تقريبًا على المنفذ 80 لصفحات HTTP والمنفذ 443 للنسخة المشفّرة HTTPS، ويستقر DNS على المنفذ 53 و SSH على المنفذ 22. تليها المنافذ المسجلة (Registered Ports) من 1024 إلى 49151 للبرمجيات والتطبيقات المعروفة، ثم المنافذ الديناميكية أو المؤقتة (Ephemeral Ports) من 49152 إلى 65535 التي يفتحها نظام التشغيل تلقائيًا للعميل عند بدء كل محادثة جديدة. وبهذا يحمل كل اتصال طرفين محددين بدقة: عنوان العميل ومنفذه المؤقت، وعنوان الخادم ومنفذه المعروف، ويُسمى هذا الزوج مقبسًا.",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "nat",
+      "width": 360,
+      "file": "d17net-nat-ar-360.png",
+      "verdict": "OK",
+      "hostParagraph": "منحت NAT العالم وقتًا ثمينًا لتجاوز أزمة العناوين، لكنها غيّرت طبيعة الإنترنت بطرق يلمسها الجميع: الاتصالات الواردة غير المطلوبة تُحجب تلقائيًا لأن الموجِّه لا يعرف لمن يوجّهها — وهذا حماية غير مقصودة لكنها مريحة. وهي تعني أيضًا أن استضافة خدمة في منزلكم — من خادم ألعاب إلى كاميرا تريدون الوصول إليها من الخارج — تحتاج قاعدة تمرير ثابت تُدوَّن في الموجِّه. بل إن مزودات الخدمة أنفسهم صاروا يطبقون NAT على مستوى الشبكة (CGNAT) فيضعون مئات المشتركين خلف عنوان عام واحد — وهو ما يفسّر أحيانًا تغيّر عنوانكم الظاهر من موقع «ما هو عنواني» خلال الساعات.",
+      "latinHits": []
+    },
+    {
+      "lang": "ar",
+      "concept": "vpn",
+      "width": 360,
+      "file": "d17net-vpn-ar-360.png",
+      "verdict": "OK",
+      "hostParagraph": "وللأنفاق نوعان يغطيان معظم الاستخدامات: النفق البعيد يمنح الموظف المتنقل عنوانًا داخليًا فتصل أدواته إلى خوادم الشركة وفق صلاحياته، والنفق بين المواقع يصل فرعًا كاملًا بالمقر الرئيسي فيعمل الزميلان في الفرعين وكأنهما على الشبكة نفسها. وحماية النفق مسؤولية بروتوكول التشفير: IPsec حزمة المعايير الكلاسيكية في طبقة IP، وOpenVPN الرائج القائم على TLS، وWireGuard الوافد الجديد الأنيق. والحقيقة التي يجب أن تُقال بوضوح: التشفير يحميكم من عيون الطريق، لكنه ينقل الثقة إلى طرف النفق الآخر — فمزود الخدمة التجاري يرى وجهتكم الحقيقية تمامًا كما كان يراها مزودكم الأصلي.",
+      "latinHits": []
+    },
+    {
+      "lang": "en",
+      "concept": "ports",
+      "width": 360,
+      "file": "d17net-ports-en-360.png",
+      "verdict": "OK",
+      "hostParagraph": "Ports fall into three consecutive groups: the Well-Known Ports from 0 to 1023 are reserved for core services — web servers listen on port 80 for HTTP and port 443 for encrypted HTTPS, while DNS sits on port 53 and SSH on port 22. Next come the Registered Ports from 1024 to 49151 for well-known software and applications, and finally the Ephemeral Ports from 49152 to 65535, which the operating system opens automatically for a client each time a new conversation starts. Every connection therefore carries two precisely identified endpoints: the client's address and temporary port, and the server's address and well-known port — a pairing called a Socket.",
+      "latinHits": [
+        "Socket"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "nat",
+      "width": 360,
+      "file": "d17net-nat-en-360.png",
+      "verdict": "OK",
+      "hostParagraph": "NAT bought the world precious time to work past the address shortage, but it reshaped the internet in ways everyone touches: unsolicited inbound connections are blocked automatically because the router wouldn't know whom to deliver them to — an accidental yet comfortable form of protection. It also means hosting a service at home — a game server, a camera you want to reach from outside — requires a Port Forwarding rule written into the router. Even ISPs themselves now run network-level NAT (CGNAT), placing hundreds of subscribers behind a single public address — which is why the address a \"what is my IP\" site shows you can change from hour to hour.",
+      "latinHits": [
+        "Port Forwarding"
+      ]
+    },
+    {
+      "lang": "en",
+      "concept": "vpn",
+      "width": 360,
+      "file": "d17net-vpn-en-360.png",
+      "verdict": "OK",
+      "hostParagraph": "Two tunnel types cover most uses: the Remote Access tunnel grants a traveling employee an internal address so their tools reach company servers under their privileges, while the Site-to-Site tunnel links an entire branch to headquarters so two colleagues work as if on one network. Guarding the tunnel is the encryption protocol's job: IPsec, the classic standards suite at the IP layer; OpenVPN, the TLS-based favorite; and WireGuard, the elegant newcomer. And one truth deserves plain words: encryption protects you from eyes on the road, but it transfers trust to the other end of the tunnel — a commercial provider sees your true destination exactly as your original ISP did.",
+      "latinHits": [
+        "Remote Access",
+        "Site-to-Site"
+      ]
+    }
+  ]
+}

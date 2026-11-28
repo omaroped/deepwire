@@ -118,7 +118,13 @@ function StepTower({ labels }: { labels: OsiLabels }) {
         {labels.towerHint}
       </Lbl>
       <Tower x={330} w={300} labels={labels} />
-      <Lbl x={480} y={TOWER_TOP + TOWER_H + 30} size={13} fill="var(--ink-2)">
+      {/* FL18 net3w class fix (osi s1 @1440, 2 rows): the caption sat at
+          +30 (bbox bottom ≈ 524.5) and grazed the stage chrome's bottom-
+          centre tick (480, 522..534 — stage.tsx's h−18..h−6 pointer);
+          +22 lifts the box clear (bottom ≈ 516.5, 5.5 u above the tick),
+          the tower floor ends at 488 so the caption still reads as the
+          tower's. A move, not a shrink. */}
+      <Lbl x={480} y={TOWER_TOP + TOWER_H + 22} size={13} fill="var(--ink-2)">
         {labels.oneFunction}
       </Lbl>
     </motion.g>
@@ -209,6 +215,36 @@ function onionRects(cx: number, cy: number) {
   return out;
 }
 
+/* D16: each ring carries its REAL header tag — layer, protocol, bytes
+   added and the running size (100 B message -> 158 B frame, the narration's
+   worked example) — as a legend on the ring's own top edge. */
+function RingTags({ rings, labels, peel }: { rings: ReturnType<typeof onionRects>; labels: OsiLabels; peel: boolean }) {
+  return (
+    <>
+      {rings.slice(1).map((r, idx) => {
+        const text = labels.ringTags[idx];
+        const w = Math.min(r.w - 24, text.length * 7.4 + 18);
+        return (
+          <motion.g
+            key={`t-${r.k}`}
+            data-ring-tag={text}
+            initial={{ opacity: peel ? 1 : 0 }}
+            animate={peel ? { opacity: [1, 1, 0, 0] } : { opacity: 1 }}
+            transition={peel
+              ? { duration: 2.6, times: [0, (6 - r.k) * 0.13 + 0.1, (6 - r.k) * 0.13 + 0.3, 1] }
+              : { delay: 0.55 + idx * 0.3, duration: 0.25 }}
+          >
+            <rect x={r.x + r.w / 2 - w / 2} y={r.y - 8} width={w} height={16} rx={5} fill="var(--card)" />
+            <Lbl x={r.x + r.w / 2} y={r.y} size={12} fill={r.color} weight={600}>
+              {text}
+            </Lbl>
+          </motion.g>
+        );
+      })}
+    </>
+  );
+}
+
 /* ---------- Step 4: encapsulation (descent + onion) ---------- */
 
 function StepDown({ labels }: { labels: OsiLabels }) {
@@ -254,14 +290,7 @@ function StepDown({ labels }: { labels: OsiLabels }) {
           {labels.message}
         </Lbl>
       </motion.g>
-      {/* ring tags L6..L1 at the right edge of each ring */}
-      {rings.slice(1).map((r, idx) => (
-        <motion.g key={`t-${r.k}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 + idx * 0.3, duration: 0.25 }}>
-          <Lbl x={r.x + r.w + 22} y={r.y + 12} size={12} fill={r.color}>
-            {`L${7 - r.k}`}
-          </Lbl>
-        </motion.g>
-      ))}
+      <RingTags rings={rings} labels={labels} peel={false} />
 
       <Chip x={724} y={452} label={labels.encapsChip} color="var(--mod-networking)" fontSize={13} h={30} />
     </motion.g>
@@ -303,6 +332,7 @@ function StepUp({ labels }: { labels: OsiLabels }) {
           transition={{ duration: 2.6, times: [0, (6 - idx) * 0.13 + 0.1, (6 - idx) * 0.13 + 0.3, 1] }}
         />
       ))}
+      <RingTags rings={rings} labels={labels} peel />
       {/* the bare message rises to the summit */}
       <motion.g initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.2, ...EASE }}>
         <rect x={236 - 85} y={288 - 28} width={170} height={56} rx={10} fill={`color-mix(in srgb, ${FLOOR_COLORS[0]} 14%, var(--card))`} stroke={FLOOR_COLORS[0]} strokeWidth={2} />

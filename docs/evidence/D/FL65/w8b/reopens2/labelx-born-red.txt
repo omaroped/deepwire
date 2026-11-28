@@ -1,0 +1,32 @@
+LABELX pyfit runner — 31 failure row(s)
+RED py-exceptions s1 ar@390 [label-crosses-label] «الخطأ يوقف كل شيء: int("") …» (103,189) ∩ «ValueError فيتوقف البرنامج …» (106,204) by 179×5 px
+RED py-files s1 ar@390 [label-crosses-line] «إلحاق في النهاية» (264,327) crossed by a circle sw=1.8 near (299,327)
+RED py-files s1 ar@390 [label-crosses-line] «إلحاق في النهاية» (264,327) crossed by a line sw=1.8 near (299,327)
+RED py-files s1 ar@390 [label-crosses-line] «إلحاق في النهاية» (264,327) crossed by a line sw=1.8 near (310,327)
+RED py-files s1 ar@390 [label-crosses-label] «ثلاثة أبواب للملف: r للقراء…» (115,189) ∩ «للكتابة و a للإلحاق» (148,205) by 94×2 px
+RED py-files s1 ar@390 [label-crosses-label] «r» (66,312) ∩ «قراءة فقط» (62,327) by 6×3 px
+RED py-files s1 ar@390 [label-crosses-label] «w» (174,312) ∩ «كتابة من الصفر» (156,327) by 12×3 px
+RED py-files s1 ar@390 [label-crosses-label] «a» (282,312) ∩ «إلحاق في النهاية» (264,327) by 8×3 px
+RED py-files s3 ar@390 [label-crosses-label] «ثلاث درجات للقراءة: ⁦read()…» (109,189) ∩ «⁦readline()⁩ سطر، ⁦readline…» (113,205) by 165×2 px
+RED py-exceptions s1 en@390 [label-crosses-label] «the error halts everything:…» (72,189) ∩ «ValueError and the whole pr…» (69,205) by 246×2 px
+RED py-files s1 en@390 [label-crosses-line] «append at end» (259,327) crossed by a circle sw=1.8 near (299,327)
+RED py-files s1 en@390 [label-crosses-line] «append at end» (259,327) crossed by a line sw=1.8 near (299,327)
+RED py-files s1 en@390 [label-crosses-line] «append at end» (259,327) crossed by a line sw=1.8 near (310,327)
+RED py-files s1 en@390 [label-crosses-label] «three doors to a file: r to…» (96,189) ∩ «to write, a to append» (131,205) by 129×2 px
+RED py-files s1 en@390 [label-crosses-label] «r» (66,312) ∩ «read only» (58,327) by 6×3 px
+RED py-files s1 en@390 [label-crosses-label] «w» (174,312) ∩ «from scratch» (156,327) by 12×3 px
+RED py-files s1 en@390 [label-crosses-label] «a» (282,312) ∩ «append at end» (259,327) by 8×3 px
+RED py-files s3 en@390 [label-crosses-label] «three grades of reading: re…» (89,189) ∩ «readline() one line, readli…» (94,205) by 203×2 px
+RED py-exceptions s1 ar@360 [label-crosses-label] «الخطأ يوقف كل شيء: int("") …» (95,189) ∩ «ValueError فيتوقف البرنامج …» (97,201) by 167×7 px
+RED py-files s1 ar@360 [label-crosses-line] «إلحاق في النهاية» (242,314) crossed by a circle sw=1.8 near (275,314)
+RED py-files s1 ar@360 [label-crosses-line] «إلحاق في النهاية» (242,314) crossed by a line sw=1.8 near (275,314)
+RED py-files s1 ar@360 [label-crosses-line] «إلحاق في النهاية» (242,314) crossed by a line sw=1.8 near (285,314)
+RED py-files s1 ar@360 [label-crosses-label] «r» (62,301) ∩ «قراءة فقط» (57,314) by 5×3 px
+RED py-files s1 ar@360 [label-crosses-label] «w» (161,301) ∩ «كتابة من الصفر» (144,314) by 11×3 px
+RED py-files s1 ar@360 [label-crosses-label] «a» (259,301) ∩ «إلحاق في النهاية» (242,314) by 7×3 px
+RED py-files s1 en@360 [label-crosses-line] «append at end» (236,314) crossed by a circle sw=1.8 near (275,314)
+RED py-files s1 en@360 [label-crosses-line] «append at end» (236,314) crossed by a line sw=1.8 near (275,314)
+RED py-files s1 en@360 [label-crosses-line] «append at end» (236,314) crossed by a line sw=1.8 near (285,314)
+RED py-files s1 en@360 [label-crosses-label] «r» (62,301) ∩ «read only» (54,314) by 5×3 px
+RED py-files s1 en@360 [label-crosses-label] «w» (161,301) ∩ «from scratch» (143,314) by 11×3 px
+RED py-files s1 en@360 [label-crosses-label] «a» (259,301) ∩ «append at end» (236,314) by 7×3 px

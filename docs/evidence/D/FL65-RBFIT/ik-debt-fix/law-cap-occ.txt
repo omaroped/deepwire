@@ -1,0 +1,23 @@
+… reusing the current standalone build
+✓ ar-390-s1-rb-ik
+✓ ar-390-s2-rb-ik
+✓ ar-390-s3-rb-ik
+✓ ar-390-s4-rb-ik
+✓ ar-390-s5-rb-ik
+✓ en-390-s1-rb-ik
+✓ en-390-s2-rb-ik
+✓ en-390-s3-rb-ik
+✓ en-390-s4-rb-ik
+✓ en-390-s5-rb-ik
+✓ ar-360-s1-rb-ik
+✓ ar-360-s2-rb-ik
+✓ ar-360-s3-rb-ik
+✓ ar-360-s4-rb-ik
+✓ ar-360-s5-rb-ik
+✓ en-360-s1-rb-ik
+✓ en-360-s2-rb-ik
+✓ en-360-s3-rb-ik
+✓ en-360-s4-rb-ik
+✓ en-360-s5-rb-ik
+
+d18-cap-occlusion: PASS — 20 rows (0 no-card) — docs/evidence/D/D18-cap-occlusion/law-green-both.txt

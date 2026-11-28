@@ -1,0 +1,64 @@
+{
+ "key": "py-conditions-w390-s3",
+ "id": "py-conditions",
+ "course": "python",
+ "lang": "ar",
+ "w": 390,
+ "h": 844,
+ "step": 3,
+ "url": "http://127.0.0.1:3100/ar/python/py-conditions?step=3",
+ "error": null,
+ "m": {
+  "vw": {
+   "w": 390,
+   "h": 844
+  },
+  "vv": {
+   "scale": 1,
+   "w": 390,
+   "h": 844
+  },
+  "consent": {
+   "barVisible": false
+  },
+  "stage": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 593
+   },
+   "clipPx": 353,
+   "svg": {
+    "t": 184,
+    "b": 776.8,
+    "h": 592.8,
+    "w": 340
+   },
+   "svgOver": 352.8,
+   "clipped": true
+  },
+  "narr": {
+   "card": {
+    "t": 442,
+    "b": 642,
+    "h": 200
+   },
+   "onScreen": true,
+   "flowCh": 151,
+   "flowSh": 375,
+   "flowT": 487.8,
+   "flowB": 638.3,
+   "flowVisible": true,
+   "internalClip": 224
+  },
+  "controls": {
+   "offenders": [],
+   "count": 15,
+   "v2": true,
+   "visible": true
+  },
+  "dialog": true,
+  "dialogScrollTop": 0
+ }
+}

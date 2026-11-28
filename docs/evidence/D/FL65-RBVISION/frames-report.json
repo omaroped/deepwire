@@ -1,0 +1,1046 @@
+[
+ {
+  "name": "rbvision-fit-390-ar-s1.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 1,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "75f417026a5d8281c1a0d5e72a4c544b",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "كائن واحد",
+    "أرقام خام",
+    "كل بكسل رقم سطوع واحد — عين بلا عقل بعد"
+   ],
+   "texts": [
+    "5",
+    "6",
+    "5",
+    "4",
+    "6",
+    "5",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "5",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-ar-s2.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 2,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "efeca7f09cd964a4248626ec45f8fb07",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "كاشف الحواف",
+    "داكن",
+    "مضيء"
+   ],
+   "texts": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "4",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-ar-s3.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 3,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "052f8f0e3f7fba6004d5500c6ffdcee8",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الملامح نفسها في إطارين = الشيء نفسه"
+   ],
+   "texts": [
+    "الإطار الحالي",
+    "من ذاكرة النموذج"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-ar-s4.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 4,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "e6d3af02f754ed64812d1009f051bdbf",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "كوب · 0.94",
+    "درجة الثقة",
+    "0.94"
+   ],
+   "texts": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "4",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-ar-s5.png",
+  "lang": "ar",
+  "w": 390,
+  "h": 844,
+  "step": 5,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "8f610c5097d451fb2f345719d2678970",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "أمسك",
+    "فوق درجة الثقة: أمسك — رؤية بلا قرار مجرد صورة"
+   ],
+   "texts": [
+    "يرى",
+    "يقرر",
+    "يفعل"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-en-s1.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 1,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "c8af9a00de49cc841937320f4293312e",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "one object",
+    "raw numbers",
+    "every pixel is one brightness number — an eye without a mind"
+   ],
+   "texts": [
+    "5",
+    "6",
+    "5",
+    "4",
+    "6",
+    "5",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "5",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-en-s2.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 2,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "653c5228b5f70ae5c5af40352b7635f2",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "edge detector",
+    "dark",
+    "light"
+   ],
+   "texts": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "4",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-en-s3.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 3,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "0e6cb92adf1d180675ddfc0571ffeb81",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "same features in two frames = the same object"
+   ],
+   "texts": [
+    "live frame",
+    "from model memory"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-en-s4.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 4,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "678a6abf3150d33441546697bc75e3a4",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "mug · 0.94",
+    "confidence",
+    "0.94"
+   ],
+   "texts": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "4",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-390-en-s5.png",
+  "lang": "en",
+  "w": 390,
+  "h": 844,
+  "step": 5,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "b03202ea8ac46d000634e69467e87498",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 424,
+    "ch": 240,
+    "sh": 240
+   },
+   "svg": {
+    "t": 185,
+    "b": 382.6,
+    "h": 197.6,
+    "w": 338
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "grab",
+    "above the score: grab — vision without decision is just a picture"
+   ],
+   "texts": [
+    "see",
+    "decide",
+    "act"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-ar-s1.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 1,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "4d9ac2aeee0b664952b4efe5a19a1d0e",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "كائن واحد",
+    "أرقام خام",
+    "كل بكسل رقم سطوع واحد — عين بلا عقل بعد"
+   ],
+   "texts": [
+    "5",
+    "6",
+    "5",
+    "4",
+    "6",
+    "5",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "5",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-ar-s2.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 2,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "564101d9942f6d55e0003ee05575d4e9",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "كاشف الحواف",
+    "داكن",
+    "مضيء"
+   ],
+   "texts": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "4",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-ar-s3.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 3,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "24ce188daa55571244bef3e790afc8c5",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "الملامح نفسها في إطارين = الشيء نفسه"
+   ],
+   "texts": [
+    "الإطار الحالي",
+    "من ذاكرة النموذج"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-ar-s4.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 4,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "e4d85ace846a9f67455621615a898444",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "كوب · 0.94",
+    "درجة الثقة",
+    "0.94"
+   ],
+   "texts": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "4",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-ar-s5.png",
+  "lang": "ar",
+  "w": 360,
+  "h": 740,
+  "step": 5,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "1fdc4f48b1f5b4374a2653fcbed84dee",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "أمسك",
+    "فوق درجة الثقة: أمسك — رؤية بلا قرار مجرد صورة"
+   ],
+   "texts": [
+    "يرى",
+    "يقرر",
+    "يفعل"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-en-s1.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 1,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "40fbcf0649a0ae3256a17cc8d8d1713d",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "one object",
+    "raw numbers",
+    "every pixel is one brightness number — an eye without a mind"
+   ],
+   "texts": [
+    "5",
+    "6",
+    "5",
+    "4",
+    "6",
+    "5",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "5",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-en-s2.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 2,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "0aa939ceda010769b0b4eb9a72fc008e",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "edge detector",
+    "dark",
+    "light"
+   ],
+   "texts": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "4",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-en-s3.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 3,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "3d1d2f7e9acac75bd75c67257fbc9a3b",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "same features in two frames = the same object"
+   ],
+   "texts": [
+    "live frame",
+    "from model memory"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-en-s4.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 4,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "0ec0ee66ef7b89c264fd17d440875ab5",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "mug · 0.94",
+    "confidence",
+    "0.94"
+   ],
+   "texts": [
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "6",
+    "4",
+    "4",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4",
+    "5",
+    "4",
+    "4"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-360-en-s5.png",
+  "lang": "en",
+  "w": 360,
+  "h": 740,
+  "step": 5,
+  "mobile": true,
+  "fonts": "loaded",
+  "md5": "5e653a52b8b768c4338cc26dbb7ff6a7",
+  "probe": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "svg": {
+    "t": 185,
+    "b": 365,
+    "h": 180,
+    "w": 308
+   },
+   "clipPx": 0,
+   "panelDocked": true,
+   "panelTexts": [
+    "grab",
+    "above the score: grab — vision without decision is just a picture"
+   ],
+   "texts": [
+    "see",
+    "decide",
+    "act"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-1440-ar-s1.png",
+  "lang": "ar",
+  "w": 1440,
+  "h": 900,
+  "step": 1,
+  "mobile": false,
+  "fonts": "loaded",
+  "md5": "35024b52abbd433ca5c65866b40955c1",
+  "probe": {
+   "frame": {
+    "t": 188,
+    "b": 794.4,
+    "ch": 606,
+    "sh": 606
+   },
+   "svg": {
+    "t": 188,
+    "b": 794.4,
+    "h": 606.4,
+    "w": 1078
+   },
+   "clipPx": 0,
+   "panelDocked": false,
+   "panelTexts": [],
+   "texts": [
+    "DWG RBT-12 · VISION",
+    "الرؤية الحاسوبية",
+    "الكاميرا لا ترى كوبًا؛ ترى شبكة أرقام: سطوع كل نقطة صغيرة",
+    "كائن واحد",
+    "1",
+    "0",
+    "2",
+    "أرقام خام",
+    "أرقام خام",
+    "كل بكسل رقم سطوع واحد — عين بلا عقل بعد"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-1440-ar-s3.png",
+  "lang": "ar",
+  "w": 1440,
+  "h": 900,
+  "step": 3,
+  "mobile": false,
+  "fonts": "loaded",
+  "md5": "2f07a2e116eae331bf84f7a50a51d688",
+  "probe": {
+   "frame": {
+    "t": 188,
+    "b": 794.4,
+    "ch": 606,
+    "sh": 606
+   },
+   "svg": {
+    "t": 188,
+    "b": 794.4,
+    "h": 606.4,
+    "w": 1078
+   },
+   "clipPx": 0,
+   "panelDocked": false,
+   "panelTexts": [],
+   "texts": [
+    "DWG RBT-12 · VISION",
+    "الرؤية الحاسوبية",
+    "الزوايا والنقاط المميزة تُضاء كنجوم ثم تُطابق مع ما تعلمه النموذج",
+    "من ذاكرة النموذج",
+    "الإطار الحالي",
+    "الملامح نفسها في إطارين = الشيء نفسه"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-1440-en-s1.png",
+  "lang": "en",
+  "w": 1440,
+  "h": 900,
+  "step": 1,
+  "mobile": false,
+  "fonts": "loaded",
+  "md5": "8ed3312bb8df94022da642f8ba27fb0f",
+  "probe": {
+   "frame": {
+    "t": 188,
+    "b": 794.4,
+    "ch": 606,
+    "sh": 606
+   },
+   "svg": {
+    "t": 188,
+    "b": 794.4,
+    "h": 606.4,
+    "w": 1078
+   },
+   "clipPx": 0,
+   "panelDocked": false,
+   "panelTexts": [],
+   "texts": [
+    "DWG RBT-12 · VISION",
+    "Computer Vision",
+    "the camera sees no cup — only a grid of numbers: each point's brightne",
+    "one object",
+    "1",
+    "0",
+    "2",
+    "raw numbers",
+    "raw numbers",
+    "every pixel is one brightness number — an eye without a mind"
+   ]
+  }
+ },
+ {
+  "name": "rbvision-fit-1440-en-s3.png",
+  "lang": "en",
+  "w": 1440,
+  "h": 900,
+  "step": 3,
+  "mobile": false,
+  "fonts": "loaded",
+  "md5": "d81fae2aad7d4b87e32c231d737fdee9",
+  "probe": {
+   "frame": {
+    "t": 188,
+    "b": 794.4,
+    "ch": 606,
+    "sh": 606
+   },
+   "svg": {
+    "t": 188,
+    "b": 794.4,
+    "h": 606.4,
+    "w": 1078
+   },
+   "clipPx": 0,
+   "panelDocked": false,
+   "panelTexts": [],
+   "texts": [
+    "DWG RBT-12 · VISION",
+    "Computer Vision",
+    "corners light up like stars, then match against what the model learned",
+    "from model memory",
+    "live frame",
+    "same features in two frames = the same object"
+   ]
+  }
+ }
+]

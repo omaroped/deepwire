@@ -1,0 +1,4 @@
+# py-files line+vars phone law green — 2026-11-06T09:41:17.219Z
+contract: the running line (highlight bar row == census) AND the variables table (exact census rows) are on the phone stage — 390+360 x AR+EN x s1..s5, zero interaction (D15-line, red map 89bc6901)
+slices: PF_VW=* PF_LOC=* PF_STEPS=*
+ROW COUNT: 20 rows, 0 red

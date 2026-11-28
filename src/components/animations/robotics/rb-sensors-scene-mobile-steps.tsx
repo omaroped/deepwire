@@ -86,7 +86,11 @@ export function MStepInsideOut({ labels: L }: { labels: RbSensorsLabels }) {
             <Triad pose={pose} />
             <Beacon label={numIn(lang, String(LANDMARK_ID))} />
           </g>
-          <Chip x={rover.x + 56} y={rover.y + 112} label={L.nameRover} color={ACC} fontSize={38} h={52} />
+          {/* below the corridor's bottom wall (wall y=456.5, chip box
+              467.5..518.7): the old +112 seat sat ON the wall band and
+              inside the ray fan (the born-RED s1 rows) — the fan ends
+              at the wall, so below it nothing crosses */}
+          <Chip x={rover.x + 56} y={rover.y + 179} label={L.nameRover} color={ACC} fontSize={38} h={52} />
         </MCorridor>
         <MWheelCard lang={lang} revs={enc0.revs} ticks={enc0.ticks} title={L.wheelTitle} unit={L.ticksWord} />
       </MStage>

@@ -1,0 +1,38 @@
+✓ the scene owns the SSR-safe narrow branch (useNarrowViewport 640)
+✓ the mobile composition renders the 390×680 Scene
+✓ every authored Lbl size ≥ 16 u (min 16)
+✓ every authored chip fontSize ≥ 16 u (min 16)
+✗ all 64 literal x coordinates inside 0..390 — got false, want true
+✗ all 67 literal y coordinates inside 0..680 — got false, want true
+✓ the mobile files import the typed labels + verbatim code constants (no inline catalog)
+✓ py-functions EN label lang carries no Arabic-Indic digits
+✓ py-functions EN label title carries no Arabic-Indic digits
+✓ py-functions EN label s1Hint carries no Arabic-Indic digits
+✓ py-functions EN label s2Hint carries no Arabic-Indic digits
+✓ py-functions EN label s3Hint carries no Arabic-Indic digits
+✓ py-functions EN label s4Hint carries no Arabic-Indic digits
+✓ py-functions EN label s5Hint carries no Arabic-Indic digits
+✓ py-functions EN label machineName carries no Arabic-Indic digits
+✓ py-functions EN label param carries no Arabic-Indic digits
+✓ py-functions EN label callNow carries no Arabic-Indic digits
+✓ py-functions EN label argument carries no Arabic-Indic digits
+✓ py-functions EN label frame carries no Arabic-Indic digits
+✓ py-functions EN label varsTitle carries no Arabic-Indic digits
+✓ py-functions EN label result carries no Arabic-Indic digits
+✓ py-functions EN label returnEnds carries no Arabic-Indic digits
+✓ py-functions EN label linesAfter carries no Arabic-Indic digits
+✓ py-functions EN label defaultValue carries no Arabic-Indic digits
+✓ py-functions EN label localScope carries no Arabic-Indic digits
+✓ py-functions EN label globalScope carries no Arabic-Indic digits
+✓ py-functions EN label docstring carries no Arabic-Indic digits
+✓ py-functions EN label idleCaption carries no Arabic-Indic digits
+✓ py-functions EN label defBadge carries no Arabic-Indic digits
+✓ py-functions EN label frameOpens carries no Arabic-Indic digits
+✓ py-functions EN label gapEmpty carries no Arabic-Indic digits
+✓ py-functions EN label diesWithFrame carries no Arabic-Indic digits
+✓ py-functions EN label helpReads carries no Arabic-Indic digits
+✓ py-functions EN label docFace carries no Arabic-Indic digits
+✓ py-functions EN label flowArrow carries no Arabic-Indic digits
+✓ py-functions file py-functions-scene.tsx ≤ 400 lines (387)
+✓ py-functions file py-functions-scene-mobile.tsx ≤ 400 lines (52)
+✓ py-functions file py-functions-scene-mobile-parts.tsx ≤ 400 lines (397)

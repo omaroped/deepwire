@@ -1,0 +1,17 @@
+FL18 net-3widths law-red — FINISH-LINE line 18, NETWORKING @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: course=networking langs=ar,en viewports=1440x900
+probe: VERBATIM extraction of tests/ci/fl18-desktop-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-03T20:07:43.871Z — selftest 4/4 PASS; hungSkips=0 fontsCapped=0 shots=2 (/tmp/fl18-red-shots)
+rows: 5 total · 5 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
+
+RED networking/subnetting@1440:ar:s1:label-crosses-line:.16@868,594|circle@552,356,337x337
+    «.16» (868,594) crossed by a circle sw=2.0 near (872,596)
+RED networking/subnetting@1440:ar:s1:label-crosses-line:.12@868,436|circle@552,356,337x337
+    «.12» (868,436) crossed by a circle sw=2.0 near (868,444)
+RED networking/subnetting@1440:en:s1:label-crosses-line:.16@868,594|circle@552,356,337x337
+    «.16» (868,594) crossed by a circle sw=2.0 near (872,596)
+RED networking/subnetting@1440:en:s1:label-crosses-line:one broadcast domain@653,364|circle@552,356,337x337
+    «one broadcast domain» (653,364) crossed by a circle sw=2.0 near (654,370)
+RED networking/subnetting@1440:en:s1:label-crosses-line:.12@868,436|circle@552,356,337x337
+    «.12» (868,436) crossed by a circle sw=2.0 near (868,444)

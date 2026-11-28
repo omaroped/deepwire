@@ -33,6 +33,11 @@ export interface DNSLabels {
   authHint: string;
   cache: string;
   cacheHint: string;
+  /* D16 (d16a): real query fields (QTYPE + QNAME) and the root's NS referral record */
+  qDesk: [string, string, string];
+  rowsChain: [string, string][];
+  referralNs: string;
+  rowsRoot: [string, string][];
 }
 
 export const DNS_SCENE_LABELS: Record<"ar" | "en", DNSLabels> = {
@@ -70,6 +75,10 @@ export const DNS_SCENE_LABELS: Record<"ar" | "en", DNSLabels> = {
        start, arrows pointing the reading direction), the geometry the
        accepted Western r2 frame drew. The source reads item ← next. */
     questionsValue: "١ ← ٢ ← ٣",
+    qDesk: ["من يعرف نطاق ⁦.com⁩ ؟ (⁦com. NS⁩)", "من يعرف example.com ؟ (⁦example.com. NS⁩)", "ما عنوانه؟ (⁦example.com. A⁩)"],
+    rowsChain: [["⁦1⁩ · QTYPE ⁦NS⁩", "⁦com.⁩"], ["⁦2⁩ · QTYPE ⁦NS⁩", "⁦example.com.⁩"], ["⁦3⁩ · QTYPE ⁦A⁩", "⁦example.com.⁩"]],
+    referralNs: "⁦NS a.gtld-servers.net · 192.5.6.30⁩",
+    rowsRoot: [["سجل ⁦NS⁩", "⁦a.gtld-servers.net⁩"], ["عنوانه ⁦A⁩", "⁦192.5.6.30⁩"]],
     recordValue: "93.184.216.34 ← example.com",
   },
   en: {
@@ -86,7 +95,15 @@ export const DNS_SCENE_LABELS: Record<"ar" | "en", DNSLabels> = {
     q2: "Who knows example.com?",
     q3: "What is its address?",
     chainHint: "A whole chain of queries runs behind a single site visit",
-    recursion: "Recursive query",
+    /* FL18 (w7c, ORDERS 19:40 arbitration): "Recursion", not "Recursive
+       query" — the s2 mobile label is a middle-anchored MixedLbl at
+       (780, 84) riding directly under the dotted recursion curve's low
+       tail (x <= 665 u), and the longer string's bbox top-left corner
+       grazed the curve at 390/360 (2 frozen label-crosses-line rows,
+       evidence/FL18/w7c/dns-red). The shorter term pulls both bbox ends
+       clear of the tail; the desktop scene (dns-scene.tsx) lifts this
+       same label above its curve, so the shorter string only helps. */
+    recursion: "Recursion",
     root: "Root server",
     tld: ".com server",
     referral: "Referral to the .com server",
@@ -99,6 +116,10 @@ export const DNS_SCENE_LABELS: Record<"ar" | "en", DNSLabels> = {
     cache: "Cache",
     cacheHint: "A second lookup for the same name is answered instantly from cache until TTL expires",
     questionsValue: "1 → 2 → 3",
+    qDesk: ["Who knows the .com domain? (com. NS)", "Who knows example.com? (example.com. NS)", "What is its address? (example.com. A)"],
+    rowsChain: [["1 · QTYPE NS", "com."], ["2 · QTYPE NS", "example.com."], ["3 · QTYPE A", "example.com."]],
+    referralNs: "NS a.gtld-servers.net · 192.5.6.30",
+    rowsRoot: [["NS record", "a.gtld-servers.net"], ["its A address", "192.5.6.30"]],
     recordValue: "example.com → 93.184.216.34",
   },
 };

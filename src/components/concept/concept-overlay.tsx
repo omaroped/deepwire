@@ -11,6 +11,7 @@
    ============================================================ */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, Clock, BarChart3, Sparkles } from "lucide-react";
 import { PauseButton } from "@/components/platform/pause-control";
@@ -28,10 +29,13 @@ import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { CameraStage } from "./camera-stage";
 import { focusRectFor } from "@/content/focus-rects";
 import { TerminalFrame, PlayerBar, NarrationPanel, LoopPanel } from "./terminal-frame";
-import { DeepDive } from "./deep-dive";
-import { QuizPanel } from "./quiz/quiz-panel";
 import { track } from "@vercel/analytics/react"; /* P2 (PRODUCT.md §3): N1/N2 events, no personal data */
+const DeepDive = dynamic(() => import("./deep-dive").then((m) => m.DeepDive), { ssr: false });
+const QuizPanel = dynamic(() => import("./quiz/quiz-panel").then((m) => m.QuizPanel), { ssr: false });
 import { TutorPanel } from "./tutor-panel";
+import { useOverlayKeys } from "./overlay-keys";
+import { ConceptNav, ConceptNotFound, ConceptLoadingShell } from "./concept-overlay-parts";
+import { useBelowFoldReady } from "@/hooks/useBelowFoldReady";
 
 /* prev/next titles (module scope — the SWC optional-chain hotfix shape) */
 const seedTitle = (id: string, lang: "ar" | "en"): string =>
@@ -70,8 +74,7 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
   const recordConceptOpen = useAnalyticsStore((s) => s.recordConceptOpen);
   const recordQuizAttempt = useAnalyticsStore((s) => s.recordQuizAttempt);
 
-  /* Concept bundle (content + scenes + quiz) loads in one
-     per-concept chunk; the overlay shows an honest loading shell. */
+  /* Concept bundle (content + scenes + quiz) loads in one per-concept chunk; the overlay shows an honest loading shell. */
   const assets = useConceptAssets(conceptId);
   const content = assets?.content;
   const guided = assets?.guided;
@@ -90,10 +93,8 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
   /* NAV-w8 §4.3 — the deep-linked ?step=N is the player's INITIAL index (the first render with steps is already on N — no post-paint seek, no flash of step 1). */
   const player = usePlayer(steps, { autoAdvance: true, defaultSpeed, initialStepIndex: initialStep !== undefined ? initialStep - 1 : undefined });
 
-  /* Mirror the player position to the host route's ?step=.
-     The first report after the steps arrive only records the baseline
-     (the host already knows the deep-linked initial step); every later
-     change propagates as a 1-based step number. */
+  /* Mirror the player position to the host route's ?step=. The first report after the steps arrive only records the baseline (the host already knows
+     the deep-linked initial step); every later change propagates as a 1-based step number. */
   const reportedStep = useRef<number | null>(null);
   useEffect(() => {
     if (steps.length === 0) return;
@@ -109,8 +110,7 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
     onStepChange(step1Based);
   }, [onStepChange, steps.length, player.state.stepIndex, conceptId]);
 
-  /* When the global pause is on, a lesson must not keep auto-advancing
-     steps — the player stops while the pause setting is active */
+  /* When the global pause is on, a lesson must not keep auto-advancing steps — the player stops while the pause setting is active */
   useEffect(() => {
     if (paused) player.actions.pause();
   }, [paused, player.actions]);
@@ -125,106 +125,30 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
     }
   }, [conceptId, content, markSeen, recordConceptOpen]);
 
-  /* P1 phone-only (Omar 17:13): BOTH neighbour sets — the full module
-     sequence lists at md+, the phone-visible set below md. A deep-linked
-     phone-hidden concept gets a re-entry `next` onto the phone path. */
+  /* P1 phone-only (Omar 17:13): BOTH neighbour sets — the full module sequence lists at md+, the phone-visible set below md. A deep-linked phone-
+     hidden concept gets a re-entry `next` onto the phone path. */
   const { prev, next } = conceptModule ? neighbors(conceptModule.id, conceptId) : {};
   const { prev: pPrev, next: pNext } = conceptModule ? phoneNeighbors(conceptModule.id, conceptId) : {};
   const phoneHidden = isPhoneHidden(conceptId);
   const accentVar = conceptModule ? `var(${conceptModule.accentVar})` : "var(--accent)";
 
-  /* Q4.6 — the authored active region for the current guided step
-     (ADR-0013 Option B). Null for loop mode and unauthored concepts:
-     the camera stays off, never guesses.
-     D14-py (ORDERS 17:11 phone scenes): below 640 px the MOBILE
-     compositions are authored AT 390 — nothing under 16 u — so the
-     ADR-0013 magnifier has nothing to magnify, and its authored rects
-     are 960×540 desktop units (py-lists Prototype B), meaningless
-     against a 390×680 stage (they drove a ×1.62 zoom onto off-canvas
-     and cropped the composition). The camera is a desktop-scene tool:
-     it engages only above the 640 px narrow flip — the SAME threshold
-     useNarrowViewport(640) the scenes use, so the phone composition
-     and the camera decision can never disagree. */
+  /* Q4.6 — the authored active region for the current guided step (ADR-0013 Option B). Null for loop mode and unauthored concepts: the camera stays
+     off, never guesses. D14-py (ORDERS 17:11 phone scenes): below 640 px the MOBILE compositions are authored AT 390 — nothing under 16 u — so the
+     ADR-0013 magnifier has nothing to magnify, and its authored rects are 960×540 desktop units (py-lists Prototype B), meaningless against a
+     390×680 stage (they drove a ×1.62 zoom onto off-canvas and cropped the composition). The camera is a desktop-scene tool: it engages only above
+     the 640 px narrow flip — the SAME threshold useNarrowViewport(640) the scenes use, so the phone composition and the camera decision can never
+     disagree. */
   const narrowViewport = useNarrowViewport(640);
   const focusRect = mode === "guided" && !narrowViewport ? focusRectFor(conceptId, player.state.stepIndex) : null;
 
   /* ---------- keyboard controls (RTL-aware) ---------- */
-  /* P04-B1 — the trap owns Tab cycling + focus restore; Escape stays
-     with the guarded window map below (it already defers to Radix
-     layers, the tutor and focus mode). */
+  /* P04-B1 — the trap owns Tab cycling + focus restore; Escape stays with the guarded window map below (it already defers to Radix layers, the tutor
+     and focus mode). */
   const trapRef = useFocusTrap<HTMLDivElement>(Boolean(content) && Boolean(conceptModule && seed));
   const setOverlayRef = (node: HTMLDivElement | null) => {
     trapRef.current = node;
   };
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
-      /* never hijack modifier combos (⌘K/Ctrl+K opens the palette) */
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      /* a Radix dialog layer above (palette / glossary) owns the
-         keyboard while it is open — overlay shortcuts must stay silent,
-         including Escape, so the top layer closes alone. */
-      if (document.querySelector('[data-state="open"][role="dialog"]')) return;
-      /* while the tutor panel owns focus/Escape, stay silent */
-      if (document.querySelector('[data-tutor-open="true"]')) return;
-      /* Omar P0: while the stage is in fullscreen focus mode, Escape
-         belongs to the frame (exits focus) — the overlay stays open */
-      if (document.documentElement.dataset.focus === "1") return;
-      const rtl = document.documentElement.dir === "rtl";
-      /* Q6.4 (P10-B1): character/space keys honor the keyboardShortcuts
-         setting (palette → quick actions, WCAG 2.1.4). Escape, arrows and
-         Home/End stay live — non-character navigation keys, required for
-         keyboard reachability of the overlay. */
-      const shortcuts = useSettingsStore.getState().keyboardShortcuts;
-      switch (e.key) {
-        case "Escape":
-          onClose();
-          break;
-        case "t":
-        case "T":
-          if (!shortcuts) return;
-          e.preventDefault();
-          setTutorOpen((v) => !v);
-          break;
-        case " ":
-        case "k":
-        case "K":
-          if (!shortcuts) return;
-          e.preventDefault();
-          player.actions.toggle();
-          break;
-        case "ArrowRight":
-        case "ArrowLeft": {
-          /* FINISH-LINE 88 (Director 22:20): the deck RUNS right-to-left
-             in AR — the next step sits to the LEFT of the current one, so
-             the key that points at it advances. EN runs left-to-right.
-             (The old mapping was hardcoded left-to-right in AR, and its
-             EN branch was inverted outright.) While the fullscreen focus
-             deck is open the TerminalFrame handler owns the arrows —
-             both window listeners would otherwise fire and double-step. */
-          if (document.documentElement.dataset.focus === "1") break;
-          const forward = rtl ? e.key === "ArrowLeft" : e.key === "ArrowRight";
-          if (forward) player.actions.next();
-          else player.actions.prev();
-          break;
-        }
-        case "Home":
-          player.actions.seekStep(0);
-          break;
-        case "End":
-          player.actions.seekStep(steps.length - 1);
-          break;
-        case "r":
-        case "R":
-          if (!shortcuts) return;
-          player.actions.restart();
-          break;
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [player.actions, steps.length, onClose]);
+  useOverlayKeys(player.actions, steps.length, onClose, setTutorOpen);
 
   /* body scroll lock while open */
   useEffect(() => {
@@ -238,41 +162,12 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
   const closeFromBackdrop = useCallback(() => onClose(), [onClose]);
 
   if (!conceptModule || !seed) {
-    return (
-      <div className="fixed inset-0 z-50 grid place-items-center bg-[var(--bg)] p-6">
-        <p className="text-lg text-[var(--ink-2)]">{d.concept.notFound}</p>
-        <button onClick={onClose} className="mt-4 rounded-full bg-[var(--accent)] px-6 py-2.5 font-bold text-[var(--accent-on)]">
-          {d.common.close}
-        </button>
-      </div>
-    );
+    return <ConceptNotFound d={d} onClose={onClose} />;
   }
 
   /* per-concept chunk still loading: honest loading shell */
   if (!content) {
-    return (
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.25 }}
-        className="concept-overlay-dialog fixed inset-0 z-50 overflow-y-auto bg-[var(--bg)]"
-        role="dialog"
-        aria-modal="true"
-        aria-label={seed.title}
-      >
-        <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col items-center justify-center gap-6 px-4">
-          <div className="flex items-center gap-3">
-            <span className="rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: conceptModule ? `var(${conceptModule.accentVar})` : "var(--cta-bg)" }}>
-              {conceptModule ? (lang === "ar" ? conceptModule.title : conceptModule.titleEn) : ""}
-            </span>
-            <h1 className="font-serif text-lg font-bold text-[var(--ink)] sm:text-xl">{lang === "ar" ? seed.title : seed.titleEn}</h1>
-          </div>
-          <div className="h-10 w-10 animate-spin rounded-full border-2 border-[var(--hairline)] border-t-[var(--accent)]" aria-hidden="true" />
-          <p className="text-sm text-[var(--ink-3)]">{d.concept.preparing}</p>
-        </div>
-      </motion.div>
-    );
+    return <ConceptLoadingShell d={d} lang={lang} seed={seed} conceptModule={conceptModule} />;
   }
 
   const localeContent = content[lang];
@@ -286,13 +181,10 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
       ? { ...(guided.labels[lang] as Record<string, string>), conceptTitle: localeContent.title, tagline: localeContent.tagline }
       : {};
 
-  /* The guided player root carries its own MotionConfig so every
-     scene entrance, kit loop and step transition inherits reduced motion
-     even if the overlay is ever mounted outside the app shell. The value
-     MIRRORS PauseProvider (nested MotionConfig overrides the parent, not merges): "always" while the user pause is on keeps WCAG 2.2.2's
-     freeze intact; "user" defers to the OS prefers-reduced-motion query
-     (framer captures it per mounted element). Loop mode's ambient SMIL
-     engine is frozen by PauseProvider + Amb (svg.pauseAnimations). */
+  /* The guided player root carries its own MotionConfig so every scene entrance, kit loop and step transition inherits reduced motion even if the
+     overlay is ever mounted outside the app shell. The value MIRRORS PauseProvider (nested MotionConfig overrides the parent, not merges): "always"
+     while the user pause is on keeps WCAG 2.2.2's freeze intact; "user" defers to the OS prefers-reduced-motion query (framer captures it per
+     mounted element). Loop mode's ambient SMIL engine is frozen by PauseProvider + Amb (svg.pauseAnimations). */
   return (
     <MotionConfig reducedMotion={paused ? "always" : "user"}>
       <motion.div
@@ -307,16 +199,11 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
       aria-modal="true"
       aria-label={localeContent.title}
     >
-      {/* Desktop floor: max-w-6xl lifts the stage to ~1078 CSS px
-          (scale 1.12 over the 960 viewBox) so every nominal ≥ 11 px scene
-          text renders ≥ 12 px effective at 1440. The stage column shares the
-          width with narration below (unchanged grid). */}
-      {/* D18 (w7): the player bar docks to the bottom edge below md — the
-          extra phone padding keeps the meta strip / nav cards clear of it.
-          pb-52 (ORDERS 00:56 item 1): the lifted launchers top out at
-          8.75rem + 52 px ≈ 192 px (tutor FAB band, b5699cec + the feedback
-          pill lifted to the same line) — 208 px of scroll clearance keeps
-          rendered text out from under both (dock-clearance law). */}
+      {/* Desktop floor: max-w-6xl lifts the stage to ~1078 CSS px (scale 1.12 over the 960 viewBox) so every nominal ≥ 11 px scene text renders ≥ 12
+         px effective at 1440. The stage column shares the width with narration below (unchanged grid). */}
+      {/* D18 (w7): the player bar docks to the bottom edge below md — the extra phone padding keeps the meta strip / nav cards clear of it. pb-52
+         (ORDERS 00:56 item 1): the lifted launchers top out at 8.75rem + 52 px ≈ 192 px (tutor FAB band, b5699cec + the feedback pill lifted to the
+         same line) — 208 px of scroll clearance keeps rendered text out from under both (dock-clearance law). */}
       <div className="dw-land-top mx-auto w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6 max-md:pb-52">
         {/* overlay header */}
         <div className="dw-land-header sticky top-0 z-20 -mx-4 mb-5 flex items-center justify-between gap-3 bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
@@ -337,10 +224,8 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
           </button>
         </div>
 
-        {/* stage: terminal frame + camera.
-            D18-land (w0): the row wrapper is inert at every portrait and
-            desktop viewport — only the max-height:500px landscape block in
-            globals.css turns it into a stage-column + control-column row. */}
+        {/* stage: terminal frame + camera. D18-land (w0): the row wrapper is inert at every portrait and desktop viewport — only the max-height:500px
+           landscape block in globals.css turns it into a stage-column + control-column row. */}
         <div className="dw-land-row">
         <div className="dw-land-stage-col">
         <TerminalFrame
@@ -374,11 +259,9 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
           >
             {mode === "guided" && guided ? (
               phoneHidden ? (
-                /* P1 phone-only (Omar 17:13): below md the guided scene is
-                   replaced by the phone note (≥ 14 px) + a link to the next
-                   phone-visible concept; at md+ the scene renders as usual.
-                   Pure CSS swap — no JS viewport sniffing. Loop mode is
-                   untouched (the ambient loop stays usable on phones). */
+                /* P1 phone-only (Omar 17:13): below md the guided scene is replaced by the phone note (≥ 14 px) + a link to the next phone-visible
+                   concept; at md+ the scene renders as usual. Pure CSS swap — no JS viewport sniffing. Loop mode is untouched (the ambient loop
+                   stays usable on phones). */
                 <>
                   <div className="max-md:hidden h-full w-full">
                     <StepCrossfade stepKey={player.state.stepIndex}>
@@ -425,12 +308,9 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
         </TerminalFrame>
         </div>
 
-        {/* player + narration (guided) / loop description (loop)
-            P1 phone-only: the guided player row is meaningless under the
-            phone note — it hides below md for phone-hidden concepts; text,
-            quiz and loop stay.
-            D18-land (w0): in landscape the side column carries the player
-            (top) and narration (under it) beside the stage. */}
+        {/* player + narration (guided) / loop description (loop) P1 phone-only: the guided player row is meaningless under the phone note — it hides
+           below md for phone-hidden concepts; text, quiz and loop stay. D18-land (w0): in landscape the side column carries the player (top) and
+           narration (under it) beside the stage. */}
         <div className={`dw-land-side-col ${phoneHidden ? "max-md:hidden" : ""}`}>
         {mode === "guided" ? (
           <div className={`mt-4 grid gap-4 lg:grid-cols-[1fr_1fr]`}>
@@ -458,17 +338,11 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
         </div>
         </div>
 
-        {/* meta strip — rides BELOW the fold at rest on portrait phones
-            (ORDERS 07:40 + 08:18, dock-feedback-chip law w7c): the lifted
-            BETA pill band reaches 188px above the viewport bottom on
-            portrait phones while the lesson row ends 202px up, so the chips
-            were born inside the pill band. The strip top must clear the
-            fold: on phones it waits 240px after the row
-            (max-sm:mt-[15rem] — Director IM 12:53 phone-scopes the wait;
-            desktop has no dock pill band, so the 15rem empty band is gone
-            there) and scrolls in ahead of the deep-dive. The strip stays
-            the dialog FIRST .lat-token host on purpose — the law anchors
-            its probe on it; never move it below DeepDive. */}
+        {/* meta strip — rides BELOW the fold at rest on portrait phones (ORDERS 07:40 + 08:18, dock-feedback-chip law w7c): the lifted BETA pill band
+           reaches 188px above the viewport bottom on portrait phones while the lesson row ends 202px up, so the chips were born inside the pill
+           band. The strip top must clear the fold: on phones it waits 240px after the row (max-sm:mt-[15rem] — Director IM 12:53 phone-scopes the
+           wait; desktop has no dock pill band, so the 15rem empty band is gone there) and scrolls in ahead of the deep-dive. The strip stays the
+           dialog FIRST .lat-token host on purpose — the law anchors its probe on it; never move it below DeepDive. */}
         <div className="max-sm:mt-[15rem] flex flex-wrap items-center gap-2.5 text-xs text-[var(--ink-3)]">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--card)] px-3 py-1.5">
             <Clock className="h-3.5 w-3.5" />
@@ -484,46 +358,18 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
         </div>
 
         {/* deep-dive + quiz */}
-        <div className="mt-12 space-y-14">
-          <DeepDive content={localeContent} dict={d} />
-          {quiz ? (
-            <QuizPanel
-              questions={quiz}
-              lang={lang}
-              dict={d}
-              accentVar={accentVar}
-              bestScore={best}
-              onAttempt={(passed, score) => {
-                /* P2/N2 firstTry (ORDERS 14:51 must-fix): read the attempt
-                   count BEFORE recordQuizAttempt writes — after the write
-                   every submit would look like a retake and N2 (first-try
-                   pass rate) could never be computed. */
-                const firstTry = (useAnalyticsStore.getState().quizAttempts[conceptId] ?? 0) === 0;
-                recordQuizAttempt(conceptId, passed);
-                /* P2/N2: first-try pass rate needs the score + the first-try flag; no personal data */
-                track("quiz_submit", { conceptId, score, firstTry });
-              }}
-              onPass={(score) => {
-                /* firstTry read BEFORE recordQuizAttempt writes — the panel
-                   fires onPass before onAttempt, so the attempt count still
-                   holds previous attempts only (same rule as quiz_submit). */
-                const firstTry = (useAnalyticsStore.getState().quizAttempts[conceptId] ?? 0) === 0;
-                markSeen(conceptId);
-                recordBest(conceptId, 1);
-                /* P2/N1: steps + quiz done — the finish number */
-                track("concept_complete", { conceptId });
-                /* P2b (ORDERS 16:47): Hobby drops custom events, so the
-                   durable N1/N2 counters live in Upstash via /api/event.
-                   Fire-and-forget — analytics must never break the quiz. */
-                void fetch("/api/event", {
-                  method: "POST",
-                  headers: { "content-type": "application/json" },
-                  body: JSON.stringify({ conceptId, firstTry, score, lang }),
-                }).catch(() => {});
-              }}
-            />
-          ) : null}
-        </div>
+        <BelowFoldSection
+          content={localeContent}
+          dict={d}
+          quiz={quiz}
+          lang={lang}
+          accentVar={accentVar}
+          conceptId={conceptId}
+          best={best}
+          markSeen={markSeen}
+          recordBest={recordBest}
+          recordQuizAttempt={recordQuizAttempt}
+        />
 
         {/* AI tutor: knows the concept, the step, and the mode */}
         <TutorPanel
@@ -538,8 +384,7 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
           stepTitle={step?.title}
         />
 
-        {/* prev / next navigation — BOTH sets (Omar 17:13): the phone set
-            below md, the full module set at md+; both server-rendered. */}
+        {/* prev / next navigation — BOTH sets (Omar 17:13): the phone set below md, the full module set at md+; both server-rendered. */}
         <div className="max-md:hidden">
           <ConceptNav
             lang={lang}
@@ -564,57 +409,60 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
   );
 }
 
-/* ---------- prev/next bar ---------- */
+/* ---------- below-fold deferral (D19) ---------- */
 
-function ConceptNav({
-  lang,
+function BelowFoldSection({
+  content,
   dict,
-  prev,
-  next,
-  onNavigate,
+  quiz,
+  lang,
+  accentVar,
+  conceptId,
+  best,
+  markSeen,
+  recordBest,
+  recordQuizAttempt,
 }: {
+  content: React.ComponentProps<typeof DeepDive>["content"];
+  dict: React.ComponentProps<typeof DeepDive>["dict"];
+  quiz?: React.ComponentProps<typeof QuizPanel>["questions"];
   lang: "ar" | "en";
-  dict: ReturnType<typeof useCatalog>["ui"];
-  prev?: { id: string; title: string };
-  next?: { id: string; title: string };
-  onNavigate: (id: string) => void;
+  accentVar: string;
+  conceptId: string;
+  best: number;
+  markSeen: (id: string) => void;
+  recordBest: (id: string, score: number) => void;
+  recordQuizAttempt: (id: string, passed: boolean) => void;
 }) {
+  const belowFoldReady = useBelowFoldReady();
   return (
-    <div className="mt-14 grid grid-cols-2 gap-3">
-      {prev ? (
-        <button
-          onClick={() => onNavigate(prev.id)}
-          aria-label={`${dict.common.previous}: ${prev.title}`}
-          className="group flex items-center gap-3 rounded-2xl border border-[var(--hairline)] bg-[var(--card)] p-4 text-start transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]"
-        >
-          <ChevronRight className="h-5 w-5 shrink-0 text-[var(--ink-3)] transition-colors group-hover:text-[var(--accent)] rtl:-scale-x-100" />
-          <span className="min-w-0">
-            <span className="block text-xs text-[var(--ink-3)]">{dict.common.previous}</span>
-            <span className="block truncate text-sm font-bold text-[var(--ink)]">{prev.title}</span>
-          </span>
-        </button>
-      ) : (
-        <span />
-      )}
-      {next ? (
-        <button
-          onClick={() => onNavigate(next.id)}
-          aria-label={`${dict.common.next}: ${next.title}`}
-          className="group flex items-center justify-end gap-3 rounded-2xl border border-[var(--hairline)] bg-[var(--card)] p-4 text-end transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]"
-        >
-          <span className="min-w-0">
-            <span className="block text-xs text-[var(--ink-3)]">{dict.common.next}</span>
-            <span className="block truncate text-sm font-bold text-[var(--ink)]">{next.title}</span>
-          </span>
-          <ChevronLeft className="h-5 w-5 shrink-0 text-[var(--ink-3)] transition-colors group-hover:text-[var(--accent)] rtl:-scale-x-100" />
-        </button>
-      ) : (
-        <span className="flex items-center justify-end">
-          <span className="rounded-2xl border border-dashed border-[var(--hairline)] px-4 py-3 text-xs text-[var(--ink-3)]">
-            {dict.concept.lastInModule}
-          </span>
-        </span>
-      )}
+    <div className="mt-12 space-y-14">
+      {belowFoldReady ? <DeepDive content={content} dict={dict} /> : null}
+      {belowFoldReady && quiz ? (
+        <QuizPanel
+          questions={quiz}
+          lang={lang}
+          dict={dict}
+          accentVar={accentVar}
+          bestScore={best}
+          onAttempt={(passed, score) => {
+            const firstTry = (useAnalyticsStore.getState().quizAttempts[conceptId] ?? 0) === 0;
+            recordQuizAttempt(conceptId, passed);
+            track("quiz_submit", { conceptId, score, firstTry });
+          }}
+          onPass={(score) => {
+            const firstTry = (useAnalyticsStore.getState().quizAttempts[conceptId] ?? 0) === 0;
+            markSeen(conceptId);
+            recordBest(conceptId, 1);
+            track("concept_complete", { conceptId });
+            void fetch("/api/event", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ conceptId, firstTry, score, lang }),
+            }).catch(() => {});
+          }}
+        />
+      ) : null}
     </div>
   );
 }

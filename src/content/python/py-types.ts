@@ -138,4 +138,12 @@ export const pyTypes: BilingualConcept = {
     ar: "شارة النوع تومض فوق القيمة، ثم يتحول الاسم x من int إلى str بينما تُصدّ آلة الجمع الرقم مع النص بخطأ",
     en: "A type badge glows over a value, then the name x flips from int to str while the adder rejects number-plus-string with an error",
   },
+  motionIdeas: [
+    {
+      id: "type-follows-value",
+      ar: "شارة الخاتمة تصعد لتعلن القاعدة: النوع يتبع القيمة لا الاسم",
+      en: "the closing chip rises to state the rule: the type follows the value, not the name",
+      steps: [],
+    },
+  ],
 };

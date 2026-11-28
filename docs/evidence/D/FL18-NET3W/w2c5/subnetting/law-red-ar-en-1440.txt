@@ -1,0 +1,28 @@
+✓ fl18-net3w: course networking enumerated (fail-closed floor 15)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (networking, 1 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED subnetting s1 ar@1440 [label-crosses-line] «.16» (869,594) crossed by a circle sw=2.0 near (872,596)
+  RED subnetting s1 ar@1440 [label-crosses-line] «.12» (869,436) crossed by a circle sw=2.0 near (870,447)
+  · ar@1440 networking/subnetting: done
+  RED subnetting s1 en@1440 [label-crosses-line] «.16» (869,594) crossed by a circle sw=2.0 near (872,596)
+  RED subnetting s1 en@1440 [label-crosses-line] «one broadcast domain» (655,364) crossed by a circle sw=2.0 near (657,369)
+  RED subnetting s1 en@1440 [label-crosses-line] «.12» (869,436) crossed by a circle sw=2.0 near (870,447)
+  · en@1440 networking/subnetting: done
+✗ FL18 net-3widths ratchet: no new failing sites outside the frozen birth list (26 keys) — got false, want true
+  NEW subnetting@1440:ar:s1:label-crosses-line:.16@869,594|circle@552,356,337x337
+  NEW subnetting@1440:ar:s1:label-crosses-line:.12@869,436|circle@552,356,337x337
+  NEW subnetting@1440:en:s1:label-crosses-line:.16@869,594|circle@552,356,337x337
+  NEW subnetting@1440:en:s1:label-crosses-line:one broadcast domain@655,364|circle@552,356,337x337
+  NEW subnetting@1440:en:s1:label-crosses-line:.12@869,436|circle@552,356,337x337
+✓ FL18 net-3widths ratchet: every key's red count only shrank
+  shots dir (evidence): /home/z/w2c5/docs/evidence/D/FL18-NET3W/w2c5/subnetting/shots-before
+  census rows → /home/z/w2c5/docs/evidence/D/FL18-NET3W/w2c5/subnetting/fl18-net3w-census-ar.en-1440.json
+  catalog → /home/z/w2c5/docs/evidence/D/FL18-NET3W/w2c5/subnetting/law-red-net3w-ar.en-1440.txt
+  label-crosses-line: 5
+fl18-net-3widths-label-crossing: 1 networking concepts × 1440 px × ar+en — 5 finding row(s) across 1 concepts (worst: subnetting = 5) — 2 birth frame(s) in /home/z/w2c5/docs/evidence/D/FL18-NET3W/w2c5/subnetting/shots-before
+fl18-net-3widths-label-crossing: ✗ findings above — BORN RED, UNWIRED (reports-only lane; the catalog is docs/evidence/FL18/fl18-net3w-census.json)

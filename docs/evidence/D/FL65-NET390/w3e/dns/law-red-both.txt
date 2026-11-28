@@ -1,0 +1,20 @@
+# dns-band-fit red — 2026-11-05T19:08:57.141Z
+contract: at 390 the dns band svg fits the bounded .dw-stage-frame window at rest (box inside, clipPx <= 1) AND the fixed title box holds the whole 16 px title AND the svg top is lang-independent (|EN-AR| <= 1 px, s1..s5) — the NET-390 header class
+slices: DNS_BF_VW=* DNS_BF_LOC=* DNS_BF_STEPS=*
+ROW COUNT: 15 rows, 15 red
+failures: 15
+dns-390-ar-s1: svg 256.2..446.3 vs frame 184..424 (clip 23, svgOver 22.3)
+dns-390-ar-s2: svg 256.2..446.3 vs frame 184..424 (clip 23, svgOver 22.3)
+dns-390-ar-s3: svg 256.2..446.3 vs frame 184..424 (clip 23, svgOver 22.3)
+dns-390-ar-s4: svg 256.2..446.3 vs frame 184..424 (clip 23, svgOver 22.3)
+dns-390-ar-s5: svg 256.2..446.3 vs frame 184..424 (clip 23, svgOver 22.3)
+dns-390-en-s1: svg 271..461.1 vs frame 184..424 (clip 38, svgOver 37.1)
+dns-390-en-s2: svg 271..461.1 vs frame 184..424 (clip 38, svgOver 37.1)
+dns-390-en-s3: svg 271..461.1 vs frame 184..424 (clip 38, svgOver 37.1)
+dns-390-en-s4: svg 271..461.1 vs frame 184..424 (clip 38, svgOver 37.1)
+dns-390-en-s5: svg 271..461.1 vs frame 184..424 (clip 38, svgOver 37.1)
+dns-parity-s1: EN svg top 271 vs AR 256.2 (Δ 14.8 px > 1 — the title wraps in EN)
+dns-parity-s2: EN svg top 271 vs AR 256.2 (Δ 14.8 px > 1 — the title wraps in EN)
+dns-parity-s3: EN svg top 271 vs AR 256.2 (Δ 14.8 px > 1 — the title wraps in EN)
+dns-parity-s4: EN svg top 271 vs AR 256.2 (Δ 14.8 px > 1 — the title wraps in EN)
+dns-parity-s5: EN svg top 271 vs AR 256.2 (Δ 14.8 px > 1 — the title wraps in EN)

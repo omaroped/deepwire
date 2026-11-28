@@ -9,7 +9,9 @@
    4.0 m window of BOUNDS at 234 px/m (chassis ≈ 33 px, box ≈ 25 px — the
    ≥ 24 px body law); the window rides the rover in the mission step, pins
    the box zone in event/react. Metre numbers from src/lib/fsm/fsm.ts;
-   prose in the HTML panel. One importer: rb-fsm-scene.tsx.
+   prose in the HTML panel. One importer: rb-fsm-scene.tsx. Palette,
+   full-map layout consts, colour/label keys + path builders live in
+   the sibling rb-fsm-scene-mobile-steps-data.ts (D13 file budget).
    ============================================================ */
 
 import { motion } from "framer-motion";
@@ -23,19 +25,12 @@ import {
 } from "@/lib/fsm/fsm";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import { MStage, StageBg, MPanel, MHint, MSwatch, MPill, type MStepProps } from "./rb-mobile-stage";
+import {
+  ACC, AMBER, CYAN, DANGER, GREEN, INK3, VIOLET, clamp01,
+  FULL_W, FULL_H, FULL_FONT, FULL_YS, STRIP_FONT,
+  PILL_COLOR, PILL_LABEL, EV_COLOR, routeAt, elbowD, railAD, railBD,
+} from "./rb-fsm-scene-mobile-steps-data";
 
-/* ---------- palette (module tokens only) ---------- */
-
-const ACC = "var(--mod-robotics)";
-const CYAN = "var(--net-cyan)";
-const GREEN = "var(--net-green)";
-const AMBER = "var(--net-amber)";
-const VIOLET = "var(--net-violet)";
-const DANGER = "var(--danger)";
-const INK2 = "var(--ink-2)";
-const INK3 = "var(--ink-3)";
-
-const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const rad = (a: number) => (a * Math.PI) / 180;
 
 /* ---------- the teaching panel's head row (FL63-fsm) ----------
@@ -58,13 +53,8 @@ export function FCapHead({ labels: L }: { labels: RbFsmLabels }) {
    layouts: full-stage 640 u pills (steps 1/5) vs the map compressed over
    the zoom strip, 600 u pills (steps 2/3/4). */
 const PILL_X = 480;
-const FULL_W = 640;
-const FULL_H = 64;
-const FULL_FONT = 44;
-const FULL_YS = [84, 180, 276, 372, 468] as const;
 const STRIP_W = 600;
 const STRIP_H_PILL = 44;
-const STRIP_FONT = 40;
 const STRIP_YS = [34, 86, 138, 190, 248] as const; /* the 360 rebalance (w8's rb-label-crossing birth rows): AR glyphs ride 29.7 u high / 23.3 deep (تفادي 29.5) — the 52 u rhythm grazed every pair and «تفادي»∩«استئناف» crossed 2.4 px at 360; gaps 52×3 + 58 put every pair ≤ 0.4 px at 360 with the frame line 2.8 u clear and the chip band (303.4) 8 u off pill 5 */
 const CHIP_FONT = 40;
 const CHIP_H = 48;
@@ -81,22 +71,16 @@ const stripView = (win0: number): View => {
   return makeView({ x: f.origin.x, y: f.origin.y + STRIP_Y }, f.pxPerM);
 };
 export const STRIP_PXM = stripView(BOUNDS.minX).pxPerM; /* 234 — width-bound, win-independent */
-/* law-facing exports: the real composition constants the CI reads */
-export const PILL_FONT_U = FULL_FONT, STRIP_PILL_FONT_U = STRIP_FONT, CHIP_FONT_U = CHIP_FONT;
-export const PILL_W_U = FULL_W, STRIP_PILL_W_U = STRIP_W;
+/* law-facing exports: the real composition constants the CI reads
+   (the moved ones re-exported from the data module, values unchanged) */
+export { FULL_FONT as PILL_FONT_U, FULL_W as PILL_W_U, STRIP_FONT as STRIP_PILL_FONT_U } from "./rb-fsm-scene-mobile-steps-data";
+export const CHIP_FONT_U = CHIP_FONT, STRIP_PILL_W_U = STRIP_W;
 
 /* window starts: mission rides the rover; event/react pin the box zone */
 const missionWin0 = (roverX: number) =>
   Math.max(BOUNDS.minX, Math.min(roverX - STRIP_WIN_M / 2, ROUTE_LEN + MARGIN - STRIP_WIN_M));
 const EVENT_WIN0 = FREEZE.x - STRIP_WIN_M / 2; /* 1.7 — freeze + box in frame */
 const REACT_WIN0 = 2.25; /* detour 2.9..5.1 + the rejoin roll to 5.9 in frame */
-
-/* the pills' colour key + label keys (the desktop map's own) */
-const PILL_COLOR: Record<FsmState, string> = { idle: INK3, patrol: ACC, obstacle: AMBER, avoid: VIOLET, resume: CYAN };
-const PILL_LABEL: Record<FsmState, keyof RbFsmLabels> = {
-  idle: "stIdle", patrol: "stPatrol", obstacle: "stObstacle", avoid: "stAvoid", resume: "stResume",
-};
-const EV_COLOR: Record<FsmEvent, string> = { start: ACC, see: AMBER, avoidCmd: VIOLET, clear: CYAN, resume: ACC, done: INK2 };
 
 function arrowHead(x: number, y: number, angleDeg: number, color: string, s = 11) {
   const b1 = rad(angleDeg - 152);
@@ -105,22 +89,6 @@ function arrowHead(x: number, y: number, angleDeg: number, color: string, s = 11
   return <polygon points={p} fill={color} />;
 }
 
-/* point at fraction u along a waypoint route (deterministic) */
-function routeAt(route: Array<[number, number]>, u: number): [number, number] {
-  const t = clamp01(u) * (route.length - 1);
-  const i = Math.min(route.length - 2, Math.floor(t));
-  const f = t - i;
-  return [route[i][0] + f * (route[i + 1][0] - route[i][0]), route[i][1] + f * (route[i + 1][1] - route[i][1])];
-}
-/* the rounded elbow: out the pill's right edge, down the x=840 rail, back in (forward transitions) */
-const elbowD = (y1: number, y2: number, x0: number) =>
-  `M ${x0} ${y1} H 828 Q 840 ${y1} 840 ${y1 + 12} V ${y2 - 12} Q 840 ${y2} 828 ${y2} H ${x0}`;
-/* the inner left rail: resume → patrol (the re-acquisition hop) */
-const railAD = (y5: number, y2: number, x0: number, rail: number) =>
-  `M ${x0} ${y5 - 12} H ${rail + 12} Q ${rail} ${y5 - 12} ${rail} ${y5 - 24} V ${y2 + 24} Q ${rail} ${y2 + 12} ${rail + 12} ${y2 + 12} H ${x0}`;
-/* the outer left rail: patrol → idle (mission done closes the cycle) */
-const railBD = (y2: number, y1: number, x0: number, rail: number) =>
-  `M ${x0} ${y2 - 12} H ${rail + 16} Q ${rail} ${y2 - 12} ${rail} ${y2 - 24} V ${y1 + 24} Q ${rail} ${y1 + 12} ${rail + 16} ${y1 + 12} H ${x0}`;
 /* the entry arrow into idle (the machine powers on) — full map only */
 const entryD = (y1: number) => `M ${PILL_X} ${y1 - 62} V ${y1 - 36}`;
 

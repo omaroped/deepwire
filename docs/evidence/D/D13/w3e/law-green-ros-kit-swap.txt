@@ -1,0 +1,21 @@
+✓ selftest: the retired-rover pattern catches the historical box rovers
+✓ selftest: the kit publishes the real rates (§5: show Hz — 30/20/50)
+✓ selftest: the loop convoy counts carry the 30:20 ratio
+✓ A: the scene imports the rover from the rb-kit barrel
+✓ A: the step-4 pair renders the kit rover at exactly 2 sites
+✓ A: both columns park the ONE module pose through the two views
+✓ A: the ONE pose is the scene's exported module constant (ROBOT_POSE, metres)
+✓ B: the phone composition imports the rover from the rb-kit barrel
+✓ B: the phone pair renders the kit rover at exactly 2 sites
+✓ B: both phone columns park the shared metre pose through the two views
+✓ C: no retired box rover in rb-ros-scene.tsx
+✓ C: no retired box rover in rb-ros-kit.tsx
+✓ C: no retired box rover in rb-ros-scene-mobile.tsx
+✓ C: no retired box rover in rb-ros-scene-tf.tsx
+✓ C: the ambient loop draws the node graph, no robot at all
+✓ D: the two labelled pipes render at exactly 4 sites (topics + flow)
+✓ D: every pipe site is fed its REAL rate from the kit's ONE source (no hand-typed Hz)
+✓ D: no literal Hz number is hand-typed at a render site (the printed truth is ROS_HZ's)
+✓ D: the flow step carries the real payloads (photo frames / cmd arrows)
+✓ D: the loop declares exactly two LapConvoy counts (image : command)
+✓ D: the loop convoy ratio equals the real 30:20 (6 dots : 4 dots over the same laps)

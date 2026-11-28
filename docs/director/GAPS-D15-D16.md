@@ -17,7 +17,7 @@ and `src/components/animations/networking/` (abbreviated `net/`).
 
 | test | result | what it proves / does not prove |
 |---|---|---|
-| `py-code-panel.test.mjs` | PASS (65 checks) | each of 14 concepts imports the panel, declares `active=`, and has `<PyVarsTable` or a `D15 skip:` comment. It checks the **file**, not each step. |
+| `py-code-panel.test.mjs` | PASS (65 checks) | each of 14 of 45 concepts imports the panel, declares `active=`, and has `<PyVarsTable` or a `D15 skip:` comment. It checks the **file**, not each step. |
 | `py-code-ltr.test.mjs` | PASS | 77 code lines in the loops are LTR-isolated. Not about step coverage. |
 | `nat-table.test.mjs` | PASS (158 checks) | nat header/table truth (D16-nat). The only networking concept with a law. |
 | `plausibility.test.mjs` | PASS | numbers are physically/protocol plausible (dns TTL bound included). |
@@ -29,14 +29,14 @@ Findings that the green laws hide:
 2. L6 accepts one `PyVarsTable` anywhere in the file, so a concept passes with the
    table on 1 of 5 steps. Census: **13 of 75** steps have a table.
 3. Phone compositions (shown below 640 px, the main target) have **no
-   `PyCodePanel` and no `PyVarsTable` in any of the 15 concepts** (own `MCode` bands,
+   `PyCodePanel` and no `PyVarsTable` in any of the 15 python concepts** (own `MCode` bands,
    no highlight bar, no table). The law excludes them ("w1's lane").
 4. Only `py-exceptions` step 2 moves the highlight within a step (`active={active}`);
    all other panels hold a constant line, so no multi-line panel shows the
    line-by-line execution that Python Tutor semantics ask for (`py-oop` step 5,
    `py-functions` step 5, `py-exceptions` step 5, `py-loops` step 5 hold one line).
 
-## 1. Python census (15 concepts, 75 steps)
+## 1. Python census (15 of 45 concepts, 75 steps)
 
 Totals: **C present on 40/75 steps, V present on 13/75**. Concepts PASS: **0**.
 Concepts GAP: **15**.
@@ -127,7 +127,7 @@ runs, acceptable).
 **py-dicts**: C on all 5 steps. V missing on s2 (jump/lookup: `d["k"]`), s3
 (`.get`), s4 (insertion order), s5 (comprehension `d`). s1 PASS.
 
-## 2. Networking census (15 concepts)
+## 2. Networking census (15 of 45 concepts)
 
 Totals: **PASS 4** (nat, http-https, ip-address, packets-with-note),
 **GAP 11**. Only `nat` has a law (`nat-table.test.mjs`); all other verdicts are from

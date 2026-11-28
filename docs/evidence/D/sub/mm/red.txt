@@ -1,0 +1,14 @@
+✗ gate-motion-map: 33 NEW finding(s) (baseline 1242)
+  ✗ guided/vpn: unmapped motion.g#22
+  ✗ ambient/rb-frames: unmapped animate:1
+  ✗ ambient/rb-frames: unmapped animate:2
+  ✗ ambient/rb-frames: unmapped animate:3
+  ✗ ambient/rb-frames: unmapped animate:4
+  ✗ ambient/rb-frames: unmapped animate:5
+  ✗ ambient/rb-frames: unmapped animate:6
+  ✗ ambient/rb-frames: unmapped animate:7
+  ✗ ambient/rb-frames: unmapped animate:8
+  ✗ ambient/rb-vision: unmapped animate:2
+  ✗ ambient/rb-vision: unmapped animate:3
+  ✗ ambient/rb-vision: unmapped animate:4
+  … and 21 more

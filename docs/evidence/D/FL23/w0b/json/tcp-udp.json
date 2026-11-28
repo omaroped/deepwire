@@ -1,0 +1,27 @@
+{
+ "id": "tcp-udp",
+ "course": "networking",
+ "url": "http://localhost:3000/ar/networking/tcp-udp?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/tcp-udp-f0.png",
+  "/tmp/loopcensus/shots/tcp-udp-f1.png",
+  "/tmp/loopcensus/shots/tcp-udp-f2.png",
+  "/tmp/loopcensus/shots/tcp-udp-f3.png",
+  "/tmp/loopcensus/shots/tcp-udp-f4.png",
+  "/tmp/loopcensus/shots/tcp-udp-f5.png",
+  "/tmp/loopcensus/shots/tcp-udp-f6.png",
+  "/tmp/loopcensus/shots/tcp-udp-f7.png"
+ ],
+ "error": null,
+ "animCount": 13,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 13
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

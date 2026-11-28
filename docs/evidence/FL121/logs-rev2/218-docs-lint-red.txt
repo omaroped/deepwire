@@ -1,0 +1,13 @@
+docs-lint: 2 stale count(s) found — hand-typed numbers are forbidden (F38, ADR-0002):
+
+  ✗ Found stale /45 coverage at docs/evidence/D/FL23/w0b/loop-census.md:128 (retired denominator 45 — use docs/STATUS.generated.md)
+    "- Machine cross-check of the committed JSONs: 45/45 `durDistinct` length 1 (one clock),"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).
+
+  ✗ Found stale concepts at docs/evidence/D/FL65/w0b/phone-fit-census.md:29 (says 14, producer says 45)
+    "(14 concepts), 16 (rb-kinematics) and 5 (nat's hidden player) exactly as in"
+    → fix: run `bun scripts/collect-counts.ts && bun scripts/gen-status.ts`,
+      reference docs/STATUS.generated.md instead of typing the number,
+      or add a justified row to ALLOWLIST in scripts/docs-lint.mjs (visible escape hatch).

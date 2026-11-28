@@ -1,0 +1,112 @@
+[
+ {
+  "cell": "s1-1440-ar",
+  "file": "fl65-rb-planning-s1-1440-ar.png",
+  "md5": "0d32f107f13e5ade260b1c8da48d609f",
+  "geom": {
+   "clipPx": 0,
+   "svgOver": 0,
+   "svgH": 606.4,
+   "frameW": 1078
+  }
+ },
+ {
+  "cell": "s1-1440-en",
+  "file": "fl65-rb-planning-s1-1440-en.png",
+  "md5": "99e80ea58b79c53a80ce432e0b081c44",
+  "geom": {
+   "clipPx": 0,
+   "svgOver": 0,
+   "svgH": 606.4,
+   "frameW": 1078
+  }
+ },
+ {
+  "cell": "s1-390-ar",
+  "file": "fl65-rb-planning-s1-390-ar.png",
+  "md5": "7dc2c2df77e492f740a991332dca8995",
+  "geom": {
+   "clipPx": 0,
+   "svgOver": -48.9,
+   "svgH": 190.1,
+   "frameW": 340
+  }
+ },
+ {
+  "cell": "s1-390-en",
+  "file": "fl65-rb-planning-s1-390-en.png",
+  "md5": "62af469f4f94f80551061348ff914c7c",
+  "geom": {
+   "clipPx": 0,
+   "svgOver": -48.9,
+   "svgH": 190.1,
+   "frameW": 340
+  }
+ },
+ {
+  "cell": "s1-360-ar",
+  "file": "fl65-rb-planning-s1-360-ar.png",
+  "md5": "c461236136c712a000171c8a98aec089",
+  "geom": {
+   "clipPx": 0,
+   "svgOver": -9.8,
+   "svgH": 173.3,
+   "frameW": 310
+  }
+ },
+ {
+  "cell": "s1-360-en",
+  "file": "fl65-rb-planning-s1-360-en.png",
+  "md5": "d0235039bb6ed8ea95195f82c057bb8e",
+  "geom": {
+   "clipPx": 0,
+   "svgOver": -9.8,
+   "svgH": 173.3,
+   "frameW": 310
+  }
+ },
+ {
+  "cell": "s5-390-ar",
+  "file": "fl65-rb-planning-s5-390-ar.png",
+  "md5": "ceca2b1a31f4f2273d43e7d4a75dcb21",
+  "geom": {
+   "clipPx": 0,
+   "svgOver": -48.9,
+   "svgH": 190.1,
+   "frameW": 340
+  }
+ },
+ {
+  "cell": "s5-390-en",
+  "file": "fl65-rb-planning-s5-390-en.png",
+  "md5": "cf362b94936ea91291fae599bff24de5",
+  "geom": {
+   "clipPx": 0,
+   "svgOver": -48.9,
+   "svgH": 190.1,
+   "frameW": 340
+  }
+ },
+ {
+  "cell": "s5-360-ar",
+  "file": "fl65-rb-planning-s5-360-ar.png",
+  "md5": "df149b673c2b771574ee5811ddbd9b19",
+  "geom": {
+   "clipPx": 0,
+   "svgOver": -9.8,
+   "svgH": 173.3,
+   "frameW": 310
+  }
+ },
+ {
+  "cell": "s5-360-en",
+  "file": "fl65-rb-planning-s5-360-en.png",
+  "md5": "3ea27f622c0321db03c2507a8fb81826",
+  "geom": {
+   "clipPx": 0,
+   "svgOver": -9.8,
+   "svgH": 173.3,
+   "frameW": 310
+  }
+ }
+]

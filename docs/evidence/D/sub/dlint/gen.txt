@@ -1,0 +1,8 @@
+{"type":"message","message":"Detected an AI agent environment, printing as NDJSON. Trace logs are written to stderr, while user-facing logs are written to stdout."}
+$ bun scripts/gen-concept-manifest.ts
+✓ manifest: 45 concepts across 3 modules → tests/audit/concept-manifest.json
+  · networking: 15 concepts, 3 phases
+  · robotics: 15 concepts, 3 phases
+  · python: 15 concepts, 4 phases
+$ bun scripts/gen-search-data.ts
+search-data.ts regenerated: 258 terms, 134KB

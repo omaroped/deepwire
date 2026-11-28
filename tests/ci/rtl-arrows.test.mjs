@@ -172,6 +172,17 @@ if (!browser) {
         try {
           await page.goto(`${BASE}/ar/${course}/${id}?step=3`, { waitUntil: "load", timeout: 30000 });
           await page.waitForSelector('[role="dialog"]', { timeout: 15000 });
+          /* readiness: both stepper buttons are mounted (hydration can lag the
+             dialog). A timeout falls through so the census records "no-stepper". */
+          await page.waitForFunction(({ PREV, NEXT }) => {
+            const dlg = document.querySelector('[role="dialog"]');
+            if (!dlg) return false;
+            const labels = [...dlg.querySelectorAll("button")].map((b) => (b.getAttribute("aria-label") || "").trim());
+            return labels.includes(PREV) && labels.includes(NEXT);
+          }, { PREV, NEXT }, { timeout: 15000 }).catch((e) => {
+            if (e.name !== "TimeoutError") throw e;
+            console.log(`  · ${id}: stepper buttons not mounted after 15 s`);
+          });
           await page.waitForTimeout(700);
           const m = await page.evaluate(({ PREV, NEXT }) => {
             const dlg = document.querySelector('[role="dialog"]');

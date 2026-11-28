@@ -1,0 +1,91 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 8 concepts · langs=en · viewports=360x740
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T08:09:02.984Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=23 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-18/shots)
+rows: 42 total · 27 geometry finding row(s) across 5 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED python/py-conditions@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-conditions@360:en:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-conditions@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-conditions@360:en:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-conditions@360:en:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-loops@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-loops@360:en:s4:label-crosses-line:a@65,425|line@57,434,246x0
+    «a» (65,425) crossed by a line sw=3.0 near (66,434)
+RED python/py-loops@360:en:s4:label-crosses-line:b@112,425|line@57,434,246x0
+    «b» (112,425) crossed by a line sw=3.0 near (114,434)
+RED python/py-loops@360:en:s4:label-crosses-line:c@161,425|line@57,434,246x0
+    «c» (161,425) crossed by a line sw=3.0 near (161,434)
+RED python/py-loops@360:en:s4:label-crosses-line:d@208,425|line@57,434,246x0
+    «d» (208,425) crossed by a line sw=3.0 near (208,434)
+RED python/py-loops@360:en:s4:label-crosses-line:e@256,425|line@57,434,246x0
+    «e» (256,425) crossed by a line sw=3.0 near (256,434)
+RED python/py-loops@360:en:s4:label-crosses-line:d@208,425|circle@190,422,24x24
+    «d» (208,425) crossed by a circle sw=1.4 near (213,434)
+RED python/py-loops@360:en:s5:label-crosses-line:قهوة@123,419|path@147,413,6x6
+    «قهوة» (123,419) crossed by a path sw=2.4 near (147,419)
+RED python/py-lists@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-lists@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-dicts@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-dicts@360:en:s2:label-crosses-line:"phone"@120,390|path@112,300,68x196
+    «"phone"» (120,390) crossed by a path sw=2.0 near (130,390)
+RED python/py-dicts@360:en:s2:label-crosses-line:"الرياض"@175,490|path@112,300,68x196
+    «"الرياض"» (175,490) crossed by a path sw=2.0 near (175,491)
+RED python/py-dicts@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-files@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-files@360:en:s2:label-crosses-line:data.txt@239,516|circle@232,457,64x64
+    «data.txt» (239,516) crossed by a circle sw=1.2 near (279,517)
+RED python/py-files@360:en:s2:label-crosses-line:data.txt@239,516|line@243,502,14x23
+    «data.txt» (239,516) crossed by a line sw=2.4 near (247,517)
+RED python/py-files@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-files@360:en:s5:label-crosses-line:B1@281,476|path@301,481,7x7
+    «B1» (281,476) crossed by a path sw=2.4 near (301,481)
+RED python/py-files@360:en:s5:label-crosses-line:D8@302,477|path@301,481,7x7
+    «D8» (302,477) crossed by a path sw=2.4 near (301,481)
+RED python/py-files@360:en:s5:label-crosses-line:mangled text@232,467|path@301,481,7x7
+    «mangled text» (232,467) crossed by a path sw=2.4 near (301,481)
+RED python/py-files@360:en:s5:label-crosses-label:D9@222,477|mangled text@232,467
+    «D9» (222,477) ∩ «mangled text» (232,467) by 10×6 px
+RED python/py-files@360:en:s5:label-crosses-label:85@242,477|mangled text@232,467
+    «85» (242,477) ∩ «mangled text» (232,467) by 19×6 px
+RED python/py-files@360:en:s5:label-crosses-label:D8@261,476|mangled text@232,467
+    «D8» (261,476) ∩ «mangled text» (232,467) by 21×7 px
+RED python/py-files@360:en:s5:label-crosses-label:B1@281,476|mangled text@232,467
+    «B1» (281,476) ∩ «mangled text» (232,467) by 21×6 px
+RED python/py-files@360:en:s5:label-crosses-label:D8@302,477|mangled text@232,467
+    «D8» (302,477) ∩ «mangled text» (232,467) by 9×6 px
+RED python/py-exceptions@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@360:en:s4:label-crosses-label:n = int(input())@139,373|the risky code@140,386
+    «n = int(input())» (139,373) ∩ «the risky code» (140,386) by 81×3 px
+RED python/py-libraries@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-libraries@360:en:s2:label-crosses-line:ships with the language, wo…@49,470|path@87,435,25x103
+    «ships with the language, wo…» (49,470) crossed by a path sw=2.0 near (91,471)
+RED python/py-libraries@360:en:s5:label-crosses-line:the Python community@110,454|line@58,416,122x79
+    «the Python community» (110,454) crossed by a line sw=1.3 near (118,455)
+RED python/py-libraries@360:en:s5:label-crosses-line:the Python community@110,454|line@112,400,68x95
+    «the Python community» (110,454) crossed by a line sw=1.3 near (152,456)
+RED python/py-libraries@360:en:s5:label-crosses-line:the Python community@110,454|line@180,410,1x86
+    «the Python community» (110,454) crossed by a line sw=1.3 near (180,456)
+RED python/py-libraries@360:en:s5:label-crosses-line:the Python community@110,454|line@180,402,69x94
+    «the Python community» (110,454) crossed by a line sw=1.3 near (210,455)
+RED python/py-libraries@360:en:s5:label-crosses-line:the Python community@110,454|line@180,422,125x73
+    «the Python community» (110,454) crossed by a line sw=1.3 near (250,455)
+RED python/py-libraries@360:en:s5:label-crosses-line:the Python community@110,454|line@180,440,61x56
+    «the Python community» (110,454) crossed by a line sw=1.3 near (225,454)

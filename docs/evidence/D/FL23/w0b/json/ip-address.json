@@ -1,0 +1,27 @@
+{
+ "id": "ip-address",
+ "course": "networking",
+ "url": "http://localhost:3000/ar/networking/ip-address?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/ip-address-f0.png",
+  "/tmp/loopcensus/shots/ip-address-f1.png",
+  "/tmp/loopcensus/shots/ip-address-f2.png",
+  "/tmp/loopcensus/shots/ip-address-f3.png",
+  "/tmp/loopcensus/shots/ip-address-f4.png",
+  "/tmp/loopcensus/shots/ip-address-f5.png",
+  "/tmp/loopcensus/shots/ip-address-f6.png",
+  "/tmp/loopcensus/shots/ip-address-f7.png"
+ ],
+ "error": null,
+ "animCount": 4,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 4
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

@@ -1,0 +1,12 @@
+# served-brief proof — /ar/robotics/rb-safety (standalone of the fixed tree, BUILD_ID UXQepT1qiI_cOn11t6hhk1793898133)
+# fetched 2026-11-05T17:07:31.522413Z: PORT=3499 bun .next/standalone/server.js + curl, page bytes 32775
+
+## the fixed body paragraph (at the Cobot birth it read: لهذا وُلد الروبوت التعاوني (Cobot): ...)
+لهذا وُلد الروبوت التعاوني: ذراع بحدود قوة مقننة في مفاصلها تتوقف لحظة لمسها أي شيء غير متوقع، تعمل بلا سياج إلى جانب العامل، وتُعلَّم بإمساكها باليد وتحريكها على المسار المطلوب — كما عُلّم روبوت باكستر العاملين عام 2012. لكن 
+
+## the keyTerms glossary rows (the Latin term lives HERE by design — census vocabulary)
+ · Cobot
+ · Cobot\",{\"className\":\"leading-8 text-[var(--ink-2)]\",\"children\":[[\"$\",\"strong\",null,{\"dir\":\"ltr\",\"classNa
+ · Cobot\"}],\" — \",\"روبوت تعاوني: ذراع محدودة القوة تعمل بلا سياج في مساحة العمل نفسها مع البشر\"]}],[\"$\",\"li\",\"For
+
+Cobot occurrences in the served HTML: 3 — all inside the keyTerms glossary table, ZERO in the body paragraphs

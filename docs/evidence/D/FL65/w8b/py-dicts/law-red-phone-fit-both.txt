@@ -1,0 +1,13 @@
+# py-dicts-phone-fit red — 2026-11-05T20:16:18.293Z
+contract: the py-dicts stage svg fits the first view at rest — svg box ⊂ bounded frame window ∧ no rest overflow — AR+EN × 390+360 × s1+s3 (the FL65 d18-fit tall-svg class, w0b census 7e7136a9)
+slices: PF_VW=* PF_LOC=* PF_STEPS=*
+ROW COUNT: 8 rows, 8 red
+failures: 8
+pyd-ar-390-s1: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+pyd-ar-390-s3: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+pyd-en-390-s1: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+pyd-en-390-s3: svg 184..776.8 escapes the first view 184..424 (svgOver 352.8) | frame hides 353 px at rest (scrollHeight 593 > clientHeight 240)
+pyd-ar-360-s1: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+pyd-ar-360-s3: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+pyd-en-360-s1: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)
+pyd-en-360-s3: svg 184..724.5 escapes the first view 184..368 (svgOver 356.5) | frame hides 357 px at rest (scrollHeight 541 > clientHeight 184)

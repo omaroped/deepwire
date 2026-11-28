@@ -1,0 +1,5 @@
+# py-sets-s5-verdict-fit green — 2026-11-07T01:54:08.145Z
+contract: s5 phone verdict-fit — the five race cells ≥ 2u inside the list track on all four sides ∧ each verdict ring ≥ 2u clear of its row chip — AR+EN × 390+360 at ?step=5
+slices: S5FIT_VW=* S5FIT_LOC=*
+ROW COUNT: 4 rows, 0 red
+failures: 0

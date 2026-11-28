@@ -1,0 +1,41 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 1 concepts · langs=ar,en · viewports=1440x900,390x844,360x740
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T08:14:13.613Z — selftest 4/4 PASS; hungSkips=3 fontsCapped=0 shots=17 (/tmp/dw-labelx-shots-rpWGhb)
+rows: 17 total · 0 geometry finding row(s) across 0 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED robotics/rb-vision@390:ar:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-vision@390:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-vision@390:ar:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-vision@390:ar:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-vision@390:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-vision@390:en:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-vision@390:en:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-vision@390:en:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-vision@360:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-vision@360:ar:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-vision@360:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-vision@360:ar:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-vision@360:ar:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-vision@360:en:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-vision@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-vision@360:en:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-vision@360:en:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)

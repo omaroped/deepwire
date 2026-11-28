@@ -1,0 +1,24 @@
+✓ fl18-net3w: course networking enumerated (fail-closed floor 15)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (networking, 1 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED ports s1 ar@1440 [label-crosses-line] «جهازكم» (780,504) crossed by a path sw=1.6 near (810,532)
+  · ar@1440 networking/ports: done
+  RED ports s1 en@1440 [label-crosses-line] «your device» (753,504) crossed by a path sw=1.6 near (850,532)
+  RED ports s1 en@1440 [label-crosses-line] «your device» (753,504) crossed by a path sw=1.6 near (810,532)
+  RED ports s1 en@1440 [label-crosses-line] «your device» (753,504) crossed by a path sw=1.6 near (769,532)
+  [skip] fonts ports s5 hung >30s — en@1440 page skipped, browser relaunched
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed
+… reusing the current standalone build
+  · en@1440 networking/ports: done
+✓ FL18 net-3widths ratchet: no new failing sites outside the frozen birth list (30 keys)
+✓ FL18 net-3widths ratchet: every key's red count only shrank
+  census rows → /home/z/w2c5/docs/evidence/D/FL18-NET3W/w2c5/ports/fl18-net3w-census-ar.en-1440.json
+  catalog → /home/z/w2c5/docs/evidence/D/FL18-NET3W/w2c5/ports/law-red-net3w-ar.en-1440.txt
+  label-crosses-line: 4
+fl18-net-3widths-label-crossing: 1 networking concepts × 1440 px × ar+en — 4 finding row(s) across 1 concepts (worst: ports = 4) — 1 hung op(s) skipped-with-reason at the 30s bound — 2 birth frame(s) in /home/z/w2c5/docs/evidence/D/FL18-NET3W/w2c5/ports/shots-before
+fl18-net-3widths-label-crossing: ✗ findings above — BORN RED, UNWIRED (reports-only lane; the catalog is docs/evidence/FL18/fl18-net3w-census.json)

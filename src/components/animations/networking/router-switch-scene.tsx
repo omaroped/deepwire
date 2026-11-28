@@ -86,7 +86,7 @@ function StepLan({ labels }: { labels: RouterSwitchLabels }) {
 
       {/* the frame: laptop → switch → phone */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.35 }}>
-        <Chip x={300} y={148} label={labels.frameTo} color={CYAN} fontSize={11.5} h={26} />
+        <Chip x={300} y={148} label={labels.frameDstChip} color={CYAN} fontSize={11.5} h={26} />
       </motion.g>
       <Wire d="M 210 212 C 300 250 380 270 452 292" color={CYAN} width={2.4} flow flowSpeed={2.6} glowClass="dw-glow-networking" />
       <Wire d="M 508 292 C 580 270 660 250 750 212" color={GREEN} width={2.4} flow flowSpeed={2.6} glowClass="dw-glow-green" />
@@ -201,6 +201,8 @@ function StepFlood({ labels }: { labels: RouterSwitchLabels }) {
           band under the switch label (bottom spokes pass y=390 at x=186/514,
           the pill spans 294..406; switch glyph bottom 341 vs pill top 378). */}
       <Chip x={350} y={390} label={labels.broadcastMsg} color={DANGER} fontSize={11.5} h={25} />
+      {/* D16 (d16a): the real broadcast destination MAC, the line the narration names */}
+      <Chip x={350} y={430} label={labels.bcastDstChip} color={DANGER} fontSize={11.5} h={25} />
 
       {/* flood: arrows out of EVERY port at once */}
       {devs.map((d, i) => (
@@ -282,7 +284,7 @@ function StepGateway({ labels }: { labels: RouterSwitchLabels }) {
         </motion.g>
       </motion.g>
 
-      <Chip x={760} y={350} label={labels.nextHop} color={GREEN} fontSize={11.5} h={25} />
+      <Chip x={760} y={350} label={labels.nextHopChip} color={GREEN} fontSize={11.5} h={25} />
     </motion.g>
   );
 }

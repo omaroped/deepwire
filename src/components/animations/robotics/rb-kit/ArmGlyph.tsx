@@ -25,6 +25,7 @@
 import React from "react";
 import { clampQ1, fk, reachAnnulus } from "./fk";
 import { fmtAngle, makeView, q2, arDigits, type View } from "./units";
+import { pol, arcPath, badgeClearance, type BadgeSeg, type BadgeCirc } from "./arm-glyph-geometry";
 
 export interface ArmGlyphProps {
   /** relative joint angles, rad (R4) */
@@ -37,6 +38,9 @@ export interface ArmGlyphProps {
      compositions: at the 0.352 mobile scale 10.5 u renders 3.7 px —
      an invisible smudge and a textsize violation. */
   badges?: boolean;
+  /** screen-space scene strokes the badges must also keep clear of (e.g.
+   *  a reach-ring polyline drawn by the host scene); half-ink 1 u each. */
+  avoid?: ReadonlyArray<{ a: { x: number; y: number }; b: { x: number; y: number } }>;
   view?: View;
   /** L6 (Director 14:05): REQUIRED, no default — a silently-"ar" default
    *  rendered Arabic-Indic digits on EN pages. tsc now catches every caller. */
@@ -50,25 +54,13 @@ const CARD = "var(--card)";
 const HAIR = "var(--hairline)";
 const PANEL = "var(--panel)";
 
-/** polar point around (cx,cy) — the y-flip lives here only */
-function pol(cx: number, cy: number, r: number, aWorld: number) {
-  return { x: q2(cx + r * Math.cos(aWorld)), y: q2(cy - r * Math.sin(aWorld)) };
-}
-
-/** SVG arc path from world angle a0 to a1 (CCW positive) */
-function arcPath(cx: number, cy: number, r: number, a0: number, a1: number): string {
-  const p0 = pol(cx, cy, r, a0);
-  const p1 = pol(cx, cy, r, a1);
-  const sweep = a1 > a0 ? 0 : 1; /* screen sweep inverts with y */
-  return `M ${p0.x} ${p0.y} A ${r} ${r} 0 0 ${sweep} ${p1.x} ${p1.y}`;
-}
-
 export function ArmGlyph({
   q,
   links,
   gripper = "open",
   show = {},
   badges = true,
+  avoid = [],
   view = makeView({ x: 70, y: 250 }, 150),
   lang,
 }: ArmGlyphProps) {
@@ -139,7 +131,9 @@ export function ArmGlyph({
       })}
 
       {/* ---- revolute joints: circle + hub + rotation tick + number badge ---- */}
-      {joints.slice(0, -1).map((_, i) => {
+      {(() => {
+        const placedBadges: Array<{ x: number; y: number }> = [];
+        return joints.slice(0, -1).map((_, i) => {
         const j = view.toScreen(joints[i]);
         const r = Math.max(6.5, widths[Math.min(i, widths.length - 1)] * 0.62);
         const tickA0 = (i === 0 ? 0 : abs[i - 1]) + 0.5;
@@ -152,11 +146,67 @@ export function ArmGlyph({
            pedestal lives strictly in the world-down half), and ±90° off
            the link's world angle keeps the badge circle (r 14, dist r+18)
            clear of the link ray and of the joint's rotation arc. */
-        const badgeDir = i === 0
+        /* LABELX: keep the tuned FL1-w8 spot when it clears every stroke
+           (clean scenes stay pixel-identical); when the folded pose puts
+           a link / arc under the digit, try the elbow's outer bisector
+           and the opposite perpendicular, then push the distance out —
+           the least-cleared candidate wins, fail-closed to the original. */
+        const segs: BadgeSeg[] = [
+          ...links.map((_, k) => ({
+            a: view.toScreen(joints[k]),
+            b: view.toScreen(joints[k + 1]),
+            /* the rendered capsule is the outline stroke w + 3.5 wide */
+            hw: widths[Math.min(k, widths.length - 1)] / 2 + 1.75,
+          })),
+          /* the pedestal path draws its top edge too (the Z closure) */
+          { a: { x: base.x - 30, y: base.y }, b: { x: base.x + 30, y: base.y }, hw: 0.7 },
+          { a: { x: base.x - 30, y: base.y }, b: { x: base.x - 20, y: base.y + 24 }, hw: 0.7 },
+          { a: { x: base.x + 30, y: base.y }, b: { x: base.x + 20, y: base.y + 24 }, hw: 0.7 },
+          { a: { x: base.x - 62, y: base.y + 24 }, b: { x: base.x + 62, y: base.y + 24 }, hw: 1 },
+          ...avoid.map((v) => ({ a: v.a, b: v.b, hw: 1 })),
+        ];
+        const circles: BadgeCirc[] = joints.map((_, k) => ({
+          c: view.toScreen(joints[k]),
+          r: Math.max(6.5, widths[Math.min(k, widths.length - 1)] * 0.62) + 4.5,
+        }));
+        const phi0 = i === 0
           ? (abs[0] < Math.PI / 2 ? abs[0] + Math.PI / 2 : abs[0] - Math.PI / 2)
           : abs[Math.max(0, i - 1)] + Math.PI / 2;
-        const badgeDist = r + 18;
-        const bp = pol(j.x, j.y, badgeDist, badgeDir);
+        const cands: Array<[number, number]> = i === 0
+          ? [[phi0, r + 18], [phi0, r + 26], [phi0, r + 34]]
+          : [[phi0, r + 18], [phi0 + Math.PI, r + 18]];
+        if (i > 0) {
+          /* WORLD-space dirs — pol() owns the y-flip, the bisector must
+             be a world angle or it lands mirrored */
+          const uin = { x: Math.cos(abs[i - 1]), y: Math.sin(abs[i - 1]) };
+          const uout = { x: Math.cos(abs[i]), y: Math.sin(abs[i]) };
+          const bx = uout.x - uin.x;
+          const by = uout.y - uin.y;
+          if (Math.hypot(bx, by) > 1e-6) {
+            const bis = Math.atan2(by, bx);
+            cands.push([bis, r + 18], [bis + Math.PI, r + 18]);
+          }
+          for (let step = 0; step < 8; step++) {
+            const ang = (step * Math.PI) / 4;
+            cands.push([ang, r + 18], [ang, r + 26], [ang, r + 34]);
+          }
+        }
+        const phi0Cl = badgeClearance(pol(j.x, j.y, r + 18, phi0), segs, circles, placedBadges);
+        let best = { dir: phi0, dist: r + 18, cl: phi0Cl };
+        for (const [dir, dist] of cands.slice(1)) {
+          const cl = badgeClearance(pol(j.x, j.y, dist, dir), segs, circles, placedBadges);
+          if (cl > best.cl) best = { dir, dist, cl };
+        }
+        /* keep the tuned spot unless a candidate beats it by > 1 u */
+        if (best.dir !== phi0 && best.cl < phi0Cl + 1 && phi0Cl >= 2) best = { dir: phi0, dist: r + 18, cl: phi0Cl };
+        if (best.cl < 2) {
+          for (const dist of [r + 26, r + 34]) {
+            const cl = badgeClearance(pol(j.x, j.y, dist, best.dir), segs, circles, placedBadges);
+            if (cl > best.cl) best = { ...best, dist, cl };
+          }
+        }
+        const bp = pol(j.x, j.y, best.dist, best.dir);
+        placedBadges.push(bp);
         return (
           <g key={`j${i}`}>
             <circle cx={j.x} cy={j.y} r={r} fill={CARD} stroke={INK} strokeWidth={1.6} />
@@ -193,10 +243,11 @@ export function ArmGlyph({
             ) : null}
           </g>
         );
-      })}
+      });
+      })()}
 
       {/* ---- two-finger parallel gripper at the tool ---- */}
-      <g transform={`translate(${tip.x} ${tip.y}) rotate(${q2(-toolTh * (180 / Math.PI))})`}>
+      <g data-kind="gripper" transform={`translate(${tip.x} ${tip.y}) rotate(${q2(-toolTh * (180 / Math.PI))})`}>
         <rect x={-3} y={-7} width={7} height={14} rx={2} fill={INK} opacity={0.85} />
         {[-1, 1].map((s) => (
           <g key={`f${s}`}>
@@ -263,8 +314,11 @@ export function ArmGlyph({
                 (the badges={false} pattern); desktop keeps 16 u. */}
             {show.axisLabels !== false ? (
               <>
-                <text x={o.x + 30} y={o.y} fontSize={16} fill={INK} fontFamily="var(--font-mono-latin), monospace">x</text>
-                <text x={o.x + 5} y={o.y - 28} fontSize={16} fill={INK} fontFamily="var(--font-mono-latin), monospace">y</text>
+                {/* LABELX: the letters ride past their arms' arrowheads and
+                    off the joint arcs — the tuned offsets grazed the x
+                    arrow tip and the y arm's own line (the census class) */}
+                <text x={o.x + 34} y={o.y} fontSize={16} fill={INK} fontFamily="var(--font-mono-latin), monospace">x</text>
+                <text x={o.x + 12} y={o.y - 34} fontSize={16} fill={INK} fontFamily="var(--font-mono-latin), monospace">y</text>
               </>
             ) : null}
           </g>

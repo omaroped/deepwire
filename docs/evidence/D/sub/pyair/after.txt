@@ -1,0 +1,8 @@
+{"type":"message","message":"Detected an AI agent environment, printing as NDJSON. Trace logs are written to stderr, while user-facing logs are written to stdout."}
+✓ the MUST-FAIL control (a title line 2 px under the card top) is flagged
+✓ the MUST-FAIL bracket control (a line over the left corner bracket) is flagged
+✓ the MUST-FAIL stage-top control (a line hugging y=0) is flagged
+✓ every py-* stage title line clears the first code card by >= 4 px — AR+EN × 390+360, all steps
+✓ every py-* stage title/hint line clears the TOP CORNER BRACKETS (max-axis air >= 4 px) and the STAGE TOP (>= 4 px) — AR+EN × 390+360, all steps
+✓ the skip list matches the disclosed D15-line class (no silent waves)
+py-phone title-card air: PASS (300 scene rows incl. 0 disclosed skips + controls — every title line clears the card, the corner brackets and the stage top by >= 4 px at 390+360)

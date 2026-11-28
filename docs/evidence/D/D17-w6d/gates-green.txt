@@ -1,0 +1,24 @@
+== gen:registry --check
+gen:registry --check — fresh (3 courses, 45 concepts, 45 bespoke, 45 generated content modules, archetype rule OK: 32 grandfathered)
+== course-content-parity
+COURSE CONTENT PARITY: PASS
+== narration-no-repeat
+narration-no-repeat: 452 narrations across every concept and locale, no sentence repeats — PASS
+== plausibility
+plausibility tests: PASS
+== reading-time
+exit 0
+== quiz-engine
+exit 0
+== rb-pid
+exit 0
+== rb-localization-filter
+exit 0
+== rb-localization-loop
+exit 0
+== tsc --noEmit
+exit 0
+== eslint (touched records)
+exit 0
+== teaching-text (pre-existing foreign reds only, 0 rows in rb-sensors/rb-actuators/rb-pid/rb-localization)
+0

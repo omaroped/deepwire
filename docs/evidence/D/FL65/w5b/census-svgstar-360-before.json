@@ -1,0 +1,5970 @@
+{
+ "counted": 450,
+ "generatedAt": "2026-11-05T18:46:56.059Z",
+ "halves": [
+  "ar",
+  "en"
+ ],
+ "rows": [
+  {
+   "key": "svgstar-dhcp-ar-360-s1",
+   "concept": "dhcp",
+   "course": "networking",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dhcp-ar-360-s2",
+   "concept": "dhcp",
+   "course": "networking",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dhcp-ar-360-s3",
+   "concept": "dhcp",
+   "course": "networking",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dhcp-ar-360-s4",
+   "concept": "dhcp",
+   "course": "networking",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dhcp-ar-360-s5",
+   "concept": "dhcp",
+   "course": "networking",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dns-ar-360-s1",
+   "concept": "dns",
+   "course": "networking",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dns-ar-360-s2",
+   "concept": "dns",
+   "course": "networking",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dns-ar-360-s3",
+   "concept": "dns",
+   "course": "networking",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dns-ar-360-s4",
+   "concept": "dns",
+   "course": "networking",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dns-ar-360-s5",
+   "concept": "dns",
+   "course": "networking",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-firewall-ar-360-s1",
+   "concept": "firewall",
+   "course": "networking",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-firewall-ar-360-s2",
+   "concept": "firewall",
+   "course": "networking",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-firewall-ar-360-s3",
+   "concept": "firewall",
+   "course": "networking",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-firewall-ar-360-s4",
+   "concept": "firewall",
+   "course": "networking",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-firewall-ar-360-s5",
+   "concept": "firewall",
+   "course": "networking",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-http-https-ar-360-s1",
+   "concept": "http-https",
+   "course": "networking",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-http-https-ar-360-s2",
+   "concept": "http-https",
+   "course": "networking",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-http-https-ar-360-s3",
+   "concept": "http-https",
+   "course": "networking",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-http-https-ar-360-s4",
+   "concept": "http-https",
+   "course": "networking",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-http-https-ar-360-s5",
+   "concept": "http-https",
+   "course": "networking",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ip-address-ar-360-s1",
+   "concept": "ip-address",
+   "course": "networking",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ip-address-ar-360-s2",
+   "concept": "ip-address",
+   "course": "networking",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ip-address-ar-360-s3",
+   "concept": "ip-address",
+   "course": "networking",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ip-address-ar-360-s4",
+   "concept": "ip-address",
+   "course": "networking",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ip-address-ar-360-s5",
+   "concept": "ip-address",
+   "course": "networking",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-mac-address-ar-360-s1",
+   "concept": "mac-address",
+   "course": "networking",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-mac-address-ar-360-s2",
+   "concept": "mac-address",
+   "course": "networking",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-mac-address-ar-360-s3",
+   "concept": "mac-address",
+   "course": "networking",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-mac-address-ar-360-s4",
+   "concept": "mac-address",
+   "course": "networking",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-mac-address-ar-360-s5",
+   "concept": "mac-address",
+   "course": "networking",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-nat-ar-360-s1",
+   "concept": "nat",
+   "course": "networking",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-nat-ar-360-s2",
+   "concept": "nat",
+   "course": "networking",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-nat-ar-360-s3",
+   "concept": "nat",
+   "course": "networking",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-nat-ar-360-s4",
+   "concept": "nat",
+   "course": "networking",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-nat-ar-360-s5",
+   "concept": "nat",
+   "course": "networking",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-osi-ar-360-s1",
+   "concept": "osi",
+   "course": "networking",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-osi-ar-360-s2",
+   "concept": "osi",
+   "course": "networking",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-osi-ar-360-s3",
+   "concept": "osi",
+   "course": "networking",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-osi-ar-360-s4",
+   "concept": "osi",
+   "course": "networking",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-osi-ar-360-s5",
+   "concept": "osi",
+   "course": "networking",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-packets-ar-360-s1",
+   "concept": "packets",
+   "course": "networking",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-packets-ar-360-s2",
+   "concept": "packets",
+   "course": "networking",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-packets-ar-360-s3",
+   "concept": "packets",
+   "course": "networking",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-packets-ar-360-s4",
+   "concept": "packets",
+   "course": "networking",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-packets-ar-360-s5",
+   "concept": "packets",
+   "course": "networking",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ports-ar-360-s1",
+   "concept": "ports",
+   "course": "networking",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ports-ar-360-s2",
+   "concept": "ports",
+   "course": "networking",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ports-ar-360-s3",
+   "concept": "ports",
+   "course": "networking",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ports-ar-360-s4",
+   "concept": "ports",
+   "course": "networking",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ports-ar-360-s5",
+   "concept": "ports",
+   "course": "networking",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-router-switch-ar-360-s1",
+   "concept": "router-switch",
+   "course": "networking",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-router-switch-ar-360-s2",
+   "concept": "router-switch",
+   "course": "networking",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-router-switch-ar-360-s3",
+   "concept": "router-switch",
+   "course": "networking",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-router-switch-ar-360-s4",
+   "concept": "router-switch",
+   "course": "networking",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-router-switch-ar-360-s5",
+   "concept": "router-switch",
+   "course": "networking",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-subnetting-ar-360-s1",
+   "concept": "subnetting",
+   "course": "networking",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-subnetting-ar-360-s2",
+   "concept": "subnetting",
+   "course": "networking",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-subnetting-ar-360-s3",
+   "concept": "subnetting",
+   "course": "networking",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-subnetting-ar-360-s4",
+   "concept": "subnetting",
+   "course": "networking",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-subnetting-ar-360-s5",
+   "concept": "subnetting",
+   "course": "networking",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tcp-udp-ar-360-s1",
+   "concept": "tcp-udp",
+   "course": "networking",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tcp-udp-ar-360-s2",
+   "concept": "tcp-udp",
+   "course": "networking",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tcp-udp-ar-360-s3",
+   "concept": "tcp-udp",
+   "course": "networking",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tcp-udp-ar-360-s4",
+   "concept": "tcp-udp",
+   "course": "networking",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tcp-udp-ar-360-s5",
+   "concept": "tcp-udp",
+   "course": "networking",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tls-ar-360-s1",
+   "concept": "tls",
+   "course": "networking",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tls-ar-360-s2",
+   "concept": "tls",
+   "course": "networking",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tls-ar-360-s3",
+   "concept": "tls",
+   "course": "networking",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tls-ar-360-s4",
+   "concept": "tls",
+   "course": "networking",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tls-ar-360-s5",
+   "concept": "tls",
+   "course": "networking",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-vpn-ar-360-s1",
+   "concept": "vpn",
+   "course": "networking",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-vpn-ar-360-s2",
+   "concept": "vpn",
+   "course": "networking",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-vpn-ar-360-s3",
+   "concept": "vpn",
+   "course": "networking",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-vpn-ar-360-s4",
+   "concept": "vpn",
+   "course": "networking",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-vpn-ar-360-s5",
+   "concept": "vpn",
+   "course": "networking",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-rb-actuators-ar-360-s1",
+   "concept": "rb-actuators",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-actuators-ar-360-s2",
+   "concept": "rb-actuators",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-actuators-ar-360-s3",
+   "concept": "rb-actuators",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-actuators-ar-360-s4",
+   "concept": "rb-actuators",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-actuators-ar-360-s5",
+   "concept": "rb-actuators",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ai-ar-360-s1",
+   "concept": "rb-ai",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ai-ar-360-s2",
+   "concept": "rb-ai",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ai-ar-360-s3",
+   "concept": "rb-ai",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ai-ar-360-s4",
+   "concept": "rb-ai",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ai-ar-360-s5",
+   "concept": "rb-ai",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-frames-ar-360-s1",
+   "concept": "rb-frames",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-frames-ar-360-s2",
+   "concept": "rb-frames",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-frames-ar-360-s3",
+   "concept": "rb-frames",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-frames-ar-360-s4",
+   "concept": "rb-frames",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-frames-ar-360-s5",
+   "concept": "rb-frames",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-fsm-ar-360-s1",
+   "concept": "rb-fsm",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-fsm-ar-360-s2",
+   "concept": "rb-fsm",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-fsm-ar-360-s3",
+   "concept": "rb-fsm",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-fsm-ar-360-s4",
+   "concept": "rb-fsm",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-fsm-ar-360-s5",
+   "concept": "rb-fsm",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ik-ar-360-s1",
+   "concept": "rb-ik",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ik-ar-360-s2",
+   "concept": "rb-ik",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ik-ar-360-s3",
+   "concept": "rb-ik",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ik-ar-360-s4",
+   "concept": "rb-ik",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ik-ar-360-s5",
+   "concept": "rb-ik",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-kinematics-ar-360-s1",
+   "concept": "rb-kinematics",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-kinematics-ar-360-s2",
+   "concept": "rb-kinematics",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-kinematics-ar-360-s3",
+   "concept": "rb-kinematics",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-kinematics-ar-360-s4",
+   "concept": "rb-kinematics",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-kinematics-ar-360-s5",
+   "concept": "rb-kinematics",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-localization-ar-360-s1",
+   "concept": "rb-localization",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-localization-ar-360-s2",
+   "concept": "rb-localization",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-localization-ar-360-s3",
+   "concept": "rb-localization",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-localization-ar-360-s4",
+   "concept": "rb-localization",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-localization-ar-360-s5",
+   "concept": "rb-localization",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-pid-ar-360-s1",
+   "concept": "rb-pid",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-pid-ar-360-s2",
+   "concept": "rb-pid",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-pid-ar-360-s3",
+   "concept": "rb-pid",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-pid-ar-360-s4",
+   "concept": "rb-pid",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-pid-ar-360-s5",
+   "concept": "rb-pid",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-planning-ar-360-s1",
+   "concept": "rb-planning",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-planning-ar-360-s2",
+   "concept": "rb-planning",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-planning-ar-360-s3",
+   "concept": "rb-planning",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-planning-ar-360-s4",
+   "concept": "rb-planning",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-planning-ar-360-s5",
+   "concept": "rb-planning",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ros-ar-360-s1",
+   "concept": "rb-ros",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ros-ar-360-s2",
+   "concept": "rb-ros",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ros-ar-360-s3",
+   "concept": "rb-ros",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ros-ar-360-s4",
+   "concept": "rb-ros",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ros-ar-360-s5",
+   "concept": "rb-ros",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-safety-ar-360-s1",
+   "concept": "rb-safety",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-safety-ar-360-s2",
+   "concept": "rb-safety",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-safety-ar-360-s3",
+   "concept": "rb-safety",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-safety-ar-360-s4",
+   "concept": "rb-safety",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-safety-ar-360-s5",
+   "concept": "rb-safety",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-see-think-act-ar-360-s1",
+   "concept": "rb-see-think-act",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-see-think-act-ar-360-s2",
+   "concept": "rb-see-think-act",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-see-think-act-ar-360-s3",
+   "concept": "rb-see-think-act",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-see-think-act-ar-360-s4",
+   "concept": "rb-see-think-act",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-see-think-act-ar-360-s5",
+   "concept": "rb-see-think-act",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-sensors-ar-360-s1",
+   "concept": "rb-sensors",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-sensors-ar-360-s2",
+   "concept": "rb-sensors",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-sensors-ar-360-s3",
+   "concept": "rb-sensors",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-sensors-ar-360-s4",
+   "concept": "rb-sensors",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-sensors-ar-360-s5",
+   "concept": "rb-sensors",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-slam-ar-360-s1",
+   "concept": "rb-slam",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 1,
+    "hiddenCount": 1,
+    "hidden": [
+     {
+      "tag": "div",
+      "cls": "px-3 pb-3",
+      "text": "أين الخريطة؟ وأين الموضع؟ كلٌّ منهما يحتاج الآخر — نبنيهما معًا٥٢×٣٢ = ١٦٦٤ · ١٠ سم · ١٥.٠٠ مالاثنان معًا، خطوة بخطوة",
+      "textLen": 117,
+      "hasSvg": false,
+      "ctl": false,
+      "label": null,
+      "kind": "LOST-text"
+     }
+    ],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-rb-slam-ar-360-s2",
+   "concept": "rb-slam",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 1,
+    "hiddenCount": 1,
+    "hidden": [
+     {
+      "tag": "div",
+      "cls": "px-3 pb-3",
+      "text": "الروبوت يجول والليدار يرسم: الأشعة تفتح الخلايا الحرة وتتحبر عند الجدرانمروحة ليزرية24 × ٢٧٠° · ٢.٢٠ مالتغطية٠%محطة المسح٠/١٠",
+      "textLen": 125,
+      "hasSvg": false,
+      "ctl": false,
+      "label": null,
+      "kind": "LOST-text"
+     }
+    ],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-rb-slam-ar-360-s3",
+   "concept": "rb-slam",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 1,
+    "hiddenCount": 1,
+    "hidden": [
+     {
+      "tag": "div",
+      "cls": "px-3 pb-3",
+      "text": "العودة في الممر نفسه: خطأ العجلات يتراكم فينحني الرسم المعتقد عن الحقيقةالمعتقدالحقيقةالانحراف يتسلل٠ سم",
+      "textLen": 104,
+      "hasSvg": false,
+      "ctl": false,
+      "label": null,
+      "kind": "LOST-text"
+     }
+    ],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-rb-slam-ar-360-s4",
+   "concept": "rb-slam",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 1,
+    "hiddenCount": 1,
+    "hidden": [
+     {
+      "tag": "div",
+      "cls": "px-3 pb-3",
+      "text": "عند البداية يتعرّف المسح على نفسه: قيدٌ واحد يشدّ الرسم كله على الحقيقةنقطة البدايةإغلاق الحلقة٣٢ سمأقصى متبقٍ بعد الاستقامة≤ ٧ سم",
+      "textLen": 130,
+      "hasSvg": false,
+      "ctl": false,
+      "label": null,
+      "kind": "LOST-text"
+     }
+    ],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-rb-slam-ar-360-s5",
+   "concept": "rb-slam",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 1,
+    "hiddenCount": 1,
+    "hidden": [
+     {
+      "tag": "div",
+      "cls": "px-3 pb-3",
+      "text": "خريطة نظيفة وموضع صحيح — غاية كل روبوت يعمل داخل مبنىالتغطية٨١%في العالم الحقيقيمكنسة المنزلمستودع الممراتقيادة داخل مبنىلغز محلول تعيش عليه",
+      "textLen": 164,
+      "hasSvg": false,
+      "ctl": false,
+      "label": null,
+      "kind": "LOST-text"
+     }
+    ],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-rb-vision-ar-360-s1",
+   "concept": "rb-vision",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-vision-ar-360-s2",
+   "concept": "rb-vision",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-vision-ar-360-s3",
+   "concept": "rb-vision",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-vision-ar-360-s4",
+   "concept": "rb-vision",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-vision-ar-360-s5",
+   "concept": "rb-vision",
+   "course": "robotics",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-conditions-ar-360-s1",
+   "concept": "py-conditions",
+   "course": "python",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-conditions-ar-360-s2",
+   "concept": "py-conditions",
+   "course": "python",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-conditions-ar-360-s3",
+   "concept": "py-conditions",
+   "course": "python",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-conditions-ar-360-s4",
+   "concept": "py-conditions",
+   "course": "python",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-conditions-ar-360-s5",
+   "concept": "py-conditions",
+   "course": "python",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-dicts-ar-360-s1",
+   "concept": "py-dicts",
+   "course": "python",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-dicts-ar-360-s2",
+   "concept": "py-dicts",
+   "course": "python",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-dicts-ar-360-s3",
+   "concept": "py-dicts",
+   "course": "python",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-dicts-ar-360-s4",
+   "concept": "py-dicts",
+   "course": "python",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-dicts-ar-360-s5",
+   "concept": "py-dicts",
+   "course": "python",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-exceptions-ar-360-s1",
+   "concept": "py-exceptions",
+   "course": "python",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-exceptions-ar-360-s2",
+   "concept": "py-exceptions",
+   "course": "python",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-exceptions-ar-360-s3",
+   "concept": "py-exceptions",
+   "course": "python",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-exceptions-ar-360-s4",
+   "concept": "py-exceptions",
+   "course": "python",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-exceptions-ar-360-s5",
+   "concept": "py-exceptions",
+   "course": "python",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-files-ar-360-s1",
+   "concept": "py-files",
+   "course": "python",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-files-ar-360-s2",
+   "concept": "py-files",
+   "course": "python",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-files-ar-360-s3",
+   "concept": "py-files",
+   "course": "python",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-files-ar-360-s4",
+   "concept": "py-files",
+   "course": "python",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-files-ar-360-s5",
+   "concept": "py-files",
+   "course": "python",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-functions-ar-360-s1",
+   "concept": "py-functions",
+   "course": "python",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-functions-ar-360-s2",
+   "concept": "py-functions",
+   "course": "python",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-functions-ar-360-s3",
+   "concept": "py-functions",
+   "course": "python",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-functions-ar-360-s4",
+   "concept": "py-functions",
+   "course": "python",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-functions-ar-360-s5",
+   "concept": "py-functions",
+   "course": "python",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-libraries-ar-360-s1",
+   "concept": "py-libraries",
+   "course": "python",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-libraries-ar-360-s2",
+   "concept": "py-libraries",
+   "course": "python",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-libraries-ar-360-s3",
+   "concept": "py-libraries",
+   "course": "python",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-libraries-ar-360-s4",
+   "concept": "py-libraries",
+   "course": "python",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-libraries-ar-360-s5",
+   "concept": "py-libraries",
+   "course": "python",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-lists-ar-360-s1",
+   "concept": "py-lists",
+   "course": "python",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-lists-ar-360-s2",
+   "concept": "py-lists",
+   "course": "python",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-lists-ar-360-s3",
+   "concept": "py-lists",
+   "course": "python",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-lists-ar-360-s4",
+   "concept": "py-lists",
+   "course": "python",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-lists-ar-360-s5",
+   "concept": "py-lists",
+   "course": "python",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-loops-ar-360-s1",
+   "concept": "py-loops",
+   "course": "python",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-loops-ar-360-s2",
+   "concept": "py-loops",
+   "course": "python",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-loops-ar-360-s3",
+   "concept": "py-loops",
+   "course": "python",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-loops-ar-360-s4",
+   "concept": "py-loops",
+   "course": "python",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-loops-ar-360-s5",
+   "concept": "py-loops",
+   "course": "python",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-modules-ar-360-s1",
+   "concept": "py-modules",
+   "course": "python",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-modules-ar-360-s2",
+   "concept": "py-modules",
+   "course": "python",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-modules-ar-360-s3",
+   "concept": "py-modules",
+   "course": "python",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-modules-ar-360-s4",
+   "concept": "py-modules",
+   "course": "python",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-modules-ar-360-s5",
+   "concept": "py-modules",
+   "course": "python",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-oop-ar-360-s1",
+   "concept": "py-oop",
+   "course": "python",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-oop-ar-360-s2",
+   "concept": "py-oop",
+   "course": "python",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-oop-ar-360-s3",
+   "concept": "py-oop",
+   "course": "python",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-oop-ar-360-s4",
+   "concept": "py-oop",
+   "course": "python",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-oop-ar-360-s5",
+   "concept": "py-oop",
+   "course": "python",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-operators-ar-360-s1",
+   "concept": "py-operators",
+   "course": "python",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-operators-ar-360-s2",
+   "concept": "py-operators",
+   "course": "python",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-operators-ar-360-s3",
+   "concept": "py-operators",
+   "course": "python",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-operators-ar-360-s4",
+   "concept": "py-operators",
+   "course": "python",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-operators-ar-360-s5",
+   "concept": "py-operators",
+   "course": "python",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-sets-ar-360-s1",
+   "concept": "py-sets",
+   "course": "python",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-sets-ar-360-s2",
+   "concept": "py-sets",
+   "course": "python",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-sets-ar-360-s3",
+   "concept": "py-sets",
+   "course": "python",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-sets-ar-360-s4",
+   "concept": "py-sets",
+   "course": "python",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-sets-ar-360-s5",
+   "concept": "py-sets",
+   "course": "python",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-tuples-ar-360-s1",
+   "concept": "py-tuples",
+   "course": "python",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-tuples-ar-360-s2",
+   "concept": "py-tuples",
+   "course": "python",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-tuples-ar-360-s3",
+   "concept": "py-tuples",
+   "course": "python",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-tuples-ar-360-s4",
+   "concept": "py-tuples",
+   "course": "python",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-tuples-ar-360-s5",
+   "concept": "py-tuples",
+   "course": "python",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-types-ar-360-s1",
+   "concept": "py-types",
+   "course": "python",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-types-ar-360-s2",
+   "concept": "py-types",
+   "course": "python",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-types-ar-360-s3",
+   "concept": "py-types",
+   "course": "python",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-types-ar-360-s4",
+   "concept": "py-types",
+   "course": "python",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-types-ar-360-s5",
+   "concept": "py-types",
+   "course": "python",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-variables-ar-360-s1",
+   "concept": "py-variables",
+   "course": "python",
+   "loc": "ar",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-variables-ar-360-s2",
+   "concept": "py-variables",
+   "course": "python",
+   "loc": "ar",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-variables-ar-360-s3",
+   "concept": "py-variables",
+   "course": "python",
+   "loc": "ar",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-variables-ar-360-s4",
+   "concept": "py-variables",
+   "course": "python",
+   "loc": "ar",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-variables-ar-360-s5",
+   "concept": "py-variables",
+   "course": "python",
+   "loc": "ar",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-dhcp-en-360-s1",
+   "concept": "dhcp",
+   "course": "networking",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dhcp-en-360-s2",
+   "concept": "dhcp",
+   "course": "networking",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dhcp-en-360-s3",
+   "concept": "dhcp",
+   "course": "networking",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dhcp-en-360-s4",
+   "concept": "dhcp",
+   "course": "networking",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dhcp-en-360-s5",
+   "concept": "dhcp",
+   "course": "networking",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dns-en-360-s1",
+   "concept": "dns",
+   "course": "networking",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dns-en-360-s2",
+   "concept": "dns",
+   "course": "networking",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dns-en-360-s3",
+   "concept": "dns",
+   "course": "networking",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dns-en-360-s4",
+   "concept": "dns",
+   "course": "networking",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-dns-en-360-s5",
+   "concept": "dns",
+   "course": "networking",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-firewall-en-360-s1",
+   "concept": "firewall",
+   "course": "networking",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-firewall-en-360-s2",
+   "concept": "firewall",
+   "course": "networking",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-firewall-en-360-s3",
+   "concept": "firewall",
+   "course": "networking",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-firewall-en-360-s4",
+   "concept": "firewall",
+   "course": "networking",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-firewall-en-360-s5",
+   "concept": "firewall",
+   "course": "networking",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-http-https-en-360-s1",
+   "concept": "http-https",
+   "course": "networking",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-http-https-en-360-s2",
+   "concept": "http-https",
+   "course": "networking",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-http-https-en-360-s3",
+   "concept": "http-https",
+   "course": "networking",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-http-https-en-360-s4",
+   "concept": "http-https",
+   "course": "networking",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-http-https-en-360-s5",
+   "concept": "http-https",
+   "course": "networking",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ip-address-en-360-s1",
+   "concept": "ip-address",
+   "course": "networking",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ip-address-en-360-s2",
+   "concept": "ip-address",
+   "course": "networking",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ip-address-en-360-s3",
+   "concept": "ip-address",
+   "course": "networking",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ip-address-en-360-s4",
+   "concept": "ip-address",
+   "course": "networking",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ip-address-en-360-s5",
+   "concept": "ip-address",
+   "course": "networking",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-mac-address-en-360-s1",
+   "concept": "mac-address",
+   "course": "networking",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-mac-address-en-360-s2",
+   "concept": "mac-address",
+   "course": "networking",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-mac-address-en-360-s3",
+   "concept": "mac-address",
+   "course": "networking",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-mac-address-en-360-s4",
+   "concept": "mac-address",
+   "course": "networking",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-mac-address-en-360-s5",
+   "concept": "mac-address",
+   "course": "networking",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-nat-en-360-s1",
+   "concept": "nat",
+   "course": "networking",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-nat-en-360-s2",
+   "concept": "nat",
+   "course": "networking",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-nat-en-360-s3",
+   "concept": "nat",
+   "course": "networking",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-nat-en-360-s4",
+   "concept": "nat",
+   "course": "networking",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-nat-en-360-s5",
+   "concept": "nat",
+   "course": "networking",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-osi-en-360-s1",
+   "concept": "osi",
+   "course": "networking",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-osi-en-360-s2",
+   "concept": "osi",
+   "course": "networking",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-osi-en-360-s3",
+   "concept": "osi",
+   "course": "networking",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-osi-en-360-s4",
+   "concept": "osi",
+   "course": "networking",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-osi-en-360-s5",
+   "concept": "osi",
+   "course": "networking",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-packets-en-360-s1",
+   "concept": "packets",
+   "course": "networking",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-packets-en-360-s2",
+   "concept": "packets",
+   "course": "networking",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-packets-en-360-s3",
+   "concept": "packets",
+   "course": "networking",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-packets-en-360-s4",
+   "concept": "packets",
+   "course": "networking",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-packets-en-360-s5",
+   "concept": "packets",
+   "course": "networking",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ports-en-360-s1",
+   "concept": "ports",
+   "course": "networking",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ports-en-360-s2",
+   "concept": "ports",
+   "course": "networking",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ports-en-360-s3",
+   "concept": "ports",
+   "course": "networking",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ports-en-360-s4",
+   "concept": "ports",
+   "course": "networking",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-ports-en-360-s5",
+   "concept": "ports",
+   "course": "networking",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-router-switch-en-360-s1",
+   "concept": "router-switch",
+   "course": "networking",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-router-switch-en-360-s2",
+   "concept": "router-switch",
+   "course": "networking",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-router-switch-en-360-s3",
+   "concept": "router-switch",
+   "course": "networking",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-router-switch-en-360-s4",
+   "concept": "router-switch",
+   "course": "networking",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-router-switch-en-360-s5",
+   "concept": "router-switch",
+   "course": "networking",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-subnetting-en-360-s1",
+   "concept": "subnetting",
+   "course": "networking",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-subnetting-en-360-s2",
+   "concept": "subnetting",
+   "course": "networking",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-subnetting-en-360-s3",
+   "concept": "subnetting",
+   "course": "networking",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-subnetting-en-360-s4",
+   "concept": "subnetting",
+   "course": "networking",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-subnetting-en-360-s5",
+   "concept": "subnetting",
+   "course": "networking",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tcp-udp-en-360-s1",
+   "concept": "tcp-udp",
+   "course": "networking",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tcp-udp-en-360-s2",
+   "concept": "tcp-udp",
+   "course": "networking",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tcp-udp-en-360-s3",
+   "concept": "tcp-udp",
+   "course": "networking",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tcp-udp-en-360-s4",
+   "concept": "tcp-udp",
+   "course": "networking",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tcp-udp-en-360-s5",
+   "concept": "tcp-udp",
+   "course": "networking",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tls-en-360-s1",
+   "concept": "tls",
+   "course": "networking",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tls-en-360-s2",
+   "concept": "tls",
+   "course": "networking",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tls-en-360-s3",
+   "concept": "tls",
+   "course": "networking",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tls-en-360-s4",
+   "concept": "tls",
+   "course": "networking",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-tls-en-360-s5",
+   "concept": "tls",
+   "course": "networking",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-vpn-en-360-s1",
+   "concept": "vpn",
+   "course": "networking",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-vpn-en-360-s2",
+   "concept": "vpn",
+   "course": "networking",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-vpn-en-360-s3",
+   "concept": "vpn",
+   "course": "networking",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-vpn-en-360-s4",
+   "concept": "vpn",
+   "course": "networking",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-vpn-en-360-s5",
+   "concept": "vpn",
+   "course": "networking",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-rb-actuators-en-360-s1",
+   "concept": "rb-actuators",
+   "course": "robotics",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-actuators-en-360-s2",
+   "concept": "rb-actuators",
+   "course": "robotics",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-actuators-en-360-s3",
+   "concept": "rb-actuators",
+   "course": "robotics",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-actuators-en-360-s4",
+   "concept": "rb-actuators",
+   "course": "robotics",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-actuators-en-360-s5",
+   "concept": "rb-actuators",
+   "course": "robotics",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ai-en-360-s1",
+   "concept": "rb-ai",
+   "course": "robotics",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ai-en-360-s2",
+   "concept": "rb-ai",
+   "course": "robotics",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ai-en-360-s3",
+   "concept": "rb-ai",
+   "course": "robotics",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ai-en-360-s4",
+   "concept": "rb-ai",
+   "course": "robotics",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ai-en-360-s5",
+   "concept": "rb-ai",
+   "course": "robotics",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-frames-en-360-s1",
+   "concept": "rb-frames",
+   "course": "robotics",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-frames-en-360-s2",
+   "concept": "rb-frames",
+   "course": "robotics",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-frames-en-360-s3",
+   "concept": "rb-frames",
+   "course": "robotics",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-frames-en-360-s4",
+   "concept": "rb-frames",
+   "course": "robotics",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-frames-en-360-s5",
+   "concept": "rb-frames",
+   "course": "robotics",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-fsm-en-360-s1",
+   "concept": "rb-fsm",
+   "course": "robotics",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-fsm-en-360-s2",
+   "concept": "rb-fsm",
+   "course": "robotics",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-fsm-en-360-s3",
+   "concept": "rb-fsm",
+   "course": "robotics",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-fsm-en-360-s4",
+   "concept": "rb-fsm",
+   "course": "robotics",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-fsm-en-360-s5",
+   "concept": "rb-fsm",
+   "course": "robotics",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ik-en-360-s1",
+   "concept": "rb-ik",
+   "course": "robotics",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ik-en-360-s2",
+   "concept": "rb-ik",
+   "course": "robotics",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ik-en-360-s3",
+   "concept": "rb-ik",
+   "course": "robotics",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ik-en-360-s4",
+   "concept": "rb-ik",
+   "course": "robotics",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ik-en-360-s5",
+   "concept": "rb-ik",
+   "course": "robotics",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-kinematics-en-360-s1",
+   "concept": "rb-kinematics",
+   "course": "robotics",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-kinematics-en-360-s2",
+   "concept": "rb-kinematics",
+   "course": "robotics",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-kinematics-en-360-s3",
+   "concept": "rb-kinematics",
+   "course": "robotics",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-kinematics-en-360-s4",
+   "concept": "rb-kinematics",
+   "course": "robotics",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-kinematics-en-360-s5",
+   "concept": "rb-kinematics",
+   "course": "robotics",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-localization-en-360-s1",
+   "concept": "rb-localization",
+   "course": "robotics",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-localization-en-360-s2",
+   "concept": "rb-localization",
+   "course": "robotics",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-localization-en-360-s3",
+   "concept": "rb-localization",
+   "course": "robotics",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-localization-en-360-s4",
+   "concept": "rb-localization",
+   "course": "robotics",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-localization-en-360-s5",
+   "concept": "rb-localization",
+   "course": "robotics",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-pid-en-360-s1",
+   "concept": "rb-pid",
+   "course": "robotics",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-pid-en-360-s2",
+   "concept": "rb-pid",
+   "course": "robotics",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-pid-en-360-s3",
+   "concept": "rb-pid",
+   "course": "robotics",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-pid-en-360-s4",
+   "concept": "rb-pid",
+   "course": "robotics",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-pid-en-360-s5",
+   "concept": "rb-pid",
+   "course": "robotics",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-planning-en-360-s1",
+   "concept": "rb-planning",
+   "course": "robotics",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-planning-en-360-s2",
+   "concept": "rb-planning",
+   "course": "robotics",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-planning-en-360-s3",
+   "concept": "rb-planning",
+   "course": "robotics",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-planning-en-360-s4",
+   "concept": "rb-planning",
+   "course": "robotics",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-planning-en-360-s5",
+   "concept": "rb-planning",
+   "course": "robotics",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ros-en-360-s1",
+   "concept": "rb-ros",
+   "course": "robotics",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ros-en-360-s2",
+   "concept": "rb-ros",
+   "course": "robotics",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ros-en-360-s3",
+   "concept": "rb-ros",
+   "course": "robotics",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ros-en-360-s4",
+   "concept": "rb-ros",
+   "course": "robotics",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-ros-en-360-s5",
+   "concept": "rb-ros",
+   "course": "robotics",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-safety-en-360-s1",
+   "concept": "rb-safety",
+   "course": "robotics",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-safety-en-360-s2",
+   "concept": "rb-safety",
+   "course": "robotics",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-safety-en-360-s3",
+   "concept": "rb-safety",
+   "course": "robotics",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-safety-en-360-s4",
+   "concept": "rb-safety",
+   "course": "robotics",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-safety-en-360-s5",
+   "concept": "rb-safety",
+   "course": "robotics",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-see-think-act-en-360-s1",
+   "concept": "rb-see-think-act",
+   "course": "robotics",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-see-think-act-en-360-s2",
+   "concept": "rb-see-think-act",
+   "course": "robotics",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-see-think-act-en-360-s3",
+   "concept": "rb-see-think-act",
+   "course": "robotics",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-see-think-act-en-360-s4",
+   "concept": "rb-see-think-act",
+   "course": "robotics",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-see-think-act-en-360-s5",
+   "concept": "rb-see-think-act",
+   "course": "robotics",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-sensors-en-360-s1",
+   "concept": "rb-sensors",
+   "course": "robotics",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-sensors-en-360-s2",
+   "concept": "rb-sensors",
+   "course": "robotics",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-sensors-en-360-s3",
+   "concept": "rb-sensors",
+   "course": "robotics",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-sensors-en-360-s4",
+   "concept": "rb-sensors",
+   "course": "robotics",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-sensors-en-360-s5",
+   "concept": "rb-sensors",
+   "course": "robotics",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-slam-en-360-s1",
+   "concept": "rb-slam",
+   "course": "robotics",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 1,
+    "hiddenCount": 1,
+    "hidden": [
+     {
+      "tag": "div",
+      "cls": "px-3 pb-3",
+      "text": "where is the map? where is the pose? each needs the other — we build both together52×32 = 1664 · 10 cm · 15.00 mboth at once, step by step",
+      "textLen": 138,
+      "hasSvg": false,
+      "ctl": false,
+      "label": null,
+      "kind": "LOST-text"
+     }
+    ],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-rb-slam-en-360-s2",
+   "concept": "rb-slam",
+   "course": "robotics",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 1,
+    "hiddenCount": 1,
+    "hidden": [
+     {
+      "tag": "div",
+      "cls": "px-3 pb-3",
+      "text": "the rover patrols and the lidar draws: rays open free cells and ink the wallslaser fan24 × 270° · 2.20 mcoverage0%scan station0/10",
+      "textLen": 130,
+      "hasSvg": false,
+      "ctl": false,
+      "label": null,
+      "kind": "LOST-text"
+     }
+    ],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-rb-slam-en-360-s3",
+   "concept": "rb-slam",
+   "course": "robotics",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 1,
+    "hiddenCount": 1,
+    "hidden": [
+     {
+      "tag": "div",
+      "cls": "px-3 pb-3",
+      "text": "back down the same corridor: wheel odometry accumulates error and the believed map bends away from truthbelievedtruthdrift creeps in0 cm",
+      "textLen": 136,
+      "hasSvg": false,
+      "ctl": false,
+      "label": null,
+      "kind": "LOST-text"
+     }
+    ],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-rb-slam-en-360-s4",
+   "concept": "rb-slam",
+   "course": "robotics",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 1,
+    "hiddenCount": 1,
+    "hidden": [
+     {
+      "tag": "div",
+      "cls": "px-3 pb-3",
+      "text": "at the start the scan recognizes itself: one constraint pulls the whole map truestart nodeloop closure32 cmmax residual after closure≤ 7 cm",
+      "textLen": 139,
+      "hasSvg": false,
+      "ctl": false,
+      "label": null,
+      "kind": "LOST-text"
+     }
+    ],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-rb-slam-en-360-s5",
+   "concept": "rb-slam",
+   "course": "robotics",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 1,
+    "hiddenCount": 1,
+    "hidden": [
+     {
+      "tag": "div",
+      "cls": "px-3 pb-3",
+      "text": "a clean map and a true pose — the goal of every indoor robotcoverage81%in the real worldhome vacuumwarehouse aislesindoor drivinga solved pu",
+      "textLen": 172,
+      "hasSvg": false,
+      "ctl": false,
+      "label": null,
+      "kind": "LOST-text"
+     }
+    ],
+    "scopeProof": "header-collapsed"
+   }
+  },
+  {
+   "key": "svgstar-rb-vision-en-360-s1",
+   "concept": "rb-vision",
+   "course": "robotics",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-vision-en-360-s2",
+   "concept": "rb-vision",
+   "course": "robotics",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-vision-en-360-s3",
+   "concept": "rb-vision",
+   "course": "robotics",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-vision-en-360-s4",
+   "concept": "rb-vision",
+   "course": "robotics",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-rb-vision-en-360-s5",
+   "concept": "rb-vision",
+   "course": "robotics",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-conditions-en-360-s1",
+   "concept": "py-conditions",
+   "course": "python",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-conditions-en-360-s2",
+   "concept": "py-conditions",
+   "course": "python",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-conditions-en-360-s3",
+   "concept": "py-conditions",
+   "course": "python",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-conditions-en-360-s4",
+   "concept": "py-conditions",
+   "course": "python",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-conditions-en-360-s5",
+   "concept": "py-conditions",
+   "course": "python",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-dicts-en-360-s1",
+   "concept": "py-dicts",
+   "course": "python",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-dicts-en-360-s2",
+   "concept": "py-dicts",
+   "course": "python",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-dicts-en-360-s3",
+   "concept": "py-dicts",
+   "course": "python",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-dicts-en-360-s4",
+   "concept": "py-dicts",
+   "course": "python",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-dicts-en-360-s5",
+   "concept": "py-dicts",
+   "course": "python",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-exceptions-en-360-s1",
+   "concept": "py-exceptions",
+   "course": "python",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-exceptions-en-360-s2",
+   "concept": "py-exceptions",
+   "course": "python",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-exceptions-en-360-s3",
+   "concept": "py-exceptions",
+   "course": "python",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-exceptions-en-360-s4",
+   "concept": "py-exceptions",
+   "course": "python",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-exceptions-en-360-s5",
+   "concept": "py-exceptions",
+   "course": "python",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-files-en-360-s1",
+   "concept": "py-files",
+   "course": "python",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-files-en-360-s2",
+   "concept": "py-files",
+   "course": "python",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-files-en-360-s3",
+   "concept": "py-files",
+   "course": "python",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-files-en-360-s4",
+   "concept": "py-files",
+   "course": "python",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-files-en-360-s5",
+   "concept": "py-files",
+   "course": "python",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-functions-en-360-s1",
+   "concept": "py-functions",
+   "course": "python",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-functions-en-360-s2",
+   "concept": "py-functions",
+   "course": "python",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-functions-en-360-s3",
+   "concept": "py-functions",
+   "course": "python",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-functions-en-360-s4",
+   "concept": "py-functions",
+   "course": "python",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-functions-en-360-s5",
+   "concept": "py-functions",
+   "course": "python",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-libraries-en-360-s1",
+   "concept": "py-libraries",
+   "course": "python",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-libraries-en-360-s2",
+   "concept": "py-libraries",
+   "course": "python",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-libraries-en-360-s3",
+   "concept": "py-libraries",
+   "course": "python",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-libraries-en-360-s4",
+   "concept": "py-libraries",
+   "course": "python",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-libraries-en-360-s5",
+   "concept": "py-libraries",
+   "course": "python",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-lists-en-360-s1",
+   "concept": "py-lists",
+   "course": "python",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-lists-en-360-s2",
+   "concept": "py-lists",
+   "course": "python",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-lists-en-360-s3",
+   "concept": "py-lists",
+   "course": "python",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-lists-en-360-s4",
+   "concept": "py-lists",
+   "course": "python",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-lists-en-360-s5",
+   "concept": "py-lists",
+   "course": "python",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-loops-en-360-s1",
+   "concept": "py-loops",
+   "course": "python",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-loops-en-360-s2",
+   "concept": "py-loops",
+   "course": "python",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-loops-en-360-s3",
+   "concept": "py-loops",
+   "course": "python",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-loops-en-360-s4",
+   "concept": "py-loops",
+   "course": "python",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-loops-en-360-s5",
+   "concept": "py-loops",
+   "course": "python",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-modules-en-360-s1",
+   "concept": "py-modules",
+   "course": "python",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-modules-en-360-s2",
+   "concept": "py-modules",
+   "course": "python",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-modules-en-360-s3",
+   "concept": "py-modules",
+   "course": "python",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-modules-en-360-s4",
+   "concept": "py-modules",
+   "course": "python",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-modules-en-360-s5",
+   "concept": "py-modules",
+   "course": "python",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-oop-en-360-s1",
+   "concept": "py-oop",
+   "course": "python",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-oop-en-360-s2",
+   "concept": "py-oop",
+   "course": "python",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-oop-en-360-s3",
+   "concept": "py-oop",
+   "course": "python",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-oop-en-360-s4",
+   "concept": "py-oop",
+   "course": "python",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-oop-en-360-s5",
+   "concept": "py-oop",
+   "course": "python",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-operators-en-360-s1",
+   "concept": "py-operators",
+   "course": "python",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-operators-en-360-s2",
+   "concept": "py-operators",
+   "course": "python",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-operators-en-360-s3",
+   "concept": "py-operators",
+   "course": "python",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-operators-en-360-s4",
+   "concept": "py-operators",
+   "course": "python",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-operators-en-360-s5",
+   "concept": "py-operators",
+   "course": "python",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-sets-en-360-s1",
+   "concept": "py-sets",
+   "course": "python",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-sets-en-360-s2",
+   "concept": "py-sets",
+   "course": "python",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-sets-en-360-s3",
+   "concept": "py-sets",
+   "course": "python",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-sets-en-360-s4",
+   "concept": "py-sets",
+   "course": "python",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-sets-en-360-s5",
+   "concept": "py-sets",
+   "course": "python",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-tuples-en-360-s1",
+   "concept": "py-tuples",
+   "course": "python",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-tuples-en-360-s2",
+   "concept": "py-tuples",
+   "course": "python",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-tuples-en-360-s3",
+   "concept": "py-tuples",
+   "course": "python",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-tuples-en-360-s4",
+   "concept": "py-tuples",
+   "course": "python",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-tuples-en-360-s5",
+   "concept": "py-tuples",
+   "course": "python",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-types-en-360-s1",
+   "concept": "py-types",
+   "course": "python",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-types-en-360-s2",
+   "concept": "py-types",
+   "course": "python",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-types-en-360-s3",
+   "concept": "py-types",
+   "course": "python",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-types-en-360-s4",
+   "concept": "py-types",
+   "course": "python",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-types-en-360-s5",
+   "concept": "py-types",
+   "course": "python",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-variables-en-360-s1",
+   "concept": "py-variables",
+   "course": "python",
+   "loc": "en",
+   "step": 1,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-variables-en-360-s2",
+   "concept": "py-variables",
+   "course": "python",
+   "loc": "en",
+   "step": 2,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-variables-en-360-s3",
+   "concept": "py-variables",
+   "course": "python",
+   "loc": "en",
+   "step": 3,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-variables-en-360-s4",
+   "concept": "py-variables",
+   "course": "python",
+   "loc": "en",
+   "step": 4,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  },
+  {
+   "key": "svgstar-py-variables-en-360-s5",
+   "concept": "py-variables",
+   "course": "python",
+   "loc": "en",
+   "step": 5,
+   "m": {
+    "matches": 0,
+    "hiddenCount": 0,
+    "hidden": [],
+    "scopeProof": "no-inband-header"
+   }
+  }
+ ]
+}

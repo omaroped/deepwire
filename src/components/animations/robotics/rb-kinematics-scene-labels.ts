@@ -51,6 +51,7 @@ export interface RbKinematicsLabels {
      per lang (the one-glyph class, vpn/tcp-udp precedent). */
   dofFromTo: string;
   verdict: string;
+  counter: string;
 }
 
 export const RB_KINEMATICS_SCENE_LABELS: Record<"ar" | "en", RbKinematicsLabels> = {
@@ -88,6 +89,7 @@ export const RB_KINEMATICS_SCENE_LABELS: Record<"ar" | "en", RbKinematicsLabels>
        Do NOT token-reverse this string and do NOT re-Latinize the digits —
        the ar-digits law L4 pins it exactly (docs/evidence/D/FL63/r2). */
     dofFromTo: "٣ ← ٦",
+    counter: "٦",
     verdict: "ستة مفاصل تمنح موضعًا واتجاهًا معًا",
   },
   en: {
@@ -132,6 +134,7 @@ export const RB_KINEMATICS_SCENE_LABELS: Record<"ar" | "en", RbKinematicsLabels>
        short lines, every cell now holds >= 4 px on both edges. AR untouched. */
     s5Hint: "position needs three numbers — orientation three more — six suffice",
     dofFromTo: "3 → 6",
+    counter: "6",
     verdict: "six joints give position and orientation",
   },
 };

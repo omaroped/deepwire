@@ -1,0 +1,10 @@
+✗ rbsafety-ar-390-s4 — gripper touches/overlaps cart: air -28.0 < 8 px
+✗ rbsafety-en-390-s4 — gripper touches/overlaps cart: air -28.0 < 8 px
+✗ rbsafety-ar-360-s4 — gripper touches/overlaps cart: air -25.5 < 8 px
+✗ rbsafety-en-360-s4 — gripper touches/overlaps cart: air -25.5 < 8 px
+
+rb-safety-phone-fit: FAIL (0/4 passed, 4 red)
+  RED: rbsafety-ar-390-s4: gripper touches/overlaps cart: air -28.0 < 8 px
+  RED: rbsafety-en-390-s4: gripper touches/overlaps cart: air -28.0 < 8 px
+  RED: rbsafety-ar-360-s4: gripper touches/overlaps cart: air -25.5 < 8 px
+  RED: rbsafety-en-360-s4: gripper touches/overlaps cart: air -25.5 < 8 px

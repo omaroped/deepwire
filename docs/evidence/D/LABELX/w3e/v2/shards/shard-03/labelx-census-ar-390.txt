@@ -1,0 +1,39 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 8 concepts · langs=ar · viewports=390x844
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T06:59:54.314Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=11 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-03/shots)
+rows: 16 total · 11 geometry finding row(s) across 2 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED robotics/rb-pid@390:ar:s1:label-crosses-line:الهدف المطلوب@77,235|path@125,234,142x12
+    «الهدف المطلوب» (77,235) crossed by a path sw=2.4 near (150,238)
+RED robotics/rb-pid@390:ar:s2:label-crosses-line:فجوة الخطأ@258,296|line@283,284,0x35
+    «فجوة الخطأ» (258,296) crossed by a line sw=2.0 near (283,296)
+RED robotics/rb-pid@390:ar:s4:label-crosses-label:٢٠@332,294|الزمن · ث@306,308
+    «٢٠» (332,294) ∩ «الزمن · ث» (306,308) by 11×4 px
+RED robotics/rb-pid@390:ar:s4:label-crosses-label:P@315,331|I@317,344
+    «P» (315,331) ∩ «I» (317,344) by 6×4 px
+RED robotics/rb-pid@390:ar:s4:label-crosses-label:I@317,344|D@315,358
+    «I» (317,344) ∩ «D» (315,358) by 6×4 px
+RED robotics/rb-kinematics@390:ar:s3:label-crosses-line:١@169,379|line@154,363,19x22
+    «١» (169,379) crossed by a line sw=2.0 near (169,381)
+RED robotics/rb-kinematics@390:ar:s4:label-crosses-line:x@218,405|path@169,414,52x21
+    «x» (218,405) crossed by a path sw=1.4 near (218,414)
+RED robotics/rb-kinematics@390:ar:s4:label-crosses-line:y@191,380|line@195,397,0x14
+    «y» (191,380) crossed by a line sw=1.6 near (195,397)
+RED robotics/rb-kinematics@390:ar:s5:label-crosses-line:R = ٠.٩٩ م@225,432|line@141,435,108x0
+    «R = ٠.٩٩ م» (225,432) crossed by a line sw=2.0 near (226,435)
+RED robotics/rb-kinematics@390:ar:s5:label-crosses-line:R = ٠.٩٩ م@225,432|line@226,435,6x8
+    «R = ٠.٩٩ م» (225,432) crossed by a line sw=1.6 near (232,435)
+RED robotics/rb-kinematics@390:ar:s5:label-crosses-line:R = ٠.٩٩ م@225,432|line@238,435,6x8
+    «R = ٠.٩٩ م» (225,432) crossed by a line sw=1.6 near (244,435)
+RED robotics/rb-ik@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-ik@390:ar:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-ik@390:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-ik@390:ar:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-ik@390:ar:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)

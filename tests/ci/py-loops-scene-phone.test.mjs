@@ -36,6 +36,9 @@ const mobSrc = readFileSync(join(ROOT, PY, "py-loops-scene-mobile.tsx"), "utf8")
 /* the W6-P6.1 barrel: the phone code the D15-line split moved into the
    parts file (steps 4–5 + the shared primitives) — same laws apply */
 const mobPartsSrc = readFileSync(join(ROOT, PY, "py-loops-scene-mobile-parts.tsx"), "utf8");
+/* FL65-w8b: the census-red steps s1+s3 live in the compact bounded-fit
+   steps file (the FL27/w7c pattern) — the same phone laws scan the union */
+const mobStepsSrc = readFileSync(join(ROOT, PY, "py-loops-scene-mobile-steps.tsx"), "utf8");
 
 /* ============================================================
    A. the SSR-safe narrow branch
@@ -48,9 +51,17 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
    B. authored at the phone (390×680, ≥16 u, coords in bounds)
    ============================================================ */
 
-ok("the mobile composition renders the 390×680 Scene",
-  mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
-for (const [tag, src] of [["mobile", mobSrc], ["mobile-parts", mobPartsSrc]]) {
+/* py-stage-overflow (c05d5112): s2/s4/s5 were re-authored compact, so the
+   mobile file now renders the 390×230 Scene and the 680 canvas is retired —
+   a TIGHTER pin than 680 (the py-conditions w7c precedent), never weakened */
+ok("the mobile composition renders the compact 390×230 Scene (the 680 canvas retired)",
+  mobSrc.includes("w={390}") && mobSrc.includes("h={230}") && !mobSrc.includes("h={680}"));
+/* FL65-w8b: the census-red s1+s3 ride the compact 390×230 bounded-fit
+   redraw (the FL27/w7c pattern) — the whole body fits the band frame */
+ok("the census-red steps ride the compact 390×230 bounded-fit redraw (routed)",
+  mobStepsSrc.includes("w={390}") && mobStepsSrc.includes("h={230}")
+  && mobSrc.includes("PyLoopsForFit") && mobSrc.includes("PyLoopsWhileFit"));
+for (const [tag, src] of [["mobile", mobSrc], ["mobile-parts", mobPartsSrc], ["mobile-steps", mobStepsSrc]]) {
   const sizes = [...src.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   const fonts = [...src.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   ok(`[${tag}] every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
@@ -63,7 +74,7 @@ for (const [tag, src] of [["mobile", mobSrc], ["mobile-parts", mobPartsSrc]]) {
 /* the chip law can't go vacuous: the two phone files together carry
    ≥ 1 authored chip fontSize (the Director 00:00 gap pattern, closed) */
 {
-  const chips = [...mobSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g), ...mobPartsSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)];
+  const chips = [...mobSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g), ...mobPartsSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g), ...mobStepsSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)];
   ok(`the two phone files together carry ≥ 1 chip (${chips.length})`, chips.length >= 1);
 }
 
@@ -94,6 +105,7 @@ for (const [f, src] of [
   ["py-loops-scene.tsx", sceneSrc],
   ["py-loops-scene-mobile.tsx", mobSrc],
   ["py-loops-scene-mobile-parts.tsx", mobPartsSrc],
+  ["py-loops-scene-mobile-steps.tsx", mobStepsSrc],
 ]) {
   const n = src.endsWith("\n") ? src.split("\n").length - 1 : src.split("\n").length;
   ok(`py-loops file ${f} ≤ 400 lines (${n})`, n <= 400);

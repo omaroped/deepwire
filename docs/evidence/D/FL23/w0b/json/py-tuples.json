@@ -1,0 +1,27 @@
+{
+ "id": "py-tuples",
+ "course": "python",
+ "url": "http://localhost:3000/ar/python/py-tuples?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/py-tuples-f0.png",
+  "/tmp/loopcensus/shots/py-tuples-f1.png",
+  "/tmp/loopcensus/shots/py-tuples-f2.png",
+  "/tmp/loopcensus/shots/py-tuples-f3.png",
+  "/tmp/loopcensus/shots/py-tuples-f4.png",
+  "/tmp/loopcensus/shots/py-tuples-f5.png",
+  "/tmp/loopcensus/shots/py-tuples-f6.png",
+  "/tmp/loopcensus/shots/py-tuples-f7.png"
+ ],
+ "error": null,
+ "animCount": 16,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 16
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

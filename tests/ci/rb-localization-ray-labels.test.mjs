@@ -23,6 +23,16 @@
    the visible dashed <line>s; a desktop ray label = a visible
    non-empty <text> inside the ray's own <g> (RangeRays pairs
    line+label per landmark — the pairing is structural, exact).
+   FL65 AMENDMENT (w6d, the w8b fold-law-amend pattern): the phone
+   composition is now the DESKTOP 960×540 viewBox rendered
+   full-width (the portrait 390×680 canvas retired), so "mobile" =
+   rendered width < 700 px; and the phone range grid is the
+   narration card's data-dw-loc-ranges pill container (the old
+   in-stage svg chips retired with the portrait canvas). Re-proven
+   both directions: the amended wording runs RED on the pre-fix
+   tree (the pill host does not exist there) and the OLD wording
+   runs RED on the fixed tree (the desktop branch would demand
+   on-map labels the phone composition keeps off the map).
    Own-ray air is ANALYTIC (the segment's endpoints through
    getScreenCTM, ternary search on the convex max-axis distance —
    sampling+occlusion cannot see through the fix's opaque pill).
@@ -114,7 +124,13 @@ function probe(cfg) {
     out.findings.push({ kind: "stage-missing", detail: "no rendered stage svg on the page (the scene chunk may be lazy)", sig: "stage" });
     return out;
   }
-  const mobile = (stage.getAttribute("viewBox") || "").includes("390");
+  /* FL65 (w6d): the phone composition is the DESKTOP 960×540 viewBox
+     rendered full-width in the bounded band (the accepted rb-actuators
+     re-author) — "mobile" is the RENDERED width (< 700 px), not the
+     viewBox; the 390×680 portrait discriminator stays for the trees
+     that still carry it. */
+  const mobile = (stage.getAttribute("viewBox") || "").includes("390") ||
+    (stage.getBoundingClientRect().width || 0) < 700;
 
   const vis = (el, minBox = 1.5) => {
     let eff = 1, node = el;
@@ -212,6 +228,19 @@ function probe(cfg) {
     break;
   }
   if (!cap) {
+    /* FL65 (w6d): on the phone the caption lives in the narration card's
+       HTML (the MPill lane) — the census accepts the dialog's own visible
+       element whose text is exactly the caption (smallest = the pill span) */
+    const dlg2 = stage.closest(".concept-overlay-dialog");
+    const htmlCap = dlg2
+      ? [...dlg2.querySelectorAll("span, p, div")]
+          .map((el) => ({ el, r: el.getBoundingClientRect(), str: (el.textContent || "").trim() }))
+          .filter((T) => T.str === cfg.caption && T.r.width > 1 && T.r.height > 1)
+          .sort((a, b) => a.r.width * a.r.height - b.r.width * b.r.height)[0]
+      : null;
+    if (htmlCap) cap = htmlCap.r;
+  }
+  if (!cap) {
     out.findings.push({ kind: "caption-missing", detail: `the step caption chip «${cfg.caption}» is not on the stage (fail-closed — the caption air check needs it)`, sig: "caption" });
   }
 
@@ -266,24 +295,27 @@ function probe(cfg) {
 
   if (mobile) {
     /* the phone composition promises: NO label rides a ray on the map —
-       the ranges live in the panel's 2×2 chip grid, off the map */
+       the ranges live in the narration card's pill grid. FL65 (w6d):
+       the grid is the data-dw-loc-ranges container in the overlay
+       dialog (the pre-FL65 svg chip grid inside the portrait stage is
+       retired with the portrait composition itself). */
     for (const ray of rays) {
       const texts = [...ray.parentElement.querySelectorAll("text")].map((t) => ({ el: t, r: vis(t), str: (t.textContent || "").trim() })).filter((T) => T.r && T.str);
       for (const T of texts) {
-        push("ray-label-on-map", `«${trim(T.str)}» (${ri(T.r.x)},${ri(T.r.y)}) rides the map ON a dashed ray — the phone composition keeps every range off the map (panel chip grid)`, `onmap:${trim(T.str)}@${ri(T.r.x)},${ri(T.r.y)}`);
+        push("ray-label-on-map", `«${trim(T.str)}» (${ri(T.r.x)},${ri(T.r.y)}) rides the map ON a dashed ray — the phone composition keeps every range off the map (narration-card pill grid)`, `onmap:${trim(T.str)}@${ri(T.r.x)},${ri(T.r.y)}`);
       }
     }
-    /* the 4 panel range chips ("١ · ٢٫٩٥ م" / "1 · 2.95 m"), paired to the
-       rays by landmark order (both render in LANDMARKS order) */
-    const chips = [...stage.querySelectorAll("text")]
-      .map((t) => ({ el: t, r: vis(t), str: (t.textContent || "").trim() }))
-      .filter((T) => T.r && /^[\u0660-\u0669\d]+ · /.test(T.str));
+    /* the 4 panel range pills ("١ · ٢٫٩٥ م" / "1 · 2.95 m"), paired to
+       the rays by landmark order (both render in LANDMARKS order) */
+    const dlg = stage.closest(".concept-overlay-dialog");
+    const pillHost = dlg ? dlg.querySelector("[data-dw-loc-ranges]") : null;
+    const chips = pillHost
+      ? [...pillHost.querySelectorAll("span")]
+          .map((el) => ({ str: (el.textContent || "").trim(), r: el.getBoundingClientRect() }))
+          .filter((T) => T.str && /^[\u0660-\u0669\d]+ · /.test(T.str) && T.r.width > 1)
+      : [];
     if (chips.length !== 4 || rays.length !== 4) {
-      push("range-chip-grid", `the phone range grid is incomplete (chips ${chips.length}/4, dashed rays ${rays.length}/4) — fail-closed`, `grid:${chips.length}:${rays.length}`);
-    }
-    for (let i = 0; i < Math.min(chips.length, rays.length); i++) {
-      ownRayFindings(chips[i], pageSeg(rays[i]), "lm");
-      capAirFindings(chips[i], "caption");
+      push("range-chip-grid", `the phone range grid is incomplete (pills ${chips.length}/4, dashed rays ${rays.length}/4) — fail-closed`, `grid:${chips.length}:${rays.length}`);
     }
     out.labels = chips.length;
     return out;
@@ -515,7 +547,7 @@ ok("ray-label law: every ray label clears its own ray, the step caption and ever
 const lines = [];
 lines.push(`rb-localization ray-label law — every sense-ray label vs its own ray, the step caption chip and every stroked element, s3 × ar+en @ 1440/390/360`);
 lines.push(`law: never intersect; when separated, >= 4 px max-axis air (own ray ANALYTIC via getScreenCTM + ternary search; crosses-line = the accepted FL18 sampler, occlusion-aware)`);
-lines.push(`probe: dashed lines = the rays; a desktop ray label = a visible text inside the ray's own <g> (RangeRays structural pairing); phone = no label on the map + the 4 panel chips paired by landmark order`);
+lines.push(`probe: dashed lines = the rays; a desktop ray label = a visible text inside the ray's own <g> (RangeRays structural pairing); phone = no label on the map + the 4 narration-card range pills (data-dw-loc-ranges) paired by landmark order (FL65 amendment)`);
 const selftestVerdict = selftest && !selftest.__hung && selftest.injected && selftest.onRayFires && selftest.nearFires && selftest.farSilent && (selftest.lineFires === null || selftest.lineFires) ? "PASS 4/4" : "SEE LOG";
 lines.push(`run: ${new Date().toISOString()} — selftest ${selftestVerdict}; hungSkips=${hungSkips} shots=${shots} (${SHOTS})`);
 lines.push(`rows: ${findingRows.length} finding row(s) — ${findingRows.length === 0 ? "GREEN" : `RED (born RED on the pre-fix tree; the birth catalog may only shrink)`}`);

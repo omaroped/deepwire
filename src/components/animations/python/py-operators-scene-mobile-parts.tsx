@@ -45,6 +45,13 @@ export function Hint({ text }: { text: string }) {
   return <>{lines.map((ln, i) => <Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>)}</>;
 }
 
+/* the compact (390x230) hint lane: <= 2 lines above the code row at y 58 */
+export function HintC({ text }: { text: string }) {
+  const lines = wrapLines(text).slice(0, 2);
+  const ys = lines.length >= 2 ? [24, 46] : [36];
+  return <>{lines.map((ln, i) => <Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>)}</>;
+}
+
 export function MCard({ children }: { children: React.ReactNode }) {
   return (
     <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>

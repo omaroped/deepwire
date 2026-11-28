@@ -175,6 +175,7 @@ export function MStepChain({ labels: L }: { labels: DNSLabels }) {
       <MPanel>
         <MHint text={L.chainHint} />
         <MRow label={L.questions} value={L.questionsValue} color={CYAN} />
+        {L.rowsChain.map(([k, v]) => <MRow key={k} label={k} value={v} />)}
       </MPanel>
     </motion.div>
   );
@@ -215,6 +216,7 @@ export function MStepRoot({ labels: L }: { labels: DNSLabels }) {
       <MPanel>
         <MHint text={L.rootNoteText} />
         <MHint text={L.rootHint} />
+        {L.rowsRoot.map(([k, v]) => <MRow key={k} label={k} value={v} />)}
       </MPanel>
     </motion.div>
   );

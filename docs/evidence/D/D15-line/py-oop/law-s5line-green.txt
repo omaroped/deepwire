@@ -1,0 +1,42 @@
+# py-oop s5 line-3 law — GREEN after the scene fix (ORDERS c58ed614 item 1)
+# date: 2026-11-05T18:18Z  head: b672cbbf
+# fix: py-oop-scene-mobile-parts.tsx StepSuper — panel row 3 self.altitude = 0, active={u >= 0.72 ? 2 : 1}, table y178→202, MClassBox h64→58 @ y316/382; desktop py-oop-scene.tsx StepSuper — the same row 3 + stepped active
+# cmd: bun tests/ci/py-oop-scene-phone.test.mjs
+✓ the scene owns the SSR-safe narrow branch (useNarrowViewport 640)
+✓ the mobile composition renders the 390×680 Scene
+✓ every authored Lbl size ≥ 16 u (min 16)
+✓ every authored chip fontSize ≥ 16 u (min 16)
+✓ all 44 literal x coordinates inside 0..390
+✓ all 44 literal y coordinates inside 0..680
+✓ the mobile file imports the typed labels (no inline catalog)
+✓ py-oop EN label title carries no Arabic-Indic digits
+✓ py-oop EN label s1Hint carries no Arabic-Indic digits
+✓ py-oop EN label s2Hint carries no Arabic-Indic digits
+✓ py-oop EN label s3Hint carries no Arabic-Indic digits
+✓ py-oop EN label s4Hint carries no Arabic-Indic digits
+✓ py-oop EN label s5Hint carries no Arabic-Indic digits
+✓ py-oop EN label blueprint carries no Arabic-Indic digits
+✓ py-oop EN label className carries no Arabic-Indic digits
+✓ py-oop EN label birth carries no Arabic-Indic digits
+✓ py-oop EN label initChip carries no Arabic-Indic digits
+✓ py-oop EN label attributes carries no Arabic-Indic digits
+✓ py-oop EN label methods carries no Arabic-Indic digits
+✓ py-oop EN label inheritance carries no Arabic-Indic digits
+✓ py-oop EN label childClass carries no Arabic-Indic digits
+✓ py-oop EN label superChip carries no Arabic-Indic digits
+✓ py-oop EN label parentRuns carries no Arabic-Indic digits
+✓ py-oop EN label thenChild carries no Arabic-Indic digits
+✓ py-oop EN label noInstances carries no Arabic-Indic digits
+✓ py-oop EN label moveResult carries no Arabic-Indic digits
+✓ py-oop EN label privateNote carries no Arabic-Indic digits
+✓ py-oop EN label inheritedKit carries no Arabic-Indic digits
+✓ py-oop EN label ownAdd carries no Arabic-Indic digits
+✓ py-oop EN label droneInherits carries no Arabic-Indic digits
+✓ py-oop EN label varsTitle carries no Arabic-Indic digits
+✓ py-oop file py-oop-scene.tsx ≤ 400 lines (397)
+✓ py-oop file py-oop-scene-mobile.tsx ≤ 400 lines (183)
+✓ py-oop file py-oop-scene-mobile-parts.tsx ≤ 400 lines (303)
+✓ s5 panel adds line 3 self.altitude = 0 (the child continues)
+✓ the s5 bar steps to row 3 at the settled state (u >= 0.72)
+✓ the census oracle's py-oop s5 line is self.altitude = 0
+LAW-RC=0

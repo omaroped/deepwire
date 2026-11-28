@@ -215,7 +215,7 @@ export function StepRaise({ labels: L }: { labels: PyExceptionsLabels }) {
         transition={{ delay: 1.4, duration: 1.1, times: [0, 0.25, 0.5, 0.75, 1], ease: "linear", opacity: { delay: 1.4, duration: 1.1, times: [0, 0.06, 0.85, 0.97, 1] } }}>
         <ErrorDot />
       </motion.g>
-      <Chip x={440} y={400} label={L.raiseChip} color={DANGER} fontSize={11.5} h={26} w={100} />
+      <Chip x={440} y={400} label={L.raiseChip} color={DANGER} fontSize={13} h={26} w={100} />
 
       {/* the broadcast rings + the received error */}
       {[0, 1, 2].map((i) => (

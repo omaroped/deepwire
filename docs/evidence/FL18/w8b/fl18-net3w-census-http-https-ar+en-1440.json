@@ -1,0 +1,54 @@
+{
+ "scope": {
+  "course": "networking",
+  "langs": [
+   "ar",
+   "en"
+  ],
+  "vws": [
+   1440
+  ]
+ },
+ "rows": [
+  {
+   "course": "networking",
+   "id": "http-https",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«articles/7» (541,389) crossed by a path sw=2.4 near (554,406)",
+   "sig": "articles/7@541,389|path@554,406,0x20"
+  },
+  {
+   "course": "networking",
+   "id": "http-https",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«articles/7» (541,614) crossed by a path sw=2.4 near (554,630)",
+   "sig": "articles/7@541,614|path@554,630,0x20"
+  },
+  {
+   "course": "networking",
+   "id": "http-https",
+   "vw": 1440,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«articles/7» (541,389) crossed by a path sw=2.4 near (554,406)",
+   "sig": "articles/7@541,389|path@554,406,0x20"
+  },
+  {
+   "course": "networking",
+   "id": "http-https",
+   "vw": 1440,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«articles/7» (541,614) crossed by a path sw=2.4 near (554,630)",
+   "sig": "articles/7@541,614|path@554,630,0x20"
+  }
+ ]
+}

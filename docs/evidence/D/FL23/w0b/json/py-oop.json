@@ -1,0 +1,27 @@
+{
+ "id": "py-oop",
+ "course": "python",
+ "url": "http://localhost:3000/ar/python/py-oop?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/py-oop-f0.png",
+  "/tmp/loopcensus/shots/py-oop-f1.png",
+  "/tmp/loopcensus/shots/py-oop-f2.png",
+  "/tmp/loopcensus/shots/py-oop-f3.png",
+  "/tmp/loopcensus/shots/py-oop-f4.png",
+  "/tmp/loopcensus/shots/py-oop-f5.png",
+  "/tmp/loopcensus/shots/py-oop-f6.png",
+  "/tmp/loopcensus/shots/py-oop-f7.png"
+ ],
+ "error": null,
+ "animCount": 16,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 16
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

@@ -138,4 +138,12 @@ export const pyConditions: BilingualConcept = {
     ar: "مصباح الشرط يضيء فتُنفَّذ كتلة if المتزاحة، ثم ينطفئ فتتبادل معها كتلة else",
     en: "The condition lamp lights and the indented if block runs, then it dims and the else block takes its turn",
   },
+  motionIdeas: [
+    {
+      id: "failed-test-flash",
+      ar: "إطار شرط if يومض أحمر مرة واحدة حين يُقيَّم خطأ — البوابة تبقى مغلقة",
+      en: "the if test's frame flashes red once when it evaluates False — the gate stays shut",
+      steps: [],
+    },
+  ],
 };

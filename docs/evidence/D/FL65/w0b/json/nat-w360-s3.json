@@ -1,0 +1,64 @@
+{
+ "key": "nat-w360-s3",
+ "id": "nat",
+ "course": "networking",
+ "lang": "ar",
+ "w": 360,
+ "h": 740,
+ "step": 3,
+ "url": "http://127.0.0.1:3100/ar/networking/nat?step=3",
+ "error": null,
+ "m": {
+  "vw": {
+   "w": 360,
+   "h": 740
+  },
+  "vv": {
+   "scale": 1,
+   "w": 360,
+   "h": 740
+  },
+  "consent": {
+   "barVisible": false
+  },
+  "stage": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 240
+   },
+   "clipPx": 56,
+   "svg": {
+    "t": 0,
+    "b": 0,
+    "h": 0,
+    "w": 0
+   },
+   "svgOver": -368,
+   "clipped": true
+  },
+  "narr": {
+   "card": {
+    "t": 0,
+    "b": 0,
+    "h": 0
+   },
+   "onScreen": false,
+   "flowCh": 0,
+   "flowSh": 0,
+   "flowT": 0,
+   "flowB": 0,
+   "flowVisible": false,
+   "internalClip": 0
+  },
+  "controls": {
+   "offenders": [],
+   "count": 5,
+   "v2": true,
+   "visible": true
+  },
+  "dialog": true,
+  "dialogScrollTop": 0
+ }
+}

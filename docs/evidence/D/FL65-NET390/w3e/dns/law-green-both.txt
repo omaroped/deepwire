@@ -1,0 +1,5 @@
+# dns-band-fit green — 2026-11-05T19:34:48.772Z
+contract: at 390 the dns band svg fits the bounded .dw-stage-frame window at rest (box inside, clipPx <= 1) AND the fixed title box holds the whole 16 px title AND the svg top is lang-independent (|EN-AR| <= 1 px, s1..s5) — the NET-390 header class
+slices: DNS_BF_VW=* DNS_BF_LOC=* DNS_BF_STEPS=*
+ROW COUNT: 15 rows, 0 red
+failures: 0

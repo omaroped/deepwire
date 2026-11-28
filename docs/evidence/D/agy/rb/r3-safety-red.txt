@@ -1,0 +1,6 @@
+✗ rbsafety-ar-1440-s4 — subtitle line crossed by: person figure, cart dashed zone circle
+✗ rbsafety-en-1440-s4 — subtitle line crossed by: person figure, cart dashed zone circle, cart dashed zone circle
+
+rb-safety-phone-fit: FAIL (0/2 passed, 2 red)
+  RED: rbsafety-ar-1440-s4: subtitle line crossed by: person figure, cart dashed zone circle
+  RED: rbsafety-en-1440-s4: subtitle line crossed by: person figure, cart dashed zone circle, cart dashed zone circle

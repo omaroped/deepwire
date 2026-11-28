@@ -1,0 +1,9 @@
+ok judge control flags pre-fix shapes (6/6)
+x  useNarrowViewport: initializes from matchMedia on client (no desktop mount on phones)
+x  overlay: DeepDive is code-split via dynamic import
+x  overlay: QuizPanel is code-split via dynamic import
+x  MPanel: initializes narration target eagerly on client
+ok dhcp-scene: switches to phone composition below 640 px
+ok dhcp-scene: renders MDhcpStage on phone
+
+x d19-dhcp-boot: 4 failure(s)

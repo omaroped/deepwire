@@ -14,6 +14,7 @@
 import { motion } from "framer-motion";
 import { Lbl, Chip } from "../shared";
 import { covarianceToEllipse, fitView, q2, arDigits, type View, type WorldPt } from "./rb-kit";
+import { ROOM_BOUNDS } from "@/lib/localization/scenario";
 
 /* ---------- palette (the kit's dark tokens) ---------- */
 export const ACC = "var(--mod-robotics)";
@@ -60,20 +61,45 @@ export interface Tick {
    Plain <line> elements recomputed per render — NO per-particle
    framer-motion; the whole cloud fades in as ONE motion.g. Every
    endpoint passes through the kit view (q2). */
-export function TickCloud({ view, ticks, color = VIOLET, delay = 0 }: {
+export function TickCloud({ view, ticks, color = VIOLET, delay = 0, clipTo = ROOM_BOUNDS }: {
   view: View;
   ticks: readonly Tick[];
   color?: string;
   delay?: number;
+  /** LABELX: the world-space clip every tick must live inside (default
+      ROOM_BOUNDS — the belief cloud IS a map belief, ORDERS 07:18 item
+      2: a particle drawn outside the room walls teaches "the robot
+      believes itself outside the map", so the POSITION clamps too, not
+      only the tick length). Both cuts keep the drawn heading exact:
+      the tip is SHORTENED ALONG ITS OWN HEADING (the ray-box exit
+      scale, ORDERS d6476521 — the old clamp moved x and y
+      independently, which bends the drawn heading whenever one axis
+      hits the wall and the other does not, the tick lied about the
+      measured angle), and the base SLIDES ALONG THE BOX EDGE to the
+      nearest inside point (a min/max on each world axis — the heading
+      angle t.th is never recomputed from the clamped offset). */
+  clipTo?: { minX: number; minY: number; maxX: number; maxY: number };
 }) {
   return (
     <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay, duration: 0.5 }}>
       {ticks.map((t, i) => {
-        const c = view.toScreen({ x: t.x, y: t.y });
-        const tip = view.toScreen({
-          x: q2(t.x + Math.cos(t.th) * TICK_LEN),
-          y: q2(t.y + Math.sin(t.th) * TICK_LEN),
-        });
+        const bx = clipTo ? Math.min(Math.max(t.x, clipTo.minX), clipTo.maxX) : t.x;
+        const by = clipTo ? Math.min(Math.max(t.y, clipTo.minY), clipTo.maxY) : t.y;
+        const c = view.toScreen({ x: bx, y: by });
+        const dx = Math.cos(t.th) * TICK_LEN;
+        const dy = Math.sin(t.th) * TICK_LEN;
+        /* the ray-box exit parameter s in [0, 1]: the largest fraction of
+           the full tick length that still fits the box — scaling the
+           LENGTH keeps the heading exact (an axis-wise clamp does not) */
+        let s = 1;
+        if (clipTo) {
+          if (dx > 0) s = Math.min(s, (clipTo.maxX - bx) / dx);
+          else if (dx < 0) s = Math.min(s, (clipTo.minX - bx) / dx);
+          if (dy > 0) s = Math.min(s, (clipTo.maxY - by) / dy);
+          else if (dy < 0) s = Math.min(s, (clipTo.minY - by) / dy);
+          s = Math.max(0, Math.min(1, s));
+        }
+        const tip = view.toScreen({ x: q2(bx + dx * s), y: q2(by + dy * s) });
         return (
           <line key={i} x1={c.x} y1={c.y} x2={tip.x} y2={tip.y} stroke={color} strokeWidth={t.w} strokeLinecap="round" opacity={t.op} />
         );
@@ -131,9 +157,17 @@ export function RangeRays({ view, from, landmarks, ranges, fmt, color = AMBER, d
           px = -px;
           py = -py;
         }
+        /* LABELX fix (the probe's first real measurements): the ray ran
+           ALL THE WAY to the landmark centre — the last ~11 px crossed
+           the landmark's own id-digit box (16 u mono ≈ 10×19, corner
+           radius 10.7). The ray now STOPS at the halo's edge (r 12),
+           trimmed ALONG ITS OWN HEADING — a length trim, never a bend —
+           so the drawn range line still reads "to the beacon" and the
+           digit stays legible. */
+        const RAY_STOP = 13;
         return (
           <g key={lm.id}>
-            <line x1={o.x} y1={o.y} x2={s.x} y2={s.y} stroke={color} strokeWidth={1.4} strokeDasharray="5 5" opacity={0.8} />
+            <line x1={o.x} y1={o.y} x2={q2(s.x - ux * RAY_STOP)} y2={q2(s.y - uy * RAY_STOP)} stroke={color} strokeWidth={1.4} strokeDasharray="5 5" opacity={0.8} />
             <Chip x={q2(mx + px * RAY_LABEL_OFF)} y={q2(my + py * RAY_LABEL_OFF)} label={fmt(ranges[i])} color={color} fontSize={16} h={26} />
           </g>
         );

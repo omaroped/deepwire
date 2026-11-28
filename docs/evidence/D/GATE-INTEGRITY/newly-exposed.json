@@ -1,0 +1,62 @@
+{
+  "scanned_before": 595,
+  "scanned_after": 604,
+  "newly_exposed_count": 9,
+  "newly_over_budget": 1,
+  "rows": [
+    {
+      "rel": "src/lib/slam/slam.ts",
+      "lines": 468,
+      "budget": 400,
+      "over": true
+    },
+    {
+      "rel": "src/lib/sta/sta.ts",
+      "lines": 337,
+      "budget": 400,
+      "over": false
+    },
+    {
+      "rel": "src/lib/sensors/sensors.ts",
+      "lines": 245,
+      "budget": 400,
+      "over": false
+    },
+    {
+      "rel": "src/lib/search-match.ts",
+      "lines": 164,
+      "budget": 400,
+      "over": false
+    },
+    {
+      "rel": "src/lib/search-index.ts",
+      "lines": 108,
+      "budget": 400,
+      "over": false
+    },
+    {
+      "rel": "src/lib/i18n/locale-path.ts",
+      "lines": 60,
+      "budget": 400,
+      "over": false
+    },
+    {
+      "rel": "src/lib/tutor/types.ts",
+      "lines": 29,
+      "budget": 400,
+      "over": false
+    },
+    {
+      "rel": "src/lib/terms.ts",
+      "lines": 23,
+      "budget": 400,
+      "over": false
+    },
+    {
+      "rel": "src/lib/utils.ts",
+      "lines": 7,
+      "budget": 400,
+      "over": false
+    }
+  ]
+}

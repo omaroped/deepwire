@@ -24,6 +24,8 @@ export interface PyDictsLabels {
   insertionOrder: string;
   comprehension: string;
   varsTitle: string;
+  /* raw dict keys (name, city, age) as the drawer data-attrs */
+  rawKeys: [string, string, string];
 }
 
 export const PY_DICTS_SCENE_LABELS: Record<"ar" | "en", PyDictsLabels> = {
@@ -47,6 +49,7 @@ export const PY_DICTS_SCENE_LABELS: Record<"ar" | "en", PyDictsLabels> = {
     comprehension: "فهم بالقواميس",
     varsTitle: "المتغيرات",
     flowArrow: " ← ",
+    rawKeys: ["الاسم", "المدينة", "العمر"],
   },
   en: {
     lang: "en",
@@ -68,5 +71,6 @@ export const PY_DICTS_SCENE_LABELS: Record<"ar" | "en", PyDictsLabels> = {
     comprehension: "dict comprehension",
     varsTitle: "variables",
     flowArrow: " → ",
+    rawKeys: ["name", "city", "age"],
   },
 };

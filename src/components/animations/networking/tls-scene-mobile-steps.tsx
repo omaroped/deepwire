@@ -152,13 +152,13 @@ export function MStepKeys({ labels: L }: { labels: TlsLabels }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        {keyCard(64, L.clientPrivate, CYAN, `${L.sendsLabel}: A = g^a`)}
-        {keyCard(224, L.serverPrivate, GREEN, `${L.sendsLabel}: B = g^b`)}
+        {keyCard(64, L.clientPrivate, CYAN, `${L.sendsLabel}: ${L.aWire}`)}
+        {keyCard(224, L.serverPrivate, GREEN, `${L.sendsLabel}: ${L.bWire}`)}
         {/* what crosses the wire — A and B, never g^ab. The wire shows in
             the 60 u gap between the chips (450–510) */}
         <line x1={140} y1={416} x2={820} y2={416} stroke="var(--ink-3)" strokeWidth={2.6} />
-        <Chip x={300} y={416} label="A = g^a" color={CYAN} fontSize={40} h={66} w={300} />
-        <Chip x={660} y={416} label="B = g^b" color={GREEN} fontSize={40} h={66} w={300} />
+        <Chip x={300} y={416} label="A = 8" color={CYAN} fontSize={40} h={66} w={300} />
+        <Chip x={660} y={416} label="B = 19" color={GREEN} fontSize={40} h={66} w={300} />
         {/* ORDERS 16:33 must-fix 1: the leader STOPS at chipTop − 4
             (466) and is painted BEFORE the box — no dash ever touches
             the label. The tap's scrambled-bytes strip is gone: at 390
@@ -206,6 +206,7 @@ export function MStepSession({ labels: L }: { labels: TlsLabels }) {
       </MStage>
       <MPanel>
         <MHint text={L.sessionHint} />
+        {L.recordRows.map(([k, v]) => <MRow key={k} label={k} value={v} />)}
         <MRow label={L.symmetricChip} value={L.client} color={CYAN} />
         <MRow label={L.symmetricChip} value={L.server} color={GREEN} />
         <MHint text={L.keyNeverTraveled} />
@@ -245,6 +246,7 @@ export function MStepFinished({ labels: L }: { labels: TlsLabels }) {
         </g>
       </MStage>
       <MPanel>
+        <MRow label={L.macRow[0]} value={L.macRow[1]} color={GREEN} />
         <MHint text={L.finishedHint} />
       </MPanel>
     </motion.div>

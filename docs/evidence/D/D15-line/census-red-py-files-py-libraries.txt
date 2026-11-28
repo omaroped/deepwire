@@ -1,0 +1,27 @@
+== D15 code-line census RED MAP on 9d3e1ec8 (browser real, standalone build) ==
+== py-files + py-libraries: the only concepts with red rows (all 11 others 0 — this session's shards) ==
+   ✗ py-libraries s5 ar@390 line: no highlighted code line anywhere on the stage
+   ✗ py-libraries s5 ar@390 vars: no variables table on the stage
+   ✗ py-files s1 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-files s1 en@390 vars: no variables table on the stage
+   ✗ py-files s2 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-files s2 en@390 vars: no variables table on the stage
+   ✗ py-files s3 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-files s3 en@390 vars: no variables table on the stage
+   ✗ py-files s4 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-files s4 en@390 vars: no variables table on the stage
+   ✗ py-files s5 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-files s5 en@390 vars: no variables table on the stage
+   ✗ py-libraries s1 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-libraries s1 en@390 vars: no variables table on the stage
+   ✗ py-libraries s2 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-libraries s2 en@390 vars: no variables table on the stage
+   ✗ py-libraries s3 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-libraries s3 en@390 vars: no variables table on the stage
+   ✗ py-libraries s4 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-libraries s4 en@390 vars: no variables table on the stage
+   ✗ py-libraries s5 en@390 line: no highlighted code line anywhere on the stage
+   ✗ py-libraries s5 en@390 vars: no variables table on the stage
+shots: /tmp/dw-d15line-shots-CbTX33
+D15 code-line census: 40 RED rows (birth catalog / ratchet mode)
+exit=0

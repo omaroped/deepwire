@@ -1,0 +1,443 @@
+{
+ "scope": {
+  "langs": [
+   "en"
+  ],
+  "vws": [
+   390
+  ],
+  "concepts": 8
+ },
+ "rows": [
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-conditions",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«a» (69,448) crossed by a line sw=3.0 near (70,458)",
+   "sig": "a@69,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«b» (121,448) crossed by a line sw=3.0 near (122,458)",
+   "sig": "b@121,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«c» (174,448) crossed by a line sw=3.0 near (174,458)",
+   "sig": "c@174,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«d» (225,448) crossed by a line sw=3.0 near (226,458)",
+   "sig": "d@225,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«e» (278,448) crossed by a line sw=3.0 near (278,458)",
+   "sig": "e@278,448|line@60,458,270x0"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«d» (225,448) crossed by a circle sw=1.4 near (232,458)",
+   "sig": "d@225,448|circle@205,445,26x26"
+  },
+  {
+   "course": "python",
+   "id": "py-loops",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«قهوة» (134,442) crossed by a path sw=2.4 near (158,442)",
+   "sig": "قهوة@134,442|path@158,435,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«\"phone\"» (130,410) crossed by a path sw=2.0 near (140,410)",
+   "sig": "\"phone\"@130,410|path@121,311,74x214"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«\"الرياض\"» (189,520) crossed by a path sw=2.0 near (189,521)",
+   "sig": "\"الرياض\"@189,520|path@121,311,74x214"
+  },
+  {
+   "course": "python",
+   "id": "py-dicts",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«data.txt» (263,548) crossed by a circle sw=1.2 near (304,549)",
+   "sig": "data.txt@263,548|circle@252,484,70x70"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«data.txt» (263,548) crossed by a line sw=2.4 near (269,549)",
+   "sig": "data.txt@263,548|line@264,532,15x26"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«B1» (306,505) crossed by a path sw=2.4 near (328,510)",
+   "sig": "B1@306,505|path@328,510,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«mangled text» (254,494) crossed by a path sw=2.4 near (328,510)",
+   "sig": "mangled text@254,494|path@328,510,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«D8» (329,506) crossed by a path sw=2.4 near (330,511)",
+   "sig": "D8@329,506|path@328,510,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«D9» (241,505) ∩ «mangled text» (254,494) by 9×7 px",
+   "sig": "D9@241,505|mangled text@254,494"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«85» (264,506) ∩ «mangled text» (254,494) by 19×7 px",
+   "sig": "85@264,506|mangled text@254,494"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«D8» (284,505) ∩ «mangled text» (254,494) by 23×8 px",
+   "sig": "D8@284,505|mangled text@254,494"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«B1» (306,505) ∩ «mangled text» (254,494) by 22×8 px",
+   "sig": "B1@306,505|mangled text@254,494"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«D8» (329,506) ∩ «mangled text» (254,494) by 8×7 px",
+   "sig": "D8@329,506|mangled text@254,494"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«n = int(input())» (149,392) ∩ «the risky code» (151,405) by 88×4 px",
+   "sig": "n = int(input())@149,392|the risky code@151,405"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«ships with the language, wo…» (53,498) crossed by a path sw=2.0 near (98,498)",
+   "sig": "ships with the language, wo…@53,498|path@93,459,28x113"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«the Python community» (123,481) crossed by a line sw=1.3 near (127,481)",
+   "sig": "the Python community@123,481|line@62,439,133x87"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«the Python community» (123,481) crossed by a line sw=1.3 near (164,482)",
+   "sig": "the Python community@123,481|line@121,421,74x105"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«the Python community» (123,481) crossed by a line sw=1.3 near (195,482)",
+   "sig": "the Python community@123,481|line@195,432,1x94"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«the Python community» (123,481) crossed by a line sw=1.3 near (228,482)",
+   "sig": "the Python community@123,481|line@195,423,76x103"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«the Python community» (123,481) crossed by a line sw=1.3 near (267,484)",
+   "sig": "the Python community@123,481|line@195,446,137x80"
+  },
+  {
+   "course": "python",
+   "id": "py-libraries",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«the Python community» (123,481) crossed by a line sw=1.3 near (243,482)",
+   "sig": "the Python community@123,481|line@195,465,67x61"
+  }
+ ]
+}

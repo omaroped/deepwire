@@ -197,6 +197,16 @@ if (!browser) {
     skip("standalone server did not come up — environment, not code");
   } else {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    /* the terms/settings seed runs before ANY page script on every load, so
+       the first paint is already the seeded one — no seed-then-reload. The
+       old loader waited for a bare "h2" to be VISIBLE twice; Playwright's
+       waitForSelector tests only the FIRST match, and once the narration
+       card hydrates its h2 (empty title, inside the phone-hidden side
+       column at 390px) precedes the page's own headings, so whichever DOM
+       order the hydration race produced decided the run: a hidden first h2
+       stalled for the full 120s on a random AR concept. */
+    await ctx.addInitScript(SEED);
+    const PLAYER = '.dw-land-player [role="group"] > button';
 
     async function loadPage(lang, course, concept) {
       const page = await ctx.newPage();
@@ -204,13 +214,11 @@ if (!browser) {
         waitUntil: "domcontentloaded",
         timeout: 120000,
       });
-      await page.waitForSelector("h2", { timeout: 120000 });
-      await page.evaluate(SEED);
-      await page.reload({ waitUntil: "domcontentloaded" });
-      await page.waitForSelector("h2", { timeout: 120000 });
+      /* the guided player itself is the readiness signal (attached: at a
+         phone width it may be laid out hidden — the census SKIPs that) */
+      await page.waitForSelector(PLAYER, { timeout: 120000, state: "attached" });
       const accept = page.locator(".terms-accept");
-      if (await accept.isVisible().catch(() => false)) await accept.click().catch(() => {});
-      await page.waitForSelector('.dw-land-player [role="group"] > button', { timeout: 60000, state: "attached" });
+      if (await accept.isVisible()) await accept.click();
       await page.waitForTimeout(1200);
       return page;
     }

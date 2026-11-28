@@ -1,0 +1,93 @@
+{
+ "scope": {
+  "langs": [
+   "ar"
+  ],
+  "vws": [
+   1440
+  ],
+  "concepts": 7
+ },
+ "rows": [
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«s2» (871,417) crossed by a circle sw=2.2 near (888,418)",
+   "sig": "s2@871,417|circle@677,392,265x265"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«s2» (871,417) crossed by a circle sw=2.2 near (888,418)",
+   "sig": "s2@871,417|circle@677,392,265x265"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«0» (525,479) crossed by a path sw=2.0 near (525,486)",
+   "sig": "0@525,479|path@518,470,9x91"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«battery» (529,484) crossed by a line sw=1.0 near (565,487)",
+   "sig": "battery@529,484|line@565,363,0x335"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الخصائص» (568,396) crossed by a line sw=1.0 near (617,397)",
+   "sig": "الخصائص@568,396|line@617,363,0x335"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الأساليب» (831,396) crossed by a line sw=1.0 near (875,397)",
+   "sig": "الأساليب@831,396|line@875,363,0x335"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الخصائص» (568,396) crossed by a line sw=1.0 near (569,408)",
+   "sig": "الخصائص@568,396|line@468,408,503x0"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«الأساليب» (831,396) crossed by a line sw=1.0 near (834,408)",
+   "sig": "الأساليب@831,396|line@468,408,503x0"
+  }
+ ]
+}

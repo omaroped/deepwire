@@ -1,0 +1,153 @@
+{
+ "scope": {
+  "langs": [
+   "ar"
+  ],
+  "vws": [
+   360
+  ],
+  "concepts": 7
+ },
+ "rows": [
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 360,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«١» (173,252) crossed by a line sw=1.0 near (174,260)",
+   "sig": "١@173,252|line@67,257,118x30"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 360,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«٠» (283,315) ∩ «نقرة» (277,329) by 4×4 px",
+   "sig": "٠@283,315|نقرة@277,329"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 360,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«٠» (283,315) ∩ «نقرة» (277,329) by 4×4 px",
+   "sig": "٠@283,315|نقرة@277,329"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«IMU» (274,229) crossed by a line sw=4.0 near (285,245)",
+   "sig": "IMU@274,229|line@285,244,0x21"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 360,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 360,
+   "lang": "ar",
+   "step": 2,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 360,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "vw": 360,
+   "lang": "ar",
+   "step": 5,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 360,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«أي دخول إلى منطقتها يعني تو…» (84,560) ∩ «حادثًا» (168,576) by 25×3 px",
+   "sig": "أي دخول إلى منطقتها يعني تو…@84,560|حادثًا@168,576"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 360,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (171,424) crossed by a path sw=2.0 near (177,424)",
+   "sig": "٢@171,424|path@91,423,152x76"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«١» (106,307) ∩ «توقف ٥٠ سم · ٣٠ سم» (60,303) by 4×13 px",
+   "sig": "١@106,307|توقف ٥٠ سم · ٣٠ سم@60,303"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 360,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«٢» (127,307) ∩ «توقف ٥٠ سم · ٣٠ سم» (60,303) by 7×13 px",
+   "sig": "٢@127,307|توقف ٥٠ سم · ٣٠ سم@60,303"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 360,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«والسؤال باقٍ» (150,233) ∩ «من المسؤول حين تخطئ الآلة؟» (105,250) by 61×3 px",
+   "sig": "والسؤال باقٍ@150,233|من المسؤول حين تخطئ الآلة؟@105,250"
+  }
+ ]
+}

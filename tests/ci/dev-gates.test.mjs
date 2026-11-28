@@ -118,7 +118,10 @@ expect(
   try {
     mkdirSync(join(tmp, "scripts"), { recursive: true });
     copyFileSync(gatePath, join(tmp, "scripts/gate-author-token.mjs"));
-    const run = (args) => spawnSync("git", args, { cwd: tmp, encoding: "utf8" });
+    /* A git hook (pre-push) exports GIT_DIR / GIT_INDEX_FILE / GIT_WORK_TREE; inherited here
+     * they would point the temp clone's git calls at the real repo. Strip every GIT_* variable. */
+    const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("GIT_")));
+    const run = (args) => spawnSync("git", args, { cwd: tmp, encoding: "utf8", env });
     run(["init", "-q"]);
     run(["config", "user.name", "Omar"]);
     run(["config", "user.email", "omaroped1@gmail.com"]);
@@ -131,7 +134,7 @@ expect(
     run(["add", "b.txt"]);
     run(["commit", "-qm", "bad"]);
     run(["config", "user.email", "omaroped1@gmail.com"]);
-    const proc = spawnSync("node", [join(tmp, "scripts/gate-author-token.mjs")], { cwd: tmp, encoding: "utf8", timeout: 60_000 });
+    const proc = spawnSync("node", [join(tmp, "scripts/gate-author-token.mjs")], { cwd: tmp, encoding: "utf8", timeout: 60_000, env });
     expect("local gate FAILS a wrong-author clone (must-fail)", proc.status === 1, (proc.stdout ?? "").split("\n").filter((l) => l.includes("✗")).length + " ✗ lines");
     expect("local gate FAILS a token-bearing diff (must-fail)", TOKEN_RE.test(proc.stdout ?? "") || TOKEN_RE.test(proc.stderr ?? ""));
   } finally {

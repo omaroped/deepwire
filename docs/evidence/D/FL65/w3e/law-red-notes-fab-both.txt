@@ -1,0 +1,9 @@
+# rb-planning-notes-fab-clearance red — 2026-11-03T21:35:25.116Z
+contract: the §8 real-world unit opens whole in the clear zone — header ≥ 4 px under the sticky bar AND row 3 ≥ 8 px above the lifted FAB band — at the anchored open + the reading rest — AR+EN × 390+360
+slices: NF_VW=* NF_LOC=*
+ROW COUNT: 4 rows, 4 red
+failures: 4
+rbpl-notes-ar-390: open: header 0.3 under the sticky bar (bottom 68, air -67.7 < 4)
+rbpl-notes-en-390: open: header -0.1 under the sticky bar (bottom 68, air -68.1 < 4)
+rbpl-notes-ar-360: open: header 0.4 under the sticky bar (bottom 68, air -67.6 < 4)
+rbpl-notes-en-360: open: header 0 under the sticky bar (bottom 68, air -68 < 4) | center: row 3 bottom 581 sits UNDER the FAB band top 548 (< 8 air)

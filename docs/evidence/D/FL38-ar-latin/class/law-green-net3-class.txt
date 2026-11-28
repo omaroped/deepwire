@@ -1,0 +1,4 @@
+# law-green-net3-class.txt — Scope 5 GREEN after the class fix (Director IM 20:30, ORDERS 47782fc2)
+# run: bun tests/ci/ar-latin-census.test.mjs → exit 0; the 151 born-RED rows (law-red-net3-class.txt) all closed 1:1 (class-fix-map.tsv)
+# whitelist frozen: ALLOW.size 755 = the D17-era law-green-net3-body.txt value, 0 added/removed; Scope 4 pins still mounted; EN + keyTerms untouched
+ar-latin-census: 226 AR narrations + 226 AR step titles + 2790 AR quiz strings (311 questions, both corpora) + 1249 AR on-stage label strings + 150 AR networking body strings across 15 networking concepts, 0 Latin words outside the 755-token whitelist (code ∪ units ∪ glossary acronyms) — PASS

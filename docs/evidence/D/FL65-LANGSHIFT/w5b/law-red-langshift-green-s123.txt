@@ -1,0 +1,22 @@
+# fl65-langshift-390 red — 2026-11-05T19:57:09.156Z
+contract: the svg top is LANG-INDEPENDENT at 390 — |t_EN − t_AR| ≤ 1 px per concept × step (the w0b rb-slam-phone-fit contract fleet-wide; pattern 97e3b1f7: one-line header, fixed line boxes)
+pinned: the 13 networking barrels with a visible in-band header + rb-slam (regression guard); recorded-not-pinned: the rest (single-Scene class → w3e)
+slices: FL_VW=* FL_LOC=* FL_STEPS=1,2,3 FL_IDS=*
+ROW COUNT: 135 parity rows, 16 red
+failures: 16
+langshift-py-oop-390-s3: ERROR ar: Error: page.waitForSelector: Target crashed 
+langshift-py-operators-390-s1: ERROR ar: Error: page.goto: Page crashed
+langshift-py-operators-390-s2: ERROR ar: Error: page.goto: Page crashed
+langshift-py-operators-390-s3: ERROR ar: Error: page.goto: Page crashed
+langshift-py-sets-390-s1: ERROR ar: Error: page.goto: Page crashed
+langshift-py-sets-390-s2: ERROR ar: Error: page.goto: Page crashed
+langshift-py-sets-390-s3: ERROR ar: Error: page.goto: Page crashed
+langshift-py-tuples-390-s1: ERROR ar: Error: page.goto: Page crashed
+langshift-py-tuples-390-s2: ERROR ar: Error: page.goto: Page crashed
+langshift-py-tuples-390-s3: ERROR ar: Error: page.goto: Page crashed
+langshift-py-types-390-s1: ERROR ar: Error: page.goto: Page crashed
+langshift-py-types-390-s2: ERROR ar: Error: page.goto: Page crashed
+langshift-py-types-390-s3: ERROR ar: Error: page.goto: Page crashed
+langshift-py-variables-390-s1: ERROR ar: Error: page.goto: Page crashed
+langshift-py-variables-390-s2: ERROR ar: Error: page.goto: Page crashed
+langshift-py-variables-390-s3: ERROR ar: Error: page.goto: Page crashed

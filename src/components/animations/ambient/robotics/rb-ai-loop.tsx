@@ -1,9 +1,9 @@
 "use client";
 
 /* ============================================================
-   Rb-ai ambient loop (480×270, pure SMIL, 12s)
+   Rb-ai ambient loop (480×270, pure SMIL, 24 s)
    A running timeline in quarters, every beat locked to the
-   12s clock (each quarter = 0.25 of the cycle):
+   24 s clock (each quarter = 0.25 of the cycle):
    1. SCRIPTED (0–0.25) — a 2-link production arm repeats its
       written pick-place: shoulder/elbow rotate on explicit
       values while the payload rides the lift arc.
@@ -25,7 +25,7 @@ import type { AmbientSceneProps } from "../../registry";
 import { RB_AI_LOOP_TEXTS, RB_AI_LOOP_LABELS } from "./rb-ai-loop-texts";
 import { MobileRobotSide, fitView, makeView } from "../../robotics/rb-kit";
 
-const DUR = 12;
+const DUR = 24; /* L6 period: 24 s (was 12 s; every beat is a fraction of DUR) */
 
 /* four pulses per period (one per 3 s) — the two glow nodes' exact old
    rhythm (a GlowNode dur={3} would be a second clock), restated as
@@ -134,11 +134,11 @@ export function RbAiLoop({ lang }: AmbientSceneProps) {
           <circle cx={261} cy={118} r={2.2} fill={GREEN} opacity={0.75} />
           <circle cx={278} cy={110} r={2.2} fill={GREEN} opacity={0.75} />
           <g>
-            <circle cx={292} cy={112} r={3.5} fill={GREEN}>
+            <circle data-motion-map="policy-core:policy-glow" cx={292} cy={112} r={3.5} fill={GREEN}>
               <animate attributeName="r" values="3.5;5.075;3.5;5.075;3.5;5.075;3.5;5.075;3.5" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
               <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1;.45;1" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>
-            <circle cx={292} cy={112} r={8.4} fill="none" stroke={GREEN} strokeWidth={1} opacity={0.25}>
+            <circle data-motion-map="policy-halo:policy-glow" cx={292} cy={112} r={8.4} fill="none" stroke={GREEN} strokeWidth={1} opacity={0.25}>
               <animate attributeName="r" values="7;11.2;7;11.2;7;11.2;7;11.2;7" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
               <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>
@@ -185,11 +185,11 @@ export function RbAiLoop({ lang }: AmbientSceneProps) {
           <path d={LANG_IN} fill="none" stroke={VIOLET} strokeWidth={1} strokeDasharray="2 4" opacity={0.35} />
           <path d={MOTION_IN} fill="none" stroke={ACC} strokeWidth={1} strokeDasharray="2 4" opacity={0.35} />
           <g>
-            <circle cx={392} cy={152} r={5} fill={VIOLET}>
+            <circle data-motion-map="vla-core:vla-beat" cx={392} cy={152} r={5} fill={VIOLET}>
               <animate attributeName="r" values="5;7.25;5;7.25;5;7.25;5;7.25;5" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
               <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1;.45;1" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>
-            <circle cx={392} cy={152} r={12} fill="none" stroke={VIOLET} strokeWidth={1} opacity={0.25}>
+            <circle data-motion-map="vla-halo:vla-beat" cx={392} cy={152} r={12} fill="none" stroke={VIOLET} strokeWidth={1} opacity={0.25}>
               <animate attributeName="r" values="10;16;10;16;10;16;10;16;10" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
               <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>

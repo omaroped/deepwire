@@ -25,7 +25,7 @@ plan:
   itself stays the Director's; the 390 faint x/y/z/R/P/Y chips nit is a later pass.
 
 STATUS (2026-11-02T0900Z, c2+c3): the chunked re-run executed the law's three phases verbatim on the tip
-build — 822 ✓ / 0 ✗ (law-green-w5c.txt): L1/L2 44 concepts × 2 viewports, L3 13 probes × 2, L4 221
+build — 822 ✓ / 0 ✗ (law-green-w5c.txt): L1/L2 44 of 45 concepts × 2 viewports, L3 13 probes × 2, L4 221
 step-rows × 2 viewports with ZERO LTR glyphs — the two rows w6d's final run carried (rb-kinematics@6
 «3 → 6», l4-census-final.json) are GREEN. Wired ar-digits law re-run GREEN (truth pins ar «٣ ← ٦» /
 en "3 → 6"). s6 AR+EN 390 frames shot on the same build, opened, quoted literally (r4-digit-probe.txt:

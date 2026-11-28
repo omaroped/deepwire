@@ -116,13 +116,13 @@ export function MStepRequest({ labels: L }: { labels: HttpHttpsLabels }) {
         </Lbl>
         {/* the request card: the first line + the headers below */}
         <motion.g initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-          <rect x={150} y={316} width={660} height={214} rx={16} fill="var(--card)" stroke={CYAN} strokeWidth={2.4} />
+          <rect x={150} y={316} width={660} height={216} rx={16} fill="var(--card)" stroke={CYAN} strokeWidth={2.4} />
           <text x={186} y={354} className="svg-lbl" fontSize={44} fontWeight={700} dominantBaseline="middle" fill={CYAN}>
             {L.requestLine}
           </text>
           <line x1={186} y1={382} x2={774} y2={382} stroke="var(--hairline)" strokeWidth={1.6} />
           {[L.hostRow, L.agentRow, L.langRow].map((row, i) => (
-            <text key={row} x={186} y={414 + i * 48} className="svg-lbl" fontSize={38} dominantBaseline="middle" fill="var(--ink-2)">
+            <text key={row} x={186} y={414 + i * 46} className="svg-lbl" fontSize={38} dominantBaseline="middle" fill="var(--ink-2)">
               {row}
             </text>
           ))}

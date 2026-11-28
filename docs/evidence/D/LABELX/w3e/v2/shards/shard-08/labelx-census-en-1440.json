@@ -1,0 +1,173 @@
+{
+ "scope": {
+  "langs": [
+   "en"
+  ],
+  "vws": [
+   1440
+  ],
+  "concepts": 7
+ },
+ "rows": [
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (517,581)",
+   "sig": "the rover@514,580|line@472,541,70x119"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (530,582)",
+   "sig": "the rover@514,580|line@509,541,32x119"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (541,580)",
+   "sig": "the rover@514,580|line@541,541,0x119"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (552,582)",
+   "sig": "the rover@514,580|line@541,541,32x119"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«the rover» (514,580) crossed by a line sw=1.0 near (565,581)",
+   "sig": "the rover@514,580|line@541,541,70x119"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "vw": 1440,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«DWG RBT-06 · SENSOR SUITE» (206,748) ∩ «the camera is wide, the ult…» (458,744) by 23×13 px",
+   "sig": "DWG RBT-06 · SENSOR SUITE@206,748|the camera is wide, the ult…@458,744"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 1440,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«your hand nears — it slows,…» (522,719) crossed by a line sw=11.3 near (802,740)",
+   "sig": "your hand nears — it slows,…@522,719|line@781,723,31x53"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 1440,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«your hand nears — it slows,…» (522,719) crossed by a line sw=2.3 near (807,735)",
+   "sig": "your hand nears — it slows,…@522,719|line@782,724,31x53"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 1440,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«2» (747,729) ∩ «your hand nears — it slows,…» (522,719) by 11×8 px",
+   "sig": "2@747,729|your hand nears — it slows,…@522,719"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 1440,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«fast in open space, slowing…» (466,288) crossed by a circle sw=2.0 near (486,289)",
+   "sig": "fast in open space, slowing…@466,288|circle@314,257,199x199"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 1440,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«1» (408,299) crossed by a circle sw=2.0 near (409,301)",
+   "sig": "1@408,299|circle@358,301,111x111"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 1440,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«2» (454,299) crossed by a circle sw=2.0 near (454,319)",
+   "sig": "2@454,299|circle@358,301,111x111"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 1440,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«fast in open space, slowing…» (466,288) crossed by a circle sw=2.0 near (588,308)",
+   "sig": "fast in open space, slowing…@466,288|circle@568,290,133x133"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 1440,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«fast in open space, slowing…» (466,288) crossed by a circle sw=2.4 near (721,291)",
+   "sig": "fast in open space, slowing…@466,288|circle@702,282,19x19"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 1440,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«fast in open space, slowing…» (466,288) crossed by a line sw=2.4 near (712,301)",
+   "sig": "fast in open space, slowing…@466,288|line@712,301,0x28"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "vw": 1440,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«DWG RBT-14 · SAFETY» (206,748) ∩ «stop 50 cm · 30 cm» (405,737) by 9×7 px",
+   "sig": "DWG RBT-14 · SAFETY@206,748|stop 50 cm · 30 cm@405,737"
+  }
+ ]
+}

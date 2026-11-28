@@ -1,0 +1,22 @@
+{
+  "throttle": 4,
+  "longtaskMs": 200,
+  "results": [
+    {
+      "route": "/ar/robotics/rb-ik",
+      "longTasksOverBudget": 0,
+      "maxLongTaskMs": 152,
+      "over": []
+    },
+    {
+      "route": "/ar/python/py-loops",
+      "longTasksOverBudget": 0,
+      "maxLongTaskMs": 133,
+      "over": []
+    },
+    {
+      "route": "/ar/networking/nat",
+      "skipped": "no next-step control on the phone view (phoneHidden scene, D18)"
+    }
+  ]
+}

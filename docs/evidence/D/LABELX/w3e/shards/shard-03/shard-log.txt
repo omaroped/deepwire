@@ -1,0 +1,71 @@
+shard 3 robotics-a ar@390 start 2026-11-06T03:36:16.375Z
+knobs: CONCEPTS=rb-actuators,rb-ai,rb-frames,rb-fsm,rb-ik,rb-kinematics,rb-localization,rb-pid LABELX_LANG=ar LABELX_WIDTHS=390
+runner: docs/evidence/D/LABELX/w5c/labelx-census.mjs (byte-verbatim, env-driven)
+build: k8FSkBGP4WU_UhHewT1yl
+
+✓ labelx: the whole fleet enumerated (fail-closed floor 45 concepts)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (8 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@390 robotics/rb-actuators: done
+  RED robotics/rb-pid s1 ar@390 [label-crosses-line] «الهدف المطلوب» (77,235) crossed by a path sw=2.4 near (150,238)
+  RED robotics/rb-pid s2 ar@390 [label-crosses-line] «فجوة الخطأ» (258,296) crossed by a line sw=2.0 near (283,296)
+  RED robotics/rb-pid s4 ar@390 [label-crosses-label] «٢٠» (332,294) ∩ «الزمن · ث» (306,308) by 11×4 px
+  RED robotics/rb-pid s4 ar@390 [label-crosses-label] «P» (315,331) ∩ «I» (317,344) by 6×4 px
+  RED robotics/rb-pid s4 ar@390 [label-crosses-label] «I» (317,344) ∩ «D» (315,358) by 6×4 px
+  · ar@390 robotics/rb-pid: done
+  [skip] fonts rb-fsm s2 hung >30s — ar@390 page skipped, browser relaunched
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed
+… reusing the current standalone build
+  · ar@390 robotics/rb-fsm: done
+  RED robotics/rb-frames s4 ar@390 [label-crosses-line] «الكاميرا» (263,240) crossed by a line sw=1.3 near (269,258)
+  RED robotics/rb-frames s4 ar@390 [label-crosses-line] «الكاميرا» (263,240) crossed by a line sw=1.3 near (269,258)
+  RED robotics/rb-frames s4 ar@390 [label-crosses-label] «الكاميرا» (263,240) ∩ «P» (275,239) by 9×17 px
+  · ar@390 robotics/rb-frames: done
+  RED robotics/rb-kinematics s1 ar@390 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)
+  RED robotics/rb-kinematics s2 ar@390 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)
+  RED robotics/rb-kinematics s3 ar@390 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)
+  RED robotics/rb-kinematics s3 ar@390 [label-crosses-line] «١» (169,379) crossed by a line sw=2.0 near (169,381)
+  RED robotics/rb-kinematics s4 ar@390 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)
+  RED robotics/rb-kinematics s4 ar@390 [label-crosses-line] «x» (218,405) crossed by a path sw=1.4 near (218,414)
+  RED robotics/rb-kinematics s4 ar@390 [label-crosses-line] «y» (191,380) crossed by a line sw=1.6 near (195,397)
+  RED robotics/rb-kinematics s5 ar@390 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)
+  RED robotics/rb-kinematics s5 ar@390 [label-crosses-line] «R = ٠.٩٩ م» (225,432) crossed by a line sw=2.0 near (226,435)
+  RED robotics/rb-kinematics s5 ar@390 [label-crosses-line] «R = ٠.٩٩ م» (225,432) crossed by a line sw=1.6 near (232,435)
+  RED robotics/rb-kinematics s5 ar@390 [label-crosses-line] «R = ٠.٩٩ م» (225,432) crossed by a line sw=1.6 near (244,435)
+  RED robotics/rb-kinematics s6 ar@390 [label-crosses-line] «درجات الحرية والحركة الأمام…» (101,193) crossed by a line sw=1.5 near (195,194)
+  · ar@390 robotics/rb-kinematics: done
+  RED robotics/rb-ik s1 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED robotics/rb-ik s2 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED robotics/rb-ik s3 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED robotics/rb-ik s4 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED robotics/rb-ik s5 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  · ar@390 robotics/rb-ik: done
+  RED robotics/rb-localization s1 ar@390 [label-crosses-line] «١» (105,333) crossed by a line sw=1.4 near (109,336)
+  RED robotics/rb-localization s2 ar@390 [label-crosses-line] «١» (105,333) crossed by a line sw=1.4 near (109,336)
+  RED robotics/rb-localization s3 ar@390 [label-crosses-line] «٣» (278,208) crossed by a line sw=1.4 near (282,226)
+  RED robotics/rb-localization s3 ar@390 [label-crosses-line] «٤» (104,208) crossed by a line sw=1.4 near (106,222)
+  RED robotics/rb-localization s3 ar@390 [label-crosses-line] «١» (105,333) crossed by a line sw=1.6 near (109,341)
+  RED robotics/rb-localization s3 ar@390 [label-crosses-line] «٢» (279,333) crossed by a line sw=1.6 near (280,341)
+  RED robotics/rb-localization s3 ar@390 [label-crosses-line] «٣» (278,208) crossed by a line sw=1.6 near (278,220)
+  RED robotics/rb-localization s3 ar@390 [label-crosses-line] «٤» (104,208) crossed by a line sw=1.6 near (111,224)
+  RED robotics/rb-localization s4 ar@390 [label-crosses-line] «٣» (278,208) crossed by a line sw=1.0 near (282,225)
+  RED robotics/rb-localization s4 ar@390 [label-crosses-line] «٤» (104,208) crossed by a line sw=1.0 near (106,222)
+  · ar@390 robotics/rb-localization: done
+  RED robotics/rb-ai s3 ar@390 [label-crosses-line] «٢» (276,295) crossed by a line sw=11.1 near (284,307)
+  RED robotics/rb-ai s4 ar@390 [label-crosses-line] «٢» (309,291) crossed by a line sw=13.7 near (315,304)
+  RED robotics/rb-ai s4 ar@390 [label-crosses-line] «٢» (309,291) crossed by a line sw=12.4 near (317,286)
+  · ar@390 robotics/rb-ai: done
+  census rows → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-03/labelx-census-ar-390.json
+  catalog → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-03/labelx-census-ar-390.txt
+  label-crosses-line: 29
+  stage-missing: 5
+  label-crosses-label: 4
+labelx-census: 8 concepts × 390 px × ar — 33 finding row(s) — 1 hung op(s) skipped-with-reason at the 30s bound — 21 finding frame(s) in /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-03/shots
+labelx-census: reports-only run complete (findings never fail this exit; the catalog owns the debt)
+
+[driver] end 2026-11-06T03:40:31.775Z elapsed 255s childExit 0/null json=labelx-census-ar-390.json

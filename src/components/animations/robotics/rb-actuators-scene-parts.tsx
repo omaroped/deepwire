@@ -108,10 +108,12 @@ export function CutawayMotor({ cx, cy, deg, nMark, sMark }: {
           />
         );
       })}
-      <Lbl x={pol(cx, cy, 96, 180)[0]} y={pol(cx, cy, 96, 180)[1] + 0.5} size={14} weight={800} fill="var(--ink)">
+      {/* LABELX: the marks ride radius 74 — INSIDE the 20 u bands (86..106),
+          clear of the band stroke, the dashed pitch circle (66) and the rotor */}
+      <Lbl x={pol(cx, cy, 74, 180)[0]} y={pol(cx, cy, 74, 180)[1] + 0.5} size={14} weight={800} fill="var(--ink)">
         {nMark}
       </Lbl>
-      <Lbl x={pol(cx, cy, 96, 0)[0]} y={pol(cx, cy, 96, 0)[1] + 0.5} size={14} weight={800} fill="var(--ink)">
+      <Lbl x={pol(cx, cy, 74, 0)[0]} y={pol(cx, cy, 74, 0)[1] + 0.5} size={14} weight={800} fill="var(--ink)">
         {sMark}
       </Lbl>
       <circle cx={cx} cy={cy} r={66} fill="none" stroke={INK3} strokeWidth={1} strokeDasharray="4 6" opacity={0.5} />

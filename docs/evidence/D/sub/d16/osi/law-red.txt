@@ -1,0 +1,6 @@
+✗ both locales author six ring tags
+✗ desktop s4 and s5 draw the ring tags
+✗ phone chips carry the size chains
+✓ narration states the same 158 B frame in the worked example
+✗ narration no longer claims the stage draws no sizes
+✗ narration says the rings are tagged with sizes

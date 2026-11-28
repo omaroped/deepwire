@@ -130,7 +130,7 @@ function StepHalt({ labels: L }: { labels: PyExceptionsLabels }) {
       </Fade>
 
       <Fade delay={4.4}>
-        <Chip x={480} y={506} label={L.haltEverything} color={DANGER} fontSize={11.5} h={26} w={200} />
+        <Chip x={480} y={506} label={L.haltEverything} color={DANGER} fontSize={13} h={26} w={200} />
       </Fade>
     </motion.g>
   );

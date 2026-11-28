@@ -1,0 +1,6 @@
+✗ both locales author three destination sockets
+✗ desktop s1 draws each socket on its program card
+✗ ports-scene-mobile-steps.tsx: phone rows render the sockets
+✗ ports-scene-mobile-steps-ar.tsx: phone rows render the sockets
+✗ narration (EN) states the three sockets
+✗ narration (AR) states the three sockets

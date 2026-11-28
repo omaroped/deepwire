@@ -1,0 +1,835 @@
+{
+  "generatedAt": "2026-11-05T16:33:10.731Z",
+  "base": "http://127.0.0.1:37189",
+  "concept": "rb-fsm",
+  "settleMs": 2500,
+  "frames": [
+    {
+      "lang": "ar",
+      "vw": 1440,
+      "step": 1,
+      "file": "rbfsm-ar-1440-s1.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-03 · STATE MAP",
+          "آلات الحالة والسلوك",
+          "خمس حالات على الخريطة — والروبوت يشغل واحدة فقط في كل لحظة",
+          "خامل",
+          "خامل",
+          "دورية",
+          "دورية",
+          "حاجز مرصود",
+          "حاجز مرصود",
+          "تفادي",
+          "تفادي",
+          "استئناف",
+          "استئناف"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 1440,
+      "step": 2,
+      "file": "rbfsm-ar-1440-s2.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-03 · STATE MAP",
+          "آلات الحالة والسلوك",
+          "يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية» على المسار",
+          "خامل",
+          "خامل",
+          "دورية",
+          "دورية",
+          "حاجز مرصود",
+          "حاجز مرصود",
+          "تفادي",
+          "تفادي",
+          "استئناف",
+          "استئناف",
+          "بدء المهمة",
+          "بدء المهمة",
+          "مسار الدورية"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 1440,
+      "step": 3,
+      "file": "rbfsm-ar-1440-s3.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-03 · STATE MAP",
+          "آلات الحالة والسلوك",
+          "الحساس يرى حاجزًا — الحالة تنقلب فورًا إلى «حاجز مرصود»",
+          "خامل",
+          "خامل",
+          "دورية",
+          "دورية",
+          "حاجز مرصود",
+          "حاجز مرصود",
+          "تفادي",
+          "تفادي",
+          "استئناف",
+          "استئناف",
+          "يتجمّد: يستجيب لما الآن فقط",
+          "يتجمّد: يستجيب لما الآن فقط",
+          "الحساس يرى حاجزًا",
+          "الحساس يرى حاجزًا"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 1440,
+      "step": 4,
+      "file": "rbfsm-ar-1440-s4.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-03 · STATE MAP",
+          "آلات الحالة والسلوك",
+          "أمر التفادي ثم «الطريق صار حرًا» — فيلتقط مساره من جديد",
+          "خامل",
+          "خامل",
+          "دورية",
+          "دورية",
+          "حاجز مرصود",
+          "حاجز مرصود",
+          "تفادي",
+          "تفادي",
+          "استئناف",
+          "استئناف",
+          "أمر التفادي",
+          "أمر التفادي",
+          "الطريق صار حرًا",
+          "الطريق صار حرًا",
+          "التقاط المسار",
+          "التقاط المسار",
+          "ينحرف حتى يصفو الطريق ثم يلتقط مساره"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 1440,
+      "step": 5,
+      "file": "rbfsm-ar-1440-s5.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-03 · STATE MAP",
+          "آلات الحالة والسلوك",
+          "الخريطة تدور وحدها: حالة فحدث فحالة — حتى تُغلق المهمة",
+          "خامل",
+          "خامل",
+          "دورية",
+          "دورية",
+          "حاجز مرصود",
+          "حاجز مرصود",
+          "تفادي",
+          "تفادي",
+          "استئناف",
+          "استئناف",
+          "بدء المهمة",
+          "بدء المهمة",
+          "حالة واحدة في كل لحظة",
+          "حالة واحدة في كل لحظة"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "vw": 1440,
+      "step": 1,
+      "file": "rbfsm-en-1440-s1.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-03 · STATE MAP",
+          "State Machines & Behavior",
+          "five states on the map — the robot runs exactly one at any instant",
+          "Idle",
+          "Idle",
+          "Patrol",
+          "Patrol",
+          "Obstacle detected",
+          "Obstacle detected",
+          "Avoid",
+          "Avoid",
+          "Resume",
+          "Resume"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "vw": 1440,
+      "step": 2,
+      "file": "rbfsm-en-1440-s2.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-03 · STATE MAP",
+          "State Machines & Behavior",
+          "a command arrives and the first transition fires: idle to patrol, onto the route",
+          "Idle",
+          "Idle",
+          "Patrol",
+          "Patrol",
+          "Obstacle detected",
+          "Obstacle detected",
+          "Avoid",
+          "Avoid",
+          "Resume",
+          "Resume",
+          "mission start",
+          "mission start",
+          "patrol route"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "vw": 1440,
+      "step": 3,
+      "file": "rbfsm-en-1440-s3.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-03 · STATE MAP",
+          "State Machines & Behavior",
+          "the sensor sees an obstacle — the state flips instantly to obstacle-detected",
+          "Idle",
+          "Idle",
+          "Patrol",
+          "Patrol",
+          "Obstacle detected",
+          "Obstacle detected",
+          "Avoid",
+          "Avoid",
+          "Resume",
+          "Resume",
+          "frozen: it answers only now",
+          "frozen: it answers only now",
+          "obstacle seen",
+          "obstacle seen"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "vw": 1440,
+      "step": 4,
+      "file": "rbfsm-en-1440-s4.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-03 · STATE MAP",
+          "State Machines & Behavior",
+          "the avoid command, then path-clear — it picks its route back up",
+          "Idle",
+          "Idle",
+          "Patrol",
+          "Patrol",
+          "Obstacle detected",
+          "Obstacle detected",
+          "Avoid",
+          "Avoid",
+          "Resume",
+          "Resume",
+          "avoid cmd",
+          "avoid cmd",
+          "path clear",
+          "path clear",
+          "route re-acquired",
+          "route re-acquired",
+          "it swerves until the path clears, then rejoins its route"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "vw": 1440,
+      "step": 5,
+      "file": "rbfsm-en-1440-s5.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "DWG RBT-03 · STATE MAP",
+          "State Machines & Behavior",
+          "the map turns by itself: state, event, state — until the mission closes",
+          "Idle",
+          "Idle",
+          "Patrol",
+          "Patrol",
+          "Obstacle detected",
+          "Obstacle detected",
+          "Avoid",
+          "Avoid",
+          "Resume",
+          "Resume",
+          "mission start",
+          "mission start",
+          "one state at any instant",
+          "one state at any instant"
+        ],
+        "terms": {
+          "frame": {
+            "t": 188,
+            "b": 794.4,
+            "ch": 606,
+            "sh": 606
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 188,
+            "b": 794.4,
+            "h": 606.4
+          },
+          "svgOver": 0
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 390,
+      "step": 1,
+      "file": "rbfsm-ar-390-s1.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 240
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 375.1,
+            "h": 190.1
+          },
+          "svgOver": -48.9
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 390,
+      "step": 2,
+      "file": "rbfsm-ar-390-s2.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف",
+          "بدء المهمة",
+          "بدء المهمة"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 240
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 375.1,
+            "h": 190.1
+          },
+          "svgOver": -48.9
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 390,
+      "step": 3,
+      "file": "rbfsm-ar-390-s3.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف",
+          "الحساس يرى حاجزًا",
+          "الحساس يرى حاجزًا"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 240
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 375.1,
+            "h": 190.1
+          },
+          "svgOver": -48.9
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 390,
+      "step": 4,
+      "file": "rbfsm-ar-390-s4.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف",
+          "أمر التفادي",
+          "أمر التفادي",
+          "الطريق صار حرًا",
+          "الطريق صار حرًا",
+          "التقاط المسار",
+          "التقاط المسار"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 240
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 375.1,
+            "h": 190.1
+          },
+          "svgOver": -48.9
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "vw": 390,
+      "step": 5,
+      "file": "rbfsm-ar-390-s5.png",
+      "consent": {
+        "seededTerms": "0",
+        "seededAccepted": true,
+        "barVisible": false
+      },
+      "probe": {
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف",
+          "بدء المهمة",
+          "بدء المهمة"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 240
+          },
+          "clipPx": 0,
+          "svg": {
+            "t": 185,
+            "b": 375.1,
+            "h": 190.1
+          },
+          "svgOver": -48.9
+        }
+      }
+    }
+  ],
+  "strip": {
+    "period": 12,
+    "frames": [
+      {
+        "t": 0,
+        "file": "strip-f0.png",
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف",
+          "بدء المهمة",
+          "بدء المهمة",
+          "حاجز!",
+          "حاجز!",
+          "تفادي",
+          "تفادي",
+          "طريق صافٍ",
+          "طريق صافٍ",
+          "اكتملت",
+          "اكتملت"
+        ]
+      },
+      {
+        "t": 1.5,
+        "file": "strip-f1.png",
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف",
+          "بدء المهمة",
+          "بدء المهمة",
+          "حاجز!",
+          "حاجز!",
+          "تفادي",
+          "تفادي",
+          "طريق صافٍ",
+          "طريق صافٍ",
+          "اكتملت",
+          "اكتملت"
+        ]
+      },
+      {
+        "t": 3,
+        "file": "strip-f2.png",
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف",
+          "بدء المهمة",
+          "بدء المهمة",
+          "حاجز!",
+          "حاجز!",
+          "تفادي",
+          "تفادي",
+          "طريق صافٍ",
+          "طريق صافٍ",
+          "اكتملت",
+          "اكتملت"
+        ]
+      },
+      {
+        "t": 4.5,
+        "file": "strip-f3.png",
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف",
+          "بدء المهمة",
+          "بدء المهمة",
+          "حاجز!",
+          "حاجز!",
+          "تفادي",
+          "تفادي",
+          "طريق صافٍ",
+          "طريق صافٍ",
+          "اكتملت",
+          "اكتملت"
+        ]
+      },
+      {
+        "t": 6,
+        "file": "strip-f4.png",
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف",
+          "بدء المهمة",
+          "بدء المهمة",
+          "حاجز!",
+          "حاجز!",
+          "تفادي",
+          "تفادي",
+          "طريق صافٍ",
+          "طريق صافٍ",
+          "اكتملت",
+          "اكتملت"
+        ]
+      },
+      {
+        "t": 7.5,
+        "file": "strip-f5.png",
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف",
+          "بدء المهمة",
+          "بدء المهمة",
+          "حاجز!",
+          "حاجز!",
+          "تفادي",
+          "تفادي",
+          "طريق صافٍ",
+          "طريق صافٍ",
+          "اكتملت",
+          "اكتملت"
+        ]
+      },
+      {
+        "t": 9,
+        "file": "strip-f6.png",
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف",
+          "بدء المهمة",
+          "بدء المهمة",
+          "حاجز!",
+          "حاجز!",
+          "تفادي",
+          "تفادي",
+          "طريق صافٍ",
+          "طريق صافٍ",
+          "اكتملت",
+          "اكتملت"
+        ]
+      },
+      {
+        "t": 10.5,
+        "file": "strip-f7.png",
+        "texts": [
+          "خامل",
+          "دورية",
+          "حاجز مرصود",
+          "تفادي",
+          "استئناف",
+          "بدء المهمة",
+          "بدء المهمة",
+          "حاجز!",
+          "حاجز!",
+          "تفادي",
+          "تفادي",
+          "طريق صافٍ",
+          "طريق صافٍ",
+          "اكتملت",
+          "اكتملت"
+        ]
+      }
+    ],
+    "file": "rb-fsm-loop-strip.png"
+  }
+}

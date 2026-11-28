@@ -16,6 +16,7 @@ import { IP_ADDRESS_SCENE_LABELS, type SceneLabels } from "./ip-address-labels";
 
 const OCTETS = [192, 168, 1, 10];
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { StepTry, octetStr } from "./ip-address-scene-try";
 
 function toBits(octets: number[]): boolean[] {
   const bits: boolean[] = [];
@@ -33,7 +34,6 @@ function bitsToOctets(bits: boolean[]): number[] {
   }
   return out;
 }
-const octetStr = (o: number[]) => o.join(".");
 
 export function IpAddressScene({ step, labels }: GuidedSceneProps<SceneLabels>) {
   const [bits, setBits] = useState<boolean[]>(() => toBits(OCTETS));
@@ -108,53 +108,150 @@ function StepWhat({ labels }: { labels: SceneLabels }) {
 /* ---------- Step 2: four octets ---------- */
 
 function StepOctets({ labels }: { labels: SceneLabels }) {
-  const cards = [192, 168, 1, 10];
+  /* Card centres are literal (x = 93 + 84, 295 + 84, …): the desktop gate
+     reads literal coordinates only; the pixels are the computed ones. */
   const cardW = 168;
   const gap = 34;
-  const total = cards.length * cardW + (cards.length - 1) * gap;
+  const total = 4 * cardW + 3 * gap;
   const startX = (960 - total) / 2;
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      {cards.map((v, i) => {
-        const cx = startX + i * (cardW + gap) + cardW / 2;
-        return (
-          <motion.g
-            key={i}
-            initial={{ opacity: 0, y: -22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.12 * i, ...EASE }}
-          >
-            <rect
-              x={cx - cardW / 2}
-              y={220}
-              width={cardW}
-              height={120}
-              rx={14}
-              fill="var(--card)"
-              stroke="var(--mod-networking)"
-              strokeWidth={1.8}
-            />
-            <text
-              x={cx}
-              y={278}
-              className="svg-lbl"
-              fontSize={40}
-              fontWeight={700}
-              textAnchor="middle"
-              dominantBaseline="middle"
-              fill="var(--mod-networking-text)"
-            >
-              {v}
-            </text>
-            <Lbl x={cx} y={318} size={13} fill="var(--ink-2)">
-              {`${labels.octet} ${i + 1}`}
-            </Lbl>
-            <Lbl x={cx} y={205} size={13} fill="var(--ink-2)" anchor="middle">
-              0–255
-            </Lbl>
-          </motion.g>
-        );
-      })}
+      <motion.g data-motion-map="octet-1:octet-arrival"
+        initial={{ opacity: 0, y: -22 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0, ...EASE }}
+      >
+        <rect
+          x={93}
+          y={220}
+          width={cardW}
+          height={120}
+          rx={14}
+          fill="var(--card)"
+          stroke="var(--mod-networking)"
+          strokeWidth={1.8}
+        />
+        <text
+          x={177}
+          y={278}
+          className="svg-lbl"
+          fontSize={40}
+          fontWeight={700}
+          textAnchor="middle"
+          dominantBaseline="middle"
+          fill="var(--mod-networking-text)"
+        >
+          192
+        </text>
+        <Lbl x={177} y={318} size={13} fill="var(--ink-2)">
+          {`${labels.octet} 1`}
+        </Lbl>
+        <Lbl x={177} y={205} size={13} fill="var(--ink-2)" anchor="middle">
+          0–255
+        </Lbl>
+      </motion.g>
+      <motion.g data-motion-map="octet-2:octet-arrival"
+        initial={{ opacity: 0, y: -22 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.12, ...EASE }}
+      >
+        <rect
+          x={295}
+          y={220}
+          width={cardW}
+          height={120}
+          rx={14}
+          fill="var(--card)"
+          stroke="var(--mod-networking)"
+          strokeWidth={1.8}
+        />
+        <text
+          x={379}
+          y={278}
+          className="svg-lbl"
+          fontSize={40}
+          fontWeight={700}
+          textAnchor="middle"
+          dominantBaseline="middle"
+          fill="var(--mod-networking-text)"
+        >
+          168
+        </text>
+        <Lbl x={379} y={318} size={13} fill="var(--ink-2)">
+          {`${labels.octet} 2`}
+        </Lbl>
+        <Lbl x={379} y={205} size={13} fill="var(--ink-2)" anchor="middle">
+          0–255
+        </Lbl>
+      </motion.g>
+      <motion.g data-motion-map="octet-3:octet-arrival"
+        initial={{ opacity: 0, y: -22 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.24, ...EASE }}
+      >
+        <rect
+          x={497}
+          y={220}
+          width={cardW}
+          height={120}
+          rx={14}
+          fill="var(--card)"
+          stroke="var(--mod-networking)"
+          strokeWidth={1.8}
+        />
+        <text
+          x={581}
+          y={278}
+          className="svg-lbl"
+          fontSize={40}
+          fontWeight={700}
+          textAnchor="middle"
+          dominantBaseline="middle"
+          fill="var(--mod-networking-text)"
+        >
+          1
+        </text>
+        <Lbl x={581} y={318} size={13} fill="var(--ink-2)">
+          {`${labels.octet} 3`}
+        </Lbl>
+        <Lbl x={581} y={205} size={13} fill="var(--ink-2)" anchor="middle">
+          0–255
+        </Lbl>
+      </motion.g>
+      <motion.g data-motion-map="octet-4:octet-arrival"
+        initial={{ opacity: 0, y: -22 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.36, ...EASE }}
+      >
+        <rect
+          x={699}
+          y={220}
+          width={cardW}
+          height={120}
+          rx={14}
+          fill="var(--card)"
+          stroke="var(--mod-networking)"
+          strokeWidth={1.8}
+        />
+        <text
+          x={783}
+          y={278}
+          className="svg-lbl"
+          fontSize={40}
+          fontWeight={700}
+          textAnchor="middle"
+          dominantBaseline="middle"
+          fill="var(--mod-networking-text)"
+        >
+          10
+        </text>
+        <Lbl x={783} y={318} size={13} fill="var(--ink-2)">
+          {`${labels.octet} 4`}
+        </Lbl>
+        <Lbl x={783} y={205} size={13} fill="var(--ink-2)" anchor="middle">
+          0–255
+        </Lbl>
+      </motion.g>
       {[0, 1, 2].map((i) => (
         <circle
           key={i}
@@ -311,126 +408,6 @@ function StepSplit({ labels }: { labels: SceneLabels }) {
           {labels.hostAddress}
         </Lbl>
       </motion.g>
-    </motion.g>
-  );
-}
-
-/* ---------- Step 5: interactive sandbox ---------- */
-
-function StepTry({
-  labels,
-  bits,
-  octets,
-  networkOctets,
-  onToggle,
-}: {
-  labels: SceneLabels;
-  bits: boolean[];
-  octets: number[];
-  networkOctets: number[];
-  onToggle: (i: number) => void;
-}) {
-  const size = 17;
-  const gap = 4;
-  const groupGap = 18;
-  const total = 32 * size + 28 * gap + 3 * groupGap;
-  const startX = (960 - total) / 2;
-  const bitY = 190;
-
-  const xOf = (i: number) => {
-    const g = Math.floor(i / 8);
-    const k = i % 8;
-    return startX + g * (8 * size + 7 * gap + groupGap) + k * (size + gap);
-  };
-
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      {bits.map((b, i) => {
-        const isNet = i < 24;
-        const color = isNet ? "var(--mod-networking)" : "var(--accent)";
-        return (
-          <motion.rect
-            key={i}
-            x={xOf(i)}
-            y={bitY}
-            width={size}
-            height={size}
-            rx={4}
-            fill={b ? color : "var(--card)"}
-            stroke={color}
-            strokeWidth={1.4}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: b ? 0.92 : 0.7 }}
-            transition={{ duration: 0.2 }}
-            /* w7 (A11Y lane, FINISH-LINE §7): the bit cell is a real toggle —
-               keyboard users get the marks.tsx BitCell pattern (role + tabIndex
-               + Enter/Space + name + pressed state), not just cursor:pointer. */
-            role="button"
-            tabIndex={0}
-            aria-label={`bit ${i + 1} ${b ? "on" : "off"}`}
-            aria-pressed={b}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                onToggle(i);
-              }
-            }}
-            style={{ cursor: "pointer" }}
-            onClick={() => onToggle(i)}
-          />
-        );
-      })}
-      {[0, 1, 2, 3].map((g) => (
-        <Lbl key={g} x={xOf(g * 8) + (8 * size + 7 * gap) / 2} y={bitY + 38} size={14} fill="var(--ink-2)">
-          {String(octets[g])}
-        </Lbl>
-      ))}
-      <Lbl x={xOf(0) + (xOf(23) + size - xOf(0)) / 2} y={bitY - 22} size={14} fill="var(--mod-networking-text)">
-        {labels.networkPortion}
-      </Lbl>
-      <Lbl x={(xOf(24) + xOf(31) + size) / 2} y={bitY - 22} size={14} fill="var(--accent-deep)">
-        {labels.hostPortion}
-      </Lbl>
-
-      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-        <rect x={180} y={300} width={280} height={92} rx={12} fill="var(--card)" stroke="var(--mod-networking)" strokeWidth={1.5} />
-        <Lbl x={320} y={330} size={13} fill="var(--ink-2)">
-          {labels.deviceAddress}
-        </Lbl>
-        <text
-          x={320}
-          y={366}
-          className="svg-lbl"
-          fontSize={20}
-          fontWeight={700}
-          textAnchor="middle"
-          dominantBaseline="middle"
-          fill="var(--mod-networking-text)"
-        >
-          {octetStr(octets)}
-        </text>
-
-        <rect x={500} y={300} width={280} height={92} rx={12} fill="var(--card)" stroke="var(--accent)" strokeWidth={1.5} />
-        <Lbl x={640} y={330} size={13} fill="var(--ink-2)">
-          {labels.networkAddress}
-        </Lbl>
-        <text
-          x={640}
-          y={366}
-          className="svg-lbl"
-          fontSize={20}
-          fontWeight={700}
-          textAnchor="middle"
-          dominantBaseline="middle"
-          fill="var(--accent-deep)"
-        >
-          {octetStr(networkOctets)}
-        </text>
-      </motion.g>
-
-      <Lbl x={480} y={442} size={15} fill="var(--ink-2)">
-        {labels.tryHint}
-      </Lbl>
     </motion.g>
   );
 }

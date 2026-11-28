@@ -1,0 +1,64 @@
+{
+ "key": "py-types-w360-s3",
+ "id": "py-types",
+ "course": "python",
+ "lang": "ar",
+ "w": 360,
+ "h": 740,
+ "step": 3,
+ "url": "http://127.0.0.1:3100/ar/python/py-types?step=3",
+ "error": null,
+ "m": {
+  "vw": {
+   "w": 360,
+   "h": 740
+  },
+  "vv": {
+   "scale": 1,
+   "w": 360,
+   "h": 740
+  },
+  "consent": {
+   "barVisible": false
+  },
+  "stage": {
+   "frame": {
+    "t": 184,
+    "b": 368,
+    "ch": 184,
+    "sh": 184
+   },
+   "clipPx": 0,
+   "svg": {
+    "t": 184,
+    "b": 366.8,
+    "h": 182.8,
+    "w": 310
+   },
+   "svgOver": -1.2,
+   "clipped": false
+  },
+  "narr": {
+   "card": {
+    "t": 386,
+    "b": 538,
+    "h": 152
+   },
+   "onScreen": true,
+   "flowCh": 94,
+   "flowSh": 404,
+   "flowT": 431.8,
+   "flowB": 525.3,
+   "flowVisible": true,
+   "internalClip": 310
+  },
+  "controls": {
+   "offenders": [],
+   "count": 15,
+   "v2": true,
+   "visible": true
+  },
+  "dialog": true,
+  "dialogScrollTop": 0
+ }
+}

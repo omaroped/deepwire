@@ -1,0 +1,23 @@
+… reusing the current standalone build
+✓ rbfsm-ar-390-s1
+✓ rbfsm-ar-390-s2
+✓ rbfsm-ar-390-s3
+✓ rbfsm-ar-390-s4
+✓ rbfsm-ar-390-s5
+✓ rbfsm-en-390-s1
+✓ rbfsm-en-390-s2
+✓ rbfsm-en-390-s3
+✓ rbfsm-en-390-s4
+✓ rbfsm-en-390-s5
+✓ rbfsm-ar-360-s1
+✓ rbfsm-ar-360-s2
+✓ rbfsm-ar-360-s3
+✓ rbfsm-ar-360-s4
+✓ rbfsm-ar-360-s5
+✓ rbfsm-en-360-s1
+✓ rbfsm-en-360-s2
+✓ rbfsm-en-360-s3
+✓ rbfsm-en-360-s4
+✓ rbfsm-en-360-s5
+
+rb-fsm-phone-fit: PASS — 20 rows — docs/evidence/D/FL63-FSM/law-green-both.txt

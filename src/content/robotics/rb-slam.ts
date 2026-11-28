@@ -131,7 +131,7 @@ export const rbSlam: BilingualConcept = {
         {
           "id": "drift",
           "title": "أثر العدّادات ينحني",
-          "narration": "الفكرة: كل خطأ صغير في عدّادات العجلات يتراكم ولا يُنسى، فتنحني الخريطة المرسومة عن الوضعيات المعتقدة مع صاحبتها. على المسرح العودة في الممر نفسه تفضح الكذبة: الأثر المعتقد ينحني عن الأثر الحقيقي والإزاحة تُقرأ على المقياس. مثال بالأرقام: الأثر المعتقد ينحني عن الأثر الحقيقي حتى تبلغ الإزاحة 0.34 م في نهاية الجولة — نصف مترٍ تقريبًا على خريطة بعرض 5.2 م. خطأ شائع: الانحراف ليس عطلًا في الليدار — عدّادات العجلات نفسها هي من تنحرف. في الواقع: روبوتات المستودعات تعود إلى رصيف الشحن فتتعرف عليه فيُصحَّح انجراف عدّاداتها قبل أن يكبر — لذلك تظل خرائطها صالحة طوال اليوم.",
+          "narration": "الفكرة: كل خطأ صغير في عدّادات العجلات يتراكم ولا يُنسى، فتنحني الخريطة المرسومة عن الوضعيات المعتقدة مع صاحبتها. على المسرح العودة في الممر نفسه تفضح الكذبة: الأثر المعتقد ينحني عن الأثر الحقيقي والإزاحة تُقرأ على المقياس. مثال بالأرقام: الأثر المعتقد ينحني عن الأثر الحقيقي حتى تبلغ الإزاحة 0.34 م في نهاية جولة 15 م — ثلث مترٍ تقريبًا، أي نحو 2 سم انحرافًا لكل متر جولة، على خريطة طولها 5.2 م. خطأ شائع: الانحراف ليس عطلًا في الليدار — عدّادات العجلات نفسها هي من تنحرف. في الواقع: روبوتات المستودعات تعود إلى رصيف الشحن فتتعرف عليه فيُصحَّح انجراف عدّاداتها قبل أن يكبر — لذلك تظل خرائطها صالحة طوال اليوم.",
           "duration": 12
         },
         {
@@ -163,7 +163,7 @@ export const rbSlam: BilingualConcept = {
         {
           "id": "drift",
           "title": "The counted trail bends",
-          "narration": "The idea: every small error in the wheel counters compounds, never forgotten, and the map drawn from believed poses bends with its owner. On stage the return through the same corridor exposes the lie: the believed trail bends away from the true one, the offset readable on the scale. Worked example: the believed trail bends away from the true one until the offset reaches 0.34 m by the end of the ride — half a metre on a map 5.2 m wide. Common mistake: drift is not a lidar fault — the wheel counters themselves are what stray. In real life: warehouse robots return to the charging dock, recognize it, and correct their wheel-counter drift before it grows — that is why their maps stay valid all day.",
+          "narration": "The idea: every small error in the wheel counters compounds, never forgotten, and the map drawn from believed poses bends with its owner. On stage the return through the same corridor exposes the lie: the believed trail bends away from the true one, the offset readable on the scale. Worked example: the believed trail bends away from the true one until the offset reaches 0.34 m by the end of the 15 m patrol — about a third of a metre, roughly 2 cm of drift per metre ridden, on a map 5.2 m long. Common mistake: drift is not a lidar fault — the wheel counters themselves are what stray. In real life: warehouse robots return to the charging dock, recognize it, and correct their wheel-counter drift before it grows — that is why their maps stay valid all day.",
           "duration": 12
         },
         {

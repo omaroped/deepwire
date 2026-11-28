@@ -227,7 +227,15 @@ function StepMethods({ labels }: { labels: HttpHttpsLabels }) {
             {v.desc}
           
             </Lbl>
-          <text x={v.x + 120} y={v.y - 2} className="svg-lbl" fontSize={11.5} dominantBaseline="middle" textAnchor="end" fill="var(--ink-2)">
+          {/* FL18 net3w label-crossing (owner w8b): the resource label's end
+              anchor moves 120 -> 150 — at 120 its box (right-anchored, ~50 u
+              wide) reached back over the GET/PUT action glyph's vertical path
+              at x = v.x+82 (corridor top cap 192.05 u vs the label box bottom
+              ~194.9 u — 0.55 u graze, the 4 frozen @1440 keys); at 150 the box
+              (v.x+100.2 .. v.x+150) clears the glyph corridor (v.x+50 .. v.x+54)
+              by >= 16 u horizontally, no font-metric dependence; POST/DELETE
+              glyphs are y-disjoint from the box and stay byte-identical. */}
+          <text x={v.x + 150} y={v.y - 2} className="svg-lbl" fontSize={11.5} dominantBaseline="middle" textAnchor="end" fill="var(--ink-2)">
             {"articles/7"}
           </text>
           {/* action glyphs on the resource box */}

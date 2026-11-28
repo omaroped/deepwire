@@ -20,19 +20,27 @@ reuse a canonical id there when the concept visualizes a canonical idea.
 
 | concept | ideas declared | claims |
 |---|---|---|
+| `ip-address` | `octet-arrival` | 4 |
 | `nat` | `nat-translate`, `chip-swap`, `gateway-pulse`, `caption-beats` | 8 |
 | `http-https` | `tunnel-scramble`, `lock-window` | 3 |
 | `tls` | `cipher-transit`, `lock-settles` | 3 |
+| `vpn` | `shared-ground` | 1 |
 | `rb-actuators` | `signal-drive` | 6 |
 | `rb-sensors` | `approach-drive`, `lidar-sweep`, `lidar-countdown`, `ultra-breathe`, `cam-glide`, `cam-lock`, `noise-scatter` | 14 |
 | `rb-pid` | `pid-settle` | 2 |
-| `rb-frames` | `rover-lap`, `chip-counter` | 4 |
+| `rb-frames` | `rover-lap`, `chip-counter`, `world-beacon`, `base-beat` | 8 |
 | `rb-kinematics` | `chain-term`, `sweep-arc` | 4 |
 | `rb-localization` | `filter-cycle`, `cloud-morph` | 6 |
 | `rb-slam` | `patrol-drive`, `drift-bend`, `loop-snap` | 5 |
 | `rb-planning` | `astar-cycle` | 9 |
-| `py-loops` | `bead-window`, `pointer-holds`, `readout-sync`, `output-accumulate` | 4 |
+| `rb-vision` | `decision-beat` | 2 |
+| `rb-ros` | `message-lap`, `hub-beat` | 3 |
+| `rb-ai` | `policy-glow`, `vla-beat` | 4 |
+| `py-types` | `type-follows-value` | 1 |
+| `py-conditions` | `failed-test-flash` | 1 |
+| `py-loops` | `bead-window`, `pointer-holds`, `readout-sync`, `output-accumulate`, `search-miss`, `magnifier-scan`, `else-verdict` | 7 |
 | `py-oop` | `class-stamp`, `card-birth`, `attribute-stamp`, `impact-flash`, `belt-flow` | 8 |
+| `py-libraries` | `community-check` | 1 |
 
 ## Cross-concept usage (id → concepts, ≥2 = cross-concept)
 

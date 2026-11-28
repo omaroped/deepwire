@@ -1,0 +1,33 @@
+{
+ "scope": {
+  "course": "networking",
+  "langs": [
+   "ar"
+  ],
+  "vws": [
+   390
+  ]
+ },
+ "rows": [
+  {
+   "course": "networking",
+   "id": "router-switch",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«←» (128,271) ∩ «3C:5A:B4» (139,271) by 3×18 px",
+   "sig": "←@128,271|3C:5A:B4@139,271"
+  },
+  {
+   "course": "networking",
+   "id": "router-switch",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-label",
+   "detail": "«←» (128,288) ∩ «A4:E9:1C» (140,288) by 2×18 px",
+   "sig": "←@128,288|A4:E9:1C@140,288"
+  }
+ ]
+}

@@ -46,7 +46,7 @@ equal them exactly. No pixel changed anywhere (attribute only).
 - `census-shard-red/rows.json` — the 4 red rows exactly (s4 ar/en @390 × line/vars), on the
   pre-fix tree. 2 before PNGs above are the census's own shots of those rows.
 - `census-shard-green/law-green-py-dicts.txt` — PY_CODE_LINE_ONLY=py-dicts on the fixed
-  tree: **0 red rows across 0 concepts (of 1 × 2 × 2 × 5 states), PASS, exit 0.**
+  tree: **0 red rows across zero concepts (of 1 × 2 × 2 × 5 states), PASS, exit 0.**
 - Regression shards (same session, observed exits): PY_CODE_LINE_ONLY=py-tuples,py-lists,py-sets
   → 20 rows, ALL py-sets (its 20 frozen pre-round birth rows — the MCode no-panel class,
   round 11 pending); py-tuples and py-lists contributed **0 rows** — their landed rounds

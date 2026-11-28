@@ -1,0 +1,7 @@
+BEFORE python/py-lists {'boot': (519, 702), 'step': (145, 243), 'lcp': (1844, 1928)} (min,median) over 5
+BEFORE networking/dhcp {'boot': (324, 390), 'step': (142, 199), 'lcp': (1688, 1800)} (min,median) over 5
+BEFORE robotics/rb-ik {'boot': (524, 638), 'step': (180, 188), 'lcp': (1744, 1848)} (min,median) over 5
+AFTER python/py-lists {'boot': (307, 579), 'step': (170, 270), 'lcp': (1844, 1896)} (min,median) over 5
+AFTER networking/dhcp {'boot': (385, 533), 'step': (131, 177), 'lcp': (1904, 1960)} (min,median) over 5
+AFTER robotics/rb-ik {'boot': (264, 284), 'step': (168, 204), 'lcp': (1724, 1804)} (min,median) over 5
+DONE

@@ -1,0 +1,27 @@
+{
+ "id": "tls",
+ "course": "networking",
+ "url": "http://localhost:3000/ar/networking/tls?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/tls-f0.png",
+  "/tmp/loopcensus/shots/tls-f1.png",
+  "/tmp/loopcensus/shots/tls-f2.png",
+  "/tmp/loopcensus/shots/tls-f3.png",
+  "/tmp/loopcensus/shots/tls-f4.png",
+  "/tmp/loopcensus/shots/tls-f5.png",
+  "/tmp/loopcensus/shots/tls-f6.png",
+  "/tmp/loopcensus/shots/tls-f7.png"
+ ],
+ "error": null,
+ "animCount": 11,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 11
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2.02,
+ "cycle": 24
+}

@@ -1,0 +1,463 @@
+{
+ "scope": {
+  "langs": [
+   "en"
+  ],
+  "vws": [
+   390
+  ],
+  "concepts": 7
+ },
+ "rows": [
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-variables",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-types",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Operators in Python» (119,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Operators in Python@119,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Operators in Python» (119,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Operators in Python@119,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-operators",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Operators in Python» (119,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Operators in Python@119,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Sets in Python» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Sets in Python@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Sets in Python» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Sets in Python@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Sets in Python» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Sets in Python@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«s1» (120,437) crossed by a circle sw=2.2 near (121,447)",
+   "sig": "s1@120,437|circle@100,435,112x112"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«s2» (269,437) crossed by a circle sw=2.2 near (269,439)",
+   "sig": "s2@269,437|circle@192,435,112x112"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Sets in Python» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Sets in Python@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«s1» (120,437) crossed by a circle sw=2.2 near (121,447)",
+   "sig": "s1@120,437|circle@100,435,112x112"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«s2» (269,437) crossed by a circle sw=2.2 near (269,439)",
+   "sig": "s2@269,437|circle@192,435,112x112"
+  },
+  {
+   "course": "python",
+   "id": "py-sets",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Sets in Python» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Sets in Python@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Tuples in Python» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Tuples in Python@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Tuples in Python» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Tuples in Python@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«(10, 20, 30)» (265,349) crossed by a path sw=3.2 near (308,367)",
+   "sig": "(10, 20, 30)@265,349|path@308,367,9x66"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«variables» (53,318) crossed by a path sw=2.0 near (111,318)",
+   "sig": "variables@53,318|path@111,308,9x71"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Tuples in Python» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Tuples in Python@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Tuples in Python» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Tuples in Python@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-tuples",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Tuples in Python» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Tuples in Python@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«Objects & Classes in Python» (89,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Objects & Classes in Python@89,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Objects & Classes in Python» (89,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Objects & Classes in Python@89,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«Objects & Classes in Python» (89,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Objects & Classes in Python@89,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Objects & Classes in Python» (89,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Objects & Classes in Python@89,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-oop",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Objects & Classes in Python» (89,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Objects & Classes in Python@89,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Modules in Python» (124,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Modules in Python@124,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«floor()» (121,441) crossed by a path sw=2.0 near (123,441)",
+   "sig": "floor()@121,441|path@60,439,87x87"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«sin()» (127,464) crossed by a path sw=2.0 near (147,464)",
+   "sig": "sin()@127,464|path@60,439,87x87"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«the namespace shelf» (76,514) crossed by a path sw=2.0 near (147,515)",
+   "sig": "the namespace shelf@76,514|path@60,439,87x87"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Modules in Python» (124,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Modules in Python@124,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«__name__» (62,460) ∩ «\"__main__\"» (97,460) by 32×18 px",
+   "sig": "__name__@62,460|\"__main__\"@97,460"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Modules in Python» (124,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Modules in Python@124,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-modules",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«shop» (255,372) ∩ «package» (280,372) by 6×18 px",
+   "sig": "shop@255,372|package@280,372"
+  }
+ ]
+}

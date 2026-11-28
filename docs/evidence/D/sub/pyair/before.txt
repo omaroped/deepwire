@@ -1,0 +1,72 @@
+✓ the MUST-FAIL control (a title line 2 px under the card top) is flagged
+✓ the MUST-FAIL bracket control (a line over the left corner bracket) is flagged
+✓ the MUST-FAIL stage-top control (a line hugging y=0) is flagged
+  ✗ py-dicts-s4-ar-390 — worst air -0.5px ("الترتيب الذي أضفتم به")
+  ✗ py-dicts-s4-ar-360 — worst air -0.6px ("الترتيب الذي أضفتم به")
+  ✗ py-dicts-s4-en-390 — worst air 0.5px ("remembers the order you added ")
+  ✗ py-dicts-s4-en-360 — worst air 0.4px ("remembers the order you added ")
+  ✗ py-files-s1-ar-390 — worst air 2.5px ("و a للإلحاق")
+  ✗ py-files-s1-ar-360 — worst air 2.2px ("و a للإلحاق")
+  ✗ py-files-s3-ar-390 — worst air 2.5px ("⁦readline()⁩ سطر، ⁦readlines()")
+  ✗ py-files-s3-ar-360 — worst air 2.2px ("⁦readline()⁩ سطر، ⁦readlines()")
+  ✗ py-files-s1-en-390 — worst air 2.5px ("write, a to append")
+  ✗ py-files-s1-en-360 — worst air 2.2px ("write, a to append")
+  ✗ py-files-s3-en-390 — worst air 2.5px ("readline() one line, readlines")
+  ✗ py-files-s3-en-360 — worst air 2.2px ("readline() one line, readlines")
+  ✗ py-functions-s2-ar-390 — worst air 3.5px ("المعامل في إطار جديد")
+  ✗ py-functions-s2-ar-360 — worst air 3.1px ("المعامل في إطار جديد")
+  ✗ py-functions-s4-ar-390 — worst air 3.5px ("بوسيطة واحدة يكفي")
+  ✗ py-functions-s4-ar-360 — worst air 3.1px ("بوسيطة واحدة يكفي")
+  ✗ py-libraries-s4-ar-390 — worst air 2.5px ("و pandas تختصر عملًا في سطر")
+  ✗ py-libraries-s4-ar-360 — worst air 2.2px ("و pandas تختصر عملًا في سطر")
+  ✗ py-libraries-s5-ar-390 — worst air 3.5px ("المكتبات تترابط خلف برنامجك")
+  ✗ py-libraries-s5-ar-360 — worst air 3.2px ("المكتبات تترابط خلف برنامجك")
+  ✗ py-libraries-s4-en-390 — worst air 3.5px ("numpy, pandas in one line")
+  ✗ py-libraries-s4-en-360 — worst air 3.2px ("numpy, pandas in one line")
+  ✗ py-libraries-s5-en-390 — worst air 3.5px ("thousands of libraries interli")
+  ✗ py-libraries-s5-en-360 — worst air 3.2px ("thousands of libraries interli")
+  ✗ py-sets-s3-ar-390 — worst air 3.5px ("كلها تُصبّ في دائرة واحدة")
+  ✗ py-sets-s3-ar-360 — worst air 3.1px ("كلها تُصبّ في دائرة واحدة")
+  ✗ py-tuples-s1-ar-390 — worst air 1.5px ("والتعديل يُصدّ")
+  ✗ py-tuples-s1-ar-360 — worst air 1.3px ("والتعديل يُصدّ")
+  ✗ py-tuples-s2-ar-390 — worst air 0.5px ("القوائم — لكن الكتابة ممنوعة")
+  ✗ py-tuples-s2-ar-360 — worst air 0.3px ("القوائم — لكن الكتابة ممنوعة")
+  ✗ py-tuples-s3-ar-390 — worst air -3.5px ("فتتوزع على أسماء")
+  ✗ py-tuples-s3-ar-360 — worst air -3.4px ("فتتوزع على أسماء")
+  ✗ py-tuples-s4-ar-390 — worst air -3.5px ("التفريغ يقلب الصندوقين")
+  ✗ py-tuples-s4-ar-360 — worst air -2.4px ("التفريغ يقلب الصندوقين")
+  ✗ py-tuples-s1-en-390 — worst air 1.5px ("seal it and mutation is reject")
+  ✗ py-tuples-s1-en-360 — worst air 1.3px ("seal it and mutation is reject")
+  ✗ py-tuples-s2-en-390 — worst air 1.5px ("lists — but writing is forbidd")
+  ✗ py-tuples-s2-en-360 — worst air 1.3px ("lists — but writing is forbidd")
+  ✗ py-tuples-s3-en-390 — worst air -2.5px ("line up and spread onto names")
+  ✗ py-tuples-s3-en-360 — worst air -2.4px ("line up and spread onto names")
+  ✗ py-tuples-s4-en-390 — worst air -2.5px ("a — unpacking flips both boxes")
+  ✗ py-tuples-s4-en-360 — worst air -2.4px ("a — unpacking flips both boxes")
+✗ every py-* stage title line clears the first code card by >= 4 px — AR+EN × 390+360, all steps — 42/300 rows under the air floor (0 disclosed skips)
+  ✗ py-dicts-s3-ar-360 — stage-top "جلب بلا انهيار: get يعيد" air 3.7px
+  ✗ py-exceptions-s2-en-390 — bracket-left "the try / except net: th" dx 1.9px dy -8.5px
+  ✗ py-exceptions-s2-en-390 — bracket-right "the try / except net: th" dx 1.9px dy -8.5px
+  ✗ py-exceptions-s2-en-360 — bracket-left "the try / except net: th" dx 1.8px dy -8.3px
+  ✗ py-exceptions-s2-en-360 — bracket-right "the try / except net: th" dx 1.8px dy -8.3px
+  ✗ py-exceptions-s4-en-390 — bracket-left "else and finally: the su" dx -3.7px dy -8.5px
+  ✗ py-exceptions-s4-en-390 — bracket-right "else and finally: the su" dx -4px dy -8.5px
+  ✗ py-exceptions-s4-en-360 — bracket-left "else and finally: the su" dx -3.3px dy -8.3px
+  ✗ py-exceptions-s4-en-360 — bracket-right "else and finally: the su" dx -3.9px dy -8.3px
+  ✗ py-exceptions-s5-en-390 — bracket-left "raise broadcasts your er" dx -1.1px dy -8.5px
+  ✗ py-exceptions-s5-en-390 — bracket-right "raise broadcasts your er" dx -1.1px dy -8.5px
+  ✗ py-exceptions-s5-en-360 — bracket-left "raise broadcasts your er" dx -0.9px dy -8.3px
+  ✗ py-exceptions-s5-en-360 — bracket-right "raise broadcasts your er" dx -1px dy -8.3px
+  ✗ py-libraries-s4-ar-390 — stage-top "عمالقة المجتمع: requests" air 1.5px
+  ✗ py-libraries-s4-ar-360 — stage-top "عمالقة المجتمع: requests" air 1.2px
+  ✗ py-libraries-s5-ar-390 — stage-top "مجتمع بايثون كله خلفك: م" air 1.5px
+  ✗ py-libraries-s5-ar-360 — stage-top "مجتمع بايثون كله خلفك: م" air 1.2px
+  ✗ py-libraries-s4-en-390 — stage-top "The community's giants: " air 1.5px
+  ✗ py-libraries-s4-en-360 — stage-top "The community's giants: " air 1.2px
+  ✗ py-libraries-s5-en-390 — stage-top "The Python community beh" air 1.5px
+  ✗ py-libraries-s5-en-360 — stage-top "The Python community beh" air 1.2px
+  ✗ py-loops-s1-ar-360 — stage-top "المسح حبةً حبة: المتغير " air 2.8px
+  ✗ py-loops-s3-ar-360 — stage-top "ما دام الشرط صادقًا:" air 3.8px
+✗ every py-* stage title/hint line clears the TOP CORNER BRACKETS (max-axis air >= 4 px) and the STAGE TOP (>= 4 px) — AR+EN × 390+360, all steps — 17/300 rows crossing an obstacle
+✓ the skip list matches the disclosed D15-line class (no silent waves)
+py-phone title-card air: 2 FAILURES

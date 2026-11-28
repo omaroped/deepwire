@@ -41,7 +41,7 @@ Opened by eye at 100 %: all 4 after frames (before kept for the diff):
 Law state after: "✓ rb-ai: one period (12) covers 30 clock site(s) across 2 file(s) —
 one clock" (law-after.txt; was 24 sites + 2 rows). **The law now has exactly 1 red row:
 rb-kinematics (w5's lane)** — my FL23 loops are done. The law stays UNWIRED in test:ci,
-wired only once 45/45 green per the standing discipline. tests/ci/rb-ai.test.mjs EXIT 0;
+wired only once 45 of 45 green per the standing discipline. tests/ci/rb-ai.test.mjs EXIT 0;
 lint 0 errors; tsc 0.
 
 CORRECTION (Director 19:58 review, PARTIAL — real UTC 18:58Z): both halo opacity value

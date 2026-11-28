@@ -1,0 +1,11 @@
+✓ s2-ar-390: highlight box cleanly boxes ONLY drawer "المدينة"
+✓ s4-ar-390: vars table and chip labels fit with >= 1px air
+✓ s2-ar-360: highlight box cleanly boxes ONLY drawer "المدينة"
+✓ s4-ar-360: vars table and chip labels fit with >= 1px air
+✓ s2-en-390: highlight box cleanly boxes ONLY drawer "city"
+✓ s4-en-390: vars table and chip labels fit with >= 1px air
+✓ s2-en-360: highlight box cleanly boxes ONLY drawer "city"
+✓ s4-en-360: vars table and chip labels fit with >= 1px air
+
+============================================================
+PASS: py-dicts-jump-vars-fit (8/8 checks green)

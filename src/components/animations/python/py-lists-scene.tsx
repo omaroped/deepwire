@@ -66,7 +66,7 @@ function StepShelf({ labels: L }: { labels: PyListsLabels }) {
       </Lbl>
 
       <Fade delay={0.2} y={-8}>
-        <Chip x={480} y={166} label={L.indexFromZero} color={CYAN} fontSize={11.5} h={27} w={200} />
+        <Chip x={480} y={166} label={L.indexFromZero} color={CYAN} fontSize={13} h={27} w={200} />
       </Fade>
 
       {/* the cells slide in left-to-right (stagger 0.25 law) */}
@@ -104,7 +104,7 @@ function StepShelf({ labels: L }: { labels: PyListsLabels }) {
             read [ first in code order in BOTH locales (a bare string
             merges the items into one RTL run, UAX#9 N1 — the reopened
             mirror; born RED in py-lists-cell-order). */}
-        <PyVarsTable x={690} y={396} w={180} size={12.5} titleSize={13.5} title={L.varsTitle}
+        <PyVarsTable x={680} y={396} w={250} size={12.5} titleSize={13.5} title={L.varsTitle}
           rows={[{ name: "fruits", value: `[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]`,
             valueNode: <PyLitValue open="[" close="]" items={[PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3]} /> }]} />
       </Fade>
@@ -142,7 +142,7 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
 
       {/* jump 1: the [0] query dot flies dead-straight into cell 0 */}
       <Fade delay={0.2}>
-        <Chip x={180} y={210} label="fruits[0]" color={CYAN} fontSize={11} h={26} w={120} />
+        <Chip x={180} y={210} label="fruits[0]" color={CYAN} fontSize={13} h={26} w={120} />
         <Lbl x={180} y={278} size={12} fill={CYAN}>
           {L.directJump}
         </Lbl>
@@ -157,7 +157,7 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
 
       {/* jump 2: the [-1] dot hops backward cell by cell to the far end */}
       <Fade delay={0.35}>
-        <Chip x={762} y={420} label="fruits[-1]" color={AMBER} fontSize={11} h={26} w={124} />
+        <Chip x={762} y={420} label="fruits[-1]" color={AMBER} fontSize={13} h={26} w={124} />
         <Lbl x={762} y={458} size={12} fill={AMBER}>
           {L.reverseJump}
         </Lbl>
@@ -349,9 +349,9 @@ function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: number 
       </Lbl>
 
       {/* ghost copies rise to a newborn shelf on the right */}
-      <motion.path d="M 419 240 C 480 154 540 134 598 146" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="5 4"
+      <motion.path d="M 419 210 C 480 154 540 134 598 146" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="5 4"
         initial={{ pathLength: 0 }} animate={{ pathLength: connectors }} transition={{ duration: 0 }} />
-      <motion.path d="M 515 240 C 570 170 640 150 694 146" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="5 4"
+      <motion.path d="M 515 210 C 570 170 640 150 694 146" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="5 4"
         initial={{ pathLength: 0 }} animate={{ pathLength: connectors }} transition={{ duration: 0 }} />
       {/* ORDERS 01:16: the copied cards ride 16 u higher so their index
           labels clear row 0 (the «0» tag touched the سكر box top edge) */}
@@ -390,7 +390,7 @@ function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: number 
         }]} />
       </Fade>
 
-      <Chip x={480} y={470} label={L.sliceSyntax} color={GREEN} fontSize={11.5} h={26} w={140} />
+      <Chip x={480} y={470} label={L.sliceSyntax} color={GREEN} fontSize={13} h={26} w={140} />
     </motion.g>
   );
 }

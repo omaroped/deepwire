@@ -184,12 +184,12 @@ export function MStepPure({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
           fill="none" stroke={INK3} strokeWidth={3.5} strokeDasharray="10 9" strokeLinecap="round" />
         <polygon points={`${NODE_X - 44},${NODE_YS.see + 6} ${NODE_X - 62},${NODE_YS.see + 18} ${NODE_X - 56},${NODE_YS.see - 2}`} fill={INK3} />
         {/* the label plate: the 14:22 verdict box the rb-sta law pins —
-            16..338 × 404..526, inside the VISIBLE band (the section
-            no longer carries a header — see MStaStage); lines 34 u on
+            8..346 × 396..536, inside the VISIBLE band (the section
+            no longer carries a header — see MStaStage); lines 38 u (the d18 12 px floor) on
             rows 444/492 keep ≥ 4 px air on every side at 390 + 360 */}
-        <rect x={16} y={404} width={322} height={122} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.5} />
-        <Lbl x={177} y={444} size={34} weight={700} fill={INK3}>{fb1}</Lbl>
-        <Lbl x={177} y={492} size={34} weight={700} fill={INK3}>{fb2}</Lbl>
+        <rect x={8} y={396} width={338} height={140} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.5} />
+        <Lbl x={177} y={444} size={38} weight={700} fill={INK3}>{fb1}</Lbl>
+        <Lbl x={177} y={492} size={38} weight={700} fill={INK3}>{fb2}</Lbl>
         {/* the command chip rides think→act on the module's beat window */}
         <motion.g
           initial={{ opacity: 0 }}

@@ -1,0 +1,53 @@
+shard 14 python-a en@1440 start 2026-11-06T04:18:58.106Z
+knobs: CONCEPTS=py-conditions,py-dicts,py-exceptions,py-files,py-functions,py-libraries,py-lists,py-loops LABELX_LANG=en LABELX_WIDTHS=1440
+runner: docs/evidence/D/LABELX/w5c/labelx-census.mjs (byte-verbatim, env-driven)
+build: k8FSkBGP4WU_UhHewT1yl
+
+✓ labelx: the whole fleet enumerated (fail-closed floor 45 concepts)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (8 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED python/py-conditions s2 en@1440 [label-crosses-label] «grade» (984,389) ∩ «"ممتاز"» (970,403) by 34×4 px
+  RED python/py-conditions s4 en@1440 [label-crosses-line] «if logged_in:» (338,375) crossed by a line sw=1.2 near (406,378)
+  · en@1440 python/py-conditions: done
+  RED python/py-loops s1 en@1440 [label-crosses-line] «تمر» (529,514) crossed by a line sw=2.0 near (529,525)
+  RED python/py-loops s1 en@1440 [label-crosses-line] «قهوة» (705,514) crossed by a line sw=2.0 near (707,525)
+  RED python/py-loops s1 en@1440 [label-crosses-line] «هيل» (886,514) crossed by a line sw=2.0 near (888,525)
+  RED python/py-loops s2 en@1440 [label-crosses-line] «the bound is excluded» (990,565) crossed by a line sw=2.2 near (1025,566)
+  RED python/py-loops s3 en@1440 [label-crosses-line] «the condition lamp» (441,588) crossed by a path sw=2.0 near (508,606)
+  RED python/py-loops s4 en@1440 [label-crosses-line] «a» (401,492) crossed by a line sw=3.0 near (402,502)
+  RED python/py-loops s4 en@1440 [label-crosses-line] «b» (547,492) crossed by a line sw=3.0 near (547,502)
+  RED python/py-loops s4 en@1440 [label-crosses-line] «c» (694,492) crossed by a line sw=3.0 near (695,502)
+  RED python/py-loops s4 en@1440 [label-crosses-line] «d» (839,492) crossed by a line sw=3.0 near (839,502)
+  RED python/py-loops s4 en@1440 [label-crosses-line] «e» (986,492) crossed by a line sw=3.0 near (987,502)
+  · en@1440 python/py-loops: done
+  [skip] fonts py-functions s1 hung >30s — en@1440 page skipped, browser relaunched
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed
+… reusing the current standalone build
+  · en@1440 python/py-functions: done
+  RED python/py-lists s4 en@1440 [label-crosses-line] «قهوة» (636,447) crossed by a path sw=1.8 near (652,458)
+  RED python/py-lists s4 en@1440 [label-crosses-line] «هيل» (745,447) crossed by a path sw=1.8 near (759,458)
+  RED python/py-lists s5 en@1440 [label-crosses-line] «3» (626,514) crossed by a path sw=1.8 near (627,525)
+  · en@1440 python/py-lists: done
+  RED python/py-dicts s2 en@1440 [label-crosses-line] «city» (870,535) crossed by a path sw=2.0 near (872,545)
+  · en@1440 python/py-dicts: done
+  RED python/py-files s3 en@1440 [label-crosses-line] «السطر الأول» (359,492) crossed by a path sw=1.6 near (402,492)
+  RED python/py-files s3 en@1440 [label-crosses-line] «→ "السطر الأول / السطر الثا…» (491,429) crossed by a path sw=2.0 near (492,431)
+  RED python/py-files s3 en@1440 [label-crosses-line] «→ "السطر الأول"» (582,557) crossed by a path sw=2.0 near (585,572)
+  · en@1440 python/py-files: done
+  RED python/py-exceptions s4 en@1440 [label-crosses-line] «error lane» (635,539) crossed by a path sw=2.2 near (650,539)
+  · en@1440 python/py-exceptions: done
+  RED python/py-libraries s5 en@1440 [label-crosses-line] «the community stands behind…» (614,715) crossed by a path sw=2.4 near (812,725)
+  · en@1440 python/py-libraries: done
+  census rows → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-14/labelx-census-en-1440.json
+  catalog → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-14/labelx-census-en-1440.txt
+  label-crosses-line: 20
+  label-crosses-label: 1
+labelx-census: 8 concepts × 1440 px × en — 21 finding row(s) — 1 hung op(s) skipped-with-reason at the 30s bound — 12 finding frame(s) in /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-14/shots
+labelx-census: reports-only run complete (findings never fail this exit; the catalog owns the debt)
+
+[driver] end 2026-11-06T04:22:52.417Z elapsed 234s childExit 0/null json=labelx-census-en-1440.json

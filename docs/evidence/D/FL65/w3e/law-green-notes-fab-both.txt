@@ -1,0 +1,5 @@
+# rb-planning-notes-fab-clearance green — 2026-11-03T22:11:05.937Z
+contract: the §8 real-world unit opens whole in the clear zone — header ≥ 4 px under the sticky bar AND row 3 ≥ 8 px above the lifted FAB band — at the anchored open + the reading rest — AR+EN × 390+360
+slices: NF_VW=* NF_LOC=*
+ROW COUNT: 4 rows, 0 red
+failures: 0

@@ -1,0 +1,139 @@
+✓ networking/packets-loop: declares a DUR
+✓ networking/packets-loop: one period across the file set (24,24)
+✓ networking/packets-loop: period 24 s in the 20-40 s band
+✓ networking/packets-loop: header states 24 s
+✓ networking/packets-loop: header states no other period (24)
+✓ networking/firewall-loop: declares a DUR
+✓ networking/firewall-loop: one period across the file set (24,24)
+✓ networking/firewall-loop: period 24 s in the 20-40 s band
+✓ networking/firewall-loop: header states 24 s
+✓ networking/firewall-loop: header states no other period (24)
+✓ networking/nat-loop: declares a DUR
+✓ networking/nat-loop: one period across the file set (24,24)
+✓ networking/nat-loop: period 24 s in the 20-40 s band
+✓ networking/nat-loop: header states 24 s
+✓ networking/nat-loop: header states no other period (24)
+✓ networking/dns-loop: declares a DUR
+✓ networking/dns-loop: one period across the file set (24,24)
+✓ networking/dns-loop: period 24 s in the 20-40 s band
+✓ networking/dns-loop: header states 24 s
+✓ networking/dns-loop: header states no other period (24)
+✓ networking/subnetting-loop: declares a DUR
+✓ networking/subnetting-loop: one period across the file set (24,24)
+✓ networking/subnetting-loop: period 24 s in the 20-40 s band
+✓ networking/subnetting-loop: header states 24 s
+✓ networking/subnetting-loop: header states no other period (24)
+✓ networking/ip-address-loop: declares a DUR
+✓ networking/ip-address-loop: one period across the file set (24,24)
+✓ networking/ip-address-loop: period 24 s in the 20-40 s band
+✓ networking/ip-address-loop: header states 24 s
+✓ networking/ip-address-loop: header states no other period (24)
+✓ networking/vpn-loop: declares a DUR
+✓ networking/vpn-loop: one period across the file set (24)
+✓ networking/vpn-loop: period 24 s in the 20-40 s band
+✓ networking/vpn-loop: header states 24 s
+✓ networking/vpn-loop: header states no other period (24)
+✓ networking/router-switch-loop: declares a DUR
+✓ networking/router-switch-loop: one period across the file set (24)
+✓ networking/router-switch-loop: period 24 s in the 20-40 s band
+✓ networking/router-switch-loop: header states 24 s
+✓ networking/router-switch-loop: header states no other period (24)
+✓ networking/tls-loop: declares a DUR
+✓ networking/tls-loop: one period across the file set (24,24)
+✓ networking/tls-loop: period 24 s in the 20-40 s band
+✓ networking/tls-loop: header states 24 s
+✓ networking/tls-loop: header states no other period (24)
+✓ networking/dhcp-loop: declares a DUR
+✓ networking/dhcp-loop: one period across the file set (24,24)
+✓ networking/dhcp-loop: period 24 s in the 20-40 s band
+✓ networking/dhcp-loop: header states 24 s
+✓ networking/dhcp-loop: header states no other period (24)
+✓ networking/ports-loop: declares a DUR
+✓ networking/ports-loop: one period across the file set (24,24)
+✓ networking/ports-loop: period 24 s in the 20-40 s band
+✓ networking/ports-loop: header states 24 s
+✓ networking/ports-loop: header states no other period (24)
+✓ networking/http-https-loop: declares a DUR
+✓ networking/http-https-loop: one period across the file set (24,24)
+✓ networking/http-https-loop: period 24 s in the 20-40 s band
+✓ networking/http-https-loop: header states 24 s
+✓ networking/http-https-loop: header states no other period (24)
+✓ networking/tcp-udp-loop: declares a DUR
+✓ networking/tcp-udp-loop: one period across the file set (24,24)
+✓ networking/tcp-udp-loop: period 24 s in the 20-40 s band
+✓ networking/tcp-udp-loop: header states 24 s
+✓ networking/tcp-udp-loop: header states no other period (24)
+✓ networking/osi-loop: declares a DUR
+✓ networking/osi-loop: one period across the file set (24)
+✓ networking/osi-loop: period 24 s in the 20-40 s band
+✓ networking/osi-loop: header states 24 s
+✓ networking/osi-loop: header states no other period (24)
+✓ networking/mac-address-loop: declares a DUR
+✓ networking/mac-address-loop: one period across the file set (24,24)
+✓ networking/mac-address-loop: period 24 s in the 20-40 s band
+✓ networking/mac-address-loop: header states 24 s
+✓ networking/mac-address-loop: header states no other period (24)
+✓ robotics/rb-localization-loop: declares a DUR
+✓ robotics/rb-localization-loop: one period across the file set (32)
+✓ robotics/rb-localization-loop: period 32 s in the 20-40 s band
+✓ robotics/rb-localization-loop: header states 32 s
+✓ robotics/rb-localization-loop: header states no other period (32)
+✓ robotics/rb-ai-loop: declares a DUR
+✓ robotics/rb-ai-loop: one period across the file set (12)
+✓ robotics/rb-ai-loop: exempt only while rb-d13 pins DUR == 12
+✓ robotics/rb-sensors-loop: declares a DUR
+✓ robotics/rb-sensors-loop: one period across the file set (28,28)
+✓ robotics/rb-sensors-loop: period 28 s in the 20-40 s band
+✓ robotics/rb-sensors-loop: header states 28 s
+✓ robotics/rb-sensors-loop: header states no other period (28)
+✓ robotics/rb-actuators-loop: declares a DUR
+✓ robotics/rb-actuators-loop: one period across the file set (24)
+✓ robotics/rb-actuators-loop: period 24 s in the 20-40 s band
+✓ robotics/rb-actuators-loop: header states 24 s
+✓ robotics/rb-actuators-loop: header states no other period (24)
+✓ robotics/rb-see-think-act-loop: declares a DUR
+✓ robotics/rb-see-think-act-loop: one period across the file set (9)
+✓ robotics/rb-see-think-act-loop: exempt only while rb-d13 pins DUR == 9
+✓ robotics/rb-safety-loop: declares a DUR
+✓ robotics/rb-safety-loop: one period across the file set (12)
+✓ robotics/rb-safety-loop: exempt only while rb-d13 pins DUR == 12
+✓ robotics/rb-ik-loop: declares a DUR
+✓ robotics/rb-ik-loop: one period across the file set (24)
+✓ robotics/rb-ik-loop: period 24 s in the 20-40 s band
+✓ robotics/rb-ik-loop: header states 24 s
+✓ robotics/rb-ik-loop: header states no other period (24)
+✓ robotics/rb-ros-loop: declares a DUR
+✓ robotics/rb-ros-loop: one period across the file set (12)
+✓ robotics/rb-ros-loop: exempt only while rb-d13 pins DUR == 12
+✓ robotics/rb-pid-loop: declares a DUR
+✓ robotics/rb-pid-loop: one period across the file set (24,24)
+✓ robotics/rb-pid-loop: period 24 s in the 20-40 s band
+✓ robotics/rb-pid-loop: header states 24 s
+✓ robotics/rb-pid-loop: header states no other period (24)
+✓ robotics/rb-kinematics-loop: declares a DUR
+✓ robotics/rb-kinematics-loop: one period across the file set (24,24)
+✓ robotics/rb-kinematics-loop: period 24 s in the 20-40 s band
+✓ robotics/rb-kinematics-loop: header states 24 s
+✓ robotics/rb-kinematics-loop: header states no other period (24)
+✓ robotics/rb-fsm-loop: declares a DUR
+✓ robotics/rb-fsm-loop: one period across the file set (12)
+✓ robotics/rb-fsm-loop: exempt only while rb-d13 pins DUR == 12
+✓ robotics/rb-planning-loop: declares a DUR
+✓ robotics/rb-planning-loop: one period across the file set (24)
+✓ robotics/rb-planning-loop: period 24 s in the 20-40 s band
+✓ robotics/rb-planning-loop: header states 24 s
+✓ robotics/rb-planning-loop: header states no other period (24)
+✓ robotics/rb-slam-loop: declares a DUR
+✓ robotics/rb-slam-loop: one period across the file set (24,24)
+✓ robotics/rb-slam-loop: period 24 s in the 20-40 s band
+✓ robotics/rb-slam-loop: header states 24 s
+✓ robotics/rb-slam-loop: header states no other period (24)
+✓ robotics/rb-vision-loop: declares a DUR
+✓ robotics/rb-vision-loop: one period across the file set (12)
+✓ robotics/rb-vision-loop: exempt only while rb-d13 pins DUR == 12
+✓ robotics/rb-frames-loop: declares a DUR
+✓ robotics/rb-frames-loop: one period across the file set (24,24)
+✓ robotics/rb-frames-loop: period 24 s in the 20-40 s band
+✓ robotics/rb-frames-loop: header states 24 s
+✓ robotics/rb-frames-loop: header states no other period (24)
+✓ found the networking + robotics loops (>= 30)

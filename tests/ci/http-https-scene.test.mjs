@@ -96,14 +96,14 @@ for (const s of ["MStepRequest", "MStepResponse", "MStepMethods", "MStepCodes", 
   }
   /* MBrowser URL bar: in w=340, traffic dots end at x+63.5 and example.com (~220u wide) starts at x+340-16-220 = x+104 > x+63.5 */
   ok("MBrowser defaults to w=340 so example.com clears traffic dots", STEPS.includes("w = 340, h = 162") && 340 - 16 - 220 > 58 + 5.5);
-  /* s1: request card header line spacing ≥ 42 u (ORDERS 12:07 L21) */
-  ok("s1: header lines (Host, User-Agent, Accept-Language) use 42 u vertical step", STEPS.includes("y={414 + i * 42}"));
+  /* s1: request card header line spacing ≥ 46 u (was 42; widened to clear 390px collisions, 302e6e39) */
+  ok("s1: header lines (Host, User-Agent, Accept-Language) use 46 u vertical step", STEPS.includes("y={414 + i * 46}"));
   /* s2: bodyLabel (y=504) sits cleanly below MBrowser (y=320, h=150 → bottom 470) */
   ok("s2: bodyLabel clears the MBrowser weather card (320 + 150 < 504 - 22)", STEPS.includes("<MBrowser x={310} y={320} w={340} h={150} weather />") && STEPS.includes("<Lbl x={480} y={504}") && 320 + 150 < 504 - 22);
   /* s3: verb title (x=v.x-190, y=v.y+18) and articles/7 (x=v.x+190, y=v.y+18) share baseline with >25u horizontal gap on DELETE */
   ok("s3: verb title and articles/7 sit at v.x±190, v.y+18 and clear each other", STEPS.includes("x={v.x - 190} y={v.y + 18}") && STEPS.includes("x={v.x + 190} y={v.y + 18}"));
   /* s4: family pill is 380 u wide with centered label so 4xx/5xx fit inside the pill in AR and EN */
-  ok("s4: family pill is 380 u wide with centered label", STEPS.includes("x={s.x - 190} y={s.y + 54} width={380}") && STEPS.includes("<Lbl x={s.x} y={s.y + 79} size={38} anchor=\"middle\""));
+  ok("s4: family pill is 380 u wide with centered label", STEPS.includes("x={s.x - 190} y={s.y + 72} width={380}") && STEPS.includes("<Lbl x={s.x} y={s.y + 97} size={38} anchor=\"middle\""));
   /* s5: MBrowser hides dots behind MPadlock, GET /weather chip (y=322) clears MBrowser (bottom 274), and scrambled (y=294) stays inside tunnel rect (bottom 330) */
   ok("s5: MBrowser hides traffic dots so MPadlock sits cleanly left of example.com", STEPS.includes("<MBrowser x={36} y={120} w={300} h={154} weather showDots={false} />"));
   ok("s5: GET /weather chip (y=322, h=56 → top 294) clears MBrowser (y=120, h=154 → bottom 274)", STEPS.includes("<Chip x={186} y={322} label={L.requestLine}") && 120 + 154 < 322 - 28);

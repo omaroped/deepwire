@@ -1,0 +1,27 @@
+{
+ "id": "vpn",
+ "course": "networking",
+ "url": "http://localhost:3000/ar/networking/vpn?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/vpn-f0.png",
+  "/tmp/loopcensus/shots/vpn-f1.png",
+  "/tmp/loopcensus/shots/vpn-f2.png",
+  "/tmp/loopcensus/shots/vpn-f3.png",
+  "/tmp/loopcensus/shots/vpn-f4.png",
+  "/tmp/loopcensus/shots/vpn-f5.png",
+  "/tmp/loopcensus/shots/vpn-f6.png",
+  "/tmp/loopcensus/shots/vpn-f7.png"
+ ],
+ "error": null,
+ "animCount": 11,
+ "durDistinct": [
+  12
+ ],
+ "durFreq": {
+  "12": 11
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2.02,
+ "cycle": 12
+}

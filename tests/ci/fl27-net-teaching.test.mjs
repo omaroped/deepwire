@@ -80,6 +80,39 @@ const FLOOR = new Set([
 const ADD = new Set([
   "TCP", "UDP", "ESTABLISHED", "SYN seq=1000", "SYN-ACK seq=2000 ack=1001",
   "ACK ack=2001", "seq=1000", "seq=2000", "Wireshark", "RTP", "SSH",
+  /* w2c5 D17-net-remain (Director IM 01:00; w7c's census 0dfb6023 routed dns
+     s4 / firewall s4 / router-switch s4 / vpn s1): the FIVE live ←-span
+     tokens of the accepted D17 copy — the arrow DIRECTION of the on-stage
+     literals was flipped → to ← when the D17 texts landed, and THIS law's
+     FLOOR (derived once 2026-11-01 from the pre-flip copy) still holds the
+     five dead → spellings ("0.0.0.0/0 → WAN", "192.168.1.0/24 → LAN",
+     "example.com → 93.184.216.34", "conn 1 · :443 → 93.184.216.34",
+     "10.0.5.7 → 10.0.1.20 · GET /report"; verified absent from the copy on
+     this tree) while the live ← forms were unknown here. FLOOR is frozen
+     (may only GROW, never edit) so the catch-up lands in ADD — the SAME five
+     strings tests/ci/ar-latin-census.test.mjs and tests/ci/
+     teaching-text.test.mjs already freeze verbatim (w7c's Amendment-2
+     class). Zero copy/scene/mirror edits: on-stage literal tool output (an
+     A-record answer, a conntrack row, the router-switch routing table split
+     by the | divider, a proxy-log flow line) — code, not prose to gloss.
+     May only GROW. */
+  "93.184.216.34 ← example.com",
+  "93.184.216.34 ← :443 · conn 1",
+  "LAN ← 192.168.1.0/24",
+  "WAN ← 0.0.0.0/0",
+  "GET /report · 10.0.1.20 ← 10.0.5.7",
+  /* D16 networking field literals, flow tuples, and MAC addresses: */
+  "yiaddr",
+  "NS",
+  "com. NS",
+  "example.com. NS",
+  "example.com. A",
+  "a.gtld-servers.net",
+  "conn 1 · 192.168.1.20:52113 → 93.184.216.34:443 · TCP",
+  "A4:E9:1C:07:5D:33",
+  "68:11:7B:2A:C4:90",
+  "E2:8F:44:B1:06:7E",
+  "198.51.100.23 ← 203.0.113.7 · UDP 51820",
 ]);
 const ALLOW = new Set([...FLOOR, ...ADD]);
 

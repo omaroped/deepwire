@@ -63,10 +63,15 @@ export function StepOne({ labels }: { labels: SubnettingLabels }) {
         ))
       )}
 
-      {/* the broadcast ripple from the center */}
+      {/* the broadcast ripple from the center — outer ring 150 -> 120 (the FL18
+          net3w label-crossing keys, owner w8b): at r=150 the ring's right arc
+          crossed the column-2 device labels' boxes (.12/.16, left edge 611.4 u)
+          and its top arc dipped into the EN «one broadcast domain» hint box
+          (bbox top 157.1 u); r=120 keeps the corridor <= 601.75 u right and
+          <= 181.75 u top — >= 9.6 u / >= 7 u clear, no text moved, no shrink. */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.3 }}>
         <circle cx={480} cy={300} r={10} fill={DANGER} opacity={0.9} />
-        {[46, 96, 150].map((r) => (
+        {[46, 96, 120].map((r) => (
           <motion.circle
             key={r}
             cx={480}

@@ -23,7 +23,7 @@
 
 import { motion } from "framer-motion";
 import { Check, Chip, Lbl, glowClassOf } from "../shared";
-import { MStage, StageBg, MPanel, MHint } from "../robotics/rb-mobile-stage";
+import { MStage, StageBg, MPanel, MHint, MRow } from "../robotics/rb-mobile-stage";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import type { OsiLabels } from "./osi-labels";
 
@@ -228,6 +228,7 @@ export function MStepDown({ labels: L }: { labels: OsiLabels }) {
       </MStage>
       <MPanel>
         <MHint text={L.encapsHint} />
+        {L.rowsDown.map(([k, v]) => <MRow key={k} label={k} value={v} />)}
       </MPanel>
     </motion.div>
   );
@@ -304,6 +305,7 @@ export function MStepUp({ labels: L }: { labels: OsiLabels }) {
       </MStage>
       <MPanel>
         <MHint text={L.decapsHint} />
+        {L.rowsUp.map(([k, v]) => <MRow key={k} label={k} value={v} />)}
       </MPanel>
     </motion.div>
   );

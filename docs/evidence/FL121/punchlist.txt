@@ -1,0 +1,49 @@
+FL121 punch list — gates:fast enumeration on fresh dev c5bae5fc (w6d, read-only)
+=================================================================================
+run       : one `bun run gates:fast` (Director 18:59, timeout 600; exit 1 in test:ci),
+            then the surviving segments enumerated individually at 300 s caps
+            (Director 20:20). Full verbatim run log: gates-fast-full.log —
+            per-segment exit ledger: segments.tsv (186 test:ci + 24 gates:ci rows).
+scope     : read-only. Zero src edits, zero gate/law/baseline bytes. The gen trio
+            (manifest:gen, search:gen, checklists:gen) ran byte-identical:
+            `git diff --exit-code` = 0, tree stayed clean.
+env fixes : fresh-sandbox clone lacked node_modules (tsc/eslint 127) -> bun install
+            (435 pkgs from cache, env-only); playwright chromium binary missing ->
+            npx playwright install chromium (env-only). Both disclosed in the full
+            log header; zero repo bytes. visual-truth-fixture was an ENV red and
+            passes after the browser install (banked PASS).
+leftovers : 3 law-green-both.txt byproducts the phone-fit laws wrote under
+            docs/evidence/D/FL63-AI|FL63-FRAMES|FL63-FSM/ are UNTRACKED and were
+            left untracked (their lanes' commits, not mine).
+
+PUNCH LIST — every red gate or test standing between us and FINISH-LINE 119/121
+-------------------------------------------------------------------------------
+# | gate / test                     | failing file / row                                             | owner lane (team records)                    | first error line
+1 | tests/ci/py-code-panel.test.mjs | shared PyCodePanel (Arabic literal check)                       | w1i / D15-py (standing disclosure 2fb63224)  | ✗ no Arabic literals in the shared panel (found: YES) — got false, want true
+2 | tests/ci/osi-scene.test.mjs     | osi-scene-mobile-steps.tsx s5 bare-message card geometry        | w2c5 / FL1 class work (34b29a76)             | ✗ the s5 bare-message card is authored (x, y=240, w, h=100) — got false, want true
+3 | tests/ci/ip-address-scene.test.mjs | ip-address-scene-mobile-steps.tsx (>160-char line law)      | w8b / FL63-IP (85965bdc)                     | ✗ no mobile-steps line exceeds 160 chars — got false, want true
+4 | tests/ci/http-https-scene.test.mjs | http-https-scene-mobile-steps.tsx s1 header step + s4 pill  | w3e / FL27-net (b07b0d01; file on the director restore 045c9dc9) | ✗ s1: header lines (Host, User-Agent, Accept-Language) use 42 u vertical step — got false, want true
+5 | tests/ci/py-functions-scene-phone.test.mjs | py-functions mobile composition (64 literal x out of 0..390) | w1i / D15-py round 12 (afbdea88, today's work) | ✗ all 64 literal x coordinates inside 0..390 — got false, want true
+6 | tests/ci/py-exceptions-scene-phone.test.mjs | py-exceptions mobile composition (29 literal y out of 0..680) | w1i / D15-py (051d4824 + parts split)   | ✗ all 29 literal y coordinates inside 0..680 — got false, want true
+7 | tests/ci/scene-overlap.test.mjs | 13 rows: 5 LIVE un-allow-listed containment (dhcp EN x2, mac-address EN x2 + AR x1, vpn AR x1) + 8 selftest/contract rows | dhcp = w2c5 (52c125b5), mac-address = w2c5 (bb9eb122), vpn = w2c5 (cfae9ba1 FL1 vpn classes) | ✗ CONTAIN dhcp MStepOffer [en]: «Dot@160,320» sits on rect@110,246 740×290 (12×12u) — not allow-listed
+8 | tests/ci/teaching-text.test.mjs | rb-ik AR worked-example rows 1,4 + networking 14/15 (tcp-udp)  | rb-ik = w7c (FL40 §11 P2, 2d049242); tcp-udp = w5 (the law's own label) | ✗ rb-ik: AR worked examples anchor a real number (debt: []) — got "1,4", want ""
+9 | node scripts/gate-motion-map.mjs | motion-map: 32 NEW finding(s) (baseline 1242)                  | classified by w0b (FL119 census: 32/32 real, none w0b's; per-row owners in w0b's REPORTS entry) | ✗ gate-motion-map: 32 NEW finding(s) (baseline 1242)
+10| node scripts/docs-lint.mjs       | docs/evidence/D/FL23/w0b/loop-census.md:128                    | w0b / FL23                                   | ✗ Found stale /45 coverage at docs/evidence/D/FL23/w0b/loop-census.md:128 (retired denominator 45 — use docs/STATUS.generated.md)
+11| node scripts/scan-file-size.mjs  | 14 files over budget — slam.ts 468 > 400 is NEW (exposed by w7c's walk fix 62023dba); other 13 owned per the FL119 REV 2 census (concept-overlay 621 w5b, ambient/shared 591 D14-py, ports 533 D18-rtl, scene-text 529 w3, analytics 479 lead, terminal-frame 459 w5b, header 456 w7, rb-localization-mobile 452 w8b, ip-address 437 w7, mac-address-steps 427 w2c5, subnetting-steps 405 w6d, py-oop-mobile 401 w1i, py-types 401 w7c) | slam.ts = w2c5 (Director 19:00); rest per REV 2 table | ✗ file-size ratchet: FAIL — 14 file(s) over budget:
+
+GREENS (context): typecheck 0, eslint 0 errors (11 warnings, owners visible in the full log), scan-smil 0,
+test:lazy 0, visual-truth-fixture PASS after env fix, the other 178 test:ci laws 0 (incl. the six
+former timeouts re-run at 300 s caps: no-external-resources, search-nav-browser, rtl-arrows,
+d18-landscape, d18-phone, net-label-crossing), and 21 of 24 gates:ci segments 0 (incl.
+generate-registry --check fresh, git diff --exit-code 0, secrets-in-bundle clean,
+visual-goldens-lint 0, verify-sources 0, workflows-lint 0, check-worklog 0 with the standing
+rotation WARN, plausibility 0).
+
+NOTES
+- No fixes, no gate edits (Director 20:20): every row above is someone else's lane or a
+  disclosed pre-existing red; nothing here was touched by this slice.
+- The &&-chain dies at the FIRST red, so the single run only ever shows one; the punch list is
+  the enumerated union, and segments.tsv is the proof-of-run ledger (latest result wins for the
+  re-run timeouts).
+- Servers spawned by the enumeration (standalone-server laws) were killed after the run; the
+  pre-existing dev watcher was left alone.

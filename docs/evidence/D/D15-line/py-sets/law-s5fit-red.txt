@@ -1,0 +1,9 @@
+# py-sets-s5-verdict-fit red — 2026-11-03T19:06:43.201Z
+contract: s5 phone verdict-fit — the five race cells ≥ 2u inside the list track on all four sides ∧ each verdict ring ≥ 2u clear of its row chip — AR+EN × 390+360 at ?step=5
+slices: S5FIT_VW=* S5FIT_LOC=*
+ROW COUNT: 4 rows, 4 red
+failures: 4
+pysets-s5fit-ar-390: cell 0 (39,580) air left 0u < 2u inside the track
+pysets-s5fit-en-390: cell 0 (39,580) air left 0u < 2u inside the track | verdict row list: ring right 64 overlaps chip left 59 (air -6.4u < 2u)
+pysets-s5fit-ar-360: cell 0 (38,545) air left 0u < 2u inside the track
+pysets-s5fit-en-360: cell 0 (38,545) air left 0u < 2u inside the track | verdict row list: ring right 61 overlaps chip left 56 (air -5.4u < 2u)

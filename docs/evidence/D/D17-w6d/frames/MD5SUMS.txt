@@ -1,0 +1,10 @@
+ab93614704295dcd05bf3ccb0f18ad2c  d17-body-rb-pid-ar-390.png
+458ac810339230fab6974e0199fda0ee  d17-body-rb-localization-ar-390.png
+879c7086a201d78bf864066fb74947f7  d17-body-rb-pid-ar-1440.png
+7020a98987bce79567c6c536796aae7c  d17-body-rb-localization-ar-1440.png
+6f0c56189bb05cd81fac58b5ba431000  d17-reading-rb-pid-ar-390.png
+3f3b431e4a50f0de5b69650b11e8b293  d17-reading-rb-localization-ar-390.png
+c4d6e4ff8e4c56b596bf9b1a9c686e3b  d17-reading-rb-pid-ar-1440.png
+7013318c13a262a765206173a2734a74  d17-reading-rb-localization-ar-1440.png
+24cfeb04f1113063157c58ac3475dbdc  d17-realworld-rb-pid-ar-390.png
+76b93bf1a041ba83e80ffecbdd4b8446  d17-realworld-rb-localization-ar-390.png

@@ -64,6 +64,9 @@ function StepTwoProtocols({ labels }: { labels: TcpUdpLabels }) {
       <Lbl x={290} y={222} size={14} fill="var(--ink-2)">
         {labels.tcpTraits}
       </Lbl>
+      <Lbl x={290} y={252} size={15} weight={700} anchor="middle" fill="var(--net-green)">
+        {labels.tcpHeader}
+      </Lbl>
       {/* UDP lane */}
       <rect x={490} y={140} width={360} height={330} rx={16} fill="var(--card)" stroke="var(--net-amber)" strokeWidth={1.8} />
       <Lbl x={670} y={186} size={24} weight={700} anchor="middle" fill="var(--net-amber)">
@@ -72,6 +75,9 @@ function StepTwoProtocols({ labels }: { labels: TcpUdpLabels }) {
             </Lbl>
       <Lbl x={670} y={222} size={14} fill="var(--ink-2)">
         {labels.udpTraits}
+      </Lbl>
+      <Lbl x={670} y={252} size={15} weight={700} anchor="middle" fill="var(--net-amber)">
+        {labels.udpHeader}
       </Lbl>
       {/* TCP icon: connected chain */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.4 }}>
@@ -252,7 +258,7 @@ function StepSpeed({ labels }: { labels: TcpUdpLabels }) {
             </>
           ) : (
             <Lbl x={570} y={y + 22} size={12.5} fill="var(--ink-2)">
-              {`datagram ${i + 1}`}
+              {`datagram ${i + 1} · ${labels.datagramHdr}`}
             </Lbl>
           )}
         </motion.g>
@@ -297,9 +303,9 @@ function StepUseCases({ labels }: { labels: TcpUdpLabels }) {
             {c.label}
           
             </Lbl>
-          <rect x={c.x + 62} y={167 + i * 62} width={74} height={32} rx={16} fill={c.color} opacity={0.16} />
-          <Lbl x={c.x + 99} y={183 + i * 62} size={14} fill={c.color} weight={700}>
-            {c.use}
+          <rect x={c.x + 30} y={167 + i * 62} width={96} height={32} rx={16} fill={c.color} opacity={0.16} />
+          <Lbl x={c.x + 78} y={183 + i * 62} size={14} fill={c.color} weight={700}>
+            {labels.portTags[i]}
           </Lbl>
         </motion.g>
       ))}

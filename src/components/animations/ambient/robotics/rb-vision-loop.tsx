@@ -1,14 +1,14 @@
 "use client";
 
 /* ============================================================
-   Rb-vision ambient loop (480×270, pure SMIL, 12s)
-   One frame's journey in five Timed windows on the 12s clock:
+   Rb-vision ambient loop (480×270, pure SMIL, 24 s)
+   One frame's journey in five Timed windows on the 24 s clock:
    the photo slides in (W1 0.02–0.16), the pixel grid fills in
    two waves (W2 0.18–0.34), the mug's edges glow (W3 0.36–0.52),
    feature crosses match against the reference chip (W4 0.54–0.70),
    the detection box snaps on while the decision arrow fires
    (W5 0.72–0.94). The whole board fades 0.94–0.97 (engine rule 3)
-   and the next frame slides in — a seamless reset every 12s.
+   and the next frame slides in — a seamless reset every 24 s.
    ============================================================ */
 
 import React from "react";
@@ -17,7 +17,7 @@ import { Amb, ALbl, Timed, AChip, PhaseDot, Ripple, pulseAnim } from "../shared"
 import type { AmbientSceneProps } from "../../registry";
 import { RB_VISION_LOOP_TEXTS, RB_VISION_LOOP_LABELS } from "./rb-vision-loop-texts";
 
-const DUR = 12;
+const DUR = 24; /* L6 period: 24 s (was 12 s; every beat is a fraction of DUR) */
 
 /* four pulses per period (one per 3 s) — the decision node's exact old
    rhythm (a GlowNode dur={3} would be a second clock), restated as
@@ -162,11 +162,11 @@ export function RbVisionLoop({ lang }: AmbientSceneProps) {
           </Timed>
           <Timed start={0.86} end={0.94} dur={DUR}>
             <g>
-              <circle cx={NODE[0]} cy={NODE[1]} r={5} fill={GREEN}>
+              <circle data-motion-map="node-core:decision-beat" cx={NODE[0]} cy={NODE[1]} r={5} fill={GREEN}>
                 <animate attributeName="r" values="5;7.25;5;7.25;5;7.25;5;7.25;5" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
                 <animate attributeName="opacity" values="1;.45;1;.45;1;.45;1;.45;1" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
               </circle>
-              <circle cx={NODE[0]} cy={NODE[1]} r={12} fill="none" stroke={GREEN} strokeWidth={1} opacity={0.25}>
+              <circle data-motion-map="node-halo:decision-beat" cx={NODE[0]} cy={NODE[1]} r={12} fill="none" stroke={GREEN} strokeWidth={1} opacity={0.25}>
                 <animate attributeName="r" values="10;16;10;16;10;16;10;16;10" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
                 <animate attributeName="opacity" values=".35;0;.35;0;.35;0;.35;0;.35" keyTimes={PULSE_KT} dur={`${DUR}s`} repeatCount="indefinite" />
               </circle>

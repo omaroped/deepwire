@@ -3,9 +3,9 @@ ar:
   tagline: دفتر عناوين الإنترنت
   body:
     paragraphs:
-      - "حين تكتبون example.com في المتصفح وتضغطون Enter، تبدأ خلف الكواليس واحدة من أكثر الرحلات إثارة في الإنترنت: لا يعرف جهازكم — ولا أي موجِّه في الطريق — ما الذي يقصده هذا الاسم أصلًا. الشبكة تفهم العناوين الرقمية فقط، فلابد من مترجم فوري يحوِّل الأسماء التي يحفظها البشر إلى عناوين IP التي تفهمها الأجهزة. هذا المترجم هو نظام أسماء النطاقات (DNS)، وهو يُنجز المهمة كاملةً في أجزاء من الثانية قبل أن يظهر أول بكسل من الصفحة."
-      - "يعمل DNS كسلسلة من الأسئلة المتتالية: يسأل محلِّلكم المحلي (Resolver) — وغالبًا هو موجِّه المنزل أو مزود الخدمة — خادمًا جذريًا (Root Server) لا يعرف العنوان النهائي لكنه يعرف من يسأل دائمًا، فيحيله إلى خادم النطاق الأعلى (.com)، الذي يحيله بدوره إلى الخادم المرجعي (Authoritative Server) المالك الفعلي للسجل. هناك يجد السؤال جوابه النهائي: سجل من نوع A يربط example.com بعنوانه 93.184.216.34، فتتسلق الإجابة السلسلة كلها عائدةً إلى المتصفح."
-      - "لكل رحلة بهذا الحجم ثمن، ولذلك يعتمد DNS على الذاكرة المؤقتة (Cache): يحتفظ المحلِّل — بل والمتصفح نفسه — بالإجابات لمدة يحددها سجل TTL، فأي زيارة ثانية للاسم نفسه خلال هذه المدة تُجاب فورًا من الذاكرة دون قرب السلسلة. هذا التوازن بين الدقة والسرعة هو ما يجعل الإنترنت قابلًا للاستخدام: مليارات الاستعلامات يوميًا، أغلبها لا يغادر أبدًا أقرب ذاكرة مؤقتة."
+      - "حين تكتبون example.com في المتصفح وتضغطون زر الإدخال، تبدأ خلف الكواليس واحدة من أكثر الرحلات إثارة في الإنترنت: لا يعرف جهازكم — ولا أي موجِّه في الطريق — ما الذي يقصده هذا الاسم أصلًا. الشبكة تفهم العناوين الرقمية فقط، فلابد من مترجم فوري يحوِّل الأسماء التي يحفظها البشر إلى عناوين IP التي تفهمها الأجهزة. هذا المترجم هو نظام أسماء النطاقات (DNS)، وهو يُنجز المهمة كاملةً في أجزاء من الثانية قبل أن يظهر أول بكسل من الصفحة."
+      - "يعمل DNS كسلسلة من الأسئلة المتتالية: يسأل محلِّلكم المحلي — وغالبًا هو موجِّه المنزل أو مزود الخدمة — خادمًا جذريًا لا يعرف العنوان النهائي لكنه يعرف من يسأل دائمًا، فيحيله إلى خادم النطاق الأعلى (.com)، الذي يحيله بدوره إلى الخادم المرجعي المالك الفعلي للسجل. هناك يجد السؤال جوابه النهائي: سجل من نوع A يربط example.com بعنوانه 93.184.216.34، فتتسلق الإجابة السلسلة كلها عائدةً إلى المتصفح."
+      - "لكل رحلة بهذا الحجم ثمن، ولذلك يعتمد DNS على الذاكرة المؤقتة: يحتفظ المحلِّل — بل والمتصفح نفسه — بالإجابات لمدة يحددها سجل TTL، فأي زيارة ثانية للاسم نفسه خلال هذه المدة تُجاب فورًا من الذاكرة دون قرب السلسلة. هذا التوازن بين الدقة والسرعة هو ما يجعل الإنترنت قابلًا للاستخدام: مليارات الاستعلامات يوميًا، أغلبها لا يغادر أبدًا أقرب ذاكرة مؤقتة."
     analogy:
       title: الاستعلام عن رقم هاتف
       text: "تذكَّروا الوقت الذي كنتم تسألون فيه دليل الهاتف عن رقم صديق: لا تحفظون الأرقام بل الأسماء، والدليل هو من يترجم. DNS هو دليل الإنترنت الضخم والموزَّع: لا يوجد مجلد واحد يحوي كل الأسماء — بل شبكة من الخوادم كلٌّ منها يعرف جزءه، ويحيل السائل إلى من يعرف أكثر."
@@ -29,8 +29,8 @@ ar:
         gloss: سجل العنوان
         definition: "أشهر أنواع سجلات DNS: يربط اسم النطاق بعنوان IPv4 مباشرة."
     realWorld:
-      - يدير العالم 13 مجموعة من الخوادم الجذرية (A حتى M) موزَّعة عبر مئات النسخ الفعلية بتقنية Anycast، فأي قارة قريبة دائمًا من جذر.
-      - "أشهر أعطال الإنترنت في التاريخ كانت أعطال DNS: انقطاع خدمة Dyn عام 2016 أسقط لساعاتٍ مواقع من حجم Twitter وNetflix وReddit دفعة واحدة."
+      - يدير العالم 13 مجموعة من الخوادم الجذرية موزَّعة عبر مئات النسخ الفعلية بتقنية Anycast، فأي قارة قريبة دائمًا من جذر.
+      - "أشهر أعطال الإنترنت في التاريخ كانت أعطال DNS: انقطاع أحد كبار مزودي الأسماء عام 2016 أسقط لساعاتٍ مواقع من حجم تويتر ونتفليكس وريديت دفعة واحدة."
       - الرقم 8.8.8.8 هو أشهر محلِّل عام في العالم — خدمة Google المجانية التي يعتمد عليها ملايين المستخدمين لتسريع التصفح وتجاوز الرقابة المحلية للاستعلامات.
 en:
   title: The Domain Name System (DNS)
@@ -74,11 +74,11 @@ steps:
       duration: 10
     - id: chain
       title: سلسلة الاستعلام
-      narration: "الفكرة: المحلِّل يتلقى سؤال المتصفح ويتعهد بالسلسلة كاملة: على المسرح ثلاث بطاقات مرقمة 1 و2 و3، وفوقها سهم متقطع يحمل شارة الاستعلام التكراري — هو الذي يسأل بالنيابة عنكم. مثال بالأرقام: الأسئلة الثلاثة بالترتيب: من يعرف نطاق ⁦.com⁩؟ ثم من يعرف ⁦example.com⁩؟ ثم ما عنوانه؟ — والصف السفلي يلخصها بثلاثة أرقام: 1 ثم 2 ثم 3. خطأ شائع: أن المتصفح يطرح هذه الأسئلة الثلاثة بنفسه على الخوادم — لا؛ المتصفح يسأل المحلِّل سؤالًا واحدًا، والمحلِّل وحده يجري السلسلة ويعود بجواب واحد. في الواقع: موجِّه منزلكم غالبًا هو المحلِّل الأول، فاستعلام واحد يغادر جهازكم ويصلكم جواب واحد مهما طالت السلسلة خلفه."
+      narration: "الفكرة: المحلِّل يتلقى سؤال المتصفح ويتعهد بالسلسلة كاملة: على المسرح ثلاث بطاقات مرقمة 1 و2 و3، وفوقها سهم متقطع يحمل شارة الاستعلام التكراري — هو الذي يسأل بالنيابة عنكم. مثال بالأرقام: الأسئلة الثلاثة بالترتيب: من يعرف نطاق ⁦.com⁩؟ ثم من يعرف ⁦example.com⁩؟ ثم ما عنوانه؟ — وبجانب كل سؤال نوع سجله: سجل «خادم النطاق» للأولين، وسجل «العنوان» للثالث، أي ⁦.com⁩ ثم ⁦example.com⁩ ثم ⁦example.com⁩ بسجل ⁦A⁩ — والصف السفلي يلخصها بثلاثة أرقام: 1 ثم 2 ثم 3. خطأ شائع: أن المتصفح يطرح هذه الأسئلة الثلاثة بنفسه على الخوادم — لا؛ المتصفح يسأل المحلِّل سؤالًا واحدًا، والمحلِّل وحده يجري السلسلة ويعود بجواب واحد. في الواقع: موجِّه منزلكم غالبًا هو المحلِّل الأول، فاستعلام واحد يغادر جهازكم ويصلكم جواب واحد مهما طالت السلسلة خلفه."
       duration: 11
     - id: root
       title: الجذر يُحيل ولا يجيب
-      narration: "الفكرة: الخادم الجذري لا يحفظ عناوين المواقع إطلاقًا: حين يصله سؤال ⁦example.com⁩ يرد بإحالة — على المسرح بطاقة عند الجذر تسأل عن ⁦.com⁩، وسهم متقطع مكتوب عليه: إحالة إلى خادم ⁦.com⁩. مثال بالأرقام: هذا هو السؤال رقم 1 من الثلاثة — «من يعرف نطاق ⁦.com⁩؟» — والسهم المتقطع بين الجذر ومحطته التالية يعلن الإحالة: اتجاه لا عنوان. خطأ شائع: أن الجذر يملك كل العناوين ويجيب بها مباشرة — لا؛ الجذر يعرف امتدادات النطاقات فقط، والجواب النهائي لا يصدر عنه أبدًا. في الواقع: العالم يدير 13 مجموعة من الخوادم الجذرية موزعة عبر مئات النسخ بتقنية Anycast، فالجذر قريب من كل قارة."
+      narration: "الفكرة: الخادم الجذري لا يحفظ عناوين المواقع إطلاقًا: حين يصله سؤال ⁦example.com⁩ يرد بإحالة — على المسرح بطاقة عند الجذر تسأل عن ⁦.com⁩، وسهم متقطع مكتوب عليه: إحالة إلى خادم ⁦.com⁩. مثال بالأرقام: هذا هو السؤال رقم 1 من الثلاثة — «من يعرف نطاق ⁦.com⁩؟» — والسهم المتقطع بين الجذر ومحطته التالية يعلن الإحالة: اتجاه لا العنوان النهائي: سجل «خادم النطاق» يسمّي خادم ⁦.com⁩ ويحمل عنوانه ⁦192.5.6.30⁩. خطأ شائع: أن الجذر يملك كل العناوين ويجيب بها مباشرة — لا؛ الجذر يعرف امتدادات النطاقات فقط، والجواب النهائي لا يصدر عنه أبدًا. في الواقع: العالم يدير 13 مجموعة من الخوادم الجذرية موزعة عبر مئات النسخ بتقنية Anycast، فالجذر قريب من كل قارة."
       duration: 11
     - id: auth
       title: الجواب المرجعي
@@ -95,11 +95,11 @@ steps:
       duration: 10
     - id: chain
       title: The query chain
-      narration: "The idea: the resolver takes the browser's question and owns the whole chain: three cards numbered 1, 2 and 3 on stage, with a dashed arrow above wearing the recursive-query badge — it asks on your behalf. Worked example: the three questions in order: who knows the .com domain? then who knows example.com? then what is its address? — and the bottom row condenses them into three numbers: 1, then 2, then 3. Common mistake: that the browser itself asks these three questions across the servers — no; the browser asks the resolver one question, and the resolver alone walks the chain and returns one answer. In real life: your home router is usually the first resolver, so one query leaves your device and one answer comes back no matter how long the chain behind it."
+      narration: "The idea: the resolver takes the browser's question and owns the whole chain: three cards numbered 1, 2 and 3 on stage, with a dashed arrow above wearing the recursive-query badge — it asks on your behalf. Worked example: the three questions in order: who knows the .com domain? then who knows example.com? then what is its address? — each question tagged with its record type: NS for the first two and A for the third, that is com. NS, then example.com. NS, and last example.com. A — and the bottom row condenses them into three numbers: 1, then 2, then 3. Common mistake: that the browser itself asks these three questions across the servers — no; the browser asks the resolver one question, and the resolver alone walks the chain and returns one answer. In real life: your home router is usually the first resolver, so one query leaves your device and one answer comes back no matter how long the chain behind it."
       duration: 11
     - id: root
       title: The root refers, never answers
-      narration: "The idea: the root server memorizes no website addresses at all: asked about example.com it answers with a referral — on stage a card at the root asking about .com, and a dashed arrow labelled: referral to the .com server. Worked example: this is question 1 of 3 — who knows the .com domain? — and the dashed arrow between root and its next stop announces a referral: a direction, not an address. Common mistake: that the root owns every address and answers with them directly — no; the root knows domain extensions only, and the final answer never comes from it. In real life: the world runs 13 groups of root servers replicated across hundreds of machines via Anycast, so a root is always near every continent."
+      narration: "The idea: the root server memorizes no website addresses at all: asked about example.com it answers with a referral — on stage a card at the root asking about .com, and a dashed arrow labelled: referral to the .com server. Worked example: this is question 1 of 3 — who knows the .com domain? — and the dashed arrow between root and its next stop announces a referral: a direction, not the final address: an NS record naming the server a.gtld-servers.net and carrying its address 192.5.6.30. Common mistake: that the root owns every address and answers with them directly — no; the root knows domain extensions only, and the final answer never comes from it. In real life: the world runs 13 groups of root servers replicated across hundreds of machines via Anycast, so a root is always near every continent. The .com referral above points to servers such as a.gtld-servers.net, which keep the .com list."
       duration: 11
     - id: auth
       title: The authoritative answer

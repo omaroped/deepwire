@@ -123,7 +123,7 @@ export function MStepDiscover({ labels: L}: { labels: DhcpLabels }) {
           {[100, 170, 240].map((r, i) => (
             <path
               key={r}
-              d={`M 755 190 L ${150 + r * 0.42} ${190 - r * 0.62} M 755 190 L ${150 + r * 0.42} ${190 + r * 0.62}`}
+              d={`M 755 190 L ${150 + r * 0.42} ${190 - r * 0.3} M 755 190 L ${150 + r * 0.42} ${190 + r * 0.3}`}
               stroke={CYAN}
               strokeWidth={1.8}
               opacity={0.5 - i * 0.13}
@@ -136,20 +136,20 @@ export function MStepDiscover({ labels: L}: { labels: DhcpLabels }) {
         </motion.g>
         {/* the header — source all zeros, destination broadcast */}
         <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, ...EASE }}>
-          <rect x={140} y={330} width={680} height={182} rx={16} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
+          <rect x={70} y={330} width={820} height={182} rx={16} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
           <Lbl x={480} y={362} size={38} weight={700} fill="var(--ink)">
             {L.broadcast}
           </Lbl>
-          <Lbl x={788} y={416} size={38} anchor={"end"} fill="var(--ink-2)">
+          <Lbl x={850} y={416} size={38} anchor={"end"} fill="var(--ink-2)">
             {L.srcField}
           </Lbl>
-          <text x={170} y={416} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor={"start"} dominantBaseline="middle" fill={AMBER}>
+          <text x={110} y={416} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor={"start"} dominantBaseline="middle" fill={AMBER}>
             0.0.0.0
           </text>
-          <Lbl x={788} y={476} size={38} anchor={"end"} fill="var(--ink-2)">
+          <Lbl x={850} y={476} size={38} anchor={"end"} fill="var(--ink-2)">
             {L.dstField}
           </Lbl>
-          <text x={170} y={476} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor={"start"} dominantBaseline="middle" fill={CYAN}>
+          <text x={110} y={476} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor={"start"} dominantBaseline="middle" fill={CYAN}>
             255.255.255.255
           </text>
         </motion.g>
@@ -271,6 +271,7 @@ export function MStepRequest({ labels: L}: { labels: DhcpLabels }) {
       </MStage>
       <MPanel>
         <MHint text={L.requestHint} />
+        {L.rowsDeal.map(([k, v]) => <MRow key={k} label={k} value={v} />)}
       </MPanel>
     </motion.div>
   );

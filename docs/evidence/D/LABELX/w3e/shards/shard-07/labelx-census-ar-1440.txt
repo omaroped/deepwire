@@ -1,0 +1,41 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 7 concepts · langs=ar · viewports=1440x900
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T03:57:04.727Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=5 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-07/shots)
+rows: 17 total · 17 geometry finding row(s) across 3 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED robotics/rb-sensors@1440:ar:s1:label-crosses-line:الروبوت@521,580|line@509,541,32x119
+    «الروبوت» (521,580) crossed by a line sw=1.0 near (530,582)
+RED robotics/rb-sensors@1440:ar:s1:label-crosses-line:الروبوت@521,580|line@541,541,0x119
+    «الروبوت» (521,580) crossed by a line sw=1.0 near (541,580)
+RED robotics/rb-sensors@1440:ar:s1:label-crosses-line:الروبوت@521,580|line@541,541,32x119
+    «الروبوت» (521,580) crossed by a line sw=1.0 near (552,582)
+RED robotics/rb-planning@1440:ar:s1:label-crosses-line:A@398,681|line@403,290,633x403
+    «A» (398,681) crossed by a line sw=2.4 near (403,693)
+RED robotics/rb-planning@1440:ar:s1:label-crosses-line:B@1031,278|line@403,290,633x403
+    «B» (1031,278) crossed by a line sw=2.4 near (1031,293)
+RED robotics/rb-planning@1440:ar:s4:label-crosses-line:A@398,681|line@406,693,8x0
+    «A» (398,681) crossed by a line sw=1.4 near (406,693)
+RED robotics/rb-safety@1440:ar:s2:label-crosses-line:تقترب يدك فيبطئ ثم يقف — زم…@589,719|line@781,723,31x53
+    «تقترب يدك فيبطئ ثم يقف — زم…» (589,719) crossed by a line sw=11.3 near (800,743)
+RED robotics/rb-safety@1440:ar:s2:label-crosses-line:تقترب يدك فيبطئ ثم يقف — زم…@589,719|line@782,724,31x53
+    «تقترب يدك فيبطئ ثم يقف — زم…» (589,719) crossed by a line sw=2.3 near (805,738)
+RED robotics/rb-safety@1440:ar:s2:label-crosses-label:٢@748,729|تقترب يدك فيبطئ ثم يقف — زم…@589,719
+    «٢» (748,729) ∩ «تقترب يدك فيبطئ ثم يقف — زم…» (589,719) by 9×9 px
+RED robotics/rb-safety@1440:ar:s4:label-crosses-line:١@411,299|circle@358,301,111x111
+    «١» (411,299) crossed by a circle sw=2.0 near (412,301)
+RED robotics/rb-safety@1440:ar:s4:label-crosses-line:٢@455,299|circle@358,301,111x111
+    «٢» (455,299) crossed by a circle sw=2.0 near (456,322)
+RED robotics/rb-safety@1440:ar:s4:label-crosses-line:سريع في الفراغ، يبطئ عند اق…@543,288|circle@568,290,133x133
+    «سريع في الفراغ، يبطئ عند اق…» (543,288) crossed by a circle sw=2.0 near (586,311)
+RED robotics/rb-safety@1440:ar:s4:label-crosses-line:سريع في الفراغ، يبطئ عند اق…@543,288|circle@702,282,19x19
+    «سريع في الفراغ، يبطئ عند اق…» (543,288) crossed by a circle sw=2.4 near (721,291)
+RED robotics/rb-safety@1440:ar:s4:label-crosses-line:سريع في الفراغ، يبطئ عند اق…@543,288|line@712,301,0x28
+    «سريع في الفراغ، يبطئ عند اق…» (543,288) crossed by a line sw=2.4 near (712,301)
+RED robotics/rb-safety@1440:ar:s4:label-crosses-line:سريع في الفراغ، يبطئ عند اق…@543,288|line@701,309,10x16
+    «سريع في الفراغ، يبطئ عند اق…» (543,288) crossed by a line sw=2.4 near (712,309)
+RED robotics/rb-safety@1440:ar:s4:label-crosses-line:سريع في الفراغ، يبطئ عند اق…@543,288|line@712,309,10x16
+    «سريع في الفراغ، يبطئ عند اق…» (543,288) crossed by a line sw=2.4 near (712,309)
+RED robotics/rb-safety@1440:ar:s4:label-crosses-label:DWG RBT-14 · SAFETY@206,748|توقف ٥٠ سم · ٣٠ سم@408,737
+    «DWG RBT-14 · SAFETY» (206,748) ∩ «توقف ٥٠ سم · ٣٠ سم» (408,737) by 7×7 px

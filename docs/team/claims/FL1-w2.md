@@ -6,7 +6,7 @@ read-up-to: ORDERS 23:50 Berlin Oct 31 (newest in docs/director/ORDERS.md at cla
 assigned: FINISH-LINE §1 box 2 — "[ ] No label crosses a line or another label, at 1440, 390 and 360 (`bbox ∩ polyline = ∅`)." Networking concepts first (w2 = networking lane, DIRECTOR/ORDERS history).
 
 scope guard (own paths only):
-- Networking scenes ONLY (15 concepts: src/components/animations/networking/). Robotics/Python are not this lane — the law reads them read-only if at all; no edits outside networking + my law + evidence + docs.
+- Networking scenes ONLY (15 of 45 concepts: src/components/animations/networking/). Robotics/Python are not this lane — the law reads them read-only if at all; no edits outside networking + my law + evidence + docs.
 - The gate scene-overlap.test.mjs (w4's file) is NOT edited — its ALLOWED list, ratchet and floors stay untouched. My law is additive and separate.
 - nat table law (w3/lead), tcp-udp (w5 slice) — if the law fires inside another owner's slice, the finding is disclosed in REPORTS and msgs, not silently fixed.
 - One concept per commit, push after each fix. Red law first: the law file may land red-but-unwired (d18-landscape precedent); it wires into test:ci only in the final commit when green (net-truth precedent, L7).

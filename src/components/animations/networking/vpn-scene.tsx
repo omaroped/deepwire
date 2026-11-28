@@ -104,14 +104,19 @@ function StepOpen({ labels }: { labels: VpnLabels }) {
         {labels.cafe}
       </Lbl>
       <Device x={160} y={330} kind="laptop" label={labels.yourDevice} color={CYAN} scale={1.25} />
-      {/* Wi-Fi AP + snoop */}
-      <Device x={270} y={210} kind="router" color="var(--ink-2)" scale={0.95} />
+      {/* Wi-Fi AP + snoop — the rays paint BEFORE the router so its opaque
+          chip breaks the stroke behind the pill (the dns-s4 class truth:
+          a stroke must never pierce a chip body it passes — the occluder
+          order IS the break); the eye stays on top of its own rays. */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.35 }}>
-        <SnoopEye x={150} y={222} label={labels.snoop} />
         {/* snoop rays toward the wire */}
         {[0, 1, 2].map((k) => (
           <line key={k} x1={176} y1={214 - k * 8} x2={360} y2={252 - k * 22} stroke={DANGER} strokeWidth={1.4} strokeDasharray="4 5" opacity={0.65} />
         ))}
+      </motion.g>
+      <Device x={270} y={210} kind="router" color="var(--ink-2)" scale={0.95} />
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.35 }}>
+        <SnoopEye x={150} y={222} label={labels.snoop} />
       </motion.g>
 
       {/* company zone */}
@@ -159,6 +164,9 @@ function StepSeal({ labels }: { labels: VpnLabels }) {
           {labels.outerDst}
         
             </Lbl>
+        <Lbl x={480} y={270} size={12} weight={700} anchor="middle" fill={VIOLET}>
+          {labels.outerSrc}
+        </Lbl>
       </motion.g>
 
       {/* the inner packet asleep inside */}
@@ -229,6 +237,9 @@ function StepTunnel({ labels }: { labels: VpnLabels }) {
         ))}
         <Lbl x={560} y={410} size={11.5} fill="var(--ink-2)">
           {labels.encryptedBand} · {labels.noGap}
+        </Lbl>
+        <Lbl x={480} y={474} size={12} weight={700} fill="var(--ink-2)">
+          {labels.snoopHdr}
         </Lbl>
       </motion.g>
     </motion.g>
@@ -330,7 +341,7 @@ function StepMap({ labels }: { labels: VpnLabels }) {
       </motion.g>
 
       {/* the shared ground */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.4 }}>
+      <motion.g data-motion-map="ground-caption:shared-ground" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.4 }}>
         <Lbl x={480} y={296} size={12.5} fill="var(--ink-2)">
           {labels.sameNetwork}
         </Lbl>

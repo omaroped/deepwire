@@ -1,0 +1,56 @@
+shard 23 python-b ar@360 start 2026-11-06T08:25:33.323Z
+knobs: CONCEPTS=py-modules,py-oop,py-operators,py-sets,py-tuples,py-types,py-variables LABELX_LANG=ar LABELX_WIDTHS=360
+runner: docs/evidence/D/LABELX/w5c/labelx-census.mjs (byte-verbatim, env-driven)
+build: kGJIASukItDKSRYHt0zmB
+
+✓ labelx: the whole fleet enumerated (fail-closed floor 45 concepts)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (7 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED python/py-variables s1 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-variables s2 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-variables s3 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-variables s4 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-variables s5 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  · ar@360 python/py-variables: done
+  [skip] probe(retry) py-types s1 hung >30s — ar@360 page skipped, browser relaunched
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed
+… reusing the current standalone build
+  RED python/py-types s2 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-types s3 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-types s4 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-types s5 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  · ar@360 python/py-types: done
+  RED python/py-operators s1 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-operators s3 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  · ar@360 python/py-operators: done
+  RED python/py-sets s3 ar@360 [label-crosses-line] «s1» (111,414) crossed by a circle sw=2.2 near (112,424)
+  RED python/py-sets s3 ar@360 [label-crosses-line] «s2» (246,414) crossed by a circle sw=2.2 near (247,417)
+  RED python/py-sets s4 ar@360 [label-crosses-line] «s1» (111,414) crossed by a circle sw=2.2 near (112,424)
+  RED python/py-sets s4 ar@360 [label-crosses-line] «s2» (246,414) crossed by a circle sw=2.2 near (247,417)
+  · ar@360 python/py-sets: done
+  · ar@360 python/py-tuples: done
+  RED python/py-oop s5 ar@360 [label-crosses-label] «⁦super()⁩ ينادي الأب: بادئة…» (95,220) ∩ «بادئة الأب أولًا» (147,236) by 66×4 px
+  · ar@360 python/py-oop: done
+  RED python/py-modules s1 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-modules s2 ar@360 [label-crosses-line] «floor()» (114,418) crossed by a path sw=2.0 near (115,418)
+  RED python/py-modules s2 ar@360 [label-crosses-line] «sin()» (119,439) crossed by a path sw=2.0 near (136,439)
+  RED python/py-modules s2 ar@360 [label-crosses-line] «رفّ مساحة الاسم» (90,483) crossed by a path sw=2.0 near (136,484)
+  RED python/py-modules s2 ar@360 [label-crosses-label] «math» (235,355) ∩ «module» (262,355) by 5×16 px
+  RED python/py-modules s3 ar@360 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-modules s4 ar@360 [label-crosses-label] «__name__» (58,436) ∩ «"__main__"» (91,436) by 29×16 px
+  RED python/py-modules s5 ar@360 [label-crosses-label] «shop» (235,355) ∩ «package» (258,355) by 6×16 px
+  · ar@360 python/py-modules: done
+  census rows → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-23/labelx-census-ar-360.json
+  catalog → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-23/labelx-census-ar-360.txt
+  stage-missing: 13
+  label-crosses-line: 7
+  label-crosses-label: 4
+labelx-census: 7 concepts × 360 px × ar — 11 finding row(s) — 1 hung op(s) skipped-with-reason at the 30s bound — 19 finding frame(s) in /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-23/shots
+labelx-census: reports-only run complete (findings never fail this exit; the catalog owns the debt)
+
+[driver] end 2026-11-06T08:30:16.352Z elapsed 283s childExit 0/null json=labelx-census-ar-360.json

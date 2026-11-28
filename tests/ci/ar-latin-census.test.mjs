@@ -109,6 +109,29 @@ const ALLOW = new Set(["MAC","x","IP","A","TCP","UDP","a","Python","True","ROS",
      whole token), while the bare "A" was already pinned — the star is
      the algorithm's own; class: untranslatable algorithm name. */
   "O(1)","O(n)","__main__","DNS: 8.8.8.8 · 1.1.1.1","1 · DENY port 23","2 · ALLOW port 443","User-Agent: Firefox","Accept-Language: ar","/articles/7","2xx","3xx","4xx","5xx","1-RTT","N","S","R","m","sin","v","A*",
+  /* BODY-ISOLATE GROWTH (ORDERS adf1af60 14:3x, +1 token): "A*: 24" —
+     the rb-planning s5 verdict-chip worked example AS ONE WHOLE SPAN:
+     the Director-ordered LRI…PDI wrap of the flipping run («A*: 24»
+     rendered «24 :*A خطوة» on AR 390) makes the isolate content
+     tokenize WHOLE (same rule that pins the hint's "A*"), and the
+     span is the algorithm's name plus its measured step count — a
+     verbatim data literal (the "SYN seq=1000"/"GET /report" class),
+     not prose. The four bare ⁦A*⁩ isolates in the same body
+     re-tokenize as the already-pinned "A*". */
+  "A*: 24",
+  /* BODY-ISOLATE GROWTH II (ORDERS 20:00, +9 tokens): the s1–s5+notes
+     extension's isolate contents tokenize WHOLE (the same
+     isolate-content-is-one-token rule): "f = g + h" — the A*-frontier
+     identity the s2 body teaches (the "x = 5"/"A = g^a" formula class);
+     "g = 1"/"h = 17"/"f = 18"/"g = 10"/"h = 10"/"f = 20" — the s2
+     worked-example number sentences, verbatim data literals (the
+     "SYN seq=1000" class); "h = 0." — the Dijkstra≡A* identity's
+     literal with the sentence period the isolate rides; "h." — the
+     bare estimate letter with its sentence period (the pinned
+     "g"/"f"/"h" letter class). Digit-only spans ("11 + 7 = 18",
+     "24.", "12.", "0.5") carry no Latin word and ride the existing
+     tokenizer unchanged. */
+  "f = g + h","h.","g = 1","h = 17","f = 18","g = 10","h = 10","f = 20","h = 0.",
   /* TITLE+QUIZ GROWTH (ORDERS 00:20 — one justification line per token):
      UNITS: "ms"/"rad/s" — SI time / angular-rate units in the servo-PWM
      prose (Hz/kHz class); the µs forms ride the pinned "s" run.
@@ -172,7 +195,9 @@ const ALLOW = new Set(["MAC","x","IP","A","TCP","UDP","a","Python","True","ROS",
      "X"/"Y" — the TF-tree query placeholder letters («أين X بالنسبة
      إلى Y؟»; single-letter class); "g+h" — the A* cost expression
      f = g + h (f and h pinned). */
-  "ms","rad/s","src","dst","SYN","SYN-ACK","DORA","com","weather","x.x","RFC","RTT","IPv6","VLSM","APIPA","FK","IK","OOP","Cloudflare","super","from","as","range","range(3","range(4","len","len(nums","nums","nums[0]","nums[-1]","nums[1:3]","insert","insert(0","fruits","fruits.append","fruits.insert(0","items","split","read","readline","move","r1.move","self.name","self.battery","user.get","email","abc","str(2","sqrt(2","greet(name","tea","tea(cups","tea(5","True3","N/A","rw","utf-8","encoding","requirements.txt","calc","calc.py","report.py","install","python","SyntaxError","end","O(1","O(log","O(n","__file__","math.sqrt","duty","dt","q1","q1+q2","l3","cos(q1+q2+q3","R(q1","R(q2","R(q3","T_world_camera","X","Y","g+h"]);
+  "ms","rad/s","src","dst","SYN","SYN-ACK","DORA","com","weather","x.x","RFC","RTT","IPv6","VLSM","APIPA","FK","IK","OOP","Cloudflare","super","from","as","range","range(3","range(4","len","len(nums","nums","nums[0]","nums[-1]","nums[1:3]","insert","insert(0","fruits","fruits.append","fruits.insert(0","items","split","read","readline","move","r1.move","self.name","self.battery","user.get","email","abc","str(2","sqrt(2","greet(name","tea","tea(cups","tea(5","True3","N/A","rw","utf-8","encoding","requirements.txt","calc","calc.py","report.py","install","python","SyntaxError","end","O(1","O(log","O(n","__file__","math.sqrt","duty","dt","q1","q1+q2","l3","cos(q1+q2+q3","R(q1","R(q2","R(q3","T_world_camera","X","Y","g+h",
+  /* D16 networking literals & on-stage labels */
+  "NS","com. NS","example.com. NS","example.com. A","a.gtld-servers.net","A4:E9:1C:07:5D:33","68:11:7B:2A:C4:90","E2:8F:44:B1:06:7E","yiaddr","conn 1 · 192.168.1.20:52113 → 93.184.216.34:443 · TCP","198.51.100.23 ← 203.0.113.7 · UDP 51820","REQUEST: requested IP 192.168.1.50 · server ID 192.168.1.1","ACK: yiaddr 192.168.1.50 · server ID 192.168.1.1 · lease 86400 s","86400 s = 24h","QTYPE","com.","example.com.","NS a.gtld-servers.net · 192.5.6.30","conn 1 · :52113 → :443","x1301"]);
 const ALLOW_FLOOR = 640; // born-RED census floor — may only grow
 
 /* ---------- selftests (fail loud, before any corpus row) ---------- */
@@ -211,6 +236,102 @@ for (const [courseId, pkg] of assembleAll("courses")) {
     }
   }
 }
+
+
+/* ---------- Scope 4 (Director 16:50 sprint ORDERS c58ed614, w2c5 row):
+   the AR PAGE BODY gloss pins. The four born-RED census rows above were
+   Arabicized in the narration slice 2808a594, but the SAME four Latin
+   terms kept riding the AR body paragraphs (the concept page prose):
+   ports «مقبسًا (Socket)» (¶2), nat «تمرير ثابت (Port Forwarding)» (¶3),
+   vpn «النفق البعيد (Remote Access)» + «النفق بين المواقع (Site-to-Site)»
+   (¶2). The Director's order: the Arabic gloss in the AR narration across
+   all three mirrors, the Latin term ONLY in keyTerms. Each pin is EXACT
+   (concept + paragraph index + term, the paragraph identified on the
+   tree before the fix): the law fails only when the named gloss re-enters
+   its named paragraph — nothing loosened, the whitelist frozen (zero
+   tokens added or removed), ALLOW_FLOOR untouched. DISCLOSED: the same
+   three paragraphs carry OTHER glosses (Well-Known/Registered/Ephemeral/
+   Firewall/Port Scanning/Private/Translation/Table/CGNAT/Encapsulation/
+   PPTP + the realWorld proper nouns) and the other 42 concepts carry the
+   same class on the same surface (probe banked beside the law logs) —
+   a SEPARATE Director assignment, NOT this scope; widening later adds
+   rows, it never removes one. */
+const BODY_GLOSS_PINS = [
+  { course: "networking", cid: "ports", p: 1, term: "Socket", row: "s4 (socket)" },
+  { course: "networking", cid: "nat", p: 2, term: "Port Forwarding", row: "s5 (walls)" },
+  { course: "networking", cid: "vpn", p: 1, term: "Remote Access", row: "s5 (map)" },
+  { course: "networking", cid: "vpn", p: 1, term: "Site-to-Site", row: "s5 (map)" },
+];
+let bodyPins = 0;
+for (const [courseId, pkg] of assembleAll("courses")) {
+  for (const pin of BODY_GLOSS_PINS.filter((x) => x.course === courseId)) {
+    const concept = pkg.concepts.find((c) => c.meta?.id === pin.cid);
+    const para = concept?.content?.ar?.body?.paragraphs?.[pin.p];
+    if (typeof para !== "string" || !para.trim()) {
+      hits.push(`${courseId}/${pin.cid} body¶${pin.p + 1} (${pin.row}) — paragraph missing, pin unmountable`);
+      continue;
+    }
+    bodyPins++;
+    /* the body prose does NOT bidi-isolate its glosses (plain «(Port
+       Forwarding)»), so the tokenizer yields two plain runs — match the
+       phrase on the token join (paragraph-level containment, disclosed) */
+    if (latinRuns(para).join(" ").includes(pin.term))
+      hits.push(`${courseId}/${pin.cid} body¶${pin.p + 1} (${pin.row}) — «${pin.term}»`);
+  }
+}
+ok("selftest: the four AR body-gloss pins are mounted (ports/nat/vpn)", bodyPins === 4);
+
+/* ---------- Scope 5 (Director IM 20:30 → ORDERS 47782fc2): the AR
+   BODY-GLOSS CLASS across the NETWORKING course — the disclosed
+   remainder of 871fcc1d (probe-net3-body-class.txt banked beside the
+   Scope 4 logs), assigned to w2c5 with the Director's class boundary
+   "networking concepts only". The surface is the AR PAGE PROSE the
+   concept page renders — title, tagline, body paragraphs, the analogy,
+   the realWorld stories (the defensive loop walk rides the same probe
+   surface; the course carries none) — scanned with the SAME frozen
+   tokenizer + frozen whitelist as every other scope. The class fix:
+   the Arabic gloss carries the prose, the Latin term lives ONLY in the
+   keyTerms table (untouched; the validator caps keyTerms at 6).
+   Scope 4's four pins stay mounted underneath — widening ADDS rows, it
+   never removes one. The probe's python/robotics rows (149 of the 300)
+   are a different lane and stay OUT of this scope — disclosed, not
+   silenced; they widen only on a Director assignment. */
+let netBodyConcepts = 0;
+let netBodyStrings = 0;
+{
+  const netSurfaces = (ar) => {
+    const out = [];
+    if (typeof ar?.title === "string" && ar.title.trim()) out.push(["title", ar.title]);
+    if (typeof ar?.tagline === "string" && ar.tagline.trim()) out.push(["tagline", ar.tagline]);
+    const paras = ar?.body?.paragraphs;
+    if (Array.isArray(paras)) paras.forEach((p, i) => { if (typeof p === "string" && p.trim()) out.push([`paragraphs[${i}]`, p]); });
+    const anal = ar?.body?.analogy;
+    if (typeof anal?.title === "string" && anal.title.trim()) out.push(["analogy.title", anal.title]);
+    if (typeof anal?.text === "string" && anal.text.trim()) out.push(["analogy", anal.text]);
+    const rw = ar?.body?.realWorld;
+    if (Array.isArray(rw)) rw.forEach((p, i) => { if (typeof p === "string" && p.trim()) out.push([`realWorld[${i}]`, p]); });
+    const loop = ar?.body?.loop;
+    if (typeof loop === "string" && loop.trim()) out.push(["loop", loop]);
+    if (Array.isArray(loop)) loop.forEach((p, i) => { if (typeof p === "string" && p.trim()) out.push([`loop[${i}]`, p]); });
+    return out;
+  };
+  for (const [courseId, pkg] of assembleAll("courses")) {
+    if (courseId !== "networking") continue;
+    for (const concept of pkg.concepts) {
+      const cid = concept.meta?.id ?? "(unknown-concept)";
+      const ar = concept.content?.ar;
+      if (!ar || typeof ar !== "object") continue;
+      netBodyConcepts++;
+      for (const [label, s] of netSurfaces(ar)) {
+        netBodyStrings++;
+        const unknown = [...new Set(latinRuns(s))].filter((t) => !ALLOW.has(t));
+        for (const t of unknown) hits.push(`${courseId}/${cid} ${label} — «${t}»`);
+      }
+    }
+  }
+}
+ok("selftest: the networking body corpus is fully mounted (15 concepts)", netBodyConcepts === 15);
+ok("selftest: the networking body string corpus is fully mounted (floor 150, may only grow)", netBodyStrings >= 150);
 
 /* ---------- the stage-label census (ORDERS 23:40): every
    *-labels.ts AR branch under src/components/animations ---------- */
@@ -352,9 +473,9 @@ ok("selftest: the quiz corpus is fully mounted (both corpora, 45 concepts)", qui
 if (failures > 0) process.exit(1);
 
 if (hits.length > 0) {
-  console.error(`ar-latin-census: ${hits.length} Latin word(s) in AR narration/§8/stage-label/title/quiz text outside the whitelist — FINISH-LINE line 38 (born RED, Director IM ORDERS 22:30; labels scope ORDERS 23:40; titles+quiz scope ORDERS 00:20):`);
+  console.error(`ar-latin-census: ${hits.length} Latin word(s) in AR narration/§8/stage-label/title/quiz/networking-body text outside the whitelist — FINISH-LINE line 38 (born RED, Director IM ORDERS 22:30; labels scope ORDERS 23:40; titles+quiz scope ORDERS 00:20):`);
   for (const h of hits) console.error(`  ✗ ${h}`);
   process.exit(1);
 }
-console.log(`ar-latin-census: ${steps} AR narrations + ${titles} AR step titles + ${quizStrings} AR quiz strings (${quizQuestions} questions, both corpora) + ${labelStrings} AR on-stage label strings across every concept, 0 Latin words outside the ${ALLOW.size}-token whitelist (code ∪ units ∪ glossary acronyms) — PASS`);
+console.log(`ar-latin-census: ${steps} AR narrations + ${titles} AR step titles + ${quizStrings} AR quiz strings (${quizQuestions} questions, both corpora) + ${labelStrings} AR on-stage label strings + ${netBodyStrings} AR networking body strings across ${netBodyConcepts} networking concepts, 0 Latin words outside the ${ALLOW.size}-token whitelist (code ∪ units ∪ glossary acronyms) — PASS`);
 process.exit(0);

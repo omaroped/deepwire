@@ -1,28 +1,55 @@
 "use client";
 
 /* ============================================================
-   Rb-vision scene — MOBILE composition (D13 phone, 390).
-   Below 640 px the 960×540 stage fell under the 11-px rendered
-   law; authored AT the phone width (viewBox 390×680, rendered
-   ≈ 358 px — the accepted D8 pattern). Same truth, zero copied
-   math: the phone grid draws the kit's PIX / sobelEdges() /
-   detectBox() through THIS file's own cell geometry (the
-   desktop pitch cannot fit 390 — M_PITCH derives the phone
-   scale; the data and the operators are the kit's, one truth).
-   Nothing authored under 16 u: the vt stage scale lands 16 u at
-   ≈12.7 px rendered @360 and ≈13.9 px @390 — the lead's 14:25Z
-   per-file law (≥12 px at BOTH 360 AND 390; 15 u misses 360 at
-   11.9). One importer: rb-vision-scene.tsx (useNarrowViewport(640)).
+   Rb-vision scene — MOBILE composition (FL65-RBVISION phone-fit
+   redo, the born-RED rb-vision-phone-fit law paid here; Director
+   08:30: "proceed with rb-vision now; w6d holds rb-safety"). The
+   old 390×680 portrait svg rendered ~592.8/540.5 css tall inside
+   the ~240/184 px bounded .dw-stage-frame window (svgOver
+   352.8/356.5 — the census's 353–357 class; w3e's 20 disclosed
+   debtTallComp rows, my remeasure's 8 RED) — the whole stage
+   scrolled at full scale on every phone surface, 20/20 law rows
+   RED.
+
+   REBUILT on the ACCEPTED rb-ik phone pattern (the same band the
+   rb-ik-phone-fit law pins), at the specimen's 390 ≈ 1:1 scale:
+
+   - the stage svg owns the first-view band at viewBox 390×228.
+     228 is the BOTH-BANDS height: the svg renders ≈ 340 px wide
+     at 390×844 (band 240 px) and ≈ 310 px wide at 360×740
+     (band 184 px), so the authored height must satisfy
+     340·h/390 ≤ 240 ∧ 310·h/390 ≤ 184 → h ≤ 231.5 — 228 fits
+     both with headroom (svg ≈ 198.8 px @390 / 181.5 px @360,
+     clip 0);
+   - authored in-svg text stays 16 u → ≈ 13.9 px @390 / 12.7 px
+     @360 — never a text shrink (the 12 px floor kept);
+   - the teaching chrome (state pills, the gradient legend, the
+     confidence bar, the chain verdict) moves OUT of the svg into
+     the shared MPanel HTML card (rb-mobile-stage), which PORTALS
+     to the end of the overlay's narration card — outside the
+     bounded window (the accepted cap-occlusion docking);
+   - the grid keeps the kit's own PIX / sobelEdges() / detectBox()
+     data — same truth, one cell geometry (M_PITCH is this file's
+     phone twin of the kit's 38, per the D13 law's contract);
+   - s3 keeps the two-frame corners-match beat (live + model
+     memory, the kit's KEYPOINTS joined by the match lines);
+   - s5 keeps the stacked see → decide → act chain; the verdict
+     rides the panel.
+
+   Same kit, same operators, same labels — only the layout is
+   phone-shaped. One importer: rb-vision-scene.tsx
+   (useNarrowViewport(640)).
    ============================================================ */
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Check } from "../shared";
+import { Lbl, Chip } from "../shared";
 import type { RbVisionLabels } from "./rb-vision-scene-labels";
 import {
   PIX, PIX_COLS, PIX_ROWS, sobelEdges, detectBox, levelFill,
   GX0, GY0, PITCH, CELL, MugGlyph, KeyCross, KEYPOINTS, DETECT_CONFIDENCE,
 } from "./rb-vision-kit";
+import { MPanel, MHint, MRow, MPill, MSwatch } from "./rb-mobile-stage";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 const ACC = "var(--mod-robotics)";
@@ -31,57 +58,48 @@ const GREEN = "var(--net-green)";
 const VIOLET = "var(--net-violet)";
 const INK2 = "var(--ink-2)";
 
-/* the phone grid geometry — the desktop pitch (38 px) cannot fit
-   390: the phone derives its own pitch, the DATA stays the kit's */
-const M_CELL = 28;
-const M_GAP = 4;
+/* ---------- the phone grid geometry (the band's own map) ---------- */
+/* the desktop pitch (38) cannot fit the band next to its air: the
+   phone derives its own pitch, the DATA stays the kit's.
+   Recomposed to span >= 80% stage width at 390 (318 px / 81.5%). */
+const M_CELL = 30;
+const M_GAP = 2;
 export const M_PITCH = M_CELL + M_GAP;
 const M_COLS_SPAN = PIX_COLS * M_PITCH - M_GAP;
+const M_ROWS_SPAN = PIX_ROWS * M_PITCH - M_GAP;
 const M_GX0 = Math.round((390 - M_COLS_SPAN) / 2);
-const M_GY0 = 150;
+const M_GY0 = Math.round((228 - M_ROWS_SPAN) / 2);
 const mCellX = (c: number) => M_GX0 + c * M_PITCH;
 const mCellY = (r: number) => M_GY0 + r * M_PITCH;
 
-/* greedy wrap at 42 chars — at 16 u a 42-char line is ≈345 px,
-   inside the 390 lane with margins (the 16-u law) */
-const wrapLines = (s: string): string[] => {
-  if (s.length <= 42) return [s];
-  const out: string[] = [];
-  let cur = "";
-  for (const w of s.split(" ")) {
-    const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 42 && cur) {
-      out.push(cur);
-      cur = w;
-    } else {
-      cur = cand;
-    }
-  }
-  if (cur) out.push(cur);
-  return out;
-};
+/* ---------- the band stage wrapper (one svg, 390×228) ---------- */
 
-function Hint({ text }: { text: string }) {
-  const lines = text.split(/: | — /).flatMap(wrapLines).slice(0, 3);
-  /* the 3-line block starts at 58: the whole header stack (title 34,
-     hints, the s1/s2 pills 127) sits BELOW the BlueprintFrame top
-     centerline tick (x=w/2, y 6→18, sw 1.5 — stage.tsx furniture):
-     the old title 30 bbox top ≈17.4 u was pierced by the tick's tip
-     on EVERY step at 390+360 (rb-label-crossing, 18 birth rows);
-     the desktop scene already clears it with the title at y=54.
-     21 u spacing carries the 16-u line boxes with 2.6 u of air. */
-  const ys = lines.length >= 3 ? [58, 79, 100] : lines.length === 2 ? [64, 86] : [67];
+/** the stage svg OWNS the first-view band (rb-vision-phone-fit): a bare
+ *  390×228 svg — the StageBg look of the accepted band siblings,
+ *  authored at the phone width so 16 u stays ≥ 12 px rendered. */
+function VisionStage({ ariaLabel, children }: { ariaLabel: string; children: React.ReactNode }) {
   return (
-    <>
-      {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>
-      ))}
-    </>
+    <svg viewBox="0 0 390 228" className="block h-auto w-full" role="group" aria-label={ariaLabel} style={{ display: "block", width: "100%", height: "auto", direction: "ltr" }}>
+      <rect x={0} y={0} width={390} height={228} fill="var(--panel)" />
+      <rect x={1.5} y={1.5} width={387} height={225} fill="none" stroke="var(--hairline)" strokeWidth={1.5} />
+      {children}
+    </svg>
   );
 }
 
-/* the phone pixel grid: draws `values` through levelFill (the kit's
-   own display law), centred, one row of value labels on focus */
+/** phone chrome for the rb-vision scene: the title is sr-only (the panel
+ *  head carries it visually) — the accepted RbIkMobileScene shape. */
+export function RbVisionMobileScene({ labels: L, children }: { labels: RbVisionLabels; children: React.ReactNode }) {
+  return (
+    <section className="w-full overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)]">
+      <h3 className="sr-only">{L.title}</h3>
+      {children}
+    </section>
+  );
+}
+
+/* ---------- the phone pixel grid: the kit's values through
+   levelFill, centred, one row of digits on the strong cells ---------- */
 function MGrid({ values }: { values: number[] }) {
   return (
     <g>
@@ -103,107 +121,109 @@ function MGrid({ values }: { values: number[] }) {
   );
 }
 
-const M_HINTS = (L: RbVisionLabels) => [L.s1Hint, L.s2Hint, L.s3Hint, L.s4Hint, L.s5Hint];
-
-export function RbVisionMobileScene({ step, stepT = 0, labels: L }: {
-  step: number; stepT: number; labels: RbVisionLabels;
-}) {
-  void stepT;
+/* ---------- s1 — the raw pixels ---------- */
+export function MVStepPixels({ labels: L }: { labels: RbVisionLabels }) {
   return (
-    <Scene title={L.title} dwg="DWG RBT-11 · VISION" accentVar={ACC} w={390} h={680}>
-      {/* title 30 → 34: bbox top ≈23.7 u — 5.6 u of real air under the
-          frame's top centerline tick (ends y=18), the desktop title's
-          own clearance pattern (y=54 on 960×540) */}
-      <Lbl x={195} y={34} size={18} weight={700}>{L.title}</Lbl>
-      <Hint text={M_HINTS(L)[step] ?? L.s1Hint} />
-      {step === 0 ? <MPixels labels={L} /> : null}
-      {step === 1 ? <MEdges labels={L} /> : null}
-      {step === 2 ? <MFeatures labels={L} /> : null}
-      {step === 3 ? <MDetect labels={L} /> : null}
-      {step === 4 ? <MDecide labels={L} /> : null}
-    </Scene>
+    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <VisionStage ariaLabel={L.title}>
+        <MGrid values={PIX} />
+      </VisionStage>
+      <MPanel className="dw-scene-cap-compact">
+        <div className="flex items-center justify-between gap-1.5">
+          <div className="flex items-center gap-1.5">
+            <MPill label={L.stateObject} color={CYAN} />
+            <MPill label={L.rawNumbers} color={CYAN} />
+          </div>
+          <span dir="auto" className="truncate text-[12px] text-[var(--ink-3)]">{L.pixelNote}</span>
+        </div>
+      </MPanel>
+    </motion.div>
   );
 }
 
-/* ---------- step 1: the raw pixels ---------- */
-
-function MPixels({ labels: L }: { labels: RbVisionLabels }) {
+/* ---------- s2 — the edges ARE the computation ---------- */
+export function MVStepEdges({ labels: L }: { labels: RbVisionLabels }) {
   return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      {/* pill 122 → 127 rides the header shift: the hint block's 3rd
-          line now ends ≈109 u, so the pill outline (top stroke y−14)
-          keeps 3.8 u off it, and the pill bottom (141) still clears
-          the grid (M_GY0 150) by 9 u */}
-      <Chip x={195} y={127} label={L.stateObject} color={CYAN} fontSize={16} h={28} />
-      <MGrid values={PIX} />
-      <Lbl x={195} y={M_GY0 + PIX_ROWS * M_PITCH + 22} size={16} fill={INK2}>{L.rawNumbers}</Lbl>
-      <NoteLines text={L.pixelNote} y={478} />
-    </motion.g>
+    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <VisionStage ariaLabel={L.title}>
+        <MGrid values={sobelEdges()} />
+      </VisionStage>
+      <MPanel className="dw-scene-cap-compact">
+        <div className="flex items-center justify-between gap-1.5">
+          <div className="flex items-center gap-1.5">
+            <MPill label={L.edgeChip} color={VIOLET} />
+            <span className="inline-flex items-center gap-0.5">
+              {[0, 1, 2, 3, 4].map((v) => {
+                const f = levelFill(v);
+                return <span key={v} className="inline-block h-2 w-2 rounded-[2px] border border-[var(--hairline)]" style={{ background: f.fill, opacity: Math.min(1, f.op + 0.25) }} />;
+              })}
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <MSwatch color="var(--ink-3)" label={L.gradDark} />
+            <MSwatch color={VIOLET} label={L.gradLight} />
+          </div>
+        </div>
+      </MPanel>
+    </motion.div>
   );
 }
 
-/* ---------- step 2: the edges ARE the computation ---------- */
-
-function MEdges({ labels: L }: { labels: RbVisionLabels }) {
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Chip x={195} y={127} label={L.edgeChip} color={VIOLET} fontSize={16} h={28} />
-      <MGrid values={sobelEdges()} />
-      <Lbl x={mCellX(0)} y={M_GY0 + PIX_ROWS * M_PITCH + 22} size={16} anchor="start" fill={INK2}>{L.gradDark}</Lbl>
-      <Lbl x={mCellX(PIX_COLS - 3)} y={M_GY0 + PIX_ROWS * M_PITCH + 22} size={16} anchor="end" fill={VIOLET}>{L.gradLight}</Lbl>
-      <NoteLines text={L.edgeNote} y={478} />
-    </motion.g>
-  );
-}
-
-/* ---------- step 3: features — the mug + its keypoints ---------- */
-
-function MFeatures({ labels: L }: { labels: RbVisionLabels }) {
+/* ---------- s3 — features: the corners match across two frames ---------- */
+export function MVStepFeatures({ labels: L }: { labels: RbVisionLabels }) {
   /* the caption's truth: TWO frames — the live camera frame and the
      model-memory frame — with the SAME corner points lit in both and
-     joined by the match lines (ORDERS 11:30 s3) */
+     joined by the match lines (ORDERS 11:30 s3), refitted to the band */
   const s = 0.42;
-  const live = { x: 101, y: 240 };
-  const mem = { x: 289, y: 240 };
+  const live = { x: 111, y: 94 };
+  const mem = { x: 279, y: 94 };
   const corner = (f: { x: number; y: number }, k: number[]) => [
     Math.round(f.x + k[0] * s), Math.round(f.y + k[1] * s),
   ];
   return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      {/* the two frames */}
-      {[
-        { f: live, label: L.frameLive, color: CYAN, d: 0.2 },
-        { f: mem, label: L.frameLearned, color: VIOLET, d: 0.45 },
-      ].map(({ f, label, color, d }) => (
-        <motion.g key={label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: d, ...EASE }}>
-          <rect x={f.x - 78} y={f.y - 96} width={156} height={192} rx={10} fill="var(--card)" stroke={color} strokeWidth={1.8} />
-          <g transform={`translate(${f.x} ${f.y}) scale(${s})`}>
-            <MugGlyph x={0} y={0} lw={3} />
-          </g>
+    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <VisionStage ariaLabel={L.title}>
+        {/* the two frames (156×128, labels in the band's lower air) */}
+        {[
+          { f: live, label: L.frameLive, color: CYAN, d: 0.2 },
+          { f: mem, label: L.frameLearned, color: VIOLET, d: 0.45 },
+        ].map(({ f, label, color, d }) => (
+          <motion.g key={label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: d, ...EASE }}>
+            <rect x={f.x - 78} y={f.y - 64} width={156} height={128} rx={10} fill="var(--card)" stroke={color} strokeWidth={1.8} />
+            <g transform={`translate(${f.x} ${f.y}) scale(${s})`}>
+              <MugGlyph x={0} y={0} lw={3} />
+            </g>
+            {KEYPOINTS.map(([kx, ky], i) => {
+              const [px, py] = corner(f, [kx, ky]);
+              return <KeyCross key={i} x={px} y={py} s={0.62} />;
+            })}
+            <Lbl x={f.x} y={f.y + 82} size={16} weight={700} fill={color}>{label}</Lbl>
+          </motion.g>
+        ))}
+        {/* the match lines join the same corners across the frames */}
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.5 }}>
           {KEYPOINTS.map(([kx, ky], i) => {
-            const [px, py] = corner(f, [kx, ky]);
-            return <KeyCross key={i} x={px} y={py} s={0.62} />;
+            const [ax, ay] = corner(live, [kx, ky]);
+            const [bx, by] = corner(mem, [kx, ky]);
+            return <line key={i} x1={ax} y1={ay} x2={bx} y2={by} stroke={GREEN} strokeWidth={1.6} strokeDasharray="4 4" opacity={0.8} />;
           })}
-          <Lbl x={f.x} y={f.y + 116} size={16} weight={700} fill={color}>{label}</Lbl>
         </motion.g>
-      ))}
-      {/* the match lines join the same corners across the frames */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.5 }}>
-        {KEYPOINTS.map(([kx, ky], i) => {
-          const [ax, ay] = corner(live, [kx, ky]);
-          const [bx, by] = corner(mem, [kx, ky]);
-          return <line key={i} x1={ax} y1={ay} x2={bx} y2={by} stroke={GREEN} strokeWidth={1.6} strokeDasharray="4 4" opacity={0.8} />;
-        })}
-        <Check x={195} y={130} size={16} color={GREEN} />
-      </motion.g>
-      <NoteLines text={L.matchNote} y={478} />
-    </motion.g>
+      </VisionStage>
+      <MPanel className="dw-scene-cap-compact">
+        <div className="flex items-center justify-between gap-2">
+          <span dir="auto" className="text-[12.5px] font-bold" style={{ color: GREEN }}>{L.matchNote}</span>
+          <div className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full" style={{ background: CYAN }} />
+            <span className="h-2 w-2 rounded-full" style={{ background: VIOLET }} />
+          </div>
+        </div>
+      </MPanel>
+    </motion.div>
   );
 }
 
-/* ---------- step 4: the detection box IS the edge bbox ---------- */
-
-function MDetect({ labels: L }: { labels: RbVisionLabels }) {
+/* ---------- s4 — the detection box IS the edge bbox ---------- */
+export function MVStepDetect({ labels: L }: { labels: RbVisionLabels }) {
   const box = detectBox();
   /* map the kit's desktop-px rect into the phone grid through the
      cell indices it was built from (x = GX0 + c·PITCH there) */
@@ -216,62 +236,56 @@ function MDetect({ labels: L }: { labels: RbVisionLabels }) {
   const bw = (cols - 1) * M_PITCH + M_CELL;
   const bh = (rows - 1) * M_PITCH + M_CELL;
   return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MGrid values={sobelEdges()} />
-      <motion.rect x={bx - 3} y={by - 3} width={bw + 6} height={bh + 6} rx={6}
-        fill="none" stroke={GREEN} strokeWidth={2.6} strokeDasharray="9 6"
-        initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.8, ...EASE }} style={{ transformOrigin: `${bx + bw / 2}px ${by + bh / 2}px` }} />
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.35 }}>
-        <Chip x={195} y={M_GY0 + PIX_ROWS * M_PITCH + 26} label={L.detectChip} color={GREEN} fontSize={16} h={28} />
-        {/* the module's real confidence — a value + a bar, never a "?" */}
-        <Lbl x={110} y={M_GY0 + PIX_ROWS * M_PITCH + 54} size={16} anchor="start" fill={INK2}>{L.confLabel}</Lbl>
-        <Lbl x={280} y={M_GY0 + PIX_ROWS * M_PITCH + 54} size={16} weight={800} anchor="end" fill={GREEN}>{`${DETECT_CONFIDENCE.toFixed(2)}`}</Lbl>
-        {/* the bar sits 66 u below the grid row: the 16-u labels' descenders
-            end ≈ M_PITCH+58 — the old +62 bar grazed them */}
-        <rect x={110} y={M_GY0 + PIX_ROWS * M_PITCH + 66} width={170} height={10} rx={5} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1} />
-        <rect x={112} y={M_GY0 + PIX_ROWS * M_PITCH + 68} width={Math.round(166 * DETECT_CONFIDENCE)} height={6} rx={3} fill={GREEN} />
-      </motion.g>
-      <NoteLines text={L.detectNote} y={478} />
-    </motion.g>
+    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <VisionStage ariaLabel={L.title}>
+        <MGrid values={sobelEdges()} />
+        <motion.rect x={bx - 3} y={by - 3} width={bw + 6} height={bh + 6} rx={6}
+          fill="none" stroke={GREEN} strokeWidth={2.6} strokeDasharray="9 6"
+          initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.8, ...EASE }} style={{ transformOrigin: `${bx + bw / 2}px ${by + bh / 2}px` }} />
+      </VisionStage>
+      <MPanel className="dw-scene-cap-compact">
+        <div className="flex items-center justify-between gap-2">
+          <MPill label={L.detectChip} color={GREEN} />
+          <div className="flex items-center gap-2">
+            <span dir="auto" className="text-[12px] text-[var(--ink-3)]">{L.confLabel}</span>
+            <span dir="auto" className="font-mono text-[13px] font-bold text-[var(--net-green)]">{DETECT_CONFIDENCE.toFixed(2)}</span>
+            <div className="h-2 w-14 overflow-hidden rounded-full border border-[var(--hairline)] bg-[var(--panel)]">
+              <div className="h-full rounded-full" style={{ width: `${DETECT_CONFIDENCE * 100}%`, background: GREEN }} />
+            </div>
+          </div>
+        </div>
+      </MPanel>
+    </motion.div>
   );
 }
 
-/* ---------- step 5: the chain — see → decide → act ---------- */
-
-function MDecide({ labels: L }: { labels: RbVisionLabels }) {
+/* ---------- s5 — the chain — see → decide → act ---------- */
+export function MVStepDecide({ labels: L }: { labels: RbVisionLabels }) {
+  const BOX_W = 312;
+  const BOX_X = Math.round((390 - BOX_W) / 2);
   const chain = [
-    { label: L.chainSee, color: CYAN, y: 170 },
-    { label: L.chainDecide, color: VIOLET, y: 260 },
-    { label: L.chainAct, color: ACC, y: 350 },
+    { label: L.chainSee, color: CYAN, y: 44 },
+    { label: L.chainDecide, color: VIOLET, y: 110 },
+    { label: L.chainAct, color: ACC, y: 176 },
   ];
   return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      {chain.map((c, i) => (
-        <motion.g key={c.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.3, ...EASE }}>
-          <rect x={95} y={c.y - 24} width={200} height={48} rx={12} fill="var(--card)" stroke={c.color} strokeWidth={2} />
-          <Lbl x={195} y={c.y + 1} size={16} weight={700} fill={c.color}>{c.label}</Lbl>
-          {i < 2 ? <line x1={195} y1={c.y + 24} x2={195} y2={c.y + 66} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="3 5" /> : null}
-        </motion.g>
-      ))}
-      <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: [0.7, 1.1, 1] }}
-        transition={{ delay: 1.3, duration: 0.45, times: [0, 0.6, 1] }} style={{ transformOrigin: "195px 440px" }}>
-        <Chip x={195} y={440} label={L.grabVerdict} color={GREEN} fontSize={16} h={28} w={220} />
-        <Check x={314} y={440} size={16} color={GREEN} />
-      </motion.g>
-      <NoteLines text={L.decideNote} y={496} />
-    </motion.g>
-  );
-}
-
-/* the shared note helper (kept close to its users) */
-function NoteLines({ text, y }: { text: string; y: number }) {
-  const lines = text.split(/: | — /).flatMap(wrapLines).slice(0, 3);
-  return (
-    <>
-      {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={y + i * 21} size={16} fill={INK2}>{ln}</Lbl>
-      ))}
-    </>
+    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <VisionStage ariaLabel={L.title}>
+        {chain.map((c, i) => (
+          <motion.g key={c.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.3, ...EASE }}>
+            <rect x={BOX_X} y={c.y - 20} width={BOX_W} height={40} rx={10} fill="var(--card)" stroke={c.color} strokeWidth={2} />
+            <Lbl x={195} y={c.y + 1} size={16} weight={700} fill={c.color}>{c.label}</Lbl>
+            {i < 2 ? <line x1={195} y1={c.y + 20} x2={195} y2={c.y + 46} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="3 5" /> : null}
+          </motion.g>
+        ))}
+      </VisionStage>
+      <MPanel className="dw-scene-cap-compact">
+        <div className="flex items-center justify-between gap-2">
+          <MPill label={L.grabVerdict} color={GREEN} />
+          <span dir="auto" className="text-[12px] text-[var(--ink-3)]">{L.decideNote}</span>
+        </div>
+      </MPanel>
+    </motion.div>
   );
 }

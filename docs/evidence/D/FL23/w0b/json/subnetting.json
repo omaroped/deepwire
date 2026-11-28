@@ -1,0 +1,27 @@
+{
+ "id": "subnetting",
+ "course": "networking",
+ "url": "http://localhost:3000/ar/networking/subnetting?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/subnetting-f0.png",
+  "/tmp/loopcensus/shots/subnetting-f1.png",
+  "/tmp/loopcensus/shots/subnetting-f2.png",
+  "/tmp/loopcensus/shots/subnetting-f3.png",
+  "/tmp/loopcensus/shots/subnetting-f4.png",
+  "/tmp/loopcensus/shots/subnetting-f5.png",
+  "/tmp/loopcensus/shots/subnetting-f6.png",
+  "/tmp/loopcensus/shots/subnetting-f7.png"
+ ],
+ "error": null,
+ "animCount": 11,
+ "durDistinct": [
+  24
+ ],
+ "durFreq": {
+  "24": 11
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 24
+}

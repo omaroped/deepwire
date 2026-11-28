@@ -1,0 +1,25 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 7 concepts · langs=en · viewports=1440x900
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T04:49:21.907Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=4 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-20/shots)
+rows: 9 total · 9 geometry finding row(s) across 3 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED python/py-sets@1440:en:s3:label-crosses-line:s2@871,417|circle@677,392,265x265
+    «s2» (871,417) crossed by a circle sw=2.2 near (888,418)
+RED python/py-sets@1440:en:s4:label-crosses-line:s2@871,417|circle@677,392,265x265
+    «s2» (871,417) crossed by a circle sw=2.2 near (888,418)
+RED python/py-tuples@1440:en:s2:label-crosses-line:0@525,479|path@518,470,9x91
+    «0» (525,479) crossed by a path sw=2.0 near (525,486)
+RED python/py-oop@1440:en:s1:label-crosses-line:attributes@564,396|line@565,363,0x335
+    «attributes» (564,396) crossed by a line sw=1.0 near (565,397)
+RED python/py-oop@1440:en:s1:label-crosses-line:battery@529,484|line@565,363,0x335
+    «battery» (529,484) crossed by a line sw=1.0 near (565,487)
+RED python/py-oop@1440:en:s1:label-crosses-line:attributes@564,396|line@617,363,0x335
+    «attributes» (564,396) crossed by a line sw=1.0 near (617,397)
+RED python/py-oop@1440:en:s1:label-crosses-line:methods@826,396|line@875,363,0x335
+    «methods» (826,396) crossed by a line sw=1.0 near (875,397)
+RED python/py-oop@1440:en:s1:label-crosses-line:attributes@564,396|line@468,408,503x0
+    «attributes» (564,396) crossed by a line sw=1.0 near (566,408)
+RED python/py-oop@1440:en:s1:label-crosses-line:methods@826,396|line@468,408,503x0
+    «methods» (826,396) crossed by a line sw=1.0 near (827,408)

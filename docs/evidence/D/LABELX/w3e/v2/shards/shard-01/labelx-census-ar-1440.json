@@ -1,0 +1,73 @@
+{
+ "scope": {
+  "langs": [
+   "ar"
+  ],
+  "vws": [
+   1440
+  ],
+  "concepts": 8
+ },
+ "rows": [
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«فجوة الخطأ» (915,507) crossed by a line sw=1.2 near (936,508)",
+   "sig": "فجوة الخطأ@915,507|line@936,469,0x89"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«l1 = ٠.٤٢ م» (690,510) crossed by a line sw=1.2 near (748,526)",
+   "sig": "l1 = ٠.٤٢ م@690,510|line@710,514,50x45"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«٢» (807,531) crossed by a line sw=1.2 near (813,545)",
+   "sig": "٢@807,531|line@763,541,150x7"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«x» (749,558) crossed by a path sw=1.4 near (750,570)",
+   "sig": "x@749,558|path@686,570,67x27"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (716,526) crossed by a line sw=1.6 near (720,547)",
+   "sig": "y@716,526|line@720,547,0x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.0 near (351,753)",
+   "sig": "DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13"
+  }
+ ]
+}

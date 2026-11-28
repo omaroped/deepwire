@@ -20,9 +20,9 @@ export const subnetting: BilingualConcept = {
     "title": "تقسيم الشبكات",
     "tagline": "فن تجزئة الفضاء العنواني",
     "overview": [
-      "في مفهوم عنوان الـIP رأيتم كيف ينقسم العنوان إلى جزء شبكة وجزء مضيف؛ تقسيم الشبكات (Subnetting) هو فن تعديل هذا الفاصل بمحض إرادتكم. الفكرة ببساطة: نستعير بتات من جزء المضيف ونضيفها إلى جزء الشبكة، فتتحول الشبكة الواحدة الكبيرة إلى عدة شبكات فرعية (Subnets) أصغر وأدق. لماذا نفعل ذلك؟ لأن الشبكة الضخمة الواحدة تعني ضجيج بث يسمعه كل جهاز، وصلاحيات مختلطة لكل الأقسام، وعناوين مهدورة بلا حساب. التقسيم يضع لكل فريق سياجه الخاص، ويجعل حركة الشبكة منظمة كأحياء مدينة مخططة بعناية.",
+      "في مفهوم عنوان الـIP رأيتم كيف ينقسم العنوان إلى جزء شبكة وجزء مضيف؛ تقسيم الشبكات هو فن تعديل هذا الفاصل بمحض إرادتكم. الفكرة ببساطة: نستعير بتات من جزء المضيف ونضيفها إلى جزء الشبكة، فتتحول الشبكة الواحدة الكبيرة إلى عدة شبكات فرعية أصغر وأدق. لماذا نفعل ذلك؟ لأن الشبكة الضخمة الواحدة تعني ضجيج بث يسمعه كل جهاز، وصلاحيات مختلطة لكل الأقسام، وعناوين مهدورة بلا حساب. التقسيم يضع لكل فريق سياجه الخاص، ويجعل حركة الشبكة منظمة كأحياء مدينة مخططة بعناية.",
       "الحساب أنيق إلى حد الإدهاش: كل بت تستعيره يضاعف عدد الشبكات الفرعية ويقطّع حجمها إلى النصف. خذوا الشبكة الكلاسيكية ذات القناع 255.255.255.0 — المكتوبة /24 في ترميز CIDR — فهي تضم 256 عنوانًا، وباستعارة بتين يصبح القناع /26 وتنشق إلى أربع شبكات في كل منها 64 عنوانًا. هذا هو قانون البتات المستعارة: بتان يمنحكم أربعة أقسام، وثلاثة بتات تمنح ثمانية، وهكذا تتضاعف الأقسام مع كل بت إضافي.",
-      "لكل شبكة فرعية عنوانان محجوزان لا يُمنحان لأي جهاز: أول عنوان — وكل بتات المضيف فيه أصفار — هو عنوان الشبكة نفسها، وآخر عنوان — وكل بتات المضيف فيه آحاد — هو عنوان البث (Broadcast) الذي يصل إلى كل الأجهزة دفعة واحدة. لذلك تمنحكم شبكة /26 أربعة وستين عنوانًا، اثنان منها محجوزان، فيبقى 62 عنوانًا صالحًا للأجهزة. وفي الشبكات الحقيقية يمضي المهندسون أبعد من ذلك بأقنعة الطول المتغير (VLSM): قناع ضيق للوصلات النقطية، وآخر أوسع لقسم الموظفين، وثالث رحب لقاعة المؤتمرات — لكل حاجة حجمها المناسب تمامًا."
+      "لكل شبكة فرعية عنوانان محجوزان لا يُمنحان لأي جهاز: أول عنوان — وكل بتات المضيف فيه أصفار — هو عنوان الشبكة نفسها، وآخر عنوان — وكل بتات المضيف فيه آحاد — هو عنوان البث الذي يصل إلى كل الأجهزة دفعة واحدة. لذلك تمنحكم شبكة /26 أربعة وستين عنوانًا، اثنان منها محجوزان، فيبقى 62 عنوانًا صالحًا للأجهزة. وفي الشبكات الحقيقية يمضي المهندسون أبعد من ذلك بأقنعة الطول المتغير (VLSM): قناع ضيق للوصلات النقطية، وآخر أوسع لقسم الموظفين، وثالث رحب لقاعة المؤتمرات — لكل حاجة حجمها المناسب تمامًا."
     ],
     "analogy": {
       "title": "قسمة بستان الجدّ",
@@ -62,7 +62,7 @@ export const subnetting: BilingualConcept = {
     ],
     "realWorld": [
       "جاء ترميز CIDR عام 1993 عبر الوثيقة RFC 1519 لإنقاذ الإنترنت من نفاد العناوين وتضخم جداول التوجيه، ولا يزال أساس تخطيط الشبكات حتى اليوم.",
-      "السحابة تجعل التقسيم مهارة يومية: عند إنشاء شبكة فرعية في Amazon VPC تحجز AWS خمسة عناوين من كل شبكة فرعية لخدماتها الداخلية مهما كان حجمها.",
+      "السحابة تجعل التقسيم مهارة يومية: عند إنشاء شبكة فرعية في الشبكة الخاصة الافتراضية على سحابة أمازون تحجز AWS خمسة عناوين من كل شبكة فرعية لخدماتها الداخلية مهما كان حجمها.",
       "الشبكة الفرعية /30 الشهيرة تضم أربعة عناوين فقط، اثنان صالحان للاستخدام، ولهذا تُستخدم للوصلات النقطية بين موجِّهين في شبكات المؤسسات."
     ]
   },
@@ -127,7 +127,7 @@ export const subnetting: BilingualConcept = {
       {
         "id": "borrow",
         "title": "استعارة البتات",
-        "narration": "الفكرة: نحرك خط الفاصل بين جزء الشبكة وجزء المضيف نحو اليمين، فنستعير بتات من المضيف لتصير جزءًا من الشبكة: على المسرح شريط من 32 خلية ينزلق خطه من الحد 24 إلى 25 ثم 26 وتتلون خليتان. مثال بالأرقام: بت واحد يعطي ⁦/25⁩ أي القناع ⁦255.255.255.128⁩ وشبكتين من 128 عنوانًا (×2 ÷2)، وبتان يعطيان ⁦/26⁩ أي القناع ⁦255.255.255.192⁩ وأربع شبكات من 64 عنوانًا (×4 ÷4). خطأ شائع: أن الرقم بعد الشرطة هو عدد الأجهزة — لا؛ هو عدد بتات الشبكة، وعدد العناوين هو 2 أس (32 − الرقم)، فـ ⁦/26⁩ تعني 6 بتات مضيف أي 64 عنوانًا. في الواقع: هذه الكتابة بالشرطة هي نظام ⁦CIDR⁩ الموصوف في ⁦RFC 4632⁩ والذي حلّ محل الفئات A وB وC القديمة.",
+        "narration": "الفكرة: نحرك خط الفاصل بين جزء الشبكة وجزء المضيف نحو اليمين، فنستعير بتات من المضيف لتصير جزءًا من الشبكة: على المسرح شريط من 32 خلية ينزلق خطه من الحد 24 إلى 25 ثم 26 وتتلون خليتان. مثال بالأرقام: من ⁦/24⁩ أي القناع ⁦255.255.255.0⁩ يعطي بت واحد ⁦/25⁩ أي القناع ⁦255.255.255.128⁩ وشبكتين من 128 عنوانًا (×2 ÷2)، وبتان يعطيان ⁦/26⁩ أي القناع ⁦255.255.255.192⁩ وأربع شبكات من 64 عنوانًا (×4 ÷4). خطأ شائع: أن الرقم بعد الشرطة هو عدد الأجهزة — لا؛ هو عدد بتات الشبكة، وعدد العناوين هو 2 أس (32 − الرقم)، فـ ⁦/26⁩ تعني 6 بتات مضيف أي 64 عنوانًا. في الواقع: هذه الكتابة بالشرطة هي نظام ⁦CIDR⁩ الموصوف في ⁦RFC 4632⁩ والذي حلّ محل الفئات A وB وC القديمة.",
         "duration": 12
       },
       {
@@ -145,7 +145,7 @@ export const subnetting: BilingualConcept = {
       {
         "id": "map",
         "title": "خريطة الأحياء الجديدة",
-        "narration": "الفكرة: النتيجة أحياء مستقلة لكل منها نطاق بث خاص بها وموجِّه يصل بينها: على المسرح أربع شبكات فرعية — المحاسبة والهندسة والإدارة والضيوف — حول موجِّه واحد، ونبضة البث في المحاسبة لا تغادرها. مثال بالأرقام: النطاقات ⁦.0 – .63⁩ و⁦.64 – .127⁩ و⁦.128 – .191⁩ و⁦.192 – .255⁩، في كل منها 62 عنوانًا صالحًا فالمجموع 4 × 62 = 248، مقابل 254 في الشبكة الواحدة — خسرنا 6 عناوين ثمنًا للعزل. خطأ شائع: أن الجهازين في حيّين مختلفين يتخاطبان مباشرة — لا؛ جهاز بعنوان ⁦.10⁩ في المحاسبة وآخر بعنوان ⁦.70⁩ في الهندسة يمر كلامهما عبر الموجِّه دائمًا. في الواقع: تُربط كل شبكة فرعية عادةً بشبكة محلية افتراضية ⁦VLAN⁩ خاصة بها في المحوّلات. سؤال سريع: ما أول عنوان صالح وآخر عنوان صالح في الشبكة ⁦192.168.1.64/26⁩؟ أ) من ⁦.64⁩ إلى ⁦.127⁩ ب) من ⁦.65⁩ إلى ⁦.126⁩ ج) من ⁦.65⁩ إلى ⁦.127⁩. الجواب: ب — ⁦.64⁩ عنوان الشبكة و⁦.127⁩ عنوان البث، فيبقى ⁦.65⁩ إلى ⁦.126⁩ أي 62 عنوانًا.",
+        "narration": "الفكرة: النتيجة أحياء مستقلة لكل منها نطاق بث خاص بها وموجِّه يصل بينها: على المسرح أربع شبكات فرعية — المحاسبة والهندسة والإدارة والضيوف — حول موجِّه واحد، ونبضة البث في المحاسبة لا تغادرها. مثال بالأرقام: النطاقات ⁦.0 – .63⁩ و⁦.64 – .127⁩ و⁦.128 – .191⁩ و⁦.192 – .255⁩ أي ⁦192.168.1.0/26⁩ و⁦192.168.1.64/26⁩ و⁦192.168.1.128/26⁩ و⁦192.168.1.192/26⁩، في كل منها 62 عنوانًا صالحًا فالمجموع 4 × 62 = 248، مقابل 254 في الشبكة الواحدة — خسرنا 6 عناوين ثمنًا للعزل. خطأ شائع: أن الجهازين في حيّين مختلفين يتخاطبان مباشرة — لا؛ جهاز بعنوان ⁦.10⁩ في المحاسبة وآخر بعنوان ⁦.70⁩ في الهندسة يمر كلامهما عبر الموجِّه دائمًا. في الواقع: تُربط كل شبكة فرعية عادةً بشبكة محلية افتراضية ⁦VLAN⁩ خاصة بها في المحوّلات. سؤال سريع: ما أول عنوان صالح وآخر عنوان صالح في الشبكة ⁦192.168.1.64/26⁩؟ أ) من ⁦.64⁩ إلى ⁦.127⁩ ب) من ⁦.65⁩ إلى ⁦.126⁩ ج) من ⁦.65⁩ إلى ⁦.127⁩. الجواب: ب — ⁦.64⁩ عنوان الشبكة و⁦.127⁩ عنوان البث، فيبقى ⁦.65⁩ إلى ⁦.126⁩ أي 62 عنوانًا.",
         "duration": 12
       }
     ],
@@ -159,7 +159,7 @@ export const subnetting: BilingualConcept = {
       {
         "id": "borrow",
         "title": "Borrowing bits",
-        "narration": "The idea: we slide the divider between the network part and the host part to the right, borrowing bits from the host so they become part of the network: on stage a 32-cell bar whose line slides from bit 24 to 25 and then 26 while two cells change color. Worked example: one bit gives /25, i.e. mask 255.255.255.128 and two subnets of 128 addresses (×2 ÷2); two bits give /26, i.e. mask 255.255.255.192 and four subnets of 64 addresses (×4 ÷4). Common mistake: that the number after the slash is the number of devices — no; it is the number of network bits, and the address count is 2 to the power (32 − that number), so /26 means 6 host bits, i.e. 64 addresses. In real life: this slash notation is CIDR, described in RFC 4632, which replaced the old classes A, B and C.",
+        "narration": "The idea: we slide the divider between the network part and the host part to the right, borrowing bits from the host so they become part of the network: on stage a 32-cell bar whose line slides from bit 24 to 25 and then 26 while two cells change color. Worked example: from /24, i.e. mask 255.255.255.0, one bit gives /25, i.e. mask 255.255.255.128 and two subnets of 128 addresses (×2 ÷2); two bits give /26, i.e. mask 255.255.255.192 and four subnets of 64 addresses (×4 ÷4). Common mistake: that the number after the slash is the number of devices — no; it is the number of network bits, and the address count is 2 to the power (32 − that number), so /26 means 6 host bits, i.e. 64 addresses. In real life: this slash notation is CIDR, described in RFC 4632, which replaced the old classes A, B and C.",
         "duration": 12
       },
       {
@@ -177,7 +177,7 @@ export const subnetting: BilingualConcept = {
       {
         "id": "map",
         "title": "The new neighborhood map",
-        "narration": "The idea: the result is independent neighborhoods, each with its own broadcast domain and a router joining them: on stage four subnets — accounting, engineering, admin and guests — around one router, and the broadcast pulse in accounting never leaves it. Worked example: the ranges are .0 – .63, .64 – .127, .128 – .191 and .192 – .255, each with 62 usable addresses, so the total is 4 × 62 = 248 against 254 in the single network — 6 addresses lost as the price of isolation. Common mistake: that two devices in different neighborhoods talk directly — no; a device at .10 in accounting and another at .70 in engineering always have their traffic pass through the router. In real life: each subnet is usually tied to its own VLAN in the switches. Quick check: what are the first and last usable addresses in the network 192.168.1.64/26? A) .64 to .127 B) .65 to .126 C) .65 to .127. Answer: B — .64 is the network address and .127 the broadcast, leaving .65 to .126, i.e. 62 addresses.",
+        "narration": "The idea: the result is independent neighborhoods, each with its own broadcast domain and a router joining them: on stage four subnets — accounting, engineering, admin and guests — around one router, and the broadcast pulse in accounting never leaves it. Worked example: the ranges are .0 – .63, .64 – .127, .128 – .191 and .192 – .255 (192.168.1.0/26, 192.168.1.64/26, 192.168.1.128/26 and 192.168.1.192/26), each with 62 usable addresses, so the total is 4 × 62 = 248 against 254 in the single network — 6 addresses lost as the price of isolation. Common mistake: that two devices in different neighborhoods talk directly — no; a device at .10 in accounting and another at .70 in engineering always have their traffic pass through the router. In real life: each subnet is usually tied to its own VLAN in the switches. Quick check: what are the first and last usable addresses in the network 192.168.1.64/26? A) .64 to .127 B) .65 to .126 C) .65 to .127. Answer: B — .64 is the network address and .127 the broadcast, leaving .65 to .126, i.e. 62 addresses.",
         "duration": 12
       }
     ]

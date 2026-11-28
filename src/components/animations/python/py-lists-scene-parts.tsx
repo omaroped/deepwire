@@ -80,7 +80,7 @@ export function StepComprehension({ labels: L }: { labels: PyListsLabels }) {
       ))}
 
       {/* flow arrows + the result shelf */}
-      <path d="M 344 300 L 432 300" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="5 5" opacity={0.6} />
+      <path d="M 416 300 L 436 300" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="5 5" opacity={0.6} />
       <path d="M 566 300 L 640 300" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="5 5" opacity={0.6} />
       {["1", "4", "9"].map((v, i) => (
         <g key={v}>
@@ -101,7 +101,7 @@ export function StepComprehension({ labels: L }: { labels: PyListsLabels }) {
       </Fade>
 
       <Fade delay={0.8}>
-        <Chip x={480} y={430} label={L.comprehension} color={ACC} fontSize={11.5} h={27} w={170} />
+        <Chip x={480} y={430} label={L.comprehension} color={ACC} fontSize={13} h={27} w={170} />
       </Fade>
       <Lbl x={480} y={474} size={12} fill="var(--ink-2)">
         {L.bornInOneLine}

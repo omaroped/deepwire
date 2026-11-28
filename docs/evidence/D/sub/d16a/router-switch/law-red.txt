@@ -1,0 +1,13 @@
+✗ frameDstChip: both locales author it with 3C:5A:B4
+✗ bcastDstChip: both locales author it with FF:FF:FF:FF:FF:FF
+✗ nextHopChip: both locales author it with 192.168.1.1
+✗ rowsLan: both locales carry 3C:5A:B4
+✗ phone panel renders rowsLan as MRow
+✗ rowsFlood: both locales carry FF:FF:FF:FF:FF:FF
+✗ phone panel renders rowsFlood as MRow
+✗ rowsGateway: both locales carry 93.184.216.34 + 192.168.1.1
+✗ phone panel renders rowsGateway as MRow
+✗ desktop s1 draws the frame dst MAC chip
+✗ desktop s3 draws the broadcast dst MAC chip
+✗ desktop s4 draws the next-hop value chip
+✓ the broadcast MAC is the all-ones address in the narration too

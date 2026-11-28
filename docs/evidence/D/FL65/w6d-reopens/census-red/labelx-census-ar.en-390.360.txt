@@ -1,0 +1,115 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 2 concepts · langs=ar,en · viewports=390x844,360x740
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T01:03:04.472Z — selftest 4/4 PASS; hungSkips=2 fontsCapped=0 shots=28 (docs/evidence/D/FL65/w6d-reopens/census-red/shots)
+rows: 54 total · 43 geometry finding row(s) across 2 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED python/py-files@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-files@390:ar:s2:label-crosses-line:الملفات في بايثون@140,198|line@195,189,0x10
+    «الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files@390:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-files@390:ar:s4:label-crosses-line:الملفات في بايثون@140,198|line@195,189,0x10
+    «الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files@390:ar:s5:label-crosses-line:الملفات في بايثون@140,198|line@195,189,0x10
+    «الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files@390:ar:s5:label-crosses-line:B1@306,447|path@328,468,7x7
+    «B1» (306,447) crossed by a path sw=2.4 near (328,468)
+RED python/py-files@390:ar:s5:label-crosses-line:A7@328,472|path@328,468,7x7
+    «A7» (328,472) crossed by a path sw=2.4 near (333,473)
+RED python/py-files@390:ar:s5:label-crosses-line:D8@329,448|path@328,468,7x7
+    «D8» (329,448) crossed by a path sw=2.4 near (335,469)
+RED python/py-files@390:ar:s5:label-crosses-line:D8@306,472|path@328,468,7x7
+    «D8» (306,472) crossed by a path sw=2.4 near (328,475)
+RED python/py-files@390:ar:s5:label-crosses-label:D8@263,472|نص مشوه@267,491
+    «D8» (263,472) ∩ «نص مشوه» (267,491) by 17×3 px
+RED python/py-files@390:ar:s5:label-crosses-label:A8@285,473|نص مشوه@267,491
+    «A8» (285,473) ∩ «نص مشوه» (267,491) by 20×2 px
+RED python/py-files@390:ar:s5:label-crosses-label:D8@306,472|نص مشوه@267,491
+    «D8» (306,472) ∩ «نص مشوه» (267,491) by 17×3 px
+RED python/py-exceptions@390:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@390:ar:s2:label-crosses-line:الاستثناءات في بايثون@131,198|line@195,189,0x10
+    «الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-exceptions@390:ar:s4:label-crosses-line:الاستثناءات في بايثون@131,198|line@195,189,0x10
+    «الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-exceptions@390:ar:s4:label-crosses-label:n = int(input())@149,392|الشيفرة الخطرة@156,405
+    «n = int(input())» (149,392) ∩ «الشيفرة الخطرة» (156,405) by 78×4 px
+RED python/py-exceptions@390:ar:s5:label-crosses-line:الاستثناءات في بايثون@131,198|line@195,189,0x10
+    «الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files@390:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-files@390:en:s2:label-crosses-line:Files in Python@138,198|line@195,189,0x10
+    «Files in Python» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files@390:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-files@390:en:s4:label-crosses-line:Files in Python@138,198|line@195,189,0x10
+    «Files in Python» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files@390:en:s5:label-crosses-line:Files in Python@138,198|line@195,189,0x10
+    «Files in Python» (138,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files@390:en:s5:label-crosses-line:B1@306,447|path@328,468,7x7
+    «B1» (306,447) crossed by a path sw=2.4 near (328,468)
+RED python/py-files@390:en:s5:label-crosses-line:A7@328,472|path@328,468,7x7
+    «A7» (328,472) crossed by a path sw=2.4 near (333,473)
+RED python/py-files@390:en:s5:label-crosses-line:D8@329,448|path@328,468,7x7
+    «D8» (329,448) crossed by a path sw=2.4 near (335,469)
+RED python/py-files@390:en:s5:label-crosses-line:D8@306,472|path@328,468,7x7
+    «D8» (306,472) crossed by a path sw=2.4 near (328,475)
+RED python/py-files@390:en:s5:label-crosses-label:AD@239,471|mangled text@254,491
+    «AD» (239,471) ∩ «mangled text» (254,491) by 9×4 px
+RED python/py-files@390:en:s5:label-crosses-label:D8@263,472|mangled text@254,491
+    «D8» (263,472) ∩ «mangled text» (254,491) by 21×3 px
+RED python/py-files@390:en:s5:label-crosses-label:A8@285,473|mangled text@254,491
+    «A8» (285,473) ∩ «mangled text» (254,491) by 20×2 px
+RED python/py-files@390:en:s5:label-crosses-label:D8@306,472|mangled text@254,491
+    «D8» (306,472) ∩ «mangled text» (254,491) by 22×3 px
+RED python/py-files@390:en:s5:label-crosses-label:A7@328,472|mangled text@254,491
+    «A7» (328,472) ∩ «mangled text» (254,491) by 8×3 px
+RED python/py-exceptions@390:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@390:en:s2:label-crosses-line:Exceptions in Python@114,198|line@195,189,0x10
+    «Exceptions in Python» (114,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-exceptions@390:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@390:en:s5:label-crosses-line:Exceptions in Python@114,198|line@195,189,0x10
+    «Exceptions in Python» (114,198) crossed by a line sw=1.5 near (195,200)
+RED python/py-files@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-files@360:en:s2:label-crosses-line:Files in Python@133,197|line@180,189,0x10
+    «Files in Python» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-files@360:en:s4:label-crosses-line:Files in Python@133,197|line@180,189,0x10
+    «Files in Python» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files@360:en:s5:label-crosses-line:Files in Python@133,197|line@180,189,0x10
+    «Files in Python» (133,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-files@360:en:s5:label-crosses-line:B1@281,424|path@301,443,7x7
+    «B1» (281,424) crossed by a path sw=2.4 near (301,443)
+RED python/py-files@360:en:s5:label-crosses-line:D8@302,425|path@301,443,7x7
+    «D8» (302,425) crossed by a path sw=2.4 near (301,443)
+RED python/py-files@360:en:s5:label-crosses-line:A7@301,446|path@301,443,7x7
+    «A7» (301,446) crossed by a path sw=2.4 near (306,447)
+RED python/py-files@360:en:s5:label-crosses-line:D8@281,446|path@301,443,7x7
+    «D8» (281,446) crossed by a path sw=2.4 near (301,450)
+RED python/py-files@360:en:s5:label-crosses-label:AD@220,446|mangled text@232,464
+    «AD» (220,446) ∩ «mangled text» (232,464) by 10×3 px
+RED python/py-files@360:en:s5:label-crosses-label:D8@242,447|mangled text@232,464
+    «D8» (242,447) ∩ «mangled text» (232,464) by 20×2 px
+RED python/py-files@360:en:s5:label-crosses-label:D8@281,446|mangled text@232,464
+    «D8» (281,446) ∩ «mangled text» (232,464) by 21×3 px
+RED python/py-files@360:en:s5:label-crosses-label:A7@301,446|mangled text@232,464
+    «A7» (301,446) ∩ «mangled text» (232,464) by 10×2 px
+RED python/py-exceptions@360:en:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@360:en:s2:label-crosses-line:Exceptions in Python@112,197|line@180,189,0x10
+    «Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions@360:en:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED python/py-exceptions@360:en:s4:label-crosses-line:Exceptions in Python@112,197|line@180,189,0x10
+    «Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)
+RED python/py-exceptions@360:en:s4:label-crosses-label:n = int(input())@139,373|the risky code@140,386
+    «n = int(input())» (139,373) ∩ «the risky code» (140,386) by 81×3 px
+RED python/py-exceptions@360:en:s5:label-crosses-line:Exceptions in Python@112,197|line@180,189,0x10
+    «Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)

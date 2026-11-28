@@ -374,7 +374,6 @@ function StepDynamic({ labels: L }: { labels: PyTypesLabels }) {
         <Lbl x={480} y={235} size={15} weight={700} anchor="middle" fill={VIOLET}>x</Lbl>
         <line x1={480} y1={252} x2={480} y2={302} stroke={VIOLET} strokeWidth={1.6} />
       </motion.g>
-
       {/* the old int value: attached at rest, then exits left */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [0, 0, 0, -40] }} transition={{ duration: 2.4, delay: 0.35, times: [0, 0.15, 0.4, 0.7], ease: "easeIn" }}>
         <TypedValue x={480} y={330} value="5" color={CYAN} w={110} />
@@ -391,7 +390,7 @@ function StepDynamic({ labels: L }: { labels: PyTypesLabels }) {
         <Check x={480} y={386} size={20} color={GREEN} />
       </motion.g>
 
-      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.35, ...EASE }}>
+      <motion.g data-motion-map="rule-chip:type-follows-value" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.35, ...EASE }}>
         <Chip x={480} y={442} label={L.typeFollowsValue} color={ACC} fontSize={12} h={27} />
       </motion.g>
       <Lbl x={480} y={490} size={12.5} fill="var(--ink-2)">{L.dynamicChip}</Lbl>

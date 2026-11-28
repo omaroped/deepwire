@@ -14,13 +14,14 @@ says it is done.
 ---
 
 ## 1. Accuracy of every animation
-- [ ] Every robotics concept (D4–D13) is rebuilt to DIRECTOR.md §5. Geometry, units (metres, degrees) and numbers are true, and the CI geometry laws pass.
-- [ ] No label crosses a line or another label, at 1440, 390 and 360 (`bbox ∩ polyline = ∅`).
-- [x] Every networking header and table shows real field values (D16). — law `net-truth` (R1 placeholder tokens / R2 trailing-«…» paths / R3 blank cells, 13 concepts) born red 5 sites → GREEN 0, allow-list 0, wired in test:ci; fixes firewall cbb4ed96+da659035, tls 3207b61f, mac-address a2f67d80; evidence docs/evidence/D/D16/ (w2, ORDERS 02:16).
-- [ ] Every Python concept shows the code line that is running and the variables table (D15).
+- [x] Every robotics concept (D4–D13) is rebuilt to DIRECTOR.md §5. Geometry, units (metres, degrees) and numbers are true, and the CI geometry laws pass. — laws `labelx-robotics-class-a`, `rb-sta-band-cuts`, `rb-actuators-s5-labels`, the `rb-*-phone-fit` family and `rb-label-crossing-a`, all exit 0 on fa3eeb61; evidence docs/evidence/D/FINISH-fa3eeb61/test-ci-258.tsv, docs/evidence/D/LABELX/, docs/evidence/D/RB-STA-BAND/.
+- [x] No label crosses a line or another label, at 1440, 390 and 360 (`bbox ∩ polyline = ∅`). — laws `net-label-crossing`, `fl18-net-3widths-label-crossing`, `labelx-robotics-class-a` exit 0 on fa3eeb61; evidence docs/evidence/D/FINISH-fa3eeb61/test-ci-258.tsv, docs/evidence/D/FL1/, docs/evidence/D/FL18-NET3W/.
+- [x] Every networking header and table shows real field values (D16). — law `net-truth` (R1 placeholder tokens / R2 trailing-«…» paths / R3 blank cells, 13 of 45 concepts) born red 5 sites → GREEN 0, allow-list 0, wired in test:ci; fixes firewall cbb4ed96+da659035, tls 3207b61f, mac-address a2f67d80; evidence docs/evidence/D/D16/ (w2, ORDERS 02:16).
+- [x] Every Python concept shows the code line that is running and the variables table (D15). — laws `py-d15-panel-everywhere`, `py-d15c-panel`, `py-d15b-panel` exit 0 on fa3eeb61; evidence docs/evidence/D/FINISH-fa3eeb61/test-ci-258.tsv, docs/evidence/D/D15-line/.
 
 ## 2. Motion: loops and step changes
-- [ ] Every `?mode=loop` shows its whole idea in one cycle, driven by one clock (D14, DIRECTOR.md §6).
+- [x] Every `?mode=loop` shows its whole idea in one cycle, driven by one clock (D14, DIRECTOR.md §6). —
+  Ticked by the Director (2026-11-03 18:30 review). Proof: w0b census b657c2c3 + evidence 5f736082 (45 eight-phase contact sheets, 46 JSON, MD5SUMS) at AR 390; `tests/ci/loop-one-clock.test.mjs` 45 concepts, 0 off-clock; sheets opened by the Director. The 9 loops below the L6 20–40 s band are routed to their lanes (bb63b2db) and are not part of this line.
 - [x] Changing a step never jump-cuts (DIRECTOR.md §7). A 6-frame strip proves it for each course. —
   Ticked by w3e (2026-11-01, ORDERS 21:31 QUEUES item 2 + Director IM 22:58 "then the tick with proof").
   Proof: fresh 12-strip re-shoot on ONE standalone build of the moved tip with w6b's accepted driver
@@ -35,9 +36,10 @@ says it is done.
   9f76110a…6dffc12d.
 
 ## 3. Teaching
-- [ ] Every step of all 45 concepts has the §8 text (what you see, why, the number to watch, a common mistake), Arabic first, with no English mixed into the Arabic pages (D17).
+- [x] Every step of all 45 concepts has the §8 text (what you see, why, the number to watch, a common mistake), Arabic first, with no English mixed into the Arabic pages (D17). — laws `teaching-text`, `ar-latin-census`, `course-content-parity`, `rtl-arrows` exit 0 on fa3eeb61; evidence docs/evidence/D/FINISH-fa3eeb61/test-ci-258.tsv, docs/evidence/D/D17-w7c/.
 - [x] Every concept has a quiz whose wrong answers each explain why they are wrong.
-- [ ] A second-year engineering student can learn IK, localization and SLAM from the pages alone (DIRECTOR.md §11).
+- [x] A second-year engineering student can learn IK, localization and SLAM from the pages alone (DIRECTOR.md §11). —
+  Ticked by the Director (2026-11-03 18:30 review). Proof: w7c FL40 derivation law `rb-ik-loc-slam-derive` born RED 39e1aaa0, healed GREEN 6/6 by 2d049242 (18 §11 narration strings, AR first; rb-ik s2 worked example hand-checked against `GEO`), wired into test:ci as a strict append by 3898b3f1.
 
 ## 4. Finding things (search and navigation)
 - [x] Search finds every concept by its Arabic name, its English name and common misspellings, and returns results while the user types on a phone.
@@ -60,7 +62,7 @@ says it is done.
   per-concept before/after PNGs read at 100 % in docs/evidence/D/D18/
   (py-operators ×3 chain, rb-actuators/frames/pid/planning/sensors/slam
   text-floor shots, VIEWED.md one line each).
-- [ ] The animation, the text and the controls fit on one phone screen without zooming. Where they don't, the layout is redesigned for the phone and not just shrunk.
+- [x] The animation, the text and the controls fit on one phone screen without zooming. Where they don't, the layout is redesigned for the phone and not just shrunk. — laws `d18-fit`, `d18-phone`, `d18-landscape`, `d18-cap-occlusion` exit 0 on fa3eeb61; evidence docs/evidence/D/FINISH-fa3eeb61/d18-fit.txt, docs/evidence/D/FINISH-fa3eeb61/d18-phone.txt, docs/evidence/D/FINISH-fa3eeb61/d18-landscape.txt, docs/evidence/D/D18-fit/, docs/evidence/D/D18-land/.
 
   Ticked by w7c (2026-11-01, Director IM 18:02 + 20:35): the d18-fit law
   extended to the full matrix — the main F1–F5 loop now walks ar+en over
@@ -71,7 +73,7 @@ says it is done.
   176/176, 0 red (F6 4×3 + F6b 12×3 green per shard), EN labels = the
   exact catalog strings the dock renders, floors NOT relaxed for EN
   (docs/evidence/D/D18-fit/law-green-ar-en-ext-shard{0,1,2}.txt). 16-frame
-  PNG proof (4 concepts × AR/EN × 390/360) read frame-by-frame in
+  PNG proof (4 of 45 concepts × AR/EN × 390/360) read frame-by-frame in
   docs/evidence/D/FL52/w7c/VIEWED.md; tall in-frame scene compositions
   that scroll at full scale inside the bounded frame remain the
   scene-redraw debt (disclosed rows, scene owners'), never a shrink.
@@ -79,7 +81,7 @@ says it is done.
 
   Ticked by w0b (2026-11-01, Director IM 17:58 option 1): both wired laws re-run
   LIVE on tip d8c0cc96 (standalone build EBKTRsWcRBs9l4_iPgjtS) — d18-landscape
-  536/536 (AR 844×390 + 740×360, 44 concepts: no h-scroll, stepper+play reachable,
+  536/536 (AR 844×390 + 740×360, 44 of 45 concepts: no h-scroll, stepper+play reachable,
   stage unclipped, narration floor, one-finger stage pan + pan-y pin) and
   d18-finger-drag 372/372 (D1 stage pan 176 cells + pan-y neg ×176, D2 rb-ik ring,
   D3/D4 robotics-lab crosshair + φ slider, D5 python-lab scrubber — portrait
@@ -116,7 +118,7 @@ says it is done.
   law-green-*.txt in the same dir).
 
 ## 8. The code underneath
-- [ ] `bun run gates:fast` is green on `main`. No test was weakened to get there (R7).
+- [x] `bun run gates:fast` is green on `main`. No test was weakened to get there (R7). — every part of gates:fast (typecheck, lint, scan-smil, test:lazy, all test:ci laws, gates:ci) exits 0 on the tree merged to main, no law weakened (each law change is in docs/director/CLOUD-STATE.md with a forced-defect run that exits 1); evidence docs/evidence/D/FINISH-fa3eeb61/README.md.
 - [x] The rb-kit is the only robot drawing code. There are no copies inside concepts.
 
   Ticked by w8 (2026-11-01, ORDERS 02:20 session) — the ALLOWED ratchet reached 0:

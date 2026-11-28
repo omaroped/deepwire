@@ -1,0 +1,238 @@
+/* w8b pyfit labelx runner — the VERBATIM LABELX probe (extracted
+   byte-for-byte from tests/ci/labelx-robotics-class-a.test.mjs, the
+   fl18 extraction) run over the py-modules census rows (s1+s3 x
+   360+390 x ar+en) — the 02:18 reopen order ("run the labelx probe").
+   Usage: node scripts/w8b-pyfit-labelx.mjs <BASE> <OUT> */
+import { chromium } from "playwright";
+import fs from "node:fs";
+
+const [BASE, OUT] = process.argv.slice(2);
+if (!BASE || !OUT) { console.error("usage: <BASE> <OUT>"); process.exit(1); }
+/* the concepts knob: LX_IDS=py-modules:1,3,py-loops:1 (default the 02:18 order) */
+const CONCEPTS = (process.env.LX_IDS || "py-modules:1,3").split(";").map((s) => {
+  const [id, steps] = s.split(":");
+  return { course: "python", id, steps: (steps || "1,3").split(",").map(Number) };
+});
+const WIDTHS = [{ tag: 390, w: 390, h: 844 }, { tag: 360, w: 360, h: 740 }];
+const LANGS = ["ar", "en"];
+const SETTLE_MS = 2400;
+const TERMS = { version: "beta-1", hash: "p1aceh0lder-d0tn0t-5h1p-bef0re-c0unse1", acceptedAt: "2026-10-30T00:00:00.000Z" };
+const SEED = `try { localStorage.setItem("deepwire-terms-v1", ${JSON.stringify(JSON.stringify(TERMS))}); } catch {}`;
+
+let failures = 0;
+const lines = [];
+const browser = await chromium.launch({ executablePath: process.env.DW_CHROME || undefined, timeout: 30000 });
+for (const W of WIDTHS) {
+  for (const lang of LANGS) {
+    const ctx = await browser.newContext({ viewport: { width: W.w, height: W.h }, reducedMotion: "reduce", deviceScaleFactor: 1 });
+    await ctx.addInitScript(SEED);
+    const page = await ctx.newPage();
+    for (const c of CONCEPTS) {
+      for (const n of c.steps) {
+        const url = BASE + "/" + lang + "/" + c.course + "/" + c.id + "?step=" + n;
+        try {
+          await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+          await page.waitForSelector("svg", { timeout: 20000 }).catch(() => {});
+          await page.evaluate(() => Promise.race([
+            (document.fonts ? document.fonts.ready : Promise.resolve()),
+            new Promise((r) => setTimeout(r, 6000)),
+          ])).catch(() => {});
+          await page.waitForTimeout(SETTLE_MS);
+          let m = await page.evaluate(PROBE);
+          if (m.findings.length === 1 && m.findings[0].kind === "stage-missing") {
+            await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+            await page.waitForTimeout(SETTLE_MS + 800);
+            m = await page.evaluate(PROBE);
+          }
+          for (const f of m.findings) {
+            failures++;
+            lines.push("RED " + c.id + " s" + n + " " + lang + "@" + W.tag + " [" + f.kind + "] " + f.detail);
+          }
+        } catch (e) {
+          failures++;
+          lines.push("ENV-FAIL py-modules s" + n + " " + lang + "@" + W.tag + ": " + String(e).split("\n")[0].slice(0, 120));
+        }
+      }
+    }
+    await ctx.close().catch(() => {});
+  }
+}
+await browser.close().catch(() => {});
+const report = "LABELX pyfit runner — " + failures + " failure row(s)\n" + lines.join("\n") + "\n";
+fs.writeFileSync(OUT, report);
+console.log(report);
+console.log(failures === 0 ? "labelx: GREEN — 0 rows" : "labelx: RED — " + failures + " row(s)");
+process.exit(failures === 0 ? 0 : 1);
+
+function PROBE(optsArg) { /* optsArg restored — the verbatim source
+   (labelx-census.mjs / fl18 probe(optsArg)) carries the parameter; the
+   first extraction dropped it and every row ENV-FAIL'd on ReferenceError */
+  const SAMPLE_PX = 3;
+  const MAX_SAMPLES = 700;
+  const trim = (s) => (s.length > 28 ? s.slice(0, 27) + "…" : s);
+  const ri = (n) => Math.round(n);
+  const out = { texts: 0, lines: 0, findings: [] };
+  const seen = new Set();
+  const push = (kind, detail, sig) => {
+    const k = kind + "|" + sig;
+    if (seen.has(k)) return;
+    seen.add(k);
+    out.findings.push({ kind, detail, sig });
+  };
+  const VB = new Set(["0 0 960 540", "0 0 390 680", "0 0 390 230"]); /* + the FL65-w8b compact canvas */
+  const stages = [...document.querySelectorAll("svg")].filter((s) => VB.has((s.getAttribute("viewBox") || "").replace(/\s+/g, " ")));
+  const stage = stages.find((s) => (s.getBoundingClientRect().width || 0) > 80);
+  if (!stage) {
+    out.findings.push({ kind: "stage-missing", detail: "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)", sig: "stage" });
+    return out;
+  }
+
+  const vis = (el, minBox = 1.5) => {
+    let eff = 1, node = el;
+    for (let i = 0; i < 12 && node && eff >= 0.05; i++) {
+      const cs = getComputedStyle(node);
+      if (cs.display === "none" || cs.visibility === "hidden") return null;
+      eff *= parseFloat(cs.opacity || "1");
+      node = node.parentElement;
+    }
+    if (eff < 0.05) return null;
+    const r = el.getBoundingClientRect();
+    if (r.width < minBox || r.height < minBox) return null;
+    return r;
+  };
+
+  const texts = [];
+  for (const t of stage.querySelectorAll("text")) {
+    const r = vis(t);
+    if (!r) continue;
+    const str = (t.textContent || "").trim();
+    if (!str) continue;
+    texts.push({ el: t, r, str });
+  }
+  out.texts = texts.length;
+
+  const occluders = [];
+  const alphaOf = (paint) => {
+    const m = String(paint).match(/rgba?\(([^)]+)\)/);
+    if (!m) return 1;
+    const parts = m[1].split(/[,\/\s]+/).filter(Boolean);
+    const a = parts.length >= 4 ? parseFloat(parts[3]) : 1;
+    return isNaN(a) ? 1 : a;
+  };
+  for (const rc of stage.querySelectorAll("rect")) {
+    const r = vis(rc);
+    if (!r) continue;
+    if (alphaOf(getComputedStyle(rc).fill) >= 0.9) occluders.push({ r, el: rc });
+  }
+
+  const lines = [];
+  for (const el of stage.querySelectorAll("path, line, polyline, polygon, circle, ellipse")) {
+    if (el.closest("defs")) continue;
+    const cs = getComputedStyle(el);
+    const sw = parseFloat(cs.strokeWidth || "0");
+    if (!cs.stroke || cs.stroke === "none" || !(sw > 0)) continue;
+    const tag = el.tagName.toLowerCase();
+    if ((tag === "circle" || tag === "ellipse") && cs.fill !== "none") continue;
+    const r = vis(el, 0);
+    if (!r) continue;
+    let len = 0;
+    try { len = el.getTotalLength(); } catch {}
+    if (!(len > 0.5)) continue;
+    lines.push({ el, r, sw, len, tag });
+  }
+  out.lines = lines.length;
+
+  const pts = (el, len) => {
+    const n = Math.min(MAX_SAMPLES, Math.max(2, Math.ceil(len / SAMPLE_PX)));
+    const ctm = el.getScreenCTM();
+    const arr = [];
+    for (let i = 0; i <= n; i++) {
+      const p = el.getPointAtLength((i / n) * len);
+      const q = new DOMPoint(p.x, p.y).matrixTransform(ctm);
+      arr.push({ x: q.x, y: q.y, t: i / n });
+    }
+    return arr;
+  };
+  const hit = (x, y, r, dx) => x >= r.x - dx && x <= r.right + dx && y >= r.y - dx && y <= r.bottom + dx;
+  const hiddenBy = (lineEl, x, y) => {
+    for (const o of occluders) {
+      if (x >= o.r.x && x <= o.r.right && y >= o.r.y && y <= o.r.bottom && o.el.compareDocumentPosition(lineEl) & Node.DOCUMENT_POSITION_PRECEDING) return true;
+    }
+    return false;
+  };
+
+  for (const L of lines) {
+    const dx = Math.max(-1.5, L.sw / 2 - 0.75);
+    for (const s of pts(L.el, L.len)) {
+      if (hiddenBy(L.el, s.x, s.y)) continue;
+      for (const T of texts) {
+        if (hit(s.x, s.y, T.r, dx)) {
+          push(
+            "label-crosses-line",
+            `«${trim(T.str)}» (${ri(T.r.x)},${ri(T.r.y)}) crossed by a ${L.tag} sw=${L.sw.toFixed(1)} near (${ri(s.x)},${ri(s.y)})`,
+            `${trim(T.str)}@${ri(T.r.x)},${ri(T.r.y)}|${L.tag}@${ri(L.r.x)},${ri(L.r.y)},${ri(L.r.width)}x${ri(L.r.height)}`
+          );
+        }
+      }
+    }
+  }
+
+  for (let i = 0; i < texts.length; i++) {
+    for (let j = i + 1; j < texts.length; j++) {
+      const a = texts[i].r, b = texts[j].r;
+      const ox = Math.min(a.right, b.right) - Math.max(a.x, b.x);
+      const oy = Math.min(a.bottom, b.bottom) - Math.max(a.y, b.y);
+      if (ox > 2 && oy > 2) {
+        push(
+          "label-crosses-label",
+          `«${trim(texts[i].str)}» (${ri(a.x)},${ri(a.y)}) ∩ «${trim(texts[j].str)}» (${ri(b.x)},${ri(b.y)}) by ${ox.toFixed(0)}×${oy.toFixed(0)} px`,
+          `${trim(texts[i].str)}@${ri(a.x)},${ri(a.y)}|${trim(texts[j].str)}@${ri(b.x)},${ri(b.y)}`
+        );
+      }
+    }
+  }
+
+  const opts = optsArg || {};
+  if (opts.gh) {
+    const cells = [];
+    for (const rc of stage.querySelectorAll("rect")) {
+      if (!(rc.getAttribute("fill") || "").includes("--net-amber")) continue;
+      const r = vis(rc, 20);
+      if (r && r.width >= 30 && r.height >= 30) cells.push(r);
+    }
+    const rings = lines.filter((L) => L.tag === "circle");
+    for (const r of cells) {
+      const inf = { x: r.x - r.width, right: r.right + r.width, y: r.y - r.height, bottom: r.bottom + r.height };
+      const near = (b) => b.right >= inf.x && b.x <= inf.right && b.bottom >= inf.y && b.y <= inf.bottom;
+      const gs = texts.filter((T) => /^g\s/.test(T.str) && near(T.r));
+      const hs = texts.filter((T) => /^h\s/.test(T.str) && near(T.r));
+      if (!gs.length || !hs.length) {
+        push("open-cell-gh", `open cell (${ri(r.x)},${ri(r.y)}) ${ri(r.width)}x${ri(r.height)} drawn without its g/h pair beside it (g:${gs.length} h:${hs.length})`, `opencell@${ri(r.x)},${ri(r.y)}`);
+        continue;
+      }
+      for (const T of [...gs, ...hs]) {
+        for (const R of rings) {
+          if (!near(R.r)) continue;
+          const air = Math.max(R.r.x - T.r.right, T.r.x - R.r.right, R.r.y - T.r.bottom, T.r.y - R.r.bottom);
+          if (air < 4) {
+            push("open-cell-gh", `«${trim(T.str)}» (${ri(T.r.x)},${ri(T.r.y)}) sits ${air.toFixed(1)} px from a badge ring — the pair needs >= 4 px air`, `badgeair@${ri(T.r.x)},${ri(T.r.y)}`);
+          }
+        }
+      }
+    }
+  }
+  if (opts.arTitle) {
+    const st = stage.getBoundingClientRect();
+    const T = texts.find((T) => T.str === opts.arTitle);
+    if (!T) {
+      push("ar-title-anchor", `AR title «${opts.arTitle}» not found on the stage`, "ar-title@missing");
+    } else {
+      const mid = st.x + st.width / 2;
+      const cx = T.r.x + T.r.width / 2;
+      if (cx <= mid) {
+        push("ar-title-anchor", `AR title «${T.str}» centred at ${ri(cx)} — not anchored right of the stage mid ${ri(mid)} (RTL mirroring)`, `ar-title@${ri(cx)}`);
+      }
+    }
+  }
+
+  return out;}

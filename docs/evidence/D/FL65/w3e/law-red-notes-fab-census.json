@@ -1,0 +1,94 @@
+{
+ "counted": 4,
+ "redRows": 4,
+ "rows": [
+  {
+   "key": "rbpl-notes-ar-390",
+   "m": {
+    "bandTop": 652,
+    "bandOk": true,
+    "rows": 3,
+    "open": {
+     "chromeB": 68,
+     "hdrTop": 0.3,
+     "row3Bot": 338.1,
+     "hdrAir": -67.7,
+     "bandAir": 313.9
+    },
+    "center": {
+     "chromeB": 68,
+     "hdrTop": 253.3,
+     "row3Bot": 591.1,
+     "hdrAir": 185.3,
+     "bandAir": 60.9
+    }
+   }
+  },
+  {
+   "key": "rbpl-notes-en-390",
+   "m": {
+    "bandTop": 652,
+    "bandOk": true,
+    "rows": 3,
+    "open": {
+     "chromeB": 68,
+     "hdrTop": -0.1,
+     "row3Bot": 420.9,
+     "hdrAir": -68.1,
+     "bandAir": 231.1
+    },
+    "center": {
+     "chromeB": 68,
+     "hdrTop": 211.9,
+     "row3Bot": 632.9,
+     "hdrAir": 143.9,
+     "bandAir": 19.1
+    }
+   }
+  },
+  {
+   "key": "rbpl-notes-ar-360",
+   "m": {
+    "bandTop": 548,
+    "bandOk": true,
+    "rows": 3,
+    "open": {
+     "chromeB": 68,
+     "hdrTop": 0.4,
+     "row3Bot": 338.1,
+     "hdrAir": -67.6,
+     "bandAir": 209.9
+    },
+    "center": {
+     "chromeB": 68,
+     "hdrTop": 201.4,
+     "row3Bot": 539.1,
+     "hdrAir": 133.4,
+     "bandAir": 8.9
+    }
+   }
+  },
+  {
+   "key": "rbpl-notes-en-360",
+   "m": {
+    "bandTop": 548,
+    "bandOk": true,
+    "rows": 3,
+    "open": {
+     "chromeB": 68,
+     "hdrTop": 0,
+     "row3Bot": 421,
+     "hdrAir": -68,
+     "bandAir": 127
+    },
+    "center": {
+     "chromeB": 68,
+     "hdrTop": 160,
+     "row3Bot": 581,
+     "hdrAir": 92,
+     "bandAir": -33
+    }
+   }
+  }
+ ]
+}

@@ -13,7 +13,7 @@ worked-example step; the LAW proves every step's fields, the PNGs prove the rend
   fulls are kept as honest record of that state. The nat step narration DOES render on the
   desktop surface, so nat's proof pair is nat-s2-{ar,en}-1440-panel-fl27.png (kept; not a
   lane defect: the phone-player gap is the D24 nat-390 story, disclosed to the Director).
-- All other 14 concepts: the 390 full shows the AR page with the step narration card anchored
+- All other 14 networking concepts: the 390 full shows the AR page with the step narration card anchored
   below the sticky header (title + step number 2/5 + الفكرة: ... مثال بالأرقام: ... visible;
   the remaining spans continue below the fold — the LAW proves the full text of every span);
   the crop is the exact narration-card clip (zoom proof per the D17 convention). AR pages

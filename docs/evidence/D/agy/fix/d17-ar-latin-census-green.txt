@@ -1,0 +1,14 @@
+✓ selftest: a parenthetical English gloss is a violation («المُشفِّر (Encoder)»)
+✓ selftest: an untranslatable acronym passes
+✓ selftest: an isolated code expression is one token and passes
+✓ selftest: a MAC string is one token and passes
+✓ selftest: Arabic prose with no Latin passes clean
+✓ selftest: a parenthetical English gloss in a stage label is a violation («المقبس (Socket)»)
+✓ selftest: the frozen whitelist floor holds (may only grow)
+✓ selftest: the four AR body-gloss pins are mounted (ports/nat/vpn)
+✓ selftest: the networking body corpus is fully mounted (15 concepts)
+✓ selftest: the networking body string corpus is fully mounted (floor 150, may only grow)
+✓ selftest: the on-stage labels corpus is fully mounted (45 trees)
+✓ selftest: the AR title corpus is fully mounted (one title per narration step)
+✓ selftest: the quiz corpus is fully mounted (both corpora, 45 concepts)
+ar-latin-census: 226 AR narrations + 226 AR step titles + 2790 AR quiz strings (311 questions, both corpora) + 1359 AR on-stage label strings + 150 AR networking body strings across 15 networking concepts, 0 Latin words outside the 775-token whitelist (code ∪ units ∪ glossary acronyms) — PASS

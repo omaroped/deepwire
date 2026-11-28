@@ -112,3 +112,110 @@ Every frame below was OPENED and read literally at 100 %.
 - The shooter's stageTexts probe reads the FIRST svg inside
   .dw-stage-frame (the composition svg) — 9–16 text lines per frame,
   quoted above where they are on the first view.
+
+---
+
+# FL63-AI — rb-ai AFTER frames, literal VIEWED (w8b, the GREEN redo round)
+
+Shooter: scripts/fl63-rb-ai-shots.mjs — DW_BASE=http://127.0.0.1:3100
+(standalone production build of the FIXED tree at the pulled tip,
+BUILD_ID PBHcNkPGkIMxJD4QJooyG), consent seeded BEFORE first paint
+(asserted per frame — no terms bar anywhere), DPR2, isMobile hasTouch,
+SW blocked, deep-linked ?step=N, settle 2.5 s. 20/20 ok, md5-unique —
+MD5SUMS.txt (20 lines) + rb-ai-frames.json. The per-frame clipPx probe
+reads **0 on all 20 rows** (was 353 @390 / 357 @360 before); the law
+re-run on this same build: rb-ai-phone-fit PASS 20/20
+(law-green-fix.txt + fit-census-green.json refreshed at this BUILD_ID).
+
+Every frame below was OPENED and read literally at 100 %.
+
+## AR × 390×844 (clipPx 0 — the stage svg owns the first view whole)
+
+- s1-ar-390: the FULL stage on the first view — the production line with
+  its nine rollers, the pedestal, the scripted arm at its pick pose with
+  the amber box, the labels «خط الإنتاج» and «الصندوق» whole at the line's
+  ends (≈ 13 px rendered — the 38 u floor at the 0.352 scale). The
+  narration card (title «أونيميت وهشاشة السيناريو الثابت» + the §8 idea
+  text) and the player fit below; the teaching panel (ACapHead + the step
+  hint + the note) portals INTO that card — its first block is the panel
+  head, one internal card-scroll away, top on the first page.
+- s2-ar-390: the whole sim card — «داخل المحاكاة» whole, all THREE ghost
+  trails crossed with their ✗ marks, the reward cookies along the route's
+  top, the start dot, the goal flag + «الهدف» whole. The policy path is
+  at its honest paused-entry state (stepT < 0.2 draws nothing — the same
+  convention the BEFORE round showed); the attempts counter lives in the
+  panel's MRow inside the narration card (the ONE drawn state).
+- s3-ar-390: BOTH cards whole on the first view — the SIM card with its
+  5×4 condition grid and the three chips «إضاءة» «ظلال» «احتكاك» riding
+  it whole, the METAL card with «الحديد», the arm standing ON its floor
+  line with hatches (the module's METAL_Q through the fitView view pinned
+  at the base), the transfer arc with the skill spark mid-flight and
+  «المهارة» whole below.
+- s4-ar-390: the whole VLA composition — the model card «نموذج واحد» +
+  the VLA pill whole, the eye + «صورة», the command chip «أحضر الكوب
+  الأزرق» whole, the arm standing right with the BLUE CUP AT ITS GRIPPER
+  (the module's fk tip through the phone view), «حركة» whole under it.
+- s5-ar-390: the whole horizontal timeline — 1961 / RL / sim2real / VLA
+  tags whole at ≈ 13 px, the axis + arrowhead, the today dot glowing with
+  the «اليوم» chip whole at the right end. The milestone NAMES ride the
+  panel as colour-keyed swatches inside the narration card (disclosed:
+  one internal card-scroll away, top on the first page).
+
+## EN × 390×844 (clipPx 0)
+
+- s1-en-390: "the line" / "the bin" whole at the line's ends; the arm,
+  pedestal, rollers and the amber box whole; narration "Unimate and
+  scripted brittleness" 1/5 below.
+- s2-en-390: "inside simulation" whole, the three crossed ghosts + cookies
+  + flag + "the goal" whole; the policy path at its honest paused-entry
+  state.
+- s3-en-390: SIM + METAL cards whole — "light"/"shadow"/"friction" chips
+  whole over the grid, the arm on its floor line, "the skill" chip whole.
+- s4-en-390: "one model" + VLA pill whole, "image", "bring the blue cup"
+  whole, the arm with the cup at the gripper, "motion" whole.
+- s5-en-390: 1961 / RL / sim2real / VLA tags whole, the glowing today dot
+  + "today" chip whole.
+
+## AR × 360×740 (clipPx 0 — the shallower window still holds the WHOLE stage)
+
+- s1-ar-360: the full line + pedestal + arm + box + both labels whole
+  (≈ 12.4 px rendered — the 38 u floor at the 0.325 scale, ≥ 12).
+- s2-ar-360: «داخل المحاكاة» whole, the three crossed ghosts + cookies +
+  «الهدف» + flag whole.
+- s3-ar-360: BOTH cards whole — the grid + the three chips + «الحديد» +
+  the arm + «المهارة» whole.
+- s4-ar-360: the model card + VLA pill + «صورة» + «أحضر الكوب الأزرق» +
+  the arm with the cup + «حركة» whole.
+- s5-ar-360: all four tags whole + «اليوم» whole — nothing sliced (the
+  BEFORE round's mid-glyph RL cut is gone).
+
+## EN × 360×740 (clipPx 0)
+
+- s1-en-360: "the line"/"the bin" whole, the stage whole; the app bar's
+  own h1 still truncates ("AI in Roboti…") — the PRE-EXISTING top-bar
+  class disclosed in the BEFORE round and prior lanes, NOT this
+  composition (unchanged by this diff).
+- s2-en-360: "inside simulation" + the ghosts + "the goal" whole.
+- s3-en-360: SIM/METAL + the three chips + "the skill" whole.
+- s4-en-360: "one model"/VLA/"image"/"bring the blue cup"/"motion" whole.
+- s5-en-360: all four tags + "today" whole.
+
+## Disclosures (AFTER)
+
+- The empty band under the svg inside the stage card is the wrapper's
+  background tail (the same cosmetic the accepted rb-frames round
+  disclosed) — the frame never scrolls at rest (clipPx 0, the law's
+  no-rest-overflow clause).
+- The teaching panel (ACapHead + MHint + rows/swatches/pills) portals to
+  the END of the overlay's narration card — at 360 the visible band shows
+  the card's title + §8 narration first; the panel is the next block
+  (one internal card-scroll away, top on the first page — the pattern the
+  accepted rb-sensors/rb-frames rounds shipped and disclosed).
+- The s2 policy path renders its honest paused-entry state at the shot's
+  settle (pathT 0 at stepT < 0.2) — the drawn ghost attempts + cookies +
+  counter are the step's evidence surfaces and they are all whole.
+- d18-phone full run on the pulled tip (this commit's evidence dir,
+  d18-phone-tip.log): 4 red rows, ALL rb-see-think-act text<12
+  («التغذية الراجعة» 12.0/10.9 px, «السر كله» — w2c5's band lane's file,
+  untouched by this diff); **0 rb-ai rows** — this lane's d18 ratchet
+  rows cannot have grown (none exist before or after).

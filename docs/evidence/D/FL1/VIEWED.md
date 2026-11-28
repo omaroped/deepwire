@@ -4,7 +4,7 @@ owner: w2 (w2b)   lane: networking   claim: docs/team/claims/FL1-w2.md
 
 ## Birth — the law is born red (2026-10-31T~2300Z)
 
-- `law-red-raw-run1.txt` — the raw-detector birth run (console, full): **490 rows / 15 concepts**,
+- `law-red-raw-run1.txt` — the raw-detector birth run (console, full): **490 rows / 15 of 45 concepts**,
   selftest red-proof green (the injected wire-through-label, overlapping-label pair and pill
   pass-through all fire on the live DOM; no product edits).
 - `law-red-rows-raw.json` — the raw catalog (machine-readable, 490 rows, unique sigs).
@@ -331,7 +331,7 @@ firewall/nat/dns rows in the run-3 catalog pre-date their accepted fix rounds).
 **The addendum scan (born RED, this commit):** NET_STEP=5, one concept per run
 (CONCEPTS=<id>), 3 viewports × ar+en per concept, production standalone + chromium, reduced
 motion, fonts ready. Runs + per-concept row JSONs in addendum-s5/. **43 new finding rows
-across 8 concepts** (tls 12, dns 6, ports 6, dhcp 6, http-https 4, firewall 4, osi 3,
+across 8 of 45 concepts** (tls 12, dns 6, ports 6, dhcp 6, http-https 4, firewall 4, osi 3,
 mac-address 2) — clean at s5: subnetting, router-switch, tcp-udp, vpn, packets, ip-address,
 nat@1440 (nat is phoneHidden: phone widths are the disclosed skip, w3's un-hide lane).
 By kind: 34 label-crosses-line, 7 label-crosses-label, 2 line-through-pill.

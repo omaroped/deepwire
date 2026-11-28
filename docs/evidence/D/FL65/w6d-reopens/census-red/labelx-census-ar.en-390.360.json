@@ -1,0 +1,555 @@
+{
+ "scope": {
+  "langs": [
+   "ar",
+   "en"
+  ],
+  "vws": [
+   390,
+   360
+  ],
+  "concepts": 2
+ },
+ "rows": [
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الملفات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الملفات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الملفات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الملفات في بايثون@140,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«B1» (306,447) crossed by a path sw=2.4 near (328,468)",
+   "sig": "B1@306,447|path@328,468,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«A7» (328,472) crossed by a path sw=2.4 near (333,473)",
+   "sig": "A7@328,472|path@328,468,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«D8» (329,448) crossed by a path sw=2.4 near (335,469)",
+   "sig": "D8@329,448|path@328,468,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«D8» (306,472) crossed by a path sw=2.4 near (328,475)",
+   "sig": "D8@306,472|path@328,468,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«D8» (263,472) ∩ «نص مشوه» (267,491) by 17×3 px",
+   "sig": "D8@263,472|نص مشوه@267,491"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«A8» (285,473) ∩ «نص مشوه» (267,491) by 20×2 px",
+   "sig": "A8@285,473|نص مشوه@267,491"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«D8» (306,472) ∩ «نص مشوه» (267,491) by 17×3 px",
+   "sig": "D8@306,472|نص مشوه@267,491"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الاستثناءات في بايثون@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الاستثناءات في بايثون@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«n = int(input())» (149,392) ∩ «الشيفرة الخطرة» (156,405) by 78×4 px",
+   "sig": "n = int(input())@149,392|الشيفرة الخطرة@156,405"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "ar",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«الاستثناءات في بايثون» (131,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "الاستثناءات في بايثون@131,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Files in Python» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Files in Python@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Files in Python» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Files in Python@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Files in Python» (138,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Files in Python@138,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«B1» (306,447) crossed by a path sw=2.4 near (328,468)",
+   "sig": "B1@306,447|path@328,468,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«A7» (328,472) crossed by a path sw=2.4 near (333,473)",
+   "sig": "A7@328,472|path@328,468,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«D8» (329,448) crossed by a path sw=2.4 near (335,469)",
+   "sig": "D8@329,448|path@328,468,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«D8» (306,472) crossed by a path sw=2.4 near (328,475)",
+   "sig": "D8@306,472|path@328,468,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«AD» (239,471) ∩ «mangled text» (254,491) by 9×4 px",
+   "sig": "AD@239,471|mangled text@254,491"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«D8» (263,472) ∩ «mangled text» (254,491) by 21×3 px",
+   "sig": "D8@263,472|mangled text@254,491"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«A8» (285,473) ∩ «mangled text» (254,491) by 20×2 px",
+   "sig": "A8@285,473|mangled text@254,491"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«D8» (306,472) ∩ «mangled text» (254,491) by 22×3 px",
+   "sig": "D8@306,472|mangled text@254,491"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«A7» (328,472) ∩ «mangled text» (254,491) by 8×3 px",
+   "sig": "A7@328,472|mangled text@254,491"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Exceptions in Python» (114,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Exceptions in Python@114,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 390,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Exceptions in Python» (114,198) crossed by a line sw=1.5 near (195,200)",
+   "sig": "Exceptions in Python@114,198|line@195,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 360,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 360,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Files in Python» (133,197) crossed by a line sw=1.5 near (180,198)",
+   "sig": "Files in Python@133,197|line@180,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 360,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 360,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Files in Python» (133,197) crossed by a line sw=1.5 near (180,198)",
+   "sig": "Files in Python@133,197|line@180,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 360,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Files in Python» (133,197) crossed by a line sw=1.5 near (180,198)",
+   "sig": "Files in Python@133,197|line@180,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 360,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«B1» (281,424) crossed by a path sw=2.4 near (301,443)",
+   "sig": "B1@281,424|path@301,443,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 360,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«D8» (302,425) crossed by a path sw=2.4 near (301,443)",
+   "sig": "D8@302,425|path@301,443,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 360,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«A7» (301,446) crossed by a path sw=2.4 near (306,447)",
+   "sig": "A7@301,446|path@301,443,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 360,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«D8» (281,446) crossed by a path sw=2.4 near (301,450)",
+   "sig": "D8@281,446|path@301,443,7x7"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 360,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«AD» (220,446) ∩ «mangled text» (232,464) by 10×3 px",
+   "sig": "AD@220,446|mangled text@232,464"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 360,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«D8» (242,447) ∩ «mangled text» (232,464) by 20×2 px",
+   "sig": "D8@242,447|mangled text@232,464"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 360,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«D8» (281,446) ∩ «mangled text» (232,464) by 21×3 px",
+   "sig": "D8@281,446|mangled text@232,464"
+  },
+  {
+   "course": "python",
+   "id": "py-files",
+   "vw": 360,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-label",
+   "detail": "«A7» (301,446) ∩ «mangled text» (232,464) by 10×2 px",
+   "sig": "A7@301,446|mangled text@232,464"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "en",
+   "step": 1,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)",
+   "sig": "Exceptions in Python@112,197|line@180,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "en",
+   "step": 3,
+   "kind": "stage-missing",
+   "detail": "no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)",
+   "sig": "stage"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)",
+   "sig": "Exceptions in Python@112,197|line@180,189,0x10"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-label",
+   "detail": "«n = int(input())» (139,373) ∩ «the risky code» (140,386) by 81×3 px",
+   "sig": "n = int(input())@139,373|the risky code@140,386"
+  },
+  {
+   "course": "python",
+   "id": "py-exceptions",
+   "vw": 360,
+   "lang": "en",
+   "step": 5,
+   "kind": "label-crosses-line",
+   "detail": "«Exceptions in Python» (112,197) crossed by a line sw=1.5 near (180,198)",
+   "sig": "Exceptions in Python@112,197|line@180,189,0x10"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+# ip-address-sum-fit red-birth — 2026-11-03T16:27:32.122Z
+locales: ar+en vps: 390/360 step: s3
+failures: 8
+ar-390x844-s3: the sum's card is missing (bare floating label)
+ar-390x844-s3: the sum renders 15.49 px < 16
+ar-360x740-s3: the sum's card is missing (bare floating label)
+ar-360x740-s3: the sum renders 14.12 px < 16
+en-390x844-s3: the sum's card is missing (bare floating label)
+en-390x844-s3: the sum renders 15.49 px < 16
+en-360x740-s3: the sum's card is missing (bare floating label)
+en-360x740-s3: the sum renders 14.12 px < 16

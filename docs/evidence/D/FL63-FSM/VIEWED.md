@@ -98,3 +98,108 @@ shrink: every authored viewBox unit and the 12 px floor untouched.
   390+360 × s1..5.
 - rb-fsm static law 0 ✗ on the fix tree; tsc 0; eslint 0 on the touched
   files; `rb-fsm-phone-fit` wired PURE-APPEND at the END of `test:ci`.
+
+## D13-SPLIT no-visual-change frames (frames-green2/, ORDERS adf1af60, shot 1406–1408Z, re-verified 1558Z)
+
+After the rb-d13 file-budget split (rb-fsm-scene-mobile-steps.tsx 417 →
+385 lines; the step data moved VERBATIM to the sibling
+rb-fsm-scene-mobile-steps-data.ts, 61 lines) the rb-fsm phone
+composition was re-shot at 390×844 DPR2 (isMobile, hasTouch), AR+EN ×
+s1..s5, on the production standalone of the split tree (server
+127.0.0.1:40909, build reused fresh). Consent seeded BEFORE paint on
+every context (deepwire-terms-v1 via addInitScript); the shooter fails
+closed if `[data-terms-bar]` ever appears — 0 hits on all 10 (probe
+dump `rb-fsm-frames-split.json`: consent.barVisible false +
+seededTerms "0" on every row; clipPx 0 and svgH 190.1 on all 10 — the
+accepted 960×540 stage owning the band is untouched). Settle 2500 ms,
+fonts ready.
+
+1558Z RE-VERIFICATION (this section supersedes the 1412Z draft): the
+shooter ran two passes and the second overwrote s2/s3/s4 AFTER the
+first MD5SUMS.txt was written, so the draft's hash list was stale —
+caught on re-verification, MD5SUMS.txt REGENERATED from the shipped
+bytes, and the pixel diff re-run for all six differing pairs. Every
+frame below was opened and read literally in this pass (all 10 split
+frames + the 6 differing accepted counterparts).
+
+Byte identity vs the accepted `frames-green/` set (fresh MD5SUMS):
+
+- `rbfsm-ar-390-s1-split.png` — MD5 IDENTICAL to
+  `rbfsm-ar-390-s1-after.png` (2bf98e0e…): full map, all five pills
+  خامل/دورية/حاجز مرصود/تفادي/استئناف, entry arrow into خامل, elbows
+  out the x=840 rail, both loop-backs, narration 1/5 «خمس حالات صريحة
+  على الخريطة», no terms bar.
+- `rbfsm-ar-390-s5-split.png` — MD5 IDENTICAL (09fee59f…): full map
+  closing the loop, narration 5/5 «إغلاق دورة الحالات وانتهاء المهمة».
+- `rbfsm-en-390-s1-split.png` — MD5 IDENTICAL (238b946d…): Idle/
+  Patrol/Obstacle detected/Avoid/Resume full map, narration 1/5.
+- `rbfsm-en-390-s5-split.png` — MD5 IDENTICAL (9534eb42…): full map,
+  narration 5/5 «Closing the loop upon completion».
+
+The six cells whose MD5 differs (s2+s3+s4, both locales — exactly the
+steps whose compositions carry time-based animations at the capture
+instant) were pixel-diffed against their accepted counterparts
+(`pixdiff.json`, channel threshold 8/255); both sides of every pair
+opened:
+
+- ar s2: 10 changed px in bbox x 172–607, y 400–544 (DPR2) — a
+  10-pixel sliver across a 435×144 box: the RINGED-PILL HALO pulse
+  (دورية's animated focus ring) crossing the AA threshold at a
+  different phase. Split and accepted `rbfsm-ar-390-s2-after.png`
+  (both opened) show identical furniture — compressed map, patrol
+  pill ringed, rover on the dashed route, narration 2/5 «انطلاق بدء
+  المهمة وانطلاق الدورية».
+- en s2: 17 px in the same pill-row bbox; split and accepted
+  `rbfsm-en-390-s2-after.png` (both opened) identical furniture —
+  same halo-pulse phase difference.
+- ar s3: 1658 changed px in bbox x 357–422, y 672–738 (DPR2) ≈ a
+  33×33 CSS patch centred on the frozen rover. Accepted
+  `rbfsm-ar-390-s3-after.png` (opened) shows the identical furniture —
+  amber ring on حاجز مرصود, frozen rover, amber box, red ✕, narration
+  3/5 «الحدث الحساس يوقف الحركة فورًا». The patch is the RADAR-PING
+  circle phase (motion.circle r 10→52 opacity fade, repeat Infinity,
+  delay k·0.35) around the rover centre — animation PHASE, not layout.
+- en s3: 1630 px in the SAME rover-centre bbox; accepted
+  `rbfsm-en-390-s3-after.png` (opened) identical furniture — same
+  ping-phase-only difference.
+- ar s4: 5738 px in bbox x 143–668, y 432–600 (DPR2) = the strip's
+  ride lane (CSS y 216–300). Split frame: violet ring on تفادي, detour
+  trapezoid, amber box, «الطريق صار حرًا» chip in the band. Accepted
+  `rbfsm-ar-390-s4-after.png` (opened): same furniture PLUS
+  «النقاط المسار» (the evResume chip mid-flight at the right) — the
+  accepted shooter's instant caught it alive. Chips/rover/detour-draw
+  ride on delays 0.5–2.7 s; which of them is mid-flight at the capture
+  instant is timing, not code.
+- en s4: 8468 px in the same strip-lane bbox; split shows «path
+  clear», accepted `rbfsm-en-390-s4-after.png` (opened) shows «path
+  clear» + «route re-acquired» — the same evResume phase difference.
+
+Proof shape: every changed pixel in all six pairs sits on a
+time-based animation surface (ride lane chips, radar ping, ringed
+halo) — s3/s4 wholly inside the strip's animation lane; s2 is a 10/17
+px halo-edge sliver. The five pills, their labels, the entry arrow,
+the map arrows, the panel head, hints and narration moved by nothing
+the threshold can see (0 px outside those surfaces; 4 cells
+byte-identical outright). The split is visually neutral — the
+400-line budget fix changed no pixels of the accepted FL63-fsm
+composition.
+
+Laws on the split tree (this session): rb-d13 BORN RED on HEAD's
+417-line file (`law-red-d13-split.txt`, exit 1, worst 417) → GREEN
+after the split (`law-green-d13-split.txt`, exit 0, worst 385, 46
+files ≤ 400 — the 400 limit itself untouched); rb-fsm.test.mjs exit 0
+(`law-green-fsm-after-split.txt`); rb-fsm-phone-fit PASS 20/20
+(`law-green-phone-fit-after-split.txt`, own standalone build); tsc 0;
+eslint 0 on both touched files.
+
+Disclosures: the 6 phase diffs are expected of any two captures of a
+time-based composition (the accepted run's settle instant was not
+recorded, so byte equality there is not attainable by construction);
+the stale-hash incident above (second shooter pass after the first
+sums — found and fixed in this pass, sums regenerated, diff widened
+from 4 to 6 pairs, no claim was based on the stale hashes); the
+first phone-fit re-run was SIGTERM-killed at a 300 s window (next
+build unfinished) and re-run to completion in a 600 s window — PASS;
+`data-terms` attr logged per frame in the probe JSON alongside the
+bar-absence check; the pixel-diff uses a ≥8/255 channel threshold to
+sit above AA noise.

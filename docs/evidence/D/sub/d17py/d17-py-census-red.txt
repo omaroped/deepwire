@@ -1,0 +1,30 @@
+✓ selftest clean
+✓ selftest AR idea fires
+✓ selftest AR stage fires
+✓ selftest AR ex fires
+✓ selftest AR ex-no-digit fires
+✓ selftest AR real fires
+✓ selftest AR quiz fires
+✓ selftest EN idea fires
+✓ selftest EN stage fires
+✓ selftest EN ex fires
+✓ selftest EN ex-no-digit fires
+✓ selftest EN real fires
+✓ selftest EN quiz fires
+✓ 15 python concepts (fail-closed floor)
+✓ py-conditions: AR and EN step counts match (R7)
+✓ py-dicts: AR and EN step counts match (R7)
+✓ py-exceptions: AR and EN step counts match (R7)
+✓ py-files: AR and EN step counts match (R7)
+✓ py-functions: AR and EN step counts match (R7)
+✓ py-libraries: AR and EN step counts match (R7)
+✓ py-lists: AR and EN step counts match (R7)
+✓ py-loops: AR and EN step counts match (R7)
+✓ py-modules: AR and EN step counts match (R7)
+✓ py-oop: AR and EN step counts match (R7)
+✓ py-operators: AR and EN step counts match (R7)
+✓ py-sets: AR and EN step counts match (R7)
+✓ py-tuples: AR and EN step counts match (R7)
+✓ py-types: AR and EN step counts match (R7)
+✓ py-variables: AR and EN step counts match (R7)
+d17-py-census: 15 python concepts (ALL 15), every step carries full §8 text (why, stage, number, mistake, real-world, quiz) — PASS

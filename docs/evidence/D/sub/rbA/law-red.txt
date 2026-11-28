@@ -1,0 +1,189 @@
+=== rb-actuators
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@1440 rb-actuators: done
+  · en@1440 rb-actuators: done
+  · ar@390 rb-actuators: done
+  · en@390 rb-actuators: done
+  [skip] fonts rb-actuators s5 hung >30s — ar@360 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+  · ar@360 rb-actuators: done
+  · en@360 rb-actuators: done
+✓ RB ratchet: no new failing sites outside the frozen birth list (784 keys)
+✓ RB ratchet: every key's red count only shrank
+  catalog rows → /tmp/rbA-rb-actuators.json
+rb-label-crossing: 1 concepts × 1440/390/360 px × ar+en — 0 finding row(s) across 0 concepts — 1 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27)
+rb-label-crossing: ✓ bbox ∩ polyline = ∅ and label ∩ label = ∅ on every scanned frame
+=== rb-ai
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@1440 rb-ai: done
+  · en@1440 rb-ai: done
+  · ar@390 rb-ai: done
+  RED rb-ai s2 en@390 [label-crosses-line] «inside simulation» (141,234) crossed by a path sw=2.5 near (142,235)
+  RED rb-ai s2 en@390 [label-crosses-line] «inside simulation» (141,234) crossed by a path sw=2.4 near (145,234)
+  · en@390 rb-ai: done
+  · ar@360 rb-ai: done
+  [skip] fonts rb-ai s2 hung >30s — en@360 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+  · en@360 rb-ai: done
+✗ RB ratchet: no new failing sites outside the frozen birth list (784 keys) — got false, want true
+  NEW rb-ai@390:en:s2:label-crosses-line:inside simulation@141,234|path@102,234,44x67
+  NEW rb-ai@390:en:s2:label-crosses-line:inside simulation@141,234|path@144,232,4x4
+✓ RB ratchet: every key's red count only shrank
+  shots dir (evidence): /tmp/dw-fl1rb-shots-G8ooOc
+  catalog rows → /tmp/rbA-rb-ai.json
+  label-crosses-line: 2
+rb-label-crossing: 1 concepts × 1440/390/360 px × ar+en — 2 finding row(s) across 1 concepts (worst: rb-ai = 2) — 1 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27) — 1 birth frame(s) in /tmp/dw-fl1rb-shots-G8ooOc
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim
+=== rb-frames
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@1440 rb-frames: done
+  · en@1440 rb-frames: done
+  · ar@390 rb-frames: done
+  · en@390 rb-frames: done
+  · ar@360 rb-frames: done
+  [skip] fonts rb-frames s2 hung >30s — en@360 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+  · en@360 rb-frames: done
+✓ RB ratchet: no new failing sites outside the frozen birth list (784 keys)
+✓ RB ratchet: every key's red count only shrank
+  catalog rows → /tmp/rbA-rb-frames.json
+rb-label-crossing: 1 concepts × 1440/390/360 px × ar+en — 0 finding row(s) across 0 concepts — 1 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27)
+rb-label-crossing: ✓ bbox ∩ polyline = ∅ and label ∩ label = ∅ on every scanned frame
+=== rb-fsm
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@1440 rb-fsm: done
+  · en@1440 rb-fsm: done
+  · ar@390 rb-fsm: done
+  · en@390 rb-fsm: done
+  · ar@360 rb-fsm: done
+  [skip] fonts rb-fsm s1 hung >30s — en@360 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+  · en@360 rb-fsm: done
+✓ RB ratchet: no new failing sites outside the frozen birth list (784 keys)
+✓ RB ratchet: every key's red count only shrank
+  catalog rows → /tmp/rbA-rb-fsm.json
+rb-label-crossing: 1 concepts × 1440/390/360 px × ar+en — 0 finding row(s) across 0 concepts — 1 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27)
+rb-label-crossing: ✓ bbox ∩ polyline = ∅ and label ∩ label = ∅ on every scanned frame
+=== rb-ik
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@1440 rb-ik: done
+  · en@1440 rb-ik: done
+  · ar@390 rb-ik: done
+  · en@390 rb-ik: done
+  · ar@360 rb-ik: done
+  [skip] fonts rb-ik s4 hung >30s — en@360 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+  · en@360 rb-ik: done
+✓ RB ratchet: no new failing sites outside the frozen birth list (784 keys)
+✓ RB ratchet: every key's red count only shrank
+  catalog rows → /tmp/rbA-rb-ik.json
+rb-label-crossing: 1 concepts × 1440/390/360 px × ar+en — 0 finding row(s) across 0 concepts — 1 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27)
+rb-label-crossing: ✓ bbox ∩ polyline = ∅ and label ∩ label = ∅ on every scanned frame
+=== rb-kinematics
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED rb-kinematics s5 ar@1440 [label-crosses-line] «٣» (788,421) crossed by a path sw=1.8 near (788,428)
+  · ar@1440 rb-kinematics: done
+  RED rb-kinematics s5 en@1440 [label-crosses-line] «3» (788,421) crossed by a path sw=1.8 near (791,429)
+  · en@1440 rb-kinematics: done
+  RED rb-kinematics s6 ar@390 [label-crosses-line] «ستة مفاصل تمنح موضعًا واتجا…» (103,340) crossed by a line sw=1.5 near (104,354)
+  · ar@390 rb-kinematics: done
+  RED rb-kinematics s6 en@390 [label-crosses-line] «six joints give position an…» (68,340) crossed by a line sw=1.5 near (68,354)
+  RED rb-kinematics s6 en@390 [label-crosses-label] «six suffice» (164,258) ∩ «6» (188,270) by 15×5 px
+  · en@390 rb-kinematics: done
+  [skip] fonts rb-kinematics s5 hung >30s — ar@360 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+  RED rb-kinematics s6 ar@360 [label-crosses-line] «ستة مفاصل تمنح موضعًا واتجا…» (96,326) crossed by a line sw=1.5 near (97,339)
+  · ar@360 rb-kinematics: done
+  RED rb-kinematics s6 en@360 [label-crosses-line] «six joints give position an…» (64,326) crossed by a line sw=1.5 near (64,339)
+  RED rb-kinematics s6 en@360 [label-crosses-label] «six suffice» (152,251) ∩ «6» (173,263) by 13×5 px
+  · en@360 rb-kinematics: done
+✗ RB ratchet: no new failing sites outside the frozen birth list (784 keys) — got false, want true
+  NEW rb-kinematics@1440:ar:s5:label-crosses-line:٣@788,421|path@562,412,316x158
+  NEW rb-kinematics@1440:en:s5:label-crosses-line:3@788,421|path@562,412,316x158
+  NEW rb-kinematics@390:ar:s6:label-crosses-line:ستة مفاصل تمنح موضعًا واتجا…@103,340|line@39,354,312x0
+  NEW rb-kinematics@390:en:s6:label-crosses-line:six joints give position an…@68,340|line@39,354,312x0
+  NEW rb-kinematics@390:en:s6:label-crosses-label:six suffice@164,258|6@188,270
+  NEW rb-kinematics@360:ar:s6:label-crosses-line:ستة مفاصل تمنح موضعًا واتجا…@96,326|line@38,339,284x0
+  NEW rb-kinematics@360:en:s6:label-crosses-line:six joints give position an…@64,326|line@38,339,284x0
+  NEW rb-kinematics@360:en:s6:label-crosses-label:six suffice@152,251|6@173,263
+✓ RB ratchet: every key's red count only shrank
+  shots dir (evidence): /tmp/dw-fl1rb-shots-7uy8cM
+  catalog rows → /tmp/rbA-rb-kinematics.json
+  label-crosses-line: 6
+  label-crosses-label: 2
+rb-label-crossing: 1 concepts × 1440/390/360 px × ar+en — 8 finding row(s) across 1 concepts (worst: rb-kinematics = 8) — 1 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27) — 6 birth frame(s) in /tmp/dw-fl1rb-shots-7uy8cM
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim
+=== rb-localization
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@1440 rb-localization: done
+  · en@1440 rb-localization: done
+  · ar@390 rb-localization: done
+  · en@390 rb-localization: done
+  [skip] fonts rb-localization s3 hung >30s — ar@360 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+  · ar@360 rb-localization: done
+  [skip] fonts rb-localization s4 hung >30s — en@360 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+  · en@360 rb-localization: done
+✓ RB ratchet: no new failing sites outside the frozen birth list (784 keys)
+✓ RB ratchet: every key's red count only shrank
+  catalog rows → /tmp/rbA-rb-localization.json
+rb-label-crossing: 1 concepts × 1440/390/360 px × ar+en — 0 finding row(s) across 0 concepts — 2 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27)
+rb-label-crossing: ✓ bbox ∩ polyline = ∅ and label ∩ label = ∅ on every scanned frame
+=== rb-pid
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@1440 rb-pid: done
+  · en@1440 rb-pid: done
+  · ar@390 rb-pid: done
+  · en@390 rb-pid: done
+  [skip] fonts rb-pid s4 hung >30s — ar@360 page skipped, browser relaunched (ORDERS 07:27)
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed (ORDERS 07:27)
+  · ar@360 rb-pid: done
+⊘ chromium not launchable here (TimeoutError: launch: Timeout 30000ms exceeded.) — browser phase skipped, environment not code
+rb-label-crossing: ⊘ browser died at launch — pass skipped
+✓ RB ratchet: no new failing sites outside the frozen birth list (784 keys)
+✓ RB ratchet: every key's red count only shrank
+  catalog rows → /tmp/rbA-rb-pid.json
+rb-label-crossing: 1 concepts × 1440/390/360 px × ar+en — 0 finding row(s) across 0 concepts — 1 hung op(s) skipped-with-reason at the 30s bound (ORDERS 07:27)
+rb-label-crossing: ✓ bbox ∩ polyline = ∅ and label ∩ label = ∅ on every scanned frame
+ALLDONE

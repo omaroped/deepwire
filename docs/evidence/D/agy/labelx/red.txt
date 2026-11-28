@@ -1,0 +1,303 @@
+Connecting to server at http://localhost:3103
+✓ Selftest 4/4 PASS
+Planned 30 pages across 1 concepts (4 workers)...
+  RED python/py-tuples s1 en@390 [shape-crosses-shape] rect (63,350 263x63) ∩ rect (306,337 23x24) by 21×12 px
+  RED python/py-tuples s1 en@390 [shape-crosses-shape] rect (63,350 263x63) ∩ circle (306,338 23x23) by 21×11 px
+  RED python/py-tuples s1 en@390 [shape-crosses-shape] rect (63,350 263x63) ∩ circle (310,342 15x15) by 15×7 px
+  RED python/py-tuples s1 en@390 [shape-crosses-shape] rect (63,350 263x63) ∩ circle (309,341 17x17) by 17×9 px
+  RED python/py-tuples s1 en@390 [element-leaves-stage] rect (190,442 73x24) leaves stage frame: bottom 466 > frameBottom 424
+  RED python/py-tuples s1 en@390 [element-leaves-stage] text «t[0] = 99» (200,444 54x18) leaves stage frame: bottom 462 > frameBottom 424
+  RED python/py-tuples s1 en@390 [element-leaves-stage] circle (186,468 17x17) leaves stage frame: bottom 485 > frameBottom 424
+  RED python/py-tuples s1 en@390 [element-leaves-stage] path (192,473 7x7) leaves stage frame: bottom 480 > frameBottom 424
+  RED python/py-tuples s1 en@390 [element-leaves-stage] text «TypeError!» (219,467 69x18) leaves stage frame: bottom 485 > frameBottom 424
+  RED python/py-tuples s1 en@390 [element-leaves-stage] rect (39,573 312x166) leaves stage frame: bottom 738 > frameBottom 424
+  RED python/py-tuples s1 en@390 [element-leaves-stage] text «the ice lock» (158,590 75x18) leaves stage frame: bottom 608 > frameBottom 424
+  RED python/py-tuples s1 en@390 [element-leaves-stage] text «t = (10, 20, 30)» (148,623 95x18) leaves stage frame: bottom 641 > frameBottom 424
+  RED python/py-tuples s1 en@390 [element-leaves-stage] text «frozen ✓» (167,667 57x18) leaves stage frame: bottom 685 > frameBottom 424
+  RED python/py-tuples s1 en@1440 [shape-crosses-shape] rect (538,-22 368x76) ∩ rect (888,0 29x31) by 18×31 px
+  RED python/py-tuples s1 en@1440 [shape-crosses-shape] rect (538,-22 368x76) ∩ circle (886,-1 34x34) by 20×34 px
+  RED python/py-tuples s1 en@1440 [shape-crosses-shape] rect (538,-22 368x76) ∩ circle (891,4 24x24) by 15×24 px
+  RED python/py-tuples s1 en@1440 [shape-crosses-shape] rect (538,-22 368x76) ∩ circle (894,7 18x18) by 12×18 px
+  RED python/py-tuples s1 ar@390 [shape-crosses-shape] rect (63,350 263x63) ∩ rect (306,337 23x24) by 21×12 px
+  RED python/py-tuples s1 ar@390 [shape-crosses-shape] rect (63,350 263x63) ∩ circle (306,338 23x23) by 21×11 px
+  RED python/py-tuples s1 ar@390 [shape-crosses-shape] rect (63,350 263x63) ∩ circle (310,342 15x15) by 15×7 px
+  RED python/py-tuples s1 ar@390 [shape-crosses-shape] rect (63,350 263x63) ∩ circle (309,341 17x17) by 17×9 px
+  RED python/py-tuples s1 ar@390 [element-leaves-stage] rect (190,442 73x24) leaves stage frame: bottom 466 > frameBottom 424
+  RED python/py-tuples s1 ar@390 [element-leaves-stage] text «t[0] = 99» (200,444 54x18) leaves stage frame: bottom 462 > frameBottom 424
+  RED python/py-tuples s1 ar@390 [element-leaves-stage] circle (186,468 17x17) leaves stage frame: bottom 485 > frameBottom 424
+  RED python/py-tuples s1 ar@390 [element-leaves-stage] path (192,473 7x7) leaves stage frame: bottom 480 > frameBottom 424
+  RED python/py-tuples s1 ar@390 [element-leaves-stage] text «TypeError!» (219,467 69x18) leaves stage frame: bottom 485 > frameBottom 424
+  RED python/py-tuples s1 ar@390 [element-leaves-stage] rect (39,573 312x166) leaves stage frame: bottom 738 > frameBottom 424
+  RED python/py-tuples s1 ar@390 [element-leaves-stage] text «قفل جليدي» (172,590 47x18) leaves stage frame: bottom 608 > frameBottom 424
+  RED python/py-tuples s1 ar@390 [element-leaves-stage] text «t = (10, 20, 30)» (148,623 95x18) leaves stage frame: bottom 641 > frameBottom 424
+  RED python/py-tuples s1 ar@390 [element-leaves-stage] text «مجمّد ✓» (176,667 40x18) leaves stage frame: bottom 685 > frameBottom 424
+  RED python/py-tuples s1 ar@1440 [shape-crosses-shape] rect (538,-22 368x76) ∩ rect (888,0 29x31) by 18×31 px
+  RED python/py-tuples s1 ar@1440 [shape-crosses-shape] rect (538,-22 368x76) ∩ circle (886,-1 34x34) by 20×34 px
+  RED python/py-tuples s1 ar@1440 [shape-crosses-shape] rect (538,-22 368x76) ∩ circle (891,4 24x24) by 15×24 px
+  RED python/py-tuples s1 ar@1440 [shape-crosses-shape] rect (538,-22 368x76) ∩ circle (894,7 18x18) by 12×18 px
+  RED python/py-tuples s1 en@360 [shape-crosses-shape] rect (60,335 240x57) ∩ rect (281,324 21x22) by 19×11 px
+  RED python/py-tuples s1 en@360 [shape-crosses-shape] rect (60,335 240x57) ∩ circle (281,325 21x21) by 19×10 px
+  RED python/py-tuples s1 en@360 [shape-crosses-shape] rect (60,335 240x57) ∩ circle (285,328 14x14) by 14×7 px
+  RED python/py-tuples s1 en@360 [shape-crosses-shape] rect (60,335 240x57) ∩ circle (284,327 16x16) by 16×8 px
+  RED python/py-tuples s1 en@360 [element-leaves-stage] rect (60,335 240x57) leaves stage frame: bottom 392 > frameBottom 368
+  RED python/py-tuples s1 en@360 [element-leaves-stage] rect (83,343 60x41) leaves stage frame: bottom 384 > frameBottom 368
+  RED python/py-tuples s1 en@360 [element-leaves-stage] rect (150,343 60x41) leaves stage frame: bottom 384 > frameBottom 368
+  RED python/py-tuples s1 en@360 [element-leaves-stage] rect (217,343 60x41) leaves stage frame: bottom 384 > frameBottom 368
+  RED python/py-tuples s1 en@360 [element-leaves-stage] rect (175,419 66x22) leaves stage frame: bottom 442 > frameBottom 368
+  RED python/py-tuples s1 en@360 [element-leaves-stage] text «t[0] = 99» (184,421 49x16) leaves stage frame: bottom 437 > frameBottom 368
+  RED python/py-tuples s1 en@360 [element-leaves-stage] circle (172,443 16x16) leaves stage frame: bottom 459 > frameBottom 368
+  RED python/py-tuples s1 en@360 [element-leaves-stage] path (177,448 6x6) leaves stage frame: bottom 454 > frameBottom 368
+  RED python/py-tuples s1 en@360 [element-leaves-stage] text «TypeError!» (202,441 63x16) leaves stage frame: bottom 457 > frameBottom 368
+  RED python/py-tuples s1 en@360 [element-leaves-stage] rect (38,539 285x151) leaves stage frame: bottom 690 > frameBottom 368
+  RED python/py-tuples s1 en@360 [element-leaves-stage] text «the ice lock» (146,554 68x16) leaves stage frame: bottom 570 > frameBottom 368
+  RED python/py-tuples s1 en@360 [element-leaves-stage] text «t = (10, 20, 30)» (137,584 86x16) leaves stage frame: bottom 600 > frameBottom 368
+  RED python/py-tuples s1 en@360 [element-leaves-stage] text «frozen ✓» (154,624 52x16) leaves stage frame: bottom 640 > frameBottom 368
+  RED python/py-tuples s1 ar@360 [shape-crosses-shape] rect (60,335 240x57) ∩ rect (281,324 21x22) by 19×11 px
+  RED python/py-tuples s1 ar@360 [shape-crosses-shape] rect (60,335 240x57) ∩ circle (281,325 21x21) by 19×10 px
+  RED python/py-tuples s1 ar@360 [shape-crosses-shape] rect (60,335 240x57) ∩ circle (285,328 14x14) by 14×7 px
+  RED python/py-tuples s1 ar@360 [shape-crosses-shape] rect (60,335 240x57) ∩ circle (284,327 16x16) by 16×8 px
+  RED python/py-tuples s1 ar@360 [element-leaves-stage] rect (60,335 240x57) leaves stage frame: bottom 392 > frameBottom 368
+  RED python/py-tuples s1 ar@360 [element-leaves-stage] rect (83,343 60x41) leaves stage frame: bottom 384 > frameBottom 368
+  RED python/py-tuples s1 ar@360 [element-leaves-stage] rect (150,343 60x41) leaves stage frame: bottom 384 > frameBottom 368
+  RED python/py-tuples s1 ar@360 [element-leaves-stage] rect (217,343 60x41) leaves stage frame: bottom 384 > frameBottom 368
+  RED python/py-tuples s1 ar@360 [element-leaves-stage] rect (175,419 66x22) leaves stage frame: bottom 442 > frameBottom 368
+  RED python/py-tuples s1 ar@360 [element-leaves-stage] text «t[0] = 99» (184,421 49x16) leaves stage frame: bottom 437 > frameBottom 368
+  RED python/py-tuples s1 ar@360 [element-leaves-stage] circle (172,443 16x16) leaves stage frame: bottom 459 > frameBottom 368
+  RED python/py-tuples s1 ar@360 [element-leaves-stage] path (177,448 6x6) leaves stage frame: bottom 454 > frameBottom 368
+  RED python/py-tuples s1 ar@360 [element-leaves-stage] text «TypeError!» (202,441 63x16) leaves stage frame: bottom 457 > frameBottom 368
+  RED python/py-tuples s1 ar@360 [element-leaves-stage] rect (38,539 285x151) leaves stage frame: bottom 690 > frameBottom 368
+  RED python/py-tuples s1 ar@360 [element-leaves-stage] text «قفل جليدي» (159,554 43x16) leaves stage frame: bottom 570 > frameBottom 368
+  RED python/py-tuples s1 ar@360 [element-leaves-stage] text «t = (10, 20, 30)» (137,584 86x16) leaves stage frame: bottom 600 > frameBottom 368
+  RED python/py-tuples s1 ar@360 [element-leaves-stage] text «مجمّد ✓» (163,624 36x16) leaves stage frame: bottom 640 > frameBottom 368
+  RED python/py-tuples s2 en@360 [element-leaves-stage] path (68,351 8x60) leaves stage frame: bottom 411 > frameBottom 368
+  RED python/py-tuples s2 en@360 [element-leaves-stage] path (283,351 8x60) leaves stage frame: bottom 411 > frameBottom 368
+  RED python/py-tuples s2 en@360 [element-leaves-stage] rect (83,360 60x41) leaves stage frame: bottom 402 > frameBottom 368
+  RED python/py-tuples s2 en@360 [element-leaves-stage] text «10» (106,372 16x16) leaves stage frame: bottom 388 > frameBottom 368
+  RED python/py-tuples s2 en@360 [element-leaves-stage] rect (150,360 60x41) leaves stage frame: bottom 402 > frameBottom 368
+  RED python/py-tuples s2 en@360 [element-leaves-stage] text «20» (172,372 16x16) leaves stage frame: bottom 388 > frameBottom 368
+  RED python/py-tuples s2 en@360 [element-leaves-stage] rect (217,360 60x41) leaves stage frame: bottom 402 > frameBottom 368
+  RED python/py-tuples s2 en@360 [element-leaves-stage] text «30» (239,372 16x16) leaves stage frame: bottom 388 > frameBottom 368
+  RED python/py-tuples s2 en@360 [element-leaves-stage] text «0» (109,414 8x16) leaves stage frame: bottom 430 > frameBottom 368
+  RED python/py-tuples s2 en@360 [element-leaves-stage] text «1» (176,414 8x16) leaves stage frame: bottom 430 > frameBottom 368
+  RED python/py-tuples s2 en@360 [element-leaves-stage] text «2» (243,414 8x16) leaves stage frame: bottom 430 > frameBottom 368
+  RED python/py-tuples s2 en@360 [element-leaves-stage] rect (38,539 285x151) leaves stage frame: bottom 690 > frameBottom 368
+  RED python/py-tuples s2 en@360 [element-leaves-stage] text «read by index» (140,554 81x16) leaves stage frame: bottom 570 > frameBottom 368
+  RED python/py-tuples s2 en@360 [element-leaves-stage] text «t[0] → 10» (153,584 55x16) leaves stage frame: bottom 600 > frameBottom 368
+  RED python/py-tuples s2 en@360 [element-leaves-stage] text «t[0] = 99 → TypeError!» (116,615 128x16) leaves stage frame: bottom 631 > frameBottom 368
+  RED python/py-tuples s2 en@360 [element-leaves-stage] text «stays unchanged» (132,645 96x16) leaves stage frame: bottom 661 > frameBottom 368
+  RED python/py-tuples s2 ar@390 [label-crosses-line] «(10, 20, 30)» (263,349) crossed by a path sw=3.2 near (308,367)
+  RED python/py-tuples s2 ar@390 [element-leaves-stage] path (73,367 9x66) leaves stage frame: bottom 433 > frameBottom 424
+  RED python/py-tuples s2 ar@390 [element-leaves-stage] path (308,367 9x66) leaves stage frame: bottom 433 > frameBottom 424
+  RED python/py-tuples s2 ar@390 [element-leaves-stage] text «0» (118,437 8x18) leaves stage frame: bottom 455 > frameBottom 424
+  RED python/py-tuples s2 ar@390 [element-leaves-stage] text «1» (191,437 9x18) leaves stage frame: bottom 455 > frameBottom 424
+  RED python/py-tuples s2 ar@390 [element-leaves-stage] text «2» (264,437 8x18) leaves stage frame: bottom 455 > frameBottom 424
+  RED python/py-tuples s2 ar@390 [element-leaves-stage] rect (39,573 312x166) leaves stage frame: bottom 738 > frameBottom 424
+  RED python/py-tuples s2 ar@390 [element-leaves-stage] text «القراءة بالفهرس» (160,590 70x18) leaves stage frame: bottom 608 > frameBottom 424
+  RED python/py-tuples s2 ar@390 [element-leaves-stage] text «t[0] → 10» (165,623 60x18) leaves stage frame: bottom 641 > frameBottom 424
+  RED python/py-tuples s2 ar@390 [element-leaves-stage] text «t[0] = 99 → TypeError!» (125,657 141x18) leaves stage frame: bottom 675 > frameBottom 424
+  RED python/py-tuples s2 ar@390 [element-leaves-stage] text «بقي كما هو» (171,690 49x18) leaves stage frame: bottom 708 > frameBottom 424
+  RED python/py-tuples s2 ar@360 [element-leaves-stage] path (68,351 8x60) leaves stage frame: bottom 411 > frameBottom 368
+  RED python/py-tuples s2 ar@360 [element-leaves-stage] path (283,351 8x60) leaves stage frame: bottom 411 > frameBottom 368
+  RED python/py-tuples s2 ar@360 [element-leaves-stage] rect (83,360 60x41) leaves stage frame: bottom 402 > frameBottom 368
+  RED python/py-tuples s2 ar@360 [element-leaves-stage] text «10» (106,372 16x16) leaves stage frame: bottom 388 > frameBottom 368
+  RED python/py-tuples s2 ar@360 [element-leaves-stage] rect (150,360 60x41) leaves stage frame: bottom 402 > frameBottom 368
+  RED python/py-tuples s2 ar@360 [element-leaves-stage] text «20» (172,372 16x16) leaves stage frame: bottom 388 > frameBottom 368
+  RED python/py-tuples s2 ar@360 [element-leaves-stage] rect (217,360 60x41) leaves stage frame: bottom 402 > frameBottom 368
+  RED python/py-tuples s2 ar@360 [element-leaves-stage] text «30» (239,372 16x16) leaves stage frame: bottom 388 > frameBottom 368
+  RED python/py-tuples s2 ar@360 [element-leaves-stage] text «0» (109,414 8x16) leaves stage frame: bottom 430 > frameBottom 368
+  RED python/py-tuples s2 ar@360 [element-leaves-stage] text «1» (176,414 8x16) leaves stage frame: bottom 430 > frameBottom 368
+  RED python/py-tuples s2 ar@360 [element-leaves-stage] text «2» (243,414 8x16) leaves stage frame: bottom 430 > frameBottom 368
+  RED python/py-tuples s2 ar@360 [element-leaves-stage] rect (38,539 285x151) leaves stage frame: bottom 690 > frameBottom 368
+  RED python/py-tuples s2 ar@360 [element-leaves-stage] text «القراءة بالفهرس» (148,554 64x16) leaves stage frame: bottom 570 > frameBottom 368
+  RED python/py-tuples s2 ar@360 [element-leaves-stage] text «t[0] → 10» (153,584 55x16) leaves stage frame: bottom 600 > frameBottom 368
+  RED python/py-tuples s2 ar@360 [element-leaves-stage] text «t[0] = 99 → TypeError!» (116,615 128x16) leaves stage frame: bottom 631 > frameBottom 368
+  RED python/py-tuples s2 ar@360 [element-leaves-stage] text «بقي كما هو» (158,645 45x16) leaves stage frame: bottom 661 > frameBottom 368
+  RED python/py-tuples s2 en@390 [label-crosses-line] «(10, 20, 30)» (263,349) crossed by a path sw=3.2 near (308,367)
+  RED python/py-tuples s2 en@390 [element-leaves-stage] path (73,367 9x66) leaves stage frame: bottom 433 > frameBottom 424
+  RED python/py-tuples s2 en@390 [element-leaves-stage] path (308,367 9x66) leaves stage frame: bottom 433 > frameBottom 424
+  RED python/py-tuples s2 en@390 [element-leaves-stage] text «0» (118,437 8x18) leaves stage frame: bottom 455 > frameBottom 424
+  RED python/py-tuples s2 en@390 [element-leaves-stage] text «1» (191,437 9x18) leaves stage frame: bottom 455 > frameBottom 424
+  RED python/py-tuples s2 en@390 [element-leaves-stage] text «2» (264,437 8x18) leaves stage frame: bottom 455 > frameBottom 424
+  RED python/py-tuples s2 en@390 [element-leaves-stage] rect (39,573 312x166) leaves stage frame: bottom 738 > frameBottom 424
+  RED python/py-tuples s2 en@390 [element-leaves-stage] text «read by index» (151,590 89x18) leaves stage frame: bottom 608 > frameBottom 424
+  RED python/py-tuples s2 en@390 [element-leaves-stage] text «t[0] → 10» (165,623 60x18) leaves stage frame: bottom 641 > frameBottom 424
+  RED python/py-tuples s2 en@390 [element-leaves-stage] text «t[0] = 99 → TypeError!» (125,657 141x18) leaves stage frame: bottom 675 > frameBottom 424
+  RED python/py-tuples s2 en@390 [element-leaves-stage] text «stays unchanged» (142,690 105x18) leaves stage frame: bottom 708 > frameBottom 424
+  RED python/py-tuples s3 ar@390 [element-leaves-stage] rect (39,573 312x166) leaves stage frame: bottom 738 > frameBottom 424
+  RED python/py-tuples s3 ar@390 [element-leaves-stage] text «point = (10, 20, 30)» (56,590 123x18) leaves stage frame: bottom 608 > frameBottom 424
+  RED python/py-tuples s3 ar@390 [element-leaves-stage] text «تعبئة» (56,623 23x18) leaves stage frame: bottom 641 > frameBottom 424
+  RED python/py-tuples s3 ar@390 [element-leaves-stage] text «x, y, z = point» (56,657 85x18) leaves stage frame: bottom 675 > frameBottom 424
+  RED python/py-tuples s3 ar@390 [element-leaves-stage] text «تفريغ» (56,690 25x18) leaves stage frame: bottom 708 > frameBottom 424
+  RED python/py-tuples s3 en@390 [element-leaves-stage] rect (39,573 312x166) leaves stage frame: bottom 738 > frameBottom 424
+  RED python/py-tuples s3 en@390 [element-leaves-stage] text «point = (10, 20, 30)» (56,590 123x18) leaves stage frame: bottom 608 > frameBottom 424
+  RED python/py-tuples s3 en@390 [element-leaves-stage] text «packing» (56,623 52x18) leaves stage frame: bottom 641 > frameBottom 424
+  RED python/py-tuples s3 en@390 [element-leaves-stage] text «x, y, z = point» (56,657 85x18) leaves stage frame: bottom 675 > frameBottom 424
+  RED python/py-tuples s3 en@390 [element-leaves-stage] text «unpacking» (56,690 69x18) leaves stage frame: bottom 708 > frameBottom 424
+  RED python/py-tuples s3 en@360 [element-leaves-stage] rect (182,319 140x79) leaves stage frame: bottom 399 > frameBottom 368
+  RED python/py-tuples s3 en@360 [element-leaves-stage] text «y» (195,365 7x16) leaves stage frame: bottom 381 > frameBottom 368
+  RED python/py-tuples s3 en@360 [element-leaves-stage] text «20» (294,365 15x16) leaves stage frame: bottom 381 > frameBottom 368
+  RED python/py-tuples s3 en@360 [element-leaves-stage] text «z» (195,381 6x16) leaves stage frame: bottom 397 > frameBottom 368
+  RED python/py-tuples s3 en@360 [element-leaves-stage] text «30» (294,381 15x16) leaves stage frame: bottom 397 > frameBottom 368
+  RED python/py-tuples s3 en@360 [element-leaves-stage] rect (38,539 285x151) leaves stage frame: bottom 690 > frameBottom 368
+  RED python/py-tuples s3 en@360 [element-leaves-stage] text «point = (10, 20, 30)» (54,554 112x16) leaves stage frame: bottom 570 > frameBottom 368
+  RED python/py-tuples s3 en@360 [element-leaves-stage] text «packing» (54,584 48x16) leaves stage frame: bottom 600 > frameBottom 368
+  RED python/py-tuples s3 en@360 [element-leaves-stage] text «x, y, z = point» (54,615 78x16) leaves stage frame: bottom 631 > frameBottom 368
+  RED python/py-tuples s3 en@360 [element-leaves-stage] text «unpacking» (54,645 63x16) leaves stage frame: bottom 661 > frameBottom 368
+  RED python/py-tuples s4 ar@1440 [shape-crosses-shape] rect (546,70 146x72) ∩ circle (677,125 36x36) by 15×16 px
+  RED python/py-tuples s4 ar@1440 [shape-crosses-shape] rect (748,70 146x72) ∩ circle (727,55 36x36) by 15×21 px
+  RED python/py-tuples s4 en@1440 [shape-crosses-shape] rect (546,70 146x72) ∩ circle (679,126 36x36) by 13×16 px
+  RED python/py-tuples s4 en@1440 [shape-crosses-shape] rect (748,70 146x72) ∩ circle (725,54 36x36) by 13×20 px
+  RED python/py-tuples s3 ar@360 [element-leaves-stage] rect (182,319 140x79) leaves stage frame: bottom 399 > frameBottom 368
+  RED python/py-tuples s3 ar@360 [element-leaves-stage] text «y» (195,365 7x16) leaves stage frame: bottom 381 > frameBottom 368
+  RED python/py-tuples s3 ar@360 [element-leaves-stage] text «20» (294,365 15x16) leaves stage frame: bottom 381 > frameBottom 368
+  RED python/py-tuples s3 ar@360 [element-leaves-stage] text «z» (195,381 6x16) leaves stage frame: bottom 397 > frameBottom 368
+  RED python/py-tuples s3 ar@360 [element-leaves-stage] text «30» (294,381 15x16) leaves stage frame: bottom 397 > frameBottom 368
+  RED python/py-tuples s3 ar@360 [element-leaves-stage] rect (38,539 285x151) leaves stage frame: bottom 690 > frameBottom 368
+  RED python/py-tuples s3 ar@360 [element-leaves-stage] text «point = (10, 20, 30)» (54,554 112x16) leaves stage frame: bottom 570 > frameBottom 368
+  RED python/py-tuples s3 ar@360 [element-leaves-stage] text «تعبئة» (54,584 20x16) leaves stage frame: bottom 600 > frameBottom 368
+  RED python/py-tuples s3 ar@360 [element-leaves-stage] text «x, y, z = point» (54,615 78x16) leaves stage frame: bottom 631 > frameBottom 368
+  RED python/py-tuples s3 ar@360 [element-leaves-stage] text «تفريغ» (54,645 23x16) leaves stage frame: bottom 661 > frameBottom 368
+  RED python/py-tuples s4 ar@360 [label-crosses-line] «5» (108,365) crossed by a path sw=2.2 near (112,367)
+  RED python/py-tuples s4 ar@360 [label-crosses-line] «9» (243,365) crossed by a path sw=2.2 near (245,367)
+  RED python/py-tuples s4 ar@360 [shape-crosses-shape] rect (61,345 103x45) ∩ circle (151,369 25x25) by 13×20 px
+  RED python/py-tuples s4 ar@360 [shape-crosses-shape] rect (196,345 103x45) ∩ circle (183,339 25x25) by 13×20 px
+  RED python/py-tuples s4 ar@360 [element-leaves-stage] rect (61,345 103x45) leaves stage frame: bottom 389 > frameBottom 368
+  RED python/py-tuples s4 ar@360 [element-leaves-stage] rect (196,345 103x45) leaves stage frame: bottom 389 > frameBottom 368
+  RED python/py-tuples s4 ar@360 [element-leaves-stage] circle (151,369 25x25) leaves stage frame: bottom 394 > frameBottom 368
+  RED python/py-tuples s4 ar@360 [element-leaves-stage] text «9» (160,372 8x16) leaves stage frame: bottom 388 > frameBottom 368
+  RED python/py-tuples s4 ar@360 [element-leaves-stage] text «5» (108,365 9x19) leaves stage frame: bottom 384 > frameBottom 368
+  RED python/py-tuples s4 ar@360 [element-leaves-stage] text «9» (243,365 9x19) leaves stage frame: bottom 384 > frameBottom 368
+  RED python/py-tuples s4 ar@360 [element-leaves-stage] rect (38,539 285x151) leaves stage frame: bottom 690 > frameBottom 368
+  RED python/py-tuples s4 ar@360 [element-leaves-stage] text «التبادل بسطر» (154,554 52x16) leaves stage frame: bottom 570 > frameBottom 368
+  RED python/py-tuples s4 ar@360 [element-leaves-stage] text «a, b = b, a» (151,584 57x16) leaves stage frame: bottom 600 > frameBottom 368
+  RED python/py-tuples s4 ar@360 [element-leaves-stage] text «a → 9 · b → 5» (141,615 78x16) leaves stage frame: bottom 631 > frameBottom 368
+  RED python/py-tuples s4 ar@390 [label-crosses-line] «5» (116,383) crossed by a path sw=2.2 near (121,385)
+  RED python/py-tuples s4 ar@390 [label-crosses-line] «9» (264,383) crossed by a path sw=2.2 near (267,385)
+  RED python/py-tuples s4 ar@390 [shape-crosses-shape] rect (64,360 113x49) ∩ circle (164,387 28x28) by 14×22 px
+  RED python/py-tuples s4 ar@390 [shape-crosses-shape] rect (212,360 113x49) ∩ circle (199,354 28x28) by 14×22 px
+  RED python/py-tuples s4 ar@390 [element-leaves-stage] rect (39,573 312x166) leaves stage frame: bottom 738 > frameBottom 424
+  RED python/py-tuples s4 ar@390 [element-leaves-stage] text «التبادل بسطر» (166,590 57x18) leaves stage frame: bottom 608 > frameBottom 424
+  RED python/py-tuples s4 ar@390 [element-leaves-stage] text «a, b = b, a» (164,623 63x18) leaves stage frame: bottom 641 > frameBottom 424
+  RED python/py-tuples s4 ar@390 [element-leaves-stage] text «a → 9 · b → 5» (152,657 86x18) leaves stage frame: bottom 675 > frameBottom 424
+  RED python/py-tuples s4 en@390 [label-crosses-line] «5» (116,383) crossed by a path sw=2.2 near (121,385)
+  RED python/py-tuples s4 en@390 [label-crosses-line] «9» (264,383) crossed by a path sw=2.2 near (267,385)
+  RED python/py-tuples s4 en@390 [shape-crosses-shape] rect (64,360 113x49) ∩ circle (164,387 28x28) by 14×22 px
+  RED python/py-tuples s4 en@390 [shape-crosses-shape] rect (212,360 113x49) ∩ circle (199,354 28x28) by 14×22 px
+  RED python/py-tuples s4 en@390 [element-leaves-stage] rect (39,573 312x166) leaves stage frame: bottom 738 > frameBottom 424
+  RED python/py-tuples s4 en@390 [element-leaves-stage] text «the one-line swap» (137,590 117x18) leaves stage frame: bottom 608 > frameBottom 424
+  RED python/py-tuples s4 en@390 [element-leaves-stage] text «a, b = b, a» (164,623 63x18) leaves stage frame: bottom 641 > frameBottom 424
+  RED python/py-tuples s4 en@390 [element-leaves-stage] text «a → 9 · b → 5» (152,657 86x18) leaves stage frame: bottom 675 > frameBottom 424
+  RED python/py-tuples s4 en@360 [label-crosses-line] «5» (108,365) crossed by a path sw=2.2 near (112,367)
+  RED python/py-tuples s4 en@360 [label-crosses-line] «9» (243,365) crossed by a path sw=2.2 near (245,367)
+  RED python/py-tuples s4 en@360 [shape-crosses-shape] rect (61,345 103x45) ∩ circle (151,369 25x25) by 13×20 px
+  RED python/py-tuples s4 en@360 [shape-crosses-shape] rect (196,345 103x45) ∩ circle (183,339 25x25) by 13×20 px
+  RED python/py-tuples s4 en@360 [element-leaves-stage] rect (61,345 103x45) leaves stage frame: bottom 389 > frameBottom 368
+  RED python/py-tuples s4 en@360 [element-leaves-stage] rect (196,345 103x45) leaves stage frame: bottom 389 > frameBottom 368
+  RED python/py-tuples s4 en@360 [element-leaves-stage] circle (151,369 25x25) leaves stage frame: bottom 394 > frameBottom 368
+  RED python/py-tuples s4 en@360 [element-leaves-stage] text «9» (160,372 8x16) leaves stage frame: bottom 388 > frameBottom 368
+  RED python/py-tuples s4 en@360 [element-leaves-stage] text «5» (108,365 9x19) leaves stage frame: bottom 384 > frameBottom 368
+  RED python/py-tuples s4 en@360 [element-leaves-stage] text «9» (243,365 9x19) leaves stage frame: bottom 384 > frameBottom 368
+  RED python/py-tuples s4 en@360 [element-leaves-stage] rect (38,539 285x151) leaves stage frame: bottom 690 > frameBottom 368
+  RED python/py-tuples s4 en@360 [element-leaves-stage] text «the one-line swap» (127,554 107x16) leaves stage frame: bottom 570 > frameBottom 368
+  RED python/py-tuples s4 en@360 [element-leaves-stage] text «a, b = b, a» (151,584 57x16) leaves stage frame: bottom 600 > frameBottom 368
+  RED python/py-tuples s4 en@360 [element-leaves-stage] text «a → 9 · b → 5» (141,615 78x16) leaves stage frame: bottom 631 > frameBottom 368
+  RED python/py-tuples s5 ar@390 [shape-crosses-shape] rect (156,379 78x42) ∩ circle (184,368 23x23) by 23×11 px
+  RED python/py-tuples s5 ar@390 [shape-crosses-shape] rect (156,379 78x42) ∩ circle (188,372 15x15) by 15×7 px
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] rect (201,428 152x56) leaves stage frame: bottom 484 > frameBottom 424
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] rect (205,439 145x21) leaves stage frame: bottom 459 > frameBottom 424
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] text «("جدة", "مكة")» (230,438 93x19) leaves stage frame: bottom 457 > frameBottom 424
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] text «79 km» (254,462 46x20) leaves stage frame: bottom 482 > frameBottom 424
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] rect (57,459 40x24) leaves stage frame: bottom 484 > frameBottom 424
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] text «list» (68,462 19x18) leaves stage frame: bottom 480 > frameBottom 424
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] circle (119,409 18x18) leaves stage frame: bottom 427 > frameBottom 424
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] text «unhashable» (39,494 77x18) leaves stage frame: bottom 512 > frameBottom 424
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] rect (39,573 312x166) leaves stage frame: bottom 738 > frameBottom 424
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] text «مفتاح قاموس» (56,590 59x18) leaves stage frame: bottom 608 > frameBottom 424
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] circle (304,621 17x17) leaves stage frame: bottom 638 > frameBottom 424
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] path (309,626 9x6) leaves stage frame: bottom 633 > frameBottom 424
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] text «قابل للتجزئة» (56,623 54x18) leaves stage frame: bottom 641 > frameBottom 424
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] text «distances = {["جدة", "مكة"]…» (56,656 195x19) leaves stage frame: bottom 675 > frameBottom 424
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] text «unhashable» (56,690 77x18) leaves stage frame: bottom 708 > frameBottom 424
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] circle (304,687 17x17) leaves stage frame: bottom 704 > frameBottom 424
+  RED python/py-tuples s5 ar@390 [element-leaves-stage] path (309,692 7x7) leaves stage frame: bottom 699 > frameBottom 424
+  RED python/py-tuples s5 en@390 [shape-crosses-shape] rect (156,379 78x42) ∩ circle (184,368 23x23) by 23×11 px
+  RED python/py-tuples s5 en@390 [shape-crosses-shape] rect (156,379 78x42) ∩ circle (188,372 15x15) by 15×7 px
+  RED python/py-tuples s5 en@390 [element-leaves-stage] rect (201,428 152x56) leaves stage frame: bottom 484 > frameBottom 424
+  RED python/py-tuples s5 en@390 [element-leaves-stage] rect (205,439 145x21) leaves stage frame: bottom 459 > frameBottom 424
+  RED python/py-tuples s5 en@390 [element-leaves-stage] text «("جدة", "مكة")» (230,438 93x19) leaves stage frame: bottom 457 > frameBottom 424
+  RED python/py-tuples s5 en@390 [element-leaves-stage] text «79 km» (254,462 46x20) leaves stage frame: bottom 482 > frameBottom 424
+  RED python/py-tuples s5 en@390 [element-leaves-stage] rect (57,459 40x24) leaves stage frame: bottom 484 > frameBottom 424
+  RED python/py-tuples s5 en@390 [element-leaves-stage] text «list» (68,462 19x18) leaves stage frame: bottom 480 > frameBottom 424
+  RED python/py-tuples s5 en@390 [element-leaves-stage] circle (119,409 18x18) leaves stage frame: bottom 427 > frameBottom 424
+  RED python/py-tuples s5 en@390 [element-leaves-stage] text «unhashable» (39,494 77x18) leaves stage frame: bottom 512 > frameBottom 424
+  RED python/py-tuples s5 en@390 [element-leaves-stage] rect (39,573 312x166) leaves stage frame: bottom 738 > frameBottom 424
+  RED python/py-tuples s5 en@390 [element-leaves-stage] text «a dictionary key» (56,590 104x18) leaves stage frame: bottom 608 > frameBottom 424
+  RED python/py-tuples s5 en@390 [element-leaves-stage] circle (304,621 17x17) leaves stage frame: bottom 638 > frameBottom 424
+  RED python/py-tuples s5 en@390 [element-leaves-stage] path (309,626 9x6) leaves stage frame: bottom 633 > frameBottom 424
+  RED python/py-tuples s5 en@390 [element-leaves-stage] text «hashable» (56,623 60x18) leaves stage frame: bottom 641 > frameBottom 424
+  RED python/py-tuples s5 en@390 [element-leaves-stage] text «distances = {["جدة", "مكة"]…» (56,656 195x19) leaves stage frame: bottom 675 > frameBottom 424
+  RED python/py-tuples s5 en@390 [element-leaves-stage] text «unhashable» (56,690 77x18) leaves stage frame: bottom 708 > frameBottom 424
+  RED python/py-tuples s5 en@390 [element-leaves-stage] circle (304,687 17x17) leaves stage frame: bottom 704 > frameBottom 424
+  RED python/py-tuples s5 en@390 [element-leaves-stage] path (309,692 7x7) leaves stage frame: bottom 699 > frameBottom 424
+  RED python/py-tuples s5 ar@1440 [shape-crosses-shape] rect (680,16 108x67) ∩ circle (718,0 31x31) by 31×16 px
+  RED python/py-tuples s5 ar@1440 [shape-crosses-shape] rect (680,16 108x67) ∩ circle (723,5 21x21) by 21×11 px
+  RED python/py-tuples s5 ar@1440 [shape-crosses-shape] rect (900,18 252x85) ∩ rect (918,2 216x29) by 216×13 px
+  RED python/py-tuples s5 en@1440 [shape-crosses-shape] rect (680,16 108x67) ∩ circle (718,0 31x31) by 31×16 px
+  RED python/py-tuples s5 en@1440 [shape-crosses-shape] rect (680,16 108x67) ∩ circle (723,5 21x21) by 21×11 px
+  RED python/py-tuples s5 en@1440 [shape-crosses-shape] rect (900,18 252x85) ∩ rect (918,2 216x29) by 216×13 px
+  RED python/py-tuples s5 ar@360 [shape-crosses-shape] rect (144,362 72x38) ∩ circle (170,352 21x21) by 21×10 px
+  RED python/py-tuples s5 ar@360 [shape-crosses-shape] rect (144,362 72x38) ∩ circle (173,355 14x14) by 14×7 px
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] rect (144,362 72x38) leaves stage frame: bottom 400 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] text «hash()» (161,375 37x16) leaves stage frame: bottom 391 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] circle (170,352 21x21) leaves stage frame: bottom 372 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] text «مجمّد ✓» (71,365 36x16) leaves stage frame: bottom 381 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] rect (186,407 138x51) leaves stage frame: bottom 457 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] rect (189,416 132x19) leaves stage frame: bottom 435 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] text «("جدة", "مكة")» (212,416 85x17) leaves stage frame: bottom 433 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] text «79 km» (234,437 42x19) leaves stage frame: bottom 456 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] rect (54,435 37x22) leaves stage frame: bottom 457 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] text «list» (64,437 17x16) leaves stage frame: bottom 453 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] circle (111,389 17x17) leaves stage frame: bottom 405 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] path (115,394 7x7) leaves stage frame: bottom 400 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] text «unhashable» (38,467 70x16) leaves stage frame: bottom 483 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] rect (38,539 285x151) leaves stage frame: bottom 690 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] text «مفتاح قاموس» (54,554 53x17) leaves stage frame: bottom 571 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] circle (280,582 16x16) leaves stage frame: bottom 598 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] path (284,587 8x6) leaves stage frame: bottom 593 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] text «قابل للتجزئة» (54,584 50x16) leaves stage frame: bottom 600 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] text «distances = {["جدة", "مكة"]…» (54,615 178x17) leaves stage frame: bottom 632 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] text «unhashable» (54,645 70x16) leaves stage frame: bottom 661 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] circle (280,643 16x16) leaves stage frame: bottom 658 > frameBottom 368
+  RED python/py-tuples s5 ar@360 [element-leaves-stage] path (284,647 6x6) leaves stage frame: bottom 654 > frameBottom 368
+  RED python/py-tuples s5 en@360 [shape-crosses-shape] rect (144,362 72x38) ∩ circle (170,352 21x21) by 21×10 px
+  RED python/py-tuples s5 en@360 [shape-crosses-shape] rect (144,362 72x38) ∩ circle (173,355 14x14) by 14×7 px
+  RED python/py-tuples s5 en@360 [element-leaves-stage] rect (144,362 72x38) leaves stage frame: bottom 400 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] text «hash()» (161,375 37x16) leaves stage frame: bottom 391 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] circle (170,352 21x21) leaves stage frame: bottom 372 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] text «frozen ✓» (63,365 52x16) leaves stage frame: bottom 381 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] rect (186,407 138x51) leaves stage frame: bottom 457 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] rect (189,416 132x19) leaves stage frame: bottom 435 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] text «("جدة", "مكة")» (212,416 85x17) leaves stage frame: bottom 433 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] text «79 km» (234,437 42x19) leaves stage frame: bottom 456 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] rect (54,435 37x22) leaves stage frame: bottom 457 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] text «list» (64,437 17x16) leaves stage frame: bottom 453 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] circle (111,389 17x17) leaves stage frame: bottom 405 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] path (115,394 7x7) leaves stage frame: bottom 400 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] text «unhashable» (38,467 70x16) leaves stage frame: bottom 483 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] rect (38,539 285x151) leaves stage frame: bottom 690 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] text «a dictionary key» (54,554 95x16) leaves stage frame: bottom 570 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] circle (280,582 16x16) leaves stage frame: bottom 598 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] path (284,587 8x6) leaves stage frame: bottom 593 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] text «hashable» (54,584 55x16) leaves stage frame: bottom 600 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] text «distances = {["جدة", "مكة"]…» (54,615 178x17) leaves stage frame: bottom 632 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] text «unhashable» (54,645 70x16) leaves stage frame: bottom 661 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] circle (280,643 16x16) leaves stage frame: bottom 658 > frameBottom 368
+  RED python/py-tuples s5 en@360 [element-leaves-stage] path (284,647 6x6) leaves stage frame: bottom 654 > frameBottom 368
+  [progress] 30/30 pages done (36s)
+
+Census complete in 36s!
+Saved to /tmp/labelx-check.json
+Findings: 292 across 1 concepts
+By concept: {
+  "python/py-tuples": 292,
+}

@@ -1,0 +1,26 @@
+FL27-net — §8 teaching text on every step of the 15 networking concepts (AR first, no English in AR)
+✓ dhcp: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ http-https: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ ip-address: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ mac-address: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ nat: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ osi: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ packets: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ ports: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ subnetting: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ tcp-udp: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+✓ tls: §8 recipe complete on all 5 steps (AR first, EN mirror, Latin runs in ALLOW)
+— the missing-fields census (the worklist; RED until empty)
+  ✗ dns s4 AR unknown Latin: 93.184.216.34 ← example.com
+  ✗ firewall s4 AR unknown Latin: 93.184.216.34 ← :443 · conn 1
+  ✗ router-switch s4 AR unknown Latin: LAN ← 192.168.1.0/24 | WAN ← 0.0.0.0/0
+  ✗ vpn s1 AR unknown Latin: GET /report · 10.0.1.20 ← 10.0.5.7
+✓ ALLOW floor (may only grow)
+✓ selftest: an un-isolated stray English word is a token and fails ALLOW
+✓ selftest: a stray English word inside an isolate still fails ALLOW (no code-span exemption)
+✓ selftest: a bare MAC string is one token
+✓ selftest: an isolated code expression is one token
+✓ selftest: an underscore identifier is one token
+✓ every networking concept audited
+— summary
+fl27-net-teaching: 4 missing-field row(s) across 4 concept(s) — RED

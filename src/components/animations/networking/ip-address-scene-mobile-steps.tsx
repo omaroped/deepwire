@@ -106,32 +106,37 @@ export function MStepOctets({ labels: L }: { labels: SceneLabels }) {
   );
 }
 
-/* ---------- Step 3: binary (two rows of 4, weights shown) ---------- */
+/* ---------- Step 3: binary (ONE row of 8 — the desktop's own
+   one-byte row — weights shown, the sum INSIDE ITS CARD) ---------- */
 
 export function MStepBinary({ labels: L }: { labels: SceneLabels }) {
   const bits = [0, 0, 0, 0, 1, 0, 1, 0]; // 00001010 — bit 7 first
-  const cell = 96;
-  const gap = 28;
-  const rowW = 4 * cell + 3 * gap; /* 468 */
-  const startX = (960 - rowW) / 2; /* 246 */
-  const rowY = [128, 268];
+  const cell = 88;
+  const gap = 18;
+  const rowW = 8 * cell + 7 * gap; /* 830 */
+  const startX = (960 - rowW) / 2; /* 65 */
+  const rowY = 158;
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        {/* the «10» chip rides 10 u higher than the first draft: the row-0
-            weight labels (128/64/32/16, 40 u → box top y=81, measured live)
-            grazed the chip's old bottom edge y=87 by 6 u ≈ 2 px at 390 —
-            the FL1 label-crosses-pill class. Bottom 77 now clears 81 by 4 u
-            in BOTH langs (the steps file is shared; labels are L-keyed). */}
+        {/* the FL63-IP re-tier: the shipped two-rows-of-4 composition
+            bottomed at 483 u of the 540 box — below the 360 band cut the
+            sum «8 + 2 = 10» was INVISIBLE (ar −22.9 px / en −15.7 px) and
+            the second row bottom-shaved; the bare 44 u sum rendered
+            15.5 px @390 / 14.1 px @360, under the 16 px floor, with NO
+            card (the desktop draws rect x290 w380 h72 around it). The
+            row is now the desktop's ONE row of 8 cells (one byte, one
+            row), pitched so the card bottoms at 334 u — inside the
+            binding ar-360 window (≈ 348 u) with 4.6 px air, and every
+            glyph size is UNTOUCHED except the sum, which GROWS 44 → 52 u
+            (16.7 px @360 / 18.3 px @390) — never a shrink. Law:
+            tests/ci/ip-address-sum-fit.test.mjs. */}
         <Chip x={480} y={48} label="10" color={NET} fontSize={38} h={58} w={140} />
-        <path d="M 480 82 L 480 108" stroke="var(--ink-3)" strokeWidth={2} />
-        <path d="M 472 102 L 480 114 L 488 102" fill="none" stroke="var(--ink-3)" strokeWidth={2} strokeLinecap="round" />
+        <path d="M 480 82 L 480 96" stroke="var(--ink-3)" strokeWidth={2} />
+        <path d="M 472 96 L 480 106 L 488 96" fill="none" stroke="var(--ink-3)" strokeWidth={2} strokeLinecap="round" />
         {bits.map((b, i) => {
-          const row = i < 4 ? 0 : 1;
-          const k = i % 4;
-          const x = startX + k * (cell + gap);
-          const y = rowY[row];
+          const x = startX + i * (cell + gap);
           const weight = Math.pow(2, 7 - i);
           return (
             <motion.g
@@ -142,7 +147,7 @@ export function MStepBinary({ labels: L }: { labels: SceneLabels }) {
             >
               <rect
                 x={x}
-                y={y}
+                y={rowY}
                 width={cell}
                 height={cell}
                 rx={12}
@@ -153,7 +158,7 @@ export function MStepBinary({ labels: L }: { labels: SceneLabels }) {
               />
               <text
                 x={x + cell / 2}
-                y={y + cell / 2}
+                y={rowY + cell / 2}
                 className="svg-lbl"
                 fontSize={64}
                 fontWeight={700}
@@ -165,7 +170,7 @@ export function MStepBinary({ labels: L }: { labels: SceneLabels }) {
               </text>
               <text
                 x={x + cell / 2}
-                y={y - 18}
+                y={128}
                 className="svg-lbl"
                 fontSize={40}
                 fontWeight={600}
@@ -178,10 +183,16 @@ export function MStepBinary({ labels: L }: { labels: SceneLabels }) {
             </motion.g>
           );
         })}
-        {/* the lit weights sum to the octet value */}
-        <text x={480} y={452} className="svg-lbl" fontSize={44} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
-          8 + 2 = 10
-        </text>
+        {/* the lit weights sum to the octet value — drawn INSIDE ITS CARD
+            (the desktop StepBinary card pattern); data-dw-ip-sum(-card)
+            are measurement markers only (the FL63-IP sum-fit law) */}
+        <g data-dw-ip-sum-card>
+          <rect x={290} y={256} width={380} height={80} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={2} />
+          <text data-dw-ip-sum x={480} y={302} className="svg-lbl" fontSize={52} fontWeight={700}
+            textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+            8 + 2 = 10
+          </text>
+        </g>
       </MStage>
       <MPanel>
         <MHint text={L.sumHint} />

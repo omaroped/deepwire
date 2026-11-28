@@ -21,12 +21,19 @@
  * C. ONE TRUTH, RENDERED: the scene owns the SSR-safe narrow
  *    branch; both compositions forward lang to the kit arms (L6);
  *    the EN labels carry no Arabic-Indic digits.
- * D. PHONE 390: the authored composition renders the 390×680
- *    Scene, draws the robots from rb-kit and the poses from the
- *    module, nothing authored under 12 u, literal coordinates
- *    inside the arena, and the phone arm mapping is ONE
- *    translate·scale of the authored desktop base (no hand-placed
- *    phone joints).
+ * D. PHONE (RE-PINNED for the FL63-AI phone-fit redo, Director
+ *    IM 01:18 — the old 390×680 portrait composition clipped the
+ *    first view on 20/20 surfaces, born RED in
+ *    tests/ci/rb-ai-phone-fit.test.mjs): the phone composition is
+ *    the accepted rb-frames/rb-fsm pattern — ONE MStage svg at the
+ *    desktop 960×540 viewBox per step (the stage OWNS the
+ *    first-view band) + the teaching prose in the shared HTML
+ *    MPanel that portals to the narration card; in-svg text
+ *    authored ≥ 38 u (≥ 12 css px at the 360 render scale 0.325);
+ *    literal coordinates inside the 960×540 stage; the scripted
+ *    arm rides the kit's ScriptArm at its AUTHORED desktop base
+ *    (no transform, no hand-placed phone joints); the arms read
+ *    the module's poses and forward lang.
  * E. FILE BUDGET: every rb-ai file ≤ 400 lines.
  * F. THE S2 ONE-CLOCK LAW + THE S3 SIM FIELD (ORDERS 12:24):
  *    the trails and the counter render ONE `drawn` state — the
@@ -35,7 +42,7 @@
  *    the module's light/shadow/friction field (never an empty
  *    table); no label in the pack is a placeholder "?" (L14).
  */
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ok, strictEq, failures } from "./assert.mjs";
@@ -125,6 +132,9 @@ const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "
 const sceneSrc = strip(readFileSync(join(ROOT, "src/components/animations/robotics/rb-ai-scene.tsx"), "utf8"));
 const tlSrc = strip(readFileSync(join(ROOT, "src/components/animations/robotics/rb-ai-scene-timeline.tsx"), "utf8"));
 const mobSrc = strip(readFileSync(join(ROOT, "src/components/animations/robotics/rb-ai-scene-mobile.tsx"), "utf8"));
+const panelsPath = join(ROOT, "src/components/animations/robotics/rb-ai-mobile-panels.tsx");
+const panelsSrc = strip(existsSync(panelsPath) ? readFileSync(panelsPath, "utf8") : "");
+const mobUnion = mobSrc + panelsSrc;
 
 ok("the scene imports the poses module (one pose table)",
   sceneSrc.includes('from "./rb-ai-poses"'));
@@ -133,7 +143,7 @@ ok("NO second pose table in the lane files (the angles live only in the module)"
 ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
   sceneSrc.includes("useNarrowViewport(640)") && sceneSrc.includes("RbAiMobileScene"));
 ok("both compositions forward lang to the kit arms (L6: EN gets Latin badges)",
-  sceneSrc.includes("lang={L.lang}") && tlSrc.includes("lang={L.lang}") && mobSrc.includes("lang={L.lang}"));
+  sceneSrc.includes("lang={L.lang}") && tlSrc.includes("lang={L.lang}") && mobUnion.includes("lang={L.lang}"));
 {
   const noArabicDigits = (s) => ![...s].some((ch) => ch >= "\u0660" && ch <= "\u0669");
   for (const [name, L] of Object.entries(RB_AI_SCENE_LABELS.en)) {
@@ -143,27 +153,45 @@ ok("both compositions forward lang to the kit arms (L6: EN gets Latin badges)",
 }
 
 /* ============================================================
-   D. PHONE 390
+   D. PHONE (re-pinned: the accepted 960×540 MStage pattern)
    ============================================================ */
 
-ok("the mobile composition renders the 390×680 Scene",
-  mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
+ok("the phone stage is the SHARED MStage 960×540 (the stage OWNS the first-view band)",
+  mobUnion.includes("<MStage") && mobUnion.includes("StageBg"));
+ok("the OLD 390×680 portrait Scene is GONE (the clip class the phone-fit law born-REDded)",
+  !mobUnion.includes("w={390}") && !mobUnion.includes("h={680}"));
 ok("the phone robots are the rb-kit glyphs (one kit)",
-  mobSrc.includes('from "./rb-kit"'));
-ok("the phone arms read the module's poses",
-  mobSrc.includes("METAL_Q") && mobSrc.includes("VLA_Q"));
-ok("the phone scripted arm is ONE translate·scale of the authored base (no hand-placed joints)",
-  /translate\(\$\{M_ARM_TX\} \$\{M_ARM_TY\}\) scale\(\$\{M_ARM_SCALE\}\)/.test(mobSrc)
-  && mobSrc.includes("M_ARM_TX = 130 - 480 * M_ARM_SCALE"));
+  mobUnion.includes('from "./rb-kit"'));
+ok("the phone arms read the module's poses (one pose table, group A)",
+  mobUnion.includes("METAL_Q") && mobUnion.includes("VLA_Q"));
+ok("the phone scripted arm is the kit's ScriptArm at its AUTHORED desktop base (no transform, no hand-placed phone joints)",
+  mobUnion.includes("<ScriptArm") && !mobUnion.includes("M_ARM_SCALE") && !/translate\(\$\{M_ARM/.test(mobUnion));
 {
-  const sizes = [...mobSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
-  const fonts = [...mobSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
-  ok(`every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
-  ok(`every authored chip fontSize ≥ 16 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 16);
-  const xs = [...mobSrc.matchAll(/(?:^|[^.\w])x=\{(\d+)\}/g)].map((m) => Number(m[1]));
-  const ys = [...mobSrc.matchAll(/(?:^|[^.\w])y=\{(\d+)\}/g)].map((m) => Number(m[1]));
-  ok(`all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
-  ok(`all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
+  /* TEXT sizes only: the 12 px floor is a typography law — the
+     glyph prims (Cross/Check size) are icons, not text */
+  const sizes = [...mobUnion.matchAll(/<Lbl\b[^>]*?size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  const fonts = [...mobUnion.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  const sym = (mobUnion.match(/size=\{M_TXT_U\}/g) ?? []).length + (mobUnion.match(/fontSize=\{M_CAP_U\}/g) ?? []).length;
+  ok(`every authored numeric Lbl size ≥ 38 u (min ${sizes.length ? Math.min(...sizes) : "n/a"}, +${sym} symbolic M_TXT_U/M_CAP_U)`,
+    sizes.length === 0 || Math.min(...sizes) >= 38);
+  ok(`every authored numeric chip fontSize ≥ 38 u (min ${fonts.length ? Math.min(...fonts) : "n/a"})`,
+    fonts.length === 0 || Math.min(...fonts) >= 38);
+  ok(`the stage labels ride the exported floor symbols (${sym} M_TXT_U/M_CAP_U sites — the numeric literals above are the exceptions)`,
+    sym >= 8);
+}
+{
+  const xs = [...mobUnion.matchAll(/(?:^|[^.\w])x=\{(\d+)\}/g)].map((m) => Number(m[1]));
+  const ys = [...mobUnion.matchAll(/(?:^|[^.\w])y=\{(\d+)\}/g)].map((m) => Number(m[1]));
+  ok(`all ${xs.length} literal x coordinates inside 0..960 (the MStage box)`,
+    xs.length > 0 && xs.every((v) => v >= 0 && v <= 960));
+  ok(`all ${ys.length} literal y coordinates inside 0..540 (the MStage box)`,
+    ys.length > 0 && ys.every((v) => v >= 0 && v <= 540));
+}
+{
+  const mtu = Number(mobSrc.match(/export const M_TXT_U = (\d+)/)?.[1] ?? 0);
+  const mcu = Number(mobSrc.match(/export const M_CAP_U = (\d+)/)?.[1] ?? 0);
+  ok(`the authored text floor exports hold (M_TXT_U ${mtu} / M_CAP_U ${mcu} ≥ 38 — ≥ 12 css px at the 0.325 render scale)`,
+    mtu >= 38 && mcu >= 38);
 }
 
 /* ============================================================
@@ -189,13 +217,13 @@ ok(`attemptsDrawn(2.3) == ${ATTEMPT_DELAYS.length} > 0 (counter == attempts draw
    the same drawn state (the retired design raced framer delays
    against the paused stepT clock — the two-clock defect class) */
 ok("both compositions read the module's schedule through the kit's hook (one table, no second schedule)",
-  sceneSrc.includes("useDrawnAttempts(ATTEMPT_DELAYS)") && mobSrc.includes("useDrawnAttempts(ATTEMPT_DELAYS)"));
+  sceneSrc.includes("useDrawnAttempts(ATTEMPT_DELAYS)") && mobUnion.includes("useDrawnAttempts(ATTEMPT_DELAYS)"));
 ok("the trails render only when drawn (the drawn state gates them)",
-  /i < drawn \? \(/.test(sceneSrc) && /i < drawn \? \(/.test(mobSrc));
+  /i < drawn \? \(/.test(sceneSrc) && /i < drawn \? \(/.test(mobUnion));
 ok("the counter renders the SAME drawn state (counter == attempts drawn, every instant)",
-  /\{`\$\{drawn\}`\}/.test(sceneSrc) && /\{`\$\{drawn\}`\}/.test(mobSrc));
+  /\{`\$\{drawn\}`\}/.test(sceneSrc) && /\{`\$\{drawn\}`\}/.test(mobUnion));
 ok("the panel labels the attempts (the policy is the drawn PATH, not the counter)",
-  sceneSrc.includes("L.attemptsLabel") && mobSrc.includes("L.attemptsLabel"));
+  sceneSrc.includes("L.attemptsLabel") && mobUnion.includes("L.attemptsLabel"));
 strictEq("AR attemptsLabel mirrors the yaml's word (المحاولات)", RB_AI_SCENE_LABELS.ar.attemptsLabel, "محاولات");
 strictEq("EN attemptsLabel", RB_AI_SCENE_LABELS.en.attemptsLabel, "attempts");
 
@@ -213,7 +241,7 @@ ok("the kit's SimGrid draws the module's condition field (never an empty table)"
     simCondAt(7) === simCondAt(7) && simCondAt(13) === simCondAt(13));
 }
 ok("the phone legend names all three conditions the cells draw",
-  mobSrc.includes("L.texLight") && mobSrc.includes("L.texShadow") && mobSrc.includes("L.texFriction"));
+  mobUnion.includes("L.texLight") && mobUnion.includes("L.texShadow") && mobUnion.includes("L.texFriction"));
 
 /* L14 sweep: no placeholder "?" / "؟" label in the ai pack */
 {
@@ -231,7 +259,7 @@ ok("the phone legend names all three conditions the cells draw",
 
 for (const f of [
   "rb-ai-poses.ts", "rb-ai-clock.ts", "rb-ai-kit.tsx", "rb-ai-scene.tsx", "rb-ai-scene-timeline.tsx",
-  "rb-ai-scene-mobile.tsx", "rb-ai-scene-labels.ts",
+  "rb-ai-scene-mobile.tsx", "rb-ai-mobile-panels.tsx", "rb-ai-scene-labels.ts",
 ]) {
   const p = join(ROOT, "src/components/animations/robotics", f);
   const s = readFileSync(p, "utf8");

@@ -1,0 +1,8 @@
+CHROME TOOLBAR BOUNDS law GREEN — Director IM 20:00, the concept-overlay/player-chrome lane (w5b)
+law row: every player-chrome toolbar button's rect ⊂ viewport AND ⊂ every overflow-clipping ancestor, at 360/390 AR+EN, 3 sample concepts (+ the 44 px tap-target guard)
+scope: samples=rb-actuators,router-switch,py-loops langs=ar,en viewports=390×844,360×740 step=?step=1
+probe: this lane's own chrome detector (in-page rect walk + overflow-clipping-ancestor chain, GRACE 0.5 px, segments height-only); selftest 4/4 PASS
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-03T20:30:40.469Z — hungSkips=1 fontsCapped=0 shots=0 (/tmp/dw-chrome-toolbar-shots-2yoUnl)
+rows: 0 total · 0 finding row(s) — GREEN (chrome bounds hold on every sampled cell)
+

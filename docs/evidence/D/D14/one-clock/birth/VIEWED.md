@@ -3,7 +3,7 @@
 Tree: 81eb8ae9 (pre-fix; the law's red rows are static-analysis facts, the frames document the
 off-clock scenes in ?mode=loop as they shipped). Harness: scripts/fl23-loop-frames.mjs against a
 standalone PROD build of the same tree on 127.0.0.1:3100, terms + pause OFF seeded, one frame per
-cell of {7 concepts} × {ar, en} × {1440, 390} = 28 frames + fl23-birth-frames.json (stage box,
+cell of {7 of 45 concepts} × {ar, en} × {1440, 390} = 28 frames + fl23-birth-frames.json (stage box,
 SMIL site count, and the loop description — the caption each frame is read against — recorded per
 frame) + MD5SUMS.txt (28 lines).
 

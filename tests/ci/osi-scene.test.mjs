@@ -102,15 +102,24 @@ ok("the bare message arrives exactly as written", STEPS.includes("{L.bareMessage
   /* the enlarged onion (STEP 27, outer 564) must stay clear of BOTH towers */
   ok("the onion clears the s4 tower (onion left > tower right 360)", 660 - (240 + 2 * 6 * 27) / 2 > 360, `left ${660 - (240 + 2 * 6 * 27) / 2}`);
   ok("the onion clears the s5 tower (onion right < tower left 600)", 300 + (240 + 2 * 6 * 27) / 2 < 600, `right ${300 + (240 + 2 * 6 * 27) / 2}`);
-  /* s5: the bare-message card bottom must clear the decaps chip */
-  const card = STEPS.match(/x=\{(\d+)\} y=\{240\} width=\{(\d+)\} height=\{100\}/);
-  ok("the s5 bare-message card is authored (x, y=240, w, h=100)", !!card);
+  /* s5: the bare-message card bottom must clear the decaps chip.
+     FL121 REV 2 punch row 2 (owner w2c5) — the stale-law closure: the
+     FL1 s5 addendum (34b29a76) grew the card 100 -> 112 and spaced the
+     baselines 276/318 -> 272/326 (the size-38 Arabic descender/ascender
+     boxes overlapped ~3-8 u), but this law kept pinning h=100 — the
+     regex went false AND the whole dependent block below silently
+     skipped since. The law re-pins the ACCEPTED geometry (h = 112) and
+     every dependent row reads the captured card again. Zero scene
+     bytes — the pin stays exact, nothing loosened. */
+  const card = STEPS.match(/x=\{(\d+)\} y=\{240\} width=\{(\d+)\} height=\{(\d+)\}/);
+  ok("the s5 bare-message card is authored (x, y=240, w, h captured)", !!card);
   if (card) {
-    const [, cardXs, cardWs] = card;
-    const cardX = Number(cardXs), cardW = Number(cardWs);
+    const [, cardXs, cardWs, cardHs] = card;
+    const cardX = Number(cardXs), cardW = Number(cardWs), cardH = Number(cardHs);
     const cardRight = cardX + cardW;
+    ok("the s5 card keeps the FL1 addendum height (h = 112 — the Arabic-box fix)", cardH === 112, `h ${cardH}`);
     const decapsChipY = Number(STEPS.match(/Chip x=\{300\} y=\{(\d+)\} label=\{L\.decapsChip\}/)[1]);
-    ok("the bare-message card clears the decapsulation chip (card bottom < chip top)", 240 + 100 < decapsChipY - CHIP_HALF, `bottom ${240 + 100} vs top ${decapsChipY - CHIP_HALF}`);
+    ok("the bare-message card clears the decapsulation chip (card bottom < chip top)", 240 + cardH < decapsChipY - CHIP_HALF, `bottom ${240 + cardH} vs top ${decapsChipY - CHIP_HALF}`);
     /* un-hide audit 2026-10-30: the EN asWritten line measures 408.5 u — the
        card must carry it with ≥ 20 u per side (the old 340 u card poked 35 u) */
     const EN_ASWRITTEN_U = 408.5;

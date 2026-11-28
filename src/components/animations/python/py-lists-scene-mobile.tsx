@@ -41,6 +41,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl } from "../shared";
 import { CodeTspan } from "../scene-text";
 import { Pop, Fade, QueryFlight, DrawPath, ACC, CYAN, GREEN, AMBER, VIOLET } from "./py-lists-kit";
+import { PyListsShelfFit, PyListsGrowFit } from "./py-lists-scene-mobile-steps";
 import type { PyListsLabels } from "./py-lists-labels";
 import { PyCodePanel, PyVarsTable, PyLitValue } from "./py-code-panel";
 import { Hint, MCard, MNote, ShelfCell, StepSlice, StepComprehension } from "./py-lists-scene-mobile-parts";
@@ -53,67 +54,18 @@ const INK2 = "var(--ink-2)";
 export function PyListsMobileScene({ step, stepT = 0, labels: L }: {
   step: number; stepT: number; labels: PyListsLabels;
 }) {
+  /* FL65-w8b: the census-red steps s1 + s3 ride the compact
+     390x230 bounded-fit redraws (the FL27/w7c pattern) — the
+     680 canvas keeps the uncensus'd s2/s4/s5 until their own order. */
+  if (step === 0) return <PyListsShelfFit labels={L} />;
+  if (step === 2) return <PyListsGrowFit labels={L} />;
   return (
     <Scene title={L.title} dwg="DWG PY-07 · LISTS" accentVar={ACC} w={390} h={680}>
       <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
-      {step === 0 ? <StepShelf labels={L} /> : null}
       {step === 1 ? <StepAddressing labels={L} /> : null}
-      {step === 2 ? <StepGrowShrink labels={L} /> : null}
       {step === 3 ? <StepSlice labels={L} stepT={stepT} /> : null}
       {step === 4 ? <StepComprehension labels={L} /> : null}
     </Scene>
-  );
-}
-
-/* ---------- step 1: the shelf assembles, numbered from zero ---------- */
-
-function StepShelf({ labels: L }: { labels: PyListsLabels }) {
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s1Hint} />
-      {/* D15-line: the shelf line runs (the bar ON it) + the fruits table.
-          Q3.5 data-dw-code: Python source reads LTR; each Arabic literal is
-          a CodeTspan LTR island (UAX#9 N1 guard) — same structure as desktop */}
-      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={0}
-        lines={[
-          <text key="fr-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
-            <tspan fill={VIOLET}>fruits</tspan>
-            <tspan fill={INK2}> = [</tspan>
-            <tspan fill={GREEN}><CodeTspan text={PY_LISTS_SCENE_T1} />, <CodeTspan text={PY_LISTS_SCENE_T2} />, <CodeTspan text={PY_LISTS_SCENE_T3} /></tspan>
-            <tspan fill={INK2}>]</tspan>
-          </text>,
-        ]} />
-      {/* ORDERS 08:08: the list cell rides the valueNode path — ONE LTR
-          isolate + one CodeTspan island per literal, so the fruits read
-          [ first in code order in BOTH locales (a bare string merges the
-          items into one RTL run — UAX#9 N1 — the reopened mirror). */}
-      <PyVarsTable x={16} y={150} w={358} rowH={24} size={16} titleSize={16} title={L.varsTitle}
-        rows={[{ name: "fruits", value: `[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]`,
-          valueNode: <PyLitValue open="[" close="]" items={[PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3]} /> }]} />
-      {/* the cells slide in left-to-right (stagger 0.25 law) */}
-      {FRUITS.map((it, i) => (
-        <motion.g key={it} initial={{ opacity: 0, x: 42 }} animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.35 + i * 0.25, duration: 0.5, ease: CURVE.standard }}>
-          <ShelfCell x={57 + i * 96} y={228} label={it} />
-        </motion.g>
-      ))}
-      {/* index badges stamp in at 16 u */}
-      {[0, 1, 2].map((i) => (
-        <Pop key={i} x={100 + i * 96} y={314} delay={1.15 + i * 0.25}><Lbl x={100 + i * 96} y={314} size={16} weight={700} fill={CYAN}>{i}</Lbl></Pop>
-      ))}
-      {/* the zero-origin bracket draws itself under the badges */}
-      <DrawPath d="M 57 338 H 335" color={CYAN} delay={1.75} dur={0.6} />
-      <Pop x={46} y={362} delay={2.3}><Lbl x={46} y={362} size={16} weight={700} fill={CYAN}>0</Lbl></Pop>
-      <MCard>
-        <Lbl x={195} y={478} size={16} weight={700} fill={CYAN}>{L.indexFromZero}</Lbl>
-        <g data-dw-code="true">
-          <Lbl x={195} y={516} size={17} fill="var(--stage-ink)">
-            <tspan fill={VIOLET}>len</tspan><tspan fill={INK2}>(</tspan><tspan fill={VIOLET}>fruits</tspan>
-            <tspan fill={INK2}>) → </tspan><tspan fill={CYAN}>3</tspan>
-          </Lbl>
-        </g>
-      </MCard>
-    </motion.g>
   );
 }
 
@@ -169,66 +121,3 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
   );
 }
 
-/* ---------- step 3: growing & shrinking in place ---------- */
-
-function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Hint text={L.s3Hint} />
-      {/* D15-line: append then pop run (the bar ON `last = fruits.pop()`,
-          the desktop truth) + the fruits/last table. The append/pop
-          chips retire — the panel rows carry them (disclosed, never
-          a shrink) */}
-      <PyCodePanel x={16} y={110} w={358} lineNumbers={false} size={16} active={1}
-        lines={[
-          <text key="app-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
-            <tspan fill={VIOLET}>fruits</tspan><tspan fill={GREEN}>.append</tspan>
-            <tspan fill={GREEN}><CodeTspan text={PY_LISTS_SCENE_T11} /></tspan>
-          </text>,
-          <text key="pop-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
-            <tspan fill={VIOLET}>last</tspan><tspan fill={INK2}> = </tspan><tspan fill={VIOLET}>fruits</tspan><tspan fill={AMBER}>.pop()</tspan>
-          </text>,
-        ]} />
-      <PyVarsTable x={16} y={182} w={358} rowH={22} size={16} titleSize={16} title={L.varsTitle}
-        rows={[
-          { name: "fruits", value: `[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]`,
-            valueNode: <PyLitValue open="[" close="]" items={[PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3]} /> },
-          { name: "last", value: `\u2066${PY_LISTS_SCENE_T12}\u2069`, fresh: true },
-        ]} />
-      {/* ONE shelf row, four slots — the shelf itself never moves (the
-          full-width table takes the at-rest window; the shelf art rides
-          the fold below it — disclosed, the contract content gained the
-          pixels) */}
-      <Fade delay={0.25}>
-        {FRUITS.map((it, i) => (<ShelfCell key={it} x={63 + i * 76} y={278} w={68} h={40} label={it} />))}
-      </Fade>
-      {/* len swaps: DISCRETE — the outgoing count reaches 0 before the next rises */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ delay: 0.25, duration: 1.4, times: [0, 0.15, 0.9, 1] }}>
-        <Lbl x={54} y={272} size={16} weight={700} fill={INK2} anchor="end">len 3</Lbl>
-      </motion.g>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ delay: 1.75, duration: 1.15, times: [0, 0.09, 0.85, 1] }}>
-        <Lbl x={54} y={272} size={16} weight={800} fill={GREEN} anchor="end">len 4</Lbl>
-      </motion.g>
-      <Pop x={54} y={272} delay={3.0}><Lbl x={54} y={272} size={16} weight={800} fill={AMBER} anchor="end">len 3</Lbl></Pop>
-      {/* the empty dock slot fades as the append cell slides in — and
-          returns once the pop empties it again (the dock IS empty at
-          rest; the leader then points at a visible slot, not at blank
-          space — the 12:07 L21 note, both halves) */}
-      <motion.g initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0, 0, 0.6] }}
-        transition={{ duration: 4.3, times: [0, 0.35, 0.42, 0.9, 1] }}>
-        <rect x={291} y={278} width={68} height={40} rx={10} fill="none" stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 4" opacity={0.6} />
-      </motion.g>
-      {/* append: the new cell slides in and docks hot */}
-      <motion.g initial={{ opacity: 0, x: 40 }} animate={{ opacity: [0, 1, 1, 0], x: [40, 0, 0, 0] }}
-        transition={{ delay: 1.2, duration: 1.3, times: [0, 0.15, 0.8, 1] }}>
-        <ShelfCell x={291} y={278} w={68} h={40} label={PY_LISTS_SCENE_T12} hot />
-      </motion.g>
-      {/* pop: the last cell lifts out and fades — the shelf stays put */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [0, 0, 14, 28], y: [0, 0, -30, -60] }}
-        transition={{ delay: 2.55, duration: 1.3, times: [0, 0.08, 0.5, 1] }}>
-        <ShelfCell x={291} y={278} w={68} h={40} label={PY_LISTS_SCENE_T12} />
-      </motion.g>
-      <MCard><MNote title={L.inPlace} text={L.originalStays} /></MCard>
-    </motion.g>
-  );
-}

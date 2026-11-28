@@ -39,7 +39,7 @@ const SHOTS = process.env.D19_SHOTS || "";
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 
 /* EN spot check: same concept as route 1, /en prefix (budgets.json d19 covers the AR set) */
-const routes = [...D19.lcpRoutes];
+const routes = process.env.D19_ROUTES ? process.env.D19_ROUTES.split(",") : [...D19.lcpRoutes];
 const enSpot = process.env.D19_EN_SPOT === "1";
 if (enSpot) routes.push(routes[1].replace(/^\/ar\//, "/en/"));
 

@@ -20,9 +20,9 @@ export const vpn: BilingualConcept = {
     "title": "الشبكة الافتراضية الخاصة VPN",
     "tagline": "نفق خاص عبر شبكة عامة",
     "overview": [
-      "تخيلوا أن تعملوا من مقهى في مدينة بعيدة وكأنكم تجلسون في مكتبكم: هذا بالضبط ما تفعله الشبكة الافتراضية الخاصة (VPN) — نفق مشفَّر يعبر الإنترنت العام ويصلكم بشبكتكم البعيدة. الفكرة المركزية هي التغليف (Encapsulation): حزمتكم الأصلية — بعنوانها الداخلي — تُختم داخل حزمة خارجية جديدة وجهتها بوابة VPN، فتسافر عبر الإنترنت مكتنفة بالتشفير، ثم تُفك عند البوابة وتواصل طريقها الداخلي كأنها وُلدت هناك. لمن على الطريق — مزود الخدمة، أو نقطة الواي فاي، أو المتلصص — لا يظهر سوى نفق مشفَّر إلى بوابة واحدة.",
-      "وللأنفاق نوعان يغطيان معظم الاستخدامات: النفق البعيد (Remote Access) يمنح الموظف المتنقل عنوانًا داخليًا فتصل أدواته إلى خوادم الشركة وفق صلاحياته، والنفق بين المواقع (Site-to-Site) يصل فرعًا كاملًا بالمقر الرئيسي فيعمل الزميلان في الفرعين وكأنهما على الشبكة نفسها. وحماية النفق مسؤولية بروتوكول التشفير: IPsec حزمة المعايير الكلاسيكية في طبقة IP، وOpenVPN الرائج القائم على TLS، وWireGuard الوافد الجديد الأنيق. والحقيقة التي يجب أن تُقال بوضوح: التشفير يحميكم من عيون الطريق، لكنه ينقل الثقة إلى طرف النفق الآخر — فمزود الخدمة التجاري يرى وجهتكم الحقيقية تمامًا كما كان يراها مزودكم الأصلي.",
-      "استخدمت المؤسسات هذه التقنية عقودًا لربط الفروع وحماية العاملين عن بُعد، ثم قفزت إلى الوعي العام عام 2020 حين أغلقت الجائحة المكاتب وتحول الملايين إلى العمل من بيوتهم عبر أنفاق شركاتهم. وشهدت البروتوكولات تطهيرًا تاريخيًا: PPTP العتيق الذي يعود إلى عام 1999 ثبتت هشاشته حتى أعلنت مايكروسوفت نفسها التخلي عنه عام 2012، بينما دخل WireGuard النواة الرسمية للينكس في مارس 2020 بنحو أربعة آلاف سطر من الكود فقط — جزء يسير من عشرات آلاف الأسطر في أسلافه. هكذا باتت الأنفاق أسرع وأبسط تدقيقًا وأسهل ثقة."
+      "تخيلوا أن تعملوا من مقهى في مدينة بعيدة وكأنكم تجلسون في مكتبكم: هذا بالضبط ما تفعله الشبكة الافتراضية الخاصة (VPN) — نفق مشفَّر يعبر الإنترنت العام ويصلكم بشبكتكم البعيدة. الفكرة المركزية هي التغليف: حزمتكم الأصلية — بعنوانها الداخلي — تُختم داخل حزمة خارجية جديدة وجهتها بوابة VPN، فتسافر عبر الإنترنت مكتنفة بالتشفير، ثم تُفك عند البوابة وتواصل طريقها الداخلي كأنها وُلدت هناك. لمن على الطريق — مزود الخدمة، أو نقطة الواي فاي، أو المتلصص — لا يظهر سوى نفق مشفَّر إلى بوابة واحدة.",
+      "وللأنفاق نوعان يغطيان معظم الاستخدامات: النفق البعيد يمنح الموظف المتنقل عنوانًا داخليًا فتصل أدواته إلى خوادم الشركة وفق صلاحياته، والنفق بين المواقع يصل فرعًا كاملًا بالمقر الرئيسي فيعمل الزميلان في الفرعين وكأنهما على الشبكة نفسها. وحماية النفق مسؤولية بروتوكول التشفير: IPsec حزمة المعايير الكلاسيكية في طبقة IP، وOpenVPN الرائج القائم على TLS، وWireGuard الوافد الجديد الأنيق. والحقيقة التي يجب أن تُقال بوضوح: التشفير يحميكم من عيون الطريق، لكنه ينقل الثقة إلى طرف النفق الآخر — فمزود الخدمة التجاري يرى وجهتكم الحقيقية تمامًا كما كان يراها مزودكم الأصلي.",
+      "استخدمت المؤسسات هذه التقنية عقودًا لربط الفروع وحماية العاملين عن بُعد، ثم قفزت إلى الوعي العام عام 2020 حين أغلقت الجائحة المكاتب وتحول الملايين إلى العمل من بيوتهم عبر أنفاق شركاتهم. وشهدت البروتوكولات تطهيرًا تاريخيًا: بروتوكول الأنفاق من نقطة إلى نقطة العتيق الذي يعود إلى عام 1999 ثبتت هشاشته حتى أعلنت مايكروسوفت نفسها التخلي عنه عام 2012، بينما دخل WireGuard النواة الرسمية للينكس في مارس 2020 بنحو أربعة آلاف سطر من الكود فقط — جزء يسير من عشرات آلاف الأسطر في أسلافه. هكذا باتت الأنفاق أسرع وأبسط تدقيقًا وأسهل ثقة."
     ],
     "analogy": {
       "title": "المصفحة البنكية عبر شوارع المدينة",
@@ -56,9 +56,9 @@ export const vpn: BilingualConcept = {
       }
     ],
     "realWorld": [
-      "وفق قياسات Atlas VPN، قفز استخدام تطبيقات VPN في الولايات المتحدة بنحو 124% خلال مارس 2020 مقارنة بأوائل الشهر مع بدء العمل من المنزل.",
-      "بروتوكول PPTP الذي وُثِّق عام 1999 ثبتت هشاشته فأعلنت مايكروسوفت نفسها التخلي عنه عام 2012، ولم يبق له وجود يُعتد به في المنتجات الجديدة.",
-      "دخل WireGuard النواة الرسمية للينكس مع الإصدار 5.6 في مارس 2020، وتبنّته خدمات كبرى مثل Mullvad وWARP من Cloudflare."
+      "وفق قياسات «أتلس»، قفز استخدام تطبيقات VPN في الولايات المتحدة بنحو 124% خلال مارس 2020 مقارنة بأوائل الشهر مع بدء العمل من المنزل.",
+      "بروتوكول الأنفاق من نقطة إلى نقطة الذي وُثِّق عام 1999 ثبتت هشاشته فأعلنت مايكروسوفت نفسها التخلي عنه عام 2012، ولم يبق له وجود يُعتد به في المنتجات الجديدة.",
+      "دخل WireGuard النواة الرسمية للينكس مع الإصدار 5.6 في مارس 2020، وتبنّته خدمات كبرى مثل «مولفاد» و«وورب» من Cloudflare."
     ]
   },
   "en": {
@@ -117,13 +117,13 @@ export const vpn: BilingualConcept = {
       {
         "id": "seal",
         "title": "الختم والتغليف",
-        "narration": "الفكرة: الـVPN يضع الحزمة الأصلية داخل حزمة خارجية جديدة وجهتها بوابة الشركة لا الخادم، فلا يرى الطريق إلا الغلاف: على المسرح حزمتان متداخلتان، الخارجية نحو ⁦203.0.113.7⁩ (بوابة VPN) والداخلية نائمة داخلها نحو ⁦10.0.1.20⁩. مثال بالأرقام: حزمة واحدة بعنوانين: وجهة الغلاف ⁦203.0.113.7⁩ وهي التي يقرؤها كل موجِّه في الطريق، ووجهة الداخل ⁦10.0.1.20⁩ وهي مخفية. خطأ شائع: أن الغلاف يغيّر الحزمة الأصلية — لا؛ تبقى كما هي بعنوانها ومحتواها، ويُضاف حولها غلاف فقط. في الواقع: ⁦WireGuard⁩ يغلّف الحزم داخل ⁦UDP⁩ ومنفذه الافتراضي ⁦51820⁩، وتفعل ⁦IPsec⁩ و⁦OpenVPN⁩ الشيء نفسه بأشكال مختلفة.",
+        "narration": "الفكرة: الـVPN يضع الحزمة الأصلية داخل حزمة خارجية جديدة وجهتها بوابة الشركة لا الخادم، فلا يرى الطريق إلا الغلاف: على المسرح حزمتان متداخلتان، الخارجية نحو ⁦203.0.113.7⁩ (بوابة VPN) والداخلية نائمة داخلها نحو ⁦10.0.1.20⁩. مثال بالأرقام: حزمة واحدة بعنوانين: وجهة الغلاف ⁦203.0.113.7⁩ وهي التي يقرؤها كل موجِّه في الطريق، ووجهة الداخل ⁦10.0.1.20⁩ وهي مخفية؛ ومصدر الغلاف هو العنوان العام للمقهى ⁦198.51.100.23⁩، وغلاف ⁦WireGuard⁩ حزمة ⁦UDP⁩ إلى المنفذ ⁦51820⁩. خطأ شائع: أن الغلاف يغيّر الحزمة الأصلية — لا؛ تبقى كما هي بعنوانها ومحتواها، ويُضاف حولها غلاف فقط. في الواقع: ⁦WireGuard⁩ يغلّف الحزم داخل ⁦UDP⁩ ومنفذه الافتراضي ⁦51820⁩، وتفعل ⁦IPsec⁩ و⁦OpenVPN⁩ الشيء نفسه بأشكال مختلفة.",
         "duration": 12
       },
       {
         "id": "tunnel",
         "title": "عبور النفق",
-        "narration": "الفكرة: النفق ليس كابلًا خاصًا، بل مسار عبر الإنترنت نفسه لكن محتواه مشفَّر من أوله إلى آخره: على المسرح شريط تشفير يمتد على طول الطريق بين المقهى والبوابة دون فجوة، والمتلصص لا يرى إلا بايتات مبهمة. مثال بالأرقام: كان المتلصص يقرأ 3 أشياء في الخطوة الأولى (⁦10.0.5.7⁩ و⁦10.0.1.20⁩ و⁦GET /report⁩)، والآن يقرأ صفرًا منها، ويبقى أمامه وجهة واحدة هي ⁦203.0.113.7⁩. خطأ شائع: أن الـVPN يجعل صاحبه مجهولًا تمامًا — لا؛ الشبكة ما زالت ترى أنكم تتصلون بالبوابة ⁦203.0.113.7⁩ وتعرف حجم الحزم وتوقيتها، والمخفي هو المحتوى والوجهة الحقيقية. في الواقع: ⁦WireGuard⁩ يشفّر بخوارزمية ⁦ChaCha20⁩ بينما يستخدم ⁦IPsec⁩ غالبًا ⁦AES⁩.",
+        "narration": "الفكرة: النفق ليس كابلًا خاصًا، بل مسار عبر الإنترنت نفسه لكن محتواه مشفَّر من أوله إلى آخره: على المسرح شريط تشفير يمتد على طول الطريق بين المقهى والبوابة دون فجوة، والمتلصص لا يرى إلا بايتات مبهمة. مثال بالأرقام: كان المتلصص يقرأ 3 أشياء في الخطوة الأولى (⁦10.0.5.7⁩ و⁦10.0.1.20⁩ و⁦GET /report⁩)، والآن يقرأ صفرًا منها، ويبقى أمامه وجهة واحدة هي ⁦203.0.113.7⁩، في الترويسة الخارجية المقروءة ⁦198.51.100.23⁩ ← ⁦203.0.113.7⁩ · ⁦UDP⁩ ⁦51820⁩. خطأ شائع: أن الـVPN يجعل صاحبه مجهولًا تمامًا — لا؛ الشبكة ما زالت ترى أنكم تتصلون بالبوابة ⁦203.0.113.7⁩ وتعرف حجم الحزم وتوقيتها، والمخفي هو المحتوى والوجهة الحقيقية. في الواقع: ⁦WireGuard⁩ يشفّر بخوارزمية ⁦ChaCha20⁩ بينما يستخدم ⁦IPsec⁩ غالبًا ⁦AES⁩.",
         "duration": 11
       },
       {
@@ -149,13 +149,13 @@ export const vpn: BilingualConcept = {
       {
         "id": "seal",
         "title": "Sealing and wrapping",
-        "narration": "The idea: the VPN places the original packet inside a new outer packet addressed to the company gateway, not the server, so the road sees only the wrapper: on stage two nested packets, the outer one toward ⁦203.0.113.7⁩ (the VPN gateway) and the inner one asleep inside it toward ⁦10.0.1.20⁩. Worked example: one packet, two addresses: the wrapper's destination ⁦203.0.113.7⁩ is what every router on the path reads, and the inside destination ⁦10.0.1.20⁩ is hidden. Common mistake: that the wrapper changes the original packet — no; it stays as it was, address and contents, and a wrapper is merely added around it. In real life: ⁦WireGuard⁩ wraps packets inside ⁦UDP⁩ with the default port ⁦51820⁩, and ⁦IPsec⁩ and ⁦OpenVPN⁩ do the same in different forms.",
+        "narration": "The idea: the VPN places the original packet inside a new outer packet addressed to the company gateway, not the server, so the road sees only the wrapper: on stage two nested packets, the outer one toward ⁦203.0.113.7⁩ (the VPN gateway) and the inner one asleep inside it toward ⁦10.0.1.20⁩. Worked example: one packet, two addresses: the wrapper's destination ⁦203.0.113.7⁩ is what every router on the path reads, and the inside destination ⁦10.0.1.20⁩ is hidden; the wrapper's source is the café's public address ⁦198.51.100.23⁩, and a WireGuard wrapper is a ⁦UDP⁩ packet to port ⁦51820⁩. Common mistake: that the wrapper changes the original packet — no; it stays as it was, address and contents, and a wrapper is merely added around it. In real life: ⁦WireGuard⁩ wraps packets inside ⁦UDP⁩ with the default port ⁦51820⁩, and ⁦IPsec⁩ and ⁦OpenVPN⁩ do the same in different forms.",
         "duration": 12
       },
       {
         "id": "tunnel",
         "title": "Crossing the tunnel",
-        "narration": "The idea: the tunnel is not a private cable but a path across the same internet whose contents are encrypted end to end: on stage an encryption band runs the whole road between café and gateway with no gap, and the snoop sees only scrambled bytes. Worked example: the snoop read 3 things in step one (⁦10.0.5.7⁩, ⁦10.0.1.20⁩ and ⁦GET /report⁩); now he reads zero of them, and one destination remains in front of him: ⁦203.0.113.7⁩. Common mistake: that a VPN makes you fully anonymous — no; the network still sees you talking to the gateway ⁦203.0.113.7⁩ and still knows packet sizes and timing; what is hidden is the content and the real destination. In real life: ⁦WireGuard⁩ encrypts with the ⁦ChaCha20⁩ cipher while ⁦IPsec⁩ most often uses ⁦AES⁩.",
+        "narration": "The idea: the tunnel is not a private cable but a path across the same internet whose contents are encrypted end to end: on stage an encryption band runs the whole road between café and gateway with no gap, and the snoop sees only scrambled bytes. Worked example: the snoop read 3 things in step one (⁦10.0.5.7⁩, ⁦10.0.1.20⁩ and ⁦GET /report⁩); now he reads zero of them, and one destination remains in front of him: ⁦203.0.113.7⁩, in the readable outer header ⁦198.51.100.23 → 203.0.113.7 · UDP 51820⁩. Common mistake: that a VPN makes you fully anonymous — no; the network still sees you talking to the gateway ⁦203.0.113.7⁩ and still knows packet sizes and timing; what is hidden is the content and the real destination. In real life: ⁦WireGuard⁩ encrypts with the ⁦ChaCha20⁩ cipher while ⁦IPsec⁩ most often uses ⁦AES⁩.",
         "duration": 11
       },
       {
@@ -175,5 +175,13 @@ export const vpn: BilingualConcept = {
   "loop": {
     "ar": "حزمة داخلية تنغلق داخل غلاف مشفَّر وتعبر النفق بين مقهى وبوابة شركة، والمتلصص في المنتصف لا يرى سوى بايتات مبهمة.",
     "en": "An inner packet seals inside an encrypted wrapper and crosses the tunnel between café and company gateway, while the mid-path snoop sees nothing but scrambled bytes."
-  }
+  },
+  "motionIdeas": [
+    {
+      "id": "shared-ground",
+      "ar": "عبارة (على الشبكة نفسها) تظهر أخيرًا بعد النفقين — الطرفان صارا كأنهما على شبكة واحدة",
+      "en": "the caption (on the same network) fades in last, after both tunnels — the far ends now behave as one network",
+      "steps": []
+    }
+  ]
 };

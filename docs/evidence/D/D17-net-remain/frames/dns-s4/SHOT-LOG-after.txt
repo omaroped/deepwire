@@ -1,0 +1,4 @@
+docs/evidence/D/D17-net-remain/frames/dns-s4/netremain-dns-s4-ar-390.png  http://127.0.0.1:4311/ar/networking/dns?step=4
+docs/evidence/D/D17-net-remain/frames/dns-s4/netremain-dns-s4-ar-360.png  http://127.0.0.1:4311/ar/networking/dns?step=4
+docs/evidence/D/D17-net-remain/frames/dns-s4/netremain-dns-s4-en-390.png  http://127.0.0.1:4311/en/networking/dns?step=4
+docs/evidence/D/D17-net-remain/frames/dns-s4/netremain-dns-s4-en-360.png  http://127.0.0.1:4311/en/networking/dns?step=4

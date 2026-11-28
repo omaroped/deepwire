@@ -1,0 +1,19 @@
+FL18 net-3widths law-red — FINISH-LINE line 18, NETWORKING @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: course=networking langs=ar,en viewports=1440x900
+probe: VERBATIM extraction of tests/ci/fl18-desktop-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-03T20:41:04.920Z — selftest 4/4 PASS; hungSkips=0 fontsCapped=0 shots=2 (/tmp/w7c-shots-dhcp-s2-red)
+rows: 6 total · 6 geometry finding row(s) — BORN RED (birth catalog; keys only shrink)
+
+RED networking/dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,272,493x237
+    «كيف يسأل من لا عنوان له؟ يب…» (544,288) crossed by a path sw=1.6 near (799,309)
+RED networking/dhcp@1440:ar:s2:label-crosses-line:كيف يسأل من لا عنوان له؟ يب…@544,288|path@462,223,459x334
+    «كيف يسأل من لا عنوان له؟ يب…» (544,288) crossed by a path sw=1.6 near (686,309)
+RED networking/dhcp@1440:ar:s2:label-crosses-line:التهيئة الآلية للعناوين DHCP@594,232|path@462,223,459x334
+    «التهيئة الآلية للعناوين DHCP» (594,232) crossed by a path sw=1.6 near (819,260)
+RED networking/dhcp@1440:en:s2:label-crosses-line:how can the address-less as…@467,288|path@462,272,493x237
+    «how can the address-less as…» (467,288) crossed by a path sw=1.6 near (802,308)
+RED networking/dhcp@1440:en:s2:label-crosses-line:how can the address-less as…@467,288|path@462,223,459x334
+    «how can the address-less as…» (467,288) crossed by a path sw=1.6 near (689,307)
+RED networking/dhcp@1440:en:s2:label-crosses-line:Dynamic Host Configuration …@532,232|path@462,223,459x334
+    «Dynamic Host Configuration …» (532,232) crossed by a path sw=1.6 near (819,260)

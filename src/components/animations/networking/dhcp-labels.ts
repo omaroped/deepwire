@@ -30,6 +30,9 @@ export interface DhcpLabels {
   requestChip: string;
   ackChip: string;
   leaseOfficial: string;
+  reqFields: string;
+  ackFields: string;
+  rowsDeal: [string, string][];
   renewHint: string;
   leaseLabel: string;
   t1Mark: string;
@@ -65,6 +68,9 @@ export const DHCP_SCENE_LABELS: Record<"ar" | "en", DhcpLabels> = {
     requestChip: "\u2066REQUEST\u2069 · أقبل العرض",
     ackChip: "\u2066ACK\u2069 · الإيجار مثبَّت",
     leaseOfficial: "الإيجار رسمي: \u2066192.168.1.50\u2069",
+    reqFields: "\u2066REQUEST: requested IP 192.168.1.50 · server ID 192.168.1.1\u2069",
+    ackFields: "\u2066ACK: yiaddr 192.168.1.50 · server ID 192.168.1.1 · lease 86400 s\u2069",
+    rowsDeal: [["\u2066REQUEST\u2069 · العنوان المطلوب", "\u2066192.168.1.50\u2069"], ["\u2066REQUEST\u2069 · معرّف الخادم", "\u2066192.168.1.1\u2069"], ["\u2066ACK\u2069 · عنوانك (yiaddr)", "\u2066192.168.1.50\u2069"], ["\u2066ACK\u2069 · مدة الإيجار", "\u206686400 s = 24h\u2069"]],
     renewHint: "الإيجار ينقص — وعند منتصفه يبادر الجهاز بطلب التجديد",
     leaseLabel: "إيجار 24 ساعة",
     t1Mark: "T1 · منتصف المدة",
@@ -98,6 +104,9 @@ export const DHCP_SCENE_LABELS: Record<"ar" | "en", DhcpLabels> = {
     requestChip: "REQUEST · I accept",
     ackChip: "ACK · lease confirmed",
     leaseOfficial: "Lease official: 192.168.1.50",
+    reqFields: "REQUEST: requested IP 192.168.1.50 · server ID 192.168.1.1",
+    ackFields: "ACK: yiaddr 192.168.1.50 · server ID 192.168.1.1 · lease 86400 s",
+    rowsDeal: [["REQUEST · requested IP", "192.168.1.50"], ["REQUEST · server ID", "192.168.1.1"], ["ACK · your IP (yiaddr)", "192.168.1.50"], ["ACK · lease time", "86400 s = 24 h"]],
     renewHint: "the lease drains — at its halfway mark the device quietly renews",
     leaseLabel: "24-hour lease",
     t1Mark: "T1 · halfway",

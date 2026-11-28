@@ -1,0 +1,27 @@
+{
+ "id": "router-switch",
+ "course": "networking",
+ "url": "http://localhost:3000/ar/networking/router-switch?mode=loop",
+ "shots": [
+  "/tmp/loopcensus/shots/router-switch-f0.png",
+  "/tmp/loopcensus/shots/router-switch-f1.png",
+  "/tmp/loopcensus/shots/router-switch-f2.png",
+  "/tmp/loopcensus/shots/router-switch-f3.png",
+  "/tmp/loopcensus/shots/router-switch-f4.png",
+  "/tmp/loopcensus/shots/router-switch-f5.png",
+  "/tmp/loopcensus/shots/router-switch-f6.png",
+  "/tmp/loopcensus/shots/router-switch-f7.png"
+ ],
+ "error": null,
+ "animCount": 22,
+ "durDistinct": [
+  12
+ ],
+ "durFreq": {
+  "12": 22
+ },
+ "beginCount": 0,
+ "suspended": false,
+ "clockDt": 2,
+ "cycle": 12
+}

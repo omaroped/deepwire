@@ -1,0 +1,74 @@
+shard 21 python-b ar@390 start 2026-11-06T04:49:22.036Z
+knobs: CONCEPTS=py-modules,py-oop,py-operators,py-sets,py-tuples,py-types,py-variables LABELX_LANG=ar LABELX_WIDTHS=390
+runner: docs/evidence/D/LABELX/w5c/labelx-census.mjs (byte-verbatim, env-driven)
+build: k8FSkBGP4WU_UhHewT1yl
+
+✓ labelx: the whole fleet enumerated (fail-closed floor 45 concepts)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (7 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED python/py-variables s1 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-variables s2 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-variables s3 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-variables s4 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-variables s5 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  · ar@390 python/py-variables: done
+  RED python/py-types s1 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  [skip] fonts py-types s2 hung >30s — ar@390 page skipped, browser relaunched
+  [skip] recover browser close hung — SIGKILL the browser process, disclosed
+… reusing the current standalone build
+  RED python/py-types s3 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-types s4 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-types s5 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  · ar@390 python/py-types: done
+  RED python/py-operators s1 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-operators s2 ar@390 [label-crosses-line] «العمليات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-operators s3 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-operators s4 ar@390 [label-crosses-line] «العمليات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-operators s5 ar@390 [label-crosses-line] «العمليات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+  · ar@390 python/py-operators: done
+  RED python/py-sets s1 ar@390 [label-crosses-line] «المجموعات في بايثون» (128,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-sets s2 ar@390 [label-crosses-line] «المجموعات في بايثون» (128,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-sets s3 ar@390 [label-crosses-line] «المجموعات في بايثون» (128,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-sets s3 ar@390 [label-crosses-line] «s1» (120,437) crossed by a circle sw=2.2 near (121,447)
+  RED python/py-sets s3 ar@390 [label-crosses-line] «s2» (269,437) crossed by a circle sw=2.2 near (269,439)
+  RED python/py-sets s4 ar@390 [label-crosses-line] «المجموعات في بايثون» (128,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-sets s4 ar@390 [label-crosses-line] «s1» (120,437) crossed by a circle sw=2.2 near (121,447)
+  RED python/py-sets s4 ar@390 [label-crosses-line] «s2» (269,437) crossed by a circle sw=2.2 near (269,439)
+  RED python/py-sets s5 ar@390 [label-crosses-line] «المجموعات في بايثون» (128,198) crossed by a line sw=1.5 near (195,200)
+  · ar@390 python/py-sets: done
+  RED python/py-tuples s1 ar@390 [label-crosses-line] «الصفوف في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-tuples s2 ar@390 [label-crosses-line] «الصفوف في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-tuples s2 ar@390 [label-crosses-line] «(10, 20, 30)» (265,349) crossed by a path sw=3.2 near (308,367)
+  RED python/py-tuples s3 ar@390 [label-crosses-line] «الصفوف في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-tuples s4 ar@390 [label-crosses-line] «الصفوف في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-tuples s5 ar@390 [label-crosses-line] «الصفوف في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+  · ar@390 python/py-tuples: done
+  RED python/py-oop s1 ar@390 [label-crosses-line] «الكائنات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-oop s2 ar@390 [label-crosses-line] «الكائنات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-oop s3 ar@390 [label-crosses-line] «الكائنات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-oop s4 ar@390 [label-crosses-line] «الكائنات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-oop s5 ar@390 [label-crosses-line] «الكائنات في بايثون» (140,198) crossed by a line sw=1.5 near (195,200)
+  · ar@390 python/py-oop: done
+  RED python/py-modules s1 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-modules s2 ar@390 [label-crosses-line] «الوحدات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-modules s2 ar@390 [label-crosses-line] «floor()» (121,441) crossed by a path sw=2.0 near (123,441)
+  RED python/py-modules s2 ar@390 [label-crosses-line] «sin()» (127,464) crossed by a path sw=2.0 near (147,464)
+  RED python/py-modules s2 ar@390 [label-crosses-line] «رفّ مساحة الاسم» (96,512) crossed by a path sw=2.0 near (147,513)
+  RED python/py-modules s3 ar@390 [stage-missing] no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+  RED python/py-modules s4 ar@390 [label-crosses-line] «الوحدات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-modules s4 ar@390 [label-crosses-label] «__name__» (62,460) ∩ «"__main__"» (97,460) by 32×18 px
+  RED python/py-modules s5 ar@390 [label-crosses-line] «الوحدات في بايثون» (138,198) crossed by a line sw=1.5 near (195,200)
+  RED python/py-modules s5 ar@390 [label-crosses-label] «shop» (255,372) ∩ «package» (280,372) by 6×18 px
+  · ar@390 python/py-modules: done
+  census rows → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-21/labelx-census-ar-390.json
+  catalog → /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-21/labelx-census-ar-390.txt
+  label-crosses-line: 29
+  stage-missing: 13
+  label-crosses-label: 2
+labelx-census: 7 concepts × 390 px × ar — 31 finding row(s) — 1 hung op(s) skipped-with-reason at the 30s bound — 34 finding frame(s) in /home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/shards/shard-21/shots
+labelx-census: reports-only run complete (findings never fail this exit; the catalog owns the debt)

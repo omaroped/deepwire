@@ -1,0 +1,7 @@
+d53f98b974b2fd1d78c85f27f947e14b  frames/ai-verify-s3-ar-390.png
+fa77b994c63e3a73e647e353053c6c7f  frames/ai-verify-s3-en-390.png
+6c1f2a7be6c651cf3ddcf2d4cfc12c44  frames/ai-verify-s4-ar-390.png
+a85854117704ac8638df63513f8b76bc  frames/ai-verify-s4-en-390.png
+82a28022e97c95bdd935fb003c932bcf  frames/ai-verify-s5-ar-390.png
+1e78d95e975c890772a1d83856f51564  frames/ai-verify-s5-en-390.png
+0f723e48faf239b33d5bf227d09da815  law-battery.txt

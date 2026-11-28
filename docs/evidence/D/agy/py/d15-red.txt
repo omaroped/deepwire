@@ -1,0 +1,20 @@
+# py-d15-panel-everywhere law red — 2026-11-07T01:51:08.036Z
+FAILURES: 10 / 20
+py-conditions s3 ar@1440: EXCEPTION TimeoutError: page.waitForSelector: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('svg
+py-conditions s3 en@1440: EXCEPTION TimeoutError: page.waitForSelector: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('svg
+py-conditions s3 ar@390: EXCEPTION TimeoutError: page.waitForSelector: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('svg
+py-conditions s4 ar@390: EXCEPTION Error: page.waitForSelector: Target page, context or browser has been closed
+Call log:
+  - waiting f
+py-conditions s5 ar@390: EXCEPTION Error: page.goto: Target page, context or browser has been closed
+py-conditions s1 en@390: EXCEPTION Error: page.goto: Target page, context or browser has been closed
+py-conditions s2 en@390: EXCEPTION Error: page.goto: Target page, context or browser has been closed
+py-conditions s3 en@390: EXCEPTION Error: page.goto: Target page, context or browser has been closed
+py-conditions s4 en@390: EXCEPTION Error: page.goto: Target page, context or browser has been closed
+py-conditions s5 en@390: EXCEPTION Error: page.goto: Target page, context or browser has been closed

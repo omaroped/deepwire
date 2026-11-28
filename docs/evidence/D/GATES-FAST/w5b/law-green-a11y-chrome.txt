@@ -1,0 +1,67 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ @1280: keyboard Tab walk reaches ≥ 10 real controls (got 28)
+✓ @1280: every tab stop shows a visible focus indicator (violations: 0)
+✓ @1280: theme toggle reached
+✓ @1280: language toggle reached
+✓ @1280: a concept card CTA reached (start learning)
+✓ @390: keyboard Tab walk reaches ≥ 10 real controls (got 22)
+✓ @390: every tab stop shows a visible focus indicator (violations: 0)
+✓ @390: theme toggle reached
+✓ @390: language toggle reached
+✓ @390: a concept card CTA reached (start learning)
+✓ @360: keyboard Tab walk reaches ≥ 10 real controls (got 22)
+✓ @360: every tab stop shows a visible focus indicator (violations: 0)
+✓ @360: theme toggle reached
+✓ @360: language toggle reached
+✓ @360: a concept card CTA reached (start learning)
+✓ @360/terminal: keyboard Tab walk reaches ≥ 10 real controls (got 22)
+✓ @360/terminal: every tab stop shows a visible focus indicator (violations: 0)
+✓ @360/terminal: theme toggle reached
+✓ @360/terminal: language toggle reached
+✓ @360/terminal: a concept card CTA reached (start learning)
+✓ /ar/networking/ip-address@1280: a polite live region exists for the guided narration
+✓ /ar/networking/ip-address@1280: step description is non-empty
+✓ /ar/networking/ip-address@1280: description CHANGES with the step (End)
+✓ /ar/networking/ip-address@1280: description returns with Home
+✓ /ar/networking/ip-address@1280: the stage carries an accessible name
+✓ /ar/networking/ip-address@1280: the lesson overlay dialog is open
+✓ /ar/networking/ip-address@1280: crawler brief is rendered but hidden from AT while the dialog is open
+✓ /ar/networking/ip-address@1280: anti-vacuous — deleting the hiding rule re-exposes the brief
+✓ /en/python/py-functions@1280: a polite live region exists for the guided narration
+✓ /en/python/py-functions@1280: step description is non-empty
+✓ /en/python/py-functions@1280: description CHANGES with the step (End)
+✓ /en/python/py-functions@1280: description returns with Home
+✓ /en/python/py-functions@1280: the stage carries an accessible name
+✓ /en/python/py-functions@1280: the lesson overlay dialog is open
+✓ /en/python/py-functions@1280: crawler brief is rendered but hidden from AT while the dialog is open
+✓ /en/python/py-functions@1280: anti-vacuous — deleting the hiding rule re-exposes the brief
+✓ /ar/python/py-functions@390: a polite live region exists for the guided narration
+✓ /ar/python/py-functions@390: step description is non-empty
+✓ /ar/python/py-functions@390: description CHANGES with the step (End)
+✓ /ar/python/py-functions@390: description returns with Home
+✓ /ar/python/py-functions@390: the stage carries an accessible name
+✓ /ar/python/py-functions@390: the lesson overlay dialog is open
+✓ /ar/python/py-functions@390: crawler brief is rendered but hidden from AT while the dialog is open
+✓ /ar/python/py-functions@390: anti-vacuous — deleting the hiding rule re-exposes the brief
+✓ /ar/python/py-functions@360: a polite live region exists for the guided narration
+✓ /ar/python/py-functions@360: step description is non-empty
+✓ /ar/python/py-functions@360: description CHANGES with the step (End)
+✓ /ar/python/py-functions@360: description returns with Home
+✓ /ar/python/py-functions@360: the stage carries an accessible name
+✓ /ar/python/py-functions@360: the lesson overlay dialog is open
+✓ /ar/python/py-functions@360: crawler brief is rendered but hidden from AT while the dialog is open
+✓ /ar/python/py-functions@360: anti-vacuous — deleting the hiding rule re-exposes the brief
+✓ loop mode: the loop description is a live region with text
+✓ loop mode: the ambient animation carries an accessible name
+✓ control (no reduce): the ambient SMIL clock ADVANCES — the reduce law is not vacuous
+✓ reduce: every SMIL clock frozen (1 clocks)
+✓ reduce: zero running CSS animations (got 0)
+✓ reduce: guided scene framer opacity is a still frame (22 sub-1 values)
+✓ reduce: the still frame is a rendered scene, not a blank stage (51 shapes)
+✓ reduce (guided): zero running CSS animations (got 0)
+✓ control (no reduce): the framer pulse really oscillates — reduce law is not vacuous
+✓ chrome text contrast ≥ 4.5:1 (large ≥ 3:1) in paper AND terminal — undeclared failures: 0
+✓ declared chrome-debt hits ≤ 0 (got 0) — ratchet only shrinks
+shots: /tmp/dw-a11y-shots-BwYcis
+a11y chrome law: PASS

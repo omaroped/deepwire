@@ -52,7 +52,6 @@ import {
   ptsOf,
   MStage,
   StageBg,
-  MPanel,
   MHint,
   MRow,
   MSwatch,
@@ -60,6 +59,17 @@ import {
   Outline,
   type MStepProps,
 } from "./rb-slam-scene-mobile-chrome";
+/* FL65 condition (ORDERS a60918a4, 19:00 review): the slam-local MPanel
+   rendered INLINE under the stage svg, so the accepted shared band rule
+   `.dw-stage-frame svg ~ *` hid it at 360x740 (census: the ONLY
+   un-docked matches fleet-wide, 10/450 rows — hint + readouts + pill
+   visible NOWHERE else on screen). This file adopts the SHARED robotics
+   MPanel (rb-mobile-stage): same card chrome, same motion intro, but it
+   cap-occlusion-docks to the overlay's narration card, so the teaching
+   content stays on screen at every phone width and the stage svg keeps
+   owning the band. Layout docking only — the panel's 12-16 px type and
+   every authored string are untouched. */
+import { MPanel } from "./rb-mobile-stage";
 
 /* ---------- s0 — the chicken-and-egg puzzle ---------- */
 
@@ -276,18 +286,24 @@ export function MStepEverywhere({ labels: L }: MStepProps) {
           phone map has no wall-free slot for it (the FL1-w8 scans) and
           in-svg text at the phone scale renders under the 12 px law. The
           SAME table the MPanel carried — moved verbatim, not duplicated. */}
+      {/* the strip's line boxes are FIXED (h-4/h-8, leading-4): the Arabic
+          webfont's taller metrics inflate leading-tight line boxes by ~2.4 px
+          over EN, which tilted the s5 svg top by lang (rb-slam-phone-fit
+          parity-s5) — fixed boxes make the strip height lang-independent.
+          bothAtOnce is the 2-line cell in BOTH languages (verified strings),
+          so h-8 fits it in either; overflow-visible paints, never clips. */}
       <div dir="auto" data-dw-s5-table className="mb-1 grid grid-cols-3 overflow-hidden rounded-lg border border-[var(--hairline)] bg-[var(--card)] text-center">
         <div className="border-e border-[var(--hairline)] px-1 py-1">
-          <div className="text-[12px] font-bold" style={{ color: CYAN }}>{L.colLoc}</div>
-          <div className="text-[12px] leading-tight text-[var(--ink-2)]">{L.poseQ}</div>
+          <div className="h-4 text-[12px] font-bold leading-4" style={{ color: CYAN }}>{L.colLoc}</div>
+          <div className="h-8 text-[12px] leading-4 text-[var(--ink-2)]">{L.poseQ}</div>
         </div>
         <div className="border-e border-[var(--hairline)] px-1 py-1">
-          <div className="text-[12px] font-bold" style={{ color: VIOLET }}>{L.colMap}</div>
-          <div className="text-[12px] leading-tight text-[var(--ink-2)]">{L.mapQ}</div>
+          <div className="h-4 text-[12px] font-bold leading-4" style={{ color: VIOLET }}>{L.colMap}</div>
+          <div className="h-8 text-[12px] leading-4 text-[var(--ink-2)]">{L.mapQ}</div>
         </div>
         <div className="px-1 py-1">
-          <div className="text-[12px] font-bold" style={{ color: ACC }}>{L.colSlam}</div>
-          <div className="text-[12px] font-bold leading-tight" style={{ color: ACC }}>{L.bothAtOnce}</div>
+          <div className="h-4 text-[12px] font-bold leading-4" style={{ color: ACC }}>{L.colSlam}</div>
+          <div className="h-8 text-[12px] font-bold leading-4" style={{ color: ACC }}>{L.bothAtOnce}</div>
         </div>
       </div>
       <MStage ariaLabel={L.title}>

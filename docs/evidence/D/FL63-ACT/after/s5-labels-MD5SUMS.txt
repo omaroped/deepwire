@@ -1,0 +1,4 @@
+889e720452da899cb1c4d689db41d9ef  rbact-s5-ar-390-labels.png  190.1 css svg, clip 0, svgOver -48.9
+2e99bbf73a163d60f3427cd87da59f59  rbact-s5-en-390-labels.png  190.1 css svg, clip 0, svgOver -48.9
+1f26cdafc71c2352f302ed834fed7876  rbact-s5-ar-360-labels.png  173.3 css svg, clip 0, svgOver -9.8
+9d43cceb899247435fcb4435a82016e8  rbact-s5-en-360-labels.png  173.3 css svg, clip 0, svgOver -9.8

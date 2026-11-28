@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-11-03T16:28:43.054Z",
+  "base": "http://127.0.0.1:3100",
+  "concept": "ip-address",
+  "width": 390,
+  "frames": [
+    {
+      "lang": "ar",
+      "step": 3,
+      "file": "ip-address-before-s3-ar-390.png",
+      "stageTexts": {
+        "texts": [
+          "10",
+          "0",
+          "128",
+          "0",
+          "64",
+          "0",
+          "32",
+          "0",
+          "16",
+          "1",
+          "8",
+          "0",
+          "4",
+          "1",
+          "2",
+          "0",
+          "1",
+          "8 + 2 = 10"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 263
+          },
+          "clipPx": 23,
+          "svg": {
+            "t": 256.2,
+            "b": 446.3,
+            "h": 190.1
+          },
+          "svgOver": 22.3
+        },
+        "sum": {
+          "sum": {
+            "t": 403.4,
+            "b": 423.4
+          },
+          "card": null,
+          "sumInTree": true,
+          "cardInTree": false
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "step": 3,
+      "file": "ip-address-before-s3-en-390.png",
+      "stageTexts": {
+        "texts": [
+          "10",
+          "0",
+          "128",
+          "0",
+          "64",
+          "0",
+          "32",
+          "0",
+          "16",
+          "1",
+          "8",
+          "0",
+          "4",
+          "1",
+          "2",
+          "0",
+          "1",
+          "8 + 2 = 10"
+        ],
+        "terms": {
+          "frame": {
+            "t": 184,
+            "b": 424,
+            "ch": 240,
+            "sh": 256
+          },
+          "clipPx": 16,
+          "svg": {
+            "t": 249,
+            "b": 439.1,
+            "h": 190.1
+          },
+          "svgOver": 15.1
+        },
+        "sum": {
+          "sum": {
+            "t": 396.2,
+            "b": 416.2
+          },
+          "card": null,
+          "sumInTree": true,
+          "cardInTree": false
+        }
+      }
+    }
+  ]
+}

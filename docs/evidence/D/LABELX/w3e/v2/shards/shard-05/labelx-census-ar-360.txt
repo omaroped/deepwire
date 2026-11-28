@@ -1,0 +1,47 @@
+LABELX fleet census — FINISH-LINE "no label crossings at 3 widths" @ 1440/390/360 (bbox ∩ polyline / label∩label)
+scope: ALL courses · 8 concepts · langs=ar · viewports=360x740
+probe: VERBATIM extraction of tests/ci/fl18-net-3widths-label-crossing.test.mjs (w3e ← rb-label-crossing ← w2c's net law e4a0c030); occlusion-aware, BAND_GRACE 0.75 px, TEXT_TOL 2 px
+server: standalone production build (ensureStandaloneServer); settle 2400 ms at reduced motion; fonts cap 6 s (fallback-is-the-truth)
+run: 2026-11-06T07:08:36.761Z — selftest 4/4 PASS; hungSkips=1 fontsCapped=0 shots=12 (/home/user_skills/.deepwire/w3e/deepwire/docs/evidence/D/LABELX/w3e/v2/shards/shard-05/shots)
+rows: 20 total · 15 geometry finding row(s) across 2 concept(s) — REPORTS-ONLY (measure, fix nothing)
+
+RED robotics/rb-pid@360:ar:s1:label-crosses-line:الهدف المطلوب@71,231|path@116,229,129x11
+    «الهدف المطلوب» (71,231) crossed by a path sw=2.4 near (139,234)
+RED robotics/rb-pid@360:ar:s1:label-crosses-line:الهدف المطلوب@71,231|line@71,226,0x19
+    «الهدف المطلوب» (71,231) crossed by a line sw=3.4 near (71,230)
+RED robotics/rb-pid@360:ar:s1:label-crosses-label:المتحكم@240,224|PID@251,238
+    «المتحكم» (240,224) ∩ «PID» (251,238) by 22×2 px
+RED robotics/rb-pid@360:ar:s2:label-crosses-line:فجوة الخطأ@236,286|line@260,275,0x32
+    «فجوة الخطأ» (236,286) crossed by a line sw=2.0 near (260,286)
+RED robotics/rb-pid@360:ar:s3:label-crosses-line:نيوتن@283,305|path@85,322,209x17
+    «نيوتن» (283,305) crossed by a path sw=2.4 near (284,322)
+RED robotics/rb-pid@360:ar:s4:label-crosses-label:٢٠@305,284|الزمن · ث@281,297
+    «٢٠» (305,284) ∩ «الزمن · ث» (281,297) by 10×4 px
+RED robotics/rb-pid@360:ar:s4:label-crosses-label:P@289,318|I@291,330
+    «P» (289,318) ∩ «I» (291,330) by 6×4 px
+RED robotics/rb-pid@360:ar:s4:label-crosses-label:I@291,330|D@289,343
+    «I» (291,330) ∩ «D» (289,343) by 6×4 px
+RED robotics/rb-kinematics@360:ar:s3:label-crosses-line:١@157,361|line@143,347,17x20
+    «١» (157,361) crossed by a line sw=2.0 near (156,363)
+RED robotics/rb-kinematics@360:ar:s4:label-crosses-line:x@200,386|path@156,394,48x19
+    «x» (200,386) crossed by a path sw=1.4 near (201,394)
+RED robotics/rb-kinematics@360:ar:s4:label-crosses-line:y@177,363|line@180,378,0x13
+    «y» (177,363) crossed by a line sw=1.6 near (180,378)
+RED robotics/rb-kinematics@360:ar:s4:label-crosses-label:كل مفصل يدير الوصلات التي ب…@100,234|نجمع الحدود واحدًا واحدًا ح…@72,251
+    «كل مفصل يدير الوصلات التي ب…» (100,234) ∩ «نجمع الحدود واحدًا واحدًا ح…» (72,251) by 162×2 px
+RED robotics/rb-kinematics@360:ar:s5:label-crosses-line:R = ٠.٩٩ م@206,410|line@131,413,99x0
+    «R = ٠.٩٩ م» (206,410) crossed by a line sw=2.0 near (208,413)
+RED robotics/rb-kinematics@360:ar:s5:label-crosses-line:R = ٠.٩٩ م@206,410|line@208,413,6x7
+    «R = ٠.٩٩ م» (206,410) crossed by a line sw=1.6 near (213,413)
+RED robotics/rb-kinematics@360:ar:s5:label-crosses-line:R = ٠.٩٩ م@206,410|line@219,413,6x7
+    «R = ٠.٩٩ م» (206,410) crossed by a line sw=1.6 near (225,413)
+RED robotics/rb-ik@360:ar:s1:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-ik@360:ar:s2:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-ik@360:ar:s3:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-ik@360:ar:s4:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)
+RED robotics/rb-ik@360:ar:s5:stage-missing:stage
+    no rendered stage svg on the page (the scene chunk may be lazy — the driver retries once)

@@ -1,0 +1,113 @@
+{
+ "scope": {
+  "langs": [
+   "en"
+  ],
+  "vws": [
+   1440
+  ],
+  "concepts": 8
+ },
+ "rows": [
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«the command reaches the rob…» (950,501) crossed by a path sw=2.0 near (1125,501)",
+   "sig": "the command reaches the rob…@950,501|path@1075,435,51x153"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«the measurement rides home» (330,474) crossed by a path sw=2.0 near (343,492)",
+   "sig": "the measurement rides home@330,474|path@342,408,52x150"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "vw": 1440,
+   "lang": "en",
+   "step": 2,
+   "kind": "label-crosses-line",
+   "detail": "«the error gap» (907,507) crossed by a line sw=1.2 near (936,508)",
+   "sig": "the error gap@907,507|line@936,469,0x89"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«l1 = 0.42 m» (685,510) crossed by a line sw=1.2 near (748,526)",
+   "sig": "l1 = 0.42 m@685,510|line@710,514,50x45"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«2» (806,531) crossed by a line sw=1.2 near (816,545)",
+   "sig": "2@806,531|line@763,541,150x7"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-label",
+   "detail": "«1» (684,524) ∩ «l1 = 0.42 m» (685,510) by 10×3 px",
+   "sig": "1@684,524|l1 = 0.42 m@685,510"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 1440,
+   "lang": "en",
+   "step": 3,
+   "kind": "label-crosses-line",
+   "detail": "«1» (684,524) crossed by a line sw=2.0 near (684,525)",
+   "sig": "1@684,524|line@516,482,168x43"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 1440,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«x» (749,558) crossed by a path sw=1.4 near (750,570)",
+   "sig": "x@749,558|path@686,570,67x27"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "vw": 1440,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«y» (716,526) crossed by a line sw=1.6 near (720,547)",
+   "sig": "y@716,526|line@720,547,0x18"
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "vw": 1440,
+   "lang": "en",
+   "step": 4,
+   "kind": "label-crosses-line",
+   "detail": "«DWG RBT-09 · LOCALIZATION» (206,748) crossed by a line sw=1.0 near (351,753)",
+   "sig": "DWG RBT-09 · LOCALIZATION@206,748|line@344,753,7x13"
+  }
+ ]
+}

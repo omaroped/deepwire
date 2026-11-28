@@ -21,7 +21,7 @@ export const osi: BilingualConcept = {
     "tagline": "طبقات الشبكة السبع",
     "overview": [
       "حين تفتحون صفحة ويب، تشترك في اللحظة نفسها قوى لا ترونها: تطبيق يفهم الطلب، ومشفِّر يحفظ السر، وناقل يضمن الكمال، وموجِّه يعبر القارات، وكابل يحمل النبض. كيف يتفق مهندسو العالم على تقسيم هذا التعقيد فيما بينهم؟ الجواب الذي صاغته المنظمة الدولية للتوحيد القياسي (ISO) عام 1984 هو النموذج المرجعي للوصل البيني للأنظمة المفتوحة (OSI): سبع طبقات فوق بعضها، لكل طبقة مهمة واحدة، تقدم خدمتها لمن فوقها وتستقبل خدمة ممن تحتها.",
-      "تُعَدُّ الطبقات من الأسفل إلى الأعلى: الفيزيائية (Physical) تحوّل البتات إلى نبضات كهربائية أو ضوئية في السلك، وربط البيانات (Data Link) ينقل الإطارات داخل الشبكة المحلية بعناوين MAC. وفوقهما الشبكة (Network) وهي مسكن بروتوكول IP والتوجيه بين الشبكات، ثم النقل (Transport) حيث يعمل TCP و UDP على اكتمال الرسالة وترتيبها. وتعلوها الجلسة (Session) التي تفتح الحوار وتغلقه، والعرض (Presentation) الذي يترجم الصيغ ويتولى التشفير، وأخيرًا التطبيق (Application) وهو الطبقة التي تلامسها برامجكم مباشرة. وحين ترسلون رسالة، تنزل من السابعة إلى الأولى وتضيف كل طبقة ترويستها الخاصة حول المعطيات — وهذا هو التغليف (Encapsulation)، ولهذا يتغير اسم الحمولة من طبقة إلى أخرى: بيانات فمقاطع فحزم فإطارات فبتات.",
+      "تُعَدُّ الطبقات من الأسفل إلى الأعلى: الفيزيائية تحوّل البتات إلى نبضات كهربائية أو ضوئية في السلك، وربط البيانات ينقل الإطارات داخل الشبكة المحلية بعناوين MAC. وفوقهما الشبكة وهي مسكن بروتوكول IP والتوجيه بين الشبكات، ثم النقل حيث يعمل TCP و UDP على اكتمال الرسالة وترتيبها. وتعلوها الجلسة التي تفتح الحوار وتغلقه، والعرض الذي يترجم الصيغ ويتولى التشفير، وأخيرًا التطبيق وهو الطبقة التي تلامسها برامجكم مباشرة. وحين ترسلون رسالة، تنزل من السابعة إلى الأولى وتضيف كل طبقة ترويستها الخاصة حول المعطيات — وهذا هو التغليف، ولهذا يتغير اسم الحمولة من طبقة إلى أخرى: بيانات فمقاطع فحزم فإطارات فبتات.",
       "المفارقة أن الإنترنت لا يعمل بنموذج OSI أصلًا، بل بنموذج TCP/IP الأبسط ذي الطبقات الأربع الذي انتصر عمليًا في ثمانينيات القرن الماضي وتسعينياته. لكن OSI لم يمت قط: صار اللغة المشتركة التي يتهجى بها المهندسون المشكلات — «المشكلة في الطبقة الأولى» تعني كابلًا مفصولًا، و«في الطبقة الثالثة» تعني عنونةً وتوجيهًا، وهكذا يقفز التشخيص من طابق إلى طابق بدل الغرق في التفاصيل كلها معًا. وحين يعجز كل شيء، يمازح المهندسون بعضهم بأن العطل «في الطبقة الثامنة» — ويعنون بها المستخدم نفسه."
     ],
     "analogy": {
@@ -62,7 +62,7 @@ export const osi: BilingualConcept = {
     ],
     "realWorld": [
       "اعتمدت ISO نموذج OSI في معيارها 7498 عام 1984، وما زالت كتب الشبكات حول العالم تدرّس ترتيبه نفسه بعد أربعة عقود.",
-      "يحفظ طلاب الشبكات عبارة Please Do Not Throw Sausage Pizza Away لتذكر الطبقات السبع صعودًا من الفيزيائية إلى التطبيق.",
+      "يحفظ طلاب الشبكات عبارة «يرجى عدم رمي النقانق والبيتزا بعيدًا» لتذكر الطبقات السبع صعودًا من الفيزيائية إلى التطبيق.",
       "حين يمازح مهندسو الشبكات بأن العطل «في الطبقة الثامنة» فهم يعنون المستخدم نفسه — نكتة عالمية تحفظ مكان الطبقات السبع في ثقافة المهنة."
     ]
   },
@@ -139,7 +139,7 @@ export const osi: BilingualConcept = {
       {
         "id": "down",
         "title": "النزول والتغليف",
-        "narration": "الفكرة: في النزول يلتف كل طابق حول الرسالة بغلاف خاص به فتتسمك الحزمة طبقةً بعد طبقة: على المسرح نواة «الرسالة» من الطبقة 7 وحولها ست حلقات ملونة موسومة L6 إلى L1، حلقة لكل طابق تحتها. مثال بالأرقام: رسالة من 100 بايت — ⁦TCP⁩ يضيف ترويسة 20 بايت فتصير 120، و⁦IP⁩ يضيف 20 فتصير 140، و⁦Ethernet⁩ يضيف 14 في المقدمة و4 في الذيل (حقل ⁦FCS⁩) فيخرج إطار من 158 بايتًا (أحجام ترويسات حقيقية بلا خيارات؛ المسرح يرسم الأغلفة دون أحجام). خطأ شائع: أن الطبقات الست كلها تضيف ترويسة — لا؛ في الحزمة الفعلية تضيفها الطبقات 4 و3 و2 فقط، والمسرح يرسم حلقة لكل طابق للتعليم، أما الطبقة 1 فتحوّل الإطار إلى إشارات. في الواقع: يعرض ⁦Wireshark⁩ هذه الأغلفة بهذا الترتيب بالضبط: Ethernet ثم IPv4 ثم TCP ثم البيانات.",
+        "narration": "الفكرة: في النزول يلتف كل طابق حول الرسالة بغلاف خاص به فتتسمك الحزمة طبقةً بعد طبقة: على المسرح نواة «الرسالة» من الطبقة 7 وحولها ست حلقات ملونة موسومة L6 إلى L1، حلقة لكل طابق تحتها. مثال بالأرقام: رسالة من 100 بايت — ⁦TCP⁩ يضيف ترويسة 20 بايت فتصير 120، و⁦IP⁩ يضيف 20 فتصير 140، و⁦Ethernet⁩ يضيف 14 في المقدمة و4 في الذيل (حقل ⁦FCS⁩) فيخرج إطار من 158 بايتًا (أحجام ترويسات حقيقية بلا خيارات؛ المسرح يوسم كل حلقة بما أضافته من بايتات وبحجمها الجاري). خطأ شائع: أن الطبقات الست كلها تضيف ترويسة — لا؛ في الحزمة الفعلية تضيفها الطبقات 4 و3 و2 فقط، والمسرح يرسم حلقة لكل طابق للتعليم، أما الطبقة 1 فتحوّل الإطار إلى إشارات. في الواقع: يعرض ⁦Wireshark⁩ هذه الأغلفة بهذا الترتيب بالضبط: Ethernet ثم IPv4 ثم TCP ثم البيانات.",
         "duration": 13
       },
       {
@@ -158,20 +158,20 @@ export const osi: BilingualConcept = {
       },
       {
         "id": "top",
-        "title": "The upper floors: the world of software",
+        "title": "Upper floors: the world of software",
         "narration": "The idea: the top three floors are the world of software: on stage floors 7, 6 and 5 glow, each with a plate naming its job — your browser, then format translation and encryption, then managing the dialogue and closing it. Worked example: 3 floors out of 7 work inside the program itself, and none of them writes a network address; the address is written lower in the tower, at layer 3. Common mistake: that the browser itself is layer 7 — no; the browser is a program, and layer 7 is the protocol it speaks, such as HTTP, while a mail program speaks another protocol on the same layer. In real life: when you open a secure page, HTTP runs at layer 7 on top of TLS encryption, and that encryption is usually assigned to layer 6 of the model.",
         "duration": 11
       },
       {
         "id": "bottom",
-        "title": "The lower floors: the world of wires",
+        "title": "Lower floors: the world of wires",
         "narration": "The idea: the four lower floors are the world of wires: on stage floors 4, 3, 2 and 1 glow, each with its job beside it — ordering segments, then the IP address and the route, then the frame and the MAC around the neighborhood, then bits as pulses on the wire. Worked example: an IPv4 address at layer 3 is 32 bits long, a MAC address at layer 2 is 48 bits, i.e. 6 bytes, and the unit is called a segment at layer 4, a packet at 3, a frame at 2 and bits at 1. Common mistake: that the MAC address travels with the message from sender to final receiver — no; it changes at every hop between two neighbors, while the IP address stays the same. In real life: one Ethernet frame carries up to 1500 bytes of data, which is the usual MTU limit.",
         "duration": 12
       },
       {
         "id": "down",
         "title": "Descending and wrapping",
-        "narration": "The idea: on the way down each floor wraps the message in a wrapper of its own, so the packet thickens layer by layer: on stage the \"message\" core from layer 7 with six colored rings around it tagged L6 to L1, one ring per floor below it. Worked example: a 100-byte message — TCP adds a 20-byte header to make 120, IP adds 20 to make 140, and Ethernet adds 14 in front and 4 behind (the FCS field), so a 158-byte frame leaves (real header sizes without options; the stage draws the wrappers without sizes). Common mistake: that all six lower layers add a header — no; in a real packet only layers 4, 3 and 2 do, and the stage draws one ring per floor for teaching, while layer 1 turns the frame into signals. In real life: Wireshark shows these wrappers in exactly this order: Ethernet, then IPv4, then TCP, then the data.",
+        "narration": "The idea: on the way down each floor wraps the message in a wrapper of its own, so the packet thickens layer by layer: on stage the \"message\" core from layer 7 with six colored rings around it tagged L6 to L1, one ring per floor below it. Worked example: a 100-byte message — TCP adds a 20-byte header to make 120, IP adds 20 to make 140, and Ethernet adds 14 in front and 4 behind (the FCS field), so a 158-byte frame leaves (real header sizes without options; the stage tags each ring with its added bytes and running size). Common mistake: that all six lower layers add a header — no; in a real packet only layers 4, 3 and 2 do, and the stage draws one ring per floor for teaching, while layer 1 turns the frame into signals. In real life: Wireshark shows these wrappers in exactly this order: Ethernet, then IPv4, then TCP, then the data.",
         "duration": 13
       },
       {

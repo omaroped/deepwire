@@ -17,10 +17,10 @@ const RESULT_REPR = `'${PY_FUNCTIONS_SCENE_X5.trim().slice(1, -1)}'`;
    → result == 'أهلًا سارة' */
 export function ReturnVars({ labels: L, docked }: { labels: PyFunctionsLabels; docked: boolean }) {
   return (
-    <PyVarsTable x={30} y={250} w={220} title={L.varsTitle} rows={docked ? [{
-      name: "result", value: RESULT_REPR, fresh: true,
+    <PyVarsTable x={30} y={250} w={220} title={L.varsTitle} rows={[{
+      name: "result", value: RESULT_REPR, fresh: docked,
       valueNode: <CodeTspan text={RESULT_REPR} />,
-    }] : []} />
+    }]} />
   );
 }
 

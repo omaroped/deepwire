@@ -1,0 +1,69 @@
+✓ panel module exists
+✓ exports PyCodePanel
+✓ exports PyVarsTable
+✓ panel root carries data-dw-code
+✓ highlight bar painted BEFORE the rows (paint order)
+✓ panel bg painted before the bar (bg → bar → text)
+✗ no Arabic literals in the shared panel (found: YES) — got false, want true
+✓ py-loops: desktop scene imports the shared panel
+✓ py-functions: desktop scene imports the shared panel
+✓ py-lists: desktop scene imports the shared panel
+✓ py-dicts: desktop scene imports the shared panel
+✓ py-sets: desktop scene imports the shared panel
+✓ py-conditions: desktop scene imports the shared panel
+✓ py-tuples: desktop scene imports the shared panel
+✓ py-libraries: desktop scene imports the shared panel
+✓ py-files: desktop scene imports the shared panel
+✓ py-variables: desktop scene imports the shared panel
+✓ py-types: desktop scene imports the shared panel
+✓ py-modules: desktop scene imports the shared panel
+✓ py-oop: desktop scene imports the shared panel
+✓ py-exceptions: desktop scene imports the shared panel
+✓ py-operators: desktop scene imports the shared panel
+✓ py-loops uses BOTH the panel and the variables table
+✓ vars table marks the fresh write (green edge marker)
+✓ py-loops: renders <PyVarsTable or carries an explicit D15 skip marker
+✓ py-functions: renders <PyVarsTable or carries an explicit D15 skip marker
+✓ py-lists: renders <PyVarsTable or carries an explicit D15 skip marker
+✓ py-dicts: renders <PyVarsTable or carries an explicit D15 skip marker
+✓ py-sets: renders <PyVarsTable or carries an explicit D15 skip marker
+✓ py-conditions: renders <PyVarsTable or carries an explicit D15 skip marker
+✓ py-tuples: renders <PyVarsTable or carries an explicit D15 skip marker
+✓ py-libraries: renders <PyVarsTable or carries an explicit D15 skip marker
+✓ py-files: renders <PyVarsTable or carries an explicit D15 skip marker
+✓ py-variables: renders <PyVarsTable or carries an explicit D15 skip marker
+✓ py-types: renders <PyVarsTable or carries an explicit D15 skip marker
+✓ py-modules: renders <PyVarsTable or carries an explicit D15 skip marker
+✓ py-oop: renders <PyVarsTable or carries an explicit D15 skip marker
+✓ py-exceptions: renders <PyVarsTable or carries an explicit D15 skip marker
+✓ py-operators: renders <PyVarsTable or carries an explicit D15 skip marker
+✓ py-loops: all 5 panel usage(s) declare active= (no silent −1 bar)
+✓ py-functions: all 6 panel usage(s) declare active= (no silent −1 bar)
+✓ py-lists: all 4 panel usage(s) declare active= (no silent −1 bar)
+✓ py-dicts: all 4 panel usage(s) declare active= (no silent −1 bar)
+✓ py-sets: all 4 panel usage(s) declare active= (no silent −1 bar)
+✓ py-conditions: all 4 panel usage(s) declare active= (no silent −1 bar)
+✓ py-tuples: all 5 panel usage(s) declare active= (no silent −1 bar)
+✓ py-libraries: all 5 panel usage(s) declare active= (no silent −1 bar)
+✓ py-files: all 4 panel usage(s) declare active= (no silent −1 bar)
+✓ py-variables: all 5 panel usage(s) declare active= (no silent −1 bar)
+✓ py-types: all 5 panel usage(s) declare active= (no silent −1 bar)
+✓ py-modules: all 3 panel usage(s) declare active= (no silent −1 bar)
+✓ py-oop: all 3 panel usage(s) declare active= (no silent −1 bar)
+✓ py-exceptions: all 2 panel usage(s) declare active= (no silent −1 bar)
+✓ py-operators: all 5 panel usage(s) declare active= (no silent −1 bar)
+✓ py-files-kit.tsx: defines no competing local CodePanel
+✓ py-tuples-kit.tsx: defines no competing local CodePanel
+✓ py-variables-kit.tsx: defines no competing local CodePanel
+✓ py-libraries-kit.tsx: defines no competing local CodePanel
+✓ py-exceptions-kit.tsx: defines no competing local CodePanel
+✓ py-functions-kit.tsx: defines no competing local CodePanel
+✓ py-loops-kit.tsx: defines no competing local CodePanel
+✓ py-conditions-kit.tsx: defines no competing local CodePanel
+✓ py-operators-kit.tsx: defines no competing local CodePanel
+✓ py-oop-kit.tsx: defines no competing local CodePanel
+✓ py-modules-kit.tsx: defines no competing local CodePanel
+✓ py-dicts-kit.tsx: defines no competing local CodePanel
+✓ py-sets-kit.tsx: defines no competing local CodePanel
+✓ py-lists-kit.tsx: defines no competing local CodePanel
+✓ py-types-kit.tsx: defines no competing local CodePanel

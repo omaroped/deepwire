@@ -1,0 +1,8 @@
+40d70394ce329052a3c9d8fe0b52fd64  py-loops/py-loops-w360-s1-ar-AFTER.png
+3cd8627464ba506a744baf965251c46e  py-loops/py-loops-w360-s3-ar-AFTER.png
+75ce515c1072412c473780406eb01770  py-loops/py-loops-w360-s1-en-AFTER.png
+588a97a53cccb7c0da63f980780f509b  py-loops/py-loops-w360-s3-en-AFTER.png
+7056dcd1dfa22355525785bf3ff29535  py-loops/py-loops-w390-s1-ar-AFTER.png
+739053aa4728e3d9bbf230d103c01ab9  py-loops/py-loops-w390-s3-ar-AFTER.png
+e7c348347649ac8be56c9d088dc01cf2  py-loops/py-loops-w390-s1-en-AFTER.png
+4448a71ddbe87660e4ff24880b4ed210  py-loops/py-loops-w390-s3-en-AFTER.png

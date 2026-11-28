@@ -56,7 +56,7 @@ import {
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
-import { MStepConvert, MStepDc, MStepServo, MStepStepper, MStepChoose } from "./rb-actuators-scene-mobile";
+import { MActStage, MStepConvert, MStepDc, MStepServo, MStepStepper, MStepChoose } from "./rb-actuators-scene-mobile";
 
 /* the lesson's own numbers (content.yaml / signals laws): duty
    0.6 → ω 7.2 rad/s; one stepper pulse = 1.8°; the magnifier
@@ -72,28 +72,28 @@ const SVW = 500 - 2 * SCOPE_PAD_X; /* its inner span */
 
 export function RbActuatorsScene({ step, stepT = 0, labels }: GuidedSceneProps<RbActuatorsLabels>) {
   const L = labels;
-  /* 11-d (D11): at phone widths the desktop's 112 u cutaways halve and
-     every label falls under the 12 px law. The mobile composition is
-     authored AT the phone width (390×680 stacked — the rb-localization
-     6-d / rb-planning 9-d pattern). The hook is SSR-safe: the first
-     client render matches the server's desktop tree. */
+  /* FL63-r9 (w5c): at phone widths the stage svg OWNS the bounded
+     first-view band — the M-steps render the desktop 960×540 viewBox
+     full-width (≈ 201/174 css tall at 390/360, inside the 240/184
+     band) with the teaching panel docked into the narration card
+     (the accepted rb-fsm / rb-see-think-act pattern). The hook is
+     SSR-safe: the first client render matches the server's tree. */
   const narrow = useNarrowViewport(640);
   if (narrow) {
     return (
-      <Scene title={L.title} dwg="DWG RBT-05 · MOTORS" accentVar={ACC} w={390} h={680}>
-        <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
+      <MActStage labels={L}>
         {step === 0 ? <MStepConvert labels={L} stepT={stepT} /> : null}
         {step === 1 ? <MStepDc labels={L} stepT={stepT} /> : null}
         {step === 2 ? <MStepServo labels={L} stepT={stepT} /> : null}
         {step === 3 ? <MStepStepper labels={L} stepT={stepT} /> : null}
         {step === 4 ? <MStepChoose labels={L} stepT={stepT} /> : null}
-      </Scene>
+      </MActStage>
     );
   }
   const hints = [L.s1Hint, L.s2Hint, L.s3Hint, L.s4Hint, L.s5Hint];
   return (
     <Scene title={L.title} dwg="DWG RBT-05 · MOTORS" accentVar={ACC}>
-      <Lbl x={480} y={30} size={20} weight={700}>{L.title}</Lbl>
+      <Lbl x={480} y={36} size={20} weight={700}>{L.title}</Lbl>
       <Lbl x={480} y={56} size={14} fill="var(--ink-2)">{hints[step] ?? L.s1Hint}</Lbl>
       {step === 0 ? <StepConvert labels={L} stepT={stepT} /> : null}
       {step === 1 ? <StepDc labels={L} stepT={stepT} /> : null}
@@ -216,12 +216,12 @@ function StepServo({ labels: L, stepT }: { labels: RbActuatorsLabels; stepT: num
       <CutawayServo cx={250} cy={310} wiperDeg={ang} />
       <Leader x1={128} y1={262} x2={172} y2={294} />
       <Lbl x={100} y={254} size={14} weight={700} fill={CYAN}>{L.servoMotorLabel}</Lbl>
-      <Leader x1={128} y1={326} x2={199} y2={313} />
+      <Leader x1={148} y1={322} x2={199} y2={313} />
       <Lbl x={100} y={334} size={14} weight={700} fill={VIOLET}>{L.servoGearsLabel}</Lbl>
-      <Leader x1={132} y1={398} x2={172} y2={366} />
+      <Leader x1={166} y1={394} x2={172} y2={366} />
       <Lbl x={110} y={408} size={14} weight={700} fill={VIOLET}>{L.servoPotLabel}</Lbl>
       <Leader x1={388} y1={356} x2={366} y2={313} />
-      <Lbl x={415} y={364} size={14} weight={700} fill="var(--ink-2)">{L.servoShaftLabel}</Lbl>
+      <Lbl x={448} y={364} size={14} weight={700} fill="var(--ink-2)">{L.servoShaftLabel}</Lbl>
       <Lbl x={250} y={452} size={15} weight={700} fill={ACC}>{L.nameServo}</Lbl>
       <ServoArm cx={655} cy={245} r={95} deg={ang} />
       <Chip x={655} y={402} label={readout} color={VIOLET} fontSize={14} glow />
@@ -298,7 +298,7 @@ function StepChoose({ labels: L, stepT }: { labels: RbActuatorsLabels; stepT: nu
       <Chip x={215} y={470} label={L.jobDc} color={CYAN} fontSize={14} />
       <Leader x1={230} y1={456} x2={352} y2={444} />
       <Chip x={170} y={300} label={L.jobServo} color={AMBER} fontSize={14} />
-      <Leader x1={248} y1={306} x2={392} y2={358} />
+      <Leader x1={252} y1={318} x2={392} y2={358} />
       <Chip x={665} y={300} label={L.jobStepper} color={GREEN} fontSize={14} />
       <Leader x1={560} y1={304} x2={488} y2={291} />
       <Note x={775} y={112} w={165} title={L.legTitle} lines={[L.legTorque, L.legSpeed, L.legPrecision]} color={ACC} size={14} />

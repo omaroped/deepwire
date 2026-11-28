@@ -62,7 +62,7 @@ function StepBlueprint({ labels: L }: { labels: PyOopLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s1Hint}</Lbl>
-      <BlueprintFrame x={250} y={150} w={460} h={310} tab={L.className} tabW={170} delay={0.3} grid />
+      <BlueprintFrame x={250} y={150} w={460} h={310} tab={L.className} tabW={170} delay={0.3} />
       <Fade delay={0.6}><ClassCode x={14} y={160} w={226} line={[["class ", AMBER], ["Robot", ACC], [":", "var(--ink-2)"]]} name="Robot" title={L.varsTitle} /></Fade>
       {/* attributes drawn on paper — names only, no values (no instances) */}
       <Fade delay={1.15}><Lbl x={370} y={194} size={12.5} weight={700} fill={VIOLET}>{L.attributes}</Lbl></Fade>
@@ -326,9 +326,11 @@ function StepSuper({ labels: L, stepT }: { labels: PyOopLabels; stepT: number })
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s5Hint}</Lbl>
       {/* the D15 shared panel — the child's __init__; the authored green
           flash stays (the super()-call semantic, painted after the rows
-          exactly as accepted, re-tracked onto the 26 u row pitch) */}
+          exactly as accepted, re-tracked onto the 26 u row pitch); the
+          bar STEPS to line 3 `self.altitude = 0` when the child
+          continues (ORDERS c58ed614 item 1, the settled-state truth) */}
       <Fade delay={0.25} y={-8}>
-        <PyCodePanel x={240} y={149} w={480} size={13.5} active={1} lines={[
+        <PyCodePanel x={240} y={149} w={480} size={13.5} active={u >= 0.72 ? 2 : 1} lines={[
           <text key="init-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
             <tspan fill={AMBER}>def </tspan>
             <tspan fill={CYAN}>__init__</tspan>
@@ -342,6 +344,12 @@ function StepSuper({ labels: L, stepT }: { labels: PyOopLabels; stepT: number })
             <tspan fill="var(--ink-2)">(</tspan>
             <tspan fill={VIOLET}>name</tspan>
             <tspan fill="var(--ink-2)">)</tspan>
+          </text>,
+          <text key="alt-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>self</tspan>
+            <tspan fill={VIOLET}>.altitude</tspan>
+            <tspan fill="var(--ink-2)"> = </tspan>
+            <tspan fill={CYAN}>0</tspan>
           </text>,
         ]} />
         <rect x={258} y={176} width={212} height={26} rx={6} fill={GREEN} opacity={flash * 0.16} />
@@ -377,7 +385,8 @@ function StepSuper({ labels: L, stepT }: { labels: PyOopLabels; stepT: number })
       {/* D15 §8: self's attributes appear as each init writes them */}
       <Fade delay={0.8}>
         <PyVarsTable x={690} y={372} w={250} title={L.varsTitle} rows={[
-          ...(pRow > 0 ? [{ name: "self.name", value: NAME_V }, { name: "self.battery", value: "100", fresh: aRow <= 0 }] : []),
+          { name: "self.name", value: NAME_V },
+          { name: "self.battery", value: "100", fresh: pRow > 0 && aRow <= 0 },
           ...(aRow > 0 ? [{ name: "self.altitude", value: "0", fresh: true }] : []),
         ]} />
       </Fade>

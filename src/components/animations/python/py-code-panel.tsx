@@ -38,8 +38,8 @@ export type PyCodeTok = [string, string];
 /** ORDERS 08:08 — the CODE-ORDER literal value for a vars cell.
  *  A list literal rendered as ONE plain string under Lbl flips the cell
  *  rtl (textDir), and UAX#9 N1 then merges the quoted items into one RTL
- *  run — the cell prints the mirror (['هيل', 'قهوة'] for code
- *  ['قهوة', 'هيل']; the reopened 07:20 defect, born RED in
+ *  run — the cell prints the mirror ([item2, item1] for code
+ *  [item1, item2]; the reopened 07:20 defect, born RED in
  *  tests/ci/py-lists-cell-order.test.mjs). The fix rides the valueNode
  *  path: the cell is ONE LTR isolate (direction:ltr +
  *  unicode-bidi:isolate on the text element) and every quoted literal
@@ -50,7 +50,7 @@ export type PyCodeTok = [string, string];
 export function PyLitValue({ open, close, items, sep = ", " }: {
   open: string;
   close: string;
-  /** the quoted literals IN CODE ORDER ("تمر" / 'قهوة' / ("جدة")) */
+  /** the quoted literals IN CODE ORDER ("item1" / 'item2' / ("item3")) */
   items: string[];
   sep?: string;
 }) {
@@ -85,14 +85,16 @@ export function PyCodePanel({
   title,
   stroke,
   contFrom,
+  rowH = ROW_H,
+  padX = PAD_X,
 }: {
   x: number;
   y: number;
-  /** panel width — rows are inset by PAD_X, the highlight bar
-      spans w − 2·PAD_X (never wider than the panel) */
+  /** panel width — rows are inset by padX, the highlight bar
+      spans w − 2·padX (never wider than the panel) */
   w: number;
   /** the code, one entry per line: either a token list rendered
-      left-to-right from x + PAD_X, or a ready ReactNode for the
+      left-to-right from x + padX, or a ready ReactNode for the
       special-island rows (a Q3.5 CodeTspan Arabic argument, e.g.
       py-loops' else print line) */
   lines: Array<PyCodeTok[] | React.ReactNode>;
@@ -117,8 +119,12 @@ export function PyCodePanel({
       fails). ZERO pixel change: an attribute on the row wrapper
       only. One wrapped statement per panel group. */
   contFrom?: number;
+  /** optional row height override (default 26) */
+  rowH?: number;
+  /** optional horizontal text inset override (default 16) */
+  padX?: number;
 }) {
-  const h = lines.length * ROW_H + 2 * BAR_PAD_Y + (title ? 24 : 0);
+  const h = lines.length * rowH + 2 * BAR_PAD_Y + (title ? 24 : 0);
   const rowsY = y + (title ? 24 : 0);
   const numW = lineNumbers ? 26 : 0;
   const inRange = active >= 0 && active < lines.length;
@@ -126,7 +132,7 @@ export function PyCodePanel({
     <g data-dw-code="true">
       <rect x={x} y={y} width={w} height={h} rx={10} fill="var(--panel)" stroke={stroke ?? "var(--ink-3)"} strokeWidth={stroke ? 1.6 : 1} opacity={0.98} />
       {title ? (
-        <Lbl x={x + PAD_X} y={y + 14} size={size * 0.78} anchor="start" fill="var(--ink-3)">
+        <Lbl x={x + padX} y={y + 14} size={size * 0.78} anchor="start" fill="var(--ink-3)">
           {title}
         </Lbl>
       ) : null}
@@ -135,9 +141,9 @@ export function PyCodePanel({
       {inRange ? (
         <motion.rect
           x={x + 6}
-          y={rowsY + active * ROW_H + BAR_PAD_Y}
+          y={rowsY + active * rowH + BAR_PAD_Y}
           width={w - 12}
-          height={ROW_H - 2 * BAR_PAD_Y}
+          height={rowH - 2 * BAR_PAD_Y}
           rx={6}
           fill="var(--mod-python)"
           opacity={0.16}
@@ -147,18 +153,18 @@ export function PyCodePanel({
         />
       ) : null}
       {lines.map((line, i) => {
-        const ry = rowsY + i * ROW_H + ROW_H / 2 + 1;
+        const ry = rowsY + i * rowH + rowH / 2 + 1;
         const isTokens = Array.isArray(line);
         const cont = contFrom !== undefined && i > contFrom;
         return (
           <g key={i} data-dw-cont={cont ? String(contFrom) : undefined}>
             {lineNumbers ? (
-              <Lbl x={x + PAD_X} y={ry} size={size * 0.8} anchor="start" fill="var(--ink-3)">
+              <Lbl x={x + padX} y={ry} size={size * 0.8} anchor="start" fill="var(--ink-3)">
                 {String(i + 1)}
               </Lbl>
             ) : null}
             {isTokens ? (
-              <Lbl x={x + PAD_X + numW} y={ry} size={size} anchor="start" fill="var(--stage-ink)">
+              <Lbl x={x + padX + numW} y={ry} size={size} anchor="start" fill="var(--stage-ink)">
                 {(line as PyCodeTok[]).map((t, k) => (
                   <tspan key={k} fill={t[1]}>
                     {t[0]}
@@ -166,7 +172,7 @@ export function PyCodePanel({
                 ))}
               </Lbl>
             ) : (
-              <g transform={`translate(${x + PAD_X + numW} ${ry})`}>{line as React.ReactNode}</g>
+              <g transform={`translate(${x + padX + numW} ${ry})`}>{line as React.ReactNode}</g>
             )}
           </g>
         );

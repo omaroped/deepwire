@@ -82,7 +82,12 @@ export function MStepLearn({ labels: L }: { labels: RouterSwitchLabels }) {
                   {r.port}
                 </Lbl>
               </g>
-              <Lbl x={310} y={273 + i * 50} size={38} fill="var(--ink-2)" anchor="middle">←</Lbl>
+              {/* FL121 15:25 nit: x 310 -> 300 — the «←» ink (half-width
+                  19 u at 38 u) grazed the widest MAC ink «3C:5A:B4»
+                  (anchor end 490, measured left edge 325.3 u): air
+                  −3.7 u = −1.4 px at both phone widths. −10 u gives
+                  5.8 u ≈ 2 px of real air (Law 13 pins it). */}
+              <Lbl x={300} y={273 + i * 50} size={38} fill="var(--ink-2)" anchor="middle">←</Lbl>
               <g data-dw-rtl="start">
                 <Lbl x={490} y={273 + i * 50} size={38} weight={700} anchor="end" fill={r.color}>
                   {r.mac}

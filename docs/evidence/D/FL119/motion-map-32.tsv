@@ -1,0 +1,33 @@
+finding	file	line	carrier	class	owner	evidence
+ambient/rb-frames: unmapped animate:1	src/components/animations/ambient/robotics/rb-frames-loop.tsx	107	circle	REAL new mover	w8b	SMIL 3->11 since baseline bd39111a
+ambient/rb-frames: unmapped animate:2	src/components/animations/ambient/robotics/rb-frames-loop.tsx	108	circle	REAL new mover	w8b	SMIL 3->11
+ambient/rb-frames: unmapped animate:3	src/components/animations/ambient/robotics/rb-frames-loop.tsx	111	circle	REAL new mover	w8b	SMIL 3->11
+ambient/rb-frames: unmapped animate:4	src/components/animations/ambient/robotics/rb-frames-loop.tsx	112	circle	REAL new mover	w8b	SMIL 3->11
+ambient/rb-frames: unmapped animate:5	src/components/animations/ambient/robotics/rb-frames-loop.tsx	167	circle	REAL new mover	w8b	SMIL 3->11
+ambient/rb-frames: unmapped animate:6	src/components/animations/ambient/robotics/rb-frames-loop.tsx	168	circle	REAL new mover	w8b	SMIL 3->11
+ambient/rb-frames: unmapped animate:7	src/components/animations/ambient/robotics/rb-frames-loop.tsx	171	circle	REAL new mover	w8b	SMIL 3->11
+ambient/rb-frames: unmapped animate:8	src/components/animations/ambient/robotics/rb-frames-loop.tsx	172	circle	REAL new mover	w8b	SMIL 3->11
+ambient/rb-vision: unmapped animate:2	src/components/animations/ambient/robotics/rb-vision-loop.tsx	155	circle	REAL new mover	w8b	SMIL 2->6
+ambient/rb-vision: unmapped animate:3	src/components/animations/ambient/robotics/rb-vision-loop.tsx	156	circle	REAL new mover	w8b	SMIL 2->6
+ambient/rb-vision: unmapped animate:4	src/components/animations/ambient/robotics/rb-vision-loop.tsx	159	circle	REAL new mover	w8b	SMIL 2->6
+ambient/rb-vision: unmapped animate:5	src/components/animations/ambient/robotics/rb-vision-loop.tsx	160	circle	REAL new mover	w8b	SMIL 2->6
+ambient/rb-ros: unmapped animateMotion:1	src/components/animations/ambient/robotics/rb-ros-loop.tsx	53	circle	REAL new mover	w8b	SMIL 1->7
+ambient/rb-ros: unmapped animate:1	src/components/animations/ambient/robotics/rb-ros-loop.tsx	62	circle	REAL new mover	w8b	SMIL 1->7
+ambient/rb-ros: unmapped animate:2	src/components/animations/ambient/robotics/rb-ros-loop.tsx	122	circle	REAL new mover	w8b	SMIL 1->7
+ambient/rb-ros: unmapped animate:3	src/components/animations/ambient/robotics/rb-ros-loop.tsx	123	circle	REAL new mover	w8b	SMIL 1->7
+ambient/rb-ros: unmapped animate:4	src/components/animations/ambient/robotics/rb-ros-loop.tsx	126	circle	REAL new mover	w8b	SMIL 1->7
+ambient/rb-ros: unmapped animate:5	src/components/animations/ambient/robotics/rb-ros-loop.tsx	127	circle	REAL new mover	w8b	SMIL 1->7
+ambient/rb-ai: unmapped animate:2	src/components/animations/ambient/robotics/rb-ai-loop.tsx	116	circle	REAL new mover	w8b	SMIL 3->11
+ambient/rb-ai: unmapped animate:3	src/components/animations/ambient/robotics/rb-ai-loop.tsx	117	circle	REAL new mover	w8b	SMIL 3->11
+ambient/rb-ai: unmapped animate:4	src/components/animations/ambient/robotics/rb-ai-loop.tsx	120	circle	REAL new mover	w8b	SMIL 3->11
+ambient/rb-ai: unmapped animate:5	src/components/animations/ambient/robotics/rb-ai-loop.tsx	121	circle	REAL new mover	w8b	SMIL 3->11
+ambient/rb-ai: unmapped animate:6	src/components/animations/ambient/robotics/rb-ai-loop.tsx	167	circle	REAL new mover	w8b	SMIL 3->11
+ambient/rb-ai: unmapped animate:7	src/components/animations/ambient/robotics/rb-ai-loop.tsx	168	circle	REAL new mover	w8b	SMIL 3->11
+ambient/rb-ai: unmapped animate:8	src/components/animations/ambient/robotics/rb-ai-loop.tsx	171	circle	REAL new mover	w8b	SMIL 3->11
+ambient/rb-ai: unmapped animate:9	src/components/animations/ambient/robotics/rb-ai-loop.tsx	172	circle	REAL new mover	w8b	SMIL 3->11
+guided/py-types: unmapped motion.g#42	src/components/animations/python/py-types-scene.tsx	340	motion.g	REAL new mover	w7c	FL52 redraw; motion elems 42->43
+guided/py-conditions: unmapped motion.rect#2	src/components/animations/python/py-conditions-scene.tsx	191	motion.rect	REAL new mover	D15/w1i	shared-panel steps; rects 1->2 unmapped
+guided/py-loops: unmapped motion.g#21	src/components/animations/python/py-loops-scene.tsx	318	motion.g	REAL new mover	D15/w1i	shared-panel steps; g#21-23 appended
+guided/py-loops: unmapped motion.g#22	src/components/animations/python/py-loops-scene.tsx	324	motion.g	REAL new mover	D15/w1i	shared-panel steps
+guided/py-loops: unmapped motion.g#23	src/components/animations/python/py-loops-scene.tsx	334	motion.g	REAL new mover	D15/w1i	shared-panel steps
+guided/py-libraries: unmapped motion.g#26	src/components/animations/python/py-libraries-scene.tsx	334	motion.g	REAL new mover	D15/w1i	shared-panel steps; g#26 appended

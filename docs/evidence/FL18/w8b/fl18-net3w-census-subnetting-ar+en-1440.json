@@ -1,0 +1,64 @@
+{
+ "scope": {
+  "course": "networking",
+  "langs": [
+   "ar",
+   "en"
+  ],
+  "vws": [
+   1440
+  ]
+ },
+ "rows": [
+  {
+   "course": "networking",
+   "id": "subnetting",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«.16» (868,594) crossed by a circle sw=2.0 near (872,596)",
+   "sig": ".16@868,594|circle@552,356,337x337"
+  },
+  {
+   "course": "networking",
+   "id": "subnetting",
+   "vw": 1440,
+   "lang": "ar",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«.12» (868,436) crossed by a circle sw=2.0 near (868,444)",
+   "sig": ".12@868,436|circle@552,356,337x337"
+  },
+  {
+   "course": "networking",
+   "id": "subnetting",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«.16» (868,594) crossed by a circle sw=2.0 near (872,596)",
+   "sig": ".16@868,594|circle@552,356,337x337"
+  },
+  {
+   "course": "networking",
+   "id": "subnetting",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«one broadcast domain» (653,364) crossed by a circle sw=2.0 near (654,370)",
+   "sig": "one broadcast domain@653,364|circle@552,356,337x337"
+  },
+  {
+   "course": "networking",
+   "id": "subnetting",
+   "vw": 1440,
+   "lang": "en",
+   "step": 1,
+   "kind": "label-crosses-line",
+   "detail": "«.12» (868,436) crossed by a circle sw=2.0 near (868,444)",
+   "sig": ".12@868,436|circle@552,356,337x337"
+  }
+ ]
+}

@@ -32,14 +32,14 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
       conceptId: "rb-localization",
       type: "mcq",
       prompt: {
-        ar: "في الخطوة ٣ (الرصد): شعاعات متقطعة تمدّها يد الروبوت نحو المعلّمات المرقّمة، ومعظم الجسيمات خافتة وعدد قليل منها ثقيل ومضيء. لماذا خفت معظمها وثقل ذلك القليل؟",
+        ar: "في الخطوة 3 (الرصد): شعاعات متقطعة تمدّها يد الروبوت نحو المعلّمات المرقّمة، ومعظم الجسيمات خافتة وعدد قليل منها ثقيل ومضيء. لماذا خفت معظمها وثقل ذلك القليل؟",
         en: "In step 3 (sensing): dashed rays reach from the robot toward the numbered landmarks, most particles have faded and a few stand heavy and glowing. Why did most fade while that few grew heavy?",
       },
       options: {
         ar: [
           "لأن مسافاتها المتوقعة إلى المعلمات الأربع تطابق ما قاسه الروبوت فعلًا",
           "لأنها جسيمات قديمة تنتهي صلاحيتها كلما طال الزمن",
-          "لأنها الأقرب إلى المعلم ١ وحده، فرفع الحلّال وزنها",
+          "لأنها الأقرب إلى المعلم 1 وحده، فرفع الحلّال وزنها",
           "لأن الحلّال يخفيها عمدًا لتوفير قوة الحساب",
         ],
         en: [
@@ -65,7 +65,7 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       correctIndex: 0,
       explanation: {
-        ar: "الوزن ثمنُ المطابقة: الجسيم الذي تنبأ بمسافات قريبة من ٢٫٩٥ و٥٫٢٦ و٥٫٤٤ و٣٫٥٥ أمتار إلى المعلمات الأربع يثقل، وما خالفها يخفت. لا صلاحية بالزمن، ولا وزن لقرب معلم واحد، ولا اقتصاد حساب في القرار.",
+        ar: "الوزن ثمنُ المطابقة: الجسيم الذي تنبأ بمسافات قريبة من 2٫95 و5٫26 و5٫44 و3٫55 أمتار إلى المعلمات الأربع يثقل، وما خالفها يخفت. لا صلاحية بالزمن، ولا وزن لقرب معلم واحد، ولا اقتصاد حساب في القرار.",
         en: "Weight is the price of agreement: a particle predicting ranges near 2.95, 5.26, 5.44 and 3.55 metres to the four landmarks grows heavy; a contradiction fades. Not expiry by time, not closeness to one landmark, not compute thrift.",
       },
     },
@@ -81,7 +81,7 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
       conceptId: "rb-localization",
       type: "mcq",
       prompt: {
-        ar: "في الخطوة ٤ (إعادة الاشتقاق): معظم الغرفة خاوية، وحول الروبوت عنقود كثيف تحتضنه هالة بيضاوية بنفسجية متقطعة، وتحته شارة «الخطأ ١٢ سم · ٦٠٪ ضمن ٢٨ سم». ماذا حدث بين هذه الحالة وحالة الخطوة ٢ المنتشرة؟",
+        ar: "في الخطوة 4 (إعادة الاشتقاق): معظم الغرفة خاوية، وحول الروبوت عنقود كثيف تحتضنه هالة بيضاوية بنفسجية متقطعة، وتحته شارة «الخطأ 12 سم · 60٪ ضمن 28 سم». ماذا حدث بين هذه الحالة وحالة الخطوة 2 المنتشرة؟",
         en: "In step 4 (resampling): most of the room is empty, a dense cluster hugs the robot under a dashed violet ellipse, and the chip reads «error 12 cm · 60% within 28 cm». What happened between this state and the spread one of step 2?",
       },
       options: {
@@ -114,7 +114,7 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       correctIndex: 0,
       explanation: {
-        ar: "من حالة الانتشار إلى حالة التقارب: الرصد وزن الجسيمات بمطابقة مسافات المعلمات، ثم إعادة الاشتقاق حذفت الخافت ونسخت الثقيل — يبقى العدد ٢٠٠ لكن النسخ تتكدس حول الأرجح تحت القطع الناقص. لا إعادة انتشار عشوائي — ذلك عمل الخطف.",
+        ar: "من حالة الانتشار إلى حالة التقارب: الرصد وزن الجسيمات بمطابقة مسافات المعلمات، ثم إعادة الاشتقاق حذفت الخافت ونسخت الثقيل — يبقى العدد 200 لكن النسخ تتكدس حول الأرجح تحت القطع الناقص. لا إعادة انتشار عشوائي — ذلك عمل الخطف.",
         en: "Sensing weighted the particles by matching landmark ranges; resampling dropped the faint and copied the heavy — the count stays 200 but copies crowd the likeliest under the ellipse. Random re-spread is the kidnap's job, not resampling's.",
       },
     },
@@ -156,7 +156,7 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       correctIndex: 0,
       explanation: {
-        ar: "الحركة تنبئ أين تذهب الجسيمات وتنشرها — وبعدها صار الخطأ ١٫٥ متر — والرصد يزنها بالمسافات فيهبط إلى ٠٫١٢ متر. ولا يعوّض أحدهما الآخر: بلا حركة لا فرضيات جديدة تُختبر، وبلا رصد لا يصحّح شيء مهما دقّ العدّ.",
+        ar: "الحركة تنبئ أين تذهب الجسيمات وتنشرها — وبعدها صار الخطأ 1٫5 متر — والرصد يزنها بالمسافات فيهبط إلى 0٫12 متر. ولا يعوّض أحدهما الآخر: بلا حركة لا فرضيات جديدة تُختبر، وبلا رصد لا يصحّح شيء مهما دقّ العدّ.",
         en: "Motion predicts where particles go and spreads them — error 1.5 metres after it; sensing weighs them by the ranges and the error falls to 0.12 metres. Neither replaces the other: no motion, no new hypotheses; no sensing, no correction.",
       },
     },

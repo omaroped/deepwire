@@ -66,7 +66,7 @@ export const RB_LOCALIZATION_SCENE_LABELS: Record<"ar" | "en", RbLocalizationLab
     s3Hint: "قياس المسافات إلى المعالم يُوزِن الفرضيات",
     senseChip: "المتوافق يضيء",
     s4Hint: "الثقيل يُنسخ، والخافت يزول",
-    fixChip: "الخطأ {e} · ٦٠٪ ضمن {r}",
+    fixChip: "الخطأ {e} · 60٪ ضمن {r}",
     s5Hint: "الحركة تُوسّع، والرصد يُضيّق — أربع دورات",
     plotTitle: "خطأ التقدير (م)",
     amclCaption: "في الواقع: عقدة AMCL في حزمة nav2 بنظام ROS",

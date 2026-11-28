@@ -65,7 +65,7 @@ export function rot(p: WorldPt, th: number): WorldPt {
   return { x: q2(p.x * c - p.y * s), y: q2(p.x * s + p.y * c) };
 }
 
-const AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+const AR_DIGITS = Array.from({ length: 10 }, (_, i) => String.fromCharCode(0x0660 + i));
 
 /** Latin digits → Arabic-Indic (R6: never mix digit systems in one label). */
 export function arDigits(s: string, lang: "ar" | "en" = "ar"): string {

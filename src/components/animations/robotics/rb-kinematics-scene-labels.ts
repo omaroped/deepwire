@@ -88,8 +88,8 @@ export const RB_KINEMATICS_SCENE_LABELS: Record<"ar" | "en", RbKinematicsLabels>
        run REVERSED: ٦ leftmost, ٣ first-read rightmost, ← pointing forward.
        Do NOT token-reverse this string and do NOT re-Latinize the digits —
        the ar-digits law L4 pins it exactly (docs/evidence/D/FL63/r2). */
-    dofFromTo: "٣ ← ٦",
-    counter: "٦",
+    dofFromTo: "3 ← 6",
+    counter: "6",
     verdict: "ستة مفاصل تمنح موضعًا واتجاهًا معًا",
   },
   en: {

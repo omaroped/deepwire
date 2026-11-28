@@ -14,8 +14,8 @@ export const RB_ROS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
   ar: {
     ariaTitle: "سلكان بين ثلاث عقد: صورة تجري من الكاميرا إلى المخطِّط، وأوامر سرعة تجري منه إلى المشغّل فتدور العجلة — ونقاط الرسائل لا تتوقف",
     capDots: "نقاط الرسائل لا تتوقف",
-    hzImage: "٣٠ هرتز",
-    hzCmd: "٢٠ هرتز",
+    hzImage: "30 هرتز",
+    hzCmd: "20 هرتز",
   },
   en: {
     ariaTitle: "Two wires between three nodes: an image runs from the camera to the planner, speed commands run from it to the driver and the wheel turns — the message dots never stop",

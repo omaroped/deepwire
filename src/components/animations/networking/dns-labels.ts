@@ -74,7 +74,7 @@ export const DNS_SCENE_LABELS: Record<"ar" | "en", DNSLabels> = {
        «١ ← ٢ ← ٣» renders as ٣ ← ٢ ← ١ (١ rightmost = the RTL reading
        start, arrows pointing the reading direction), the geometry the
        accepted Western r2 frame drew. The source reads item ← next. */
-    questionsValue: "١ ← ٢ ← ٣",
+    questionsValue: "1 ← 2 ← 3",
     qDesk: ["من يعرف نطاق ⁦.com⁩ ؟ (⁦com. NS⁩)", "من يعرف example.com ؟ (⁦example.com. NS⁩)", "ما عنوانه؟ (⁦example.com. A⁩)"],
     rowsChain: [["⁦1⁩ · QTYPE ⁦NS⁩", "⁦com.⁩"], ["⁦2⁩ · QTYPE ⁦NS⁩", "⁦example.com.⁩"], ["⁦3⁩ · QTYPE ⁦A⁩", "⁦example.com.⁩"]],
     referralNs: "⁦NS a.gtld-servers.net · 192.5.6.30⁩",

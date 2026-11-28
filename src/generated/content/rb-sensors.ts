@@ -207,7 +207,7 @@ export const rbSensors: BilingualConcept = {
     },
     {
       "id": "lidar-countdown",
-      "ar": "قراءة المسافة تنخفض مع كل اقتراب حتى تستقر عند ٤٠ سم",
+      "ar": "قراءة المسافة تنخفض مع كل اقتراب حتى تستقر عند 40 سم",
       "en": "the distance readout falls with every approach until it settles at 40 cm",
       "steps": [
         4

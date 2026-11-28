@@ -154,9 +154,9 @@ export function MStageBadges({ labels: L }: { labels: RbPlanningLabels }) {
     <g>
       {[{ c: sa, col: GREEN, mark: L.startMark }, { c: ga, col: VIOLET, mark: L.goalMark }].map((b, i) => (
         <g key={`b${i}`}>
-          <rect x={b.c.x - 32} y={b.c.y - 32} width={64} height={64} rx={32} fill="var(--card)" />
-          <circle cx={b.c.x} cy={b.c.y} r={32} fill={b.col} opacity={0.22} />
-          <circle cx={b.c.x} cy={b.c.y} r={32} fill="none" stroke={b.col} strokeWidth={3} />
+          <rect x={b.c.x - 40} y={b.c.y - 40} width={80} height={80} rx={40} fill="var(--card)" />
+          <circle cx={b.c.x} cy={b.c.y} r={40} fill={b.col} opacity={0.22} />
+          <circle cx={b.c.x} cy={b.c.y} r={40} fill="none" stroke={b.col} strokeWidth={3} />
           <Lbl x={b.c.x} y={b.c.y} size={38} weight={800} fill="var(--ink)">{b.mark}</Lbl>
         </g>
       ))}

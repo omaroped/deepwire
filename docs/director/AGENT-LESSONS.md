@@ -77,3 +77,7 @@ caught, the rule that now prevents it.
     (0,1,0) showed the first Ctrl+K after an overlay closes is lost, on main too.
     *Rule:* before "fixing" a flake with waits, probe the user action repeatedly
     and compare with main; a wait must not hide a product bug.
+17. **Reverting on an environmental red.** The standing rule is "main red after a
+    merge: revert at once". When main was already red the same way before the
+    merge (no runner, no log), a revert cannot make it green. *Rule:* compare the
+    red with main's previous run first; revert only a red the merge caused.

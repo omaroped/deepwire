@@ -28,10 +28,12 @@ Rollback: main `ed1f16e5b4c0373cf8820541c979da0509ac427c`, int `f1da136eb7994847
 - tests/ci/net-firewall-fields.test.mjs (0a55f6eb): the AR checks required the LTR arrow → inside Arabic strings, which contradicts rtl-arrows. They now require the same exact values joined by إلى, and no LTR isolate around the AR reply tuple. EN checks unchanged. Forced defects: AR narration port 52113 -> 52114 exit 1; AR connection-row port 443 -> 8443 exit 1.
 - tests/motion/motion-map-baseline.json (88439d4d): regenerated; ids are positional, so unrolling the octet cards renumbered them. Tightens the ratchet 1242 -> 1057 known findings (mapped sources 96 -> 100). Forced defect: an unclaimed animated motion.g in the ip-address scene exits 1.
 
+- tests/ci/http-https-scene.test.mjs (3801f010): pins follow the label-collision geometry. s1 header pitch `y={414 + i * 42}` -> `y={414 + i * 46}`; s4 family pill `y={s.y + 54}` -> `y={s.y + 72}` and its label `y={s.y + 79}` -> `y={s.y + 97}`. Why: the old geometry put the header rows and the code/description labels 2 px apart, which net-label-crossing flags. Forced defect: s4 pill rect back at y+54 makes http-https-scene exit 1.
+
 ## Process notes
 - Sweep 1 (scratchpad/sweep1) is INVALID from law #122 on: I edited src/ in the same worktree while it ran, so the law helper rebuilt under it and the browser laws failed in 2-4 s. Stopped by PID (6998 tree). Laws #1-#121 ran on the unchanged tree. Next sweeps run in a worktree that is not edited while they run.
 - [doing] py-phone title-card air (11 rows on finish) and py-libraries line-phone overlaps — agent on branch fix/py-phone-current. 7e5884e4 and cb6b2e7f were made against the 028d986c base and do not apply to finish as-is.
-- [doing] net-label-crossing / fl18 http-https step 1 and step 4 — agent on fix/net-labels-current; 302e6e39 geometry needs the pins at tests/ci/http-https-scene.test.mjs lines ~100/~106 changed, with a forced-defect run (Law changes).
+- [done] net-label-crossing / fl18 http-https step 1 and step 4 (768e77aa geometry, 3801f010 pins) — proof on the agent's build: net-label-crossing 0, fl18-net-3widths-label-crossing 0, http-https-scene 0, scene-overlap 0; on this tree http-https-scene 0. Browser label laws re-checked by the next full sweep.
 - [doing] census py-dicts s4 phone (028d986c, reverted by 165995e8) — agent on fix/census-current; needs exit 0 with a non-zero concept count and a forced-defect exit 1.
 - [doing] typography scanner, 137 findings — agent on fix/typography-current; narrow the false positives with forced-defect proof (Law changes).
 - [doing] fl88-rtl-arrows-stepper intermittent page-load timeouts — agent on fix/fl88-flake; find the cause, 3 green runs, forced-defect exit 1.

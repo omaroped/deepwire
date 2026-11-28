@@ -4,6 +4,7 @@ Each item: status (todo | doing | done | dropped) and proof (command + exit code
 Updated after every item. Previous main SHA is recorded in the PR as the rollback point.
 
 PR: https://github.com/omaroped/deepwire/pull/4 (cloud/finish into int, draft).
+Release PR: https://github.com/omaroped/deepwire/pull/5 (int into main, opened from the Claude Code UI). It reports merge conflicts (mergeable_state dirty, 440 commits); resolve before the main merge.
 Rollback: main `ed1f16e5b4c0373cf8820541c979da0509ac427c`, int `f1da136eb79948470cc79c0d459d16fca012139f`.
 
 ## Merged onto cloud/finish (this branch)
@@ -39,7 +40,7 @@ Rollback: main `ed1f16e5b4c0373cf8820541c979da0509ac427c`, int `f1da136eb7994847
 - [doing] census py-dicts s4 phone (028d986c, reverted by 165995e8) — agent on fix/census-current; needs exit 0 with a non-zero concept count and a forced-defect exit 1.
 - [doing] typography scanner, 137 findings — agent on fix/typography-current; narrow the false positives with forced-defect proof (Law changes).
 - [done] fl88-rtl-arrows-stepper intermittent 120 s stall (469e4b39, from 49addce3) — root cause: the loader waited for the first bare "h2" to be visible, and after hydration the hidden narration h2 at 390px could come first. Proof on a flock build of this tree: run A exit 0, run B exit 0 (0 failures, 2 skipped, 45 concepts x 1440/390/360); agent run 1 exit 0 (1670 checks); forced defect (an LTR → in the AR stepOf label in src/lib/i18n/catalog/ar.ts) exit 1 with 266 failures; source restored (0 src diffs).
-- [doing] full sweep: every one of the 258 test:ci laws run on its own (scratchpad/slice/run-slices.sh) to get the complete red list; the chain itself stops at the first red. Partial result on 6abba9a3: laws #1-#121 all exit 0 (scratchpad/sweep1/results.tsv). #122-#258 to rerun on a frozen worktree.
+- [doing] full sweep: every one of the 258 test:ci laws run on its own (scratchpad/slice/run-slices.sh) to get the complete red list; the chain itself stops at the first red. Sweep 2 on a frozen worktree at 822f309b: 258 ran, 231 exit 0, 27 exit 1 (scratchpad/sweep2/summary.txt). 18 of the 27 (#122-#159) failed in 2-3 s on `Unable to acquire lock at .next/lock`: two parallel laws both tried the helper's rebuild. That is a sweep artefact (test:ci runs laws one at a time). All 27 are being rerun one at a time (scratchpad/rerun2).
 - [todo] evidence refresh: D18, D19 perf budget, landscape, A11Y (after the fixes land, so evidence matches the shipped tree).
 - [todo] FINISH-LINE ticks: 7 open boxes, law + evidence path each. Omar's phone test stays unticked.
 - [todo] full gate on the merge commit: typecheck, lint, test:ci (every law runs), gates:fast — all exit 0.

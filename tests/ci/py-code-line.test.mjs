@@ -135,7 +135,11 @@ const CENSUS = {
       vars: { ar: [["phone", `"—"`]], en: [["phone", `"—"`]] } },
     { cap: { ar: ["الأزواج بترتيب الإدراج"], en: ["pairs in insertion order"] },
       line: { ar: `user = {"الاسم": …, "المدينة": …, "العمر": … }`, en: `user = {"name": …, "city": …, "age": … }` },
-      vars: { ar: [["user", `{"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27}`]], en: [["user", `{"name": "سارة", "city": "الرياض", "age": 27}`]] } },
+      vars: { ar: [["user", `{"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27}`]], en: [["user", `{"name": "سارة", "city": "الرياض", "age": 27}`]] },
+      /* the SHIPPED phone layout (390 only, FL52-rows s4): the loop
+         row runs and the k/v table shows the settled pair ("العمر" =
+         27) — the desktop keeps the whole-dict row above */
+      phone: { line: "for k, v in user.items():", vars: { ar: [["k", `"العمر"`], ["v", "27"]], en: [["k", `"age"`], ["v", "27"]] } } },
     { cap: { ar: ["الفهم بالقواميس"], en: ["a comprehension"] }, line: "squares = {n: n**2 for n in (1, 2, 3)}", vars: [["squares", "{1: 1, 2: 4, 3: 9}"]] },
   ],
   "py-sets": [
@@ -343,6 +347,11 @@ const server = await ensureStandaloneServer();
 let browser = null;
 let skipped = false;
 const rows = []; // { concept, step, w, lang, check, detail }
+/* coverage: a PASS is only real when every cell was actually judged —
+   a zero-concept or partially-run census must never exit 0 */
+let judgedCells = 0;
+const judgedPerViewport = new Map(); // viewport width -> Set(concept)
+const EXPECTED_CELLS = CONCEPTS.reduce((a, c) => a + CENSUS[c].length, 0) * VIEWPORTS.length * LOCALES.length;
 const shotPaths = [];
 
 try {
@@ -361,9 +370,14 @@ try {
             /* line/vars may carry {ar,en} (the py-dicts EN-keys mirror):
                resolve this locale's truth, shared rows pass through */
             const perLang = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] : v);
-            const lineSpec = perLang(spec.line);
-            const varsSpec = perLang(spec.vars);
-            const ctx = await browser.newContext({
+            /* py-dicts s4 phone reads the shipped k/v layout (spec.phone,
+               390 only); every other cell reads the authored spec */
+            const eff = w === 390 && spec.phone ? { ...spec, ...spec.phone } : spec;
+            const lineSpec = perLang(eff.line);
+            const varsSpec = perLang(eff.vars);
+            let ctx = null;
+            try {
+            ctx = await browser.newContext({
               viewport: { width: w, height: h },
               deviceScaleFactor: mobile ? 2 : 1,
               isMobile: mobile,
@@ -474,6 +488,8 @@ try {
             const key = (r) => `${r.check}|${r.detail}`;
             const bKeys = new Set(rb.map(key));
             for (const r of ra) if (bKeys.has(key(r))) rows.push(r);
+            judgedCells++;
+            judgedPerViewport.set(w, (judgedPerViewport.get(w) || new Set()).add(concept));
 
             const bad = rows.filter((r) => r.concept === concept && r.step === s && r.w === w && r.lang === lang);
             if (bad.length) {
@@ -482,6 +498,13 @@ try {
               shotPaths.push(p);
             }
             await ctx.close();
+            } catch (e) {
+              /* a crashed page or dead browser context is a RED row (fail
+                 closed) recorded against its cell — never a thrown abort
+                 that ends the run before any concept is judged */
+              rows.push({ concept, step: s, w, lang, check: "crash", detail: `page crashed: ${String(e).split("\n")[0].slice(0, 160)}` });
+              if (ctx) await ctx.close().catch(() => {});
+            }
           }
         }
       }
@@ -509,6 +532,9 @@ try {
   await server.stop();
 }
 
-const label = `D15 code-line census: ${rows.length === 0 ? "PASS — every py concept, step, viewport and locale shows its running line, its real variables, its caption" : `${rows.length} RED rows (birth catalog / ratchet mode)`}${skipped ? " (env-skip)" : ""}`;
+const coverage = [...judgedPerViewport.entries()].map(([w, set]) => `${w}px: ${set.size} concepts`).join(", ");
+const covered = !skipped && judgedCells === EXPECTED_CELLS;
+if (!skipped) console.log(`coverage: ${judgedCells}/${EXPECTED_CELLS} cells judged (${coverage || "none"})`);
+const label = `D15 code-line census: ${rows.length === 0 && covered ? `PASS — every py concept, step, viewport and locale shows its running line, its real variables, its caption (${judgedCells} cells)` : `${rows.length} RED rows, ${judgedCells}/${EXPECTED_CELLS} cells judged (birth catalog / ratchet mode)`}${skipped ? " (env-skip)" : ""}`;
 console.log(label);
-process.exit(skipped ? 0 : rows.length === 0 ? 0 : 1);
+process.exit(skipped ? 0 : rows.length === 0 && covered ? 0 : 1);

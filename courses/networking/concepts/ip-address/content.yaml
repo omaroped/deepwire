@@ -107,3 +107,8 @@ steps:
 loop:
   ar: مسار المسح يمر على بتات العنوان الـ32، ويتناوب توهج جزء الشبكة وجزء المضيف ليكشف القسمة الداخلية للعنوان.
   en: A sweep cursor walks the 32 address bits while the network and host halves alternate glow, revealing the address's inner split.
+motionIdeas:
+  - id: octet-arrival
+    ar: "الأجزاء الأربعة تهبط واحدًا تلو الآخر، وكل جزء رقم من 0 إلى 255 تحمله 8 بتات"
+    en: "the four octets drop in one at a time; each is one number from 0 to 255, held in 8 bits"
+    steps: [1]

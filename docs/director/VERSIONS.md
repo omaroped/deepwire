@@ -10,6 +10,21 @@
 | v0.9.1 | 2026-09-21 | (before the D-queue) | contracts and goldens for the whole catalog; see CHANGELOG.md |
 | v0.9.2-opt | 2026-10-11 | (optimization tag, no `package.json` bump) | tagged on `be9d8da1` (docs-lint stale-count fix); perf-tag only, no student-facing change recorded in CHANGELOG. |
 
+## Toolchain at the finish-line PR (2026-11-27)
+
+Read from `package.json` (declared range) and `bun.lock` (resolved version) on `cloud/finish`.
+`package.json` `version` is still **0.9.1**: no release tag is cut by this PR.
+
+| Package | Declared (package.json) | Resolved (bun.lock) |
+|---|---|---|
+| next | ^16.1.1 | 16.1.3 |
+| react / react-dom | ^19.0.0 | 19.2.3 |
+| typescript | ^5 | 5.9.3 |
+| playwright | ^1.62.1 | 1.62.1 (playwright-core) |
+| tailwindcss | ^4 | 4.1.18 |
+| framer-motion | ^12.23.2 | 12.26.2 |
+| eslint | ^9 | 9.39.2 |
+
 ## The path v0.10.0 → v1.0.0
 
 Added by **w0b** on 2026-11-01 (Director IM 20:50, FINISH-LINE §10 line 132; claims file

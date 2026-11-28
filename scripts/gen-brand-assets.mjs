@@ -65,30 +65,20 @@ const html = `
 
 <div class="dw-icon" id="icon">
   <div class="inner" style="display:flex;flex-direction:column;align-items:center;gap:28px;transform:scale(0.82);">
-    <div class="mark">DW</div>
-    <div class="wire">
-      <span style="background:#3E7CB1"></span>
-      <span style="background:#8C6D46"></span>
-      <span style="background:#4F7A52"></span>
-    </div>
+    <svg width="380" height="380" viewBox="0 0 512 512"><path d="M84 196 H168 L212 356 L256 244 L300 356 L344 196 H428" fill="none" stroke="#F7F3EC" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="196" r="26" fill="#4f9a66"/><circle cx="256" cy="244" r="26" fill="#d97757"/><circle cx="428" cy="196" r="26" fill="#3a78b5"/></svg>
   </div>
 </div>
 
 <div class="dw-icon dw-maskable" id="maskable">
   <div class="inner" style="display:flex;flex-direction:column;align-items:center;gap:28px;">
-    <div class="mark">DW</div>
-    <div class="wire">
-      <span style="background:#3E7CB1"></span>
-      <span style="background:#8C6D46"></span>
-      <span style="background:#4F7A52"></span>
-    </div>
+    <svg width="380" height="380" viewBox="0 0 512 512"><path d="M84 196 H168 L212 356 L256 244 L300 356 L344 196 H428" fill="none" stroke="#F7F3EC" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="196" r="26" fill="#4f9a66"/><circle cx="256" cy="244" r="26" fill="#d97757"/><circle cx="428" cy="196" r="26" fill="#3a78b5"/></svg>
   </div>
 </div>
 
 <div class="dw-og" id="og">
   <div class="aura-a"></div><div class="aura-b"></div>
   <div class="copy">
-    <div class="brand"><span class="badge">DW</span><span class="brand-name">ديب وير</span></div>
+    <div class="brand"><span class="badge"><svg width="56" height="56" viewBox="0 0 512 512"><path d="M84 196 H168 L212 356 L256 244 L300 356 L344 196 H428" fill="none" stroke="#F7F3EC" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="196" r="26" fill="#4f9a66"/><circle cx="256" cy="244" r="26" fill="#d97757"/><circle cx="428" cy="196" r="26" fill="#3a78b5"/></svg></span><span class="brand-name">ديب وير</span></div>
     <h1>تقنية تُرى، لا تُقرأ فحسب</h1>
     <p>منصة تفاعلية عربية تُعلّم الشبكات والروبوتات وبايثون عبر رسوم متحركة دقيقة ومختبرات حيّة.</p>
     <div class="modules">

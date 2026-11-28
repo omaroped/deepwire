@@ -59,13 +59,13 @@ const INK2 = "var(--ink-2)", INK3 = "var(--ink-3)", CARD = "var(--card)";
 const STAGE = "var(--stage-ink)";
 
 /* greedy wrap at 40 chars — <= 2 hint lines */
-const wrapLines = (s: string): string[] => {
-  if (s.length <= 40) return [s];
+const wrapLines = (s: string, width = 40): string[] => {
+  if (s.length <= width) return [s];
   const out: string[] = [];
   let cur = "";
   for (const w of s.split(" ")) {
     const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 40 && cur) { out.push(cur); cur = w; } else { cur = cand; }
+    if (cand.length > width && cur) { out.push(cur); cur = w; } else { cur = cand; }
   }
   if (cur) out.push(cur);
   return out;
@@ -73,18 +73,18 @@ const wrapLines = (s: string): string[] => {
 
 /* two-line lane: [19, 36] keeps >= 4 px to the stage top (the tall
    mixed-script AR line reaches 12.5 u above its centre); a step whose
-   card rides high (s4, card y=46) passes the tight [14.5, 32.5] pitch */
-function Hint({ text, tight = false }: { text: string; tight?: boolean }) {
-  const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? (tight ? [14.5, 32.5] : [19, 36]) : [26];
+   card rides high (s4, card y=46) passes the tight [16, 32.5] pitch */
+function Hint({ text, tight = false, wrap = 40 }: { text: string; tight?: boolean; wrap?: number }) {
+  const lines = wrapLines(text, wrap).slice(0, 2);
+  const ys = lines.length >= 2 ? (tight ? [16, 32.5] : [19, 36]) : [26];
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
 }
 
 /* the one-binding §8 row (data-dw-vars; green fresh bar) — the NAME
    and the VALUE ride SEPARATE text nodes (the cell-order probe
    governs the value's brace carrier), the value an LTR island */
-function VarsRow({ y, name, valueNode, value, title }: {
-  y: number; name: string; valueNode?: React.ReactNode; value: string; title?: string;
+function VarsRow({ y, name, valueNode, value }: {
+  y: number; name: string; valueNode?: React.ReactNode; value: string;
 }) {
   return (
     <g data-dw-vars="true">
@@ -102,7 +102,6 @@ function VarsRow({ y, name, valueNode, value, title }: {
           <Lbl x={300} y={y} size={16} anchor="end" fill={GREEN}>{value}</Lbl>
         </g>
       )}
-      {title ? <Lbl x={374} y={y} size={16} anchor="end" fill={INK2}>{title}</Lbl> : null}
     </g>
   );
 }
@@ -162,7 +161,7 @@ export function PyDictsCabinetFit({ labels: L }: { labels: PyDictsLabels }) {
             <tspan fill={INK2}>{": "}</tspan><CodeTspan text={T.T2} fill={CYAN} /><tspan fill={INK2}>{", …}"}</tspan>
           </text>]} />
         {/* the §8 binding row (data-dw-vars): user = {T1: T2} */}
-        <VarsRow y={100} name="user" title={L.varsTitle}
+        <VarsRow y={100} name="user"
           valueNode={<PyLitValue open="{" close="}" items={[T.T1, T.T2]} sep=": " />}
           value={`{${T.T1}: ${T.T2}}`} />
         {/* the cabinet: one drawer row per pair, hot = the first */}
@@ -189,7 +188,7 @@ export function PyDictsGetFit({ labels: L }: { labels: PyDictsLabels }) {
             <tspan fill={CYAN}>{", "}</tspan><tspan fill={GREEN}>{'"\u2014"'}</tspan><tspan fill={CYAN}>{")"}</tspan>
           </text>]} />
         {/* the §8 binding row: the fallback lands in phone */}
-        <VarsRow y={100} name="phone" title={L.varsTitle} value={`\u2066"\u2014"\u2069`} />
+        <VarsRow y={100} name="phone" value={`\u2066"\u2014"\u2069`} />
         {/* the cabinet drawers (left column) */}
         <Cabinet x={16} y={112} w={188} rows={T.T3.map((d) => ({ k: d.k, v: d.v }))} hot={-1} />
         {/* the absent key + the safe pocket (right column) */}
@@ -346,7 +345,7 @@ export function PyDictsComprehensionFit({ labels: L }: { labels: PyDictsLabels }
   return (
     <Scene title={L.title} dwg="DWG PY-08 · DICTS" accentVar={ACC} w={390} h={230}>
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-        <Hint text={L.s5Hint} />
+        <Hint text={L.s5Hint} wrap={36} />
         {/* D15-line: the comprehension line RUNS (bar on it) */}
         <PyCodePanel x={16} y={52} w={358} lineNumbers={false} size={16} active={0}
           lines={[[["squares", VIOLET], [" = {", INK2], ["n", VIOLET], [": ", INK2],

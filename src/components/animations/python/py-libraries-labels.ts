@@ -68,7 +68,7 @@ export const PY_LIBRARIES_SCENE_LABELS: Record<"ar" | "en", PyLibrariesLabels> =
     s2Hint: "Batteries included: the standard library ships with the language itself — math, random, datetime",
     s3Hint: "pip installs from the global repository PyPI: one command and the package arrives with all its dependencies",
     s4Hint: "The community's giants: requests — numpy, pandas in one line",
-    s5Hint: "The Python community behind you: thousands of libraries interlink",
+    s5Hint: "The whole Python community behind you: thousands of libraries interlink",
     loneCard: "a lone coder",
     shouldersTag: "on giants' shoulders",
     reachCap: "the high shelf, in a few lines",

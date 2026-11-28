@@ -116,13 +116,13 @@ export function MStepRequest({ labels: L }: { labels: HttpHttpsLabels }) {
         </Lbl>
         {/* the request card: the first line + the headers below */}
         <motion.g initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-          <rect x={150} y={316} width={660} height={214} rx={16} fill="var(--card)" stroke={CYAN} strokeWidth={2.4} />
+          <rect x={150} y={316} width={660} height={216} rx={16} fill="var(--card)" stroke={CYAN} strokeWidth={2.4} />
           <text x={186} y={354} className="svg-lbl" fontSize={44} fontWeight={700} dominantBaseline="middle" fill={CYAN}>
             {L.requestLine}
           </text>
           <line x1={186} y1={382} x2={774} y2={382} stroke="var(--hairline)" strokeWidth={1.6} />
           {[L.hostRow, L.agentRow, L.langRow].map((row, i) => (
-            <text key={row} x={186} y={414 + i * 42} className="svg-lbl" fontSize={38} dominantBaseline="middle" fill="var(--ink-2)">
+            <text key={row} x={186} y={414 + i * 46} className="svg-lbl" fontSize={38} dominantBaseline="middle" fill="var(--ink-2)">
               {row}
             </text>
           ))}
@@ -285,8 +285,8 @@ export function MStepCodes({ labels: L }: { labels: HttpHttpsLabels }) {
             <Lbl x={s.x - 180} y={s.y + 34} size={38} anchor="start" fill="var(--ink-2)">
               {s.label}
             </Lbl>
-            <rect x={s.x - 190} y={s.y + 54} width={380} height={50} rx={12} fill={`color-mix(in srgb, ${s.color} 12%, var(--card))`} />
-            <Lbl x={s.x} y={s.y + 79} size={38} anchor="middle" fill={s.color}>
+            <rect x={s.x - 190} y={s.y + 72} width={380} height={50} rx={12} fill={`color-mix(in srgb, ${s.color} 12%, var(--card))`} />
+            <Lbl x={s.x} y={s.y + 97} size={38} anchor="middle" fill={s.color}>
               {s.family}
             </Lbl>
           </motion.g>

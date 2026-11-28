@@ -108,53 +108,150 @@ function StepWhat({ labels }: { labels: SceneLabels }) {
 /* ---------- Step 2: four octets ---------- */
 
 function StepOctets({ labels }: { labels: SceneLabels }) {
-  const cards = [192, 168, 1, 10];
+  /* Card centres are literal (x = 93 + 84, 295 + 84, …): the desktop gate
+     reads literal coordinates only; the pixels are the computed ones. */
   const cardW = 168;
   const gap = 34;
-  const total = cards.length * cardW + (cards.length - 1) * gap;
+  const total = 4 * cardW + 3 * gap;
   const startX = (960 - total) / 2;
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      {cards.map((v, i) => {
-        const cx = startX + i * (cardW + gap) + cardW / 2;
-        return (
-          <motion.g
-            key={i}
-            initial={{ opacity: 0, y: -22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.12 * i, ...EASE }}
-          >
-            <rect
-              x={cx - cardW / 2}
-              y={220}
-              width={cardW}
-              height={120}
-              rx={14}
-              fill="var(--card)"
-              stroke="var(--mod-networking)"
-              strokeWidth={1.8}
-            />
-            <text
-              x={cx}
-              y={278}
-              className="svg-lbl"
-              fontSize={40}
-              fontWeight={700}
-              textAnchor="middle"
-              dominantBaseline="middle"
-              fill="var(--mod-networking-text)"
-            >
-              {v}
-            </text>
-            <Lbl x={cx} y={318} size={13} fill="var(--ink-2)">
-              {`${labels.octet} ${i + 1}`}
-            </Lbl>
-            <Lbl x={cx} y={205} size={13} fill="var(--ink-2)" anchor="middle">
-              0–255
-            </Lbl>
-          </motion.g>
-        );
-      })}
+      <motion.g data-motion-map="octet-1:octet-arrival"
+        initial={{ opacity: 0, y: -22 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0, ...EASE }}
+      >
+        <rect
+          x={93}
+          y={220}
+          width={cardW}
+          height={120}
+          rx={14}
+          fill="var(--card)"
+          stroke="var(--mod-networking)"
+          strokeWidth={1.8}
+        />
+        <text
+          x={177}
+          y={278}
+          className="svg-lbl"
+          fontSize={40}
+          fontWeight={700}
+          textAnchor="middle"
+          dominantBaseline="middle"
+          fill="var(--mod-networking-text)"
+        >
+          192
+        </text>
+        <Lbl x={177} y={318} size={13} fill="var(--ink-2)">
+          {`${labels.octet} 1`}
+        </Lbl>
+        <Lbl x={177} y={205} size={13} fill="var(--ink-2)" anchor="middle">
+          0–255
+        </Lbl>
+      </motion.g>
+      <motion.g data-motion-map="octet-2:octet-arrival"
+        initial={{ opacity: 0, y: -22 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.12, ...EASE }}
+      >
+        <rect
+          x={295}
+          y={220}
+          width={cardW}
+          height={120}
+          rx={14}
+          fill="var(--card)"
+          stroke="var(--mod-networking)"
+          strokeWidth={1.8}
+        />
+        <text
+          x={379}
+          y={278}
+          className="svg-lbl"
+          fontSize={40}
+          fontWeight={700}
+          textAnchor="middle"
+          dominantBaseline="middle"
+          fill="var(--mod-networking-text)"
+        >
+          168
+        </text>
+        <Lbl x={379} y={318} size={13} fill="var(--ink-2)">
+          {`${labels.octet} 2`}
+        </Lbl>
+        <Lbl x={379} y={205} size={13} fill="var(--ink-2)" anchor="middle">
+          0–255
+        </Lbl>
+      </motion.g>
+      <motion.g data-motion-map="octet-3:octet-arrival"
+        initial={{ opacity: 0, y: -22 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.24, ...EASE }}
+      >
+        <rect
+          x={497}
+          y={220}
+          width={cardW}
+          height={120}
+          rx={14}
+          fill="var(--card)"
+          stroke="var(--mod-networking)"
+          strokeWidth={1.8}
+        />
+        <text
+          x={581}
+          y={278}
+          className="svg-lbl"
+          fontSize={40}
+          fontWeight={700}
+          textAnchor="middle"
+          dominantBaseline="middle"
+          fill="var(--mod-networking-text)"
+        >
+          1
+        </text>
+        <Lbl x={581} y={318} size={13} fill="var(--ink-2)">
+          {`${labels.octet} 3`}
+        </Lbl>
+        <Lbl x={581} y={205} size={13} fill="var(--ink-2)" anchor="middle">
+          0–255
+        </Lbl>
+      </motion.g>
+      <motion.g data-motion-map="octet-4:octet-arrival"
+        initial={{ opacity: 0, y: -22 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.36, ...EASE }}
+      >
+        <rect
+          x={699}
+          y={220}
+          width={cardW}
+          height={120}
+          rx={14}
+          fill="var(--card)"
+          stroke="var(--mod-networking)"
+          strokeWidth={1.8}
+        />
+        <text
+          x={783}
+          y={278}
+          className="svg-lbl"
+          fontSize={40}
+          fontWeight={700}
+          textAnchor="middle"
+          dominantBaseline="middle"
+          fill="var(--mod-networking-text)"
+        >
+          10
+        </text>
+        <Lbl x={783} y={318} size={13} fill="var(--ink-2)">
+          {`${labels.octet} 4`}
+        </Lbl>
+        <Lbl x={783} y={205} size={13} fill="var(--ink-2)" anchor="middle">
+          0–255
+        </Lbl>
+      </motion.g>
       {[0, 1, 2].map((i) => (
         <circle
           key={i}

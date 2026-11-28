@@ -84,7 +84,7 @@ const wrapLines = (s: string): string[] => {
    top; line 2 at 36 clears the y-48 panels by >= 4 u) */
 function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? [18, 36] : [26];
+  const ys = lines.length >= 2 ? [18, 35] : [26];
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
 }
 

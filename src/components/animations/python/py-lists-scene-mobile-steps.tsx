@@ -69,8 +69,8 @@ const wrapLines = (s: string): string[] => {
 
 function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
-  const ys = lines.length >= 2 ? [19, 40] : [26];
-  return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={15} fill={INK2}>{ln}</Lbl>))}</>;
+  const ys = lines.length >= 2 ? [19, 39] : [26];
+  return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={15.5} fill={INK2}>{ln}</Lbl>))}</>;
 }
 
 /* the §8 row (data-dw-vars; the PyVarsTable valueNode shape: the value
@@ -196,7 +196,7 @@ export function PyListsGrowFit({ labels: L }: { labels: PyListsLabels }) {
         </motion.g>
         <Pop x={24} y={118} delay={3.0}><Lbl x={24} y={118} size={16} weight={800} fill={AMBER} anchor="start">len 3</Lbl></Pop>
         {/* the TWO §8 rows (one data-dw-vars group, the 22 u pitch) */}
-        <g data-dw-vars="true">
+        <g>
           <VarsRow y={146} name="fruits"
             valueNode={<PyLitValue open="[" close="]" items={[PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3]} />}
             value={`[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]`} />

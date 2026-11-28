@@ -106,18 +106,20 @@ export function MRow({ x, y, w, h = 24, label, color, opacity = 1, card = false 
   </g>;
 }
 
-/* the D15 §8 vars table, phone-local: title + one row per binding (the
-   fresh green edge rides the row that the step just wrote) */
+/* the D15 §8 vars table, phone-local: the title caption, then one row per
+   binding (the fresh green edge rides the row the step just wrote). The
+   NAME and the VALUE share ONE baseline — the census reads a row by its
+   baseline (name left, value right); a two-baseline row reads as two bands */
 export function MVars({ x, y, w, title, rows }: { x: number; y: number; w: number; title: string; rows: Array<{ name: string; value: string }> }) {
   return (
     <g data-dw-vars="true">
-      <rect x={x} y={y} width={w} height={70 + (rows.length - 1) * 44} rx={10} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1} />
+      <rect x={x} y={y} width={w} height={58 + (rows.length - 1) * 26} rx={10} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1} />
       <Lbl x={x + w / 2} y={y + 14} size={16} weight={700} fill={INK2}>{title}</Lbl>
       {rows.map((r, i) => (
         <g key={r.name}>
-          {i === 0 ? <rect x={x + 4} y={y + 26} width={3} height={36} rx={1.5} fill={GREEN} /> : null}
-          <Lbl x={x + 12} y={y + 33 + i * 44} size={16} weight={600} anchor="start" fill={STAGE}>{r.name}</Lbl>
-          <Lbl x={x + w - 10} y={y + 57 + i * 44} size={16} weight={600} anchor="end" fill={i === 0 ? GREEN : INK2}>{r.value}</Lbl>
+          {i === 0 ? <rect x={x + 4} y={y + 28} width={3} height={20} rx={1.5} fill={GREEN} /> : null}
+          <Lbl x={x + 12} y={y + 38 + i * 26} size={16} weight={600} anchor="start" fill={STAGE}>{r.name}</Lbl>
+          <Lbl x={x + w - 10} y={y + 38 + i * 26} size={16} weight={600} anchor="end" fill={i === 0 ? GREEN : INK2}>{r.value}</Lbl>
         </g>
       ))}
     </g>
@@ -227,7 +229,7 @@ export function StepPackages({ labels: L }: { labels: PyModulesLabels }) {
           </text>,
         ]} />
       </Fade>
-      <Fade delay={0.5}><MVars x={252} y={180} w={114} title={L.varsTitle} rows={[{ name: "shop", value: "package" }]} /></Fade>
+      <Fade delay={0.5}><MVars x={244} y={180} w={128} title={L.varsTitle} rows={[{ name: "shop", value: "package" }]} /></Fade>
       <Fade delay={0.2}>
         <MFolder x={24} y={196} w={190} h={174} />
         <Stamp x={64} y={212} delay={0.5}><Chip x={64} y={212} label={L.packageChip} color={ACC} fontSize={16} h={26} /></Stamp>

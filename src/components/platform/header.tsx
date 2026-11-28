@@ -20,6 +20,7 @@ import type { LabId } from "@/lib/playground/types";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { DrawerConcepts } from "./drawer-concepts";
 import { LabsMenu } from "./header-labs-menu";
+import { DeepWireMark } from "./deepwire-mark";
 
 const MODULE_ICONS = { network: Network, bot: Bot, code: Code2, plane: Plane } as const;
 
@@ -122,7 +123,7 @@ export function Header({
           aria-label={d.nav.home}
         >
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--ink)] text-[var(--bg)]">
-            <span className="font-mono text-sm font-bold">DW</span>
+            <DeepWireMark className="h-6 w-6" />
           </span>
           <span className="hidden font-serif text-lg font-bold text-[var(--ink)] sm:block">
             {d.header.brand}

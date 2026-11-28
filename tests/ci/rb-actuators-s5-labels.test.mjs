@@ -25,12 +25,21 @@
  * labels yet; package.json untouched — wires pure-append only once
  * green (the b6562eab promise, the lane's own precedent).
  *
- * Run: AUDIT_BASE_URL=http://localhost:4311 bun tests/ci/rb-actuators-s5-labels.test.mjs
+ * Run: bun tests/ci/rb-actuators-s5-labels.test.mjs (AUDIT_BASE_URL optional)
  */
-import { launchChromium } from "./standalone-server.mjs";
+import { launchChromium, ensureStandaloneServer } from "./standalone-server.mjs";
 import { RB_ACTUATORS_SCENE_LABELS } from "../../src/components/animations/robotics/rb-actuators-scene-labels.ts";
 
-const BASE = (process.env.AUDIT_BASE_URL ?? "http://127.0.0.1:4311").replace(/\/+$/, "");
+/* own server: AUDIT_BASE_URL when given, else the shared standalone helper.
+   A server that does not come up is RED (fail-closed), never a skip. */
+const server = process.env.AUDIT_BASE_URL
+  ? { up: true, base: process.env.AUDIT_BASE_URL.replace(/\/+$/, ""), async stop() {} }
+  : await ensureStandaloneServer();
+if (!server.up) {
+  console.log("✗ standalone server did not come up (fail-closed)");
+  process.exit(1);
+}
+const BASE = server.base;
 let failuresN = 0;
 const expect = (name, cond, extra = "") => {
   console.log(`${cond ? "✓" : "✗"} ${name}${cond ? "" : " " + extra}`);
@@ -96,5 +105,6 @@ for (const vp of VIEWPORTS) {
   }
 }
 await browser.close();
+await server.stop();
 console.log(`\nrb-actuators-s5-labels: ${failuresN} red row(s) — ${LOCALES.length * VIEWPORTS.length} expected`);
 process.exit(failuresN === 0 ? 0 : 1);

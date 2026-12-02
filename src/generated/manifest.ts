@@ -259,7 +259,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Network Address Translation",
     "tagline": "عنوان واحد لآلاف الأجهزة",
     "taglineEn": "One address for thousands of devices",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "dhcp",

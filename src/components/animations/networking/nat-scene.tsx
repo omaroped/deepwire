@@ -42,8 +42,8 @@ import {
   StepReturn, StepTranslate,
 } from "./nat-scene-steps";
 import {
-  MStack, MStepInside, MStepOne, MStepReturn, MStepTranslate, MStepWalls,
-} from "./nat-scene-mobile";
+  NatPhoneInside, NatPhoneOne, NatPhoneReturn, NatPhoneTranslate, NatPhoneWalls,
+} from "./nat-scene-phone";
 
 export function NatScene({ step, stepT = 0, labels }: GuidedSceneProps<NatLabels>) {
   const L = labels;
@@ -58,23 +58,16 @@ export function NatScene({ step, stepT = 0, labels }: GuidedSceneProps<NatLabels
      SAME step plan + stepT clock feed both compositions. */
   const narrow = useNarrowViewport(640);
   if (narrow) {
-    const mStep = (s: number) => {
-      switch (s) {
-        case 0: return <MStepOne labels={L} />;
-        case 1: return <MStepInside labels={L} />;
-        case 2: return <MStepTranslate labels={L} stepT={stepT} />;
-        case 3: return <MStepReturn labels={L} stepT={stepT} />;
-        case 4: return <MStepWalls labels={L} />;
-        default: return null;
-      }
-    };
-    return (
-      <Scene title={L.title} dwg="DWG NET-06 · NAT" accentVar={ACC} w={390} h={680}>
-        <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
-        <MStack labels={L} />
-        {mStep(step)}
-      </Scene>
-    );
+    /* the compact 390×264 phone redraw (nat-scene-phone.tsx): the
+       240 px stage frame holds it whole — no in-frame scroll */
+    switch (step) {
+      case 0: return <NatPhoneOne labels={L} />;
+      case 1: return <NatPhoneInside labels={L} />;
+      case 2: return <NatPhoneTranslate labels={L} stepT={stepT} />;
+      case 3: return <NatPhoneReturn labels={L} stepT={stepT} />;
+      case 4: return <NatPhoneWalls labels={L} />;
+      default: return null;
+    }
   }
 
   return (

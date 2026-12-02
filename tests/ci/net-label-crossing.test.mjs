@@ -92,7 +92,7 @@ function probe() {
     seen.add(k);
     out.findings.push({ kind, detail, sig });
   };
-  const VB = new Set(["0 0 960 540", "0 0 390 680"]); // landscape stage + nat's portrait phone stage (nat-scene-mobile.tsx)
+  const VB = new Set(["0 0 960 540", "0 0 390 680", "0 0 390 230"]); // landscape stage + the 680 portrait canvas + nat's compact phone stage (nat-scene-phone.tsx)
   const stages = [...document.querySelectorAll("svg")].filter((s) => VB.has((s.getAttribute("viewBox") || "").replace(/\s+/g, " ")));
   const stage = stages.find((s) => (s.getBoundingClientRect().width || 0) > 80);
   const VBW = stage ? parseFloat(stage.getAttribute("viewBox").split(" ")[2]) : 960;

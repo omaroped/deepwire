@@ -101,9 +101,9 @@ function StepShoulders({ labels: L, stepT }: { labels: PyLibrariesLabels; stepT:
         <Lbl key={i} x={287} y={80 + i * 16} size={16} weight={700} fill={ACC}>{ln}</Lbl>
       ))}
       {/* the lone coder at the bottom (glyph beside the label, law F2 seat) */}
-      <rect x={16} y={156} width={110} height={26} rx={11} fill="var(--card)" stroke={INK3} strokeWidth={1.6} />
-      <g transform="translate(30 169) scale(0.5)"><CoderGlyph /></g>
-      <Lbl x={71} y={169} size={16} fill={INK2}>{L.loneCard}</Lbl>
+      <rect x={16} y={154} width={110} height={26} rx={11} fill="var(--card)" stroke={INK3} strokeWidth={1.6} />
+      <g transform="translate(30 167) scale(0.5)"><CoderGlyph /></g>
+      <Lbl x={71} y={167} size={16} fill={INK2}>{L.loneCard}</Lbl>
       {/* the staircase of shoulder-cards draws itself upward */}
       {STAIR_CARDS.map(([cx, cy], i) => (
         <g key={i}>
@@ -236,7 +236,9 @@ function StepGiantsC({ labels: L }: { labels: PyLibrariesLabels }) {
 
 /* ---------- s5: the community constellation (compact) ---------- */
 
-const STARS: Array<[number, number]> = [[190, 156], [224, 150], [262, 158], [296, 152], [330, 156], [358, 160]];
+/* the stars ride below the 3-line note (halo r 15 clears the note's last
+   line above and the DWG plate below) */
+const STARS: Array<[number, number]> = [[190, 166], [224, 164], [262, 167], [296, 164], [330, 166], [358, 167]];
 const HUB: [number, number] = [96, 161];
 
 function StepCommunityC({ labels: L }: { labels: PyLibrariesLabels }) {
@@ -255,7 +257,7 @@ function StepCommunityC({ labels: L }: { labels: PyLibrariesLabels }) {
         [["import ", AMBER], ["numpy ", ACC], ["as ", AMBER], ["np", CYAN]],
       ]} />
       {/* the starsNote teaching SURVIVES (the 05:59 order) */}
-      {note.map((ln, i) => <Lbl key={i} x={279} y={102 + i * 16} size={16} weight={700} fill={ACC}>{ln}</Lbl>)}
+      {note.map((ln, i) => <Lbl key={i} x={279} y={98 + i * 16} size={16} weight={700} fill={ACC}>{ln}</Lbl>)}
       {/* the network: every star plugs into the program card */}
       {STARS.map(([sx, sy], i) => (
         <motion.line key={i} x1={sx} y1={sy} x2={HUB[0]} y2={HUB[1]} stroke={INK3} strokeWidth={1.3}

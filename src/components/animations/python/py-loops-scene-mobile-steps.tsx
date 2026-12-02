@@ -133,7 +133,7 @@ export function PyLoopsWhileFit({ labels: L }: { labels: PyLoopsLabels }) {
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
         <Hint text={L.s3Hint} />
         {/* D15-line: the 3-row while program runs (the bar ON the while line) */}
-        <PyCodePanel x={16} y={52} w={218} size={16} active={0} lines={[
+        <PyCodePanel x={16} y={52} w={218} size={16} numSize={16} active={0} lines={[
           [["while ", AMBER], ["count > 0", CYAN], [":", INK2]],
           [["    print", CYAN], ["(count)", INK2]],
           [["    count", VIOLET], [" -= ", INK2], ["1", AMBER]],

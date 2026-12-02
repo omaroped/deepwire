@@ -103,24 +103,30 @@ export function PyConditionsForkFit({ labels: L }: { labels: PyConditionsLabels 
           rows={[{ name: "score", value: "95", fresh: true }]} />
         {/* the condition lamp — two evaluation beats, then it settles true */}
         <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, ...EASE }}>
-          <rect x={16} y={116} width={358} height={34} rx={10} fill="var(--panel)" stroke={CYAN} strokeWidth={1.8} />
-          <g><circle cx={40} cy={133} r={11} fill="var(--card)" stroke={INK3} strokeWidth={1.6} />
-            <path d="M 37 137 L 40 129 L 43 137" fill="none" stroke="var(--ink-2)" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" /></g>
-          <motion.circle cx={40} cy={133} r={11} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0.6, 0.6, 1] }} transition={{ delay: 0.5, duration: 2.2, times: [0, 0.16, 0.28, 0.62, 0.78] }} />
-          <motion.circle cx={40} cy={133} r={11} fill={DANGER} initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 0.6, 0] }} transition={{ delay: 0.5, duration: 2.2, times: [0, 0.4, 0.54, 0.64, 0.74] }} />
-          <g data-dw-code="true"><Lbl x={58} y={138} size={16} weight={700} anchor="start" fill="var(--stage-ink)">{L.s1Question}</Lbl></g>
+          <rect x={16} y={112} width={358} height={32} rx={10} fill="var(--panel)" stroke={CYAN} strokeWidth={1.8} />
+          <g><circle cx={40} cy={128} r={11} fill="var(--card)" stroke={INK3} strokeWidth={1.6} />
+            <path d="M 37 132 L 40 124 L 43 132" fill="none" stroke="var(--ink-2)" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" /></g>
+          <motion.circle cx={40} cy={128} r={11} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0.6, 0.6, 1] }} transition={{ delay: 0.5, duration: 2.2, times: [0, 0.16, 0.28, 0.62, 0.78] }} />
+          <motion.circle cx={40} cy={128} r={11} fill={DANGER} initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 0.6, 0] }} transition={{ delay: 0.5, duration: 2.2, times: [0, 0.4, 0.54, 0.64, 0.74] }} />
+          <g data-dw-code="true"><Lbl x={58} y={133} size={16} weight={700} anchor="start" fill="var(--stage-ink)">{L.s1Question}</Lbl></g>
         </motion.g>
         {/* the fork: both arms draw from the lamp — the true arm repaints green */}
-        <MPath d="M 189 150 C 160 156 136 152 118 157" color={INK3} delay={2.2} />
-        <MPath d="M 201 150 C 230 156 264 152 282 157" color={INK3} delay={2.45} />
-        <MPath d="M 189 150 C 160 156 136 152 118 157" color={GREEN} width={2.6} delay={3.05} dur={0.5} />
+        <MPath d="M 189 144 C 160 150 136 146 118 151" color={INK3} delay={2.2} />
+        <MPath d="M 201 144 C 230 150 264 146 282 151" color={INK3} delay={2.45} />
+        <MPath d="M 189 144 C 160 150 136 146 118 151" color={GREEN} width={2.6} delay={3.05} dur={0.5} />
         {/* the two verdicts stamp under the arms */}
-        <MStamp x={110} y={170} delay={2.95}><Chip x={110} y={170} label={L.trueChip} color={GREEN} fontSize={16} h={24} /></MStamp>
-        <MStamp x={280} y={170} delay={3.15}><Chip x={280} y={170} label={L.falseChip} color={DANGER} fontSize={16} h={24} /></MStamp>
+        {/* the verdicts fade in on their seats (no scale-stamp: a mid-stamp
+            frame drew the chips over the DWG plate in the RTL layout) */}
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.75, duration: 0.35 }}>
+          <Chip x={110} y={164} label={L.trueChip} color={GREEN} fontSize={16} h={24} />
+        </motion.g>
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.95, duration: 0.35 }}>
+          <Chip x={280} y={164} label={L.falseChip} color={DANGER} fontSize={16} h={24} />
+        </motion.g>
         {/* the settle glow: the answer lands on True */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.9, duration: 0.5 }}>
-          <Aura x={40} y={133} r={20} color={GREEN} pulse={false} />
-          <circle cx={40} cy={133} r={15} fill="none" stroke={GREEN} strokeWidth={1.2} strokeDasharray="3 3" opacity={0.8} />
+          <Aura x={40} y={128} r={20} color={GREEN} pulse={false} />
+          <circle cx={40} cy={128} r={15} fill="none" stroke={GREEN} strokeWidth={1.2} strokeDasharray="3 3" opacity={0.8} />
         </motion.g>
       </motion.g>
     </Scene>
@@ -289,12 +295,14 @@ export function PyConditionsNestedFit({ labels: L, stepT }: { labels: PyConditio
           ]} />
         {/* nested blocks light per depth */}
         <g opacity={1}>
-          <GlowRect x={22} y={76} w={196} h={48} color={GREEN} />
+          <GlowRect x={22} y={76} w={210} h={48} color={GREEN} />
         </g>
         <g opacity={0.8}>
-          <GlowRect x={22} y={102} w={196} h={22} color={GREEN} tint={0.2} />
+          <GlowRect x={22} y={102} w={210} h={22} color={GREEN} tint={0.2} />
         </g>
-        <Lbl x={184} y={113} size={16} fill={ACC}>{L.deeper}</Lbl>
+        {/* the deeper tag hugs the bar's right end (end-anchored) so the
+            Arabic badge literal on the same row keeps its air */}
+        <Lbl x={226} y={113} size={16} anchor="end" fill={ACC}>{L.deeper}</Lbl>
         {/* the badge value stamps below the table */}
         <g opacity={1}>
           <Lbl x={308} y={164} size={18} weight={800} fill={GREEN}>{PY_CONDITIONS_SCENE_X2.trim()}</Lbl>

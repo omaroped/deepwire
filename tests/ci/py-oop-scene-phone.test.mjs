@@ -9,7 +9,7 @@
  *    accepted D4l pattern; never a hydration mismatch, never the home
  *    page).
  * B. AUTHORED AT THE PHONE: the mobile composition renders the
- *    390×680 Scene; every authored Lbl size and Chip fontSize is
+ *    compact 390×230 Scene (was 390×680 — the phone-fit redraw); every authored Lbl size and Chip fontSize is
  *    ≥ 16 u (the vt stage scale lands 16 u at ≈13.5 px @360 and
  *    ≈14.7 px @390 — ≥ 12 px at BOTH widths, the lead's 14:25Z law);
  *    every literal coordinate inside 0..390 × 0..680.
@@ -44,17 +44,22 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
    B. authored at the phone (390×680, ≥16 u, coords in bounds)
    ============================================================ */
 
-ok("the mobile composition renders the 390×680 Scene",
-  mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
+/* PHONE FIT (the py-dicts FL52 all-compact precedent): the 390×680
+   canvas retired — ALL five steps ride the compact 390×230 bounded-fit
+   redraws (the svg fits the 240 px stage frame at 390 AND the 184 px
+   frame at 360: 310 × 230 / 390 ≈ 183 px). The size/coordinate scans now cover BOTH phone files. */
+ok("the mobile composition renders the compact 390×230 Scene (no 680 canvas remains)",
+  mobSrc.includes("w={390}") && mobSrc.includes("h={230}") && !mobSrc.includes("h={680}"));
 {
-  const sizes = [...mobSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
-  const fonts = [...mobSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  const both = mobSrc + "\n" + partsSrc;
+  const sizes = [...both.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  const fonts = [...both.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   ok(`every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
   ok(`every authored chip fontSize ≥ 16 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 16);
-  const xs = [...mobSrc.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
-  const ys = [...mobSrc.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
+  const xs = [...both.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
+  const ys = [...both.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
   ok(`all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
-  ok(`all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
+  ok(`all ${ys.length} literal y coordinates inside 0..182 (above the DWG plate, top 186)`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 182));
 }
 
 /* ============================================================

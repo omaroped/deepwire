@@ -5,11 +5,13 @@
    ORDERS 17:11/17:13). Below 640 px the 960×540 stage scaled
    the labels to ~4.6 px — the P1 reject (py-functions' worst
    node: the docFace line «واجهة الدالة أمام العالم» at ~4.3 u).
-   Authored AT the phone width (viewBox 390×680, rendered
-   ≈ 358 px): title, a ≤3-line hint lane, the step's machine
-   story in the y 110..430 band, and a full-width note/readout
-   card at y 446..636. Nothing under 16 u (≈ 14.7 px @390 /
-   13.5 px @360 — ≥ 12 px at BOTH widths). Same truth, zero
+   Authored AT the phone width as a COMPACT bounded-fit canvas
+   (viewBox 390×230, rendered ≈ 200 px tall at 390 — inside the
+   240/184 px phone stage frames, the py-dicts FL52 pattern; the old
+   390×680 canvas cut the machine off below the code): a ≤2-line
+   hint lane, the step's code + variables + machine story in
+   y 50..182 above the DWG plate. Nothing under 16 u (≥ 12 px at
+   390 AND 360). Same truth, zero
    copied data (TEAM §12): the desktop steps re-stacked, the
    SAME typed labels ride through (PyFunctionsLabels) + the
    verbatim Arabic code constants (py-functions-scene-texts);
@@ -40,7 +42,7 @@ export function PyFunctionsMobileScene({ step, stepT = 0, labels: L }: {
   step: number; stepT: number; labels: PyFunctionsLabels;
 }) {
   return (
-    <Scene title={L.title} dwg="DWG PY-06 · FUNCTIONS" accentVar={ACC} w={390} h={680}>
+    <Scene title={L.title} dwg="DWG PY-06 · FUNCTIONS" accentVar={ACC} w={390} h={230}>
       {step === 0 ? <StepDef labels={L} /> : null}
       {step === 1 ? <StepCall labels={L} /> : null}
       {step === 2 ? <StepReturn labels={L} stepT={stepT} /> : null}

@@ -167,11 +167,13 @@ export function MStepTunnel({ labels: L }: { labels: VpnLabels }) {
       <MStage ariaLabel={L.title}>
         <StageBg />
         <Device x={100} y={280} kind="laptop" color={CYAN} scale={1.8} />
-        <Lbl x={100} y={378} size={38} weight={700} anchor="middle" fill="var(--ink)">
+        {/* edge-anchored: centred at 100/860 the EN labels (≈ 230 u at 38 u)
+            ran past the 960 u stage edge ("VPN gatewa" on phones) */}
+        <Lbl x={16} y={378} size={38} weight={700} anchor="start" fill="var(--ink)">
           {L.yourDevice}
         </Lbl>
         <Device x={860} y={280} kind="router" color={GREEN} scale={1.8} />
-        <Lbl x={860} y={378} size={38} weight={700} anchor="middle" fill="var(--ink)">
+        <Lbl x={944} y={378} size={38} weight={700} anchor="end" fill="var(--ink)">
           {L.gateway}
         </Lbl>
         {/* the encrypted band — continuous, no gap */}

@@ -119,8 +119,8 @@ export const RB_IK_SCENE_LABELS: Record<"ar" | "en", RbIkLabels> = {
     maxReach: "max reach",
     minReach: "min reach",
     innerNote: "the inner hole — closer than beginners think:",
-    s5Hint: "the target runs the ب stroke and the arm tracks it: the real solver, every frame",
+    s5Hint: "the target runs the B stroke and the arm tracks it: the real solver, every frame",
     s5HintShort: "The solver re-runs on every frame",
-    pathLabel: "the ب path",
+    pathLabel: "the B path",
   },
 };

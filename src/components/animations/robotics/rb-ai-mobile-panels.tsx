@@ -266,9 +266,10 @@ export function MStepVla({ labels: L }: { labels: RbAiLabels }) {
         <StageBg />
         <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15, ...EASE }}
           style={{ transformOrigin: "480px 250px" }}>
-          <rect x={340} y={190} width={280} height={120} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={2.2} />
-          <Lbl x={480} y={230} size={M_TXT_U} weight={700} fill={VIOLET}>{L.vlaModel}</Lbl>
-          <Chip x={480} y={276} label="VLA" color={VIOLET} fontSize={M_CAP_U} h={56} />
+          {/* 140 u card (was 120): the AR title's descenders crossed the VLA pill (labelx 2026-12-05) */}
+          <rect x={340} y={180} width={280} height={140} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={2.2} />
+          <Lbl x={480} y={218} size={M_TXT_U} weight={700} fill={VIOLET}>{L.vlaModel}</Lbl>
+          <Chip x={480} y={280} label="VLA" color={VIOLET} fontSize={M_CAP_U} h={56} />
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.45 }}>
           <EyeGlyph x={110} y={244} />

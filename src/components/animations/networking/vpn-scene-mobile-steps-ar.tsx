@@ -180,7 +180,9 @@ export function MStepUnwrap({ labels: L }: { labels: VpnLabels }) {
         </Lbl>
         <Device x={840} y={280} kind="laptop" color={CYAN} scale={1.5} />
         <Device x={340} y={280} kind="router" color={GREEN} scale={1.7} />
-        <Lbl x={340} y={360} size={38} weight={700} anchor="middle" fill="var(--ink)">
+        {/* end-anchored at 404: centred at 340 the label ran across the
+            company boundary line at x 420 (fl18 AR 360, 2026-12-05) */}
+        <Lbl x={404} y={360} size={38} weight={700} anchor="end" fill="var(--ink)">
           {L.gateway}
         </Lbl>
         <Device x={120} y={280} kind="server" color={GREEN} scale={1.5} />

@@ -27,7 +27,7 @@ import path from "node:path";
 
 const repo = path.resolve(import.meta.dirname, "..", "..");
 const { swipeIntent, SWIPE_MIN_PX, SWIPE_MAX_MS } = await import(
-  "file://" + path.join(repo, "src/components/concept/camera-stage-hooks.ts")
+  "file://" + path.join(repo, "src/components/concept/stage-swipe.ts")
 );
 
 let failures = 0;

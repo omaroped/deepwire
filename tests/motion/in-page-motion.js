@@ -302,14 +302,9 @@ function countFlips(pos, fps) {
 }
 function overshootPct(pos) {
   const k = Math.max(1, Math.floor(pos.length * 0.1));
-  const tail = pos.slice(pos.length - k);
-  const rest = median(tail);
+  const rest = median(pos.slice(pos.length - k));
   const rising = pos[0] < rest; /* approached the rest from below? */
   const travel = Math.abs(maxArr(pos) - minArr(pos)) || 1;
-  /* no rest pose yet: a mover still travelling when the window ends has a
-     moving tail, so its "rest" median trails the real endpoint and a plain
-     linear sweep reads as overshoot. Judge only a settled tail. */
-  if (maxSpan(tail) / travel > 0.02) return 0;
   const over = rising ? maxArr(pos) - rest : rest - minArr(pos);
   return Math.max(0, over) / travel;
 }

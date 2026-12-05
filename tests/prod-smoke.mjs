@@ -76,16 +76,10 @@ else ok("deep-link ?c=tls opens (title: " + tlsTitle.slice(0, 20) + "…)");
 
 /* 4 — palette (⌘K lazy chunk) */
 await page.keyboard.press("Escape");
-await page.waitForSelector('[role="dialog"][aria-modal="true"]', { state: "detached", timeout: 10000 });
-/* the home route re-mounts after the overlay closes and attaches its ⌘K
-   listener a moment later; a press in that gap is dropped. Press, look, and
-   press again only while the palette is still closed (never toggles it shut). */
-let cmdInput = 0;
-for (let attempt = 0; attempt < 4 && cmdInput < 1; attempt++) {
-  await page.keyboard.press("Control+k");
-  await page.waitForTimeout(1200);
-  cmdInput = await page.locator('[cmdk-input], input[placeholder]').count();
-}
+await page.waitForTimeout(300);
+await page.keyboard.press("Control+k");
+await page.waitForTimeout(1200);
+const cmdInput = await page.locator('[cmdk-input], input[placeholder]').count();
 if (cmdInput < 1) fail("command palette did not open");
 else {
   ok("⌘K palette opens (lazy chunk)");

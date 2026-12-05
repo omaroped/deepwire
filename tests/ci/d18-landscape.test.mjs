@@ -30,8 +30,12 @@
  *                     shorter; a long narration still scrolls, but the
  *                     FIRST screen is never a title plus half a line.
  *   L4 FINGER DRAG  — touch-drag works on every draggable scene:
- *     L4a the stage pans with ONE FINGER (horizontal CDP touch drag
- *         moves .dw-stage-cam's transform) on every concept, while
+ *     L4a ONE FINGER swipes the slide (law change 2026-12-05, Omar's
+ *         phone test): a horizontal CDP touch flick on the un-zoomed
+ *         stage turns the step (?step= changes; −80 px in AR = the
+ *         previous step) and .dw-stage-cam's transform stays UNCHANGED
+ *         (the slide no longer slides under the finger), on every
+ *         concept, while
  *         the stage keeps touch-action "pan-y" (vertical page scroll
  *         is never stolen — negative pin).
  *     L4b rb-ik's in-scene IK target handle drags with one finger at
@@ -228,13 +232,17 @@ if (!browser) {
             const dy = visBot > visTop ? (visTop + visBot) / 2 : Math.min(fr.t + 20, m.vh - 10);
             const cx = (fr.l + fr.r) / 2;
             const before = m.stage.camTransform;
+            const stepBefore = new URL(page.url()).searchParams.get("step");
             await touchDragX(cdp, cx, dy, -80);
-            await page.waitForTimeout(250);
+            await page.waitForTimeout(400);
             const after = await page.evaluate(() => {
               const cam = document.querySelector(".dw-stage-cam");
               return cam ? getComputedStyle(cam).transform : null;
             });
-            row.checks.L4a = before !== after;
+            const stepAfter = new URL(page.url()).searchParams.get("step");
+            row.checks.L4a = before === after && stepAfter !== stepBefore;
+            row.stage.stepBefore = stepBefore;
+            row.stage.stepAfter = stepAfter;
             row.stage.camBefore = before;
             row.stage.camAfter = after;
           } else {
@@ -357,7 +365,7 @@ if (!browser) {
         expect(`L2 ${vp.width}x${vp.height} ${r.id}: stepper+play in-viewport & unobscured`, r.checks.L2, JSON.stringify(r.controls));
         expect(`L3 ${vp.width}x${vp.height} ${r.id}: animation fully visible & unobscured`, r.checks.L3, JSON.stringify(r.stage && r.stage.rect));
         expect(`L5 ${vp.width}x${vp.height} ${r.id}: narration >= ${vp.height >= 380 ? 4 : 3} lines at rest`, r.checks.L5, JSON.stringify(r.narration));
-        expect(`L4a ${vp.width}x${vp.height} ${r.id}: one-finger drag pans the stage`, r.checks.L4a, r.checks.L4a_err || "");
+        expect(`L4a ${vp.width}x${vp.height} ${r.id}: one-finger swipe turns the step, slide stays still`, r.checks.L4a, r.checks.L4a_err || `step ${r.stage?.stepBefore} → ${r.stage?.stepAfter}, cam ${r.stage?.camBefore} → ${r.stage?.camAfter}`);
         expect(`L4a-neg ${vp.width}x${vp.height} ${r.id}: stage touch-action stays pan-y`, r.stageTouchAction === "pan-y", `got ${r.stageTouchAction}`);
       }
     }

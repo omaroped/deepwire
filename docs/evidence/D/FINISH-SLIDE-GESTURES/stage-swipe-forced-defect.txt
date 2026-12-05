@@ -1,0 +1,33 @@
+✓ S1 swipeIntent(dx=-80, dy=0, 200ms, ltr) = next
+✓ S1 swipeIntent(dx=80, dy=0, 200ms, ltr) = prev
+✓ S1 swipeIntent(dx=80, dy=0, 200ms, rtl) = next
+✓ S1 swipeIntent(dx=-80, dy=0, 200ms, rtl) = prev
+✓ S1 swipeIntent(dx=-80, dy=30, 200ms, ltr) = next
+✓ S1 swipeIntent(dx=-47, dy=0, 200ms, ltr) = null
+✓ S1 swipeIntent(dx=-20, dy=2, 120ms, ltr) = null
+✓ S1 swipeIntent(dx=-60, dy=80, 200ms, ltr) = null
+✓ S1 swipeIntent(dx=0, dy=120, 200ms, rtl) = null
+✓ S1 swipeIntent(dx=-120, dy=0, 901ms, ltr) = null
+✗ S2 390 ar: next-swipe turns to step 3 step 2 → 2
+✓ S2 390 ar: prev-swipe returns to step 2
+✓ S2 390 ar: a 20 px wobble changes nothing
+✓ S2 390 ar: a mostly-vertical drag never turns the step
+✗ S2 390 ar: the slide never moves under one finger matrix(1, 0, 0, 1, 0, 0) → matrix(1, 0, 0, 1, 17.5, 0)
+✓ S3 390 ar: deck arrows present in full screen
+✗ S3 390 ar: deck arrows sit below the slide, not over it {"barTop":422,"frameBottom":507.28125,"n":2,"inVp":true,"capShown":true}
+✓ S3 390 ar: step text shows under the slide in full screen
+✓ S4 390 ar: seen check present on seen cards
+✓ S4 390 ar: seen check never covers the loop chip
+✗ S2 390 en: next-swipe turns to step 3 step 2 → 2
+✓ S2 390 en: prev-swipe returns to step 2
+✓ S2 390 en: a 20 px wobble changes nothing
+✓ S2 390 en: a mostly-vertical drag never turns the step
+✗ S2 390 en: the slide never moves under one finger matrix(1, 0, 0, 1, 0, 0) → matrix(1, 0, 0, 1, 22.5, 0)
+✓ S3 390 en: deck arrows present in full screen
+✗ S3 390 en: deck arrows sit below the slide, not over it {"barTop":422,"frameBottom":507.28125,"n":2,"inVp":true,"capShown":true}
+✓ S3 390 en: step text shows under the slide in full screen
+✓ S4 390 en: seen check present on seen cards
+✓ S4 390 en: seen check never covers the loop chip
+✗ S3 1440 en: deck arrows sit below the slide {"barTop":450,"frameBottom":859.5,"svgBottom":859.5,"capHidden":true}
+✓ S3 1440 en: no phone step text on desktop
+stage-swipe: 7 FAILURES

@@ -97,3 +97,12 @@ Rollback: main `351063bf`.
 - [done] three AR label crossings red on main, taken from the bugs lane: rb-ai s4 (labelx-robotics-class-a), dhcp s3 (net-label-crossing), vpn s4 at 360 (fl18) — d867a7c7. On merging main 46e20f7a (PR #7 fixed the same rows): rb-ai s4 takes #7's geometry; dhcp s3 and vpn s4 keep this lane's (the dhcp card bottom also clears the phone stage frame).
 - [done] stage-fit-all (FINISH-LINE lane's new law) at 390 on d867a7c7: 452/452 states judged, 8 red rows, all rb-slam s4/s5 (owned by the FINISH-LINE lane); every zen-heisenberg Python red from main is gone.
 - [dropped] visual-truth detectors at 390: red on main on every run since 2026-10-25; the py-libraries rows are the two wrapped lines of one caption block. Needs its own task (respace python captions or teach the detector about wrapped blocks).
+
+## Slide gestures and full-screen deck (2026-12-05, branch finish/slide-gestures)
+Omar's phone test: one finger dragged the whole slide; full-screen arrows covered content; the slide text was hard to read; the "done" check covered the "∞ loop" chip on cards.
+- [done] One finger on the un-zoomed stage no longer moves the camera. A deliberate horizontal flick (>= 48 px, 1.5x more horizontal than vertical, < 900 ms) turns the step; AR pulls right for next. Pinch-zoomed stages still pan with one finger. Drags that start on in-scene controls (IK handle, buttons) are never swipes.
+- [done] Full-screen deck: prev/next arrows moved to a bar under the stage; the svg allowance grows by the bar (globals.css). Portrait phones show the step title + text under the slide in full screen.
+- [done] Journey card "seen" check moved from the preview corner (same corner as the LTR loop chip in AR) into the meta row.
+### Law changes (slide gestures)
+- d18-finger-drag D1 and d18-landscape L4a: "one finger pans the stage (transform changes)" became "one finger swipes the step (?step= changes) and the transform does NOT change". Forced defect (swipe wiring removed, old one-finger pan back): D1 exit 1, 4/4 py-loops cells red. Log: docs/evidence/D/FINISH-SLIDE-GESTURES/d18-finger-drag-forced-defect.txt.
+- New law tests/ci/stage-swipe.test.mjs (wired at the end of test:ci): swipe rule, real-touch swipes at 390 AR/EN, deck bar below the slide at 390 + 1440, caption on phone only, card check clear of the loop chip. Forced defect (swipe removed + arrows floated back over the stage): exit 1, 7 rows red. Log: stage-swipe-forced-defect.txt.

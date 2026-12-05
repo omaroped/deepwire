@@ -32,9 +32,14 @@ export interface TerminalFrameProps {
    * becomes a slide deck — Space/ArrowRight advance, ArrowLeft returns,
    * Esc exits, and floating arrows mirror the same actions. */
   deck?: { onPrev: () => void; onNext: () => void; canPrev: boolean; canNext: boolean };
+  /** Guided focus mode on a portrait phone: the step's title + prose,
+   * shown under the slide (the letterboxed stage leaves the lower half
+   * of a portrait screen empty, and the narration card is hidden behind
+   * the focus layer). Never rendered outside focus mode. */
+  focusCaption?: { title: string; text: string; index: number; total: number };
 }
 
-export function TerminalFrame({ dict, url, mode, onModeChange, children, deck }: TerminalFrameProps) {
+export function TerminalFrame({ dict, url, mode, onModeChange, children, deck, focusCaption }: TerminalFrameProps) {
   const [focused, setFocused] = useState(false);
 
   /* focus mode: lock body scroll, hide floating chrome, deck keys */
@@ -139,27 +144,46 @@ export function TerminalFrame({ dict, url, mode, onModeChange, children, deck }:
         }`}
       >
         {children}
-        {focused && deck && mode === "guided" ? (
-          <>
-            <button
-              onClick={deck.onPrev}
-              disabled={!deck.canPrev}
-              aria-label={dict.player.prevStep}
-              className="absolute start-2 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)]/90 text-[var(--ink-2)] shadow-sm backdrop-blur transition-colors hover:text-[var(--ink)] disabled:opacity-30"
-            >
-              <ChevronLeft className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
-            </button>
-            <button
-              onClick={deck.onNext}
-              disabled={!deck.canNext}
-              aria-label={dict.player.nextStep}
-              className="absolute end-2 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)]/90 text-[var(--ink-2)] shadow-sm backdrop-blur transition-colors hover:text-[var(--ink)] disabled:opacity-30"
-            >
-              <ChevronRight className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
-            </button>
-          </>
-        ) : null}
       </div>
+      {/* Omar 2026-12-05 (phone): the deck arrows used to float at the
+          stage's vertical middle and covered the slide under them. They
+          now sit in their own bar BELOW the stage — never over content —
+          and a finger swipe on the slide turns the step too.
+          Law: tests/ci/stage-swipe.test.mjs (S3 arrows clear the stage). */}
+      {focused && focusCaption && mode === "guided" ? (
+        <div
+          data-dw-focus-caption="true"
+          className="mt-2 hidden max-h-[38dvh] shrink-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--hairline)] bg-[var(--card)] px-4 py-3 max-md:portrait:block"
+        >
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="font-serif text-base font-bold text-[var(--ink)]">{focusCaption.title}</p>
+            <span className="shrink-0 font-mono text-xs text-[var(--ink-3)]" aria-hidden="true">
+              {focusCaption.index + 1}/{focusCaption.total}
+            </span>
+          </div>
+          <p className="mt-1 text-[15px] leading-[1.8] text-[var(--ink-2)]">{focusCaption.text}</p>
+        </div>
+      ) : null}
+      {focused && deck && mode === "guided" ? (
+        <div data-dw-deck-bar="true" className="flex shrink-0 items-center justify-center gap-6 pt-2 pb-[max(0.25rem,env(safe-area-inset-bottom))]">
+          <button
+            onClick={deck.onPrev}
+            disabled={!deck.canPrev}
+            aria-label={dict.player.prevStep}
+            className="grid h-11 w-11 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] shadow-sm transition-colors hover:text-[var(--ink)] disabled:opacity-30"
+          >
+            <ChevronLeft className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
+          </button>
+          <button
+            onClick={deck.onNext}
+            disabled={!deck.canNext}
+            aria-label={dict.player.nextStep}
+            className="grid h-11 w-11 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] shadow-sm transition-colors hover:text-[var(--ink)] disabled:opacity-30"
+          >
+            <ChevronRight className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }

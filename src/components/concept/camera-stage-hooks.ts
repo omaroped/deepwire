@@ -48,6 +48,41 @@ export function useWheelZoom(
   }, [dismissHints]);
 }
 
+/* Omar 2026-12-05 (phone test): "when I move my hand over, I drag the
+   slide; it should only move when I pull to the side, and the hand
+   should go to the next slide". One finger on an UN-zoomed stage never
+   moves the camera any more: a deliberate horizontal flick turns the
+   step instead, and vertical drags / small wobbles leave the slide
+   still. Pure rule, law-pinned (tests/ci/stage-swipe.test.mjs). */
+export const SWIPE_MIN_PX = 48;
+export const SWIPE_AXIS_RATIO = 1.5;
+export const SWIPE_MAX_MS = 900;
+export type SwipeDir = "next" | "prev";
+
+export function swipeIntent(dx: number, dy: number, ms: number, rtl: boolean): SwipeDir | null {
+  if (ms > SWIPE_MAX_MS) return null;
+  if (Math.abs(dx) < SWIPE_MIN_PX) return null;
+  if (Math.abs(dx) < SWIPE_AXIS_RATIO * Math.abs(dy)) return null;
+  /* LTR: the next slide waits on the RIGHT, so the finger pulls LEFT.
+     RTL (AR): the deck runs right-to-left, the next slide waits on the
+     LEFT, so the finger pulls RIGHT — same rule as the FL88 arrow keys. */
+  const pulledLeft = dx < 0;
+  return pulledLeft !== rtl ? "next" : "prev";
+}
+
+/* in-scene controls (IK handle, sliders, buttons) own their own
+   gestures — a drag that starts on one is never a slide swipe */
+function startsOnControl(target: EventTarget | null, stage: HTMLElement): boolean {
+  let n = target instanceof Element ? target : null;
+  while (n && n !== stage) {
+    if (n.matches("button, a, input, select, textarea, [role='slider'], [data-dw-no-swipe]")) return true;
+    const ta = (n as HTMLElement).style?.touchAction;
+    if (ta === "none") return true;
+    n = n.parentElement;
+  }
+  return false;
+}
+
 export function usePointerPanOrbit(
   stageRef: RefObject<HTMLDivElement | null>,
   tiltRef: RefObject<boolean>,
@@ -55,6 +90,8 @@ export function usePointerPanOrbit(
   pitch: MotionValue<number>,
   setCam: Dispatch<SetStateAction<CamState>>,
   dismissHints: () => void,
+  camRef?: RefObject<CamState>,
+  onSwipeRef?: RefObject<((dir: SwipeDir) => void) | undefined>,
 ) {
   /* ---------- pointer drag: pan (or orbit w/ tilt) ---------- */
   useEffect(() => {
@@ -66,7 +103,9 @@ export function usePointerPanOrbit(
     let lastY = 0;
     let moved = false;
     /* D18-land (FINISH-LINE §5 box 3: "Drag works with a finger."):
-       ONE touch finger pans the camera horizontally. The stage keeps
+       ONE touch finger pans the camera horizontally — but only once the
+       learner has pinched IN (zoom > 1); at rest it swipes steps (see
+       swipeIntent above). The stage keeps
        touch-action "pan-y", so the browser owns vertical scroll
        (pointercancel ends the gesture and the lesson scrolls) and
        hands horizontal gestures to pointer events. Two fingers are
@@ -78,10 +117,25 @@ export function usePointerPanOrbit(
       b === 0 || (b === 2 && !tiltRef.current && !lastShift);
 
     let lastShift = false;
+    /* one-finger swipe bookkeeping (un-zoomed stage only) */
+    let touchPan = false;
+    let swipeArmed = false;
+    let startX = 0;
+    let startY = 0;
+    let startT = 0;
 
     const endTouch = (e: PointerEvent) => {
       touchIds.delete(e.pointerId);
       if (active && touchIds.size === 0) {
+        if (swipeArmed && e.type === "pointerup") {
+          const rtl = document.documentElement.dir === "rtl";
+          const dir = swipeIntent(e.clientX - startX, e.clientY - startY, performance.now() - startT, rtl);
+          if (dir && onSwipeRef?.current) {
+            onSwipeRef.current(dir);
+            moved = true;
+          }
+        }
+        swipeArmed = false;
         active = false;
         el.style.cursor = "";
         try {
@@ -100,6 +154,7 @@ export function usePointerPanOrbit(
           /* second finger → pinch gesture; stand down (the pinch hook
              owns two-finger pan+zoom) */
           active = false;
+          swipeArmed = false;
           el.style.cursor = "";
           return;
         }
@@ -108,6 +163,11 @@ export function usePointerPanOrbit(
         button = 0;
         lastX = e.clientX;
         lastY = e.clientY;
+        startX = e.clientX;
+        startY = e.clientY;
+        startT = performance.now();
+        touchPan = (camRef?.current?.zoom ?? 1) > 1.01 || !onSwipeRef?.current;
+        swipeArmed = !touchPan && !startsOnControl(e.target, el);
         try {
           el.setPointerCapture(e.pointerId);
         } catch {
@@ -146,6 +206,9 @@ export function usePointerPanOrbit(
       }
       const rect = el.getBoundingClientRect();
       if (isTouch) {
+        /* un-zoomed: the slide stays put under the finger (the swipe is
+           read on pointerup) */
+        if (!touchPan) return;
         /* one-finger pan is HORIZONTAL only: dy is left to the page
            scroll (touch-action pan-y); two-finger pan still moves both
            axes via useTouchPinchPan */

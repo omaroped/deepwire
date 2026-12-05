@@ -244,6 +244,11 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
                 }
               : undefined
           }
+          focusCaption={
+            mode === "guided" && step && !phoneHidden
+              ? { title: step.title, text: step.narration, index: player.state.stepIndex, total: steps.length }
+              : undefined
+          }
         >
           <CameraStage
             resetKey={`${conceptId}:${mode}`}
@@ -256,6 +261,17 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
             onHintDismiss={dismissCameraHint}
             onTiltHintDismiss={dismissTiltHint}
             focus={focusRect}
+            onSwipe={
+              mode === "guided"
+                ? (dir) => {
+                    if (dir === "next") {
+                      if (player.state.stepIndex < steps.length - 1 || player.state.stepT < 1) player.actions.next();
+                    } else if (player.state.stepIndex > 0) {
+                      player.actions.prev();
+                    }
+                  }
+                : undefined
+            }
           >
             {mode === "guided" && guided ? (
               phoneHidden ? (

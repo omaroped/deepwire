@@ -6,10 +6,11 @@
     {
       "id": "error-gap-number",
       "kind": "textPresent",
-      "match": "33%",
+      "match": "100%",
       "step": 1,
-      "stepT": 1,
-      "note": "the controller's whole world: one number, the error gap (the sim's P-only stall)"
+      "stepT": 0,
+      "lang": "en",
+      "note": "the controller's whole world: one number, the error gap — full (100%) before the loop acts, draining to 0% by the end"
     },
     {
       "id": "correctors-order",
@@ -27,18 +28,18 @@
     {
       "id": "merged-command",
       "kind": "textPresent",
-      "match": "u(t)",
+      "match": "الأمر u",
       "step": 2,
       "stepT": 1,
-      "note": "the three terms merge into one command signal u(t)"
+      "note": "the three terms merge into one command signal u"
     },
     {
       "id": "p-only-vs-pid",
       "kind": "textPresent",
-      "match": "تجاوزٌ ثم ارتداد حول الهدف",
+      "match": "تجاوزٌ ثم ارتداد",
       "step": 3,
       "stepT": 1,
-      "note": "P alone overshoots and rings around the target"
+      "note": "P + I overshoots and rings around the target"
     },
     {
       "id": "pid-settles",

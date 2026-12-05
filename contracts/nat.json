@@ -6,9 +6,9 @@
     {
       "id": "private-source",
       "kind": "textPresent",
-      "match": "192.168.1.10:51723",
+      "match": "192.168.1.10:51034",
       "step": 2,
-      "note": "the outgoing packet carries the private source before the gateway"
+      "note": "the laptop's private source (table row 1, private column) before the gateway rewrites it to :40001"
     },
     {
       "id": "translated-source",

@@ -29,11 +29,20 @@
     },
     {
       "id": "believed-vs-truth",
-      "kind": "textPresent",
-      "match": "الوضعية المعتقدة",
+      "kind": "geometry",
+      "a": {
+        "text": "المعتقد",
+        "exact": true
+      },
+      "b": {
+        "text": "الحقيقة",
+        "exact": true
+      },
+      "rel": "rightOf",
+      "gap": 8,
       "step": 2,
       "stepT": 1,
-      "note": "the believed pose leans away from the truth as drift grows"
+      "note": "the believed trace and the true trace are labelled side by side — belief has split off from truth as drift grows"
     },
     {
       "id": "loop-closure",
@@ -57,14 +66,14 @@
       "texts": [
         "الانحراف يتسلل",
         {
-          "text": "الوضعية المعتقدة",
+          "text": "المعتقد",
           "exact": true
         }
       ],
       "axis": "y",
       "step": 2,
       "stepT": 1,
-      "note": "the drift caption rides above the believed-pose label — drift is exactly what pushes belief off truth"
+      "note": "the drift caption rides above the believed label — drift is exactly what pushes belief off truth"
     }
   ]
 }

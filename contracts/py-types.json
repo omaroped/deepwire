@@ -29,12 +29,14 @@
       "id": "loop-int-before-str",
       "kind": "loopOrder",
       "a": {
-        "text": "0.1"
+        "text": "int",
+        "exact": true
       },
       "b": {
-        "text": "hi"
+        "text": "str",
+        "exact": true
       },
-      "note": "the loop tours int, then float, then str — in curriculum order"
+      "note": "the loop tours int (17), then str (\"مرحبا\") — the type tag follows the value the name points to"
     }
   ]
 }

@@ -66,9 +66,14 @@ const KINDS = [
   },
   {
     kind: "loopMonotonic",
-    defect: "monotonic direction inverted (a fading target cannot be nonDecreasing)",
-    synthetic: true, // zero production uses — injected against a loopWindow target that provably fades
-    mutator: (c, clause, ctx) => { /* built by buildSynthetic below */ },
+    defect: "monotonic direction inverted (an outbound token cannot travel back)",
+    /* was synthetic ("a fading loopWindow target cannot be nonDecreasing in
+       opacity"): false — the evaluator samples only VISIBLE instants, so a
+       target that is fully opaque whenever visible satisfies both directions
+       and the planted defect survived once the corpus gained its control run.
+       A real production clause now carries the kind (py-operators). */
+    mutator: (c, clause) => { clause.dir = clause.dir === "nonIncreasing" ? "nonDecreasing" : "nonIncreasing"; },
+    witnessFilter: (cl) => typeof cl.dir === "string",
   },
   {
     kind: "loopOrder",
@@ -79,8 +84,11 @@ const KINDS = [
   {
     kind: "loopClearance",
     defect: "clearance demand inflated beyond geometry (must violate)",
-    mutator: (c, clause) => { clause.min = (clause.min ?? 5) * 10; },
-    witnessFilter: (cl) => typeof cl.min === "number" || cl.min === undefined,
+    /* the evaluator reads minGap (viewBox units); the old mutator wrote an
+       unread `min` field, so the planted defect never reached the verifier.
+       2000 u exceeds the 960x540 stage diagonal: no geometry can satisfy it */
+    mutator: (c, clause) => { clause.minGap = Math.max(2000, (clause.minGap ?? 5) * 10); },
+    witnessFilter: (cl) => typeof cl.minGap === "number" || cl.minGap === undefined,
   },
   {
     kind: "stepMonotonic",
@@ -106,15 +114,9 @@ const KINDS = [
 function buildSynthetic(kind, contract) {
   const clauses = contract.clauses ?? [];
   const present = clauses.find((cl) => cl.kind === "textPresent" && (typeof cl.match === "string" || cl.match?.text));
-  const window = clauses.find((cl) => cl.kind === "loopWindow" && cl.match);
   if (kind === "textAbsent" && present) {
     const match = typeof present.match === "string" ? present.match : present.match.text;
     return { id: "s164-must-fail-absent", kind: "textAbsent", match, note: "S164 corpus: claims absence of text that textPresent proves present" };
-  }
-  if (kind === "loopMonotonic" && window) {
-    // the loopWindow target is invisible outside [from,to] → its opacity
-    // CANNOT be nonDecreasing across the whole period → the clause must fail
-    return { id: "s164-must-fail-mono", kind: "loopMonotonic", match: window.match, measure: "o", from: 0, to: 1, dir: "nonDecreasing", tol: 0.01, note: "S164 corpus: nonDecreasing opacity demanded of a provably-fading target" };
   }
   return null;
 }
@@ -147,9 +149,7 @@ for (const def of KINDS) {
   let wit, tmpContract;
   if (def.synthetic) {
     // inject a provably-wrong clause of this kind into a real contract copy
-    wit = findWitness(def.kind === "loopMonotonic" ? "loopWindow" : "textPresent")
-      ?? findWitness("loopWindow")
-      ?? findWitness("textPresent");
+    wit = findWitness("textPresent");
     if (!wit) {
       console.log(`  ⚠ ${def.kind.padEnd(14)} — no base contract for injection → SKIPPED`);
       rows.push({ kind: def.kind, status: "SKIPPED (no base)" });
@@ -179,31 +179,45 @@ for (const def of KINDS) {
 
   // plant the defect in a TEMP contracts dir (real tree untouched)
   const tmp = join(REPORTS, `.mustfail-${def.kind}`);
-  rmSync(tmp, { recursive: true, force: true });
-  mkdirSync(tmp, { recursive: true });
-  writeFileSync(join(tmp, `${wit.id}.json`), JSON.stringify(tmpContract, null, 2));
+  const runFixture = (contract) => {
+    rmSync(tmp, { recursive: true, force: true });
+    mkdirSync(tmp, { recursive: true });
+    writeFileSync(join(tmp, `${wit.id}.json`), JSON.stringify(contract, null, 2));
+    try {
+      execFileSync("node", [RUNNER, `--contracts-dir=${tmp}`, `--concepts=${wit.id}`], {
+        stdio: ["ignore", "pipe", "pipe"],
+        env: { ...process.env, AUDIT_BASE_URL: BASE_URL },
+        timeout: 5 * 60 * 1000,
+      });
+      return 0;
+    } catch (e) {
+      return e.status ?? -1;
+    }
+  };
+
+  // CONTROL: the UNMUTATED witness must be judged green (exit 0) in the same
+  // fixture setup — otherwise exit 1 below would be a catch of nothing (the
+  // fixture itself fails) and the corpus would count a vacuous catch.
+  const controlCode = runFixture(wit.contract);
+  if (controlCode !== 0) {
+    rmSync(tmp, { recursive: true, force: true });
+    console.log(`  ⚠ ${def.kind.padEnd(14)} SETUP-ERROR — control (unmutated ${wit.id}) exit ${controlCode}, a catch here would be vacuous`);
+    rows.push({ kind: def.kind, status: "SETUP-ERROR", witness: wit.id, note: `control exit ${controlCode}` });
+    setupError++;
+    continue;
+  }
 
   // THE VERIFIER'S CONTRACT: exit 0 = all clauses green (mutation SURVIVED
   // = blind spot), exit 1 = at least one failure (mutation CAUGHT),
   // exit 2 = setup/crash. The corpus speaks that language, nothing else.
   let caught = false;
   let note = "";
-  try {
-    execFileSync("node", [RUNNER, `--contracts-dir=${tmp}`, `--concepts=${wit.id}`], {
-      stdio: ["ignore", "pipe", "pipe"],
-      env: { ...process.env, AUDIT_BASE_URL: BASE_URL },
-      timeout: 5 * 60 * 1000,
-    });
-    note = "verifier exit 0 — mutated contract judged GREEN";
-  } catch (e) {
-    const code = e.status;
-    if (code === 1) {
-      caught = true;
-      note = "verifier exit 1 — mutation caught";
-    } else {
-      note = `verifier crash (exit ${code ?? "?"}) — SETUP ERROR, not a catch`;
-    }
-  }
+  const code = runFixture(tmpContract);
+  if (code === 0) note = "verifier exit 0 — mutated contract judged GREEN";
+  else if (code === 1) {
+    caught = true;
+    note = "verifier exit 1 — mutation caught (control was green)";
+  } else note = `verifier crash (exit ${code}) — SETUP ERROR, not a catch`;
   rmSync(tmp, { recursive: true, force: true });
 
   if (caught) {

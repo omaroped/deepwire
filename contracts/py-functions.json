@@ -13,10 +13,19 @@
     },
     {
       "id": "call-frame",
-      "kind": "textPresent",
-      "match": "name = \"سارة\"",
+      "kind": "geometry",
+      "a": {
+        "text": "name",
+        "exact": true
+      },
+      "b": {
+        "text": "\"سارة\"",
+        "exact": true
+      },
+      "rel": "rightOf",
+      "gap": 8,
       "step": 1,
-      "note": "the local frame binds the argument"
+      "note": "the local frame binds the argument: the parameter name stands left of its value \"سارة\" in the new frame (code reads LTR)"
     },
     {
       "id": "dead-code",

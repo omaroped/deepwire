@@ -39,9 +39,9 @@
       "id": "loop-len4",
       "kind": "loopWindow",
       "match": "len(fruits) = 4",
-      "from": 0.4,
-      "to": 0.62,
-      "note": "the shelf shows len 4 only between append and pop"
+      "from": 0.2,
+      "to": 0.6,
+      "note": "the shelf shows len 4 only between append (≈0.13) and pop (≈0.5–0.67)"
     }
   ]
 }

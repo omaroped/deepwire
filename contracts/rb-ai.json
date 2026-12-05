@@ -12,12 +12,12 @@
       "note": "the scripted pick point fails the moment the world changes"
     },
     {
-      "id": "reward-counter",
+      "id": "reward-policy",
       "kind": "textPresent",
-      "match": "100",
+      "match": "سياسة حركة تشكّلها المكافأة",
       "step": 1,
       "stepT": 1,
-      "note": "thousands of simulated attempts count toward the policy"
+      "note": "the motion policy is shaped by reward, not written by hand (the attempts counter is mount-clocked, so the frozen probe cannot pin its value)"
     },
     {
       "id": "policy-from-reward",
@@ -46,7 +46,11 @@
     {
       "id": "era-timeline",
       "kind": "textOrder",
-      "texts": ["1961", "RL", "VLA"],
+      "texts": [
+        "1961",
+        "RL",
+        "VLA"
+      ],
       "axis": "x",
       "step": 4,
       "stepT": 1,

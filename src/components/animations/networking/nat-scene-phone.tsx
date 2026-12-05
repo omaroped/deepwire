@@ -66,6 +66,8 @@ const CHIP_W = 178;
    (outer x 14..40 / 350..376, inner 20..32 / 358..370) at every y */
 const ROW_X0 = 44;
 const ROW_X1 = 346;
+/* s3 arrow: in the gap between the private pair (ends ≈ 205) and the public port (starts ≈ 296) */
+const ROW_ARROW_X = 250;
 /* the card's closing caption: ink bottom ≈ 219.5 stays above the bottom
    brackets' horizontal strokes (y 210 inner / 216 outer only at x ≤ 40) */
 const CAPTION_Y = 210;
@@ -217,7 +219,7 @@ export function NatPhoneTranslate({ labels: L, stepT }: { labels: NatLabels; ste
       ) : null}
       <Card>
         <Lbl x={ROW_X0} y={142} size={P_FONT} anchor="start" fill={INK3}>{L.colPriv}</Lbl>
-        <Lbl x={ROW_X1} y={142} size={P_FONT} anchor="end" fill={INK3}>{L.colPub}</Lbl>
+        <Lbl x={ROW_X1} y={142} size={P_FONT} anchor="end" fill={INK3}>{L.colPubPort}</Lbl>
         {FLOW_KEYS.map((key, i) => {
           const row = rowFor(key);
           const pi = flowPhase(t, i);
@@ -227,9 +229,12 @@ export function NatPhoneTranslate({ labels: L, stepT }: { labels: NatLabels; ste
             <g key={key}>
               {pi > 0 && pi < 1 ? <RowBar y={y} color={FLOW_COLORS[i]} /> : null}
               <g opacity={w} data-dw-code="true">{/* LTR data island: priv → pub is the physical left→right layout */}
+                {/* the public column carries the port only: two full 18-char pairs plus the arrow overran
+                    the 302 u row at 390 (the arrow sat on both values); the one public IP is on the gateway
+                    box right above and on the packet chip, and s4/s5 read the table the same way */}
                 <Lbl x={ROW_X0} y={y} size={P_FONT} weight={700} anchor="start" fill={FLOW_COLORS[i]}>{row.priv}</Lbl>
-                <Lbl x={197} y={y} size={P_FONT} fill={INK3}>→</Lbl>
-                <Lbl x={ROW_X1} y={y} size={P_FONT} weight={700} anchor="end" fill={AMBER}>{row.pub}</Lbl>
+                <Lbl x={ROW_ARROW_X} y={y} size={P_FONT} fill={INK3}>→</Lbl>
+                <Lbl x={ROW_X1} y={y} size={P_FONT} weight={700} anchor="end" fill={AMBER}>{row.pubPort}</Lbl>
               </g>
             </g>
           );

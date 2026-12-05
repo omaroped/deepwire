@@ -41,6 +41,8 @@ export interface NatLabels {
   dstLabel: string;
   colPriv: string;
   colPub: string;
+  /** phone s3 header over the public-port column */
+  colPubPort: string;
   natTable: string;
   sameInstant: string;
   /* step 3 — the reply walks the inverse row */
@@ -78,6 +80,7 @@ export const NAT_SCENE_LABELS: Record<"ar" | "en", NatLabels> = {
     dstLabel: "الوجهة",
     colPriv: "المصدر الخاص",
     colPub: "المصدر العام",
+    colPubPort: "المنفذ العام",
     natTable: "جدول الترجمة",
     sameInstant: "كل صف يُقيَّد في اللحظة نفسها التي تعبر فيها حزمته البوابة",
     returnHint: "الرد يبحث عن صاحبه: المنفذ العام يقود إلى العنوان الخاص الصحيح",
@@ -114,6 +117,7 @@ export const NAT_SCENE_LABELS: Record<"ar" | "en", NatLabels> = {
     dstLabel: "Destination",
     colPriv: "private source",
     colPub: "public source",
+    colPubPort: "public port",
     natTable: "the translation table",
     sameInstant: "each row is recorded in the same instant its packet crosses the gateway",
     returnHint: "the reply finds its owner: the public port leads back to the right private address",

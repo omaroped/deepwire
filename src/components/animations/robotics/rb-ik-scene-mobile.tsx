@@ -222,7 +222,8 @@ export function MStepTwo({ labels: L }: { labels: RbIkLabels }) {
         <Arm2 pose={up} color={VIOLET} opacity={branch === 1 ? 1 : 0.22} ghost={branch !== 1} oy={OYM} sc={SM} ox={OXM} />
         <Aura x={t.x} y={t.y} r={26} color={AMBER} pulse={false} peak={0.75} />
         <circle cx={t.x} cy={t.y} r={6.5} fill={AMBER} className="dw-glow-robotics" />
-        <Chip x={t.x} y={Math.max(16, t.y - 40)} label={L.target} color={AMBER} fontSize={16} h={28} />
+        {/* the chip rides RIGHT of the target (free side): centred above it, it sat on the elbow-up arm and the check (phone sweep 2026-12-05) */}
+        <Chip x={t.x + 80} y={t.y + 12} label={L.target} color={AMBER} fontSize={16} h={28} />
         <Check x={t.x + 30} y={Math.max(14, t.y - 22)} size={16} color={GREEN} />
       </IkStage>
       <MPanel>

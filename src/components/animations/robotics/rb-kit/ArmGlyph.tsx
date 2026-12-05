@@ -175,6 +175,15 @@ export function ArmGlyph({
         const cands: Array<[number, number]> = i === 0
           ? [[phi0, r + 18], [phi0, r + 26], [phi0, r + 34]]
           : [[phi0, r + 18], [phi0 + Math.PI, r + 18]];
+        if (i === 0) {
+          /* a host ring (the safety zones' stop/warn circles) can pass
+             right through the perpendicular spot: also try the rest of
+             the UP half (the pedestal owns world-down), a little farther
+             out — still fail-closed to phi0 when it clears */
+          for (let k = 1; k < 6; k++) {
+            for (const dist of [r + 18, r + 26, r + 34, r + 46, r + 58]) cands.push([(k * Math.PI) / 6, dist]);
+          }
+        }
         if (i > 0) {
           /* WORLD-space dirs — pol() owns the y-flip, the bisector must
              be a world angle or it lands mirrored */

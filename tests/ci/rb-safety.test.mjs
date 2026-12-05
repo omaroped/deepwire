@@ -28,6 +28,8 @@
  *    scene wraps its ARM_AT/M_ARM_AT arm in a translate group (an
  *    origin-carrying view plus a translate draws the arm off its
  *    rings — the double-placement bug, caught before it could ship);
+ *    the s1/s2 side-view ARM_VIEW is origin-free under its translate
+ *    group and its pedestal stands on the floor line;
  *    the phone speed-bar tick sits at 146·SLOW_MPS from the module.
  * E. PHONE 390: the authored composition renders the 390×680 Scene,
  *    draws the robot from rb-kit and the law from the zones module,
@@ -184,6 +186,14 @@ ok("NO translate group around the yard arm in the scene (the view carries the pl
   !sceneSrc.includes("translate(${armBase"));
 ok("NO translate group around the yard arm on the phone either",
   !mobSrc.includes("translate(${armBase"));
+/* the s1/s2 side-view arm IS placed by a translate group at ARM_BASE_PX,
+   so its view must carry no origin of its own (a fitView origin there drew
+   the arm below the floor and off its zone arcs, caught at 1440 by
+   rb-label-crossing), and the kit's 24 u pedestal must stand ON the floor */
+ok("the s1/s2 arm view is origin-free (the translate group places the base)",
+  /const ARM_VIEW: View = \(\(\) => \{[\s\S]*?return makeView\(\{ x: 0, y: 0 \}, v\.pxPerM\);/.test(sceneSrc));
+ok("the s1/s2 pedestal ground line sits on the floor line (base = FLOOR_Y - 24)",
+  sceneSrc.includes("const ARM_BASE_PX = { x: 360, y: FLOOR_Y - 24 };"));
 ok("the phone speed-bar tick sits at 146·SLOW_MPS (from the module)",
   mobSrc.includes("146 * SLOW_MPS") || sceneSrc.includes("146 * SLOW_MPS"));
 ok("the scene's yard arm rides ARM_AT (the desktop twin of the phone's M_ARM_AT)",

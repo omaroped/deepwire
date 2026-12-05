@@ -145,8 +145,11 @@ const mkMeasure = (t) => `(() => {
            counter: counterEl ? counterEl.textContent.trim() : null };
 })()`;
 
-/* the focused deck's floating pair: the ONLY prev/next buttons that are
-   position:absolute (the PlayerBar pair is static) */
+/* the focused deck's pair: the prev/next buttons inside the deck bar
+   ([data-dw-deck-bar], 2026-12-05: the arrows left the stage's middle
+   for a bar under it, Omar's phone test; they were found by
+   position:absolute before — the PlayerBar pair is static and stays
+   excluded because it never sits in the deck bar) */
 const mkDeck = (t) => `(() => {
   const PREV = ${JSON.stringify(t.prev)}; const NEXT = ${JSON.stringify(t.next)};
   const mirrored = (el) => { try {
@@ -164,8 +167,7 @@ const mkDeck = (t) => `(() => {
   return false;
   };
   const grab = (label) => {
-    const btn = [...document.querySelectorAll('button[aria-label="' + label + '"]')]
-      .find((b) => getComputedStyle(b).position === "absolute");
+    const btn = document.querySelector('[data-dw-deck-bar] button[aria-label="' + label + '"]');
     if (!btn) return null;
     const r = btn.getBoundingClientRect();
     const svg = btn.querySelector("svg");

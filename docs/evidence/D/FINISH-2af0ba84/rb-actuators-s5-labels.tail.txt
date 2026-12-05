@@ -1,0 +1,3 @@
+✓ s5-labels en @360: «mast axis — stepper (28BYJ-48)» on stage in net-green
+
+rb-actuators-s5-labels: 0 red row(s) — 4 expected

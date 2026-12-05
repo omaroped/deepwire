@@ -93,8 +93,9 @@ export function RbActuatorsScene({ step, stepT = 0, labels }: GuidedSceneProps<R
   const hints = [L.s1Hint, L.s2Hint, L.s3Hint, L.s4Hint, L.s5Hint];
   return (
     <Scene title={L.title} dwg="DWG RBT-05 · MOTORS" accentVar={ACC}>
-      <Lbl x={480} y={36} size={20} weight={700}>{L.title}</Lbl>
-      <Lbl x={480} y={56} size={14} fill="var(--ink-2)">{hints[step] ?? L.s1Hint}</Lbl>
+      {/* title band starts below the camera's floating pan-hint pill (top-2, ~31 u tall at 1440): at y 36 the pill sat on the title (vt chrome 0.37) */}
+      <Lbl x={480} y={52} size={20} weight={700}>{L.title}</Lbl>
+      <Lbl x={480} y={72} size={14} fill="var(--ink-2)">{hints[step] ?? L.s1Hint}</Lbl>
       {step === 0 ? <StepConvert labels={L} stepT={stepT} /> : null}
       {step === 1 ? <StepDc labels={L} stepT={stepT} /> : null}
       {step === 2 ? <StepServo labels={L} stepT={stepT} /> : null}

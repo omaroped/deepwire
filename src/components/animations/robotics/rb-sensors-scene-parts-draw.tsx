@@ -5,6 +5,7 @@
 import { motion } from "framer-motion";
 import { fmtLen, q2, rot, type WorldPt } from "./rb-kit";
 import { TICKS } from "@/lib/sensors/sensors";
+import { Lbl } from "../shared";
 import {
   ACC,
   AMBER,
@@ -193,9 +194,10 @@ export function NoiseChart({
   const yOf = (v: number): number => q2(y + h - ((v - lo) / (hi - lo)) * h);
   const xOf = (i: number): number => q2(x + (i / (n - 1)) * w);
   const txt = (tx: number, ty: number, s: string, anchor: "start" | "middle" | "end" = "middle") => (
-    <text x={tx} y={ty} className="svg-lbl" fontSize={10.5} fill="var(--ink-3)" textAnchor={anchor}>
+    /* Lbl: an AR reading with its unit («٤١.٨ سم») resolves rtl with the physical anchor kept (Q2.6 bidi) */
+    <Lbl x={tx} y={ty} size={10.5} fill="var(--ink-3)" anchor={anchor} baseline="alphabetic">
       {s}
-    </text>
+    </Lbl>
   );
   return (
     <g>

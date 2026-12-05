@@ -163,7 +163,9 @@ export function StepInt({ labels: L }: { labels: PyTypesLabels }) {
         <g key={p.x}>
           <rect x={p.x - 25} y={158} width={50} height={24} rx={8} fill="var(--card)" stroke={i === 5 ? GREEN : "var(--hairline)"}
             strokeWidth={i === 5 ? 1.8 : 1.4} strokeDasharray={i === 5 ? "5 5" : undefined} />
-          <Lbl x={p.x} y={170.5} size={16} weight={700} fill="var(--stage-ink)">{p.v}</Lbl>
+          {/* the open pad stays empty: the doubling chip docks there carrying its own «…»
+              (a static «…» under the docked chip was a hidden second glyph, vt overlap 0.98) */}
+          {i < PADS.length - 1 ? <Lbl x={p.x} y={170.5} size={16} weight={700} fill="var(--stage-ink)">{p.v}</Lbl> : null}
           {/* the digit-count readout (narrated 1, 1, 1, 1, 2): one number above each pad, lands with it */}
           <motion.g initial={{ opacity: 0 }} animate={{ opacity: i === 0 ? [0, 1, 1] : [0, 0, 1, 1] }}
             transition={{ duration: DUR1, times: i === 0 ? [0, 0.08, 1] : [0, landT(i) - 0.046, landT(i), 1] }}>

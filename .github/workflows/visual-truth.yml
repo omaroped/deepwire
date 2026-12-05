@@ -71,13 +71,16 @@ jobs:
           curl -sf http://localhost:3100/ > /dev/null || (cat server.log && exit 1)
 
       - name: Run detectors (shard ${{ matrix.shard }})
+        # --sleep 4000: audit the settled frame. At the 1.8 s default the phone
+        # scenes were caught with tokens still in flight onto their match
+        # (py-modules sqrt, py-exceptions ValueError, py-oop battery ...).
         env:
           # the standalone server boots on 3100 (same port the sheets job
           # uses) — the script's default is 3000, which nothing serves here
           DW_BASE: http://localhost:3100
         run: |
           bun scripts/visual-truth.mjs \
-            --concepts all --shard "${{ matrix.shard }}" \
+            --concepts all --shard "${{ matrix.shard }}" --sleep 4000 \
             --vp 1440,390 --checks clip,overlap,occlusion,chrome,bidi \
             --ratchet tests/visual-truth-baseline-1440.json \
             --report "docs/evidence/visual-truth/${{ matrix.shard }}"

@@ -35,6 +35,10 @@
 
       <!-- Q2.6 bidi: Arabic text forced LTR mono via .svg-lbl -->
       <text x="300" y="150" class="svg-lbl" font-size="14">ما هو الروبوت؟</text>
+      <!-- Q2.6 bidi, Arabic font: letters in an ltr run still count (+1); an Arabic-Indic
+           numeral-only reading (UBA class AN) in an ltr run does not -->
+      <text x="60" y="250" font-size="14" style="font-family: plexArabic, sans-serif; direction: ltr">٤١.٨ سم</text>
+      <text x="60" y="280" font-size="14" style="font-family: plexArabic, sans-serif; direction: ltr">−٣٨°</text>
 
       <!-- Q2.4 chrome over scene: the dock pill sits over this svg caption -->
       <text x="300" y="220" class="svg-lbl" font-size="14">scene caption under dock</text>

@@ -27,7 +27,7 @@ expect("fixture overlap detected", /"overlap":1/.test(out));
 expect("fixture occlusion detected", /"occlusion":1/.test(out));
 expect("fixture chrome detected", /"chrome":1/.test(out));
 expect("fixture textsize detected", /"textsize":1/.test(out));
-expect("fixture bidi detected", /"bidi":2/.test(out));
+expect("fixture bidi detected (letters in ltr count, numeral-only ltr does not)", /"bidi":3/.test(out));
 expect("violations found (exit 0)", proc.status === 0);
 
 console.log(failures === 0 ? "visual-truth must-fail: PASS" : `visual-truth must-fail: ${failures} FAILURES`);

@@ -197,9 +197,10 @@ export function MStepUseCases({ labels: L }: { labels: TcpUdpLabels }) {
           return (
             <g key={c.label}>
               <rect x={60} y={y} width={840} height={60} rx={14} fill="var(--card)" stroke={c.color} strokeWidth={2.2} />
-              <text x={860} y={y + 32} className="svg-lbl" fontSize={38} fontWeight={600} textAnchor="end" dominantBaseline="middle" fill="var(--stage-ink)">
+              {/* Lbl resolves rtl + the physical anchor for Arabic names (Q2.6 bidi) */}
+              <Lbl x={860} y={y + 32} size={38} weight={600} anchor="end" fill="var(--stage-ink)">
                 {c.label}
-              </text>
+              </Lbl>
               <rect x={65} y={y + 2} width={255} height={56} rx={20} fill={c.color} opacity={0.18} />
               <text x={192} y={y + 30} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={c.color}>
                 {L.portTags[i]}

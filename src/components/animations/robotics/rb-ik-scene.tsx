@@ -264,7 +264,8 @@ function StepTwo({ labels: L }: { labels: RbIkLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.4 }}>
         {/* y 462: at 502 the chip ran 0.34 under the floating bottom-right
         chrome pill at 1440 (the regate caught it) */}
-      <Chip x={800} y={462} label={L.solverRule} color={VIOLET} fontSize={11} h={30} w={296} />
+        {/* the chip holds the whole rule: at w 296 the EN line (≈372 u at 12) ran past the pill and the stage edge (audit bounds +8.8) */}
+        <Chip x={740} y={462} label={L.solverRule} color={VIOLET} fontSize={12} h={30} w={400} />
       </motion.g>
     </motion.g>
   );
@@ -306,7 +307,9 @@ function StepUnreachable({ labels: L }: { labels: RbIkLabels }) {
         <Readout x={686} y={292} label={L.minReach} value={fmtM(st.inner, L.lang, L.unitM)} />
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.4 }}>
-        <Lbl x={811} y={344} size={11.5} anchor="middle" fill="var(--ink-3)">{`${L.innerNote}\u2066|l2 − l1| = ${num("0.10", L.lang)} ${L.unitM}\u2069`}</Lbl>
+        {/* two lines under the card (centre 801): as one line the EN note ran 8 u past the stage edge (audit bounds) */}
+        <Lbl x={801} y={340} size={12} anchor="middle" fill="var(--ink-3)">{L.innerNote}</Lbl>
+        <Lbl x={801} y={358} size={12} anchor="middle" fill="var(--ink-3)">{`\u2066|l2 − l1| = ${num("0.10", L.lang)} ${L.unitM}\u2069`}</Lbl>
       </motion.g>
     </motion.g>
   );

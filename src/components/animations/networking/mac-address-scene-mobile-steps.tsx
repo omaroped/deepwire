@@ -150,8 +150,10 @@ export function MStepFormat({ labels: L }: { labels: MacLabels }) {
           {L.pairBits}
         </Lbl>
         {/* 6 × 8 = 48 */}
-        <Chip x={300} y={432} label="6 × 8" color={VIOLET} fontSize={38} h={56} w={170} />
-        <Lbl x={410} y={432} size={44} fill="var(--ink)" weight={700} anchor="start">
+        {/* the equation reads in the page direction: in AR the chip sits on the right and "= 48 بتًا" runs leftward
+            from it (with the EN layout the AR reading was "= 48 bits" before "6 × 8") */}
+        <Chip x={L.lang === "ar" ? 660 : 300} y={432} label="6 × 8" color={VIOLET} fontSize={38} h={56} w={170} />
+        <Lbl x={L.lang === "ar" ? 550 : 410} y={432} size={44} fill="var(--ink)" weight={700} anchor={L.lang === "ar" ? "end" : "start"}>
           {`= ${L.totalBits}`}
         </Lbl>
         <Lbl x={480} y={508} size={38} anchor="middle" fill="var(--ink-2)">
@@ -335,12 +337,12 @@ export function MStepPrivacy({ labels: L }: { labels: MacLabels }) {
         <StageBg />
         {/* the phone scanning — one-shot radar rings. P0b-unroll: the outer ring shrank 130 → 92 — it swept 37.5 u INTO the first network row (law 6:
            a glyph on a card); 92 clears the row top (224) and the three-ring pulse still reads */}
-        <Device x={170} y={130} kind="phone" color="var(--mod-networking)" scale={1.8} />
+        <Device x={170} y={124} kind="phone" color="var(--mod-networking)" scale={1.8} />
         {[48, 70, 92].map((r, i) => (
           <motion.circle
             key={r}
             cx={170}
-            cy={130}
+            cy={124}
             r={r}
             fill="none"
             stroke="var(--mod-networking)"
@@ -364,16 +366,18 @@ export function MStepPrivacy({ labels: L }: { labels: MacLabels }) {
         {/* the discovered networks + the randomized per-network MACs */}
         {SSIDS.map((s, i) => (
           <motion.g key={s.name} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 + i * 0.22, ...EASE }}>
-            <rect x={60} y={224 + i * 100} width={840} height={88} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-            <Lbl x={92} y={268 + i * 100} size={38} weight={700} anchor="start" fill="var(--stage-ink)">
+            {/* rows 76 u at an 84 u pitch: at 88/100 the last row ended at 512 and the caption below it sat on
+                the card and on the 540 u frame edge (cut at 390) */}
+            <rect x={60} y={218 + i * 84} width={840} height={76} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+            <Lbl x={92} y={256 + i * 84} size={38} weight={700} anchor="start" fill="var(--stage-ink)">
               {s.name}
             </Lbl>
-            <text x={868} y={268 + i * 100} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor="end" dominantBaseline="middle" fill={VIOLET}>
+            <text x={868} y={256 + i * 84} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor="end" dominantBaseline="middle" fill={VIOLET}>
               {s.mac}
             </text>
           </motion.g>
         ))}
-        <Lbl x={480} y={524} size={38} anchor="middle" fill="var(--ink-2)">
+        <Lbl x={480} y={500} size={38} anchor="middle" fill="var(--ink-2)">
           {L.randomTag}
         </Lbl>
       </MStage>

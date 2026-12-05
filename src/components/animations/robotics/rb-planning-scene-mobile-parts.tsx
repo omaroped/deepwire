@@ -234,12 +234,27 @@ export function MStepExpand({ labels: L, stepT }: { labels: RbPlanningLabels; st
         ))}
         {sel ? <CellRect c={sel.cell.c} r={sel.cell.r} fill="none" stroke={AMBER} strokeWidth={5} inset={1.5} /> : null}
         {/* on-stage visible legend for open vs closed cells */}
+        {/* one row in the free band above the grid (grid top ≈ y 65, the B
+            badge starts at x 748): 34 u ≈ 12.2 px at the 0.36 phone scale.
+            The old two-row box in the 170 u left margin rendered at 7.75 px.
+            AR reads right-to-left, so "closed" (the first item) sits right. */}
         <g data-kind="stage-legend">
-          <rect x={18} y={75} width={146} height={96} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={2} opacity={0.92} />
-          <rect data-kind="closed-legend-stage" x={28} y={92} width={20} height={20} rx={5} fill={GREEN} opacity={0.8} stroke={GREEN} strokeWidth={2} />
-          <Lbl x={56} y={103} size={22} weight={700} anchor="start" fill={GREEN}>{fillTpl(L.closedLegend, { n: fmtCount(st.closedCells.length, L.lang) })}</Lbl>
-          <rect data-kind="open-legend-stage" x={28} y={132} width={20} height={20} rx={5} fill={AMBER} opacity={0.8} stroke={AMBER} strokeWidth={2} />
-          <Lbl x={56} y={143} size={22} weight={700} anchor="start" fill={AMBER}>{fillTpl(L.openLegend, { n: fmtCount(st.openCells.length, L.lang) })}</Lbl>
+          {(() => {
+            const items = [
+              { kind: "closed-legend-stage", color: GREEN, text: fillTpl(L.closedLegend, { n: fmtCount(st.closedCells.length, L.lang) }) },
+              { kind: "open-legend-stage", color: AMBER, text: fillTpl(L.openLegend, { n: fmtCount(st.openCells.length, L.lang) }) },
+            ];
+            const ordered = L.lang === "ar" ? [items[1], items[0]] : items;
+            return ordered.map((it, i) => {
+              const x = 180 + i * 240;
+              return (
+                <g key={it.kind}>
+                  <rect data-kind={it.kind} x={x} y={27} width={26} height={26} rx={6} fill={it.color} opacity={0.8} stroke={it.color} strokeWidth={2} />
+                  <Lbl x={x + 38} y={40} size={34} weight={700} anchor="start" fill={it.color}>{it.text}</Lbl>
+                </g>
+              );
+            });
+          })()}
         </g>
         <MStageBadges labels={L} />
       </MStage>

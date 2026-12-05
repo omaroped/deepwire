@@ -34,6 +34,7 @@ const PY = "src/components/animations/python";
 const sceneSrc = readFileSync(join(ROOT, PY, "py-lists-scene.tsx"), "utf8");
 const mobSrc = readFileSync(join(ROOT, PY, "py-lists-scene-mobile.tsx"), "utf8");
 const mobStepsSrc = readFileSync(join(ROOT, PY, "py-lists-scene-mobile-steps.tsx"), "utf8");
+const mobPartsSrc = readFileSync(join(ROOT, PY, "py-lists-scene-mobile-parts.tsx"), "utf8");
 
 /* ============================================================
    A. the SSR-safe narrow branch
@@ -46,8 +47,15 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
    B. authored at the phone (390×680, ≥16 u, coords in bounds)
    ============================================================ */
 
-ok("the mobile composition renders the 390×680 Scene",
-  mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
+/* PHONE-FIT (s2/s4/s5 compact redraws): the 390×680 canvas retired with
+   its last steps — TIGHTER, never weakened: no phone file authors a 680
+   Scene, and every phone Scene stays <= 230 u tall (the 360 px frame holds <= 231 u) */
+{
+  const all = [mobSrc, mobPartsSrc, mobStepsSrc];
+  const hs = all.flatMap((src) => [...src.matchAll(/w=\{390\} h=\{(\d+)\}/g)].map((m) => Number(m[1])));
+  ok("no phone file authors the retired 390×680 canvas", all.every((src) => !src.includes("h={680}")));
+  ok(`every phone Scene is a bounded-fit 390×(<=230) canvas (${hs.join(", ")})`, hs.length >= 5 && hs.every((h) => h <= 230));
+}
 /* FL65-w8b: the census-red s1+s3 ride the compact 390×230 bounded-fit
    redraw (the FL27/w7c pattern) — the whole body fits the band frame */
 ok("the census-red steps ride the compact 390×230 bounded-fit redraw (routed)",
@@ -61,7 +69,7 @@ ok("the census-red steps ride the compact 390×230 bounded-fit redraw (routed)",
   const xs = [...mobSrc.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
   const ys = [...mobSrc.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
   ok(`all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
-  ok(`all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
+  ok(`all ${ys.length} literal y coordinates inside 0..230`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 230));
 }
 
 /* ============================================================

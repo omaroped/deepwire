@@ -178,12 +178,12 @@ export function FlashRect({ x, y, w, h, color, delay = 0, dur = 0.5, peak = 0.16
 
 /* ---------- effect: broadcast ripple (landing rings) ---------- */
 
-export function Ripple({ x, y, color = DANGER, delay = 0 }: { x: number; y: number; color?: string; delay?: number }) {
+export function Ripple({ x, y, color = DANGER, delay = 0, r = 46 }: { x: number; y: number; color?: string; delay?: number; r?: number }) {
   return (
     <g aria-hidden="true" style={{ pointerEvents: "none" }}>
       {[0, 1, 2].map((i) => (
         <motion.circle key={i} cx={x} cy={y} r={12} fill="none" stroke={color} strokeWidth={1.8}
-          initial={{ opacity: 0, r: 12 }} animate={{ opacity: [0, 0.7, 0], r: [12, 46, 46] }}
+          initial={{ opacity: 0, r: 12 }} animate={{ opacity: [0, 0.7, 0], r: [12, r, r] }}
           transition={{ delay: delay + i * 0.16, duration: 0.8, times: [0, 0.3, 1], ease: "linear" }} />
       ))}
     </g>

@@ -240,7 +240,7 @@ export function StepFloat({ labels: L, stepT }: { labels: PyTypesLabels; stepT: 
           ) },
         ]} />
       </motion.g>
-      <motion.g key="tail" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.6, duration: 0.4 }}><Lbl x={195} y={176} size={16} weight={700} fill={DANGER}>{L.unexpectedTail}</Lbl></motion.g>
+      <motion.g key="tail" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.6, duration: 0.4 }}><Lbl x={362} y={118} size={16} weight={700} anchor="end" fill={DANGER}>{L.unexpectedTail}</Lbl></motion.g>
     </motion.g>
   );
 }
@@ -267,30 +267,30 @@ export function StepStr({ labels: L }: { labels: PyTypesLabels }) {
       </motion.g>
       {/* the sealed strip: connected word (never isolated glyphs) + seal mark */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <motion.rect x={12} y={124} width={328} height={44} rx={16} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.3, 0] }} transition={{ delay: 2.65, duration: 0.9 }} />
+        <motion.rect x={12} y={122} width={328} height={36} rx={14} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.3, 0] }} transition={{ delay: 2.65, duration: 0.9 }} />
         <motion.g initial={{ x: 0 }} animate={{ x: [0, -3, 3, -2, 1, 0] }} transition={{ delay: 1.94, duration: 0.45, times: [0, 0.25, 0.5, 0.7, 0.85, 1] }}>
-          <rect x={16} y={126} width={320} height={40} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
-          <SealMark x={34} y={146} color={GREEN} />
-          <Lbl x={176} y={146} size={20} weight={700} fill="var(--stage-ink)">{PY_TYPES_SCENE_T1}</Lbl>
+          <rect x={16} y={124} width={320} height={32} rx={11} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
+          <SealMark x={34} y={140} color={GREEN} />
+          <Lbl x={176} y={140} size={20} weight={700} fill="var(--stage-ink)">{PY_TYPES_SCENE_T1}</Lbl>
         </motion.g>
         {/* codepoint ruler: the word's five units, one line under the strip */}
         {PY_TYPES_SCENE_T2.map((c, i) => (
           <motion.g key={i} initial={{ opacity: 0 }} animate={{ opacity: 0.85 }} transition={{ delay: 0.8 + i * STAGGER, duration: 0.3 }}>
-            <line x1={RULER_XS[i]} y1={167} x2={RULER_XS[i]} y2={171} stroke="var(--ink-3)" strokeWidth={1.2} />
-            <Lbl x={RULER_XS[i]} y={177} size={16} fill={INK2}>{`U+0${c.charCodeAt(0).toString(16).toUpperCase()}`}</Lbl>
+            <line x1={RULER_XS[i]} y1={157} x2={RULER_XS[i]} y2={161} stroke="var(--ink-3)" strokeWidth={1.2} />
+            <Lbl x={RULER_XS[i]} y={170} size={16} fill={INK2}>{`U+0${c.charCodeAt(0).toString(16).toUpperCase()}`}</Lbl>
           </motion.g>
         ))}
       </motion.g>
       {/* the replacement tile flies in and BOUNCES off the strip (x reversal) */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: 1.15, delay: 1.5, times: [0, 0.08, 0.85, 1] }}>
-        <motion.g initial={{ x: 376, y: 146 }} animate={{ x: [376, 349, 360, 350, 376], y: 146 }}
+        <motion.g initial={{ x: 376, y: 140 }} animate={{ x: [376, 349, 360, 350, 376], y: 140 }}
           transition={{ duration: 1.15, delay: 1.5, times: [0, 0.4, 0.5, 0.58, 0.95], ease: "easeInOut" }}>
           <rect width={26} height={26} rx={6} fill="var(--card)" stroke={GREEN} strokeWidth={2} transform="translate(-13 -13)" />
           <Lbl x={0} y={0.5} size={16} weight={700} fill={GREEN}>z</Lbl>
         </motion.g>
       </motion.g>
-      <motion.g initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 2.25, duration: 0.25, ...EASE }} style={{ transformOrigin: "358px 146px" }}>
-        <Cross x={358} y={146} size={20} color={DANGER} />
+      <motion.g initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 2.25, duration: 0.25, ...EASE }} style={{ transformOrigin: "358px 140px" }}>
+        <Cross x={358} y={140} size={20} color={DANGER} />
       </motion.g>
     </motion.g>
   );

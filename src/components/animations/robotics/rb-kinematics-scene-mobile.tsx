@@ -226,12 +226,13 @@ export function RbKinematicsMobileScene({
                   <circle cx={live.x} cy={live.y} r={4.5} fill={AMBER} />
                   {/* compact angles card on phone stage — caption truth: "the angles card updates its numbers" */}
                   <g data-kind="angles-card">
-                    <rect x={18} y={98} width={92} height={88} rx={8} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.5} />
-                    <text x={26} y={116} fontSize={13} fontWeight={700} fill={CYAN}>θ</text>
+                    {/* the stage renders at ≈ 0.87 (338 px for 390 u): 14.5 u ≈ 12.6 px, above the 12 px floor */}
+                    <rect x={14} y={94} width={110} height={98} rx={8} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.5} />
+                    <text x={22} y={114} fontSize={15} fontWeight={700} fill={CYAN}>θ</text>
                     {[0, 1, 2].map((i) => (
                       <g key={i}>
-                        <text x={26} y={135 + i * 20} fontSize={12} fontWeight={700} fill={CYAN}>{`θ${i + 1}`}</text>
-                        <text x={102} y={135 + i * 20} fontSize={12} fontWeight={700} textAnchor="end" fill="var(--ink)">{deg(curPose[i], L.lang)}</text>
+                        <text x={22} y={136 + i * 21} fontSize={14.5} fontWeight={700} fill={CYAN}>{`θ${i + 1}`}</text>
+                        <text x={116} y={136 + i * 21} fontSize={14.5} fontWeight={700} textAnchor="end" fill="var(--ink)">{deg(curPose[i], L.lang)}</text>
                       </g>
                     ))}
                   </g>

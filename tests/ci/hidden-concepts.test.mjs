@@ -48,11 +48,12 @@ const phoneHiddenIds = GENERATED_CONCEPTS.filter((c) => c.phoneHidden === true).
  * packets un-hidden 2026-10-31 (w2, same lane — the 380-line headroom law
  * born red + the 1440×900 caption-matched audit) → 3 → 2; net vpn
  * un-hidden 2026-10-31 (w2, same lane — the desktop reply chip's missing
- * calibrated w born red, Law 9) → 2 → 1
+ * calibrated w born red, Law 9) → 2 → 1; net nat un-hidden 2026-12-02
+ * (the compact 390×230 phone redraw, nat-scene-phone.tsx) → 1 → 0
 */
 expect(
-  `the generated manifest carries phoneHidden with 1 flagged concept (got ${phoneHiddenIds.length})`,
-  phoneHiddenIds.length === 1
+  `the generated manifest carries phoneHidden with 0 flagged concepts (got ${phoneHiddenIds.length})`,
+  phoneHiddenIds.length === 0
 );
 expect(
   "the retired `hidden` key is gone from the generated manifest",
@@ -192,12 +193,12 @@ const netPhone = phoneVisibleSequence("networking");
 const pyPhone = phoneVisibleSequence("python");
 const rbPhone = phoneVisibleSequence("robotics");
 expect(
-  "phone-visible sets: networking 14 (ip-address/dns/ports/mac-address/packets/dhcp/osi/subnetting/router-switch/tcp-udp/http-https/tls/firewall/vpn) · python 15 (variables, types, operators, conditions, loops, functions, lists, dicts, sets, tuples, oop, modules, files, exceptions, libraries) · robotics 15",
-  netPhone.length === 14 && pyPhone.length === 15 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-operators" && pyPhone[3] === "py-conditions" && pyPhone[4] === "py-loops" && pyPhone[5] === "py-functions" && pyPhone[6] === "py-lists" && pyPhone[7] === "py-dicts" && pyPhone[8] === "py-sets" && pyPhone[9] === "py-tuples" && pyPhone[10] === "py-oop" && pyPhone[11] === "py-modules" && pyPhone[12] === "py-files" && pyPhone[13] === "py-exceptions" && pyPhone[14] === "py-libraries" && rbPhone.length === 15 &&
-    netPhone[0] === "ip-address" && netPhone[1] === "dns" && netPhone[2] === "ports" && netPhone[3] === "mac-address" && netPhone[4] === "packets" && netPhone[5] === "dhcp" && netPhone[6] === "osi" && netPhone[7] === "subnetting" && netPhone[8] === "router-switch" && netPhone[9] === "tcp-udp" && netPhone[10] === "http-https" && netPhone[11] === "tls" && netPhone[12] === "firewall" && netPhone[13] === "vpn"
+  "phone-visible sets: networking 15 (ip-address/dns/ports/mac-address/packets/nat/dhcp/osi/subnetting/router-switch/tcp-udp/http-https/tls/firewall/vpn) · python 15 (variables, types, operators, conditions, loops, functions, lists, dicts, sets, tuples, oop, modules, files, exceptions, libraries) · robotics 15",
+  netPhone.length === 15 && pyPhone.length === 15 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-operators" && pyPhone[3] === "py-conditions" && pyPhone[4] === "py-loops" && pyPhone[5] === "py-functions" && pyPhone[6] === "py-lists" && pyPhone[7] === "py-dicts" && pyPhone[8] === "py-sets" && pyPhone[9] === "py-tuples" && pyPhone[10] === "py-oop" && pyPhone[11] === "py-modules" && pyPhone[12] === "py-files" && pyPhone[13] === "py-exceptions" && pyPhone[14] === "py-libraries" && rbPhone.length === 15 &&
+    netPhone[0] === "ip-address" && netPhone[1] === "dns" && netPhone[2] === "ports" && netPhone[3] === "mac-address" && netPhone[4] === "packets" && netPhone[5] === "nat" && netPhone[6] === "dhcp" && netPhone[7] === "osi" && netPhone[8] === "subnetting" && netPhone[9] === "router-switch" && netPhone[10] === "tcp-udp" && netPhone[11] === "http-https" && netPhone[12] === "tls" && netPhone[13] === "firewall" && netPhone[14] === "vpn"
 );
 expect(
-  "the flag lookup agrees with the manifest (1 phone-hidden)",
+  "the flag lookup agrees with the manifest (0 phone-hidden)",
   GENERATED_CONCEPTS.filter((c) => c.phoneHidden).every((c) => isPhoneHidden(c.id)) &&
     GENERATED_CONCEPTS.filter((c) => !c.phoneHidden).every((c) => !isPhoneHidden(c.id))
 );
@@ -217,8 +218,8 @@ expect(
 );
 const pPackets = phoneNeighbors("networking", "packets");
 expect(
-  "packets walks the phone path (mac-address → packets → dhcp)",
-  pPackets.prev === "mac-address" && pPackets.next === "dhcp"
+  "packets walks the phone path (mac-address → packets → nat)",
+  pPackets.prev === "mac-address" && pPackets.next === "nat"
 );
 const pVpn = phoneNeighbors("networking", "vpn");
 expect(

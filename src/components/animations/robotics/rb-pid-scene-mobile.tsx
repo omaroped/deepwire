@@ -152,9 +152,12 @@ export function MStepRing({ labels: L }: { labels: RbPidLabels }) {
           {/* the box grows to 130 u and the two lines pitch 46 -> 64: the AR
               em boxes (53 u) overlapped 7.2 u at 46 (the born-RED ar@360
               «المتحكم»/«PID» pair) */}
-          <rect x={610} y={104} width={250} height={130} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2.6} />
-          <Lbl x={735} y={142} size={MFONT} weight={700} fill={ACC}>{L.stController}</Lbl>
-          <Lbl x={735} y={206} size={MFONT} fill="var(--ink-2)">PID</Lbl>
+          {/* 320 u wide, grown to the RIGHT only (the setpoint arrow ends at
+              x 604 on the left edge): the EN «the controller» at 40 u bold is
+              ≈ 300 u and overflowed the old 250 u box */}
+          <rect x={610} y={104} width={320} height={130} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2.6} />
+          <Lbl x={770} y={142} size={MFONT} weight={700} fill={ACC}>{L.stController}</Lbl>
+          <Lbl x={770} y={206} size={MFONT} fill="var(--ink-2)">PID</Lbl>
         </motion.g>
 
         {/* rover (right) — nudges right on every command arrival */}

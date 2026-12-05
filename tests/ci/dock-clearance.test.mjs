@@ -64,7 +64,8 @@ const POSITIVE = [
   { course: "robotics", id: "rb-pid", step: 0 },
 ];
 const NEGATIVE = [
-  { course: "networking", id: "nat", mode: "" }, /* phoneHidden — no dock below md */
+  /* the phoneHidden negative (nat) retired 2026-12-02: nat got its phone scene
+     (nat-scene-phone.tsx) and no concept is phoneHidden any more */
   { course: "networking", id: "router-switch", mode: "loop" }, /* loop — no player bar */
 ];
 

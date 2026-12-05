@@ -10,10 +10,10 @@
  *    accepted D4l pattern; never a hydration mismatch, never the home
  *    page).
  * B. AUTHORED AT THE PHONE: the mobile composition renders the
- *    390×680 Scene; every authored Lbl size and Chip fontSize is
+ *    compact 390×H Scene (H ≤ 230, the phone bounded-fit band: the 360 px frame is 184 px); every authored Lbl size and Chip fontSize is
  *    ≥ 16 u (the vt stage scale lands 16 u at ≈13.5 px @360 and
  *    ≈14.7 px @390 — ≥ 12 px at BOTH widths, the lead's 14:25Z law);
- *    every literal coordinate inside 0..390 × 0..680.
+ *    every literal coordinate inside 0..390 × 0..H.
  * C. LABELS BY REFERENCE: the phone file carries NO inline bilingual
  *    strings — the typed PyVariablesLabels catalog rides through; the
  *    EN labels carry no Arabic-Indic digits.
@@ -49,11 +49,12 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
   sceneSrc.includes("useNarrowViewport(640)") && sceneSrc.includes("PyFunctionsMobileScene"));
 
 /* ============================================================
-   B. authored at the phone (390×680, ≥16 u, coords in bounds)
+   B. authored at the phone (compact 390×H ≤ 230, ≥16 u, coords in bounds)
    ============================================================ */
 
-ok("the mobile composition renders the 390×680 Scene",
-  mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
+const sceneH = Number((mobSrc.match(/w=\{390\} h=\{(\d+)\}/) || [])[1]);
+ok(`the mobile composition renders a compact 390×${sceneH} Scene (H ≤ 230 — fits the 184 px frame at 360)`,
+  sceneH > 0 && sceneH <= 230);
 {
   const sizes = [...mobUnion.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   const fonts = [...mobUnion.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
@@ -62,7 +63,7 @@ ok("the mobile composition renders the 390×680 Scene",
   const xs = [...mobUnion.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
   const ys = [...mobUnion.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
   ok(`all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
-  ok(`all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
+  ok(`all ${ys.length} literal y coordinates inside 0..${sceneH}`, ys.length > 0 && ys.every((v) => v >= 0 && v <= sceneH));
 }
 
 /* ============================================================

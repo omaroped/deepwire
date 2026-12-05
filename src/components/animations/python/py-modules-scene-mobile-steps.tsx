@@ -29,8 +29,9 @@
    phone-local VarsRow idiom, data-dw-vars), the flyer route, the
    check. Disclosed retire: othersStay (the dimmed pi/floor rows
    carry it; the narration card carries the teaching).
-   Steps 2/4/5 (the uncensus'd s2/s4/s5) stay on the 680 composition.
-   File budget <= 400 (W6-P6.1).
+   PHONE-FIT: s2/s4 ride the same compact grid in
+   py-modules-scene-mobile.tsx and s5 (PyModulesPackagesFit) rides
+   below — the 680 canvas retired with them. File budget <= 400 (W6-P6.1).
    ============================================================ */
 
 import React from "react";
@@ -56,22 +57,23 @@ const estW = (s: string): number => {
   return w;
 };
 
-function Hint({ text }: { text: string }) {
+export function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
   const ys = lines.length >= 2 ? [17, 37] : [26];
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
 }
 
-/* the §8 row (data-dw-vars; the value as its OWN LTR-isolate text) */
-function VarsRow({ y, name, value }: { y: number; name: string; value: string }) {
+/* the §8 row (data-dw-vars; the value as its OWN LTR-isolate text);
+   x/w default to the s3 right-column seat */
+export function VarsRow({ y, name, value, x = 222, w = 152 }: { y: number; name: string; value: string; x?: number; w?: number }) {
   return (
     <g data-dw-vars="true">
-      <rect x={222} y={y - 11} width={4} height={22} rx={2} fill={GREEN} />
+      <rect x={x} y={y - 11} width={4} height={22} rx={2} fill={GREEN} />
       <g data-dw-code="true">
-        <Lbl x={238} y={y} size={16} anchor="start" fill={VIOLET} weight={700}>{name}</Lbl>
+        <Lbl x={x + 16} y={y} size={16} anchor="start" fill={VIOLET} weight={700}>{name}</Lbl>
       </g>
       <g data-dw-code="true">
-        <Lbl x={374} y={y} size={16} anchor="end" fill={GREEN}>{value}</Lbl>
+        <Lbl x={x + w} y={y} size={16} anchor="end" fill={GREEN}>{value}</Lbl>
       </g>
     </g>
   );
@@ -158,6 +160,47 @@ export function PyModulesFromFit({ labels: L }: { labels: PyModulesLabels }) {
         <Fade delay={1.6}>
           <VarsRow y={170} name="root" value="built-in sqrt" />
         </Fade>
+      </motion.g>
+    </Scene>
+  );
+}
+
+/* ---------- s5 (PHONE-FIT): packages gather modules ---------- */
+
+export function PyModulesPackagesFit({ labels: L }: { labels: PyModulesLabels }) {
+  return (
+    <Scene title={L.title} dwg="DWG PY-12 · MODULES" accentVar={ACC} w={390} h={230}>
+      <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
+        <Hint text={L.s5Hint} />
+        {/* D15-line: the package import runs */}
+        <Fade delay={0.15}>
+          <PyCodePanel x={16} y={52} w={358} lineNumbers={false} size={16} active={0} lines={[
+            <text key="pkg-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill={STAGE}>
+              <tspan fill={AMBER} fontWeight={700}>import</tspan><tspan fill={CYAN} fontWeight={600}> shop</tspan><tspan fill={INK2}>.</tspan><tspan fill={GREEN} fontWeight={600}>cart</tspan>
+            </text>,
+          ]} />
+        </Fade>
+        {/* the §8 row: the package name the import binds */}
+        <Fade delay={0.5}><VarsRow x={16} w={358} y={100} name="shop" value="package" /></Fade>
+        {/* the folder shop/: the two module drawers slide in, then __init__.py stamps it a package */}
+        <Fade delay={0.2}>
+          <rect x={16} y={116} width={200} height={66} rx={10} fill="var(--panel)" stroke={ACC} strokeWidth={2.2} />
+          <Chip x={56} y={133} label={L.packageChip} color={ACC} fontSize={16} h={24} />
+        </Fade>
+        {[{ nm: "cart.py", x: 26, dx: -60 }, { nm: "prices.py", x: 120, dx: 60 }].map((d, i) => (
+          <motion.g key={d.nm} initial={{ opacity: 0, x: d.dx }} animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.9 + i * 0.25, duration: 0.5, ease: CURVE.standard }}>
+            <MRow x={d.x} y={164} w={86} h={24} label={d.nm} color={GREEN} card />
+          </motion.g>
+        ))}
+        <Stamp x={154} y={133} delay={1.7} from={1.6}><Chip x={154} y={133} label={L.initFile} color={ACC} fontSize={16} h={24} /></Stamp>
+        {/* the import path card: shop.cart resolves */}
+        <Fade delay={2.2}>
+          <rect x={224} y={116} width={150} height={66} rx={10} fill="var(--card)" stroke={VIOLET} strokeWidth={2} />
+          <Lbl x={299} y={133} size={16} fill={INK2}>{L.importPath}</Lbl>
+          <g data-dw-code="true"><Lbl x={286} y={164} size={16} fill={STAGE}><tspan fill={CYAN} fontWeight={600}>shop</tspan><tspan fill={INK2}>.</tspan><tspan fill={GREEN} fontWeight={700}>cart</tspan></Lbl></g>
+        </Fade>
+        <Stamp x={350} y={164} delay={2.6}><Check x={350} y={164} size={16} color={GREEN} /></Stamp>
       </motion.g>
     </Scene>
   );

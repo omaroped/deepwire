@@ -135,8 +135,7 @@ export function StepBadge({ labels: L }: { labels: PyTypesLabels }) {
 
 const PADS = [
   { x: 49, v: "1", n: "1" }, { x: 107, v: "2", n: "1" }, { x: 165, v: "4", n: "1" },
-  /* the open pad carries no digit count: a second "…" stacked 20 u above the pad's own "…" read as one smeared glyph (vt overlap 0.98) */
-  { x: 223, v: "8", n: "1" }, { x: 281, v: "16", n: "2" }, { x: 339, v: "…", n: "" },
+  { x: 223, v: "8", n: "1" }, { x: 281, v: "16", n: "2" }, { x: 339, v: "…", n: "…" },
 ];
 const DUR1 = 2.6;
 const HOP_TIMES = [0, 0.135, 0.27, 0.405, 0.54, 0.675, 0.81, 1];
@@ -164,11 +163,13 @@ export function StepInt({ labels: L }: { labels: PyTypesLabels }) {
         <g key={p.x}>
           <rect x={p.x - 25} y={158} width={50} height={24} rx={8} fill="var(--card)" stroke={i === 5 ? GREEN : "var(--hairline)"}
             strokeWidth={i === 5 ? 1.8 : 1.4} strokeDasharray={i === 5 ? "5 5" : undefined} />
-          <Lbl x={p.x} y={170.5} size={16} weight={700} fill="var(--stage-ink)">{p.v}</Lbl>
+          {/* the open pad stays empty: the doubling chip docks there carrying its own «…»
+              (a static «…» under the docked chip was a hidden second glyph, vt overlap 0.98) */}
+          {i < PADS.length - 1 ? <Lbl x={p.x} y={170.5} size={16} weight={700} fill="var(--stage-ink)">{p.v}</Lbl> : null}
           {/* the digit-count readout (narrated 1, 1, 1, 1, 2): one number above each pad, lands with it */}
           <motion.g initial={{ opacity: 0 }} animate={{ opacity: i === 0 ? [0, 1, 1] : [0, 0, 1, 1] }}
             transition={{ duration: DUR1, times: i === 0 ? [0, 0.08, 1] : [0, landT(i) - 0.046, landT(i), 1] }}>
-            {p.n ? <Lbl x={p.x} y={150} size={16} weight={700} fill={ACC}>{p.n}</Lbl> : null}
+            <Lbl x={p.x} y={150} size={16} weight={700} fill={i === 5 ? GREEN : ACC}>{p.n}</Lbl>
           </motion.g>
           {i > 0 ? (
             <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }} transition={{ duration: DUR1, times: [0, i * 0.135 - 0.02, i * 0.135, 1] }}>

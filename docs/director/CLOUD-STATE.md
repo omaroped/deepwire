@@ -89,11 +89,16 @@ Rollback: main `351063bf`.
 - [done] visual-truth overlap check skips wrapped lines of one caption (law change, see the PR): py-libraries @390 overlap 11 -> 0; forced defect (skip removed) makes visual-truth-fixture exit 1.
 - [done] Cloudflare "Workers Builds: deepwire" fails on every PR branch (#7, #8, #9, #10, #12, even workflow-only #9) and passes on main 351063bf and 46e20f7a. There's no wrangler or OpenNext config in the repo, so the build settings live only in the Cloudflare dashboard. Omar-only.
 - [done] Cloudflare update: "Workers Builds" also failed on main 35bfdcf5 (it passed on 46e20f7a). Every failing build starts and ends in the same second, so it never ran a build step. That points to Cloudflare account or build settings (quota, concurrency, branch rules), not code. Omar-only.
-- [doing] four gates on this PR's tree, after #8 and #12 land (coordinator's merge order).
+- [done] PR #10 merged as ffe19b76 (tree identical to the gated 9cd46dde, rebased on main 41d95de7 after #8, #12 and #13). Gates on 9cd46dde: typecheck 0, lint 0, scan-smil 0, test:lazy 0, gates:ci 0, test:ci 262/262 laws exit 0 (stage-fit-all 2512 s). Rollback: 41d95de7.
+- [done] main CI labs red on 35bfdcf5: one ChunkLoadError on network [en] state 6 of 184 states; #11 changed no config, package.json or public file; labs local 0. Not a revert. "Re-run failed jobs" cannot work in ci.yml: the build artifact is named with github.run_attempt (S165) and the build job is not re-run, so attempt 2 failed on "Artifact not found: -build-standalone-2". Use a full re-run.
+- [done] GitHub Actions is blocked again on main 41d95de7 (annotation: "recent account payments have failed or your spending limit needs to be increased"): every job "not started". Local four gates are the merge proof until Omar fixes billing.
+- [done] visual-truth detectors once #10 let them run: real scene defects fixed in PR #14 (tcp-udp AR and rb-sensors bidi, py-functions code rows, py-types docked ellipsis, rb-actuators title under the pan-hint pill), numeral-only bidi and the 4 s settle as law changes with forced-defect runs.
+- [done] audit findings (FINISH-LINE handoff): rb-ik EN s3/s4 captions past the stage edge, rb-planning loop robot drawn at 2x its start offset (off the stage, invisible every cycle), py-conditions loop chip over «if» and the body line. Fixed in PR #14; local audit on rb-ik, rb-planning, py-conditions, rb-safety: 782 -> 0.
+- [doing] PR #14: four gates on its tree, then merge.
 
 ### Only Omar can do (deploy/CI)
 1. Cloudflare dashboard > Workers & Pages > deepwire > Builds: open a failed build (e.g. e0586ce8 on 35bfdcf5) and read its error. Either fix the build settings and quota, or turn off the Git builds if Vercel is the real host. Two failures in a row also hit main.
-2. GitHub > Settings > Billing: keep a valid payment method and spending limit. Actions jobs did not start from 2026-11-09 to 11-30 ("recent account payments have failed").
+2. GitHub > Settings > Billing: fix the payment method or spending limit. Actions jobs did not start from 2026-11-09 to 11-30, and are blocked again on main 41d95de7 (2026-12-05): "recent account payments have failed or your spending limit needs to be increased".
 3. Vercel > deepwire > Settings > Domains: confirm deepwire.vercel.app is the production domain. Then open https://deepwire.vercel.app/api/version and check that "sha" matches the newest main commit. deploy-verify checks this on every deploy once #10 lands. Optional: set the repo variable PRODUCTION_URL if the public domain changes.
 4. Vercel > deepwire > Analytics: enable Web Analytics (the app renders it only on Vercel; it does nothing until enabled).
 5. Open the site on your own phone (FINISH-LINE box left unticked on purpose).

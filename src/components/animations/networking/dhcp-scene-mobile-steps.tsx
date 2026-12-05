@@ -177,14 +177,14 @@ export function MStepOffer({ labels: L }: { labels: DhcpLabels }) {
         <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, ...EASE }}>
           {/* card 232..526 (was 246..536 — its bottom edge was cut by the phone stage frame) */}
           <rect x={110} y={232} width={740} height={294} rx={16} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
-          <Lbl x={480} y={262} size={38} weight={700} fill={GREEN}>
+          <Lbl x={480} y={256} size={38} weight={700} fill={GREEN}>
             {L.offerBundle}
           </Lbl>
           {bundle.map((b, i) => (
             <motion.g key={b.label} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.85 + i * 0.24, ...EASE }}>
-              <rect x={140} y={286 + i * 46} width={680} height={40} rx={8} fill="var(--panel)" />
-              <circle cx={160} cy={306 + i * 46} r={4.5} fill={b.color} />
-              <Lbl x={178} y={306 + i * 46} size={38} weight={600} anchor="start" fill="var(--ink)">
+              <rect x={140} y={290 + i * 46} width={680} height={40} rx={8} fill="var(--panel)" />
+              <circle cx={160} cy={310 + i * 46} r={4.5} fill={b.color} />
+              <Lbl x={178} y={310 + i * 46} size={38} weight={600} anchor="start" fill="var(--ink)">
                 {b.label}
               </Lbl>
             </motion.g>

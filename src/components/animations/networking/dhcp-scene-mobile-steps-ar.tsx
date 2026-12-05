@@ -200,7 +200,7 @@ export function MStepOffer({ labels: L}: { labels: DhcpLabels }) {
         >
           {/* card 232..526 (was 246..536 — its bottom edge was cut by the phone stage frame) */}
           <rect x={110} y={232} width={740} height={294} rx={16} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
-          <Lbl x={480} y={262} size={38} weight={700} fill={GREEN}>
+          <Lbl x={480} y={256} size={38} weight={700} fill={GREEN}>
             {L.offerBundle}
           </Lbl>
           {bundle.map((b, i) => (
@@ -208,9 +208,9 @@ export function MStepOffer({ labels: L}: { labels: DhcpLabels }) {
               {/* AR rows: 50 u pitch at 34 u (was 46 at 38): the Arabic ink of
                   the mask and gateway rows overlapped 2 px (net-label-crossing
                   AR 390, 2026-12-05); 34 u stays >= 12.7 px at 360 */}
-              <rect x={140} y={282 + i * 50} width={680} height={40} rx={8} fill="var(--panel)" />
-              <circle cx={800} cy={302 + i * 50} r={4.5} fill={b.color} />
-              <Lbl x={782} y={302 + i * 50} size={34} weight={600} anchor={"end"} fill="var(--ink)">
+              <rect x={140} y={284 + i * 50} width={680} height={40} rx={8} fill="var(--panel)" />
+              <circle cx={800} cy={304 + i * 50} r={4.5} fill={b.color} />
+              <Lbl x={782} y={304 + i * 50} size={34} weight={600} anchor={"end"} fill="var(--ink)">
                 {b.label}
               </Lbl>
             </motion.g>

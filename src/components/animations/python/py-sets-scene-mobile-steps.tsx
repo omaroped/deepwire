@@ -38,7 +38,7 @@ export function PySetsDissolveFit({ labels: L }: { labels: PySetsLabels }) {
     <Scene title={L.title} dwg="DWG PY-09 · SETS" accentVar={ACC} w={390} h={230}>
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
         <Hint text={L.s1Hint} />
-        <PyCodePanel x={16} y={44} w={358} lineNumbers={false} size={16} active={0}
+        <PyCodePanel x={16} y={46} w={358} lineNumbers={false} size={16} active={0} rowH={24}
           lines={[[["my_set = {3, 7, 9}", STAGE]]]} />
         <SetVars x={16} y={80} w={180} title={L.varsTitle} rows={[{ name: "my_set", value: "{3, 7, 9}" }]} />
         {/* the set body draws itself; the my_set tag drops onto it */}
@@ -88,7 +88,7 @@ export function PySetsAddDiscardFit({ labels: L }: { labels: PySetsLabels }) {
     <Scene title={L.title} dwg="DWG PY-09 · SETS" accentVar={ACC} w={390} h={230}>
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
         <Hint text={L.s2Hint} />
-        <PyCodePanel x={16} y={44} w={358} lineNumbers={false} size={16} active={dis ? 1 : 0} rowH={22} lines={[
+        <PyCodePanel x={16} y={46} w={358} lineNumbers={false} size={16} active={dis ? 1 : 0} rowH={22} lines={[
           [["my_set", VIOLET], [".add(5)", GREEN]],
           [["my_set", VIOLET], [".discard(7)", DANGER]],
         ]} />

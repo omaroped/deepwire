@@ -267,13 +267,13 @@ const ALLOWED = [
    * Director-ACCEPTED frames): documented here so the laws stay general ---- */
   {
     scene: "dhcp", step: "MStepOffer", locale: "en", kind: "glyph",
-    text: "Dot@160,306", target: "rect@110,232 740×294",
+    text: "Dot@160,310", target: "rect@110,232 740×294",
     why: "the bundle row's own bullet dot (r=4.5, fill=b.color) inside the offer card — part of the row composition, not an overlay",
     owner: "w2", deleteWhen: "the bundle rows change shape (re-check then)",
   },
   {
     scene: "dhcp", step: "MStepOffer", locale: "en", kind: "glyph",
-    text: "Dot@160,306", target: "rect@140,286 680×40",
+    text: "Dot@160,310", target: "rect@140,290 680×40",
     why: "the bundle row's own bullet dot inside its OWN row rect (the extractor's leading-term eval sees the i=0 row) — by construction",
     owner: "w2", deleteWhen: "the bundle rows change shape (re-check then)",
   },

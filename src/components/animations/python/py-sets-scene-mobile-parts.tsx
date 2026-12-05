@@ -119,7 +119,7 @@ export function PySetsUnionFit({ labels: L }: { labels: PySetsLabels }) {
     <Scene title={L.title} dwg="DWG PY-09 · SETS" accentVar={ACC} w={390} h={230}>
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
         <Hint text={L.s3Hint} />
-        <PyCodePanel x={16} y={44} w={358} lineNumbers={false} size={16} active={0} lines={[
+        <PyCodePanel x={16} y={46} w={358} lineNumbers={false} size={16} active={0} rowH={24} lines={[
           [["result", STAGE], [" = ", INK2], ["s1", CYAN], [" | ", AMBER], ["s2", VIOLET]],
         ]} />
         <SetVars x={16} y={80} w={208} title={L.varsTitle} rows={SETS_ROWS("{1, 2, 3, 4, 5}")} />
@@ -155,7 +155,7 @@ export function PySetsIntersectionFit({ labels: L }: { labels: PySetsLabels }) {
     <Scene title={L.title} dwg="DWG PY-09 · SETS" accentVar={ACC} w={390} h={230}>
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
         <Hint text={L.s4Hint} />
-        <PyCodePanel x={16} y={44} w={358} lineNumbers={false} size={16} active={0} lines={[
+        <PyCodePanel x={16} y={46} w={358} lineNumbers={false} size={16} active={0} rowH={24} lines={[
           [["result", STAGE], [" = ", INK2], ["s1", CYAN], [" & ", AMBER], ["s2", VIOLET]],
         ]} />
         <SetVars x={16} y={80} w={208} title={L.varsTitle} rows={SETS_ROWS("{3}")} />
@@ -221,11 +221,11 @@ export function PySetsRaceFit({ labels: L, stepT }: { labels: PySetsLabels; step
     <Scene title={L.title} dwg="DWG PY-09 · SETS" accentVar={ACC} w={390} h={230}>
       <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
         <Hint text={L.s5Hint} />
-        <PyCodePanel x={16} y={44} w={230} padX={12} lineNumbers={false} size={16} active={setVerdict < 1 ? 0 : 1} rowH={20} lines={[
+        <PyCodePanel x={16} y={46} w={230} padX={12} lineNumbers={false} size={16} active={setVerdict < 1 ? 0 : 1} rowH={20} lines={[
           [["in_set", STAGE], [" = ", INK2], ["5 in my_set", GREEN]],
           [["in_list", STAGE], [" = ", INK2], ["5 in my_list", DANGER]],
         ]} />
-        <SetVars x={252} y={44} w={122} title={L.varsTitle} rows={[
+        <SetVars x={252} y={46} w={122} title={L.varsTitle} rows={[
           { name: "in_set", value: "True", fresh: trueOp > 0 && !found },
           ...(found ? [{ name: "in_list", value: "True", fresh: true }] : []),
         ]} />

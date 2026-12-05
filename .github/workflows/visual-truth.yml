@@ -82,11 +82,19 @@ jobs:
             --ratchet tests/visual-truth-baseline-1440.json \
             --report "docs/evidence/visual-truth/${{ matrix.shard }}"
 
+      # artifact names may not contain "/": shard "0/4" -> "0-of-4"
+      - name: Artifact name
+        id: art
+        if: always()
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: echo "name=visual-truth-${SHARD//\//-of-}" >> "$GITHUB_OUTPUT"
+
       - name: Upload findings
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: visual-truth-${{ matrix.shard }}
+          name: ${{ steps.art.outputs.name }}
           path: docs/evidence/visual-truth/
 
   evidence-rule:

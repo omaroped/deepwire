@@ -91,7 +91,7 @@ export function MStepPuzzle({ labels: L }: MStepProps) {
         </g>
         {/* the knot: map ↔ pose, arrows both ways */}
         <Chip x={250} y={64} label={L.mapQ} color={CYAN} fontSize={38} h={52} />
-        <Chip x={710} y={64} label={L.poseQ} color={VIOLET} fontSize={38} h={52} />
+        <Chip x={742} y={64} label={L.poseQ} color={VIOLET} fontSize={38} h={52} />
         <g fill="none" strokeWidth={3}>
           <path d="M 348 48 C 430 22 545 22 622 48" stroke={CYAN} />
           <path d="M 622 82 C 545 106 430 106 348 82" stroke={VIOLET} />

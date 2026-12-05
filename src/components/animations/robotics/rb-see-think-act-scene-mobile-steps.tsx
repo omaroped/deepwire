@@ -134,7 +134,7 @@ function CycleNodes({ labels: L, pulse }: { labels: RbSeeThinkActLabels; pulse: 
           <circle cx={NODE_X} cy={y} r={NODE_R} fill="var(--card)" stroke={color} strokeWidth={3} />
           {/* re-centre the module-coord glyph on this ring */}
           <g transform={`translate(${NODE_X - G.x * NODE_S} ${y - G.y * NODE_S}) scale(${NODE_S})`}><Glyph /></g>
-          <Lbl x={NODE_X + 110} y={y + 2} size={38} weight={700} fill={color}>{label}</Lbl>
+          <Lbl x={NODE_X + 124} y={y + 2} size={38} weight={700} fill={color}>{label}</Lbl>
         </g>
       ))}
       {pulse ? <Aura x={NODE_X} y={NODE_YS.see} r={62} color={CYAN} pulse peak={0.5} /> : null}

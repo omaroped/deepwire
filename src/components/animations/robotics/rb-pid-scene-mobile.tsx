@@ -141,10 +141,11 @@ export function MStepRing({ labels: L }: { labels: RbPidLabels }) {
             under it — the born-RED s1 ar+en rows); the flag slides left so
             it stays clear of the name; the name centres on the card */}
         <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, ...EASE }}>
-          <rect x={90} y={104} width={300} height={110} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.6} />
+          {/* 330 u (was 300): the AR name (≈ 259 u) centred at 240 started under the flag (ends x 142); the card grows right and the name centres on the space right of the flag (phone sweep 2026-12-05) */}
+          <rect x={90} y={104} width={330} height={110} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.6} />
           <line x1={104} y1={128} x2={104} y2={186} stroke={GREEN} strokeWidth={3.4} strokeLinecap="round" />
           <path d="M 104 128 L 142 143 L 104 158 Z" fill={GREEN} />
-          <Lbl x={240} y={172} size={MFONT} weight={700} fill={GREEN}>{L.stTarget}</Lbl>
+          <Lbl x={283} y={172} size={MFONT} weight={700} fill={GREEN}>{L.stTarget}</Lbl>
         </motion.g>
 
         {/* controller box (top-right) */}

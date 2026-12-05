@@ -1,0 +1,9 @@
+… reusing the current standalone build
+✓ the standalone server is up
+  · ar@390: done
+  · en@390: done
+  · ar@360: done
+  · en@360: done
+stage-fit-all: 0 red row(s); 904 of 904 states judged; 0 phoneHidden concept(s) skipped
+✓ every state was judged (904/904)
+✓ every phone stage drawing fits its frame (390+360, AR+EN)

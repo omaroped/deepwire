@@ -88,7 +88,15 @@ Rollback: main `351063bf`.
 - [done] visual-truth: artifact name "visual-truth-0/4" was rejected by upload-artifact; it is now "visual-truth-0-of-4" (this PR).
 - [done] visual-truth overlap check skips wrapped lines of one caption (law change, see the PR): py-libraries @390 overlap 11 -> 0; forced defect (skip removed) makes visual-truth-fixture exit 1.
 - [done] Cloudflare "Workers Builds: deepwire" fails on every PR branch (#7, #8, #9, #10, #12, even workflow-only #9) and passes on main 351063bf and 46e20f7a. There's no wrangler or OpenNext config in the repo, so the build settings live only in the Cloudflare dashboard. Omar-only.
-- [doing] four gates on this PR's tree.
+- [done] Cloudflare update: "Workers Builds" also failed on main 35bfdcf5 (it passed on 46e20f7a). Every failing build starts and ends in the same second, so it never ran a build step. That points to Cloudflare account or build settings (quota, concurrency, branch rules), not code. Omar-only.
+- [doing] four gates on this PR's tree, after #8 and #12 land (coordinator's merge order).
+
+### Only Omar can do (deploy/CI)
+1. Cloudflare dashboard > Workers & Pages > deepwire > Builds: open a failed build (e.g. e0586ce8 on 35bfdcf5) and read its error. Either fix the build settings and quota, or turn off the Git builds if Vercel is the real host. Two failures in a row also hit main.
+2. GitHub > Settings > Billing: keep a valid payment method and spending limit. Actions jobs did not start from 2026-11-09 to 11-30 ("recent account payments have failed").
+3. Vercel > deepwire > Settings > Domains: confirm deepwire.vercel.app is the production domain. Then open https://deepwire.vercel.app/api/version and check that "sha" matches the newest main commit. deploy-verify checks this on every deploy once #10 lands. Optional: set the repo variable PRODUCTION_URL if the public domain changes.
+4. Vercel > deepwire > Analytics: enable Web Analytics (the app renders it only on Vercel; it does nothing until enabled).
+5. Open the site on your own phone (FINISH-LINE box left unticked on purpose).
 
 ## Phone sweep 390
 - [done] scripts/phone-sweep.mjs: opens every concept (networking, robotics, python), every step, at 390x844 in AR and EN on the production build, screenshots each step and measures horizontal scroll, text under 12 px, clipped text, overlapping stage labels, Latin in AR narration and the step counter. Proof: 45 concepts x 5 steps x 2 locales screenshotted and looked at; findings.json and contact sheets under docs/evidence/D/FINISH-PHONE-d867a7c7/.

@@ -1,0 +1,127 @@
+… reusing the current standalone build
+✓ the standalone server is up
+  · ar@390: done
+  · en@390: done
+   x py-operators s2 ar@390 FIT: svg ends 353px below the frame
+   x py-operators s2 ar@390 FIT: frame scrolls 353px
+   x py-operators s2 ar@390 LEAF: 27 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-operators s4 ar@390 FIT: svg ends 353px below the frame
+   x py-operators s4 ar@390 FIT: frame scrolls 353px
+   x py-operators s4 ar@390 LEAF: 36 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-operators s5 ar@390 FIT: svg ends 353px below the frame
+   x py-operators s5 ar@390 FIT: frame scrolls 353px
+   x py-operators s5 ar@390 LEAF: 53 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-functions s1 ar@390 FIT: svg ends 353px below the frame
+   x py-functions s1 ar@390 FIT: frame scrolls 353px
+   x py-functions s1 ar@390 LEAF: 33 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-functions s2 ar@390 FIT: svg ends 353px below the frame
+   x py-functions s2 ar@390 FIT: frame scrolls 353px
+   x py-functions s2 ar@390 LEAF: 39 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-functions s3 ar@390 FIT: svg ends 353px below the frame
+   x py-functions s3 ar@390 FIT: frame scrolls 353px
+   x py-functions s3 ar@390 LEAF: 38 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-functions s4 ar@390 FIT: svg ends 353px below the frame
+   x py-functions s4 ar@390 FIT: frame scrolls 353px
+   x py-functions s4 ar@390 LEAF: 41 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-functions s5 ar@390 FIT: svg ends 353px below the frame
+   x py-functions s5 ar@390 FIT: frame scrolls 353px
+   x py-functions s5 ar@390 LEAF: 25 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-lists s2 ar@390 FIT: svg ends 353px below the frame
+   x py-lists s2 ar@390 FIT: frame scrolls 353px
+   x py-lists s2 ar@390 LEAF: 22 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-lists s4 ar@390 FIT: svg ends 353px below the frame
+   x py-lists s4 ar@390 FIT: frame scrolls 353px
+   x py-lists s4 ar@390 LEAF: 44 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-lists s5 ar@390 FIT: svg ends 353px below the frame
+   x py-lists s5 ar@390 FIT: frame scrolls 353px
+   x py-lists s5 ar@390 LEAF: 41 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-sets s1 ar@390 FIT: svg ends 353px below the frame
+   x py-sets s1 ar@390 FIT: frame scrolls 353px
+   x py-sets s1 ar@390 LEAF: 37 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-sets s2 ar@390 FIT: svg ends 353px below the frame
+   x py-sets s2 ar@390 FIT: frame scrolls 353px
+   x py-sets s2 ar@390 LEAF: 46 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-sets s3 ar@390 FIT: svg ends 353px below the frame
+   x py-sets s3 ar@390 FIT: frame scrolls 353px
+   x py-sets s3 ar@390 LEAF: 37 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-sets s4 ar@390 FIT: svg ends 353px below the frame
+   x py-sets s4 ar@390 FIT: frame scrolls 353px
+   x py-sets s4 ar@390 LEAF: 39 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-sets s5 ar@390 FIT: svg ends 353px below the frame
+   x py-sets s5 ar@390 FIT: frame scrolls 353px
+   x py-sets s5 ar@390 LEAF: 54 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-oop s1 ar@390 FIT: svg ends 353px below the frame
+   x py-oop s1 ar@390 FIT: frame scrolls 353px
+   x py-oop s1 ar@390 LEAF: 34 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-oop s2 ar@390 FIT: svg ends 353px below the frame
+   x py-oop s2 ar@390 FIT: frame scrolls 353px
+   x py-oop s2 ar@390 LEAF: 39 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-oop s3 ar@390 FIT: svg ends 353px below the frame
+   x py-oop s3 ar@390 FIT: frame scrolls 353px
+   x py-oop s3 ar@390 LEAF: 53 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-oop s4 ar@390 FIT: svg ends 353px below the frame
+   x py-oop s4 ar@390 FIT: frame scrolls 353px
+   x py-oop s4 ar@390 LEAF: 55 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-oop s5 ar@390 FIT: svg ends 353px below the frame
+   x py-oop s5 ar@390 FIT: frame scrolls 353px
+   x py-oop s5 ar@390 LEAF: 33 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-modules s2 ar@390 FIT: svg ends 353px below the frame
+   x py-modules s2 ar@390 FIT: frame scrolls 353px
+   x py-modules s2 ar@390 LEAF: 36 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-modules s4 ar@390 FIT: svg ends 353px below the frame
+   x py-modules s4 ar@390 FIT: frame scrolls 353px
+   x py-modules s4 ar@390 LEAF: 45 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-modules s5 ar@390 FIT: svg ends 353px below the frame
+   x py-modules s5 ar@390 FIT: frame scrolls 353px
+   x py-modules s5 ar@390 LEAF: 35 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-files s2 ar@390 FIT: svg ends 353px below the frame
+   x py-files s2 ar@390 FIT: frame scrolls 353px
+   x py-files s2 ar@390 LEAF: 47 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-files s4 ar@390 FIT: svg ends 353px below the frame
+   x py-files s4 ar@390 FIT: frame scrolls 353px
+   x py-files s4 ar@390 LEAF: 35 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-files s5 ar@390 FIT: svg ends 353px below the frame
+   x py-files s5 ar@390 FIT: frame scrolls 353px
+   x py-files s5 ar@390 LEAF: 86 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-operators s2 en@390 FIT: svg ends 353px below the frame
+   x py-operators s2 en@390 FIT: frame scrolls 353px
+   x py-operators s2 en@390 LEAF: 27 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-operators s4 en@390 FIT: svg ends 353px below the frame
+   x py-operators s4 en@390 FIT: frame scrolls 353px
+   x py-operators s4 en@390 LEAF: 36 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-operators s5 en@390 FIT: svg ends 353px below the frame
+   x py-operators s5 en@390 FIT: frame scrolls 353px
+   x py-operators s5 en@390 LEAF: 53 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-functions s1 en@390 FIT: svg ends 353px below the frame
+   x py-functions s1 en@390 FIT: frame scrolls 353px
+   x py-functions s1 en@390 LEAF: 33 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-functions s2 en@390 FIT: svg ends 353px below the frame
+   x py-functions s2 en@390 FIT: frame scrolls 353px
+   x py-functions s2 en@390 LEAF: 39 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-functions s3 en@390 FIT: svg ends 353px below the frame
+   x py-functions s3 en@390 FIT: frame scrolls 353px
+   x py-functions s3 en@390 LEAF: 38 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-functions s4 en@390 FIT: svg ends 353px below the frame
+   x py-functions s4 en@390 FIT: frame scrolls 353px
+   x py-functions s4 en@390 LEAF: 42 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-functions s5 en@390 FIT: svg ends 353px below the frame
+   x py-functions s5 en@390 FIT: frame scrolls 353px
+   x py-functions s5 en@390 LEAF: 25 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-lists s2 en@390 FIT: svg ends 353px below the frame
+   x py-lists s2 en@390 FIT: frame scrolls 353px
+   x py-lists s2 en@390 LEAF: 22 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-lists s4 en@390 FIT: svg ends 353px below the frame
+   x py-lists s4 en@390 FIT: frame scrolls 353px
+   x py-lists s4 en@390 LEAF: 44 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-lists s5 en@390 FIT: svg ends 353px below the frame
+   x py-lists s5 en@390 FIT: frame scrolls 353px
+   x py-lists s5 en@390 LEAF: 41 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-sets s1 en@390 FIT: svg ends 353px below the frame
+   x py-sets s1 en@390 FIT: frame scrolls 353px
+   x py-sets s1 en@390 LEAF: 37 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+   x py-sets s2 en@390 FIT: svg ends 353px below the frame
+   x py-sets s2 en@390 FIT: frame scrolls 353px
+   x py-sets s2 en@390 LEAF: 46 drawn below: rect 353px below, path 341px below, path 335px below, line 349px below
+stage-fit-all: 162 red row(s); 150 of 150 states judged; 0 phoneHidden concept(s) skipped
+✓ every state was judged (150/150)
+✗ every phone stage drawing fits its frame (390+360, AR+EN) — got false, want true

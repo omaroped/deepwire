@@ -1,0 +1,99 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 15 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@1440 rb-see-think-act: done
+  · ar@1440 rb-actuators: done
+  · ar@1440 rb-sensors: done
+  · ar@1440 rb-pid: done
+  · ar@1440 rb-fsm: done
+  · ar@1440 rb-frames: done
+  · ar@1440 rb-kinematics: done
+  · ar@1440 rb-ik: done
+  · ar@1440 rb-localization: done
+  · ar@1440 rb-slam: done
+  · ar@1440 rb-planning: done
+  · ar@1440 rb-vision: done
+  · ar@1440 rb-ros: done
+  · ar@1440 rb-ai: done
+  · ar@1440 rb-safety: done
+  · en@1440 rb-see-think-act: done
+  · en@1440 rb-actuators: done
+  · en@1440 rb-sensors: done
+  · en@1440 rb-pid: done
+  · en@1440 rb-fsm: done
+  · en@1440 rb-frames: done
+  · en@1440 rb-kinematics: done
+  · en@1440 rb-ik: done
+  · en@1440 rb-localization: done
+  · en@1440 rb-slam: done
+  · en@1440 rb-planning: done
+  · en@1440 rb-vision: done
+  · en@1440 rb-ros: done
+  · en@1440 rb-ai: done
+  · en@1440 rb-safety: done
+  · ar@390 rb-see-think-act: done
+  · ar@390 rb-actuators: done
+  · ar@390 rb-sensors: done
+  · ar@390 rb-pid: done
+  · ar@390 rb-fsm: done
+  · ar@390 rb-frames: done
+  · ar@390 rb-kinematics: done
+  · ar@390 rb-ik: done
+  · ar@390 rb-localization: done
+  · ar@390 rb-slam: done
+  · ar@390 rb-planning: done
+  · ar@390 rb-vision: done
+  · ar@390 rb-ros: done
+  · ar@390 rb-ai: done
+  · ar@390 rb-safety: done
+  · en@390 rb-see-think-act: done
+  · en@390 rb-actuators: done
+  · en@390 rb-sensors: done
+  · en@390 rb-pid: done
+  · en@390 rb-fsm: done
+  · en@390 rb-frames: done
+  · en@390 rb-kinematics: done
+  · en@390 rb-ik: done
+  · en@390 rb-localization: done
+  · en@390 rb-slam: done
+  · en@390 rb-planning: done
+  · en@390 rb-vision: done
+  · en@390 rb-ros: done
+  · en@390 rb-ai: done
+  · en@390 rb-safety: done
+  · ar@360 rb-see-think-act: done
+  · ar@360 rb-actuators: done
+  · ar@360 rb-sensors: done
+  · ar@360 rb-pid: done
+  · ar@360 rb-fsm: done
+  · ar@360 rb-frames: done
+  · ar@360 rb-kinematics: done
+  · ar@360 rb-ik: done
+  · ar@360 rb-localization: done
+  · ar@360 rb-slam: done
+  · ar@360 rb-planning: done
+  · ar@360 rb-vision: done
+  · ar@360 rb-ros: done
+  · ar@360 rb-ai: done
+  · ar@360 rb-safety: done
+  · en@360 rb-see-think-act: done
+  · en@360 rb-actuators: done
+  · en@360 rb-sensors: done
+  · en@360 rb-pid: done
+  · en@360 rb-fsm: done
+  · en@360 rb-frames: done
+  · en@360 rb-kinematics: done
+  · en@360 rb-ik: done
+  · en@360 rb-localization: done
+  · en@360 rb-slam: done
+  · en@360 rb-planning: done
+  · en@360 rb-vision: done
+  · en@360 rb-ros: done
+  · en@360 rb-ai: done
+  · en@360 rb-safety: done
+rb-label-crossing: 15 concepts × 1440/390/360 px × ar+en — 0 finding row(s) across 0 concepts
+rb-label-crossing: ✓ bbox ∩ polyline = ∅ and label ∩ label = ∅ on every scanned frame

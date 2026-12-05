@@ -97,3 +97,9 @@ caught, the rule that now prevents it.
     with the container; I started one anyway and had to stop it by PID and resume
     from the next law. *Rule:* run the chain as a session-tracked background task
     with a resumable start index.
+21. **Moving a label or shortening a caption without the laws that pin it.**
+    py-loops s2's label moved off the beads onto the DWG plate band
+    (py-stage-overflow), and a shortened py-libraries caption dropped a word that
+    py-d15c-panel pins; both surfaced only in the last full test:ci pass.
+    *Rule:* before committing a text or position edit, `grep -rln <concept>
+    tests/ci` and run every law that names the concept, not only the phone-fit one.

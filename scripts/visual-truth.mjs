@@ -137,9 +137,20 @@ function pageChecks(rootSelector) {
   const nodes = [...root.querySelectorAll("svg text, foreignObject > div")]
     .map((el) => ({ el, t: txt(el), b: box(el), op: effOpacity(el) }))
     .filter((n) => n.t.length > 0 && n.op >= 0.35 && area(n.b) > 1);
+  /* wrapped lines of ONE caption: adjacent <text> siblings, same parent/x/anchor/size, dy 0.6–1.4 × size */
+  const nextText = (el) => { let n = el.nextElementSibling; while (n && n.tagName.toLowerCase() !== "text") n = n.nextElementSibling; return n; };
+  const num = (el, a) => parseFloat(el.getAttribute(a) ?? "NaN");
+  const wrapPair = (a, b) => {
+    const [p, q] = nextText(a) === b ? [a, b] : nextText(b) === a ? [b, a] : [null, null];
+    if (!p || p.tagName.toLowerCase() !== "text") return false;
+    const fs = num(p, "font-size"), dy = num(q, "y") - num(p, "y");
+    return num(p, "x") === num(q, "x") && p.getAttribute("text-anchor") === q.getAttribute("text-anchor")
+      && fs > 0 && fs === num(q, "font-size") && dy >= 0.6 * fs && dy <= 1.4 * fs;
+  };
   const overlaps = [];
   for (let i = 0; i < nodes.length; i++) {
     for (let j = i + 1; j < nodes.length; j++) {
+      if (wrapPair(nodes[i].el, nodes[j].el)) continue;
       const f = interFrac(nodes[i].b, nodes[j].b);
       if (f > 0.2) overlaps.push({ kind: "overlap", a: nodes[i].t.slice(0, 30), b: nodes[j].t.slice(0, 30), frac: Number(f.toFixed(2)) });
     }

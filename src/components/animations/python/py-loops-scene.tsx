@@ -29,7 +29,7 @@ import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyLoopsLabels } from "./py-loops-labels";
 import { WORDS, PY_LOOPS_SCENE_T1, PY_LOOPS_SCENE_X2 } from "./py-loops-scene-texts";
-import { win, Dot, GlowBox, DrawPath, Stamp, FooterChip, HandGlyph, BeadGlyph, PrintRow, StatusRow, Magnifier, Lamp, TrackStop, BreakWall, ItemCell, PanelCard, ReadoutCard, DropBall, GateBall, CounterCard } from "./py-loops-kit";
+import { win, Dot, GlowBox, DrawPath, Stamp, FooterChip, HandGlyph, BeadGlyph, PrintRow, StatusRow, Magnifier, Lamp, TrackStop, BreakWall, gapSegs, ItemCell, PanelCard, ReadoutCard, DropBall, GateBall, CounterCard } from "./py-loops-kit";
 import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
@@ -99,8 +99,10 @@ function StepFor({ labels: L, stepT }: { labels: PyLoopsLabels; stepT: number })
           fresh edge marks the write that just happened) */}
       <PyVarsTable x={760} y={352} w={176} title={L.varsTitle} rows={[{ name: L.loopVar, value: WORDS[idx], fresh: flash > 0.5 }]} />
 
-      {/* the bead wire */}
-      <line x1={250} y1={300} x2={710} y2={300} stroke="var(--ink-3)" strokeWidth={2} />
+      {/* the bead wire runs BETWEEN the beads, never through a word */}
+      {gapSegs(250, 710, WORDS.map((_, i) => [320 + i * 160, stateOf(i) === "active" ? 34 : 26])).map(([x1, x2]) => (
+        <line key={`w${x1}`} x1={x1} y1={300} x2={x2} y2={300} stroke="var(--ink-3)" strokeWidth={2} />
+      ))}
       {WORDS.map((w, i) => (
         <g key={w} transform={`translate(${320 + i * 160} 300)`}>
           <BeadGlyph word={w} state={stateOf(i)} />
@@ -159,7 +161,7 @@ function StepRange({ labels: L }: { labels: PyLoopsLabels }) {
       {/* the gate: the 5 rolls in and is thrown back */}
       <GateBall />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.55, duration: 0.35 }}>
-        <line x1={752} y1={262} x2={752} y2={340} stroke={DANGER} strokeWidth={2.2} strokeDasharray="5 4" />
+        <line x1={752} y1={262} x2={752} y2={330} stroke={DANGER} strokeWidth={2.2} strokeDasharray="5 4" />
         <line x1={764} y1={276} x2={792} y2={310} stroke={DANGER} strokeWidth={2} strokeLinecap="round" />
         <line x1={792} y1={276} x2={764} y2={310} stroke={DANGER} strokeWidth={2} strokeLinecap="round" />
         <Lbl x={778} y={345} size={12} fill={DANGER}>
@@ -200,7 +202,8 @@ function StepWhile({ labels: L }: { labels: PyLoopsLabels }) {
 
       <rect x={190} y={250} width={580} height={180} rx={16} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
 
-      {/* the lamp — checked FIRST (two pulses), then flips danger at zero */}
+      {/* the lamp — checked FIRST (two pulses), then flips danger at zero;
+          its name sits UNDER the return arc, which ran through it at 366 */}
       <Lbl x={280} y={262} size={12} fill={INK2}>
         {L.checkedFirst}
       </Lbl>
@@ -208,15 +211,11 @@ function StepWhile({ labels: L }: { labels: PyLoopsLabels }) {
         <Lamp x={280} y={320} color={GREEN} />
       </motion.g>
       <motion.g initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0, 0] }} transition={{ duration: 4, times: [0, 0.86, 0.875, 1], ease: "linear" }}>
-        <Lbl x={280} y={366} size={12} fill={GREEN}>
-          {L.condLamp}
-        </Lbl>
+        <Lbl x={280} y={412} size={12} fill={GREEN}>{L.condLamp}</Lbl>
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }} transition={{ duration: 4, times: [0, 0.875, 0.89, 1], ease: "linear" }}>
         <Lamp x={280} y={320} color={DANGER} />
-        <Lbl x={280} y={366} size={12} fill={DANGER}>
-          {L.condLamp}
-        </Lbl>
+        <Lbl x={280} y={412} size={12} fill={DANGER}>{L.condLamp}</Lbl>
       </motion.g>
 
       {/* the body box */}
@@ -275,7 +274,10 @@ function StepLevers({ labels: L }: { labels: PyLoopsLabels }) {
       </Lbl>
 
       <rect x={130} y={200} width={700} height={130} rx={16} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
-      <line x1={170} y1={280} x2={790} y2={280} stroke="var(--ink-3)" strokeWidth={3} opacity={0.5} />
+      {/* the track runs between the stops, never through a letter */}
+      {gapSegs(170, 790, track.map((_, i) => [200 + i * 130, 20])).map(([x1, x2]) => (
+        <line key={`t${x1}`} x1={x1} y1={280} x2={x2} y2={280} stroke="var(--ink-3)" strokeWidth={3} opacity={0.5} />
+      ))}
       {track.map((t, i) => (
         <TrackStop key={t} x={200 + i * 130} y={280} letter={t} kind={i === 2 ? "amber" : i === 4 ? "dim" : "plain"} />
       ))}

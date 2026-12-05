@@ -335,3 +335,16 @@ export function CounterCard({ x, y, dur }: { x: number; y: number; dur: number }
     </g>
   );
 }
+
+/* a straight wire/track from x0 to x1 that stops at each disc [cx, r]
+   it threads, so the wire never runs through the disc's label */
+export function gapSegs(x0: number, x1: number, holes: Array<[number, number]>): Array<[number, number]> {
+  const segs: Array<[number, number]> = [];
+  let from = x0;
+  for (const [c, r] of [...holes].sort((p, q) => p[0] - q[0])) {
+    if (c - r > from) segs.push([from, c - r]);
+    from = Math.max(from, c + r);
+  }
+  if (x1 > from) segs.push([from, x1]);
+  return segs;
+}

@@ -9,8 +9,14 @@
  * d18-landscape L4 runs landscape AR only (portrait drag was never driven,
  * EN never, and the lab sliders/scrubber were never driven at all).
  *
- *   D1 EVERY phone-visible concept — ONE finger pans the stage
- *      (.dw-stage-cam transform CHANGES under a horizontal CDP touch drag),
+ *   D1 EVERY phone-visible concept — ONE finger SWIPES the slide
+ *      (law change 2026-12-05, Omar's phone test: "when I move my hand
+ *      over, the whole slide moves; it should go to the next slide"):
+ *      a deliberate horizontal CDP touch flick on the un-zoomed stage
+ *      turns the step (the route's ?step= changes — the swipe is the
+ *      reading-order "previous" in both langs: +80 px EN, −80 px AR) and
+ *      the camera does NOT move (.dw-stage-cam transform UNCHANGED —
+ *      the old assertion "the transform changes" is now the defect),
  *      at both viewports × both langs, while .dw-stage-frame keeps
  *      touch-action "pan-y" (the browser keeps vertical page scroll —
  *      negative pin, never loosened).
@@ -166,17 +172,21 @@ if (!browser) {
               expect(`D1-neg ${vp.width}x${vp.height} ${lang} ${id}: touch-action pan-y`, m.touchAction === "pan-y", `got ${m.touchAction}`);
               continue;
             }
-            await touchDrag(cdp, m.drag.x, m.drag.y, -80);
-            await page.waitForTimeout(250);
+            const stepBefore = new URL(page.url()).searchParams.get("step");
+            await touchDrag(cdp, m.drag.x, m.drag.y, lang === "ar" ? -80 : 80);
+            await page.waitForTimeout(400);
             const after = await page.evaluate(() => {
               const cam = document.querySelector(".dw-stage-cam");
               return cam ? getComputedStyle(cam).transform : null;
             });
-            row.checks.D1 = m.cam !== after;
+            const stepAfter = new URL(page.url()).searchParams.get("step");
+            row.checks.D1 = m.cam === after && stepAfter !== stepBefore;
             row.camBefore = m.cam;
             row.camAfter = after;
+            row.stepBefore = stepBefore;
+            row.stepAfter = stepAfter;
             row.checks.pany = m.touchAction === "pan-y";
-            expect(`D1 ${vp.width}x${vp.height} ${lang} ${id}: one finger pans the stage`, row.checks.D1, `transform ${m.cam} → ${after}`);
+            expect(`D1 ${vp.width}x${vp.height} ${lang} ${id}: one finger swipes the step, slide stays still`, row.checks.D1, `step ${stepBefore} → ${stepAfter}, transform ${m.cam} → ${after}`);
             expect(`D1-neg ${vp.width}x${vp.height} ${lang} ${id}: touch-action stays pan-y`, row.checks.pany, `got ${m.touchAction}`);
           } catch (e) {
             row.checks.D1 = false;

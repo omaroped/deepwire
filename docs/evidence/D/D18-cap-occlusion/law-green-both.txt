@@ -1,5 +1,5 @@
-# d18-cap-occlusion green — 2026-11-06T18:43:59.311Z
+# d18-cap-occlusion green — 2026-12-05T12:50:01.357Z
 law: card bbox ∩ (nodes ∪ connectors ∪ labels) = ∅ — every phone-visible concept × step 1–5 × 390×844 + 360×740 × AR+EN
-slices: CAP_ONLY=rb-vision CAP_STEPS=* CAP_VW=* CAP_LOC=*
-ROW COUNT: 20 rows (0 no-card disclosed, 0 red)
+slices: CAP_ONLY=* CAP_STEPS=* CAP_VW=* CAP_LOC=*
+ROW COUNT: 900 rows (320 no-card disclosed, 0 red)
 failures: 0

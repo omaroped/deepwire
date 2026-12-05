@@ -18,6 +18,7 @@ import {
   clampPan,
 } from "./camera-stage-kit";
 import { dockRowPush } from "./camera-fab-band";
+import { type SwipeDir, startsOnControl, swipeIntent } from "./stage-swipe";
 
 export function useWheelZoom(
   stageRef: RefObject<HTMLDivElement | null>,
@@ -55,6 +56,8 @@ export function usePointerPanOrbit(
   pitch: MotionValue<number>,
   setCam: Dispatch<SetStateAction<CamState>>,
   dismissHints: () => void,
+  camRef?: RefObject<CamState>,
+  onSwipeRef?: RefObject<((dir: SwipeDir) => void) | undefined>,
 ) {
   /* ---------- pointer drag: pan (or orbit w/ tilt) ---------- */
   useEffect(() => {
@@ -66,7 +69,9 @@ export function usePointerPanOrbit(
     let lastY = 0;
     let moved = false;
     /* D18-land (FINISH-LINE §5 box 3: "Drag works with a finger."):
-       ONE touch finger pans the camera horizontally. The stage keeps
+       ONE touch finger pans the camera horizontally — but only once the
+       learner has pinched IN (zoom > 1); at rest it swipes steps (see
+       swipeIntent above). The stage keeps
        touch-action "pan-y", so the browser owns vertical scroll
        (pointercancel ends the gesture and the lesson scrolls) and
        hands horizontal gestures to pointer events. Two fingers are
@@ -78,10 +83,25 @@ export function usePointerPanOrbit(
       b === 0 || (b === 2 && !tiltRef.current && !lastShift);
 
     let lastShift = false;
+    /* one-finger swipe bookkeeping (un-zoomed stage only) */
+    let touchPan = false;
+    let swipeArmed = false;
+    let startX = 0;
+    let startY = 0;
+    let startT = 0;
 
     const endTouch = (e: PointerEvent) => {
       touchIds.delete(e.pointerId);
       if (active && touchIds.size === 0) {
+        if (swipeArmed && e.type === "pointerup") {
+          const rtl = document.documentElement.dir === "rtl";
+          const dir = swipeIntent(e.clientX - startX, e.clientY - startY, performance.now() - startT, rtl);
+          if (dir && onSwipeRef?.current) {
+            onSwipeRef.current(dir);
+            moved = true;
+          }
+        }
+        swipeArmed = false;
         active = false;
         el.style.cursor = "";
         try {
@@ -100,6 +120,7 @@ export function usePointerPanOrbit(
           /* second finger → pinch gesture; stand down (the pinch hook
              owns two-finger pan+zoom) */
           active = false;
+          swipeArmed = false;
           el.style.cursor = "";
           return;
         }
@@ -108,6 +129,11 @@ export function usePointerPanOrbit(
         button = 0;
         lastX = e.clientX;
         lastY = e.clientY;
+        startX = e.clientX;
+        startY = e.clientY;
+        startT = performance.now();
+        touchPan = (camRef?.current?.zoom ?? 1) > 1.01 || !onSwipeRef?.current;
+        swipeArmed = !touchPan && !startsOnControl(e.target, el);
         try {
           el.setPointerCapture(e.pointerId);
         } catch {
@@ -146,6 +172,9 @@ export function usePointerPanOrbit(
       }
       const rect = el.getBoundingClientRect();
       if (isTouch) {
+        /* un-zoomed: the slide stays put under the finger (the swipe is
+           read on pointerup) */
+        if (!touchPan) return;
         /* one-finger pan is HORIZONTAL only: dy is left to the page
            scroll (touch-action pan-y); two-finger pan still moves both
            axes via useTouchPinchPan */

@@ -46,6 +46,10 @@ export interface CameraStageProps {
       (stage units). When set on a phone viewport, the spring
       camera frames it (ADR-0013 Option B). Null → no camera. */
   focus?: Rect | null;
+  /** One-finger horizontal swipe on the un-zoomed stage (touch only):
+      "next" / "prev" in reading order (RTL-aware). Absent → one finger
+      pans the camera as before. */
+  onSwipe?: (dir: "next" | "prev") => void;
 }
 
 interface CamState {

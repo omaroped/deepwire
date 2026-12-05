@@ -177,11 +177,6 @@ function ConceptCard({
       >
         <div className="relative">
           <AmbientPreview conceptId={conceptId} />
-          {seen ? (
-            <span className="absolute top-2 start-2 grid h-7 w-7 place-items-center rounded-full bg-[var(--net-green)] text-white shadow-sm">
-              <CardIcon name="circle-check" className="h-4 w-4" />
-            </span>
-          ) : null}
         </div>
 
         <div className="dw-card-body">
@@ -197,6 +192,18 @@ function ConceptCard({
           <p className="dw-card-tag">{tagline}</p>
 
           <div className="dw-card-meta">
+            {/* Omar 2026-12-05 (phone): the seen check used to float on the
+                preview at top-start, which in AR is the same corner as the
+                LTR "∞ loop" chip (inset-inline-end of a dir=ltr span = right)
+                and covered it. It now rides in the meta row, below the
+                preview, where it can never sit on the loop chip.
+                Law: tests/ci/card-seen-badge.test.mjs */}
+            {seen ? (
+              <span data-dw-card-seen="true" className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[var(--net-green)] text-white" title={d.common.completed}>
+                <CardIcon name="circle-check" className="h-3.5 w-3.5" />
+                <span className="sr-only">{d.common.completed}</span>
+              </span>
+            ) : null}
             <span className="dw-card-meta-item">
               <CardIcon name="clock" className="h-3 w-3" />
               {seed.minutes} {d.common.minutes}

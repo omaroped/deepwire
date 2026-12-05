@@ -787,6 +787,19 @@ html[data-focus] svg.dw-stage-svg {
     height: calc(100dvh - 96px) !important;
   }
 }
+/* Omar 2026-12-05: the guided deck's prev/next arrows moved out of
+   the slide into their own bar under the stage (56 px = 44 px button
+   + 8 px top + 4 px bottom pad); the svg's allowance grows by it so
+   the letterboxed slide never runs under the bar.
+   Law: tests/ci/stage-swipe.test.mjs (S3). */
+html[data-focus]:has([data-dw-deck-bar]) svg.dw-stage-svg {
+  height: calc(100vh - 152px) !important;
+}
+@supports (height: 100dvh) {
+  html[data-focus]:has([data-dw-deck-bar]) svg.dw-stage-svg {
+    height: calc(100dvh - 152px) !important;
+  }
+}
 
 /* ============================================================
    D19 (w6) — lazy ambient canvases hold their own 16:9 box.

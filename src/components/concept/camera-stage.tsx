@@ -31,6 +31,7 @@ export function CameraStage({
   className,
   overlays,
   focus = null,
+  onSwipe,
 }: CameraStageProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -79,7 +80,11 @@ export function CameraStage({
   /* interaction hooks — camera-stage-hooks.ts (verbatim effect moves;
      declaration order preserved) */
   useWheelZoom(stageRef, setCam, dismissHints);
-  usePointerPanOrbit(stageRef, tiltRef, yaw, pitch, setCam, dismissHints);
+  const onSwipeRef = useRef(onSwipe);
+  useEffect(() => {
+    onSwipeRef.current = onSwipe;
+  });
+  usePointerPanOrbit(stageRef, tiltRef, yaw, pitch, setCam, dismissHints, camRef, onSwipeRef);
   useTouchPinchPan(stageRef, camRef, setCam, dismissHints);
   /* ---------- button zoom steps (stage-center anchored) ---------- */
   const zoomBy = (factor: number) => {

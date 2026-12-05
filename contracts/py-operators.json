@@ -32,17 +32,45 @@
       "note": "(2+3)*4 evaluates to 20 with parentheses"
     },
     {
-      "id": "loop-plus-before-floor",
+      "id": "loop-plus-before-mul",
       "kind": "loopOrder",
       "a": {
         "text": "+",
         "exact": true
       },
       "b": {
-        "text": "//",
+        "text": "*",
         "exact": true
       },
-      "note": "the loop tours the operator families in teaching order: + first, // last"
+      "note": "the loop tours the operator families in teaching order: + (7 + 3 = 10) before * (6 * 4 = 24)"
+    },
+    {
+      "id": "loop-result-clears-heading",
+      "kind": "loopClearance",
+      "a": {
+        "text": "10",
+        "exact": true
+      },
+      "b": {
+        "text": "النتائج",
+        "exact": true
+      },
+      "minGap": 12,
+      "note": "the result chip (7 + 3 = 10) parks in its column without ever touching the النتائج heading — a moving token must never sit on a label (No Unreadable Labels)"
+    },
+    {
+      "id": "loop-result-travels-out",
+      "kind": "loopMonotonic",
+      "match": {
+        "text": "10",
+        "exact": true
+      },
+      "measure": "x",
+      "from": 0.25,
+      "to": 0.9,
+      "dir": "nonDecreasing",
+      "tol": 1.5,
+      "note": "the result 10 leaves the machine (x≈284) and parks in the results column (x≈320) — it only travels outward, never back into the machine"
     }
   ]
 }

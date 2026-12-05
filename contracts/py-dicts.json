@@ -25,15 +25,15 @@
       "note": "the safe alternative"
     },
     {
-      "id": "loop-city-before-age",
+      "id": "loop-hash-before-lookup",
       "kind": "loopOrder",
       "a": {
-        "text": "user[\"المدينة\"]"
+        "text": "hash(\"المدينة\")"
       },
       "b": {
-        "text": "user[\"العمر\"]"
+        "text": "user[\"المدينة\"] → \"الرياض\""
       },
-      "note": "the loop looks up city before age — in insertion order"
+      "note": "the key is hashed to its bucket BEFORE the lookup returns the value — hashing is what makes the jump direct"
     }
   ]
 }

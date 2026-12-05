@@ -4,53 +4,60 @@
   "teaches": "Four never-interchangeable senses: encoder counts ticks into traveled angle/distance, the IMU's gyro+accelerometer know tilt, the camera floods millions of mute pixels, LiDAR times reflections into distances (1.24/2.10/0.87 m) — no sensor is complete, robots fuse the suite",
   "clauses": [
     {
-      "id": "encoder-question",
+      "id": "inner-outer-split",
       "kind": "textPresent",
-      "match": "كم دار المفصل؟",
+      "match": "داخلي يحسّ الجسد، وخارجي يحسّ العالم",
       "step": 0,
       "stepT": 1,
-      "note": "each sensor asks a different question — the encoder counts joint turns"
+      "note": "the suite splits: proprioceptive senses read the body, exteroceptive senses read the world"
     },
     {
       "id": "tick-register",
       "kind": "textPresent",
-      "match": "سجل النقرات",
+      "match": "38 ticks",
       "step": 1,
       "stepT": 1,
-      "note": "the encoder's tick register fills as the joint turns"
+      "lang": "en",
+      "note": "the encoder's tick count fills as the wheel turns (38 ticks at the end of the step)"
     },
     {
-      "id": "imu-tilt-ends",
+      "id": "imu-range",
       "kind": "textPresent",
-      "match": "+12°",
+      "match": "range ±8°",
       "step": 2,
       "stepT": 1,
-      "note": "the IMU reports tilt at both ends of its range (+12° / -12°)"
+      "lang": "en",
+      "note": "the IMU reports heading within its ±8° sweep"
     },
     {
-      "id": "camera-mute-pixels",
+      "id": "camera-fov",
       "kind": "textPresent",
-      "match": "6 × 4 px",
+      "match": "field of view 60°",
       "step": 3,
       "stepT": 1,
-      "note": "the camera's pixel grid — mute numbers without software"
+      "lang": "en",
+      "note": "the camera counts landmarks inside its 60° field of view"
     },
     {
-      "id": "lidar-distances",
+      "id": "lidar-mean-spread",
       "kind": "textPresent",
-      "match": "1.24 m",
+      "match": "39.8 cm ± 0.7 cm",
       "step": 4,
       "stepT": 1,
-      "note": "LiDAR sweep distances appear as measured meters"
+      "lang": "en",
+      "note": "repeated lidar trials: the mean homes in on 40 cm and the spread measures confidence"
     },
     {
       "id": "senses-verdict-order",
       "kind": "textOrder",
-      "texts": ["حزمة الحساسات", "لا حساس كامل — تمزج الروبوتات الحزمة كلها"],
+      "texts": [
+        "حزمة الحساسات",
+        "المتوسط يقترب من الصحيح والتشتت يقيس ثقتك بالقياس"
+      ],
       "axis": "y",
       "step": 4,
       "stepT": 1,
-      "note": "the title leads; the fuse-the-suite verdict closes the step at the bottom"
+      "note": "the title leads; the mean-and-spread verdict closes the step at the bottom"
     }
   ]
 }

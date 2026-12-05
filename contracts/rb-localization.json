@@ -6,24 +6,24 @@
     {
       "id": "odom-drift",
       "kind": "textPresent",
-      "match": "±0.1% / م",
+      "match": "فتتسع السحابة",
       "step": 1,
-      "note": "the odometry drift spec",
-      "stepT": 1
+      "stepT": 1,
+      "note": "the same motion step plus wheel noise — the particle cloud spreads"
     },
     {
-      "id": "gps-indoors",
+      "id": "landmark-weighing",
       "kind": "textPresent",
-      "match": "السقف يحجب الأقمار",
+      "match": "قياس المسافات إلى المعالم يُوزِن الفرضيات",
       "step": 2,
-      "note": "GPS dies under the roof"
+      "note": "ranging the landmarks weighs the hypotheses (replaces the retired GPS-indoors beat)"
     },
     {
-      "id": "amcl-pose",
+      "id": "amcl-real-life",
       "kind": "textPresent",
-      "match": "x 4.2 · y 7.8 · θ 12°",
+      "match": "عقدة AMCL",
       "step": 4,
-      "note": "AMCL's live pose estimate"
+      "note": "the real-life anchor: AMCL in ROS's nav2 stack runs exactly this cycle"
     },
     {
       "id": "loop-scatter-before-converge",
@@ -32,9 +32,9 @@
         "text": "الحركة تبعثر"
       },
       "b": {
-        "text": "الاستشعار يقرّب"
+        "text": "إعادة الاشتقاق تقربها"
       },
-      "note": "in the loop, motion scatters the cloud BEFORE sensing converges it — the particle filter's causality"
+      "note": "in the loop, motion scatters the cloud BEFORE resampling pulls it together — the particle filter's causality"
     },
     {
       "id": "loop-scatter-window",

@@ -25,15 +25,15 @@
       "note": "the intersection operator"
     },
     {
-      "id": "loop-intersect-before-union",
+      "id": "loop-try-before-reject",
       "kind": "loopOrder",
       "a": {
-        "text": "s1 & s2 = {3}"
+        "text": "تحاول الدخول"
       },
       "b": {
-        "text": "union"
+        "text": "رُفضت: موجود من قبل"
       },
-      "note": "the loop shows intersection before union"
+      "note": "the duplicate 3 tries to enter BEFORE it is rejected — a set keeps one copy of each element"
     }
   ]
 }

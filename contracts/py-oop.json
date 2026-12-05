@@ -32,17 +32,16 @@
       "note": "super() calls the parent constructor"
     },
     {
-      "id": "loop-r1-before-r2",
+      "id": "loop-speak-before-battery",
       "kind": "loopOrder",
       "a": {
-        "text": "r1",
-        "exact": true
+        "text": "r1.speak()"
       },
       "b": {
-        "text": "r2",
+        "text": "battery=90",
         "exact": true
       },
-      "note": "instances are born one at a time — r1 before r2 before r3"
+      "note": "the method call r1.speak() runs BEFORE the object's own state drops to battery=90 — a method works on its object's data"
     }
   ]
 }

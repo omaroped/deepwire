@@ -38,15 +38,19 @@
     {
       "id": "stop-band",
       "kind": "textPresent",
-      "match": "0.6 m",
+      "match": "stop 50 cm · 30 cm",
       "step": 3,
       "stepT": 1,
-      "note": "speed-and-separation monitoring has real numbers: the 0.6 m band"
+      "lang": "en",
+      "note": "speed-and-separation monitoring has real numbers: the stop band"
     },
     {
       "id": "speed-scale-order",
       "kind": "textOrder",
-      "texts": ["يقف", "سرعة الروبوت"],
+      "texts": [
+        "يقف",
+        "سرعة الروبوت"
+      ],
       "axis": "y",
       "step": 3,
       "stepT": 1,

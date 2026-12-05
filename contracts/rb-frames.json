@@ -6,26 +6,28 @@
     {
       "id": "three-frame-readouts",
       "kind": "textPresent",
-      "match": "(3.2, 1.4) m",
+      "match": "(2.90, 1.35) m",
       "step": 0,
       "stepT": 1,
-      "note": "the same ball carries a coordinate triple per frame — world shown here"
+      "lang": "en",
+      "note": "the same ball carries a coordinate pair per frame — world shown here"
     },
     {
       "id": "camera-readout",
       "kind": "textPresent",
-      "match": "(2.1, −0.9) m",
+      "match": "(0.42, 0.21) m",
       "step": 0,
       "stepT": 1,
+      "lang": "en",
       "note": "the camera frame's answer for the same unmoving ball"
     },
     {
       "id": "transform-parts",
       "kind": "textPresent",
       "match": "R · t",
-      "step": 1,
+      "step": 2,
       "stepT": 1,
-      "note": "one transform = translation t + rotation R between the two frames"
+      "note": "each tree edge is one transform = rotation R + translation t"
     },
     {
       "id": "tree-walk-question",
@@ -38,19 +40,21 @@
     {
       "id": "rotate-numbers-leap",
       "kind": "textPresent",
-      "match": "(1.0, −2.0) m",
+      "match": "(0.45, −0.14) m",
       "step": 3,
       "stepT": 1,
-      "note": "after the 40° camera rotation the camera-frame numbers leap…"
+      "lang": "en",
+      "note": "after the 55° camera rotation the camera-frame numbers leap…"
     },
     {
       "id": "world-truth-stays",
       "kind": "textPresent",
-      "match": "(3.2, 1.4) m",
+      "match": "(2.90, 1.35) m",
       "step": 3,
       "stepT": 1,
-      "note": "…while the world-frame numbers stay — truth lives in the world",
-      "minOpacity": 0.15
+      "lang": "en",
+      "minOpacity": 0.15,
+      "note": "…while the world-frame numbers stay — truth lives in the world"
     },
     {
       "id": "tf-tree-walk-order",

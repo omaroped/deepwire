@@ -683,7 +683,15 @@ async function main() {
       .map((f) => [f.replace(/\.json$/, ""), JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, f), "utf8"))])
       .filter(([, json]) => json && typeof json === "object" && json.concept)
   );
-  const missing = MANIFEST.concepts.filter((c) => !contractById[c.id]).map((c) => c.id);
+  /* coverage law: the real tree must cover EVERY manifest concept. A
+     --contracts-dir fixture (the must-fail corpus) holds only the concepts
+     it was asked to verify, so its coverage scope is --concepts: without
+     this, every fixture run exited 1 on "missing" alone and the corpus
+     counted an unmutated contract as a caught defect (vacuous catch). */
+  const coverageScope = flag("contracts-dir") && CONCEPTS_FILTER
+    ? MANIFEST.concepts.filter((c) => CONCEPTS_FILTER.includes(c.id))
+    : MANIFEST.concepts;
+  const missing = coverageScope.filter((c) => !contractById[c.id]).map((c) => c.id);
   const orphan = Object.keys(contractById).filter((id) => !CONCEPT_META[id]);
 
   console.log(`\n▶ teaching-contract verifier — ${MANIFEST.concepts.length} concepts (auto-discovered)`);

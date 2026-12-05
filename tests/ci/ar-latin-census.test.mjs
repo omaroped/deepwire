@@ -197,7 +197,19 @@ const ALLOW = new Set(["MAC","x","IP","A","TCP","UDP","a","Python","True","ROS",
      f = g + h (f and h pinned). */
   "ms","rad/s","src","dst","SYN","SYN-ACK","DORA","com","weather","x.x","RFC","RTT","IPv6","VLSM","APIPA","FK","IK","OOP","Cloudflare","super","from","as","range","range(3","range(4","len","len(nums","nums","nums[0]","nums[-1]","nums[1:3]","insert","insert(0","fruits","fruits.append","fruits.insert(0","items","split","read","readline","move","r1.move","self.name","self.battery","user.get","email","abc","str(2","sqrt(2","greet(name","tea","tea(cups","tea(5","True3","N/A","rw","utf-8","encoding","requirements.txt","calc","calc.py","report.py","install","python","SyntaxError","end","O(1","O(log","O(n","__file__","math.sqrt","duty","dt","q1","q1+q2","l3","cos(q1+q2+q3","R(q1","R(q2","R(q3","T_world_camera","X","Y","g+h",
   /* D16 networking literals & on-stage labels */
-  "NS","com. NS","example.com. NS","example.com. A","a.gtld-servers.net","A4:E9:1C:07:5D:33","68:11:7B:2A:C4:90","E2:8F:44:B1:06:7E","yiaddr","conn 1 · 192.168.1.20:52113 → 93.184.216.34:443 · TCP","198.51.100.23 ← 203.0.113.7 · UDP 51820","REQUEST: requested IP 192.168.1.50 · server ID 192.168.1.1","ACK: yiaddr 192.168.1.50 · server ID 192.168.1.1 · lease 86400 s","86400 s = 24h","QTYPE","com.","example.com.","NS a.gtld-servers.net · 192.5.6.30","conn 1 · :52113 → :443","x1301"]);
+  "NS","com. NS","example.com. NS","example.com. A","a.gtld-servers.net","A4:E9:1C:07:5D:33","68:11:7B:2A:C4:90","E2:8F:44:B1:06:7E","yiaddr","conn 1 · 192.168.1.20:52113 → 93.184.216.34:443 · TCP","198.51.100.23 ← 203.0.113.7 · UDP 51820","REQUEST: requested IP 192.168.1.50 · server ID 192.168.1.1","ACK: yiaddr 192.168.1.50 · server ID 192.168.1.1 · lease 86400 s","86400 s = 24h","QTYPE","com.","example.com.","NS a.gtld-servers.net · 192.5.6.30","conn 1 · :52113 → :443","x1301",
+  /* PHONE-SWEEP ISOLATE GROWTH (PR #11 follow-up, +7 tokens): the 390
+     sweep wrapped code inside AR stage hints in LRI…PDI so it never
+     renders reversed; isolate content tokenizes WHOLE (the "x = x + 1"
+     rule), so each whole form is pinned next to its already-pinned bare
+     parts. PYTHON CODE: "write()" (write pinned), "help()" (help,
+     help(greet) pinned), "add()"/"discard()" (add, add(5), discard,
+     discard(7) pinned); the py-conditions ternary with no-break spaces
+     (U+00A0 keep the greedy 2-line wrap from splitting it; the
+     plain-space form is pinned verbatim). PROTOCOL ACRONYMS:
+     "HTTP/HTTPS" (HTTP, HTTPS pinned; the tcp-udp phone use-case card),
+     "SMTP" (mail protocol, untranslatable; DHCP/SSH class). */
+  "write()","help()","add()","discard()","label\u00a0=\u00a0\"ناجح\"\u00a0if\u00a0score\u00a0>=\u00a060\u00a0else\u00a0\"راسب\"","HTTP/HTTPS","SMTP"]);
 const ALLOW_FLOOR = 640; // born-RED census floor — may only grow
 
 /* ---------- selftests (fail loud, before any corpus row) ---------- */

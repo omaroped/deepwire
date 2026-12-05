@@ -53,6 +53,10 @@ import {
 } from "./rb-actuators-scene-mobile-parts";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
+/* The outer SVG must stay in the bounded band during its entrance.
+   At 360 px the 14 px house lift exceeds the 9.8 px spare height. */
+const STAGE_INTRO = { ...INTRO, y: 0 };
+
 /* ---------- the shared clocks (mirrors of the desktop scene's
    module constants — the numbers MUST stay identical) ---------- */
 const T = [10, 14, 14, 14, 12]; /* step durations, s (content.yaml) */
@@ -100,7 +104,7 @@ export function MStepConvert({ labels: L, stepT }: { labels: RbActuatorsLabels; 
     </g>
   );
   return (
-    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+    <motion.div initial={STAGE_INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         {/* the two zones: electric | mechanical */}
         <line x1={60} y1={165} x2={440} y2={165} stroke={INK3} strokeWidth={1.4} strokeDasharray="6 6" opacity={0.7} />
@@ -141,7 +145,7 @@ export function MStepConvert({ labels: L, stepT }: { labels: RbActuatorsLabels; 
         {caps.map((c) => (
           <Lbl key={c.l} x={c.x} y={432} size={MFONT} weight={700} fill="var(--ink-2)">{c.l}</Lbl>))}
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s1Hint} />
         <MNote body={L.convertLine} color={ACC} />
@@ -159,7 +163,7 @@ export function MStepDc({ labels: L, stepT }: { labels: RbActuatorsLabels; stepT
   const trace = scopeSamples((tt) => pwmHigh(duty, tt), 6); /* 3 PWM periods */
   const readout = fillTpl(L.dcReadout, { d: fmtNum(duty * 100, L.lang), w: fmtNum(omegaAt(t), L.lang) });
   return (
-    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+    <motion.div initial={STAGE_INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <MCutDc deg={deg} nMark={L.nMark} sMark={L.sMark} />
         {/* the rotor's angle IS the wheel's angle — one number, two bodies */}
@@ -170,7 +174,7 @@ export function MStepDc({ labels: L, stepT }: { labels: RbActuatorsLabels; stepT
         <MCutLabelM x={470} y={380} color="var(--ink-2)" label={L.dcShaftLabel} tx={216} ty={292} />
         <MScopeM samples={trace} color={CYAN} />
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s2Hint} />
         <MRow label={L.nameDc} value={readout} color={ACC} />
@@ -193,7 +197,7 @@ export function MStepServo({ labels: L, stepT }: { labels: RbActuatorsLabels; st
   const readout = fillTpl(L.servoReadout, { u: fmtCount(us, L.lang), a: fmtNum(ang, L.lang) });
   const bandW = (MSCOPE.w - 2 * MSCOPE.pad) * (us / 1000) / (2 * SERVO_FRAME_MS);
   return (
-    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+    <motion.div initial={STAGE_INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <MCutServo wiperDeg={ang} />
         <ServoArm cx={720} cy={260} r={95} deg={ang} />
@@ -204,7 +208,7 @@ export function MStepServo({ labels: L, stepT }: { labels: RbActuatorsLabels; st
         {/* the CURRENT width, marked on the trace (µs → px, honest scale) */}
         <MScopeM samples={trace} color={VIOLET} bandW={q2(bandW)} />
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s3Hint} />
         <MRow label={L.nameServo} value={readout} color={VIOLET} />
@@ -226,7 +230,7 @@ export function MStepStepper({ labels: L, stepT }: { labels: RbActuatorsLabels; 
   const trace = scopeSamples((tt) => stepperHigh(0, PULSE_MS, tt), N_PULSES * PULSE_MS, 480);
   const countChip = fillTpl(L.stepperCount, { n: fmtCount(count, L.lang), a: fmtNum(ang, L.lang) });
   return (
-    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+    <motion.div initial={STAGE_INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <MCutStepper deg={ang} nMark={L.nMark} sMark={L.sMark} />
         {/* the main dial (discrete jumps) + the honest magnifier */}
@@ -242,7 +246,7 @@ export function MStepStepper({ labels: L, stepT }: { labels: RbActuatorsLabels; 
             fill={k < count ? GREEN : INK3} opacity={k < count ? 0.9 : 0.35} />
         ))}
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s4Hint} />
         <MRow label={L.nameStepper} value={countChip} color={GREEN} />
@@ -293,7 +297,7 @@ export function MStepChoose({ labels: L, stepT }: { labels: RbActuatorsLabels; s
     { label: L.jobStepper, color: GREEN },
   ];
   return (
-    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+    <motion.div initial={STAGE_INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         {/* the rolling treadmill: scrolling ground + spokes at the kit's axles */}
         {ticks.map((x) => (
@@ -306,7 +310,7 @@ export function MStepChoose({ labels: L, stepT }: { labels: RbActuatorsLabels; s
         <MCutLabelM x={655} y={190} color={GREEN} label={L.jobStepper} tx={462} ty={300} />
         <MCutLabelM x={705} y={500} color={CYAN} label={L.jobDc} tx={499} ty={438} />
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s5Hint} />
         <div className="flex flex-wrap gap-1.5">

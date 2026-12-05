@@ -46,6 +46,10 @@ import {
 import { MStage, MPanel, MHint, MPill } from "./rb-mobile-stage";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
+/* The outer SVG must stay in the bounded band during its entrance.
+   At 360 px the 14 px house lift exceeds the 9.8 px spare height. */
+const STAGE_INTRO = { ...INTRO, y: 0 };
+
 /* the phone stage's in-svg text floor: 40 u at the 960×540
    full-width render (≈ 0.323 scale @360) = 12.9 px — never lower */
 export const MFONT = 40;
@@ -271,7 +275,7 @@ export function MLandmarks({ lang }: { lang: "ar" | "en" }) {
 export function MStepWhere({ labels: L }: { labels: RbLocalizationLabels }) {
   const r0 = VIEW.toScreen({ x: G.truth0.x, y: G.truth0.y });
   return (
-    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+    <motion.div initial={STAGE_INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <MStageRoom lang={L.lang} />
         <TickCloud
@@ -297,7 +301,7 @@ export function MStepWhere({ labels: L }: { labels: RbLocalizationLabels }) {
         </motion.g>
         <MLandmarks lang={L.lang} />
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s1Hint} />
         {/* the honest count — the filter's real 200, not the drawn subset */}
@@ -318,7 +322,7 @@ export function MStepMove({ labels: L, stepT }: { labels: RbLocalizationLabels; 
     th: q2(lerp(G.truth0.th, G.truth1.th, t)),
   };
   return (
-    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+    <motion.div initial={STAGE_INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <MStageRoom lang={L.lang} />
         <TickCloud view={VIEW} ticks={mMoveTicks(stepT)} delay={0.2} />
@@ -326,7 +330,7 @@ export function MStepMove({ labels: L, stepT }: { labels: RbLocalizationLabels; 
         <MobileRobotGlyph pose={pose} view={VIEW} trail={legTrail(G.truth0, pose)} />
         <MLandmarks lang={L.lang} />
       </MStage>
-      <MPanel>
+      <MPanel dockBeforePaint>
         <MCapHead title={L.title} />
         <MHint text={L.s2Hint} />
         <MPill label={L.motionNote} color={AMBER} />

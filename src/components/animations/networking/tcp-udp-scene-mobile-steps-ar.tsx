@@ -26,9 +26,10 @@ const VIOLET = "var(--net-violet)";
 const AMBER = "var(--net-amber)";
 const DANGER = "var(--danger)";
 
-/* s1 (protocol cards) and s5 (use-case rows) are horizontal-
-   symmetric stacks — re-exported from the shared EN file. */
-export { MStepProtocols, MStepUseCases } from "./tcp-udp-scene-mobile-steps";
+/* s1 (protocol cards) is a horizontal-symmetric stack — re-exported from
+   the shared EN file. s5 is mirrored below: the AR names read from the
+   right edge and the port badge sits on the left. */
+export { MStepProtocols } from "./tcp-udp-scene-mobile-steps";
 
 /* ---------- Step 2: the causal three-way handshake (mirrored) ---------- */
 
@@ -162,7 +163,7 @@ export function MStepSpeed({ labels: L }: { labels: TcpUdpLabels }) {
               </>
             ) : (
               <Lbl x={430} y={y + 34} size={40} fill="var(--ink-2)" anchor="end">
-                {`datagram ${i + 1}`}
+                {`${L.datagramTag} ${i + 1}`}
               </Lbl>
             )}
           </g>
@@ -171,6 +172,44 @@ export function MStepSpeed({ labels: L }: { labels: TcpUdpLabels }) {
       <MPanel>
         <MRow label="UDP" value={L.udpHeader} color={AMBER} />
         <MHint text={L.udpHint} />
+      </MPanel>
+    </motion.div>
+  );
+}
+
+/* ---------- Step 5: when to use which (mirrored rows, AR names) ---------- */
+
+export function MStepUseCases({ labels: L }: { labels: TcpUdpLabels }) {
+  const cases = [
+    { label: L.useHttp, color: GREEN },
+    { label: L.useSsh, color: GREEN },
+    { label: L.useMail, color: GREEN },
+    { label: L.useVideo, color: AMBER },
+    { label: L.useVoip, color: AMBER },
+    { label: L.useGame, color: AMBER },
+  ];
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
+      <MStage ariaLabel={L.title}>
+        <StageBg />
+        {cases.map((c, i) => {
+          const y = 76 + i * 76;
+          return (
+            <g key={c.label}>
+              <rect x={60} y={y} width={840} height={60} rx={14} fill="var(--card)" stroke={c.color} strokeWidth={2.2} />
+              <text x={860} y={y + 32} className="svg-lbl" fontSize={38} fontWeight={600} textAnchor="end" dominantBaseline="middle" fill="var(--stage-ink)">
+                {c.label}
+              </text>
+              <rect x={65} y={y + 2} width={255} height={56} rx={20} fill={c.color} opacity={0.18} />
+              <text x={192} y={y + 30} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={c.color}>
+                {L.portTags[i]}
+              </text>
+            </g>
+          );
+        })}
+      </MStage>
+      <MPanel>
+        <MHint text={L.useCaseHint} />
       </MPanel>
     </motion.div>
   );

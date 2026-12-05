@@ -150,11 +150,10 @@ export function MStepFormat({ labels: L }: { labels: MacLabels }) {
           {L.pairBits}
         </Lbl>
         {/* 6 × 8 = 48 */}
-        {/* the equation reads in the page direction: in AR the chip sits on the right and "= 48 بتًا" runs leftward
-            from it (with the EN layout the AR reading was "= 48 bits" before "6 × 8") */}
-        <Chip x={L.lang === "ar" ? 660 : 300} y={432} label="6 × 8" color={VIOLET} fontSize={38} h={56} w={170} />
-        <Lbl x={L.lang === "ar" ? 550 : 410} y={432} size={44} fill="var(--ink)" weight={700} anchor={L.lang === "ar" ? "end" : "start"}>
-          {`= ${L.totalBits}`}
+        {/* one centred line, so the equation follows the page direction: in AR the chip-then-label pair read
+            "= 48 بتًا" before "6 × 8"; a single string lets the bidi order it right in both locales */}
+        <Lbl x={480} y={432} size={44} fill="var(--ink)" weight={700} anchor="middle">
+          {`6 × 8 = ${L.totalBits}`}
         </Lbl>
         <Lbl x={480} y={508} size={38} anchor="middle" fill="var(--ink-2)">
           {L.trillionNote}

@@ -26,6 +26,15 @@ export interface TcpUdpLabels {
   udpHeader: string;
   datagramHdr: string;
   portTags: [string, string, string, string, string, string];
+  /* phone s4/s5: the datagram tags and the use-case names, per locale (the AR
+     page showed "datagram 1" and "Video Stream" in English) */
+  datagramTag: string;
+  useHttp: string;
+  useSsh: string;
+  useMail: string;
+  useVideo: string;
+  useVoip: string;
+  useGame: string;
 }
 
 export const TCP_UDP_SCENE_LABELS: Record<"ar" | "en", TcpUdpLabels> = {
@@ -41,13 +50,20 @@ export const TCP_UDP_SCENE_LABELS: Record<"ar" | "en", TcpUdpLabels> = {
     established: "الاتصال ESTABLISHED ✓",
     timeoutSilence: "… صمت … لا إعادة إرسال قبل انتهاء المهلة",
     timeoutHint: "المهلة هي ثمن الموثوقية: انتظار قبل التكرار",
-    lostNoRetry: "ضاعت — ولا إعادة إرسال",
+    lostNoRetry: "ضاعت ولن تُعاد",
     udpHint: "UDP يرسل باستمرار دون انتظار إشعارات الاستلام (ACK)",
     useCaseHint: "القاعدة: الكمال يختار TCP، والآنية تختار UDP",
     tcpHeader: "ترويسة TCP: 20 بايت",
     udpHeader: "ترويسة UDP: 8 بايت",
     datagramHdr: "ترويسة 8 بايت",
     portTags: ["TCP 443", "TCP 22", "TCP 25", "UDP 5004", "UDP 5060", "UDP 27015"],
+    datagramTag: "مخطّط بيانات",
+    useHttp: "\u2066HTTP/HTTPS\u2069",
+    useSsh: "\u2066SSH\u2069",
+    useMail: "البريد \u2066SMTP\u2069",
+    useVideo: "بثّ الفيديو",
+    useVoip: "المكالمات الصوتية",
+    useGame: "الألعاب عبر الشبكة",
   },
   en: {
     lang: "en",
@@ -61,13 +77,20 @@ export const TCP_UDP_SCENE_LABELS: Record<"ar" | "en", TcpUdpLabels> = {
     established: "Connection ESTABLISHED ✓",
     timeoutSilence: "… silence … no retransmit until the timeout expires",
     timeoutHint: "The timeout is the price of reliability: wait, then repeat",
-    lostNoRetry: "Lost — and never retried",
+    lostNoRetry: "Lost — never resent",
     udpHint: "UDP streams continuously without waiting for acknowledgments",
     useCaseHint: "The rule: completeness chooses TCP, liveness chooses UDP",
     tcpHeader: "TCP header: 20 B",
     udpHeader: "UDP header: 8 B",
     datagramHdr: "8 B header",
     portTags: ["TCP 443", "TCP 22", "TCP 25", "UDP 5004", "UDP 5060", "UDP 27015"],
+    datagramTag: "datagram",
+    useHttp: "HTTP/HTTPS",
+    useSsh: "SSH",
+    useMail: "Email SMTP",
+    useVideo: "Video Stream",
+    useVoip: "VoIP Calls",
+    useGame: "Online Gaming",
   },
 };
 

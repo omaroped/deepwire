@@ -26,7 +26,8 @@ export function MStepProtocols({ labels: L }: { labels: TcpUdpLabels }) {
   const card = (y: number, name: string, color: string, icon: React.ReactNode) => (
     <g>
       <rect x={60} y={y} width={840} height={196} rx={20} fill="var(--card)" stroke={color} strokeWidth={2.6} />
-      <Lbl x={110} y={y + 62} size={52} weight={700} fill={color}>
+      {/* start-anchored inside the card: centred at x 110 the name's left half sat on the card edge (x 60) */}
+      <Lbl x={100} y={y + 62} size={52} weight={700} fill={color} anchor="start">
         {name}
       </Lbl>
       {icon}

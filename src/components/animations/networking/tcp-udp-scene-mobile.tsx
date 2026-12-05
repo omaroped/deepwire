@@ -32,9 +32,9 @@ import type { TcpUdpLabels } from "./tcp-udp-labels";
    steps (client on the RTL start side — the dhcp/ports switcher
    shape; the labels tree carries the lang key). The symmetric
    stacks (s1 protocol cards, s5 use-case rows) are shared. */
-export { MStepProtocols, MStepUseCases } from "./tcp-udp-scene-mobile-steps";
-import { MStepHandshake as MStepHandshakeEn, MStepReliability as MStepReliabilityEn, MStepSpeed as MStepSpeedEn } from "./tcp-udp-scene-mobile-steps";
-import { MStepHandshake as MStepHandshakeAr, MStepReliability as MStepReliabilityAr, MStepSpeed as MStepSpeedAr } from "./tcp-udp-scene-mobile-steps-ar";
+export { MStepProtocols } from "./tcp-udp-scene-mobile-steps";
+import { MStepHandshake as MStepHandshakeEn, MStepReliability as MStepReliabilityEn, MStepSpeed as MStepSpeedEn, MStepUseCases as MStepUseCasesEn } from "./tcp-udp-scene-mobile-steps";
+import { MStepHandshake as MStepHandshakeAr, MStepReliability as MStepReliabilityAr, MStepSpeed as MStepSpeedAr, MStepUseCases as MStepUseCasesAr } from "./tcp-udp-scene-mobile-steps-ar";
 
 export function MStepHandshake({ labels: L }: { labels: TcpUdpLabels }) {
   return L.lang === "ar" ? <MStepHandshakeAr labels={L} /> : <MStepHandshakeEn labels={L} />;
@@ -44,6 +44,9 @@ export function MStepReliability({ labels: L }: { labels: TcpUdpLabels }) {
 }
 export function MStepSpeed({ labels: L }: { labels: TcpUdpLabels }) {
   return L.lang === "ar" ? <MStepSpeedAr labels={L} /> : <MStepSpeedEn labels={L} />;
+}
+export function MStepUseCases({ labels: L }: { labels: TcpUdpLabels }) {
+  return L.lang === "ar" ? <MStepUseCasesAr labels={L} /> : <MStepUseCasesEn labels={L} />;
 }
 
 /** Phone chrome for the tcp-udp scene: 16 px title header + DWG tag (DWG NET-11 · TCP/UDP),

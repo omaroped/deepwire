@@ -61,7 +61,7 @@ export const PY_FUNCTIONS_SCENE_LABELS: Record<"ar" | "en", PyFunctionsLabels> =
     frameOpens: "إطار جديد يُفتح لكل نداء",
     gapEmpty: "فراغ بلا وسيطة",
     diesWithFrame: "ما يولد في الدالة يموت بانتهائها",
-    helpReads: "help() يقرأه",
+    helpReads: "\u2066help()\u2069 يقرأه",
     docFace: "واجهة الدالة أمام العالم",
     flowArrow: " ← ",
   },

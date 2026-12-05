@@ -60,7 +60,7 @@ export const PY_TYPES_SCENE_LABELS: Record<"ar" | "en", PyTypesLabels> = {
     intValue: "a number value",
     strValue: "a text value",
     badgePart: "the badge rides the value",
-    s2Hint: "the integer has no ceiling: doubling continues and no overflow warning ever appears",
+    s2Hint: "the integer has no ceiling: doubling goes on and no overflow warning appears",
     doubling: "doubling goes on",
     noOverflow: "no overflow warning",
     noCeiling: "no ceiling",

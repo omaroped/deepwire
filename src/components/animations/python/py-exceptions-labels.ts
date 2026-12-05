@@ -38,7 +38,7 @@ export const PY_EXCEPTIONS_SCENE_LABELS: Record<"ar" | "en", PyExceptionsLabels>
   ar: {
     lang: "ar",
     title: "الاستثناءات في بايثون",
-    s1Hint: "الخطأ يوقف كل شيء: int(\"\") يطلق ValueError فيتوقف البرنامج كاملًا",
+    s1Hint: "الخطأ يوقف كل شيء: \u2066int(\"\")\u2069 يطلق ValueError فيتوقف البرنامج كاملًا",
     s2Hint: "شبكة try / except: الخطير محتمٍ والخطأ يقع في الشبكة فيكمل البرنامج",
     s3Hint: "التقطوا النوع المحدد: كل خطأ يحمل اسمه — ValueError و KeyError وغيرها",
     s4Hint: "else و finally: مسار النجاح ومسار الخروج دائمًا",

@@ -28,7 +28,7 @@ export const PY_OPERATORS_SCENE_LABELS: Record<"ar" | "en", PyOperatorsLabels> =
     floorHint: "سبع تفاحات في أطباق زوجية — ثلاثة أطباق وبقيت واحدة",
     s3Hint: "الأس والمقارنة: 2 ** 10 يعطي 1024، والمقارنات تعيد True أو False",
     s4Hint: "المنطق والصدقية: and و or و not تعالج البوابات",
-    s5Hint: "الأقواس تحسم: 2 + 3 * 4 تعطي 14 — و (2 + 3) * 4 تعطي 20",
+    s5Hint: "الأقواس تحسم: \u20662 + 3 * 4\u2069 تعطي 14 — و \u2066(2 + 3) * 4\u2069 تعطي 20",
     resultSlot: "خانة النتيجة",
     groupsOf: "أطباق",
     remainderLeft: "الباقي",

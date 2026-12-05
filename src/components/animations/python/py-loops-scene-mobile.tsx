@@ -131,7 +131,7 @@ function StepRange({ labels: L }: { labels: PyLoopsLabels }) {
         <line x1={358} y1={126} x2={358} y2={168} stroke={DANGER} strokeWidth={2.2} strokeDasharray="5 4" />
         <path d="M 350 140 L 366 160 M 366 140 L 350 160" stroke={DANGER} strokeWidth={2} strokeLinecap="round" fill="none" />
       </motion.g>
-      <Lbl x={252} y={168} size={16} fill={DANGER}>{L.exclusive}</Lbl>
+      <Lbl x={252} y={180} size={16} fill={DANGER}>{L.exclusive}</Lbl>
     </motion.g>
   );
 }

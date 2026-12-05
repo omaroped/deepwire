@@ -58,7 +58,7 @@ export const PY_DICTS_SCENE_LABELS: Record<"ar" | "en", PyDictsLabels> = {
     s2Hint: "the direct jump: the key leaps to its value with no scanning",
     s3Hint: "fetching without crashing: get returns a fallback instead of KeyError",
     s4Hint: "pairs in insertion order: Python remembers the order you added them",
-    s5Hint: "a dictionary born in one line: a comprehension builds the cabinet in one expression",
+    s5Hint: "born in one line: a comprehension builds the whole cabinet",
     key: "key",
     value: "value",
     pairs: "key:value pairs",

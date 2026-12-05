@@ -198,7 +198,8 @@ export function PyOperatorsPowerFit({ labels: L, stepT = 1 }: { labels: PyOperat
         <line x1={20} y1={137} x2={368} y2={137} stroke={INK3} strokeWidth={2} />
         {RUNGS.map((v, i) => (
           <g key={v}>
-            <rect x={18 + i * 50} y={125} width={44} height={24} rx={8} fill={i === 6 ? ACC : "var(--card)"} opacity={i === 6 ? 0.14 : 1} />
+            <rect x={18 + i * 50} y={125} width={44} height={24} rx={8} fill="var(--card)" />
+            <rect x={18 + i * 50} y={125} width={44} height={24} rx={8} fill={ACC} opacity={i === 6 ? 0.14 : 0} />
             <rect x={18 + i * 50} y={125} width={44} height={24} rx={8} fill="none" stroke={i === 6 ? ACC : "var(--hairline)"} strokeWidth={i === 6 ? 2.4 : 1.6} />
             <Lbl x={40 + i * 50} y={141} size={16} weight={i === 6 ? 800 : 600} fill={i === 6 ? ACC : INK2}>{v}</Lbl>
           </g>

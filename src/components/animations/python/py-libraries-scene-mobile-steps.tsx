@@ -98,12 +98,14 @@ function StepShoulders({ labels: L, stepT }: { labels: PyLibrariesLabels; stepT:
       {/* the high shelf (destination), captioned from entrance — never an empty box */}
       <rect x={178} y={62} width={196} height={42} rx={7} fill="var(--panel)" stroke={ACC} strokeWidth={1.8} />
       {wrapLines(L.reachCap, 16).slice(0, 2).map((ln, i) => (
-        <Lbl key={i} x={287} y={80 + i * 16} size={16} weight={700} fill={ACC}>{ln}</Lbl>
+        /* 19 u pitch (was 16): at 16 the two AR lines touched (phone sweep 2026-12-05) */
+        <Lbl key={i} x={287} y={75 + i * 19} size={16} weight={700} fill={ACC}>{ln}</Lbl>
       ))}
       {/* the lone coder at the bottom (glyph beside the label, law F2 seat) */}
       <rect x={16} y={154} width={110} height={26} rx={11} fill="var(--card)" stroke={INK3} strokeWidth={1.6} />
       <g transform="translate(30 167) scale(0.5)"><CoderGlyph /></g>
-      <Lbl x={71} y={167} size={16} fill={INK2}>{L.loneCard}</Lbl>
+      {/* centre 79 (was 71): at 71 the label's start ran under the glyph (phone sweep 2026-12-05) */}
+      <Lbl x={79} y={167} size={16} fill={INK2}>{L.loneCard}</Lbl>
       {/* the staircase of shoulder-cards draws itself upward */}
       {STAIR_CARDS.map(([cx, cy], i) => (
         <g key={i}>

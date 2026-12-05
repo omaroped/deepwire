@@ -1,0 +1,93 @@
+✓ fl18-desktop: course python enumerated (fail-closed floor 15)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (python, 15 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@1440 python/py-variables: done
+  · ar@1440 python/py-types: done
+  · ar@1440 python/py-operators: done
+  RED py-conditions s2 ar@1440 [label-crosses-label] «grade» (984,389) ∩ «"ممتاز"» (970,403) by 34×4 px
+  RED py-conditions s4 ar@1440 [label-crosses-line] «if logged_in:» (338,375) crossed by a line sw=1.2 near (406,378)
+  · ar@1440 python/py-conditions: done
+  RED py-loops s1 ar@1440 [label-crosses-line] «تمر» (530,514) crossed by a line sw=2.0 near (532,525)
+  RED py-loops s1 ar@1440 [label-crosses-line] «قهوة» (705,514) crossed by a line sw=2.0 near (707,525)
+  RED py-loops s1 ar@1440 [label-crosses-line] «هيل» (886,514) crossed by a line sw=2.0 near (888,525)
+  RED py-loops s2 ar@1440 [label-crosses-line] «الحد مستثنى» (1023,565) crossed by a line sw=2.2 near (1025,566)
+  RED py-loops s3 ar@1440 [label-crosses-line] «مصباح الشرط» (461,588) crossed by a path sw=2.0 near (508,606)
+  RED py-loops s4 ar@1440 [label-crosses-line] «a» (401,492) crossed by a line sw=3.0 near (402,502)
+  RED py-loops s4 ar@1440 [label-crosses-line] «b» (547,492) crossed by a line sw=3.0 near (547,502)
+  RED py-loops s4 ar@1440 [label-crosses-line] «c» (694,492) crossed by a line sw=3.0 near (695,502)
+  RED py-loops s4 ar@1440 [label-crosses-line] «d» (839,492) crossed by a line sw=3.0 near (839,502)
+  RED py-loops s4 ar@1440 [label-crosses-line] «e» (985,492) crossed by a line sw=3.0 near (987,502)
+  · ar@1440 python/py-loops: done
+  · ar@1440 python/py-functions: done
+  · ar@1440 python/py-lists: done
+  RED py-dicts s2 ar@1440 [label-crosses-line] «المدينة» (862,535) crossed by a path sw=2.0 near (863,541)
+  · ar@1440 python/py-dicts: done
+  · ar@1440 python/py-sets: done
+  · ar@1440 python/py-tuples: done
+  · ar@1440 python/py-oop: done
+  · ar@1440 python/py-modules: done
+  RED py-files s3 ar@1440 [label-crosses-line] «السطر الأول» (359,492) crossed by a path sw=1.6 near (402,492)
+  RED py-files s3 ar@1440 [label-crosses-line] «→ "السطر الأول / السطر الثا…» (491,429) crossed by a path sw=2.0 near (492,431)
+  RED py-files s3 ar@1440 [label-crosses-line] «→ "السطر الأول"» (582,557) crossed by a path sw=2.0 near (582,571)
+  · ar@1440 python/py-files: done
+  RED py-exceptions s4 ar@1440 [label-crosses-line] «مسار الخطأ» (636,539) crossed by a path sw=2.2 near (650,539)
+  · ar@1440 python/py-exceptions: done
+  · ar@1440 python/py-libraries: done
+  · en@1440 python/py-variables: done
+  · en@1440 python/py-types: done
+  · en@1440 python/py-operators: done
+  RED py-conditions s2 en@1440 [label-crosses-label] «grade» (984,389) ∩ «"ممتاز"» (970,403) by 34×4 px
+  RED py-conditions s4 en@1440 [label-crosses-line] «if logged_in:» (338,375) crossed by a line sw=1.2 near (406,378)
+  · en@1440 python/py-conditions: done
+  RED py-loops s1 en@1440 [label-crosses-line] «تمر» (530,514) crossed by a line sw=2.0 near (532,525)
+  RED py-loops s1 en@1440 [label-crosses-line] «قهوة» (705,514) crossed by a line sw=2.0 near (707,525)
+  RED py-loops s1 en@1440 [label-crosses-line] «هيل» (886,514) crossed by a line sw=2.0 near (888,525)
+  RED py-loops s2 en@1440 [label-crosses-line] «the bound is excluded» (988,565) crossed by a line sw=2.2 near (1025,566)
+  RED py-loops s3 en@1440 [label-crosses-line] «the condition lamp» (439,588) crossed by a path sw=2.0 near (508,606)
+  RED py-loops s4 en@1440 [label-crosses-line] «a» (401,492) crossed by a line sw=3.0 near (402,502)
+  RED py-loops s4 en@1440 [label-crosses-line] «b» (547,492) crossed by a line sw=3.0 near (547,502)
+  RED py-loops s4 en@1440 [label-crosses-line] «c» (694,492) crossed by a line sw=3.0 near (695,502)
+  RED py-loops s4 en@1440 [label-crosses-line] «d» (839,492) crossed by a line sw=3.0 near (839,502)
+  RED py-loops s4 en@1440 [label-crosses-line] «e» (985,492) crossed by a line sw=3.0 near (987,502)
+  · en@1440 python/py-loops: done
+  · en@1440 python/py-functions: done
+  · en@1440 python/py-lists: done
+  RED py-dicts s2 en@1440 [label-crosses-line] «city» (870,535) crossed by a path sw=2.0 near (872,545)
+  · en@1440 python/py-dicts: done
+  · en@1440 python/py-sets: done
+  · en@1440 python/py-tuples: done
+  · en@1440 python/py-oop: done
+  · en@1440 python/py-modules: done
+  RED py-files s3 en@1440 [label-crosses-line] «السطر الأول» (359,492) crossed by a path sw=1.6 near (402,492)
+  RED py-files s3 en@1440 [label-crosses-line] «→ "السطر الأول / السطر الثا…» (491,429) crossed by a path sw=2.0 near (492,431)
+  RED py-files s3 en@1440 [label-crosses-line] «→ "السطر الأول"» (582,557) crossed by a path sw=2.0 near (582,571)
+  · en@1440 python/py-files: done
+  RED py-exceptions s4 en@1440 [label-crosses-line] «error lane» (634,539) crossed by a path sw=2.2 near (650,539)
+  · en@1440 python/py-exceptions: done
+  RED py-libraries s5 en@1440 [label-crosses-line] «the community stands behind…» (614,715) crossed by a path sw=2.4 near (812,725)
+  · en@1440 python/py-libraries: done
+✗ FL18 desktop ratchet: no new failing sites outside the frozen birth list (195 keys) — got false, want true
+  NEW py-loops@1440:ar:s1:label-crosses-line:تمر@530,514|line@462,525,517x0
+  NEW py-loops@1440:ar:s3:label-crosses-line:مصباح الشرط@461,588|path@495,588,281x40
+  NEW py-loops@1440:ar:s4:label-crosses-line:e@985,492|line@372,502,696x0
+  NEW py-dicts@1440:ar:s2:label-crosses-line:المدينة@862,535|path@630,422,241x124
+  NEW py-loops@1440:en:s1:label-crosses-line:تمر@530,514|line@462,525,517x0
+  NEW py-loops@1440:en:s2:label-crosses-line:the bound is excluded@988,565|line@1025,482,0x88
+  NEW py-loops@1440:en:s3:label-crosses-line:the condition lamp@439,588|path@495,588,281x40
+  NEW py-loops@1440:en:s4:label-crosses-line:e@985,492|line@372,502,696x0
+  NEW py-dicts@1440:en:s2:label-crosses-line:city@870,535|path@630,422,241x124
+  NEW py-exceptions@1440:en:s4:label-crosses-line:error lane@634,539|path@603,514,112x65
+✓ FL18 desktop ratchet: every key's red count only shrank
+  shots dir (evidence): /tmp/lawrun/fl18shots-python
+✓ FL18 desktop contracts: every drawn open cell carries its g/h pair (>= 4 px badge air) + the AR title anchors right
+  census rows → /tmp/lawrun/fl18out-python/fl18-desktop-census-python-ar.en.json
+  catalog → /tmp/lawrun/fl18out-python/law-red-python-ar.en.txt
+  label-crosses-line: 33
+  label-crosses-label: 2
+fl18-desktop-label-crossing: 15 concepts × 1440 px × ar+en — 35 finding row(s) across 6 concepts (worst: py-loops = 20) — 19 birth frame(s) in /tmp/lawrun/fl18shots-python
+fl18-desktop-label-crossing: ✗ findings above — fix the desktop scenes by class, one class per commit, evidence per the claim

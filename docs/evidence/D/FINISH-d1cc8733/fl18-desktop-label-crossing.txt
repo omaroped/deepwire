@@ -1,0 +1,105 @@
+✓ fl18-desktop: course networking enumerated (fail-closed floor 15)
+✓ fl18-desktop: course robotics enumerated (fail-closed floor 15)
+✓ fl18-desktop: course python enumerated (fail-closed floor 15)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (networking+robotics+python, 45 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@1440 networking/ip-address: done
+  · ar@1440 networking/dns: done
+  · ar@1440 networking/ports: done
+  · ar@1440 networking/mac-address: done
+  · ar@1440 networking/packets: done
+  · ar@1440 networking/nat: done
+  · ar@1440 networking/dhcp: done
+  · ar@1440 networking/osi: done
+  · ar@1440 networking/subnetting: done
+  · ar@1440 networking/router-switch: done
+  · ar@1440 networking/tcp-udp: done
+  · ar@1440 networking/http-https: done
+  · ar@1440 networking/tls: done
+  · ar@1440 networking/firewall: done
+  · ar@1440 networking/vpn: done
+  · en@1440 networking/ip-address: done
+  · en@1440 networking/dns: done
+  · en@1440 networking/ports: done
+  · en@1440 networking/mac-address: done
+  · en@1440 networking/packets: done
+  · en@1440 networking/nat: done
+  · en@1440 networking/dhcp: done
+  · en@1440 networking/osi: done
+  · en@1440 networking/subnetting: done
+  · en@1440 networking/router-switch: done
+  · en@1440 networking/tcp-udp: done
+  · en@1440 networking/http-https: done
+  · en@1440 networking/tls: done
+  · en@1440 networking/firewall: done
+  · en@1440 networking/vpn: done
+  · ar@1440 robotics/rb-see-think-act: done
+  · ar@1440 robotics/rb-actuators: done
+  · ar@1440 robotics/rb-sensors: done
+  · ar@1440 robotics/rb-pid: done
+  · ar@1440 robotics/rb-fsm: done
+  · ar@1440 robotics/rb-frames: done
+  · ar@1440 robotics/rb-kinematics: done
+  · ar@1440 robotics/rb-ik: done
+  · ar@1440 robotics/rb-localization: done
+  · ar@1440 robotics/rb-slam: done
+  · ar@1440 robotics/rb-planning: done
+  · ar@1440 robotics/rb-vision: done
+  · ar@1440 robotics/rb-ros: done
+  · ar@1440 robotics/rb-ai: done
+  · ar@1440 robotics/rb-safety: done
+  · en@1440 robotics/rb-see-think-act: done
+  · en@1440 robotics/rb-actuators: done
+  · en@1440 robotics/rb-sensors: done
+  · en@1440 robotics/rb-pid: done
+  · en@1440 robotics/rb-fsm: done
+  · en@1440 robotics/rb-frames: done
+  · en@1440 robotics/rb-kinematics: done
+  · en@1440 robotics/rb-ik: done
+  · en@1440 robotics/rb-localization: done
+  · en@1440 robotics/rb-slam: done
+  · en@1440 robotics/rb-planning: done
+  · en@1440 robotics/rb-vision: done
+  · en@1440 robotics/rb-ros: done
+  · en@1440 robotics/rb-ai: done
+  · en@1440 robotics/rb-safety: done
+  · ar@1440 python/py-variables: done
+  · ar@1440 python/py-types: done
+  · ar@1440 python/py-operators: done
+  · ar@1440 python/py-conditions: done
+  · ar@1440 python/py-loops: done
+  · ar@1440 python/py-functions: done
+  · ar@1440 python/py-lists: done
+  · ar@1440 python/py-dicts: done
+  · ar@1440 python/py-sets: done
+  · ar@1440 python/py-tuples: done
+  · ar@1440 python/py-oop: done
+  · ar@1440 python/py-modules: done
+  · ar@1440 python/py-files: done
+  · ar@1440 python/py-exceptions: done
+  · ar@1440 python/py-libraries: done
+  · en@1440 python/py-variables: done
+  · en@1440 python/py-types: done
+  · en@1440 python/py-operators: done
+  · en@1440 python/py-conditions: done
+  · en@1440 python/py-loops: done
+  · en@1440 python/py-functions: done
+  · en@1440 python/py-lists: done
+  · en@1440 python/py-dicts: done
+  · en@1440 python/py-sets: done
+  · en@1440 python/py-tuples: done
+  · en@1440 python/py-oop: done
+  · en@1440 python/py-modules: done
+  · en@1440 python/py-files: done
+  · en@1440 python/py-exceptions: done
+  · en@1440 python/py-libraries: done
+✓ FL18 desktop contracts: every drawn open cell carries its g/h pair (>= 4 px badge air) + the AR title anchors right
+  census rows → docs/evidence/FL18/fl18-desktop-census.json
+  catalog → docs/evidence/FL18/law-red.txt
+fl18-desktop-label-crossing: 45 concepts × 1440 px × ar+en — 0 finding row(s) across 0 concepts
+fl18-desktop-label-crossing: ✓ bbox ∩ polyline = ∅ and label ∩ label = ∅ on every scanned 1440 frame

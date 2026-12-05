@@ -83,12 +83,12 @@ export function Stamp({ x, y, delay, dur = 0.45, children }: {
 
 /* ---------- pop-in verdict chip ---------- */
 
-export function FooterChip({ x, y, label, color, delay, fontSize = 12.5 }: {
-  x: number; y: number; label: string; color: string; delay: number; fontSize?: number;
+export function FooterChip({ x, y, label, color, delay, fontSize = 12.5, w }: {
+  x: number; y: number; label: string; color: string; delay: number; fontSize?: number; w?: number;
 }) {
   return (
     <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, ...EASE }}>
-      <Chip x={x} y={y} label={label} color={color} fontSize={fontSize} h={28} />
+      <Chip x={x} y={y} label={label} color={color} fontSize={fontSize} h={28} w={w} />
     </motion.g>
   );
 }

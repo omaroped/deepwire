@@ -1,0 +1,20 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the robotics corpus is present (15 concepts, 1 in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@1440 rb-ai: done
+  · en@1440 rb-ai: done
+  RED rb-ai s4 ar@390 [label-crosses-label] «نموذج واحد» (163,253) ∩ «VLA» (183,267) by 24×5 px
+  · ar@390 rb-ai: done
+  RED rb-ai s4 en@390 [label-crosses-label] «one model» (162,253) ∩ «VLA» (183,267) by 24×4 px
+  · en@390 rb-ai: done
+  RED rb-ai s4 ar@360 [label-crosses-label] «نموذج واحد» (151,247) ∩ «VLA» (169,260) by 22×3 px
+  · ar@360 rb-ai: done
+  RED rb-ai s4 en@360 [label-crosses-label] «one model» (150,247) ∩ «VLA» (169,260) by 22×2 px
+  · en@360 rb-ai: done
+  label-crosses-label: 4
+rb-label-crossing: 1 concepts × 1440/390/360 px × ar+en — 4 finding row(s) across 1 concepts (worst: rb-ai = 4) — 4 birth frame(s) in /tmp/dw-fl1rb-shots-M19CD5
+rb-label-crossing: ✗ findings above — fix the robotics scenes, one concept per commit, evidence per the claim

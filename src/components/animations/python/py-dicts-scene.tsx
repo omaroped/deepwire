@@ -174,15 +174,17 @@ function StepJump({ labels: L }: { labels: PyDictsLabels }) {
         <Lbl x={257} y={336} size={12} fill="var(--ink-2)">4 scans</Lbl>
       </Fade>
 
-      {/* RIGHT — the dict: the key chip flies STRAIGHT to its drawer */}
+      {/* RIGHT — the dict: the key chip flies STRAIGHT to its drawer and
+          lands on its left edge (ending on the key tab, the jump line ran
+          through the tab's word — fl18-desktop-label-crossing) */}
       {T.T5.map((d, i) => (
         <motion.g key={d.k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.18, duration: 0.4 }}>
           <Drawer x={580} y={RACE_Y[i]} w={260} k={d.k} v={d.v} hot={d.hot} />
         </motion.g>
       ))}
-      <motion.path d="M 400 208 L 507 263 L 615 318" fill="none" stroke={GREEN} strokeWidth={2} opacity={0.7}
+      <motion.path d="M 400 208 L 489 278 L 578 347" fill="none" stroke={GREEN} strokeWidth={2} opacity={0.7}
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.0, duration: 0.6, ease: "linear" }} />
-      <motion.g initial={{ opacity: 0, x: 400, y: 208 }} animate={{ opacity: [0, 1, 1, 0], x: [400, 507, 615], y: [208, 263, 318] }}
+      <motion.g initial={{ opacity: 0, x: 400, y: 208 }} animate={{ opacity: [0, 1, 1, 0], x: [400, 489, 578], y: [208, 278, 347] }}
         transition={{ delay: 1.0, duration: 0.85, times: [0, 0.5, 1], ease: "linear", opacity: { delay: 1.0, duration: 0.85, times: [0, 0.08, 0.9, 1] } }}>
         <KeyChip w={chipW} label={T.X4} color={GREEN} />
       </motion.g>

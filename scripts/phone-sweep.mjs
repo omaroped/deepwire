@@ -92,7 +92,9 @@ const MEASURE = `(() => {
     const inside = (c) => r.left >= c.left - 2 && r.right <= c.right + 2 && r.top >= c.top - 2 && r.bottom <= c.bottom + 2;
     const meets = (c) => r.right > c.left + 2 && r.left < c.right - 2 && r.bottom > c.top + 2 && r.top < c.bottom - 2;
     const scrolls = a && (a.scrollHeight > a.clientHeight + 2) && /auto|scroll/.test(getComputedStyle(a).overflowY);
-    if (r.left < -2 || r.right > innerWidth + 2) out.clip.push("viewport " + label);
+    const ellipsis = (() => { for (let n = el; n; n = n.parentElement) if (getComputedStyle(n).textOverflow === "ellipsis") return true; return false; })();
+    if (ellipsis) { /* a designed truncation (header title): the visible part ends in an ellipsis */ }
+    else if (r.left < -2 || r.right > innerWidth + 2) out.clip.push("viewport " + label);
     else if (box && svg.getAttribute("overflow") !== "visible" && meets(box) && !inside(box)) out.clip.push("svg " + label);
     else if (clipR && !scrolls && meets(clipR) && !inside(clipR)) out.clip.push("box " + label);
     if (stage && stage.contains(el)) texts.push({ r, label, el });

@@ -171,19 +171,20 @@ export function MStepOffer({ labels: L }: { labels: DhcpLabels }) {
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.4 }}>
           <path d="M 742 130 C 570 168 380 168 216 136" fill="none" stroke={GREEN} strokeWidth={2.6} strokeDasharray="8 7" />
           <path d="M 232 126 L 214 135 L 232 144" fill="none" stroke={GREEN} strokeWidth={2.6} strokeLinecap="round" />
-          <Chip x={480} y={210} label="OFFER" color={GREEN} fontSize={38} h={56} w={300} glow />
+          <Chip x={480} y={196} label="OFFER" color={GREEN} fontSize={38} h={56} w={300} glow />
         </motion.g>
         {/* the bundle card — lines appear one by one */}
         <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, ...EASE }}>
-          <rect x={110} y={246} width={740} height={290} rx={16} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
-          <Lbl x={480} y={272} size={38} weight={700} fill={GREEN}>
+          {/* card 232..526 (was 246..536 — its bottom edge was cut by the phone stage frame) */}
+          <rect x={110} y={232} width={740} height={294} rx={16} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
+          <Lbl x={480} y={262} size={38} weight={700} fill={GREEN}>
             {L.offerBundle}
           </Lbl>
           {bundle.map((b, i) => (
             <motion.g key={b.label} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.85 + i * 0.24, ...EASE }}>
-              <rect x={140} y={299 + i * 48} width={680} height={42} rx={8} fill="var(--panel)" />
-              <circle cx={160} cy={320 + i * 48} r={4.5} fill={b.color} />
-              <Lbl x={178} y={320 + i * 48} size={38} weight={600} anchor="start" fill="var(--ink)">
+              <rect x={140} y={286 + i * 46} width={680} height={40} rx={8} fill="var(--panel)" />
+              <circle cx={160} cy={306 + i * 46} r={4.5} fill={b.color} />
+              <Lbl x={178} y={306 + i * 46} size={38} weight={600} anchor="start" fill="var(--ink)">
                 {b.label}
               </Lbl>
             </motion.g>

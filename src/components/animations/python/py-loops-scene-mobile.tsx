@@ -95,8 +95,11 @@ export function PyLoopsMobileScene({ step, stepT = 0, labels: L }: {
 /* ---------- step 2 (compact 390x230): the number factory ---------- */
 
 const SOCKETS = [150, 192, 234, 276, 318];
-const RAIL_Y = 136;
-const BALL_Y = 150;
+/* row 4 u higher than the first compact cut (136/150) so the 16 u
+   "bound excluded" line box fits between the beads and the DWG plate
+   band at 360 too (py-stage-overflow) */
+const RAIL_Y = 132;
+const BALL_Y = 146;
 
 function StepRange({ labels: L }: { labels: PyLoopsLabels }) {
   return (
@@ -128,12 +131,12 @@ function StepRange({ labels: L }: { labels: PyLoopsLabels }) {
         <MBall n={5} color={DANGER} />
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.55, duration: 0.35 }}>
-        <line x1={358} y1={126} x2={358} y2={168} stroke={DANGER} strokeWidth={2.2} strokeDasharray="5 4" />
-        <path d="M 350 140 L 366 160 M 366 140 L 350 160" stroke={DANGER} strokeWidth={2} strokeLinecap="round" fill="none" />
+        <line x1={358} y1={122} x2={358} y2={164} stroke={DANGER} strokeWidth={2.2} strokeDasharray="5 4" />
+        <path d="M 350 136 L 366 156 M 366 136 L 350 156" stroke={DANGER} strokeWidth={2} strokeLinecap="round" fill="none" />
       </motion.g>
-      {/* y 175 at 14 u: the 16 u line box (21 u tall) cannot fit between the
-          beads (bottom 164) and the DWG plate band (text must end above 183.9) */}
-      <Lbl x={252} y={175} size={14} fill={DANGER}>{L.exclusive}</Lbl>
+      {/* y 172.5: line box 160.5..181 u, under the beads (bottom 160) and
+          above the DWG plate band (text ends by 182.6 u at 360) */}
+      <Lbl x={252} y={172.5} size={16} fill={DANGER}>{L.exclusive}</Lbl>
     </motion.g>
   );
 }

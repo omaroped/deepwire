@@ -32,7 +32,7 @@
     {
       "id": "no-retry-udp",
       "kind": "textPresent",
-      "match": "ضاعت — ولا إعادة إرسال",
+      "match": "ضاعت ولن تُعاد",
       "step": 3,
       "note": "UDP does not retransmit its loss"
     },

@@ -89,8 +89,12 @@ const DANGER = "var(--danger)";
 /* the diamond center */
 const CX = 240;
 const CY = 132;
-const TRUE_LANE = `M ${CX} ${CY} C 228 164 142 202 100 232`;
-const FALSE_LANE = `M ${CX} ${CY} C 252 164 338 202 380 232`;
+/* the lanes leave the diamond's SOUTH vertex and enter each block from its
+   inner side at the dock row: a chip parked on the fork centre sat on the
+   «if» keyword, and the old curve swept it across the printed body line
+   (audit text-overlap at 5.25 s / 6.5 s / 17.25 s) */
+const TRUE_LANE = `M ${CX} ${CY + 30} C ${CX} ${CY + 82} 196 232 100 232`;
+const FALSE_LANE = `M ${CX} ${CY + 30} C ${CX} ${CY + 82} 284 232 380 232`;
 const IN_LANE = `M 60 ${CY} L ${CX - 34} ${CY}`;
 
 /** seconds → the loop's keyTimes fraction */

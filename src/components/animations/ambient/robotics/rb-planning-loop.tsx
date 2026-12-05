@@ -160,8 +160,11 @@ export function RbPlanningLoop({ lang }: AmbientSceneProps) {
           at the start 20.9→21.3 s — the wrap pose IS the first pose. */}
       <g data-motion-map="robot:astar-cycle">
         <animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.83333;0.85;0.87083;0.8875;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
-        <g transform={`translate(${START_POSE.x} ${START_POSE.y})`}>
-          <g data-motion-map="robot:astar-cycle">
+        <g>
+          {/* the static START_POSE sits on the SAME g the translate animates: the animation
+              REPLACES it (no-SMIL fallback). On the parent it compounded with the absolute
+              R_T values and drew the robot at 2×START, off the stage (audit bounds). */}
+          <g data-motion-map="robot:astar-cycle" transform={`translate(${START_POSE.x} ${START_POSE.y})`}>
             <animateTransform attributeName="transform" type="translate" values={R_T} keyTimes={R_T_KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
             <g data-motion-map="robot-heading:astar-cycle">
               <animateTransform attributeName="transform" type="rotate" values={R_ROT} keyTimes={R_ROT_KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />

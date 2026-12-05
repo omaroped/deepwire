@@ -81,3 +81,19 @@ caught, the rule that now prevents it.
     merge: revert at once". When main was already red the same way before the
     merge (no runner, no log), a revert cannot make it green. *Rule:* compare the
     red with main's previous run first; revert only a red the merge caused.
+
+## Phone sweep
+
+18. **Ternaries in scene JSX hide geometry from the static law.** `scene-overlap`
+    reads coordinates from the JSX text; a per-locale ternary attribute or a
+    both-branch JSX conditional made it red (it could not resolve the box).
+    *Rule:* split per-locale layouts into separate components (as the `-ar` step
+    files do) or keep one literal value.
+19. **Python captions lose words without an ellipsis.** The phone hint helpers
+    cut the wrapped lines with `slice(0, 2)`, so five long captions dropped their
+    last words and no law noticed. *Rule:* after changing a caption, check that
+    every word of it is in the rendered stage text at 390 in both languages.
+20. **Using `nohup` for the law chain.** Lesson 3 already says detached jobs die
+    with the container; I started one anyway and had to stop it by PID and resume
+    from the next law. *Rule:* run the chain as a session-tracked background task
+    with a resumable start index.

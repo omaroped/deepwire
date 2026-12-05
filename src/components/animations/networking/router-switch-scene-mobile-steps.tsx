@@ -321,9 +321,9 @@ export function MStepTeam({ labels: L }: { labels: RouterSwitchLabels }) {
             {L.homeRouter}
           </Lbl>
           <rect x={200} y={150} width={560} height={260} rx={20} fill="var(--card)" stroke={ACC} strokeWidth={2.6} />
-          {/* internal switch */}
-          <Device x={330} y={280} kind="switch" color={CYAN} scale={1.1} />
-          <Lbl x={330} y={365} size={38} fill={CYAN} anchor="middle">
+          {/* internal switch — x 350 (was 330): the EN label "internal switch" (≈ 260 u) touched the box's left edge at 390 */}
+          <Device x={350} y={280} kind="switch" color={CYAN} scale={1.1} />
+          <Lbl x={350} y={365} size={38} fill={CYAN} anchor="middle">
             {L.insideSwitch}
           </Lbl>
           {/* router role */}
@@ -332,7 +332,7 @@ export function MStepTeam({ labels: L }: { labels: RouterSwitchLabels }) {
             {L.insideRouter}
           </Lbl>
           {/* internal bridge */}
-          <Wire d="M 392 280 L 558 280" color={ACC} width={2.2} flow flowSpeed={3} glowClass="dw-glow-accent" />
+          <Wire d="M 412 280 L 558 280" color={ACC} width={2.2} flow flowSpeed={3} glowClass="dw-glow-accent" />
         </motion.g>
         {/* home devices on the left */}
         {[

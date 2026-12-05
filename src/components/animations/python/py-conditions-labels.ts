@@ -38,7 +38,8 @@ export const PY_CONDITIONS_SCENE_LABELS: Record<"ar" | "en", PyConditionsLabels>
     skipped: "قُفز فوقه",
     s3Hint: "سلسلة الفحوص: if ثم elif ثم else — الأول يفشل فالثاني يصدق",
     s4Hint: "شرط داخل شرط: الإزاحة الأعمق تفتح كتلة أعمق",
-    s5Hint: "اختيار في سطر واحد: label = \"ناجح\" if score >= 60 else \"راسب\"",
+    /* the code rides one LTR isolate with no-break spaces, so the greedy wrap keeps it whole on line 2 (split across lines, the RTL bidi reordered its tokens) */
+    s5Hint: "اختيار في سطر واحد: \u2066label\u00a0=\u00a0\"ناجح\"\u00a0if\u00a0score\u00a0>=\u00a060\u00a0else\u00a0\"راسب\"\u2069",
     indentation: "الإزاحة",
     deeper: "أعمق",
     ternaryLine: "السطر الثلاثي",

@@ -182,7 +182,10 @@ const totalContained = reports.reduce((a, r) => a + r.contained, 0);
 const DESKTOP_FLOORS = {
   dhcp: { t: 34, b: 16 }, dns: { t: 18, b: 14 }, firewall: { t: 31, b: 38 },
   "http-https": { t: 46, b: 9 }, "ip-address": { t: 13, b: 5 },
-  "mac-address": { t: 65, b: 15 }, nat: { t: 21, b: 4 }, osi: { t: 11, b: 3 },
+  /* nat t 21 -> 20 (2026-12-05): the 21st site was the PHONE branch's own
+     title Lbl (x 195, y 30) that sat inside nat-scene.tsx; the compact phone
+     redraw moved it to nat-scene-phone.tsx. Every desktop site is still counted. */
+  "mac-address": { t: 65, b: 15 }, nat: { t: 20, b: 4 }, osi: { t: 11, b: 3 },
   packets: { t: 31, b: 22 }, ports: { t: 31, b: 7 },
   "router-switch": { t: 32, b: 36 }, subnetting: { t: 33, b: 10 },
   "tcp-udp": { t: 43, b: 27 }, tls: { t: 36, b: 20 }, vpn: { t: 29, b: 24 },

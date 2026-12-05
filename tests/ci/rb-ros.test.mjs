@@ -56,7 +56,7 @@ import {
   SIM_BOX, METAL_BOX, BOX_W, BOX_H, ROS_FIT, VIEW_SIM, VIEW_METAL,
 } from "../../src/components/animations/robotics/rb-ros-scene.tsx";
 import {
-  M_DRIVER_X, M_TF_X, M_TF_CHIP_X, M_TF2_X, M_TF_HZ_X,
+  M_DRIVER_X, M_TF_X, M_TF_CHIP_X, M_TF_NODE_HALF, M_TF2_X, M_TF_HZ_X,
 } from "../../src/components/animations/robotics/rb-ros-scene-mobile.tsx";
 import { footprintInOccupied } from "../../src/components/animations/robotics/rb-kit/geometry.ts";
 import { fitView } from "../../src/components/animations/robotics/rb-kit/units.ts";
@@ -275,10 +275,14 @@ ok("the phone robot is the rb-kit MobileRobotGlyph (one kit)",
     wheelUses >= 2 && /NodeWheelIcon x=\{M_DRIVER_X\}/.test(msrc));
   strictEq("the TF chain is centred on the composition centre", M_TF_X, 195);
   ok("the tf2 + rate pills ride INSIDE the tree's span (anchored, not floating)",
-    M_TF2_X >= M_TF_X - 58 && M_TF2_X <= M_TF_X + 58
-    && M_TF_HZ_X >= M_TF_X - 58 && M_TF_HZ_X <= M_TF_X + 58);
+    M_TF2_X >= M_TF_X - M_TF_NODE_HALF && M_TF2_X <= M_TF_X + M_TF_NODE_HALF
+    && M_TF_HZ_X >= M_TF_X - M_TF_NODE_HALF && M_TF_HZ_X <= M_TF_X + M_TF_NODE_HALF);
+  /* The widest transform chip (EN "base → camera", 16 px / 500) measures
+     about 128 u, so its half is 64: the lane minus that half must clear the
+     node's right edge by >= 4 u. The old ">= 100 from the centre" let the
+     chips sit 13 u over the world/base nodes on the 390 phone. */
   ok("the transform chips' lane clears the node column (no bbox overlap)",
-    M_TF_CHIP_X - M_TF_X >= 100);
+    M_TF_CHIP_X - 64 >= M_TF_X + M_TF_NODE_HALF + 4);
 }
 
 /* ============================================================

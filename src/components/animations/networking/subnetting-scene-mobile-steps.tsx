@@ -217,12 +217,13 @@ export function MStepMath({ labels: L }: { labels: SubnettingLabels }) {
       <MStage ariaLabel={L.title}>
         <StageBg />
         <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-          <rect x={100} y={150} width={760} height={250} rx={16} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+          {/* card 40..920 (was 100..860): the EN return line «4 × 64 = 256 — the original always returns» ran past its row and the card edges at 390 */}
+          <rect x={40} y={150} width={880} height={250} rx={16} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
           {lines.map((l, i) => (
             <motion.g key={l.y} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.55 + i * 0.3, ...EASE }}>
               {/* Law 10 (w4's 0310Z finding 4): the rect grew 48 → 54 (top l.y − 27) and the label re-centers at l.y — the measured 38 u ink band
                  [y−30, y+13] poked 5 u above the old 48 u rows (TOL 4); now the worst poke is 3 u ≤ 4 and w4's strict-model box sits fully inside. */}
-              <rect x={112} y={l.y - 27} width={736} height={54} rx={10} fill="var(--panel)" />
+              <rect x={52} y={l.y - 27} width={856} height={54} rx={10} fill="var(--panel)" />
               <Lbl x={480} y={l.y} size={38} weight={700} anchor="middle" fill={l.color}>
                 {l.text}
               </Lbl>

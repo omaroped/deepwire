@@ -82,16 +82,38 @@ caught, the rule that now prevents it.
     merge (no runner, no log), a revert cannot make it green. *Rule:* compare the
     red with main's previous run first; revert only a red the merge caused.
 
+## Phone sweep
+
+18. **Ternaries in scene JSX hide geometry from the static law.** `scene-overlap`
+    reads coordinates from the JSX text; a per-locale ternary attribute or a
+    both-branch JSX conditional made it red (it could not resolve the box).
+    *Rule:* split per-locale layouts into separate components (as the `-ar` step
+    files do) or keep one literal value.
+19. **Python captions lose words without an ellipsis.** The phone hint helpers
+    cut the wrapped lines with `slice(0, 2)`, so five long captions dropped their
+    last words and no law noticed. *Rule:* after changing a caption, check that
+    every word of it is in the rendered stage text at 390 in both languages.
+20. **Using `nohup` for the law chain.** Lesson 3 already says detached jobs die
+    with the container; I started one anyway and had to stop it by PID and resume
+    from the next law. *Rule:* run the chain as a session-tracked background task
+    with a resumable start index.
+21. **Moving a label or shortening a caption without the laws that pin it.**
+    py-loops s2's label moved off the beads onto the DWG plate band
+    (py-stage-overflow), and a shortened py-libraries caption dropped a word that
+    py-d15c-panel pins; both surfaced only in the last full test:ci pass.
+    *Rule:* before committing a text or position edit, `grep -rln <concept>
+    tests/ci` and run every law that names the concept, not only the phone-fit one.
+
 ## Environment
 
-18. **LFS filter noise and stash.** The image's git LFS filter (`--skip`) shows the
+22. **LFS filter noise and stash.** The image's git LFS filter (`--skip`) shows the
     committed raw PNGs under `tests/visual/sheets` as modified, so `gates:ci`
     failed on its `git diff --exit-code` step and a `git stash` swallowed them.
     *Rule:* in a fresh container run `git config filter.lfs.clean cat; git config
     filter.lfs.smudge cat; git config filter.lfs.process ""; git config
     filter.lfs.required false; git checkout -- tests/visual/sheets` (local config
     only), and never `git stash` the whole tree.
-19. **Symlinked node_modules in a law worktree.** Turbopack refuses a
+23. **Symlinked node_modules in a law worktree.** Turbopack refuses a
     `node_modules` symlink that points outside the worktree, so every law that
     rebuilt failed in 3 s. *Rule:* copy node_modules (`cp -a`) into each slice
     worktree.

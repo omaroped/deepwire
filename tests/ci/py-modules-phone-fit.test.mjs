@@ -63,7 +63,7 @@ const VIEWPORTS = [
   { width: 360, height: 740 },
 ];
 const LOCALES = ["ar", "en"];
-const STEPS = [1, 3];
+const STEPS = [1, 2, 3, 4, 5];
 
 const vws = VIEWPORTS.filter((v) => !process.env.PF_VW || process.env.PF_VW.split(",").map(Number).includes(v.width));
 const locs = LOCALES.filter((l) => !process.env.PF_LOC || process.env.PF_LOC.split(",").includes(l));

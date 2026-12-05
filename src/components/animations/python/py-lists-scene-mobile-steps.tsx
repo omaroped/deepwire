@@ -37,7 +37,8 @@
    fresh last) in ONE data-dw-vars group at the proven 22 u row pitch.
    Disclosed retire: «تتغير في مكانها: لا نسخ ولا استبدال» (narration
    verbatim; the len swaps + the dock beats carry it).
-   Steps 2/4/5 (the uncensus'd s2/s4/s5) stay on the 680 composition.
+   Steps 2/4/5 ride their own compact redraws (py-lists-scene-mobile +
+   -parts, reusing Hint/VarsRow/CellM from here); no 680 canvas remains.
    File budget <= 400 (W6-P6.1).
    ============================================================ */
 
@@ -67,7 +68,7 @@ const wrapLines = (s: string): string[] => {
   return out;
 };
 
-function Hint({ text }: { text: string }) {
+export function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
   const ys = lines.length >= 2 ? [19, 39] : [26];
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={15.5} fill={INK2}>{ln}</Lbl>))}</>;
@@ -75,7 +76,7 @@ function Hint({ text }: { text: string }) {
 
 /* the §8 row (data-dw-vars; the PyVarsTable valueNode shape: the value
    as its OWN LTR-isolate text with one CodeTspan island per literal) */
-function VarsRow({ y, name, valueNode, value, fresh = false }: {
+export function VarsRow({ y, name, valueNode, value, fresh = false }: {
   y: number; name: string; valueNode?: React.ReactNode; value: string; fresh?: boolean;
 }) {
   return (
@@ -99,7 +100,7 @@ function VarsRow({ y, name, valueNode, value, fresh = false }: {
 }
 
 /* the shelf cell (the mobile ShelfCell, compact h24) */
-function CellM({ x, y, w = 88, label, hot = false, dim = false }: {
+export function CellM({ x, y, w = 88, label, hot = false, dim = false }: {
   x: number; y: number; w?: number; label: string; hot?: boolean; dim?: boolean;
 }) {
   return (
@@ -113,7 +114,7 @@ function CellM({ x, y, w = 88, label, hot = false, dim = false }: {
 
 /* ---------- s1 (census rows 1..4): the shelf, redrawn ---------- */
 
-const FRUITS = [PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3].map((t) => t.slice(1, -1));
+export const FRUITS = [PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3].map((t) => t.slice(1, -1));
 
 export function PyListsShelfFit({ labels: L }: { labels: PyListsLabels }) {
   return (

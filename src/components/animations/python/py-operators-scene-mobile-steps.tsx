@@ -31,7 +31,8 @@
    (the code's own 7 >= 7 -> True first, then 7 < 3 -> False — the
    desktop's third == gate retires disclosed; stamps + checks kept,
    the badges clear of their verdict chips).
-   Steps 2/4/5 (the uncensus'd s2/s4/s5) stay on the 680 composition.
+   Steps 2/4/5 ride their own compact redraws (py-operators-scene-mobile
+   + -parts); the 390x680 canvas is retired on every step.
    File budget <= 400 (W6-P6.1).
    ============================================================ */
 
@@ -66,10 +67,37 @@ const estW = (s: string): number => {
   return w;
 };
 
-function Hint({ text }: { text: string }) {
+export function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 2);
   const ys = lines.length >= 2 ? [17, 37] : [26];
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
+}
+
+/* the phone-local compact §8 box (one data-dw-vars group): title row
+   + one name/value row per binding at `pitch` u — the ArithFit idiom,
+   shared by the s2/s4/s5 redraws (the PyVarsTable's 40 u chrome cannot
+   fit beside a multi-row program in the bounded canvas) */
+export function VarsBox({ x, y, w, title, rows, pitch = 21 }: {
+  x: number; y: number; w: number; title: string; pitch?: number;
+  rows: Array<{ name: string; value: string; fresh?: boolean }>;
+}) {
+  const h = 46 + (rows.length - 1) * pitch;
+  return (
+    <g data-dw-vars="true">
+      <rect x={x} y={y} width={w} height={h} rx={10} fill="var(--panel)" stroke={INK3} strokeWidth={1} opacity={0.98} />
+      <Lbl x={x + 16} y={y + 14} size={16} weight={700} anchor="start" fill={INK2}>{title}</Lbl>
+      {rows.map((r, i) => {
+        const ry = y + 34 + i * pitch;
+        return (
+          <g key={r.name}>
+            {r.fresh ? <rect x={x + 4} y={ry - 7} width={3} height={14} rx={1.5} fill={GREEN} /> : null}
+            <Lbl x={x + 16} y={ry} size={16} anchor="start" fill={STAGE}>{r.name}</Lbl>
+            <Lbl x={x + w - 14} y={ry} size={16} anchor="end" fill={r.fresh ? GREEN : INK2}>{r.value}</Lbl>
+          </g>
+        );
+      })}
+    </g>
+  );
 }
 
 /* ---------- s1 (census rows 1..4): arithmetic, redrawn ---------- */
@@ -170,7 +198,8 @@ export function PyOperatorsPowerFit({ labels: L, stepT = 1 }: { labels: PyOperat
         <line x1={20} y1={137} x2={368} y2={137} stroke={INK3} strokeWidth={2} />
         {RUNGS.map((v, i) => (
           <g key={v}>
-            <rect x={18 + i * 50} y={125} width={44} height={24} rx={8} fill={i === 6 ? ACC : "var(--card)"} opacity={i === 6 ? 0.14 : 1} />
+            <rect x={18 + i * 50} y={125} width={44} height={24} rx={8} fill="var(--card)" />
+            <rect x={18 + i * 50} y={125} width={44} height={24} rx={8} fill={ACC} opacity={i === 6 ? 0.14 : 0} />
             <rect x={18 + i * 50} y={125} width={44} height={24} rx={8} fill="none" stroke={i === 6 ? ACC : "var(--hairline)"} strokeWidth={i === 6 ? 2.4 : 1.6} />
             <Lbl x={40 + i * 50} y={141} size={16} weight={i === 6 ? 800 : 600} fill={i === 6 ? ACC : INK2}>{v}</Lbl>
           </g>

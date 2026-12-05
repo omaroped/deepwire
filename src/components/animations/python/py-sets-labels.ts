@@ -37,7 +37,7 @@ export const PY_SETS_SCENE_LABELS: Record<"ar" | "en", PySetsLabels> = {
   ar: {
     title: "المجموعات في بايثون",
     s1Hint: "التكرار يذوب: المجموعة تستقبل 3 و 7 و 3 و 9 — فتذوب النسخة الثانية",
-    s2Hint: "add() يُدخل و discard() يُخرج — بلا فهرس ولا ترتيب",
+    s2Hint: "\u2066add()\u2069 يُدخل و \u2066discard()\u2069 يُخرج — بلا فهرس ولا ترتيب",
     s3Hint: "الاتحاد بالعامل |: عناصر المجموعتين كلها تُصبّ في دائرة واحدة",
     s4Hint: "التقاطع بالعامل &: لا يتوهج إلا الجزء المشترك بين الدائرتين",
     s5Hint: "سرّ السرعة: فحص العضوية in يقفز مباشرة عبر جدول التجزئة",
@@ -68,7 +68,7 @@ export const PY_SETS_SCENE_LABELS: Record<"ar" | "en", PySetsLabels> = {
     s2Hint: "add() inserts and discard() removes — no index, no order",
     s3Hint: "union with |: both sets' elements pour into one circle",
     s4Hint: "intersection with &: only the shared region glows",
-    s5Hint: "the speed secret: membership testing with in jumps straight through the hash table",
+    s5Hint: "the speed secret: the in test jumps straight through the hash table",
     duplicatesDissolve: "duplicates dissolve",
     secondCopy: "the second copy dissolves",
     memberChip: "membership",

@@ -73,10 +73,12 @@ const wrapLines = (s: string, width = 40): string[] => {
 
 /* two-line lane: [19, 36] keeps >= 4 px to the stage top (the tall
    mixed-script AR line reaches 12.5 u above its centre); a step whose
-   card rides high (s4, card y=46) passes the tight [16, 32.5] pitch */
+   card rides high (s4, card y=46) passes the tight [17, 33] pitch
+   (16 → 17: the AR s4 line measured 3.7 px stage-top air under
+   Chromium 158, 0.3 px short of the 4 px floor) */
 function Hint({ text, tight = false, wrap = 40 }: { text: string; tight?: boolean; wrap?: number }) {
   const lines = wrapLines(text, wrap).slice(0, 2);
-  const ys = lines.length >= 2 ? (tight ? [16, 32.5] : [19, 36]) : [26];
+  const ys = lines.length >= 2 ? (tight ? [17, 33] : [19, 36]) : [26];
   return <>{lines.map((ln, i) => (<Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>))}</>;
 }
 

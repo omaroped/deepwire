@@ -1,0 +1,3 @@
+✓ rbloc-en-360-s5
+
+rb-localization-phone-fit: PASS — 20 rows — docs/evidence/D/FL65-RBFIT/law-green-loc.txt

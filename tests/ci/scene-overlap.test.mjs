@@ -267,13 +267,13 @@ const ALLOWED = [
    * Director-ACCEPTED frames): documented here so the laws stay general ---- */
   {
     scene: "dhcp", step: "MStepOffer", locale: "en", kind: "glyph",
-    text: "Dot@160,320", target: "rect@110,246 740×290",
+    text: "Dot@160,310", target: "rect@110,232 740×294",
     why: "the bundle row's own bullet dot (r=4.5, fill=b.color) inside the offer card — part of the row composition, not an overlay",
     owner: "w2", deleteWhen: "the bundle rows change shape (re-check then)",
   },
   {
     scene: "dhcp", step: "MStepOffer", locale: "en", kind: "glyph",
-    text: "Dot@160,320", target: "rect@140,299 680×42",
+    text: "Dot@160,310", target: "rect@140,290 680×40",
     why: "the bundle row's own bullet dot inside its OWN row rect (the extractor's leading-term eval sees the i=0 row) — by construction",
     owner: "w2", deleteWhen: "the bundle rows change shape (re-check then)",
   },
@@ -2199,7 +2199,8 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
 {
   const mac = reports.find((r) => r.slug === "mac-address");
   ok(`selftest (unroll): mac-address skips 13 → ${mac.skipped} — every dynamic site resolved`, mac.skipped === 0);
-  ok(`selftest (unroll): the extractor sees the expanded rows (texts ${mac.texts} ≥ 54 — was 27 pre-unroll)`, mac.texts >= 54);
+  /* 53 (was 54): the s2 equation is one text now (the "6 × 8" chip label merged into "6 × 8 = 48 bits", phone sweep 2026-12-05) */
+  ok(`selftest (unroll): the extractor sees the expanded rows (texts ${mac.texts} ≥ 53 — was 27 pre-unroll)`, mac.texts >= 53);
   const macLabelsMod = await import(path.join(NET, "mac-address-labels.ts"));
   const macSrc = fs.readFileSync(path.join(NET, "mac-address-scene-mobile-steps.tsx"), "utf8");
   const staleDot = macSrc.replace(
@@ -2213,7 +2214,7 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
   const staleRadar = macSrc.replace("[48, 70, 92]", "[54, 92, 130]");
   ok(`selftest (fixture): the radar patch applied (the outer ring back to r=130 — the pre-unroll sweep)`, staleRadar !== macSrc && staleRadar.includes("[54, 92, 130]"));
   const staleRadarRep = extractScene("mac-address", staleRadar, macLabelsMod.MAC_ADDRESS_SCENE_LABELS);
-  const radarHit = staleRadarRep.contain.find((f) => f.kind === "glyph" && f.step === "MStepPrivacy" && f.locale === "en" && f.text === "Dot@170,130" && f.container === "rect@60,224 840×88");
+  const radarHit = staleRadarRep.contain.find((f) => f.kind === "glyph" && f.step === "MStepPrivacy" && f.locale === "en" && f.text === "Dot@170,124" && f.container === "rect@60,218 840×76");
   ok(`selftest (red-before): the glyph law fires on the restored r=130 ring (it swept 37.5u INTO the first SSIDS row)`, radarHit != null);
   const staleBits = macSrc.replace(
     /const PAIR_BITS = \[[\s\S]*?\];/,

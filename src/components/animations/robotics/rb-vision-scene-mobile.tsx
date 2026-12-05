@@ -129,12 +129,12 @@ export function MVStepPixels({ labels: L }: { labels: RbVisionLabels }) {
         <MGrid values={PIX} />
       </VisionStage>
       <MPanel className="dw-scene-cap-compact">
-        <div className="flex items-center justify-between gap-1.5">
+        <div className="flex flex-col gap-1.5">
           <div className="flex items-center gap-1.5">
-            <MPill label={L.stateObject} color={CYAN} />
-            <MPill label={L.rawNumbers} color={CYAN} />
+            <MPill label={L.stateObject} color={CYAN} className="whitespace-nowrap" />
+            <MPill label={L.rawNumbers} color={CYAN} className="whitespace-nowrap" />
           </div>
-          <span dir="auto" className="truncate text-[12px] text-[var(--ink-3)]">{L.pixelNote}</span>
+          <span dir="auto" className="text-[12px] text-[var(--ink-3)]">{L.pixelNote}</span>
         </div>
       </MPanel>
     </motion.div>

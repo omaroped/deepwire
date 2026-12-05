@@ -42,11 +42,14 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
   sceneSrc.includes("useNarrowViewport(640)") && sceneSrc.includes("PyFilesMobileScene"));
 
 /* ============================================================
-   B. authored at the phone (390×680, ≥16 u, coords in bounds)
+   B. authored at the phone (390×230, ≥16 u, coords in bounds)
    ============================================================ */
 
-ok("the mobile composition renders the 390×680 Scene",
-  mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
+/* PHONE-FIT: ALL five steps ride the compact 390×230 bounded-fit
+   redraws — the 680 canvas retired with its last steps (TIGHTER: the
+   whole phone surface now fits the 240 px band frame, never weakened) */
+ok("the mobile composition renders the compact 390×230 Scene and no 680 canvas remains",
+  mobSrc.includes("w={390}") && mobSrc.includes("h={230}") && !mobSrc.includes("h={680}") && !mobStepsSrc.includes("h={680}"));
 /* FL65-w8b: the census-red s1+s3 ride the compact 390×230 bounded-fit
    redraw (the FL27/w7c pattern) — the whole body fits the band frame */
 ok("the census-red steps ride the compact 390×230 bounded-fit redraw (routed)",
@@ -60,7 +63,7 @@ ok("the census-red steps ride the compact 390×230 bounded-fit redraw (routed)",
   const xs = [...mobSrc.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
   const ys = [...mobSrc.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
   ok(`all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
-  ok(`all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
+  ok(`all ${ys.length} literal y coordinates inside 0..230`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 230));
 }
 
 /* ============================================================

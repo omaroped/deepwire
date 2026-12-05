@@ -48,8 +48,9 @@
    keep the r→w→a beat), s3's file column and pour plays (the T3
    lines ride s2's stage + the narration's worked example; the
    grades ride the chips + the narration).
-   Steps 2/4/5 stay on the 680 composition (their D15 panels landed
-   with the fleet's redraw). File budget <= 400 (W6-P6.1).
+   PHONE-FIT: steps 2/4/5 now ride the same compact 390x230 grid in
+   py-files-scene-mobile.tsx (the 680 canvas retired with them; this
+   they carry their own width-aware Hint). File budget <= 400 (W6-P6.1).
    ============================================================ */
 
 import React from "react";

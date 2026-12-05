@@ -189,26 +189,28 @@ export function MStepOffer({ labels: L}: { labels: DhcpLabels }) {
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.4 }}>
           <path d={`M 218 130 C 390 168 580 168 744 136`} fill="none" stroke={GREEN} strokeWidth={2.6} strokeDasharray="8 7" />
           <path d={`M 728 126 L 746 135 L 728 144`} fill="none" stroke={GREEN} strokeWidth={2.6} strokeLinecap="round" />
-          <Chip x={480} y={204} label="OFFER" color={GREEN} fontSize={38} h={56} w={300} glow />
+          <Chip x={480} y={196} label="OFFER" color={GREEN} fontSize={38} h={56} w={300} glow />
         </motion.g>
-        {/* the bundle card — lines appear one by one; row pitch 51 u
-            (was 48) and the card 10 u taller: the AR rows' glyph boxes
-            crossed by 2 px at 390 (net-label-crossing) */}
+        {/* the bundle card — lines appear one by one */}
         <motion.g
           data-dw-dhcp="offer-card"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, ...EASE }}
         >
-          <rect x={110} y={236} width={740} height={302} rx={16} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
-          <Lbl x={480} y={262} size={38} weight={700} fill={GREEN}>
+          {/* card 232..526 (was 246..536 — its bottom edge was cut by the phone stage frame) */}
+          <rect x={110} y={232} width={740} height={294} rx={16} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
+          <Lbl x={480} y={256} size={38} weight={700} fill={GREEN}>
             {L.offerBundle}
           </Lbl>
           {bundle.map((b, i) => (
             <motion.g key={b.label} initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.85 + i * 0.24, ...EASE }}>
-              <rect x={140} y={292 + i * 51} width={680} height={40} rx={8} fill="var(--panel)" />
-              <circle cx={800} cy={312 + i * 51} r={4.5} fill={b.color} />
-              <Lbl x={782} y={312 + i * 51} size={38} weight={600} anchor={"end"} fill="var(--ink)">
+              {/* AR rows: 50 u pitch at 34 u (was 46 at 38): the Arabic ink of
+                  the mask and gateway rows overlapped 2 px (net-label-crossing
+                  AR 390, 2026-12-05); 34 u stays >= 12.7 px at 360 */}
+              <rect x={140} y={284 + i * 50} width={680} height={40} rx={8} fill="var(--panel)" />
+              <circle cx={800} cy={304 + i * 50} r={4.5} fill={b.color} />
+              <Lbl x={782} y={304 + i * 50} size={34} weight={600} anchor={"end"} fill="var(--ink)">
                 {b.label}
               </Lbl>
             </motion.g>

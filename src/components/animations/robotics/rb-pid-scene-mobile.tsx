@@ -141,10 +141,11 @@ export function MStepRing({ labels: L }: { labels: RbPidLabels }) {
             under it — the born-RED s1 ar+en rows); the flag slides left so
             it stays clear of the name; the name centres on the card */}
         <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, ...EASE }}>
-          <rect x={90} y={104} width={300} height={110} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.6} />
+          {/* 330 u (was 300): the AR name (≈ 259 u) centred at 240 started under the flag (ends x 142); the card grows right and the name centres on the space right of the flag (phone sweep 2026-12-05) */}
+          <rect x={90} y={104} width={330} height={110} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.6} />
           <line x1={104} y1={128} x2={104} y2={186} stroke={GREEN} strokeWidth={3.4} strokeLinecap="round" />
           <path d="M 104 128 L 142 143 L 104 158 Z" fill={GREEN} />
-          <Lbl x={240} y={172} size={MFONT} weight={700} fill={GREEN}>{L.stTarget}</Lbl>
+          <Lbl x={283} y={172} size={MFONT} weight={700} fill={GREEN}>{L.stTarget}</Lbl>
         </motion.g>
 
         {/* controller box (top-right) */}
@@ -152,9 +153,12 @@ export function MStepRing({ labels: L }: { labels: RbPidLabels }) {
           {/* the box grows to 130 u and the two lines pitch 46 -> 64: the AR
               em boxes (53 u) overlapped 7.2 u at 46 (the born-RED ar@360
               «المتحكم»/«PID» pair) */}
-          <rect x={610} y={104} width={250} height={130} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2.6} />
-          <Lbl x={735} y={142} size={MFONT} weight={700} fill={ACC}>{L.stController}</Lbl>
-          <Lbl x={735} y={206} size={MFONT} fill="var(--ink-2)">PID</Lbl>
+          {/* 320 u wide, grown to the RIGHT only (the setpoint arrow ends at
+              x 604 on the left edge): the EN «the controller» at 40 u bold is
+              ≈ 300 u and overflowed the old 250 u box */}
+          <rect x={610} y={104} width={320} height={130} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2.6} />
+          <Lbl x={770} y={142} size={MFONT} weight={700} fill={ACC}>{L.stController}</Lbl>
+          <Lbl x={770} y={206} size={MFONT} fill="var(--ink-2)">PID</Lbl>
         </motion.g>
 
         {/* rover (right) — nudges right on every command arrival */}

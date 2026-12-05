@@ -298,7 +298,8 @@ export function MStepSim({ labels: L }: { labels: RbRosLabels }) {
    10:19 fix 2) and the tf2 + rate pills head the tree INSIDE its
    span — the /tf rate describes every edge of this tree. */
 export const M_TF_X = 195; /* the centred chain = the composition centre */
-export const M_TF_CHIP_X = 300; /* the transform chips' lane (right of the nodes) */
+export const M_TF_CHIP_X = 318; /* the transform chips' lane (right of the nodes) */
+export const M_TF_NODE_HALF = 50; /* half a tree node: the widest name (camera) + air */
 export const M_TF2_X = 145; /* the tf2 header pill */
 export const M_TF_HZ_X = 245; /* the /tf rate header pill */
 const M_TF = [
@@ -324,7 +325,7 @@ export function MStepTf({ labels: L, stepT }: { labels: RbRosLabels; stepT: numb
         {M_TF.map((n, i) => (
           <motion.g key={n.name} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.1 + i * 0.25, ...EASE }} style={{ transformOrigin: `${M_TF_X}px ${n.y}px` }}>
-            <rect x={M_TF_X - 58} y={n.y - 16} width={116} height={32} rx={16} fill="var(--card)" stroke={n.color} strokeWidth={2} />
+            <rect x={M_TF_X - M_TF_NODE_HALF} y={n.y - 16} width={M_TF_NODE_HALF * 2} height={32} rx={16} fill="var(--card)" stroke={n.color} strokeWidth={2} />
             <Lbl x={M_TF_X} y={n.y + 0.5} size={16} weight={600} fill={n.color}>{n.name}</Lbl>
           </motion.g>
         ))}
@@ -340,7 +341,7 @@ export function MStepTf({ labels: L, stepT }: { labels: RbRosLabels; stepT: numb
               <path d={`M ${M_TF_X} ${y1} L ${M_TF_X} ${y2}`} fill="none" stroke={edgeColors[k]} strokeWidth={2.6}
                 strokeLinecap="round" pathLength={1} strokeDasharray={`${clamp01(stepT * 3 - k)} 1`} />
               <g opacity={clamp01(stepT * 3 - k - 0.7)}>
-                <line x1={M_TF_X + 6} y1={mid} x2={M_TF_CHIP_X - 62} y2={mid} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="2 4" opacity={0.8} />
+                <line x1={M_TF_X + 6} y1={mid} x2={M_TF_CHIP_X - 66} y2={mid} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="2 4" opacity={0.8} />
                 <Chip x={M_TF_CHIP_X} y={mid} label={tfChips[k]} color={edgeColors[k]} fontSize={16} h={26} />
               </g>
             </g>

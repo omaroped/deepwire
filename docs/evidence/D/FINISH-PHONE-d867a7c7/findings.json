@@ -1,0 +1,410 @@
+[
+ {
+  "course": "python",
+  "id": "py-variables",
+  "loc": "ar",
+  "step": 4,
+  "kind": "overlap",
+  "detail": "في بايثون، الأسماء ملصقات تُلصق  × الكائنات: a و b يشيران إلى كائن "
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "loc": "ar",
+  "step": 2,
+  "kind": "overlap",
+  "detail": "… × …"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "loc": "en",
+  "step": 2,
+  "kind": "overlap",
+  "detail": "… × …"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "loc": "ar",
+  "step": 1,
+  "kind": "overlap",
+  "detail": "مفترق السؤال: المصباح يُقيَّم —  × كاذب؟"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "loc": "ar",
+  "step": 2,
+  "kind": "overlap",
+  "detail": "فرعان لا ثالث لهما: الكتلة المتز × تُنفَّذ والأخرى تُقفز فوقها"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "loc": "ar",
+  "step": 4,
+  "kind": "overlap",
+  "detail": "شرط داخل شرط: الإزاحة الأعمق تفت × أعمق"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "loc": "ar",
+  "step": 5,
+  "kind": "overlap",
+  "detail": "اختيار في سطر واحد: × ⁦label = \"ناجح\" if score >= 60 e"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "loc": "ar",
+  "step": 3,
+  "kind": "overlap",
+  "detail": "الإرجاع ينهي التنفيذ: القيمة تخر × return لا يعمل"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "loc": "ar",
+  "step": 4,
+  "kind": "overlap",
+  "detail": "قيمة افتراضية ونطاق محلي: النداء × واحدة يكفي"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "loc": "ar",
+  "step": 5,
+  "kind": "overlap",
+  "detail": "قائمة تولد في سطر: الفهم بالقوائ × يبني الرف كاملًا بعبارة واحدة"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "loc": "ar",
+  "step": 2,
+  "kind": "overlap",
+  "detail": "القفزة المباشرة: المفتاح يقفز إل × بلا مسح"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "loc": "ar",
+  "step": 4,
+  "kind": "overlap",
+  "detail": "الأزواج بترتيب الإدراج: بايثون ي × الترتيب الذي أضفتم به"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "loc": "ar",
+  "step": 5,
+  "kind": "overlap",
+  "detail": "قاموس يولد في سطر: الفهم بالقوام × يبني الخزانة بعبارة واحدة"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "loc": "en",
+  "step": 4,
+  "kind": "overlap",
+  "detail": "pairs in insertion order: Python × remembers the order you added th"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "loc": "ar",
+  "step": 2,
+  "kind": "overlap",
+  "detail": "القراءة بالفهرس تعمل كما في × القوائم — لكن الكتابة ممنوعة"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "loc": "ar",
+  "step": 5,
+  "kind": "overlap",
+  "detail": "⁦super()⁩ ينادي الأب: بادئة الاب × بادئة الأب أولًا"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "loc": "en",
+  "step": 1,
+  "kind": "overlap",
+  "detail": "the class is a blueprint: functi × attributes drawn on paper — noth"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "loc": "en",
+  "step": 1,
+  "kind": "overlap",
+  "detail": "attributes drawn on paper — noth × yet"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "loc": "ar",
+  "step": 1,
+  "kind": "overlap",
+  "detail": "ثلاثة أبواب للملف: r للقراءة و w × و a للإلحاق"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "loc": "ar",
+  "step": 2,
+  "kind": "overlap",
+  "detail": "الكتابة بـ ⁦write()⁩: النص يعبر × المخزن المؤقت ثم يستقر على القرص"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "loc": "ar",
+  "step": 3,
+  "kind": "overlap",
+  "detail": "ثلاث درجات للقراءة: ⁦read()⁩ الك × ⁦readline()⁩ سطر، ⁦readlines()⁩ "
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "loc": "ar",
+  "step": 4,
+  "kind": "overlap",
+  "detail": "with يغلق عنكم: الملف يُفتح عند  × ويُغلق عند الخروج — حتى مع الخطأ"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "loc": "ar",
+  "step": 5,
+  "kind": "overlap",
+  "detail": "الترميز يحفظ العربية: × من دونه يظهر النص مشوهًا"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "loc": "en",
+  "step": 1,
+  "kind": "overlap",
+  "detail": "three doors to a file: r to read × write, a to append"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "loc": "en",
+  "step": 2,
+  "kind": "overlap",
+  "detail": "writing with write(): text cross × the buffer then settles on disk"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "loc": "en",
+  "step": 3,
+  "kind": "overlap",
+  "detail": "three grades of reading: read()  × readline() one line, readlines()"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "loc": "en",
+  "step": 4,
+  "kind": "overlap",
+  "detail": "with closes for you: opened on e × closed on exit — even on error"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "loc": "en",
+  "step": 5,
+  "kind": "overlap",
+  "detail": "encoding keeps Arabic safe: with × it the text comes out mangled"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "loc": "ar",
+  "step": 1,
+  "kind": "overlap",
+  "detail": "الخطأ يوقف كل شيء: ⁦int(\"\")⁩ يطل × ValueError فيتوقف البرنامج كاملً"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "loc": "ar",
+  "step": 2,
+  "kind": "overlap",
+  "detail": "شبكة try / except: الخطير محتمٍ  × يقع في الشبكة فيكمل البرنامج"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "loc": "ar",
+  "step": 3,
+  "kind": "overlap",
+  "detail": "التقطوا النوع المحدد: كل خطأ يحم × — ValueError و KeyError وغيرها"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "loc": "ar",
+  "step": 4,
+  "kind": "overlap",
+  "detail": "else و finally: مسار النجاح ومسا × الخروج دائمًا"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "loc": "ar",
+  "step": 5,
+  "kind": "overlap",
+  "detail": "raise تبثّ خطأكم: الشرط اكتشف ال × فأطلق الاستثناء عمدًا"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "loc": "en",
+  "step": 1,
+  "kind": "overlap",
+  "detail": "the error halts everything: int( × ValueError and the whole program"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "loc": "en",
+  "step": 2,
+  "kind": "overlap",
+  "detail": "the try / except net: the danger × line is sheltered, the error lan"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "loc": "en",
+  "step": 2,
+  "kind": "overlap",
+  "detail": "line is sheltered, the error lan × the net, the program continues"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "loc": "en",
+  "step": 3,
+  "kind": "overlap",
+  "detail": "catch the specific type: every e × its own name (ValueError, KeyErr"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "loc": "en",
+  "step": 4,
+  "kind": "overlap",
+  "detail": "else and finally: the success pa × always-exit path"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "loc": "en",
+  "step": 5,
+  "kind": "overlap",
+  "detail": "raise broadcasts your error: the × condition caught the impossible "
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "loc": "en",
+  "step": 5,
+  "kind": "overlap",
+  "detail": "condition caught the impossible  × fires the exception on purpose"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "loc": "ar",
+  "step": 1,
+  "kind": "overlap",
+  "detail": "الرف العالي × بأسطر قليلة"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "loc": "ar",
+  "step": 2,
+  "kind": "overlap",
+  "detail": "تنزل مع اللغة نفسها — math و × random و datetime"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "loc": "ar",
+  "step": 3,
+  "kind": "overlap",
+  "detail": "pip ينزّل من المستودع العالمي × PyPI: أمر واحد فتصل الحزمة بكل"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "loc": "ar",
+  "step": 3,
+  "kind": "overlap",
+  "detail": "PyPI: أمر واحد فتصل الحزمة بكل × تبعياتها"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "loc": "ar",
+  "step": 5,
+  "kind": "overlap",
+  "detail": "مئات آلاف المكتبات × تنتظر على PyPI"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "loc": "en",
+  "step": 1,
+  "kind": "overlap",
+  "detail": "shoulder-staircase lifts you to  × shelf in a few lines"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "loc": "en",
+  "step": 1,
+  "kind": "overlap",
+  "detail": "the high shelf, × in a few lines"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "loc": "en",
+  "step": 2,
+  "kind": "overlap",
+  "detail": "library ships with the language × itself — math, random, datetime"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "loc": "en",
+  "step": 3,
+  "kind": "overlap",
+  "detail": "repository PyPI: one command and × the package arrives with all its"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "loc": "en",
+  "step": 5,
+  "kind": "overlap",
+  "detail": "hundreds of thousands × of libraries wait on"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "loc": "en",
+  "step": 5,
+  "kind": "overlap",
+  "detail": "of libraries wait on × PyPI"
+ }
+]

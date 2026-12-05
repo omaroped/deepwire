@@ -203,7 +203,8 @@ export function MStepServo({ labels: L, stepT }: { labels: RbActuatorsLabels; st
         <ServoArm cx={720} cy={260} r={95} deg={ang} />
         <MCutLabelM x={200} y={110} color={CYAN} label={L.servoMotorLabel} tx={150} ty={215} />
         <MCutLabelM x={220} y={470} color={VIOLET} label={L.servoGearsLabel} tx={197} ty={302} />
-        <MCutLabelM x={480} y={175} color={VIOLET} label={L.servoPotLabel} tx={112} ty={330} />
+        {/* x 505 (was 480): the EN "potentiometer" (≈ 290 u) crossed the motor box's right edge at 390 */}
+        <MCutLabelM x={505} y={175} color={VIOLET} label={L.servoPotLabel} tx={112} ty={330} />
         <MCutLabelM x={490} y={395} color="var(--ink-2)" label={L.servoShaftLabel} tx={392} ty={280} />
         {/* the CURRENT width, marked on the trace (µs → px, honest scale) */}
         <MScopeM samples={trace} color={VIOLET} bandW={q2(bandW)} />

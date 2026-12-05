@@ -87,7 +87,7 @@ ok("the next-hop match is the green row", STEPS.includes("{L.nextHop}"));
 
 /* ---------- Law 7: one box, two roles ---------- */
 ok("the home box carries both roles", STEPS.includes("{L.insideSwitch}") && STEPS.includes("{L.insideRouter}") && STEPS.includes("{L.homeRouter}"));
-ok("the internal bridge wires the two roles", STEPS.includes("M 392 280 L 558 280"));
+ok("the internal bridge wires the two roles", STEPS.includes("M 412 280 L 558 280"));
 ok("the internet rides its amber wire (the toInternet label is the documented phone omission — the EN string clips the stage edge right of the box)", STEPS.includes('M 760 280 L 830 280') && !STEPS.includes("{L.toInternet}"));
 
 /* ---------- Law 8 (R7): authored geometry stays disjoint ---------- */
@@ -95,7 +95,7 @@ ok("the internet rides its amber wire (the toInternet label is the documented ph
   const HALF = 22; /* the 38 u label half-height with Arabic ascenders */
   const CHIP_HALF = 27; /* the 54 u chip */
   /* s5: the role labels must clear the box bottom (label bottom < box bottom 410) */
-  const roleLblY = Number(STEPS.match(/Lbl x=\{330\} y=\{(\d+)\} size=\{38\} fill=\{CYAN\}/)[1]);
+  const roleLblY = Number(STEPS.match(/Lbl x=\{350\} y=\{(\d+)\} size=\{38\} fill=\{CYAN\}/)[1]);
   ok("the role labels clear the box bottom (label bottom < box bottom 410)", roleLblY + HALF < 410, `label bottom ${roleLblY + HALF}`);
   /* s5: the home-router caption rides ABOVE the box (the EN 33-char string
      cannot sit inside the 560-wide box) — caption bottom < box top */

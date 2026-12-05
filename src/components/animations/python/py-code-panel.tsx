@@ -87,6 +87,7 @@ export function PyCodePanel({
   contFrom,
   rowH = ROW_H,
   padX = PAD_X,
+  numSize,
 }: {
   x: number;
   y: number;
@@ -123,6 +124,9 @@ export function PyCodePanel({
   rowH?: number;
   /** optional horizontal text inset override (default 16) */
   padX?: number;
+  /** optional line-number size override (default size × 0.8, which
+      renders under the 12 px phone floor at size 16) */
+  numSize?: number;
 }) {
   const h = lines.length * rowH + 2 * BAR_PAD_Y + (title ? 24 : 0);
   const rowsY = y + (title ? 24 : 0);
@@ -158,11 +162,6 @@ export function PyCodePanel({
         const cont = contFrom !== undefined && i > contFrom;
         return (
           <g key={i} data-dw-cont={cont ? String(contFrom) : undefined}>
-            {lineNumbers ? (
-              <Lbl x={x + padX} y={ry} size={size * 0.8} anchor="start" fill="var(--ink-3)">
-                {String(i + 1)}
-              </Lbl>
-            ) : null}
             {isTokens ? (
               <Lbl x={x + padX + numW} y={ry} size={size} anchor="start" fill="var(--stage-ink)">
                 {(line as PyCodeTok[]).map((t, k) => (
@@ -174,6 +173,13 @@ export function PyCodePanel({
             ) : (
               <g transform={`translate(${x + padX + numW} ${ry})`}>{line as React.ReactNode}</g>
             )}
+            {/* the gutter number paints AFTER the code (the code text stays the
+                row's first text node for the line probes) */}
+            {lineNumbers ? (
+              <Lbl x={x + padX} y={ry} size={numSize ?? size * 0.8} anchor="start" fill="var(--ink-3)">
+                {String(i + 1)}
+              </Lbl>
+            ) : null}
           </g>
         );
       })}

@@ -112,7 +112,7 @@ export function mStageLanes(baseS: ScreenPt, camS: ScreenPt, pS: ScreenPt, wS: S
   return {
     world: { x: wS.x + 74, y: wS.y - 34 },
     base: { x: baseS.x + 76, y: baseS.y + 60 },
-    cam: { x: camS.x + 89, y: camS.y - 98 },
+    cam: { x: camS.x + 89, y: camS.y - 110 }, /* phone sweep 2026-12-05: -98 put the AR label's descenders on the ball ring at the s4 pose; 12 u higher clears it */
     p: { x: pS.x + 56, y: pS.y + 44 },
   } as const;
 }

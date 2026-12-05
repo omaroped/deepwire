@@ -215,8 +215,8 @@ export function PyDictsGetFit({ labels: L }: { labels: PyDictsLabels }) {
           transition={{ delay: 2.8, duration: 0.5, times: [0, 0.2, 0.7, 1] }} style={{ transformOrigin: "288px 162px" }}>
           <g transform="translate(288 162)"><MKeyChipFly w={46} label={'"\u2014"'} color={GREEN} /></g>
         </motion.g>
-        <motion.g initial={{ opacity: 0, x: 288, y: 162 }} animate={{ opacity: [0, 0, 1, 1], x: [288, 288, 266, 244], y: [162, 162, 138, 110] }}
-          transition={{ delay: 3.2, duration: 0.6, times: [0, 0.1, 0.55, 1], ease: "linear", opacity: { delay: 3.2, duration: 0.2 } }}>
+        <motion.g initial={{ opacity: 0, x: 288, y: 162 }} animate={{ opacity: [0, 1, 1, 0], x: [288, 288, 286, 284], y: [162, 162, 130, 100] }}
+          transition={{ delay: 2.9, duration: 0.5, times: [0, 0.1, 0.7, 1], ease: "linear" }}>
           <g transform="translate(0 0)"><MKeyChipFly w={46} label={'"\u2014"'} color={GREEN} /></g>
         </motion.g>
       </motion.g>
@@ -266,18 +266,20 @@ export function PyDictsJumpFit({ labels: L }: { labels: PyDictsLabels }) {
         {/* the 3 cabinet drawers in one dict (name, city, age) */}
         {drawers.map((d, i) => (
           <g key={d.rawK} data-dw-drawer={d.rawK}>
-            <rect x={JUMP_X[i]} y={118} width={110} height={36} rx={9} fill={CARD} stroke={INK3} strokeWidth={1.6} />
-            <rect x={JUMP_X[i] + 8} y={126} width={42} height={20} rx={6} fill={VIOLET} />
-            <Lbl x={JUMP_X[i] + 29} y={136.5} size={16} weight={700} fill={CARD}>{d.k.replace(/^"|"$/g, "")}</Lbl>
-            <Lbl x={JUMP_X[i] + 102} y={136.5} size={16} weight={600} anchor="end" fill={INK2}>{d.v}</Lbl>
+            {/* two-tier drawer: the key chip on top, the value under it —
+                a 110 u drawer cannot hold «المدينة» + «"الرياض"» side by side */}
+            <rect x={JUMP_X[i]} y={110} width={110} height={46} rx={9} fill={CARD} stroke={INK3} strokeWidth={1.6} />
+            <rect x={JUMP_X[i] + 8} y={114} width={94} height={18} rx={6} fill={VIOLET} />
+            <Lbl x={JUMP_X[i] + 55} y={123.5} size={16} weight={700} fill={CARD}>{d.k.replace(/^"|"$/g, "")}</Lbl>
+            <Lbl x={JUMP_X[i] + 55} y={145} size={16} weight={600} fill={INK2}>{d.v}</Lbl>
           </g>
         ))}
         {/* orange highlight box: boxes ONLY the city/المدينة drawer */}
-        <rect x={136} y={114} width={118} height={44} rx={11} fill="none" stroke={ACC} strokeWidth={2.4}
+        <rect x={136} y={106} width={118} height={54} rx={11} fill="none" stroke={ACC} strokeWidth={2.4}
           data-dw-highlight="true" />
-        <Check x={242} y={122} size={16} color={GREEN} />
+        <Check x={242} y={114} size={16} color={GREEN} />
         {/* the jump arrow lands directly on the city drawer */}
-        <motion.path d="M 195 72 L 195 114" fill="none" stroke={GREEN} strokeWidth={2}
+        <motion.path d="M 195 72 L 195 106" fill="none" stroke={GREEN} strokeWidth={2}
           initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.4, duration: 0.5, ease: "linear" }} />
         <Fade delay={0.35}><Lbl x={195} y={174} size={16} weight={700} fill={GREEN}>{L.directJump}</Lbl></Fade>
       </motion.g>

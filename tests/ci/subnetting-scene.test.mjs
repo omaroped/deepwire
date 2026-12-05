@@ -190,7 +190,7 @@ ok("no mobile-steps line exceeds 160 chars (readable headers law; the desktop fi
    3 u ≤ TOL 4, and w4's 0.715-halfH model lands fully inside. ---------- */
 {
   const rows = [...STEPS.matchAll(/\{ y: (\d+), text: L\.(\w+), color: [A-Z_]+ \}/g)].map((m) => ({ y: Number(m[1]), key: m[2] }));
-  const rect = STEPS.match(/rect x=\{112\} y=\{l\.y - (\d+)\} width=\{736\} height=\{(\d+)\}/);
+  const rect = STEPS.match(/rect x=\{52\} y=\{l\.y - (\d+)\} width=\{856\} height=\{(\d+)\}/);
   const lbl = STEPS.match(/Lbl x=\{480\} y=\{l\.y(?: ([+-]) (\d+))?\} size=\{38\}/);
   ok("Law 10: the s3 math literals parse (3 rows + rect + label)", rows.length === 3 && !!rect && !!lbl);
   if (rows.length === 3 && rect && lbl) {

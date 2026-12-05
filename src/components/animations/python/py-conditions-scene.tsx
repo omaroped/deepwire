@@ -174,7 +174,7 @@ function StepTwo({ labels: L }: { labels: PyConditionsLabels }) {
         initial={{ opacity: 0 }} animate={{ opacity: 0.65 }} transition={{ delay: 2.5, duration: 0.5 }} />
       {/* the grade memory cell — the dot docks into its slot */}
       <motion.g initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, ...EASE }}>
-        <MemoryCell x={620} y={162} w={220} h={76} name="grade" />
+        <MemoryCell x={620} y={162} w={220} h={86} name="grade" />
       </motion.g>
       {/* the §8 variables table — grade carries the value the taken
           body just wrote (fresh); the machine cell keeps its dock */}
@@ -182,8 +182,8 @@ function StepTwo({ labels: L }: { labels: PyConditionsLabels }) {
         <PyVarsTable x={690} y={290} w={200} title={L.varsTitle}
           rows={[{ name: "score", value: "95" }, { name: "grade", value: PY_CONDITIONS_SCENE_X1.trim(), fresh: true }]} />
       </motion.g>
-      <Stamp x={730} y={205} delay={2.85}>
-        <Lbl x={730} y={205} size={18} weight={800} fill={GREEN}>{PY_CONDITIONS_SCENE_X1.trim()}</Lbl>
+      <Stamp x={730} y={214} delay={2.85}>
+        <Lbl x={730} y={214} size={18} weight={800} fill={GREEN}>{PY_CONDITIONS_SCENE_X1.trim()}</Lbl>
       </Stamp>
       <Stamp x={852} y={156} delay={3.0}>
         <Check x={852} y={156} size={16} color={GREEN} />
@@ -289,6 +289,19 @@ const SEG = [
   { a: 0.86, b: 1.001, from: 2, to: 0 },
 ];
 
+/* the ruler lane at x, 160..420, with a gap at every code row that
+   starts left of the lane (its text crosses the lane) */
+function rulerSegs(x: number, rows: Array<{ x: number; y: number }>): Array<[number, number]> {
+  const segs: Array<[number, number]> = [];
+  let from = 160;
+  for (const r of rows.filter((q) => q.x < x).sort((p, q) => p.y - q.y)) {
+    if (r.y - 16 > from) segs.push([from, r.y - 16]);
+    from = r.y + 12;
+  }
+  if (from < 420) segs.push([from, 420]);
+  return segs;
+}
+
 function StepNested({ labels: L, stepT }: { labels: PyConditionsLabels; stepT: number }) {
   const t = clamp01(stepT);
   /* the dive: level 0 → 1 → 2, dwell on each row, then climb back */
@@ -312,7 +325,10 @@ function StepNested({ labels: L, stepT }: { labels: PyConditionsLabels; stepT: n
         <Lbl x={88} y={150} size={12} fill={INK2}>{L.indentation}</Lbl>
         {[140, 200, 260].map((x, i) => (
           <g key={x}>
-            <line x1={x} y1={160} x2={x} y2={420} stroke="var(--hairline)" strokeWidth={1.2} strokeDasharray="3 6" />
+            {/* a lane stops where a shallower row's code runs across it */}
+            {rulerSegs(x, rows).map(([y1, y2]) => (
+              <line key={y1} x1={x} y1={y1} x2={x} y2={y2} stroke="var(--hairline)" strokeWidth={1.2} strokeDasharray="3 6" />
+            ))}
             <Lbl x={x} y={150} size={12} fill={INK2}>{`${i + 1}`}</Lbl>
           </g>
         ))}

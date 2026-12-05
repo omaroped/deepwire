@@ -15,7 +15,7 @@ import { motion } from "framer-motion";
 import { Lbl, Chip, Check } from "../shared";
 import type { RbSafetyLabels } from "./rb-safety-scene-labels";
 import { WorkerGlyph, ScaleGlyph, arcPath } from "./rb-safety-kit";
-import { ArmGlyph, MobileRobotGlyph, fitView, makeView, q2, fmtLen, type View } from "./rb-kit";
+import { ArmGlyph, MobileRobotGlyph, fitView, makeView, q2, fmtLen, ringAvoid, type View } from "./rb-kit";
 import {
   ARM_WARN_M, ARM_STOP_M, ROVER_WARN_M, ROVER_STOP_M,
   ARM_AT_M, ROVER_HOME, ARM_LINKS,
@@ -209,7 +209,8 @@ function MSss({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number }) {
         <circle cx={armBase.x} cy={armBase.y} r={ringPx(ARM_WARN_M)} fill="none" stroke={AMBER} strokeWidth={1.8} strokeDasharray="6 4" opacity={0.7} />
         <circle cx={armBase.x} cy={armBase.y} r={ringPx(ARM_STOP_M)} fill="none" stroke={DANGER} strokeWidth={1.8} opacity={0.7} />
         <ArmGlyph q={[interpKeys(DECEL_T, DECEL_Q1, 0.9), interpKeys(DECEL_T, DECEL_Q2, 0.9)]}
-          links={ARM_LINKS as unknown as number[]} view={M_ARM_AT} lang={L.lang} />
+          links={ARM_LINKS as unknown as number[]} view={M_ARM_AT} lang={L.lang}
+          avoid={[...ringAvoid(armBase, ringPx(ARM_STOP_M)), ...ringAvoid(armBase, ringPx(ARM_WARN_M))]} />
 
         <circle cx={roverC.x} cy={roverC.y} r={ringPx(ROVER_WARN_M)} fill="none" stroke={AMBER} strokeWidth={1.8} strokeDasharray="6 4" opacity={0.7} />
         <circle cx={roverC.x} cy={roverC.y} r={ringPx(ROVER_STOP_M)} fill="none" stroke={DANGER} strokeWidth={1.8} opacity={0.7} />

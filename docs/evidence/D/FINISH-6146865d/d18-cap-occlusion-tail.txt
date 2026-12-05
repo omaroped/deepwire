@@ -1,0 +1,3 @@
+· en-360-s5-py-libraries no-card (nothing in-scene that could hide the scene)
+
+d18-cap-occlusion: PASS — 900 rows (320 no-card) — docs/evidence/D/D18-cap-occlusion/law-green-both.txt

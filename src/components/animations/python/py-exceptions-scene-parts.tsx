@@ -125,7 +125,8 @@ export function StepElseFinally({ labels: L }: { labels: PyExceptionsLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.5 }}>
         <path d="M 376 290 C 420 310 440 330 476 348" fill="none" stroke={DANGER} strokeWidth={2.2} strokeDasharray="6 4" />
         <ArrowHead x={486} y={352} rot={28} color={DANGER} />
-        <Lbl x={430} y={322} size={12} fill={DANGER}>
+        {/* below-left of the dashed lane (at 430,322 the lane ran through it) */}
+        <Lbl x={400} y={346} size={12} fill={DANGER}>
           {L.errorLane}
         </Lbl>
       </motion.g>

@@ -209,12 +209,13 @@ function StepRead({ labels: L }: { labels: PyFilesLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s3Hint}</Lbl>
 
-      {/* the written file (left) */}
+      {/* the written file (left) — its lines start under the folded
+          corner (at y 280 the fold crossed the first line) */}
       <Fade delay={0.25}>
         <FileGlyph x={185} y={300} lines={false} />
         <Lbl x={185} y={232} size={12.5} anchor="middle" fill="var(--ink-2)">data.txt</Lbl>
         {lines.map((ln, i) => (
-          <Lbl key={ln} x={185} y={280 + i * 22} size={12} anchor="middle" fill="var(--ink-2)">{ln}</Lbl>
+          <Lbl key={ln} x={185} y={292 + i * 20} size={12} anchor="middle" fill="var(--ink-2)">{ln}</Lbl>
         ))}
       </Fade>
 
@@ -272,9 +273,10 @@ function StepRead({ labels: L }: { labels: PyFilesLabels }) {
           rows={[{ name: "data", value: `\u2066"\u2068${lines[0]}\u2069\\n…"\u2069`, fresh: true }]} />
       </Fade>
 
-      {/* what each call returns */}
+      {/* what each call returns — centred right of the chips so the pour
+          routes pass left of the arrows (at x 400 they crossed them) */}
       {[{ y: 224, t: full5 }, { y: 338, t: PY_FILES_SCENE_T6 }, { y: 452, t: PY_FILES_SCENE_T7 }].map((r, i) => (
-        <ResultRow key={i} x={400} y={r.y} delay={[1.8, 2.55, 3.75][i]} color={ROW_C[i]} text={r.t} />
+        <ResultRow key={i} x={440} y={r.y} delay={[1.8, 2.55, 3.75][i]} color={ROW_C[i]} text={r.t} />
       ))}
     </motion.g>
   );

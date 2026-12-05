@@ -362,10 +362,12 @@ function StepCommunity({ labels: L }: { labels: PyLibrariesLabels }) {
         ]} />
         <PyVarsTable x={690} y={400} w={220} title={L.varsTitle} rows={[{ name: "requests", value: "module" }, { name: "np", value: "module", fresh: true }]} />
       </motion.g>
-      <FooterChip x={480} y={478} label={L.verdict} color={GREEN} delay={3.3} fontSize={12.5} />
+      {/* the verdict pill has a fixed 230 u body and its check sits OUTSIDE
+          it: inside the measured pill the check ran over the EN words */}
+      <FooterChip x={466} y={478} label={L.verdict} color={GREEN} delay={3.3} fontSize={12.5} w={230} />
       <motion.g data-motion-map="verdict-check:community-check" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 3.6, duration: 0.3, ...EASE }} style={{ transformOrigin: "566px 478px" }}>
-        <Check x={566} y={478} size={16} color={GREEN} />
+        transition={{ delay: 3.6, duration: 0.3, ...EASE }} style={{ transformOrigin: "600px 478px" }}>
+        <Check x={600} y={478} size={16} color={GREEN} />
       </motion.g>
     </motion.g>
   );

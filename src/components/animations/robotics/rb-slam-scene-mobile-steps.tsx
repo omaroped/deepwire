@@ -215,44 +215,51 @@ export function MStepClosure({ labels: L, stepT }: MStepProps) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <Room walls={WALLS} view={VIEW} />
-        <g transform={`translate(${gx} ${gy})`} opacity={0.9 - 0.7 * pullT}>
-          <Outline color={AMBER} width={4} dash="12 9" />
+        {/* PHONE-FIT (stage-fit-all): the believed outline starts at the
+            drift envelope (0.19 m down = 31 u) and its bottom wall ran past
+            the stage edge. One uniform frame transform for the whole map
+            (room, outline, graph) keeps the drift envelope inside the sheet;
+            every element shares it, so the picture stays to scale. */}
+        <g transform="translate(480 270) scale(0.94) translate(-480 -285)">
+          <Room walls={WALLS} view={VIEW} />
+          <g transform={`translate(${gx} ${gy})`} opacity={0.9 - 0.7 * pullT}>
+            <Outline color={AMBER} width={4} dash="12 9" />
+          </g>
+          {/* the pose graph: odom solid, retrace matches dashed cyan,
+              the loop edge dashed amber S9→S0 */}
+          {GRAPH_EDGES.map((e, i) => {
+            const a = node(e.i);
+            const b = node(e.j);
+            const solid = e.kind === "odom";
+            return (
+              <line
+                key={i}
+                x1={a.x}
+                y1={a.y}
+                x2={b.x}
+                y2={b.y}
+                stroke={e.kind === "loop" ? AMBER : e.kind === "match" ? CYAN : "var(--ink-3)"}
+                strokeWidth={e.kind === "loop" ? 4 : 3}
+                strokeDasharray={solid ? undefined : e.kind === "loop" ? "10 8" : "7 7"}
+                opacity={solid ? 0.8 : 1}
+              />
+            );
+          })}
+          {/* scan-match highlight at the first recognized place */}
+          <Aura x={node(2).x} y={node(2).y} r={34} color={CYAN} pulse={false} peak={0.6} />
+          {STATIONS.map((_, k) => {
+            const s = node(k);
+            const start = k === 0;
+            return <circle key={k} cx={s.x} cy={s.y} r={start ? 20 : 16} fill="var(--card)" stroke={start ? GREEN : "var(--ink-2)"} strokeWidth={start ? 3.5 : 2.5} />;
+          })}
+          {/* FL1-w8 (rb-label-crossing): the start-node chip used to ride the
+              map at (300,486) — the apartment plan is dense enough that NO
+              wall-free slot exists for a phone-legible chip anywhere on the
+              stage (scanned 200×56 down to 120×44), and the bottom room's
+              wall crossed the digit bbox (the s4 ar+en@390 birth rows). The
+              naming moves to the panel below as a green pill — the stage
+              keeps the green-ringed start node; the color ties them. */}
         </g>
-        {/* the pose graph: odom solid, retrace matches dashed cyan,
-            the loop edge dashed amber S9→S0 */}
-        {GRAPH_EDGES.map((e, i) => {
-          const a = node(e.i);
-          const b = node(e.j);
-          const solid = e.kind === "odom";
-          return (
-            <line
-              key={i}
-              x1={a.x}
-              y1={a.y}
-              x2={b.x}
-              y2={b.y}
-              stroke={e.kind === "loop" ? AMBER : e.kind === "match" ? CYAN : "var(--ink-3)"}
-              strokeWidth={e.kind === "loop" ? 4 : 3}
-              strokeDasharray={solid ? undefined : e.kind === "loop" ? "10 8" : "7 7"}
-              opacity={solid ? 0.8 : 1}
-            />
-          );
-        })}
-        {/* scan-match highlight at the first recognized place */}
-        <Aura x={node(2).x} y={node(2).y} r={34} color={CYAN} pulse={false} peak={0.6} />
-        {STATIONS.map((_, k) => {
-          const s = node(k);
-          const start = k === 0;
-          return <circle key={k} cx={s.x} cy={s.y} r={start ? 20 : 16} fill="var(--card)" stroke={start ? GREEN : "var(--ink-2)"} strokeWidth={start ? 3.5 : 2.5} />;
-        })}
-        {/* FL1-w8 (rb-label-crossing): the start-node chip used to ride the
-            map at (300,486) — the apartment plan is dense enough that NO
-            wall-free slot exists for a phone-legible chip anywhere on the
-            stage (scanned 200×56 down to 120×44), and the bottom room's
-            wall crossed the digit bbox (the s4 ar+en@390 birth rows). The
-            naming moves to the panel below as a green pill — the stage
-            keeps the green-ringed start node; the color ties them. */}
       </MStage>
       <MPanel>
         <MHint text={L.s4Hint} />
@@ -277,49 +284,53 @@ export function MStepEverywhere({ labels: L }: MStepProps) {
   const home = VIEW.toScreen(GRAPH_NODES_RELAXED[0]);
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
-      {/* the §5 mini table pulled ONTO the first view (fold law S5, Director
-          ORDERS 18:22): the compact 3-column strip rides ABOVE the map — the
-          240 css stage window now shows the title + this strip + the map's
-          top band; the map's full sheet and the hint/coverage panel stay the
-          disclosed D18 scroll region. The desktop draws the same table
-          in-svg under the room (rb-slam-scene-steps.tsx TABLE_Y 450); the
-          phone map has no wall-free slot for it (the FL1-w8 scans) and
-          in-svg text at the phone scale renders under the 12 px law. The
-          SAME table the MPanel carried — moved verbatim, not duplicated. */}
       {/* the strip's line boxes are FIXED (h-4/h-8, leading-4): the Arabic
           webfont's taller metrics inflate leading-tight line boxes by ~2.4 px
           over EN, which tilted the s5 svg top by lang (rb-slam-phone-fit
           parity-s5) — fixed boxes make the strip height lang-independent.
           bothAtOnce is the 2-line cell in BOTH languages (verified strings),
           so h-8 fits it in either; overflow-visible paints, never clips. */}
-      <div dir="auto" data-dw-s5-table className="mb-1 grid grid-cols-3 overflow-hidden rounded-lg border border-[var(--hairline)] bg-[var(--card)] text-center">
-        <div className="border-e border-[var(--hairline)] px-1 py-1">
-          <div className="h-4 text-[12px] font-bold leading-4" style={{ color: CYAN }}>{L.colLoc}</div>
-          <div className="h-8 text-[12px] leading-4 text-[var(--ink-2)]">{L.poseQ}</div>
+      {/* PHONE-FIT (stage-fit-all, FINISH-LINE §5): the strip ABOVE a
+          full-width map pushed the map 57 px past the 240 css frame (and
+          far past the 184 css frame at 360) — the learner saw only its top
+          band. Redesigned for the phone, not shrunk: the same §5 table
+          becomes a column BESIDE the map (first in source = the inline
+          start: right in AR, left in EN), so title + table + the whole
+          map sit in the first view at 390 and 360. The column sits beside
+          the map, so its height no longer moves the map; the SLAM cell may
+          take a third line (EN at 360) instead of overflowing. */}
+      <div className="flex items-start gap-1.5">
+        <div dir="auto" data-dw-s5-table className="w-[40%] shrink-0 overflow-hidden rounded-lg border border-[var(--hairline)] bg-[var(--card)] text-center">
+          <div className="border-b border-[var(--hairline)] px-1 py-1">
+            <div className="h-4 text-[12px] font-bold leading-4" style={{ color: CYAN }}>{L.colLoc}</div>
+            <div className="h-4 text-[12px] leading-4 text-[var(--ink-2)]">{L.poseQ}</div>
+          </div>
+          <div className="border-b border-[var(--hairline)] px-1 py-1">
+            <div className="h-4 text-[12px] font-bold leading-4" style={{ color: VIOLET }}>{L.colMap}</div>
+            <div className="h-4 text-[12px] leading-4 text-[var(--ink-2)]">{L.mapQ}</div>
+          </div>
+          <div className="px-1 py-1">
+            <div className="h-4 text-[12px] font-bold leading-4" style={{ color: ACC }}>{L.colSlam}</div>
+            <div className="min-h-8 text-[12px] font-bold leading-4" style={{ color: ACC }}>{L.bothAtOnce}</div>
+          </div>
         </div>
-        <div className="border-e border-[var(--hairline)] px-1 py-1">
-          <div className="h-4 text-[12px] font-bold leading-4" style={{ color: VIOLET }}>{L.colMap}</div>
-          <div className="h-8 text-[12px] leading-4 text-[var(--ink-2)]">{L.mapQ}</div>
-        </div>
-        <div className="px-1 py-1">
-          <div className="h-4 text-[12px] font-bold leading-4" style={{ color: ACC }}>{L.colSlam}</div>
-          <div className="h-8 text-[12px] font-bold leading-4" style={{ color: ACC }}>{L.bothAtOnce}</div>
+        <div className="min-w-0 flex-1">
+          <MStage ariaLabel={L.title}>
+            <StageBg />
+            {/* the finished map + the true room + the rover home (relaxed = true) */}
+            <OccupancyGrid cells={mg.cells} cols={mg.cols} rows={mg.rows} res={mg.res} origin={GRID.origin} view={VIEW} />
+            <Room walls={WALLS} view={VIEW} />
+            <MobileRobotGlyph pose={GRAPH_NODES_RELAXED[0]} view={VIEW} />
+            <Check x={home.x + 52} y={home.y - 40} size={44} color={GREEN} />
+            {/* FL1-w8 (rb-label-crossing birth, s5 en@390/360): the coverage chip
+                rode the map's top-right corner and an interior wall (sw 5)
+                crossed the digits. The apartment plan is wall-dense everywhere
+                (scanned 200x56 down to 120x44 — no legal slot), so the number
+                moves to the panel below as an MRow; the stage keeps the clean
+                map, the home ring and the green Check. */}
+          </MStage>
         </div>
       </div>
-      <MStage ariaLabel={L.title}>
-        <StageBg />
-        {/* the finished map + the true room + the rover home (relaxed = true) */}
-        <OccupancyGrid cells={mg.cells} cols={mg.cols} rows={mg.rows} res={mg.res} origin={GRID.origin} view={VIEW} />
-        <Room walls={WALLS} view={VIEW} />
-        <MobileRobotGlyph pose={GRAPH_NODES_RELAXED[0]} view={VIEW} />
-        <Check x={home.x + 52} y={home.y - 40} size={44} color={GREEN} />
-        {/* FL1-w8 (rb-label-crossing birth, s5 en@390/360): the coverage chip
-            rode the map's top-right corner and an interior wall (sw 5)
-            crossed the digits. The apartment plan is wall-dense everywhere
-            (scanned 200x56 down to 120x44 — no legal slot), so the number
-            moves to the panel below as an MRow; the stage keeps the clean
-            map, the home ring and the green Check. */}
-      </MStage>
       <MPanel>
         <MHint text={L.s5Hint} />
         <MRow label={L.coverage} value={`${numIn(L.lang, String(Math.round(mapCoverage(GRID_STAGES[10]) * 100)))}%`} color={ACC} />

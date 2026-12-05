@@ -77,3 +77,13 @@ export function badgeClearance(
   }
   return min;
 }
+
+/** a host-drawn ring (e.g. a safety-zone circle) as chords for ArmGlyph's
+ *  `avoid` list, so a joint badge never sits on the ring. 48 chords keep
+ *  the chord-to-arc gap under 0.3 u for every ring radius drawn in a scene. */
+export function ringAvoid(c: { x: number; y: number }, r: number, n = 48) {
+  return Array.from({ length: n }, (_, i) => ({
+    a: pol(c.x, c.y, r, (i * 2 * Math.PI) / n),
+    b: pol(c.x, c.y, r, ((i + 1) * 2 * Math.PI) / n),
+  }));
+}

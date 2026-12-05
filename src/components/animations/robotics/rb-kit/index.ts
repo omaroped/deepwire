@@ -2,6 +2,7 @@
    Scenes import from here; nothing reaches past this file. */
 export { AxisTriad, FRAME_COLORS, type FrameId } from "./frames";
 export { ArmGlyph, SPECIMEN_ARM_POSES, type ArmGlyphProps } from "./ArmGlyph";
+export { ringAvoid } from "./arm-glyph-geometry";
 export { MobileRobotGlyph, MobileRobotSide, type MobileRobotGlyphProps, type MobileRobotPose } from "./MobileRobotGlyph";
 export { Landmark, OccupancyGrid, Room, squareRoomWalls, useOccupancyGuard, type OccupancyGridProps } from "./World";
 export { covarianceToEllipse, footprintInOccupied, rayHits, raySegmentHit, type OccupancyGridModel, type Segment } from "./geometry";

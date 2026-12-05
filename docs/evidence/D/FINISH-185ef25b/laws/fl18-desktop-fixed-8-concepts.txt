@@ -1,0 +1,33 @@
+✓ fl18-desktop: course networking enumerated (fail-closed floor 15)
+✓ fl18-desktop: course robotics enumerated (fail-closed floor 15)
+✓ fl18-desktop: course python enumerated (fail-closed floor 15)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (networking+robotics+python, 8 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  · ar@1440 robotics/rb-kinematics: done
+  · ar@1440 robotics/rb-safety: done
+  · en@1440 robotics/rb-kinematics: done
+  · en@1440 robotics/rb-safety: done
+  · ar@1440 python/py-conditions: done
+  · ar@1440 python/py-loops: done
+  · ar@1440 python/py-dicts: done
+  · ar@1440 python/py-files: done
+  · ar@1440 python/py-exceptions: done
+  · ar@1440 python/py-libraries: done
+  · en@1440 python/py-conditions: done
+  · en@1440 python/py-loops: done
+  · en@1440 python/py-dicts: done
+  · en@1440 python/py-files: done
+  · en@1440 python/py-exceptions: done
+  · en@1440 python/py-libraries: done
+✓ FL18 desktop ratchet: no new failing sites outside the frozen birth list (195 keys)
+✓ FL18 desktop ratchet: every key's red count only shrank
+✓ FL18 desktop contracts: every drawn open cell carries its g/h pair (>= 4 px badge air) + the AR title anchors right
+  census rows → /tmp/lawrun/fl18o-b/fl18-desktop-census.json
+  catalog → /tmp/lawrun/fl18o-b/law-red.txt
+fl18-desktop-label-crossing: 8 concepts × 1440 px × ar+en — 0 finding row(s) across 0 concepts
+fl18-desktop-label-crossing: ✓ bbox ∩ polyline = ∅ and label ∩ label = ∅ on every scanned 1440 frame

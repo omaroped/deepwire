@@ -28,7 +28,7 @@ import { Scene, Lbl, Chip, Check, Aura } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbSafetyLabels } from "./rb-safety-scene-labels";
 import { WorkerGlyph, ScaleGlyph, arcPath } from "./rb-safety-kit";
-import { ArmGlyph, MobileRobotGlyph, fitView, makeView, q2, fmtLen, type View } from "./rb-kit";
+import { ArmGlyph, MobileRobotGlyph, fitView, makeView, q2, fmtLen, ringAvoid, type View } from "./rb-kit";
 import {
   ARM_WARN_M, ARM_STOP_M, ROVER_WARN_M, ROVER_STOP_M,
   ARM_AT_M, ROVER_HOME, ARM_LINKS,
@@ -57,10 +57,18 @@ const FLOOR_Y = 396;
 const ARM_VIEW: View = (() => {
   const r = ARM_LINKS[0] + ARM_LINKS[1];
   const v = fitView({ minX: -r - 0.06, minY: -0.02, maxX: r + 0.06, maxY: r + 0.14 }, 300, 236, 16);
-  return makeView({ x: v.origin.x, y: v.origin.y }, v.pxPerM);
+  /* origin-free: both arm steps place the base with a translate group at
+     ARM_BASE_PX, so a fitView origin here drew the arm a second offset
+     away (below the floor, off its own zone arcs) */
+  return makeView({ x: 0, y: 0 }, v.pxPerM);
 })();
 /* the arm's base lands here on the floor line (screen px, derived once) */
-const ARM_BASE_PX = { x: 360, y: FLOOR_Y - q2(0.12 * ARM_VIEW.pxPerM) };
+/* the kit pedestal is 24 u tall: its ground line sits ON the floor line */
+const ARM_BASE_PX = { x: 360, y: FLOOR_Y - 24 };
+
+/* the scene's long floor line in the arm group's local frame (the kit
+   only knows its own short ground line), so no joint badge sits on it */
+const FLOOR_AVOID = [{ a: { x: -400, y: FLOOR_Y - ARM_BASE_PX.y }, b: { x: 600, y: FLOOR_Y - ARM_BASE_PX.y } }];
 
 /* the old swing choreography now lives in the pure zones module —
    the scene, the phone composition and the law test read ONE source */
@@ -137,6 +145,7 @@ function StepCaged({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: numbe
           links={ARM_LINKS as unknown as number[]}
           view={ARM_VIEW}
           lang={L.lang}
+          avoid={FLOOR_AVOID}
         />
       </g>
 
@@ -202,6 +211,7 @@ function StepCobot({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: numbe
           links={ARM_LINKS as unknown as number[]}
           view={ARM_VIEW}
           lang={L.lang}
+          avoid={FLOOR_AVOID}
         />
       </g>
 
@@ -295,7 +305,8 @@ function StepSss({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: number 
           origin-carrying view would draw the arm off its rings */}
       <circle cx={armBase.x} cy={armBase.y} r={ringPx(ARM_WARN_M)} fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="7 5" opacity={0.7} />
       <circle cx={armBase.x} cy={armBase.y} r={ringPx(ARM_STOP_M)} fill="none" stroke={DANGER} strokeWidth={2} opacity={0.7} />
-      <ArmGlyph q={[interpKeys(DECEL_T, DECEL_Q1, 0.9), interpKeys(DECEL_T, DECEL_Q2, 0.9)]} links={ARM_LINKS as unknown as number[]} view={ARM_AT} lang={L.lang} />
+      <ArmGlyph q={[interpKeys(DECEL_T, DECEL_Q1, 0.9), interpKeys(DECEL_T, DECEL_Q2, 0.9)]} links={ARM_LINKS as unknown as number[]} view={ARM_AT} lang={L.lang}
+        avoid={[...ringAvoid(armBase, ringPx(ARM_STOP_M)), ...ringAvoid(armBase, ringPx(ARM_WARN_M))]} />
 
       {/* the rover + its TRUE rings (drawn from the module radii) */}
       <circle cx={roverC.x} cy={roverC.y} r={ringPx(ROVER_WARN_M)} fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="7 5" opacity={0.7} />
@@ -309,11 +320,12 @@ function StepSss({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: number 
 
       {/* the zone legend — the radii printed FROM the module (fmtLen),
           never hand-typed prose digits (the D8 prose-number law).
-          Sits under the yard's left edge: at the old (190,150/184) the
-          stop chip ran 0.47 under the arm's joint badge (the 1440 s4
-          overlap the regate caught) */}
-      <Chip x={250} y={466} label={`${L.warnWord} ${fmtLen(ARM_WARN_M, L.lang)} · ${fmtLen(ROVER_WARN_M, L.lang)}`} color={AMBER} fontSize={12} h={26} />
-      <Chip x={250} y={498} label={`${L.stopWord} ${fmtLen(ARM_STOP_M, L.lang)} · ${fmtLen(ROVER_STOP_M, L.lang)}`} color={DANGER} fontSize={12} h={26} />
+          Sits in the clear band under the arm's warning ring: at the old
+          (190,150/184) the stop chip ran under the arm's joint badge, and
+          at (250,466/498) it sat on the drawing title block (the 1440 s4
+          rb-label-crossing rows) */}
+      <Chip x={250} y={334} label={`${L.warnWord} ${fmtLen(ARM_WARN_M, L.lang)} · ${fmtLen(ROVER_WARN_M, L.lang)}`} color={AMBER} fontSize={12} h={26} />
+      <Chip x={250} y={366} label={`${L.stopWord} ${fmtLen(ARM_STOP_M, L.lang)} · ${fmtLen(ROVER_STOP_M, L.lang)}`} color={DANGER} fontSize={12} h={26} />
 
       {/* right panel: the speed bar steps down at the ring crossings —
           its slow tick sits at 146·SLOW_MPS, from the module */}

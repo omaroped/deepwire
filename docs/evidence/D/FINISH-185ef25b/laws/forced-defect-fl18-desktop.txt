@@ -1,0 +1,28 @@
+✓ fl18-desktop: course networking enumerated (fail-closed floor 15)
+✓ fl18-desktop: course robotics enumerated (fail-closed floor 15)
+✓ fl18-desktop: course python enumerated (fail-closed floor 15)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ the corpus is present (networking+robotics+python, 1 concepts in this run)
+✓ selftest: the injector ran on a live stage
+✓ selftest: the injected wire-through-label FIRES
+✓ selftest: the injected overlapping-label pair FIRES
+✓ selftest: the occluded crossing (opaque box over stroke) stays SILENT
+  RED py-loops s4 ar@1440 [label-crosses-line] «a» (401,492) crossed by a line sw=3.0 near (402,502)
+  RED py-loops s4 ar@1440 [label-crosses-line] «b» (547,492) crossed by a line sw=3.0 near (547,502)
+  RED py-loops s4 ar@1440 [label-crosses-line] «c» (694,492) crossed by a line sw=3.0 near (695,502)
+  RED py-loops s4 ar@1440 [label-crosses-line] «d» (839,492) crossed by a line sw=3.0 near (839,502)
+  RED py-loops s4 ar@1440 [label-crosses-line] «e» (985,492) crossed by a line sw=3.0 near (987,502)
+  · ar@1440 python/py-loops: done
+  RED py-loops s4 en@1440 [label-crosses-line] «a» (401,492) crossed by a line sw=3.0 near (402,502)
+  RED py-loops s4 en@1440 [label-crosses-line] «b» (547,492) crossed by a line sw=3.0 near (547,502)
+  RED py-loops s4 en@1440 [label-crosses-line] «c» (694,492) crossed by a line sw=3.0 near (695,502)
+  RED py-loops s4 en@1440 [label-crosses-line] «d» (839,492) crossed by a line sw=3.0 near (839,502)
+  RED py-loops s4 en@1440 [label-crosses-line] «e» (985,492) crossed by a line sw=3.0 near (987,502)
+  · en@1440 python/py-loops: done
+✓ FL18 desktop contracts: every drawn open cell carries its g/h pair (>= 4 px badge air) + the AR title anchors right
+  census rows → /tmp/lawrun/fdo/fl18-desktop-census.json
+  catalog → /tmp/lawrun/fdo/law-red.txt
+  label-crosses-line: 10
+fl18-desktop-label-crossing: 1 concepts × 1440 px × ar+en — 10 finding row(s) across 1 concepts (worst: py-loops = 10) — 2 birth frame(s) in /tmp/dw-fl18-shots-T03jim
+fl18-desktop-label-crossing: ✗ findings above — fix the desktop scenes by class, one class per commit, evidence per the claim

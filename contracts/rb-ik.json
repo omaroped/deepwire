@@ -6,10 +6,10 @@
     {
       "id": "question-flip",
       "kind": "textPresent",
-      "match": "العكسية: الهدف معلوم والزوايا مجهولة",
+      "match": "ما الزوايا التي تُوصل القابض إلى هنا؟",
       "step": 0,
       "stepT": 1,
-      "note": "the flip: target pinned, angles unknown"
+      "note": "the flip: the target is pinned, the angles are the unknown"
     },
     {
       "id": "elbow-up",
@@ -23,33 +23,52 @@
       "id": "elbow-down",
       "kind": "textPresent",
       "match": "مرفق لأسفل",
-      "step": 1,
+      "step": 2,
       "stepT": 1,
-      "note": "solution two: elbow down — same reach, equal answer"
+      "note": "solution two: elbow down — same target, equal answer"
     },
     {
       "id": "reach-boundary",
       "kind": "textPresent",
-      "match": "حد النطاق",
-      "step": 2,
-      "stepT": 1,
-      "note": "the target crosses the reach boundary — the arm straightens"
-    },
-    {
-      "id": "boundary-distance",
-      "kind": "textPresent",
-      "match": "d = 150",
-      "step": 2,
-      "stepT": 1,
-      "note": "the unreachable target's distance is shown honestly"
-    },
-    {
-      "id": "harder-than-forward",
-      "kind": "textPresent",
-      "match": "العكسية: معادلات تخمين فتخمين",
+      "match": "لا حلّ — خارج المدى",
       "step": 3,
       "stepT": 1,
-      "note": "forward is direct math; inverse iterates guess after guess"
+      "note": "the target leaves the reach ring — no angles exist"
+    },
+    {
+      "id": "inner-hole-radius",
+      "kind": "readoutEquals",
+      "match": {
+        "text": "|l2 − l1|"
+      },
+      "expr": "l1 - l2",
+      "consts": {
+        "l1": 0.5,
+        "l2": 0.4
+      },
+      "step": 3,
+      "stepT": 1,
+      "lang": "en",
+      "tol": 0.006,
+      "note": "the inner unreachable hole has radius |l2 − l1| = 0.10 m for l1 = 0.50, l2 = 0.40"
+    },
+    {
+      "id": "law-of-cosines",
+      "kind": "readoutEquals",
+      "match": {
+        "text": "cos γ"
+      },
+      "expr": "(l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2)",
+      "consts": {
+        "l1": 0.5,
+        "l2": 0.4,
+        "d": 0.41
+      },
+      "step": 1,
+      "stepT": 1,
+      "lang": "en",
+      "tol": 0.006,
+      "note": "IK by the law of cosines with the real numbers: cos γ = (l1² + l2² − d²)/(2·l1·l2) = 0.60"
     },
     {
       "id": "elbow-solutions-order",
@@ -65,9 +84,9 @@
         }
       ],
       "axis": "y",
-      "step": 1,
+      "step": 2,
       "stepT": 1,
-      "note": "the elbow-up solution sits above elbow-down — two equal answers to the same target, and the solver picks"
+      "note": "the elbow-up card sits above elbow-down — two equal answers to the same target, and the solver picks"
     }
   ]
 }

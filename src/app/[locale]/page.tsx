@@ -35,6 +35,7 @@ import { useCatalog } from "@/components/platform/catalog-provider";
 import { GENERATED_COURSES } from "@/generated/manifest";
 import { labMeta } from "@/lib/playground/meta";
 import { localeConceptPath } from "@/lib/i18n/locale-path";
+import { usePaletteStore } from "@/stores/palette";
 const CommandPalette = dynamic(
   () => import("@/components/platform/command-palette").then((m) => m.CommandPalette),
   { ssr: false }
@@ -153,23 +154,21 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
   const catalog = useCatalog();
 
   /* palette & glossary surface state */
-  const [paletteOpen, setPaletteOpen] = useState(false);
+  /* ⌘K / Ctrl+K lives in the layout (PaletteHotkey) and writes the
+     palette store, so a press while this page re-mounts after a
+     concept overlay closes is kept, not dropped. */
+  const paletteOpen = usePaletteStore((s) => s.open);
+  const setPaletteOpen = usePaletteStore((s) => s.setOpen);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   /* analytics dashboard surface state */
   const [analyticsOpen, setAnalyticsOpen] = useState(false);
 
-  /* global ⌘K / Ctrl+K toggles the palette */
+  /* the palette and the glossary never share the screen */
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setGlossaryOpen(false);
-        setPaletteOpen((v) => !v);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+    if (paletteOpen) setGlossaryOpen(false);
+  }, [paletteOpen]);
+  /* leaving the landing closes the palette (it renders only here) */
+  useEffect(() => () => usePaletteStore.getState().setOpen(false), []);
 
   /* Q8.3 — the single navigate() every handler calls (see NavigateTarget).
      Each kind keeps its pre-Q8.3 side effects exactly: concept = guarded

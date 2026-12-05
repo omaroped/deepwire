@@ -34,9 +34,9 @@
     {
       "id": "decapsulation",
       "kind": "textPresent",
-      "match": "التعرية (Decapsulation)",
+      "match": "التعرية",
       "step": 4,
-      "note": "each layer strips its peer's envelope on the way up"
+      "note": "each layer strips its peer's envelope on the way up — the decapsulation chip"
     }
   ]
 }

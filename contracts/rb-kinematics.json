@@ -6,9 +6,10 @@
     {
       "id": "link-length",
       "kind": "textPresent",
-      "match": "96 mm",
+      "match": "l1 = 0.42 m",
       "step": 0,
       "stepT": 1,
+      "lang": "en",
       "note": "the chain's rigid links carry their length"
     },
     {
@@ -30,48 +31,41 @@
     {
       "id": "position-out",
       "kind": "textPresent",
-      "match": "(660, 404)",
+      "match": "(0.63, 0.67) m",
       "step": 2,
       "stepT": 1,
+      "lang": "en",
       "note": "one certain tip position comes out of the angle set"
     },
     {
       "id": "workspace-radius",
       "kind": "textPresent",
-      "match": "R 226",
-      "step": 3,
+      "match": "R = 0.99 m",
+      "step": 4,
       "stepT": 1,
+      "lang": "en",
       "note": "the reach ring: inside reachable, beyond impossible"
     },
     {
-      "id": "dof-climb",
+      "id": "dof-count",
       "kind": "textPresent",
-      "match": "3 → 6",
-      "step": 4,
+      "match": "ثلاث حركات مستقلة = ثلاث درجات حرية",
+      "step": 1,
       "stepT": 1,
-      "note": "position needs three numbers, orientation three more — six joints suffice"
+      "note": "three independent joint arcs = three DOF (replaces the retired 3 → 6 climb)"
     },
     {
-      "id": "position-axes-order",
+      "id": "fk-terms-order",
       "kind": "textOrder",
       "texts": [
-        {
-          "text": "x",
-          "exact": true
-        },
-        {
-          "text": "y",
-          "exact": true
-        },
-        {
-          "text": "z",
-          "exact": true
-        }
+        "l1·cos q1",
+        "+ l2·cos(q1+q2)",
+        "+ l3·cos(q1+q2+q3)"
       ],
       "axis": "y",
-      "step": 4,
+      "step": 3,
       "stepT": 1,
-      "note": "position's three numbers stack x→y→z, mirrored by orientation's R→P→Y — six numbers, six DOF"
+      "note": "the FK term ledger stacks joint 1 → 2 → 3 top to bottom: each joint adds its term to the running sum"
     }
   ]
 }

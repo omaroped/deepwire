@@ -75,12 +75,22 @@ if (!tlsTitle) fail("deep-link overlay failed");
 else ok("deep-link ?c=tls opens (title: " + tlsTitle.slice(0, 20) + "…)");
 
 /* 4 — palette (⌘K lazy chunk) */
+/* Regression (first ⌘K lost after an overlay closes): closing the
+   overlay navigates back to the landing, which re-mounts behind a
+   Suspense boundary. Press ONCE as soon as the overlay is gone — often
+   while the landing is still suspended — and never press again: a
+   retry would hide a dropped press. The palette must open from that
+   single press. */
 await page.keyboard.press("Escape");
-await page.waitForTimeout(300);
+await page.waitForSelector('[role="dialog"][aria-modal="true"]', { state: "detached", timeout: 10000 });
+const landingMounted = (await page.locator("main h1").count()) > 0;
 await page.keyboard.press("Control+k");
-await page.waitForTimeout(1200);
-const cmdInput = await page.locator('[cmdk-input], input[placeholder]').count();
-if (cmdInput < 1) fail("command palette did not open");
+const cmdInput = await page
+  .waitForSelector("[cmdk-input]", { timeout: 8000 })
+  .then(() => 1)
+  .catch(() => 0);
+console.log("    (single ⌘K press; landing " + (landingMounted ? "already mounted" : "still re-mounting") + " at the press)");
+if (cmdInput < 1) fail("command palette did not open (single ⌘K after the overlay closed)");
 else {
   ok("⌘K palette opens (lazy chunk)");
   await page.keyboard.type("tls");

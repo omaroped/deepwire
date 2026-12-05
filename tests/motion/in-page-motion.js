@@ -302,9 +302,18 @@ function countFlips(pos, fps) {
 }
 function overshootPct(pos) {
   const k = Math.max(1, Math.floor(pos.length * 0.1));
-  const rest = median(pos.slice(pos.length - k));
-  const rising = pos[0] < rest; /* approached the rest from below? */
+  const tail = pos.slice(pos.length - k);
   const travel = Math.abs(maxArr(pos) - minArr(pos)) || 1;
+  /* The rest pose is the tail median only when the tail has settled.
+     A mover still travelling when the window ends (py-loops' linear
+     magnifier sweep) has a moving tail whose median trails the last
+     position, so a monotone sweep used to read as overshoot. Then the
+     rest is the LAST sample instead: a monotone sweep has its extreme
+     there (0 %), while a mover that went past and is coming back still
+     shows the excursion beyond where it is now. */
+  const settled = maxSpan(tail) / travel <= 0.02;
+  const rest = settled ? median(tail) : pos[pos.length - 1];
+  const rising = pos[0] < rest; /* approached the rest from below? */
   const over = rising ? maxArr(pos) - rest : rest - minArr(pos);
   return Math.max(0, over) / travel;
 }

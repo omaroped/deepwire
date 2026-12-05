@@ -27,15 +27,17 @@
       "note": "the with statement's promise"
     },
     {
-      "id": "loop-lines-in-order",
+      "id": "loop-write-before-read",
       "kind": "loopOrder",
       "a": {
-        "text": "line 1 ✓"
+        "text": "السطر الأول",
+        "exact": true
       },
       "b": {
-        "text": "line 3 ✓"
+        "text": "\"السطر الأول\"",
+        "exact": true
       },
-      "note": "the loop reads the file line by line — 1 before 2 before 3"
+      "note": "the line lands in data.txt BEFORE print(f.read()) shows it in the output"
     }
   ]
 }

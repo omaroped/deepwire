@@ -30,10 +30,10 @@
     {
       "id": "message-rate",
       "kind": "textPresent",
-      "match": "عشرات الرسائل في الثانية",
+      "match": "على الحديد: ٣٠ صورة",
       "step": 2,
       "stepT": 1,
-      "note": "the wires carry dozens of messages per second"
+      "note": "on metal the wires carry 30 images and 20 speed commands every second"
     },
     {
       "id": "sim-swap",
@@ -46,7 +46,11 @@
     {
       "id": "tf-tree-levels",
       "kind": "textOrder",
-      "texts": ["world", "base", "camera"],
+      "texts": [
+        "world",
+        "base",
+        "camera"
+      ],
       "axis": "y",
       "step": 4,
       "stepT": 1,

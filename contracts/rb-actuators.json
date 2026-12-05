@@ -6,43 +6,80 @@
     {
       "id": "pwm-chain",
       "kind": "textPresent",
-      "match": "PWM",
-      "step": 0,
-      "stepT": 1,
-      "note": "the speed command enters as PWM duty (75% shown)"
-    },
-    {
-      "id": "brush-wear-counter",
-      "kind": "textPresent",
-      "match": "24 / 130",
+      "match": "معاين PWM",
       "step": 1,
       "stepT": 1,
-      "note": "the brush wear counter — lifetime decided by abrasion, not magic"
+      "note": "the speed command enters as PWM duty, read on the scope"
     },
     {
-      "id": "brushless-air-gap",
-      "kind": "textPresent",
-      "match": "الفجوة الهوائية",
+      "id": "dc-duty-speed",
+      "kind": "readoutEquals",
+      "match": {
+        "text": "rad/s"
+      },
+      "expr": "duty * wmax",
+      "consts": {
+        "duty": 1,
+        "wmax": 12
+      },
+      "step": 1,
+      "stepT": 1,
+      "lang": "en",
+      "note": "brushed DC: ω = duty × ω_max (100% duty → 12.0 rad/s; at stepT 0.5 the AR scene shows 62.5% → 7.5)"
+    },
+    {
+      "id": "servo-pulse-angle",
+      "kind": "readoutEquals",
+      "match": {
+        "text": "µs →"
+      },
+      "expr": "(pulse - p0) / span * 180",
+      "consts": {
+        "pulse": 2500,
+        "p0": 500,
+        "span": 2000
+      },
       "step": 2,
       "stepT": 1,
-      "note": "brushless anatomy: stator/rotor separated by the air gap"
+      "lang": "en",
+      "note": "servo: the pulse width commands the angle, 500–2500 µs maps onto 0–180° (2500 µs → 180.0°)"
     },
     {
       "id": "servo-closed-loop",
       "kind": "textPresent",
-      "match": "حلقة مغلقة داخل العلبة",
+      "match": "مقسّم الزاوية",
+      "step": 2,
+      "stepT": 1,
+      "note": "the servo's feedback lives inside the box: the potentiometer witnesses the angle"
+    },
+    {
+      "id": "stepper-count-angle",
+      "kind": "readoutEquals",
+      "match": {
+        "text": "pulses →"
+      },
+      "expr": "n * deg",
+      "consts": {
+        "n": 20,
+        "deg": 1.8
+      },
       "step": 3,
       "stepT": 1,
-      "note": "the servo's feedback loop lives inside the box"
+      "lang": "en",
+      "note": "stepper: every pulse is one counted 1.8° step — 20 pulses → 36.0°"
     },
     {
       "id": "table-rows-order",
       "kind": "textOrder",
-      "texts": ["الثمن", "القوة والعمر", "الدقة"],
+      "texts": [
+        "العزم",
+        "السرعة",
+        "الدقة"
+      ],
       "axis": "y",
       "step": 4,
       "stepT": 1,
-      "note": "the comparison table stacks cost → strength/life → precision top to bottom"
+      "note": "the comparison sheet stacks torque → speed → precision top to bottom"
     },
     {
       "id": "no-family-wins",

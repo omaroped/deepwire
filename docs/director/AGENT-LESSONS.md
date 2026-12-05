@@ -103,3 +103,17 @@ caught, the rule that now prevents it.
     py-d15c-panel pins; both surfaced only in the last full test:ci pass.
     *Rule:* before committing a text or position edit, `grep -rln <concept>
     tests/ci` and run every law that names the concept, not only the phone-fit one.
+
+## Environment
+
+22. **LFS filter noise and stash.** The image's git LFS filter (`--skip`) shows the
+    committed raw PNGs under `tests/visual/sheets` as modified, so `gates:ci`
+    failed on its `git diff --exit-code` step and a `git stash` swallowed them.
+    *Rule:* in a fresh container run `git config filter.lfs.clean cat; git config
+    filter.lfs.smudge cat; git config filter.lfs.process ""; git config
+    filter.lfs.required false; git checkout -- tests/visual/sheets` (local config
+    only), and never `git stash` the whole tree.
+23. **Symlinked node_modules in a law worktree.** Turbopack refuses a
+    `node_modules` symlink that points outside the worktree, so every law that
+    rebuilt failed in 3 s. *Rule:* copy node_modules (`cp -a`) into each slice
+    worktree.

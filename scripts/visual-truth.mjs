@@ -234,11 +234,11 @@ function pageChecks(rootSelector) {
     if (!/[\u0600-\u06FF]/.test(t)) continue;
     if (effOpacity(el) < 0.35) continue;
     if (el.closest("[data-dw-code]")) continue;
-    const cs = getComputedStyle(el);
-    const dir = cs.direction;
-    const fam = cs.fontFamily;
+    const { direction: dir, fontFamily: fam } = getComputedStyle(el);
     const arabicFont = /arabic|tajawal|plex/i.test(fam);
-    if (dir !== "rtl" || !arabicFont) bidi.push({ kind: "bidi", text: t.slice(0, 30), dir, font: fam.slice(0, 60) });
+    /* numerals only (U+0660-066D: Arabic-Indic digits + separators, UBA class AN, no strong direction): «٤٢°» is right in an ltr run; the font rule still holds */
+    const rtlNeeded = /[\u0600-\u065F\u066E-\u06FF]/.test(t);
+    if ((rtlNeeded && dir !== "rtl") || !arabicFont) bidi.push({ kind: "bidi", text: t.slice(0, 30), dir, font: fam.slice(0, 60) });
   }
 
   /* 12:20 verdict — text ⊂ stage: a visible svg text node whose bbox

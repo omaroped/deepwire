@@ -120,10 +120,11 @@ function MMachine({ x, y, w, h, label }: { x: number; y: number; w: number; h: n
   );
 }
 
-/* one centered code row (16 u), centered inside its OWN rect */
+/* one centered code row (16 u), centered inside its OWN rect; Python source,
+   so it carries the Q3.5 data-dw-code contract (forced ltr, Arabic literals isolated) */
 function CodeTspanRow({ x = 195, y, parts }: { x?: number; y: number; parts: React.ReactNode }) {
   return (
-    <text className="svg-lbl" fontSize={16} textAnchor="middle" x={x} y={y} dominantBaseline="middle" fill="var(--stage-ink)" style={{ direction: "ltr", unicodeBidi: "isolate" }}>
+    <text className="svg-lbl" fontSize={16} textAnchor="middle" x={x} y={y} dominantBaseline="middle" fill="var(--stage-ink)" style={{ direction: "ltr", unicodeBidi: "isolate" }} data-dw-code="true">
       {parts}
     </text>
   );

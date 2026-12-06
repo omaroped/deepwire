@@ -71,6 +71,10 @@ const ROW_X = 64; /* the row's left edge */
 const ROW_W = TUPLE_VALS.length * CW + (TUPLE_VALS.length - 1) * GAP;
 const ORIGIN = { x: 26, y: 78 }; /* the loose values' single-file origin */
 const PLATE_Y = TY + 58; /* the name plates' top */
+/* the value circles dock on a cell's rim, never on its value label
+   (label band ≈ TY − 12 … TY + 8; a docked r-13 circle clears it) */
+const DOCK_IN_Y = TY - CH / 2 + 2; /* the pack glide ends on the top rim */
+const DOCK_OUT_Y = TY + CH / 2 - 2; /* the unpack hop departs the bottom rim */
 
 const cellX = (i: number): number => ROW_X + i * (CW + GAP);
 const cellCx = (i: number): number => cellX(i) + CW / 2;
@@ -115,11 +119,16 @@ export function PyTuplesLoop({ lang }: AmbientSceneProps) {
   };
   const parenL = parenAt(-1);
   const parenR = parenAt(1);
-  /* the pack glide: loose origin → cell i (single file, straight runs) */
-  const packPath = (i: number) => `M ${ORIGIN.x} ${ORIGIN.y} L ${cellCx(i)} ${TY}`;
-  /* the unpack hop: cell i swings out and settles beside its name */
+  /* the pack glide: loose origin → the TOP EDGE of cell i (single
+     file, straight runs). The incoming value docks on the cell's rim
+     and fades into it — it never lands ON the cell's own value label
+     (two stacked copies of one number read as a blurred double). */
+  const packPath = (i: number) => `M ${ORIGIN.x} ${ORIGIN.y} L ${cellCx(i)} ${DOCK_IN_Y}`;
+  /* the unpack hop: the copy leaves from cell i's BOTTOM rim (the
+     tuple keeps its own value — immutable) and settles beside its
+     name; it never sits on top of the cell's value label */
   const hopPath = (i: number) =>
-    `M ${cellCx(i)} ${TY} C ${cellCx(i)} ${TY + 30} ${cellCx(i) + 26} ${TY + 30} ${cellCx(i) + 26} ${PLATE_Y + 15}`;
+    `M ${cellCx(i)} ${DOCK_OUT_Y} C ${cellCx(i)} ${DOCK_OUT_Y + 22} ${cellCx(i) + 26} ${DOCK_OUT_Y + 22} ${cellCx(i) + 26} ${PLATE_Y + 15}`;
 
   return (
     <Amb title={PY_TUPLES_LOOP_TITLES[lang ?? "ar"]}>

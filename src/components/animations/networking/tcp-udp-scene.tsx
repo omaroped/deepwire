@@ -258,7 +258,7 @@ function StepSpeed({ labels }: { labels: TcpUdpLabels }) {
             </>
           ) : (
             <Lbl x={570} y={y + 22} size={12.5} fill="var(--ink-2)">
-              {`datagram ${i + 1} · ${labels.datagramHdr}`}
+              {`${labels.datagramTag} ${i + 1} · ${labels.datagramHdr}`}
             </Lbl>
           )}
         </motion.g>
@@ -282,12 +282,13 @@ function StepSpeed({ labels }: { labels: TcpUdpLabels }) {
 
 function StepUseCases({ labels }: { labels: TcpUdpLabels }) {
   const cases = [
-    { x: 250, label: "HTTP/HTTPS", use: "TCP", color: "var(--net-green)" },
-    { x: 250, label: "SSH", use: "TCP", color: "var(--net-green)" },
-    { x: 250, label: "Email SMTP", use: "TCP", color: "var(--net-green)" },
-    { x: 710, label: "Video Stream", use: "UDP", color: "var(--net-amber)" },
-    { x: 710, label: "VoIP Calls", use: "UDP", color: "var(--net-amber)" },
-    { x: 710, label: "Online Gaming", use: "UDP", color: "var(--net-amber)" },
+    /* per-locale names (the AR desktop page showed "Video Stream" etc. in English) */
+    { x: 250, label: labels.useHttp, use: "TCP", color: "var(--net-green)" },
+    { x: 250, label: labels.useSsh, use: "TCP", color: "var(--net-green)" },
+    { x: 250, label: labels.useMail, use: "TCP", color: "var(--net-green)" },
+    { x: 710, label: labels.useVideo, use: "UDP", color: "var(--net-amber)" },
+    { x: 710, label: labels.useVoip, use: "UDP", color: "var(--net-amber)" },
+    { x: 710, label: labels.useGame, use: "UDP", color: "var(--net-amber)" },
   ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -301,8 +302,7 @@ function StepUseCases({ labels }: { labels: TcpUdpLabels }) {
           <rect x={c.x - 130} y={160 + i * 62} width={260} height={46} rx={12} fill="var(--card)" stroke={c.color} strokeWidth={1.6} />
           <Lbl x={c.x - 100} y={183 + i * 62} size={15} weight={600} anchor="start" fill="var(--stage-ink)">
             {c.label}
-          
-            </Lbl>
+          </Lbl>
           <rect x={c.x + 30} y={167 + i * 62} width={96} height={32} rx={16} fill={c.color} opacity={0.16} />
           <Lbl x={c.x + 78} y={183 + i * 62} size={14} fill={c.color} weight={700}>
             {labels.portTags[i]}

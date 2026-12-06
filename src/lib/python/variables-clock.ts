@@ -110,8 +110,11 @@ export function solidXWindow(): Window {
   return { at: CREATE_AT, until: OUTRO_AT };
 }
 
-/** the first value sits in box x from create until the rebind
- *  executes (its exit crossfades into the drift at the same spot) */
+/** the first value's SEATED span: it sits in box x from create until
+ *  the rebind executes. ONE element is the 5 for its whole life (the
+ *  seated value and the drifting old value are the same pixels — no
+ *  second copy, no crossfade): driftFadeTrain() rises at this
+ *  window's start and driftRide() parks at the seat until its end. */
 export function firstWindow(): Window {
   return { at: CREATE_AT, until: REBIND_AT };
 }
@@ -144,9 +147,8 @@ export function valueYWindow(): Window {
   return { at: COPY_LAND, until: OUTRO_AT };
 }
 
-/** the drifting old value: a transient mover — it rises out of the
- *  first value's seat (pixel-aligned crossfade), glides out and
- *  fades. NOT an L3 reading window: its honesty is pinned by the
+/** the drifting old value: a transient mover — the seated 5 itself
+ *  leaves its seat at the rebind, glides out and fades. NOT an L3 reading window: its honesty is pinned by the
  *  discrete-swap laws (fully gone before the 7) and the ride laws. */
 export function driftWindow(): Window {
   return { at: REBIND_AT, until: DRIFT_END };
@@ -182,24 +184,31 @@ export function stmtYWindow(): Window {
   return { at: BINDY_AT, until: OUTRO_AT };
 }
 
-/* ---------- the drift's fade train ---------- */
+/* ---------- the first value's fade train (seat + drift, ONE element) ---------- */
 
 /**
- * The drifting old value does not ride Timed's symmetric fade: it
- * must be CONTINUOUS with the seated value it replaces (rise exactly
- * across the seated value's own fade-out, hold through the glide,
- * then fade to 0 before the new value appears). Pure numbers; the
- * component maps the times through frac() into SMIL keyTimes.
+ * The 5 is ONE element for its whole life: it IS the seated value
+ * from create to the rebind, and the same pixels then drift out —
+ * the box never shows two 5s (the old design stacked a separate
+ * seated 5 under a drifting copy crossfading on the same spot, a
+ * doubled "5" the audit flagged at 9.5–10 s). The train rises with
+ * firstWindow() exactly like a Timed window would (0 at create,
+ * full TIMED_FADE_S later — identical to the seated 5 it replaces),
+ * holds full contrast across the seat AND the glide, then fades to
+ * 0 before the new value appears. Pure numbers; the component maps
+ * the times through frac() into SMIL keyTimes.
  */
 export function driftFadeTrain(): { times: number[]; values: number[] } {
-  const riseStart = REBIND_AT - TIMED_FADE_S;
+  const seat = firstWindow();
+  const riseEnd = seat.at + TIMED_FADE_S;
   const fadeStart = DRIFT_END - 0.7;
-  const times = [0, riseStart, REBIND_AT, fadeStart, DRIFT_END, VAR_DUR];
+  const times = [0, seat.at, riseEnd, fadeStart, DRIFT_END, VAR_DUR];
   const values = [0, 0, 1, 1, 0, 0];
   return { times, values };
 }
 
-/** the drift's ride: hold the box-value seat until the rebind, glide
+/** the drift's ride: park on the box-value seat (the element IS the
+ *  seated 5) until the rebind, glide
  *  out through DRIFT_END, hold gone — keyPoint 0 at the wrap */
 export function driftRide(): { keyPoints: string; keyTimes: string } {
   const kt = [0, REBIND_AT, DRIFT_END, VAR_DUR];

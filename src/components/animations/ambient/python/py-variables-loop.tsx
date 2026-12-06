@@ -65,9 +65,15 @@
    never touches the boxes — all checked geometrically in the
    law test.
 
+   ONE 5 (LAW CHANGE, audit 9.5–10 s doubled "5"): the first
+   value is a single element for its whole life — seated from
+   create, then the same pixels drift out at the rebind. No
+   separate seated copy, no crossfade on the seat; the law pins
+   exactly one rendered X_FIRST and a full-opacity parked seat.
+
    SMIL inventory (pinned by the law): exactly TWO
    animateMotion elements (the drift out, the copy across) +
-   exactly ONE animate element (the drift's fade train) + no
+   exactly ONE animate element (the 5's seat+drift fade train) + no
    animateTransform; every other window is the shared Timed
    engine's opacity hold.
 
@@ -86,7 +92,7 @@ import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { frac } from "@/lib/python/iteration";
 import {
   VAR_DUR, X_NAME, Y_NAME, X_FIRST, X_SECOND,
-  solidXWindow, firstWindow, readWindow, secondWindow,
+  solidXWindow, readWindow, secondWindow,
   bindyWindow, valueYWindow, copyWindow,
   stmt5Window, stmt7Window, stmtYWindow,
   driftFadeTrain, driftRide, copyRide,
@@ -204,21 +210,18 @@ export function PyVariablesLoop({ lang }: AmbientSceneProps) {
         <ALbl x={nameX(BOX_X)} y={BOX_X.y + NAME_DY} size={fs(16)} weight={700} fill={ACC} code>{X_NAME}</ALbl>
       </Timed>
 
-      {/* THE FIRST VALUE — settles at create, departs at the rebind */}
-      <Timed {...win(firstWindow())} dur={DUR}>
-        <ALbl x={seatX.x} y={seatX.y} size={fs(20)} weight={700} fill={AMBER}>{X_FIRST}</ALbl>
-      </Timed>
-
-      {/* THE DRIFT — the old value leaves VISIBLY: it rises out of the
-          first value's seat (pixel-aligned crossfade across the seat's
-          own Timed fade), glides out and fades to 0 exactly at
-          DRIFT_END (the box never holds two). NOT Timed-wrapped: the
-          fade train below IS the window — a Timed wrapper would
-          double-fade the handoff. */}
+      {/* THE FIRST VALUE — ONE element for its whole life: it settles
+          in the seat at create (the fade train rises exactly like a
+          Timed window), sits there as box x's value, and at the rebind
+          the SAME pixels drift out and fade to 0 exactly at DRIFT_END
+          (the box never holds two). There is NO separate seated copy —
+          a second 5 on the seat would stack two identical glyphs. NOT
+          Timed-wrapped: the fade train below IS the window. Amber the
+          whole way: the value the learner read is the value leaving. */}
       <g>
         <animate attributeName="opacity" values={dFade.values.join(";")} keyTimes={dFade.times.map((t) => frac(t, DUR)).join(";")} dur={`${DUR}s`} repeatCount="indefinite" />
         <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={`M ${seatX.x} ${seatX.y} L ${DRIFT_TO.x} ${DRIFT_TO.y}`} calcMode="linear" keyPoints={dRide.keyPoints} keyTimes={dRide.keyTimes} />
-        <ALbl x={0} y={0} size={fs(20)} weight={700} fill="var(--ink-2)">{X_FIRST}</ALbl>
+        <ALbl x={0} y={0} size={fs(20)} weight={700} fill={AMBER}>{X_FIRST}</ALbl>
       </g>
 
       {/* THE SECOND VALUE — appears only after the old one is fully

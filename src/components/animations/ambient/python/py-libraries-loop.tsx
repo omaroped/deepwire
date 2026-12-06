@@ -112,7 +112,7 @@ const W_SHELF_LBL_Y = 134;
 const W_BAY = { x: 302, y: 179, w: 154, h: 30 };
 const W_SEAT = { x: 333, y: 181, w: 92, h: 26 };
 const W_LAND = { x: 379, y: 194 };
-const W_CAP_Y = 240;
+const W_CAP_Y = 230; /* AR caption box is 24 u tall — 230 keeps real air over the idea line at 260 */
 const W_IDEA_Y = 260;
 
 /* ---------- PHONE geometry (< 640 px): the L13 vertical stack —

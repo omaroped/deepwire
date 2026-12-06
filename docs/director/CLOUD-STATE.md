@@ -94,7 +94,7 @@ Rollback: main `351063bf`.
 - [done] GitHub Actions is blocked again on main 41d95de7 (annotation: "recent account payments have failed or your spending limit needs to be increased"): every job "not started". Local four gates are the merge proof until Omar fixes billing.
 - [done] visual-truth detectors once #10 let them run: real scene defects fixed in PR #14 (tcp-udp AR and rb-sensors bidi, py-functions code rows, py-types docked ellipsis, rb-actuators title under the pan-hint pill), numeral-only bidi and the 4 s settle as law changes with forced-defect runs.
 - [done] audit findings (FINISH-LINE handoff): rb-ik EN s3/s4 captions past the stage edge, rb-planning loop robot drawn at 2x its start offset (off the stage, invisible every cycle), py-conditions loop chip over «if» and the body line. Fixed in PR #14; local audit on rb-ik, rb-planning, py-conditions, rb-safety: 782 -> 0.
-- [doing] PR #14: four gates on its tree, then merge.
+- [done] PR #14 merged as 0fd1e122 (tree identical to the gated 0d0f9135): typecheck 0, lint 0, test:ci 263/263 exit 0, gates:fast 0. Vercel: "Deployment has completed". Rollback 01813f5a.
 
 ### Only Omar can do (deploy/CI)
 1. Cloudflare dashboard > Workers & Pages > deepwire > Builds: open a failed build (e.g. e0586ce8 on 35bfdcf5) and read its error. Either fix the build settings and quota, or turn off the Git builds if Vercel is the real host. Two failures in a row also hit main.
@@ -141,3 +141,17 @@ Omar's phone test: one finger dragged the whole slide; full-screen arrows covere
 - d18-finger-drag D1 and d18-landscape L4a: "one finger pans the stage (transform changes)" became "one finger swipes the step (?step= changes) and the transform does NOT change". Forced defect (swipe wiring removed, old one-finger pan back): D1 exit 1, 4/4 py-loops cells red. Log: docs/evidence/D/FINISH-SLIDE-GESTURES/d18-finger-drag-forced-defect.txt.
 - New law tests/ci/stage-swipe.test.mjs (wired at the end of test:ci): swipe rule, real-touch swipes at 390 AR/EN, deck bar below the slide at 390 + 1440, caption on phone only, card check clear of the loop chip. Forced defect (swipe removed + arrows floated back over the stage): exit 1, 7 rows red. Log: stage-swipe-forced-defect.txt.
 - fl88-rtl-arrows-stepper F: harness only. It found the deck arrows as "the prev/next buttons with position:absolute"; the arrows now live in `[data-dw-deck-bar]`, so the probe selects them there. The assertions (AR next LEFT of prev, icons mirrored; EN the reverse) are unchanged. Before the probe fix: 45 AR concepts x 3 widths red "deck arrows measurable (fail-closed)"; after: exit 0.
+
+## Refinement pass (2026-12-06, branch finish/refine-leftovers, base main 0fd1e122)
+- [done] Full audit `node tests/audit/run-audit.mjs --all` on a production build of 0fd1e122: 11110 states, 1033 violations, every one in an ambient loop (`?mode=loop`): py-loops 877 (873 bounds + 4 page-error), py-exceptions 97, py-libraries 35, py-tuples 14, py-variables 6, rb-fsm 2, py-operators 2. Guided steps: 0.
+- [done] py-loops: the item pointer's animateMotion had keyPoints and keyTimes swapped (seconds in keyPoints), Chrome rejected both, the pointer group sat at (0,0) above the stage. keyPoints are path fractions, keyTimes seconds/DUR (f92ecff3). AR caption 260 -> 258.
+- [done] py-tuples: the flying copy landed on the cell's own number (one value drawn twice); it now docks on the cell's top edge and fades, the unpack copy leaves from the bottom edge. py-operators: the second result slid over the resting 10; it now dips under the occupied slot (b68890fa).
+- [done] py-libraries desktop caption row 240 -> 230 (AR caption ran into the idea line); rb-fsm "obstacle!" and AR "طريق صافٍ" arrows rerouted off the pill labels (07968445).
+- [done] py-variables: two stacked "5"s during the 9.48-10.2 s handoff. The drifting element is now the only "5" for its whole life (amber, seated until the rebind, then drifts). Law change, see below (c7f36c17).
+- [done] py-exceptions: AR bottom line ended at 272.1 (stage 270 + 2). Net 210 -> 206, line 260 -> 255. Law change, see below.
+- [done] tcp-udp AR desktop: step 5 use-case names and step 4 "datagram n" were English (the phone scene already had the AR strings); now per locale. A crawl of every concept and step at 1440 AR for Latin words in stage text found nothing else that is not a protocol field, a URL or Python code.
+
+### Law changes (refinement pass)
+- tests/ci/py-exceptions-loop.test.mjs: source pins follow the new rows (y={255}, const NET y 206); new check: the AR bottom-line glyph box (24 u) ends inside the 270 u stage with >= 2 u air. Clean exit 0; forced defect (line back at y 260) exit 1; restored 0.
+- tests/ci/py-variables-loop.test.mjs: the "pixel handoff" check (it required the doubled 5) is replaced by: the 5 rises with create, stays at opacity 1 and parked on the seat 1.32-10.2 s (sampled every 0.05 s), exactly one element renders the first value, no Timed window renders a seated 5. Forced defects: old stacked 5 restored exit 1; fade-in moved back to 9.48 s exit 1.
+

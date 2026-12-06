@@ -102,7 +102,7 @@ function tryLiveAnim(): { values: string; keyTimes: string } {
 
 const CARD = { x: 30, y: 22, w: 200, h: 74 };
 const STMT = { x: 128, y: 61 }; /* the risky statement — where the raise fires */
-const NET = { x: 190, y: 210 };
+const NET = { x: 190, y: 206 };
 const SLOT = { x: 396, y: 162 }; /* the recovered value's safe slot */
 
 export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
@@ -244,7 +244,7 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
         </ALbl>
       </g>
 
-      <ALbl x={240} y={260} size={16} fill="var(--ink-2)">
+      <ALbl x={240} y={255} size={16} fill="var(--ink-2)">
         {L.bottomLine}
       </ALbl>
     </Amb>

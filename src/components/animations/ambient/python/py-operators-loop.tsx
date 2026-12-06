@@ -91,6 +91,24 @@ const BODY_D =
   ` Q ${GATE.x + 38} ${GATE.y + 40} ${GATE.x - 46} ${GATE.y + 40}` +
   ` L ${GATE.x - 96} ${GATE.y + 40} Z`;
 
+/* the result's road from the gate to its rest slot. The first result
+   has a clear run; a LATER result must pass the slots already holding
+   earlier results, so it dips under them (between the slot row and
+   the equation row) instead of sliding across them — a chip riding
+   over a resting result stacks two numbers in one spot (10 ✕ 24). */
+const RES_FROM_X = GATE.x + 44; /* the result pops out just past the gate */
+const UNDER_Y = RES_Y + 28; /* the dip lane: clears the resting digits above and the equations below */
+function resultPath(index: number, slotX: number): string {
+  if (index === 0) return `M ${RES_FROM_X} ${RES_Y} L ${slotX} ${RES_Y}`;
+  const laneFrom = RES_SLOT_X0 - 26; /* the lane spans every earlier slot */
+  const laneTo = RES_SLOT_X0 + (index - 1) * RES_SLOT_DX + 26;
+  return (
+    `M ${RES_FROM_X} ${RES_Y} C ${RES_FROM_X} ${RES_Y + 24} ${RES_FROM_X + 4} ${UNDER_Y} ${laneFrom} ${UNDER_Y}` +
+    ` L ${laneTo} ${UNDER_Y}` +
+    ` C ${laneTo + 28} ${UNDER_Y} ${slotX - 14} ${UNDER_Y - 6} ${slotX} ${RES_Y}`
+  );
+}
+
 /** discrete hold: fully visible exactly inside [at, until] (seconds) */
 function holdAnim(atS: number, untilS: number, fade: number = FADE_S): { values: string; keyTimes: string } {
   const a = Math.max(0, atS);
@@ -254,7 +272,7 @@ export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
                 <animateMotion
                   dur={`${DUR}s`}
                   repeatCount="indefinite"
-                  path={`M ${GATE.x + 44} ${RES_Y} L ${slotX} ${RES_Y}`}
+                  path={resultPath(e.index, slotX)}
                   calcMode="linear"
                   keyPoints="0;0;1;1"
                   keyTimes={`0;${(e.resAt / DUR).toFixed(4)};${(e.resSeat / DUR).toFixed(4)};1`}

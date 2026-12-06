@@ -117,3 +117,11 @@ caught, the rule that now prevents it.
     `node_modules` symlink that points outside the worktree, so every law that
     rebuilt failed in 3 s. *Rule:* copy node_modules (`cp -a`) into each slice
     worktree.
+
+## Phone checks
+
+24. **Testing phones only at 390×844 / 360×740.** Every phone sweep used full
+    screen heights, but iPhone Safari with its toolbar shows ≈ 664 px (SE 667),
+    where the one-screen row cut more than half of every slide. A device-profile
+    test (Playwright `devices["iPhone 13"]`) found it. *Rule:* a phone layout
+    check also opens 390×664 and 375×667 (tests/ci/short-phone-stage.test.mjs).

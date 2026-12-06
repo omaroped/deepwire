@@ -1399,6 +1399,50 @@ html[data-focus]:has([data-dw-deck-bar]) svg.dw-stage-svg {
 }
 
 /* ============================================================
+   SHORT PORTRAIT PHONES (phone test 2026-12-06, iPhone 13 / SE
+   device profiles). The one-screen row above subtracts fixed
+   reserves (19.125rem chrome + 9.5rem narration + 5rem titlebar)
+   from 100dvh. Real iPhone Safari with its toolbar shows only
+   ≈ 664 px (iPhone 13/14) or 667 px (SE), so the bounded stage
+   frame shrank to ≈ 108 px while the stage svg is ≈ 190–200 px:
+   more than half of every slide was cut off at rest (the earlier
+   sweeps ran 390×844 / 360×740 and never saw it). Below 740 px a
+   complete slide and readable narration cannot share one screen
+   without shrinking scene text under 12 px, so the row falls back
+   to normal flow: the whole slide shows, the narration follows
+   it, and the overlay scrolls. 390×844 and 360×740 are untouched.
+   Law: tests/ci/short-phone-stage.test.mjs.
+   ============================================================ */
+@media (max-width: 767.98px) and (min-height: 501px) and (max-height: 739.98px) {
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-land-row,
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-land-stage-col,
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-land-side-col {
+    height: auto;
+    overflow: visible;
+  }
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-land-stage-col .dw-stage-card,
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-land-stage-col .dw-stage-card > .dw-land-stagepad,
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-card div:has(> .dw-stage-frame),
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-land-stage-col .dw-stagepad,
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-land-side-col > div {
+    height: auto;
+  }
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-frame {
+    height: auto;
+    overflow: hidden;
+  }
+  /* the camera control row under the frame stays out of view, as the
+     bounded row above already clips it on every portrait phone */
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-card div:has(> .dw-stage-frame) > :not(.dw-stage-frame) {
+    display: none;
+  }
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-narr-card {
+    flex: none;
+    overflow: visible;
+  }
+}
+
+/* ============================================================
    §7b r2 w0b (D18 cap-occlusion — ORDERS 08:58 + Director IM
    09:45): the r1 sticky band INSIDE the stage passed the old F6
    containment check while COVERING the scene it pinned over —

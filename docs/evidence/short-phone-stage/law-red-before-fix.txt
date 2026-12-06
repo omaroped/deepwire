@@ -1,0 +1,50 @@
+✗ P1 390×664 ar py-loops: the whole slide shows inside the stage frame {"frameTop":184,"frameBottom":292,"svgTop":184,"svgBottom":384.5,"svgH":200.5,"innerScroll":93,"narrTop":310,"narrText":543,"hscroll":false}
+✓ P2 390×664 ar py-loops: the narration follows the stage
+✓ P3 390×664 ar py-loops: nothing scrolls sideways
+✗ P1 390×664 ar rb-slam: the whole slide shows inside the stage frame {"frameTop":184,"frameBottom":292,"svgTop":185,"svgBottom":375.125,"svgH":190.125,"innerScroll":84,"narrTop":310,"narrText":800,"hscroll":false}
+✓ P2 390×664 ar rb-slam: the narration follows the stage
+✓ P3 390×664 ar rb-slam: nothing scrolls sideways
+✗ P1 390×664 ar dns: the whole slide shows inside the stage frame {"frameTop":184,"frameBottom":292,"svgTop":185,"svgBottom":375.125,"svgH":190.125,"innerScroll":84,"narrTop":310,"narrText":911,"hscroll":false}
+✓ P2 390×664 ar dns: the narration follows the stage
+✓ P3 390×664 ar dns: nothing scrolls sideways
+✗ P1 390×664 ar tcp-udp: the whole slide shows inside the stage frame {"frameTop":184,"frameBottom":292,"svgTop":185,"svgBottom":375.125,"svgH":190.125,"innerScroll":84,"narrTop":310,"narrText":667,"hscroll":false}
+✓ P2 390×664 ar tcp-udp: the narration follows the stage
+✓ P3 390×664 ar tcp-udp: nothing scrolls sideways
+✗ P1 390×664 en py-loops: the whole slide shows inside the stage frame {"frameTop":184,"frameBottom":292,"svgTop":184,"svgBottom":384.5,"svgH":200.5,"innerScroll":93,"narrTop":310,"narrText":659,"hscroll":false}
+✓ P2 390×664 en py-loops: the narration follows the stage
+✓ P3 390×664 en py-loops: nothing scrolls sideways
+✗ P1 390×664 en rb-slam: the whole slide shows inside the stage frame {"frameTop":184,"frameBottom":292,"svgTop":185,"svgBottom":375.125,"svgH":190.125,"innerScroll":84,"narrTop":310,"narrText":929,"hscroll":false}
+✓ P2 390×664 en rb-slam: the narration follows the stage
+✓ P3 390×664 en rb-slam: nothing scrolls sideways
+✗ P1 390×664 en dns: the whole slide shows inside the stage frame {"frameTop":184,"frameBottom":292,"svgTop":185,"svgBottom":375.125,"svgH":190.125,"innerScroll":84,"narrTop":310,"narrText":1098,"hscroll":false}
+✓ P2 390×664 en dns: the narration follows the stage
+✓ P3 390×664 en dns: nothing scrolls sideways
+✗ P1 390×664 en tcp-udp: the whole slide shows inside the stage frame {"frameTop":184,"frameBottom":292,"svgTop":185,"svgBottom":375.125,"svgH":190.125,"innerScroll":84,"narrTop":310,"narrText":867,"hscroll":false}
+✓ P2 390×664 en tcp-udp: the narration follows the stage
+✓ P3 390×664 en tcp-udp: nothing scrolls sideways
+✗ P1 375×667 ar py-loops: the whole slide shows inside the stage frame {"frameTop":184,"frameBottom":295,"svgTop":184,"svgBottom":375.65625,"svgH":191.65625,"innerScroll":81,"narrTop":313,"narrText":543,"hscroll":false}
+✓ P2 375×667 ar py-loops: the narration follows the stage
+✓ P3 375×667 ar py-loops: nothing scrolls sideways
+✗ P1 375×667 ar rb-slam: the whole slide shows inside the stage frame {"frameTop":184,"frameBottom":295,"svgTop":185,"svgBottom":366.6875,"svgH":181.6875,"innerScroll":73,"narrTop":313,"narrText":800,"hscroll":false}
+✓ P2 375×667 ar rb-slam: the narration follows the stage
+✓ P3 375×667 ar rb-slam: nothing scrolls sideways
+✗ P1 375×667 ar dns: the whole slide shows inside the stage frame {"frameTop":184,"frameBottom":295,"svgTop":185,"svgBottom":366.6875,"svgH":181.6875,"innerScroll":73,"narrTop":313,"narrText":911,"hscroll":false}
+✓ P2 375×667 ar dns: the narration follows the stage
+✓ P3 375×667 ar dns: nothing scrolls sideways
+✗ P1 375×667 ar tcp-udp: the whole slide shows inside the stage frame {"frameTop":184,"frameBottom":295,"svgTop":185,"svgBottom":366.6875,"svgH":181.6875,"innerScroll":73,"narrTop":313,"narrText":667,"hscroll":false}
+✓ P2 375×667 ar tcp-udp: the narration follows the stage
+✓ P3 375×667 ar tcp-udp: nothing scrolls sideways
+✗ P1 375×667 en py-loops: the whole slide shows inside the stage frame {"frameTop":184,"frameBottom":295,"svgTop":184,"svgBottom":375.65625,"svgH":191.65625,"innerScroll":81,"narrTop":313,"narrText":659,"hscroll":false}
+✓ P2 375×667 en py-loops: the narration follows the stage
+✓ P3 375×667 en py-loops: nothing scrolls sideways
+✗ P1 375×667 en rb-slam: the whole slide shows inside the stage frame {"frameTop":184,"frameBottom":295,"svgTop":185,"svgBottom":366.6875,"svgH":181.6875,"innerScroll":73,"narrTop":313,"narrText":929,"hscroll":false}
+✓ P2 375×667 en rb-slam: the narration follows the stage
+✓ P3 375×667 en rb-slam: nothing scrolls sideways
+✗ P1 375×667 en dns: the whole slide shows inside the stage frame {"frameTop":184,"frameBottom":295,"svgTop":185,"svgBottom":366.6875,"svgH":181.6875,"innerScroll":73,"narrTop":313,"narrText":1098,"hscroll":false}
+✓ P2 375×667 en dns: the narration follows the stage
+✓ P3 375×667 en dns: nothing scrolls sideways
+✗ P1 375×667 en tcp-udp: the whole slide shows inside the stage frame {"frameTop":184,"frameBottom":295,"svgTop":185,"svgBottom":366.6875,"svgH":181.6875,"innerScroll":73,"narrTop":313,"narrText":867,"hscroll":false}
+✓ P2 375×667 en tcp-udp: the narration follows the stage
+✓ P3 375×667 en tcp-udp: nothing scrolls sideways
+
+✗ short-phone-stage: 16 failure(s)

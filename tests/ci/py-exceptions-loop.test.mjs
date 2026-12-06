@@ -191,9 +191,17 @@ const wOf = (s, size) => {
   const ar = (s.match(/[\u0600-\u06FF]/g) || []).length;
   return (ar * 0.52 + (s.length - ar) * 0.55) * size;
 };
-const NET_PT = { x: 190, y: 210 }; /* authored: const NET in the component */
+const NET_PT = { x: 190, y: 206 }; /* authored: const NET in the component */
 const NET_LBL = { y: NET_PT.y + 20, dip: 6, halfH: 8 };
-const BOTTOM = { cx: 240, y: 260, halfH: 8 };
+/* The audit (tests/audit/run-audit.mjs, loop mode) measured the AR bottom
+   line's glyph box at 24 u tall: centred on y 260 it ended at 272.1, past
+   the 270 stage + 2 u tolerance. Rows moved up (net 210 -> 206, line
+   260 -> 255); the box must now end inside the stage itself. */
+const BOTTOM = { cx: 240, y: 255, halfH: 8, boxHalfAr: 12 };
+ok(
+  `the bottom line's AR glyph box (${BOTTOM.y - BOTTOM.boxHalfAr}..${BOTTOM.y + BOTTOM.boxHalfAr}) ends inside the 270 u stage with >= 2 u air`,
+  BOTTOM.y + BOTTOM.boxHalfAr <= 268,
+);
 ok(
   "the pair's x-ranges really do overlap (the vertical law is load-bearing)",
   NET_PT.x + wOf(PY_EXCEPTIONS_LOOP_TEXTS.ar.exceptCaught, 16) / 2 >
@@ -207,7 +215,8 @@ ok(
   "the dip amplitude and the label/caption rows are stated in the source",
   loopSrc.includes('values="0 0; 0 0; 0 6; 0 0; 0 0"') &&
     loopSrc.includes("y={NET.y + 20}") &&
-    loopSrc.includes("y={260}"),
+    loopSrc.includes("y={255}") &&
+    loopSrc.includes("const NET = { x: 190, y: 206 };"),
 );
 ["ar", "en"].forEach((lg) => {
   const capHalf = wOf(PY_EXCEPTIONS_LOOP_TEXTS[lg].bottomLine, 16) / 2;

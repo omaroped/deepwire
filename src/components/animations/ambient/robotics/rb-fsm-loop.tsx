@@ -52,11 +52,17 @@ const PILLS = [
 type Arrow = { sx: number; sy: number; cx: number; cy: number; ex: number; ey: number };
 const ARROWS: Arrow[] = [
   { sx: 118, sy: 98, cx: 150, cy: 62, ex: 196, ey: 84 },
-  { sx: 283, sy: 30, cx: 348, cy: 60, ex: 340, ey: 140 },
+  /* 2nd chip arcs OVER the obstacle pill and lands on its top edge:
+     the old ride swept down its left flank and its 18 u chip grazed
+     the pill's own label mid-flight (audit text-overlap, EN 9.5 s) */
+  { sx: 283, sy: 30, cx: 404, cy: 26, ex: 404, ey: 82 },
   { sx: 402, sy: 146, cx: 394, cy: 168, ex: 366, ey: 172 },
   /* 4th/5th chips ride the gap between the bottom pills and park
-     clear of the destination pill labels (audit text-overlap fix) */
-  { sx: 287, sy: 230, cx: 236, cy: 238, ex: 192, ey: 176 },
+     clear of the destination pill labels (audit text-overlap fix).
+     The 4th swings UNDER both bottom pills and parks below resume,
+     arrowhead up into its bottom edge: the old above-right parking
+     spot let the wider AR chip «طريق صافٍ» clip «استئناف» (19.25 s) */
+  { sx: 287, sy: 230, cx: 190, cy: 268, ex: 152, ey: 234 },
   { sx: 118, sy: 172, cx: 96, cy: 158, ex: 98, ey: 146 },
 ];
 

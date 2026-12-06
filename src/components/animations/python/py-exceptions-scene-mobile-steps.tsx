@@ -190,7 +190,7 @@ export function PyExceptionsTypesFit({ labels: L }: { labels: PyExceptionsLabels
           const cy = 94 + i * 22;
           return (
             <motion.g key={t.name} initial={{ opacity: 0, x: i % 2 === 0 ? -14 : 14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25 + i * 0.22, ...EASE }}>
-              <motion.g animate={{ opacity: i === 0 ? 1 : [1, 1, 0.5, 0.5] }} transition={{ delay: 1.6, duration: 0.5, times: [0, 0.3, 0.7, 1] }}>
+              <motion.g initial={{ opacity: 1 }} animate={{ opacity: i === 0 ? 1 : [1, 1, 0.5, 0.5] }} transition={{ delay: 1.6, duration: 0.5, times: [0, 0.3, 0.7, 1] }}>
                 {i === 0 ? <rect x={22} y={cy - 10} width={346} height={20} rx={6} fill={DANGER} opacity={0.08} /> : null}
                 {i === 0 ? <rect x={24} y={cy - 8} width={3} height={16} rx={1.5} fill={t.c} /> : null}
                 <Lbl x={38} y={cy} size={16} anchor="start" fill={STAGE}>

@@ -34,7 +34,7 @@ export function StepTypes({ labels: L }: { labels: PyExceptionsLabels }) {
 
       {TYPES.map((t, i) => (
         <motion.g key={t.name} initial={{ opacity: 0, x: i % 2 === 0 ? -18 : 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25 + i * 0.22, ...EASE }}>
-          <motion.g animate={{ opacity: i === 0 ? 1 : [1, 1, 0.45, 0.45] }} transition={{ delay: 1.6, duration: 0.5, times: [0, 0.3, 0.7, 1] }}>
+          <motion.g initial={{ opacity: 1 }} animate={{ opacity: i === 0 ? 1 : [1, 1, 0.45, 0.45] }} transition={{ delay: 1.6, duration: 0.5, times: [0, 0.3, 0.7, 1] }}>
             <rect x={220} y={t.y - 28} width={520} height={60} rx={12} fill="var(--card)" stroke={t.c} strokeWidth={2} />
             <rect x={240} y={t.y - 16} width={190} height={34} rx={8} fill={t.c} opacity={0.12} />
             <Lbl x={335} y={t.y + 2} size={12.5} weight={800} fill={t.c}>

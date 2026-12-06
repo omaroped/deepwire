@@ -101,7 +101,7 @@ export function StepDispatch({
         {registryRows.map((r, i) => {
           const on = i === sel;
           return (
-            <motion.g key={r.port} animate={{ opacity: on ? 1 : 0.55 }} transition={{ duration: 0.25 }}>
+            <motion.g key={r.port} initial={false} animate={{ opacity: on ? 1 : 0.55 }} transition={{ duration: 0.25 }}>
               <rect
                 x={348}
                 y={r.y - 26}
@@ -149,7 +149,7 @@ export function StepDispatch({
       {PROGRAMS.map((p, i) => {
         const on = i === sel;
         return (
-          <motion.g key={p.key} animate={{ opacity: on ? 1 : 0.55 }} transition={{ duration: 0.25 }}>
+          <motion.g key={p.key} initial={false} animate={{ opacity: on ? 1 : 0.55 }} transition={{ duration: 0.25 }}>
             <rect
               x={672}
               y={cardY[i] - 35}

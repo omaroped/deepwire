@@ -15,6 +15,10 @@
  *         (the old value is FULLY gone before the new one appears —
  *         a box never holds two values); the copy lands before box
  *         y's own value appears (the handoff is pixel-continuous);
+ *         ONE 5 (LAW CHANGE, audit "5" ✕ "5" at 9.5–10 s): the first
+ *         value is a single element — seated from create at full
+ *         opacity, then the same pixels drift out; exactly one
+ *         rendered X_FIRST, never a seated copy under a drift;
  *         the shown data is the clock's (5, 7, x, y) and the texts
  *         render exactly that truth;
  *   - L3  every reading window holds FULL contrast ≥ 2.5 s after the
@@ -118,9 +122,28 @@ ok("the drift fade's times and values match count-for-count", dFade.times.length
 ok("the drift fade's times are strictly increasing", dFade.times.every((t, i) => i === 0 || t > dFade.times[i - 1]));
 strictEq("the drift fade spans the whole clock (first 0, last 24)", `${dFade.times[0]},${dFade.times[dFade.times.length - 1]}`, `0,${VAR_DUR}`);
 strictEq("the drift fade values are the six-beat shape", dFade.values.join(","), "0,0,1,1,0,0");
-ok("the drift rises exactly across the seated value's own fade (pixel handoff)", Math.abs(dFade.times[2] - REBIND_AT) < 1e-9 && Math.abs(dFade.times[1] - (REBIND_AT - TIMED_FADE_S)) < 1e-9);
+/* LAW CHANGE (audit 9.5–10 s, doubled "5" ✕ "5"): the old law pinned a
+   drifting COPY that rose across a separate seated 5's fade-out on the
+   same spot — two identical glyphs stacked for 0.72 s. The 5 is now ONE
+   element for its whole life: it IS the seated value (rises with create
+   exactly like the Timed window it replaces), parks on the seat at full
+   opacity until the rebind, then the same pixels drift out. */
+const seat = firstWindow();
+ok("the 5 rises exactly with create, like the Timed window it replaces (0 at create, 1 one engine fade later)", near(dFade.times[1], seat.at) && near(dFade.times[1], CREATE_AT) && near(dFade.times[2], CREATE_AT + TIMED_FADE_S) && near(dFade.values[1], 0) && near(dFade.values[2], 1));
+ok("the seated span ends exactly when the rebind executes", near(seat.until, REBIND_AT));
+ok("the 5 holds full opacity across the WHOLE seat and through its glide (no disappear/reappear)", near(dFade.values[2], 1) && near(dFade.values[3], 1) && dFade.times[3] > REBIND_AT);
 ok("the drift is fully gone exactly at DRIFT_END", near(dFade.times[4], DRIFT_END) && near(dFade.values[4], 0));
-ok("the drift holds full opacity through its glide", near(dFade.values[2], 1) && near(dFade.values[3], 1));
+/* sample the ONE element across the seat: fully visible AND parked on the seat */
+const lerp = (ts, vs, t) => { for (let i = 1; i < ts.length; i++) if (t <= ts[i]) return vs[i - 1] + ((vs[i] - vs[i - 1]) * (t - ts[i - 1])) / (ts[i] - ts[i - 1]); return vs[vs.length - 1]; };
+const dKtS = dKt.map((k) => k * VAR_DUR);
+let seatHeld = true;
+let seatMiss = "";
+for (let t = CREATE_AT + TIMED_FADE_S; t <= REBIND_AT + 1e-9 && seatHeld; t += 0.05) {
+  const op = lerp(dFade.times, dFade.values, t);
+  const kp = lerp(dKtS, dKp, t);
+  if (!(Math.abs(op - 1) < 1e-9 && Math.abs(kp) < 1e-9)) { seatHeld = false; seatMiss = ` (t=${t.toFixed(2)} opacity=${op.toFixed(3)} keyPoint=${kp.toFixed(3)})`; }
+}
+ok(`the 5 sits on its seat at full opacity from create's fade until the rebind${seatMiss}`, seatHeld);
 
 /* ---------- L3: full-contrast plateaus (the Timed engine's fade) ---------- */
 strictEq("the mirrored engine fade is 3 % of the 24 s clock", TIMED_FADE_S, 0.72);
@@ -156,7 +179,7 @@ const loopSrc = readFileSync(new URL("../../src/components/animations/ambient/py
 const clockSrc = readFileSync(new URL("../../src/lib/python/variables-clock.ts", import.meta.url), "utf8");
 const textsSrc = readFileSync(new URL("../../src/components/animations/ambient/python/py-variables-loop-texts.ts", import.meta.url), "utf8");
 ok("the loop file states the 24 s period in its header (L6)", /DUR = VAR_DUR/.test(loopSrc) && /L6 rhythm: DUR = 24 s/.test(loopSrc));
-ok("the loop renders the pure module (no ad-hoc schedule)", ["solidXWindow()", "firstWindow()", "readWindow()", "secondWindow()", "bindyWindow()", "valueYWindow()", "copyWindow()", "stmt5Window()", "stmt7Window()", "stmtYWindow()", "driftFadeTrain()", "driftRide()", "copyRide()"].every((k) => loopSrc.includes(k)));
+ok("the loop renders the pure module (no ad-hoc schedule)", ["solidXWindow()", "readWindow()", "secondWindow()", "bindyWindow()", "valueYWindow()", "copyWindow()", "stmt5Window()", "stmt7Window()", "stmtYWindow()", "driftFadeTrain()", "driftRide()", "copyRide()"].every((k) => loopSrc.includes(k)));
 ok("the clock reuses the shared iteration standard", clockSrc.includes('from "./iteration"') && clockSrc.includes("PY_LOOP_DUR") && clockSrc.includes("plateauS") && clockSrc.includes("frac"));
 ok("the windows use Timed's cycle fractions, not raw seconds", !/start=\{\d/.test(loopSrc) && !/end=\{\d/.test(loopSrc));
 ok("one clock: no begin= side-phasing", !/begin="/.test(loopSrc));
@@ -168,7 +191,16 @@ ok(`every Timed window (${timedTags.length}) carries dur={DUR}`, timedTags.lengt
 
 /* ---------- the SMIL inventory, pinned (source level) ---------- */
 strictEq("exactly TWO source-level <animateMotion> (the drift + the copy)", (loopSrc.match(/<animateMotion[\s>]/g) || []).length, 2);
-strictEq("exactly ONE source-level <animate> (the drift's fade train)", (loopSrc.match(/<animate[\s>]/g) || []).length, 1);
+strictEq("exactly ONE source-level <animate> (the 5's seat+drift fade train)", (loopSrc.match(/<animate[\s>]/g) || []).length, 1);
+/* ONE 5 (the anti-doubling law): exactly one element renders X_FIRST, it
+   lives in the fade-train group (never a Timed window), and no Timed
+   window is driven by firstWindow() — a separate seated 5 would stack a
+   second identical glyph on the seat (the audit's "5" ✕ "5"). */
+const firstGlyphs = loopSrc.match(/>\{X_FIRST\}</g) || [];
+strictEq("exactly ONE element renders the first value (never a doubled 5)", firstGlyphs.length, 1);
+const driftGroup = loopSrc.match(/<g>\s*<animate attributeName="opacity"[\s\S]*?<\/g>/);
+ok("the ONE 5 is the fade-train group (seat + drift are the same element)", !!driftGroup && driftGroup[0].includes(">{X_FIRST}<") && driftGroup[0].includes("<animateMotion"));
+ok("no Timed window renders a seated 5 (firstWindow drives the fade train, not a Timed copy)", !/win\(firstWindow\(\)\)/.test(loopSrc) && !/<Timed[^>]*>\s*<ALbl[^>]*>\{X_FIRST\}/.test(loopSrc));
 strictEq("no <animateTransform> — the inventory is exact", (loopSrc.match(/<animateTransform[\s>]/g) || []).length, 0);
 ok("every SMIL element rides the ONE 24 s clock", !/\bdur="(?!24s)/.test(loopSrc.replace(/dur=\`\$\{DUR\}s\`/g, "")));
 

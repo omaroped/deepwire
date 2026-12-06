@@ -94,8 +94,10 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
   }
   kt.push(home, home + OUTRO_GLIDE_S, DUR); /* hold the last, glide home, hold */
   kp.push(1, 0, 0);
-  const KP = kt.map((t) => t.toFixed(4)).join(";");
-  const KTF = kp.map((v) => v.toFixed(4)).join(";");
+  /* keyPoints are path fractions (0..1); keyTimes are clock fractions
+     (seconds / DUR). Same count, linear calcMode. */
+  const KP = kp.map((v) => v.toFixed(4)).join(";");
+  const KTF = kt.map((t) => (t / DUR).toFixed(4)).join(";");
 
   return (
     <Amb title={PY_LOOPS_LOOP_TITLES[lang ?? "ar"]}>
@@ -176,7 +178,7 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
         {L.output}
       </ALbl>
       <rect x={58} y={172} width={384} height={66} rx={10} fill="none" stroke="var(--hairline)" strokeWidth={1.2} opacity={0.7} />
-      <ALbl x={240} y={260} size={16} fill={AMBER}>
+      <ALbl x={240} y={258} size={16} fill={AMBER}>
         {L.oneBeadAt}
       </ALbl>
     </Amb>

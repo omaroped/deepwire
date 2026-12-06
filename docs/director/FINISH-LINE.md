@@ -22,6 +22,7 @@ says it is done.
 ## 2. Motion: loops and step changes
 - [x] Every `?mode=loop` shows its whole idea in one cycle, driven by one clock (D14, DIRECTOR.md §6). —
   Ticked by the Director (2026-11-03 18:30 review). Proof: w0b census b657c2c3 + evidence 5f736082 (45 eight-phase contact sheets, 46 JSON, MD5SUMS) at AR 390; `tests/ci/loop-one-clock.test.mjs` 45 concepts, 0 off-clock; sheets opened by the Director. The 9 loops below the L6 20–40 s band are routed to their lanes (bb63b2db) and are not part of this line.
+  Re-checked 2026-12-06: the full audit (`run-audit.mjs --all`, every loop at 0.25 s phases, AR+EN) found 1033 loop violations on main 0fd1e122 in 7 loops (py-loops pointer stuck at the origin by an invalid animateMotion, doubled numbers in py-tuples/py-variables/py-operators, captions past the stage or on each other in py-exceptions/py-libraries/rb-fsm); fixed on finish/refine-leftovers, see CLOUD-STATE "Refinement pass".
 - [x] Changing a step never jump-cuts (DIRECTOR.md §7). A 6-frame strip proves it for each course. —
   Ticked by w3e (2026-11-01, ORDERS 21:31 QUEUES item 2 + Director IM 22:58 "then the tick with proof").
   Proof: fresh 12-strip re-shoot on ONE standalone build of the moved tip with w6b's accepted driver

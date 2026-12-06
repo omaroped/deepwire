@@ -1431,6 +1431,11 @@ html[data-focus]:has([data-dw-deck-bar]) svg.dw-stage-svg {
     height: auto;
     overflow: hidden;
   }
+  /* the camera control row under the frame stays out of view, as the
+     bounded row above already clips it on every portrait phone */
+  body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-card div:has(> .dw-stage-frame) > :not(.dw-stage-frame) {
+    display: none;
+  }
   body:has(.dw-land-player) .concept-overlay-dialog .dw-narr-card {
     flex: none;
     overflow: visible;

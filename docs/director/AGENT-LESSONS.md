@@ -125,3 +125,17 @@ caught, the rule that now prevents it.
     where the one-screen row cut more than half of every slide. A device-profile
     test (Playwright `devices["iPhone 13"]`) found it. *Rule:* a phone layout
     check also opens 390×664 and 375×667 (tests/ci/short-phone-stage.test.mjs).
+
+## Measuring performance
+
+25. **A stale server on the measuring port.** A standalone server from an earlier
+    build still held :3100, the new one died with EADDRINUSE, and the page I
+    measured asked the old server for the new CSS hash (500), so it painted
+    unstyled and "FCP 612 ms" looked like a win. *Rule:* before a vitals run,
+    `pkill -f standalone/server.js`, start one server, and check the page's CSS
+    URL answers 200 before trusting a number.
+26. **Font weight "fall-through" assumed.** A 400-only family placed first in
+    --font-sans was expected to hand bold text to the next family; CSS picks the
+    first family that exists and synthesizes bold inside it. *Rule:* check a
+    font change with real advance widths (400 vs 700 must differ) —
+    tests/ci/font-first-load.test.mjs does this.

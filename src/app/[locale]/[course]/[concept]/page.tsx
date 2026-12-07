@@ -1,3 +1,4 @@
+import { preload } from "react-dom";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getContentRecord, CONTENT_CONCEPT_IDS } from "@/content";
@@ -121,6 +122,7 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
   const content = record[locale];
   const steps = record.steps[locale];
   const T = PAGE_TEXTS[locale];
+  preload("/fonts/IBMPlexSansArabic-ArabicLatin-700.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
 
   return (
     /* D19 (w6): relative — the positioning context for the concept-seo
@@ -130,8 +132,10 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
       {/* D19: the brief's bold labels sit in the first viewport; their
           weight-700 file (stable /fonts/ URL, referenced by
           concept-fonts.module.css) preloads with the document. Weight 400
-          needs no fetch — it is embedded in the page CSS. */}
-      <link rel="preload" href="/fonts/IBMPlexSansArabic-ArabicLatin-700.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+          needs no fetch — it is embedded in the page CSS.
+          First-load (2026-12): issued through ReactDOM.preload (one <link>);
+          a <link> element in a server component was emitted TWICE (the
+          Float hint plus the hoisted element). */}
       {/* ---- server-rendered concept brief (crawler-visible, JS-hidden) ---- */}
       <article
         className={`concept-seo mx-auto max-w-3xl px-4 pb-10 pt-8 sm:px-6 ${fontStyles.articleFont}`}

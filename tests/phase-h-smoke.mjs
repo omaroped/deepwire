@@ -86,7 +86,7 @@ async function newPage(errors) {
   await page.waitForTimeout(1500);
 
   /* open a networking concept */
-  await page.locator("article button").first().click();
+  await page.locator("article .dw-card-btn").first().click();
   await page.waitForTimeout(2500);
   const overlayTitle = await page.locator("h1, h2").first().textContent();
   if (overlayTitle) {

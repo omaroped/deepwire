@@ -16,6 +16,8 @@ import { CatalogProvider } from "@/components/platform/catalog-provider";
 import { DEFAULT_LOCALE, dirOf, isLocale, localePath, OG_LOCALE, LOCALES, type Locale } from "@/lib/i18n/locale-path";
 import { LocaleSync } from "./locale-sync";
 import { PaletteHotkey } from "@/components/platform/palette-hotkey";
+import { hreflangMap, jsonLd, siteOrigin } from "@/lib/seo/site";
+import { organizationSchema } from "@/lib/seo/schema";
 
 /* ============================================================
    The [locale] root layout (ADR-0015 D5).
@@ -146,16 +148,25 @@ const jetbrainsMono = localFont({
   preload: false, /* code islands only — never first paint */
 });
 
+/* SEO pass (2026-12): one origin helper for every metadata surface
+   (src/lib/seo/site.ts) — layout, hubs, concepts, sitemap and robots
+   can no longer disagree about the canonical host. */
 function getMetadataBase(): URL {
-  const raw =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://deepwire.vercel.app");
-  const normalized = raw.startsWith("http://") || raw.startsWith("https://") ? raw : `https://${raw}`;
-  try {
-    return new URL(normalized);
-  } catch {
-    return new URL("https://deepwire.vercel.app");
-  }
+  return new URL(siteOrigin());
+}
+
+/* Search-engine ownership tags. Set in the Vercel project env (no code
+   change, no redeploy of code): the owner pastes the token Search
+   Console / Bing Webmaster Tools shows for the "HTML tag" method.
+   Unset → no tag. See docs/seo/SEO-PLAN.md. */
+function searchVerification(): Metadata["verification"] {
+  const google = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+  const bing = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
+  if (!google && !bing) return undefined;
+  return {
+    ...(google ? { google } : {}),
+    ...(bing ? { other: { "msvalidate.01": bing } } : {}),
+  };
 }
 
 function resolveLocale(raw: string): Locale {
@@ -195,14 +206,13 @@ export async function generateMetadata({
     },
     alternates: {
       canonical: localePath(locale, "/"),
-      languages: {
-        ar: localePath("ar", "/"),
-        en: localePath("en", "/"),
-      },
+      languages: hreflangMap((l) => localePath(l, "/")),
     },
+    verification: searchVerification(),
     openGraph: {
       title: M.title,
-      description: M.description,
+      description: M.metaDescription,
+      url: localePath(locale, "/"),
       siteName: M.siteName,
       locale: OG_LOCALE[locale],
       type: "website",
@@ -218,7 +228,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: M.title,
-      description: M.description,
+      description: M.metaDescription,
       images: [`/brand/og-${locale}.png`],
     },
   };
@@ -283,6 +293,8 @@ export default async function LocaleLayout({
     <html lang={locale} dir={dirOf(locale)} data-theme="paper" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootstrapScript }} />
+        {/* SEO: who publishes this site (Organization + WebSite) */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationSchema(locale)) }} />
         {/* D19: next/font preloads per-CALL — all 4 Plex Arabic weights
             (253 KB, over the fontPreloadKb FAIL line) or none. The call is
             preload:false; the page components preload exactly the weights

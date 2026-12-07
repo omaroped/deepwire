@@ -142,9 +142,13 @@ interface PageProps {
   initialModule?: ModuleId;
   /** feedback/tracker context for the embedded concept */
   conceptContext?: string;
+  /** SEO course hubs (/{locale}/{course}): the hub's own <title> per
+   *  locale, so the client title sync below keeps it instead of
+   *  overwriting it with the home title. */
+  pageTitles?: Partial<Record<"ar" | "en", string>>;
 }
 
-function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, conceptContext }: PageProps) {
+function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, conceptContext, pageTitles }: PageProps) {
   const [route, push] = useUrlRoute(initialModule);
   const router = useRouter();
   const lang = useLangStore((s) => s.lang);
@@ -222,9 +226,11 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
      W3-P3.1-A: keyed on the context catalog — it follows the URL locale
      and swaps when the provider resolves a post-hydration lang flip
      (setLang also writes the title; both paths converge). */
+  /* a hub keeps its own title only while it shows its own course */
+  const hubTitle = route.module === initialModule ? pageTitles?.[catalog.ui.dir === "rtl" ? "ar" : "en"] : undefined;
   useEffect(() => {
-    document.title = catalog.ui.meta.title;
-  }, [catalog]);
+    document.title = hubTitle ?? catalog.ui.meta.title;
+  }, [catalog, hubTitle]);
 
   /* W1-P1.1-B — mount the (render-null) analytics tracker after first
      idle so its chunk is off the critical path. 1.2s deadline keeps the

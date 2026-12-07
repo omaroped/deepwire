@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { GENERATED_CONCEPT_IDS } from "@/generated/manifest";
-import { courseOfConcept } from "@/content/modules";
-import { LOCALES, localeConceptPath, localePath } from "@/lib/i18n/locale-path";
+import { courseOfConcept, MODULE_IDS } from "@/content/modules";
+import { LOCALES, localeConceptPath, localePath, type Locale } from "@/lib/i18n/locale-path";
+import { hreflangMap, siteOrigin } from "@/lib/seo/site";
 
 /* ============================================================
    Sitemap: home + all statically-generated concept pages.
@@ -15,11 +16,14 @@ import { LOCALES, localeConceptPath, localePath } from "@/lib/i18n/locale-path";
    ============================================================ */
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const rawBase = process.env.NEXT_PUBLIC_SITE_URL || "https://deepwire.vercel.app";
-  const base = (rawBase.startsWith("http://") || rawBase.startsWith("https://") ? rawBase : `https://${rawBase}`).replace(/\/$/, "");
+  /* SEO pass (2026-12): one origin helper (src/lib/seo/site.ts), x-default
+     in every alternate set, and the three course hubs /<locale>/<course>. */
+  const base = siteOrigin();
   const now = new Date();
   const alternates = (path: string) => ({
-    languages: Object.fromEntries(LOCALES.map((l) => [l, base + localePath(l, path)])),
+    languages: Object.fromEntries(
+      Object.entries(hreflangMap((l: Locale) => localePath(l, path))).map(([k, v]) => [k, base + v])
+    ),
   });
   return [
     ...LOCALES.map((locale) => ({
@@ -29,6 +33,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       alternates: alternates("/"),
     })),
+    ...MODULE_IDS.flatMap((course) =>
+      LOCALES.map((locale) => ({
+        url: base + localePath(locale, `/${course}`),
+        lastModified: now,
+        changeFrequency: "weekly" as const,
+        priority: 0.9,
+        alternates: alternates(`/${course}`),
+      }))
+    ),
     ...GENERATED_CONCEPT_IDS.flatMap((id) => {
       /* P1 phone-only (Omar 17:13) — the sitemap lists ALL 45 concepts
          again: a phone-hidden concept keeps its deep-linkable page. */

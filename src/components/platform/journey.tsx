@@ -16,6 +16,7 @@
    ============================================================ */
 
 import React, { useMemo } from "react";
+import { localeConceptPath } from "@/lib/i18n/locale-path";
 import { useReveal } from "@/hooks/useReveal";
 import { MODULES, isPhoneHidden, phoneVisibleSequence } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
@@ -164,8 +165,17 @@ function ConceptCard({
       /* W3-P3.2-A: zero delay needs no style — skip the attribute */
       style={index % 4 === 0 ? undefined : { animationDelay: `${(index % 4) * 0.06}s` }}
     >
-      <button
-        onClick={() => onOpen(conceptId)}
+      {/* SEO pass (2026-12): a real link, not a button — the href is the
+          lesson's canonical URL, so crawlers (and middle-click / long-press
+          "open in new tab") reach every lesson from the landing and the
+          course hubs. A plain click still opens in place through onOpen. */}
+      <a
+        href={localeConceptPath(lang, conceptId)}
+        onClick={(e) => {
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          onOpen(conceptId);
+        }}
         onPointerEnter={() => prefetchConceptAssets(conceptId)}
         onFocus={() => prefetchConceptAssets(conceptId)}
         /* W3-P3.2-A: .dw-card-btn (globals.css) carries the exact
@@ -221,7 +231,7 @@ function ConceptCard({
             </span>
           </div>
         </div>
-      </button>
+      </a>
     </article>
   );
 }

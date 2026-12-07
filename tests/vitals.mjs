@@ -58,7 +58,7 @@ for (const vp of VIEWPORTS) {
   if (vp.width >= 1024) {
     await page.locator("nav button").nth(1).click();
   } else {
-    await page.locator("article button").first().click();
+    await page.locator("article .dw-card-btn").first().click();
   }
   await page.waitForTimeout(1500);
   const v2 = await page.evaluate(() => window.__vitals);

@@ -26,7 +26,7 @@ const heroH1 = await page.locator("h1").first().textContent();
 if (!heroH1 || heroH1.length < 4) fail("hero h1 missing");
 else ok("landing renders (h1: " + heroH1.slice(0, 30) + "…)");
 
-const cardCount = await page.locator("article button").count();
+const cardCount = await page.locator("article .dw-card-btn").count();
 if (cardCount < 10) fail("journey cards missing (" + cardCount + ")");
 else ok("journey renders " + cardCount + " concept cards");
 
@@ -40,7 +40,7 @@ if (scrollW > 1280) fail("horizontal scroll on landing: " + scrollW + "px");
 else ok("no horizontal scroll at 1280px");
 
 /* 2 — concept overlay via click (lazy chunk path) */
-await page.locator("article button").first().click();
+await page.locator("article .dw-card-btn").first().click();
 await page.waitForSelector('[role="dialog"][aria-modal="true"]', { timeout: 15000 });
 await page.waitForTimeout(2500); /* chunk fetch + mount + first paint */
 const overlayTitle = await page.locator('[role="dialog"] h1').first().textContent();

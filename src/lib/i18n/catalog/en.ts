@@ -9,10 +9,10 @@ export const en: Catalog = {
   ui: {
     dir: "ltr",
     meta: {
-      title: "DeepWire — Learn tech in Arabic",
+      title: "DeepWire — Learn Networking, Robotics & Python with Animation",
       description: "Technical concepts explained through precise animation, Arabic-first.",
-      metaDescription: "An interactive Arabic-first learning platform explaining networking, robotics and Python through precise, reliable animation — DeepWire Arabic Edition.",
-      keywords: ["education", "networking", "robotics", "python", "tech", "arabic", "DeepWire"],
+      metaDescription: "Free interactive lessons that explain computer networking, robotics and Python for beginners through precise animation: IP, DNS, TCP, PID, SLAM, loops and more.",
+      keywords: ["learn networking", "networking basics", "learn python", "python for beginners", "learn robotics", "interactive lessons", "Arabic", "DeepWire"],
       applicationName: "DeepWire",
       siteName: "DeepWire Arabic",
       ogAlt: "DeepWire — technology seen, not just read",

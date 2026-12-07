@@ -840,6 +840,9 @@ html[data-focus]:has([data-dw-deck-bar]) svg.dw-stage-svg {
    title recolor is carried by .dw-card-btn:hover .dw-card-title.
    ============================================================ */
 .dw-card-btn {
+  /* SEO pass (2026-12): the card is an <a href> now — keep the button look */
+  color: inherit;
+  text-decoration: none;
   display: flex;
   flex-direction: column;
   height: 100%;

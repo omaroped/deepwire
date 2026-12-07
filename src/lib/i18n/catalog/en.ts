@@ -17,6 +17,7 @@ export const en: Catalog = {
       siteName: "DeepWire Arabic",
       ogAlt: "DeepWire — technology seen, not just read",
       titleSuffix: " | DeepWire",
+      manifest: "/manifest-en.webmanifest",
     },
     common: {
       start: "Start",

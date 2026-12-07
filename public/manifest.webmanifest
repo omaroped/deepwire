@@ -11,8 +11,17 @@
   "lang": "ar",
   "background_color": "#F7F3EC",
   "theme_color": "#F7F3EC",
-  "categories": ["education", "productivity"],
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "/brand/icon-192.png",
       "sizes": "192x192",
@@ -38,21 +47,36 @@
       "short_name": "الشبكات",
       "description": "ابنِ حزمة وشاهدها تعبر الشبكة",
       "url": "/?lab=network",
-      "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/brand/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "ملعب بايثون",
       "short_name": "بايثون",
       "description": "نفِّذ بايثون حقيقية داخل المتصفح",
       "url": "/?lab=python",
-      "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/brand/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "ملعب الروبوتات",
       "short_name": "الروبوتات",
       "description": "اسحب الهدف وشاهد الذراع تحلّ الزوايا",
       "url": "/?lab=robotics",
-      "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/brand/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

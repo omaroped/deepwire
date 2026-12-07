@@ -36,7 +36,6 @@ export const en: Catalog = {
       resume: "Resume animations",
       termsNotice: "By continuing you accept the Terms & Privacy Policy",
       termsAccept: "OK",
-      termsDetails: "Details",
       restart: "Restart",
       speed: "Speed",
       step: "step",

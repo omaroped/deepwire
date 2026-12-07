@@ -39,7 +39,6 @@ export const ar = {
       resume: "استئناف الحركة",
       termsNotice: "بمتابعة استخدامك فأنت توافق على شروط الاستخدام وسياسة الخصوصية",
       termsAccept: "موافق",
-      termsDetails: "التفاصيل",
       restart: "من البداية",
       speed: "السرعة",
       step: "خطوة",

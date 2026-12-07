@@ -232,16 +232,13 @@ try {
       assertWalk(stops, width, "paper");
       await page.screenshot({ path: join(shotsDir, `a11y-focus-walk-${width}.png`) });
       if (width === 360) {
-        /* both themes on the smallest phone: same walk under terminal */
-        await page.evaluate(() => { document.documentElement.dataset.theme = "terminal"; });
-        await page.waitForTimeout(400);
-        const stopsT = [];
-        for (let i = 0; i < 30; i++) {
-          await page.keyboard.press("Tab");
-          const probe = await page.evaluate(focusProbe);
-          if (!probe) break;
-          stopsT.push(probe);
-        }
+        /* both themes on the smallest phone: same walk under terminal.
+           The walk restarts from the top of a fresh load (walkPage) —
+           continuing from the paper walk's 30th stop made the result
+           depend on how many controls the page has: with the Dec 2026
+           footer links the home has 31 stops, so the old continuation hit
+           the document end after 1 stop and failed with "got 1". */
+        const stopsT = await walkPage(page, width, "terminal");
         assertWalk(stopsT, width, "terminal");
         await page.screenshot({ path: join(shotsDir, `a11y-focus-walk-${width}-terminal.png`) });
       }

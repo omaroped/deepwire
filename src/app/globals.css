@@ -871,6 +871,20 @@ html[data-focus]:has([data-dw-deck-bar]) svg.dw-stage-svg {
 .dw-card-btn:hover .dw-card-title {
   color: var(--accent-deep); /* group-hover:text-[var(--accent-deep)] */
 }
+/* Hero display face (2026-12 header/hero polish) — the landing <h1> only.
+   Each locale leads with its own display family so the page fetches ONE
+   display file (hero.tsx preloads it); the Tajawal/Plex stack stays as the
+   fallback. Kufi's letterforms are wide: the AR title keeps "لا تُقرأ"
+   together with a no-break space (catalog) so balance breaks after the
+   comma. */
+.font-display {
+  font-family: var(--font-display-ar), var(--font-display-latin), var(--font-arabic-serif), var(--font-latin), serif;
+  letter-spacing: 0;
+}
+html[lang="en"] .font-display {
+  font-family: var(--font-display-latin), var(--font-display-ar), var(--font-latin), var(--font-arabic-serif), sans-serif;
+  letter-spacing: -0.015em;
+}
 .dw-card-title {
   font-family: var(--font-arabic-serif), var(--font-latin), serif; /* font-serif */
   font-size: 17px;

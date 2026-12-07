@@ -56,7 +56,7 @@ else ok("shell cache present (" + cacheInfo.total + " cached entries)");
    in-app visit.) */
 await page.goto(BASE + "/ar", { waitUntil: "load" });
 await page.waitForTimeout(1500);
-await page.locator("article button").first().click();
+await page.locator("article .dw-card-btn").first().click();
 await page.waitForSelector('[role="dialog"]', { timeout: 15000 });
 await page.waitForTimeout(2500);
 await page.goto(BASE + "/ar", { waitUntil: "load" });
@@ -96,12 +96,12 @@ ok("network cut");
 await page.goto(BASE + "/", { waitUntil: "load" }).catch(() => {});
 await page.waitForTimeout(1500);
 const offlineH1 = await page.locator("h1").first().textContent().catch(() => null);
-const offlineCards = await page.locator("article button").count();
+const offlineCards = await page.locator("article .dw-card-btn").count();
 if (!offlineH1 || offlineCards < 5) fail("landing offline broken (h1: " + offlineH1 + ", cards: " + offlineCards + ")");
 else ok("landing serves from cache offline (" + offlineCards + " cards)");
 
 /* 5 — concept overlay offline (lazy chunk must come from cache) */
-await page.locator("article button").first().click().catch(() => {});
+await page.locator("article .dw-card-btn").first().click().catch(() => {});
 await page.waitForTimeout(3000);
 const overlay = await page.locator('[role="dialog"]').count();
 if (overlay < 1) fail("concept overlay failed offline (lazy chunk not cached)");

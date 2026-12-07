@@ -2,7 +2,7 @@ import { preload } from "react-dom";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getContentRecord, CONTENT_CONCEPT_IDS } from "@/content";
-import { courseOfConcept, MODULES } from "@/content/modules";
+import { courseOfConcept, MODULES, MODULE_IDS } from "@/content/modules";
 import type { ModuleId } from "@/content/types";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { ConceptPlayer } from "./concept-player";
@@ -21,10 +21,14 @@ import {
   dirOf,
   isLocale,
   localeConceptPath,
+  localePath,
   OG_LOCALE,
   LOCALES,
   type Locale,
 } from "@/lib/i18n/locale-path";
+import { hreflangMap, jsonLd, snippet } from "@/lib/seo/site";
+import { breadcrumbSchema, courseSchema } from "@/lib/seo/schema";
+import { COURSE_SEO, SEO_LABELS } from "@/lib/seo/texts";
 
 /* ============================================================
    Real concept routes: /{locale}/{course}/{concept}
@@ -68,22 +72,20 @@ export async function generateMetadata({ params }: ConceptPageProps): Promise<Me
   const moduleTitle = locale === "ar" ? MODULES[course].title : MODULES[course].titleEn;
   const META = getCatalog(locale).ui.meta;
   const content = record[locale];
-  const title = `${content.title} — ${moduleTitle}${META.titleSuffix}`;
-  const description = `${content.tagline} ${content.overview[0].slice(0, 120)}`;
+  /* SEO pass (2026-12): AR learners search "شرح DNS" / EN "DNS explained" */
+  const title = SEO_LABELS[locale].conceptTitle(content.title, moduleTitle);
+  const description = snippet(`${content.tagline}. ${content.overview[0]}`);
   const url = localeConceptPath(locale, id);
   return {
     title,
     description,
     alternates: {
       canonical: url,
-      languages: {
-        ar: localeConceptPath("ar", id),
-        en: localeConceptPath("en", id),
-      },
+      languages: hreflangMap((l) => localeConceptPath(l, id)),
     },
     openGraph: {
       title,
-      description: content.tagline,
+      description,
       url,
       siteName: META.siteName,
       locale: OG_LOCALE[locale],
@@ -100,7 +102,7 @@ export async function generateMetadata({ params }: ConceptPageProps): Promise<Me
     twitter: {
       card: "summary_large_image",
       title,
-      description: content.tagline,
+      description,
       images: [`/brand/og-${locale}.png`],
     },
   };
@@ -122,6 +124,29 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
   const content = record[locale];
   const steps = record.steps[locale];
   const T = PAGE_TEXTS[locale];
+  const L = SEO_LABELS[locale];
+  const moduleTitle = locale === "ar" ? mod.title : mod.titleEn;
+  const hubPath = localePath(locale, `/${mod.id}`);
+  const siblings = mod.phases.flatMap((p) => p.conceptIds).filter((c) => c !== id && CONCEPT_SEEDS[c]);
+  const schema = [
+    {
+      "@context": "https://schema.org",
+      ...courseSchema({
+        name: content.title,
+        description: snippet(`${content.tagline}. ${content.overview[0]}`),
+        path: localeConceptPath(locale, id),
+        locale,
+        timeRequired: `PT${seed.minutes}M`,
+        teaches: content.keyTerms.map((t) => t.term),
+        level: ["", "Beginner", "Intermediate", "Advanced"][seed.difficulty] || undefined,
+      }),
+    },
+    breadcrumbSchema([
+      { name: L.home, path: localePath(locale, "/") },
+      { name: COURSE_SEO[locale][mod.id].courseName, path: hubPath },
+      { name: content.title, path: localeConceptPath(locale, id) },
+    ]),
+  ];
   preload("/fonts/IBMPlexSansArabic-ArabicLatin-700.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
 
   return (
@@ -137,13 +162,19 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
           a <link> element in a server component was emitted TWICE (the
           Float hint plus the hoisted element). */}
       {/* ---- server-rendered concept brief (crawler-visible, JS-hidden) ---- */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       <article
         className={`concept-seo mx-auto max-w-3xl px-4 pb-10 pt-8 sm:px-6 ${fontStyles.articleFont}`}
         aria-label={content.title}
       >
-        {/* P10-B1: -text variant — this renders as small text on --bg */}
-        <p className="text-sm font-bold" style={{ color: `var(--mod-${mod.id}-text, var(--accent))` }}>
-          {MODULES[mod.id][locale === "ar" ? "title" : "titleEn"]} · {seed.minutes} {T.minutes}</p>
+        {/* P10-B1: -text variant — this renders as small text on --bg.
+            SEO pass (2026-12): the course name is a breadcrumb link to the
+            course hub (crawl path lesson → course → every lesson). */}
+        <nav aria-label={L.breadcrumb} className="text-sm font-bold" style={{ color: `var(--mod-${mod.id}-text, var(--accent))` }}>
+          <a href={localePath(locale, "/")} className="underline-offset-4 hover:underline">{L.home}</a>
+          {" / "}
+          <a href={hubPath} className="underline-offset-4 hover:underline">{moduleTitle}</a>
+          {" · "}{seed.minutes} {T.minutes}</nav>
         <h1 className="mt-2 font-serif text-3xl font-bold leading-snug text-[var(--ink)]">
           {content.title}
         </h1>
@@ -182,6 +213,31 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
             ))}
           </ol>
         </section>
+
+        <section className="mt-8">
+          <h2 className="font-serif text-xl font-bold text-[var(--ink)]">{L.moreInCourse}</h2>
+          <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
+            {siblings.map((c) => (
+              <li key={c}>
+                <a href={localeConceptPath(locale, c)} className="text-[var(--ink-2)] underline underline-offset-4">
+                  {locale === "ar" ? CONCEPT_SEEDS[c].title : CONCEPT_SEEDS[c].titleEn}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <nav aria-label={L.otherCourses} className="mt-6 text-sm text-[var(--ink-2)]">
+          {L.otherCourses}:{" "}
+          {MODULE_IDS.map((m, i) => (
+            <span key={m}>
+              {i > 0 ? " · " : ""}
+              <a href={localePath(locale, `/${m}`)} className="underline underline-offset-4">
+                {locale === "ar" ? MODULES[m].title : MODULES[m].titleEn}
+              </a>
+            </span>
+          ))}
+        </nav>
 
         <p className="mt-8 text-sm text-[var(--ink-3)]">
           {T.openNote}</p>

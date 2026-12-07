@@ -29,7 +29,7 @@ const expect = (name, ok) => {
 
 /* ---------- 1 — the phoneHidden flag end-to-end ---------- */
 
-const { GENERATED_CONCEPTS } = await import("../../src/generated/manifest.ts");
+const { GENERATED_CONCEPTS, GENERATED_COURSES } = await import("../../src/generated/manifest.ts");
 const phoneHiddenIds = GENERATED_CONCEPTS.filter((c) => c.phoneHidden === true).map((c) => c.id);
 /* count follows the P1 rows: py-variables, py-types, py-conditions, py-loops,
  * py-functions un-hidden 2026-10-25 (w1, D14-py phone scenes — rows pass
@@ -269,8 +269,8 @@ const allConceptPaths = GENERATED_CONCEPTS.every((c) =>
   urls.includes(`https://deepwire.vercel.app/en/${c.course}/${c.id}`)
 );
 expect(
-  `sitemap lists ALL concepts in both locales (${urls.length} entries = 2 home + 45×2 concept URLs)`,
-  urls.length === 2 + GENERATED_CONCEPTS.length * 2 && allConceptPaths
+  `sitemap lists ALL concepts in both locales (${urls.length} entries = 2 home + course hubs×2 + concepts×2)`,
+  urls.length === 2 + GENERATED_COURSES.length * 2 + GENERATED_CONCEPTS.length * 2 && allConceptPaths
 );
 expect(
   "every phone-hidden concept keeps its deep-linkable sitemap entry",

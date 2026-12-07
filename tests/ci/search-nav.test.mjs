@@ -304,8 +304,11 @@ expect(
   /phase\.conceptIds\.map\(\(id, i\) =>/.test(journeySrc) && /<ConceptCard key=\{id\}/.test(journeySrc)
 );
 expect(
-  "nav: a journey card tap opens that concept (onOpen(conceptId))",
-  /onClick=\{\(\) => onOpen\(conceptId\)\}/.test(journeySrc)
+  /* SEO pass (2026-12): the card is an <a> whose href is the lesson's
+     canonical URL; a plain click is still intercepted into onOpen. */
+  "nav: a journey card tap opens that concept (onOpen(conceptId)) and the card links to its canonical URL",
+  /onClick=\{\(e\) => \{[\s\S]{0,300}?e\.preventDefault\(\);\s*onOpen\(conceptId\);/.test(journeySrc) &&
+    journeySrc.includes("href={localeConceptPath(lang, conceptId)}")
 );
 expect(
   "nav: phone-hidden cards stay listed-but-CSS-hidden (max-md:hidden) — never unlisted",

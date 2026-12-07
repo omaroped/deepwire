@@ -175,7 +175,7 @@ async function walkRow(page, { id, lang, vw, base }) {
   try {
     taps = 0;
     await home();
-    const card = page.getByRole("button", { name: `${d.journey.startLearning}: ${title}` }).locator("visible=true");
+    const card = page.getByRole("link", { name: `${d.journey.startLearning}: ${title}` }).locator("visible=true");
     if ((await card.count()) > 0) {
       await click(card);
       if (await landed()) return { taps, path: "card" };

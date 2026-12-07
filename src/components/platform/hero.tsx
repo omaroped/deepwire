@@ -7,6 +7,7 @@
 
 import React, { Suspense, useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
+import { usePathname } from "next/navigation";
 import { ArrowDown, Compass } from "lucide-react";
 import { t } from "@/lib/i18n/catalog";
 import { useCatalog } from "@/components/platform/catalog-provider";
@@ -152,8 +153,14 @@ export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () =>
   /* The headline's display face (.font-display): preload exactly the one
      file this locale paints, here and not in the layout, so lesson routes
      preload neither (font-first-load: no dead preloads). The hashed URLs
-     are checked against the build by tests/ci/font-first-load.test.mjs. */
-  preload(lang === "ar" ? KUFI_DISPLAY_700_URL : GROTESK_DISPLAY_700_URL, {
+     are checked against the build by tests/ci/font-first-load.test.mjs.
+     The pick reads the URL, not useCatalogLocale(): on /en the catalog
+     provider's Suspense fallback renders this subtree once with the AR
+     default context during SSR, and a preload is a side effect that
+     survives the discarded fallback (font-first-load caught a dead Kufi
+     preload on /en). */
+  const urlLocale = usePathname()?.startsWith("/en") ? "en" : "ar";
+  preload(urlLocale === "ar" ? KUFI_DISPLAY_700_URL : GROTESK_DISPLAY_700_URL, {
     as: "font",
     type: "font/woff2",
     crossOrigin: "anonymous",

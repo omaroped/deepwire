@@ -3,22 +3,21 @@
 # Gates cannot be weakened silently during a rushed week: changes to the files
 # that DEFINE quality require owner review.
 #
-# NOTE (S037): the handle below must match the real owner account when the
-# GitHub origin exists (S041). Until then this file documents intent.
+# Owner: @omaroped (the repository owner account).
 
 # Teaching contracts — weakening a clause weakens the guarantee
-/contracts/ @gorg-deepwire
+/contracts/ @omaroped
 
 # Gate implementations — a gate that stops failing is a dead gate
-/tests/ @gorg-deepwire
-/scripts/ @gorg-deepwire
+/tests/ @omaroped
+/scripts/ @omaroped
 
 # CI workflows — the factory itself
-/.github/workflows/ @gorg-deepwire
+/.github/workflows/ @omaroped
 
 # Educational content — facts come from the course authority, not vibes
-/src/content/ @gorg-deepwire
+/src/content/ @omaroped
 
 # Evidence policy artifacts
-/docs/adr/ @gorg-deepwire
-/docs/plan/ @gorg-deepwire
+/docs/adr/ @omaroped
+/docs/plan/ @omaroped

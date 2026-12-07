@@ -41,7 +41,7 @@ export interface RoboticsLabLabels {
 
 export const ROBOTICS_LAB_LABELS: Record<Lang, RoboticsLabLabels> = {
   ar: {
-    stageTitle: "ملعب الروبوتات — اسحبوا الهدف واحسبوا الزوايا",
+    stageTitle: "مختبر الروبوتات — اسحبوا الهدف واحسبوا الزوايا",
     stageHint: "اسحبوا دائرة الهدف — الذراع تحسب زواياها في اللحظة نفسها",
     base: "القاعدة",
     link1: "الوصلة 1 — L1 = 110",

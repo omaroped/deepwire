@@ -23,7 +23,7 @@ phases:
       - py-operators
   - id: control
     title:
-      ar: التحكم
+      ar: التحكم في سير البرنامج
       en: Control Flow
     order: 2
     conceptIds:
@@ -42,7 +42,7 @@ phases:
       - py-tuples
   - id: advanced
     title:
-      ar: المتقدم
+      ar: مواضيع متقدمة
       en: Advanced
     order: 4
     conceptIds:

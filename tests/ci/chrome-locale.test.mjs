@@ -113,9 +113,9 @@ function chrome(locale) {
     ok("chrome ar: coming-soon teaser الأمن", html.includes("الأمن"));
     ok("chrome ar: labs trigger المختبرات", html.includes("المختبرات"));
     ok("chrome ar: search trigger aria البحث والاختصارات", html.includes("البحث والاختصارات"));
-    ok("chrome ar: glossary aria قائمة المصطلحات", html.includes("قائمة المصطلحات"));
+    ok("chrome ar: glossary aria معجم المصطلحات", html.includes("معجم المصطلحات"));
     ok("chrome ar: pause aria إيقاف مؤقت", html.includes("إيقاف مؤقت"));
-    ok("chrome ar: theme toggle aria تبديل السمة (paper → not pressed)", html.includes("تبديل السمة") && html.includes('aria-pressed="false"'));
+    ok("chrome ar: theme toggle aria تبديل المظهر (paper → not pressed)", html.includes("تبديل المظهر") && html.includes('aria-pressed="false"'));
     ok("chrome ar: lang badge shows the TARGET language EN", html.includes(">EN<"));
     ok("chrome ar: module tab title الشبكات (store snapshot law)", html.includes("الشبكات"));
     ok("chrome ar: active module marked aria-current=page", html.includes('aria-current="page"'));
@@ -207,7 +207,7 @@ function chrome(locale) {
   ok("feedback FAB en: NO Arabic codepoints anywhere in the FAB (U+0600–06FF)", !ARABIC.test(enFab));
 
   const arFab = fab("ar");
-  ok("feedback FAB ar: badge equals ar.ui.feedback.betaBadge (بيتا)", arFab.includes(`>${ar.ui.feedback.betaBadge}<`));
+  ok("feedback FAB ar: badge equals ar.ui.feedback.betaBadge (تجريبي)", arFab.includes(`>${ar.ui.feedback.betaBadge}<`));
   ok("feedback FAB ar: launcher renders AR strings", ARABIC.test(arFab));
 
   /* L14 sweep: every chrome render path reads the provider locale —

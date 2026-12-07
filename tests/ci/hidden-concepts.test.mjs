@@ -129,8 +129,8 @@ expect(
 expect(
   "journey: BOTH recap counts render (phone set below md, full set at md+)",
   (journeySrc.match(/RecapRing accent=\{mod\.accentVar\}/g) ?? []).length === 2 &&
-    journeySrc.includes('seenPhone} {d.journey.conceptsSeen') &&
-    journeySrc.includes('seenAll} {d.journey.conceptsSeen')
+    journeySrc.includes('{d.journey.conceptsDone(seenPhone)}') &&
+    journeySrc.includes('{d.journey.conceptsDone(seenAll)}')
 );
 
 const heroSrc = read("src/components/platform/hero.tsx");

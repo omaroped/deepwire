@@ -45,7 +45,7 @@ mkdirSync(OUT_DIR, { recursive: true });
 mkdirSync(SHOTS, { recursive: true });
 
 const PAGES = [
-  { lang: "ar", title: "تخطيط المسار", pill: "اسحب بالزر الأيمن للتحريك · بعجلة الفأرة للتقريب" },
+  { lang: "ar", title: "تخطيط المسار", pill: "اسحبوا بالزر الأيمن للتحريك · العجلة للتكبير" },
   { lang: "en", title: "Path Planning", pill: "Right-drag to pan · mouse wheel to zoom" },
 ];
 

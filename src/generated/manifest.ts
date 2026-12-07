@@ -66,7 +66,7 @@ export const GENERATED_COURSES = [
     "id": "robotics",
     "title": "الروبوتات",
     "titleEn": "Robotics",
-    "tagline": "كيف يرى الروبوت ويقرر ويتحرك — من الحلقة إلى الذكاء التجسّدي",
+    "tagline": "كيف يرى الروبوت ويقرر ويتحرك — من الحلقة إلى الذكاء المتجسِّد",
     "taglineEn": "How a robot senses, decides, and moves — from the loop to embodied AI",
     "accentLight": "#8c6d46",
     "accentDark": "#8c6d46",
@@ -142,7 +142,7 @@ export const GENERATED_COURSES = [
       },
       {
         "id": "control",
-        "title": "التحكم",
+        "title": "التحكم في سير البرنامج",
         "titleEn": "Control Flow",
         "order": 2,
         "conceptIds": [
@@ -165,7 +165,7 @@ export const GENERATED_COURSES = [
       },
       {
         "id": "advanced",
-        "title": "المتقدم",
+        "title": "مواضيع متقدمة",
         "titleEn": "Advanced",
         "order": 4,
         "conceptIds": [
@@ -296,7 +296,7 @@ export const GENERATED_CONCEPTS = [
     "difficulty": 3,
     "title": "تقسيم الشبكات",
     "titleEn": "Subnetting",
-    "tagline": "فن تجزئة الفضاء العنواني",
+    "tagline": "فن تقسيم نطاق العناوين",
     "taglineEn": "The art of splitting address space",
     "phoneHidden": false
   },
@@ -309,7 +309,7 @@ export const GENERATED_CONCEPTS = [
     "difficulty": 2,
     "title": "الموجِّه مقابل المبدِّل",
     "titleEn": "Router vs Switch",
-    "tagline": "مَن يوجَّه ومَن يُبلِّغ؟",
+    "tagline": "مَن يربط الشبكات ومَن يربط الأجهزة؟",
     "taglineEn": "Who routes and who forwards?",
     "phoneHidden": false
   },
@@ -348,7 +348,7 @@ export const GENERATED_CONCEPTS = [
     "difficulty": 3,
     "title": "أمان طبقة النقل TLS",
     "titleEn": "Transport Layer Security",
-    "tagline": "القفل الأخضر في متصفحك",
+    "tagline": "سرّ القفل في شريط العنوان",
     "taglineEn": "The padlock in your browser",
     "phoneHidden": false
   },
@@ -413,7 +413,7 @@ export const GENERATED_CONCEPTS = [
     "difficulty": 2,
     "title": "حزمة الحساسات",
     "titleEn": "The Sensor Suite",
-    "tagline": "عين الربوت ولمسه واتزانه",
+    "tagline": "عين الروبوت ولمسه وتوازنه",
     "taglineEn": "The robot's eyes, touch, and balance",
     "phoneHidden": false
   },
@@ -452,7 +452,7 @@ export const GENERATED_CONCEPTS = [
     "difficulty": 2,
     "title": "الإطارات المرجعية",
     "titleEn": "Coordinate Frames",
-    "tagline": "أين أنا؟ يعتمد على من تسأل",
+    "tagline": "أين أنا؟ الجواب يختلف باختلاف نقطة المرجع",
     "taglineEn": "Where am I? It depends who you ask",
     "phoneHidden": false
   },
@@ -478,7 +478,7 @@ export const GENERATED_CONCEPTS = [
     "difficulty": 3,
     "title": "الحركة العكسية",
     "titleEn": "Inverse Kinematics",
-    "tagline": "أعطني الهدف — أحسب المفاصل",
+    "tagline": "أعطني الهدف، وأنا أحسب زوايا المفاصل",
     "taglineEn": "Give me the target — I compute the joints",
     "phoneHidden": false
   },
@@ -504,7 +504,7 @@ export const GENERATED_CONCEPTS = [
     "difficulty": 3,
     "title": "الرسم مع التحديد SLAM",
     "titleEn": "Mapping & SLAM",
-    "tagline": "يبنى الخريطة ويعرّف مكانه فيها معًا",
+    "tagline": "يبني الخريطة ويعرف مكانه فيها في الوقت نفسه",
     "taglineEn": "Building the map while finding itself in it",
     "phoneHidden": false
   },
@@ -543,7 +543,7 @@ export const GENERATED_CONCEPTS = [
     "difficulty": 2,
     "title": "نظام ROS 2 والمحاكاة",
     "titleEn": "ROS 2 & Simulation",
-    "tagline": "نظام التشغيل الذي يجمع الروبوت",
+    "tagline": "الإطار الذي يربط أجزاء الروبوت ببعضها",
     "taglineEn": "The operating system that unites a robot",
     "phoneHidden": false
   },
@@ -647,7 +647,7 @@ export const GENERATED_CONCEPTS = [
     "difficulty": 2,
     "title": "الدوال",
     "titleEn": "Functions",
-    "tagline": "def — صناديق الأكواد القابلة لإعادة الاستخدام",
+    "tagline": "def — كود تكتبونه مرة وتستخدمونه كثيرًا",
     "taglineEn": "def — reusable code blocks",
     "phoneHidden": false
   },

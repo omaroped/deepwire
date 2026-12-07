@@ -31,7 +31,7 @@ export type StructureKind =
 
 export const PYTHON_LAB_LABELS: Record<Lang, PythonLabLabels> = {
   ar: {
-    stageTitle: "ملعب بايثون — تنفيذ حقيقي داخل المتصفح",
+    stageTitle: "مختبر بايثون — تنفيذ حقيقي داخل المتصفح",
     structure: {
       module: "الوحدة Module",
       function: "دالة def",

@@ -1,5 +1,5 @@
 {
-  "hash": "8e554d8603f19412c3ad5a659ab6222b8f685e012dc37b70809a85c78ae6391a",
-  "version": "deepwire-v5",
+  "hash": "493862f16aee1d4dfe30baccdad0524dc042420c0c46f3b0cd083120738ff44a",
+  "version": "deepwire-v6",
   "note": "Fingerprint of the last accepted public/sw.js. The d19-offline law fails if sw.js changes without a VERSION bump (ORDERS 02:25/03:15: a deploy must never leave a stale shell). Re-pin by regenerating this file IN THE SAME COMMIT as the sw.js change."
 }

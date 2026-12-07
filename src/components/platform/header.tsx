@@ -68,34 +68,36 @@ export function Header({
     let nAll = 0;
     for (const id of allIds) if (seen[id]) nAll++;
     const Icon = MODULE_ICONS[MODULES[m].icon];
-    const ringSvg = (n: number, total: number) => {
-      const R = 9;
-      const C = 2 * Math.PI * R;
-      const pct = total > 0 ? n / total : 0;
+    /* 2026-12 header polish (Omar: the 12 px glyph inside a 24 px ring
+       read as odd detail + an odder circle). Now: a soft rounded-square
+       tile tinted with the module accent, a full-size 16 px line icon,
+       and the same progress as a 2 px bar along the tile's foot. The bar
+       is the progress the ring drew (phone set below md, full set at md+),
+       so no information is lost. */
+    const bar = (n: number, total: number) => {
+      const pct = total > 0 ? Math.round((n / total) * 100) : 0;
       return (
-        <svg width={24} height={24} viewBox="0 0 24 24" className="absolute inset-0">
-          <circle cx={12} cy={12} r={R} fill="none" stroke="var(--hairline)" strokeWidth={2.5} />
-          <circle
-            cx={12}
-            cy={12}
-            r={R}
-            fill="none"
-            stroke={`var(${MODULES[m].accentVar})`}
-            strokeWidth={2.5}
-            strokeLinecap="round"
-            strokeDasharray={C}
-            strokeDashoffset={C * (1 - pct)}
-            style={{ transition: "stroke-dashoffset 0.6s cubic-bezier(0.16, 1, 0.3, 1)" }}
-            transform="rotate(-90 12 12)"
+        <span className="absolute inset-x-1 bottom-0.5 h-[2px] overflow-hidden rounded-full bg-[var(--hairline)]">
+          <span
+            className="block h-full rounded-full"
+            style={{
+              width: `${pct}%`,
+              background: `var(${MODULES[m].accentVar})`,
+              transition: "width 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+            }}
           />
-        </svg>
+        </span>
       );
     };
     return (
-      <span className="relative grid h-6 w-6 shrink-0 place-items-center" aria-hidden="true">
-        <span className="absolute inset-0 grid place-items-center max-md:hidden">{ringSvg(nAll, allIds.length)}</span>
-        <span className="absolute inset-0 grid place-items-center md:hidden">{ringSvg(nPhone, phoneIds.length)}</span>
-        <Icon className="relative h-3 w-3" style={{ color: `var(${MODULES[m].accentVar})` }} />
+      <span
+        className="relative grid h-7 w-7 shrink-0 place-items-center rounded-lg"
+        style={{ background: `color-mix(in oklab, var(${MODULES[m].accentVar}) 14%, transparent)` }}
+        aria-hidden="true"
+      >
+        <span className="max-md:hidden">{bar(nAll, allIds.length)}</span>
+        <span className="md:hidden">{bar(nPhone, phoneIds.length)}</span>
+        <Icon className="relative -mt-0.5 h-4 w-4" strokeWidth={2} style={{ color: `var(${MODULES[m].accentVar})` }} />
         {/* BOTH counts in the accessible name, breakpoint-swapped */}
         <span className="sr-only max-md:hidden">{`${nAll} ${d.journey.conceptsSeen}`}</span>
         <span className="sr-only md:hidden">{`${nPhone} ${d.journey.conceptsSeen}`}</span>
@@ -122,10 +124,10 @@ export function Header({
           className="flex shrink-0 items-center gap-2.5"
           aria-label={d.nav.home}
         >
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--ink)] text-[var(--bg)]">
-            <DeepWireMark className="h-6 w-6" />
+          <span className="grid h-11 w-11 place-items-center rounded-xl bg-[var(--ink)] text-[var(--bg)]">
+            <DeepWireMark className="h-8 w-8" />
           </span>
-          <span className="hidden font-serif text-lg font-bold text-[var(--ink)] sm:block">
+          <span className="hidden font-serif text-xl font-bold text-[var(--ink)] sm:block">
             {d.header.brand}
           </span>
         </button>
@@ -144,7 +146,7 @@ export function Header({
                 key={m}
                 onClick={() => onModule(m)}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-bold transition-colors ${
+                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full py-1.5 pe-3.5 ps-2 text-sm font-bold transition-colors ${
                   isActive ? "bg-[var(--panel)] text-[var(--ink)]" : "text-[var(--ink-2)] hover:bg-[var(--panel)]/60 hover:text-[var(--ink)]"
                 } ${phoneGone ? "max-md:hidden" : ""}`}
               >
@@ -153,11 +155,14 @@ export function Header({
               </button>
             );
           })}
-          <span className="mx-1 h-5 w-px shrink-0 bg-[var(--hairline)]" />
+          {/* 2026-12 polish: the locked teaser + its divider show only at
+              2xl. At 1024-1440 the EN row measured 33-161 px wider than
+              the nav, so the teaser painted as a clipped "Secu" label. */}
+          <span className="mx-1 hidden h-5 w-px shrink-0 bg-[var(--hairline)] 2xl:block" />
           {comingSoonDesktop.map((t) => (
             <span
               key={t.label}
-              className="flex shrink-0 cursor-not-allowed items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-sm text-[var(--ink-3)]"
+              className="hidden shrink-0 cursor-not-allowed 2xl:flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-sm text-[var(--ink-3)]"
               title={d.common.soon}
             >
               <Lock className="h-3 w-3" />
@@ -176,7 +181,7 @@ export function Header({
           {/* playgrounds trigger (hand-rolled menu) */}
           <LabsMenu lang={lang} menuTitle={d.labs.menuTitle} menuDesc={d.labs.menuDesc} onOpenLab={onOpenLab} />
           {/* search & command palette trigger (drawer carries it < sm).
-              Q1.7: the placeholder text shows only at ≥lg — below that the
+              Q1.7: the placeholder text shows only at ≥xl (was lg; 2026-12 polish: at 1024 the tabs need the room) — below that the
               icon-only pill keeps the row single-line even with 6 courses. */}
           <button
             onClick={onOpenPalette}
@@ -185,8 +190,8 @@ export function Header({
             className="group hidden h-10 shrink-0 items-center gap-2 rounded-full border border-[var(--hairline)] bg-[var(--card)] px-3 text-[var(--ink-3)] transition-colors hover:text-[var(--ink)] sm:flex"
           >
             <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span className="hidden whitespace-nowrap text-[13px] font-semibold lg:block">{d.palette.searchPlaceholder}</span>
-            <span className="dw-kbd hidden !h-6 !min-w-[2rem] lg:inline-flex" aria-hidden="true">
+            <span className="hidden whitespace-nowrap text-[13px] font-semibold xl:block">{d.palette.searchPlaceholder}</span>
+            <span className="dw-kbd hidden !h-6 !min-w-[2rem] xl:inline-flex" aria-hidden="true">
               ⌘K
             </span>
           </button>

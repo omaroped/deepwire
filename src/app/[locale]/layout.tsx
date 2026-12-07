@@ -146,6 +146,31 @@ const jetbrainsMono = localFont({
   preload: false, /* code islands only — never first paint */
 });
 
+/* Hero display pair (2026-12 header/hero polish): the landing <h1> only
+   (.font-display in globals.css). Omar asked for a headline face "from the
+   world of technology": Noto Kufi Arabic 700 (geometric Kufi) for AR and
+   Space Grotesk 700 for EN, both OFL and vendored by
+   scripts/d1d-vendor-fonts.sh. The Kufi file is a 10 KB letters-only
+   subset; unicode-range keeps each face off the other locale's page, and
+   .font-display orders the stack by html[lang] so the AR headline never
+   asks for Space Grotesk (and vice versa). preload:false here — the hero
+   preloads exactly the one face its locale paints (hero.tsx), so lessons
+   preload neither. display: block for the same D19 re-wrap reason as
+   Tajawal (the h1 is the home LCP text). */
+const kufiDisplay = localFont({
+  variable: "--font-display-ar",
+  src: [{ path: "../fonts/noto-kufi-arabic/NotoKufiArabic-Display-700.woff2", weight: "700", style: "normal" }],
+  declarations: [{ prop: "unicode-range", value: "U+0020-002F, U+003A-003F, U+00A0, U+060C, U+061B, U+061F, U+0621-0655, U+0660-066D, U+0670, U+067E, U+0686, U+06A4, U+06AF, U+06CC, U+200C-200F, U+2013-2014" }],
+  display: "block",
+  preload: false,
+});
+const groteskDisplay = localFont({
+  variable: "--font-display-latin",
+  src: [{ path: "../fonts/space-grotesk/SpaceGrotesk-Latin-700.woff2", weight: "700", style: "normal" }],
+  display: "block",
+  preload: false,
+});
+
 function getMetadataBase(): URL {
   const raw =
     process.env.NEXT_PUBLIC_SITE_URL ||
@@ -291,7 +316,7 @@ export default async function LocaleLayout({
             references). 500/600 keep their render sites, load on use. */}
       </head>
       <body
-        className={`${tajawal.variable} ${plexArabic.variable} ${plexSans.variable} ${jetbrainsMono.variable} antialiased bg-bg text-ink font-sans`}
+        className={`${tajawal.variable} ${plexArabic.variable} ${plexSans.variable} ${jetbrainsMono.variable} ${kufiDisplay.variable} ${groteskDisplay.variable} antialiased bg-bg text-ink font-sans`}
       >
         <PauseProvider>
           <CatalogProvider locale={locale}>

@@ -54,11 +54,10 @@
   --color-mod-python: var(--mod-python);
 
   /* Font slots */
-  /* D19 (w6): the preloaded 400 body face leads the stack so first-paint
-     prose matches a face that arrives WITH the document (no invisible
-     block period on a real network). Other weights fall through to
-     the 4-weight --font-arabic family (load on use, unchanged). */
-  --font-sans: var(--font-arabic-body), var(--font-arabic), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
+  /* First-load (2026-12): ONE Arabic body family with all four weights
+     (layout.tsx preloads its 400 face). A separate 400-only family in front
+     made every bold Arabic line a synthetic bold of the regular face. */
+  --font-sans: var(--font-arabic), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-arabic-serif), var(--font-latin), serif;
   --font-mono: var(--font-mono-latin), var(--font-arabic), ui-monospace, monospace;
 
@@ -222,8 +221,8 @@ body {
 body {
   background: var(--bg);
   color: var(--ink);
-  /* D19 (w6): body face leads — see the --font-sans note above. */
-  font-family: var(--font-arabic-body), var(--font-arabic), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
+  /* one 4-weight Arabic family — see the --font-sans note above. */
+  font-family: var(--font-arabic), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
   /* Arabic type law: body line-height 1.75–1.95 */
   line-height: 1.85;
   -webkit-font-smoothing: antialiased;

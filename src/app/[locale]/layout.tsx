@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
 import localFont from "next/font/local";
 import "../globals.css";
 import { SwRegister } from "@/components/platform/sw-register";
@@ -80,7 +81,13 @@ const tajawal = localFont({
      preloaded, the block period ends at first paint on cache; cold visits
      hold text ≤ ~0.9 s and paint ONCE with the real font — no re-wrap. */
   display: "block",
+  /* First-load (2026-12): every Tajawal render site is bold (headlines),
+     so the 400 file was a preloaded-but-unused 19 KB on every first visit.
+     The call is preload:false and <head> preloads only the 700 face
+     (TAJAWAL_700_URL). */
+  preload: false,
 });
+const TAJAWAL_700_URL = "/_next/static/media/Tajawal_ArabicLatin_700-s.3d2867dd.woff2";
 
 const plexArabic = localFont({
   variable: "--font-arabic",
@@ -103,25 +110,20 @@ const plexArabic = localFont({
   display: "block",
 });
 
-/* D19 (w6): the FIRST-PAINT body weight, preloaded. The 4-weight call
-   above must stay preload:false (253 KB of critical path — over the
-   fontPreloadKb FAIL line). But its 400 face is what every first viewport
-   sets (concept brief/overview prose, home cards): with the face NOT
-   preloaded and display:block, all body text stays INVISIBLE until the
-   CSS-triggered fetch lands (~2.9 s on slow-4G + 4× CPU) — the lesson
-   LCP regression w6 measured (3.0–5.1 s, budget 2.5). A separate
-   one-weight call keeps next/font's per-call preload: only the 400 file
-   (~60 KB) rides the critical path; weights 500/600/700 keep loading on
-   use from the 4-weight family. The 400 face must be FIRST in the
-   --font-sans stack so body text matches it (font matching picks the
-   first family with the requested weight). */
-const plexArabicBody = localFont({
-  variable: "--font-arabic-body",
-  src: [
-    { path: "../fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-ArabicLatin-400.woff2", weight: "400", style: "normal" },
-  ],
-  display: "block", /* same measured reason: paint ONCE, no re-wrap */
-});
+/* First-load (2026-12): the body face is the 4-weight plexArabic family
+   above. D19 w6 had put a separate one-weight "plexArabicBody" (400 only)
+   FIRST in --font-sans so its per-call preload rode the critical path. But
+   CSS font matching picks the first family that EXISTS, then the nearest
+   weight INSIDE it — it does not fall through to the next family for a
+   missing weight. Every bold/semibold Arabic line in the chrome (home CTA,
+   badges, cards, header) therefore rendered the 400 face with synthetic
+   bold, while the real 700 file (preloaded on home) went unused, and home
+   fetched the same 400 bytes twice under two URLs. Now one family owns all
+   four weights; the 400 face rides the critical path through the explicit
+   preload in <head> below (PLEX_AR_400_URL — the hashed next/font file for
+   the preload:false call; tests/ci/font-preload-urls.test.mjs proves every
+   hard-coded /_next/static/media font URL exists in the build). */
+const PLEX_AR_400_URL = "/_next/static/media/IBMPlexSansArabic_ArabicLatin_400-s.ede8a8b6.woff2";
 
 const plexSans = localFont({
   variable: "--font-latin",
@@ -274,6 +276,8 @@ export default async function LocaleLayout({
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale: Locale = raw;
+  preload(TAJAWAL_700_URL, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  preload(PLEX_AR_400_URL, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
 
   return (
     <html lang={locale} dir={dirOf(locale)} data-theme="paper" suppressHydrationWarning>
@@ -287,7 +291,7 @@ export default async function LocaleLayout({
             references). 500/600 keep their render sites, load on use. */}
       </head>
       <body
-        className={`${tajawal.variable} ${plexArabic.variable} ${plexArabicBody.variable} ${plexSans.variable} ${jetbrainsMono.variable} antialiased bg-bg text-ink font-sans`}
+        className={`${tajawal.variable} ${plexArabic.variable} ${plexSans.variable} ${jetbrainsMono.variable} antialiased bg-bg text-ink font-sans`}
       >
         <PauseProvider>
           <CatalogProvider locale={locale}>

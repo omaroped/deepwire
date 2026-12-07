@@ -367,12 +367,11 @@ export default function Page(props: PageProps) {
       fallback={<div className="grid min-h-screen place-items-center bg-[var(--bg)]" />}
     >
       {/* D19: home's AR first paint sets Plex Arabic 400 (banner, prose)
-          and 700 (CTA, bold) — the two hashed next/font files preloaded
-          with the document. Concept pages embed 400 and preload their own
+          and 700 (CTA, bold). The layout preloads 400 for every route;
+          home adds the hashed next/font 700 file. Concept pages embed 400 and preload their own
           /fonts/ 700 instead; the layout preloads neither (per-CALL
           preload would drag all four weights, 253 KB). React hoists these
           link tags into <head> before the suspense content streams. */}
-      <link rel="preload" href="/_next/static/media/IBMPlexSansArabic_ArabicLatin_400-s.ede8a8b6.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       <link rel="preload" href="/_next/static/media/IBMPlexSansArabic_ArabicLatin_700-s.26bc9704.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       <PageInner {...props} />
     </React.Suspense>

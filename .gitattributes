@@ -35,3 +35,10 @@ tests/visual/goldens/** -filter -diff -merge -text
 # public/pyodide + public/monaco (no pattern above matches .wasm/.zip/.js), so
 # deploys never touch LFS. Local databases are plain binary, never tracked.
 *.db binary
+
+# Brand rasters stay PLAIN GIT (2026-12 public launch): Vercel serves
+# public/brand/* straight from the clone (an LFS pointer would ship as the
+# icon/share card), and GitHub renders docs/brand/* in the README.
+# Both trees are a few hundred KB. LAST matching pattern wins.
+public/brand/** -filter -diff -merge -text
+docs/brand/** -filter -diff -merge -text

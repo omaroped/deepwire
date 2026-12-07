@@ -90,7 +90,7 @@ export async function generateMetadata({ params }: ConceptPageProps): Promise<Me
       type: "article",
       images: [
         {
-          url: "/brand/og-image.png",
+          url: `/brand/og-${locale}.png`,
           width: 1200,
           height: 630,
           alt: content.title,
@@ -101,7 +101,7 @@ export async function generateMetadata({ params }: ConceptPageProps): Promise<Me
       card: "summary_large_image",
       title,
       description: content.tagline,
-      images: ["/brand/og-image.png"],
+      images: [`/brand/og-${locale}.png`],
     },
   };
 }

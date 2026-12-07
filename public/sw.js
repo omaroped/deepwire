@@ -33,7 +33,7 @@
    individually — one 404 must not fail the whole install.
    ============================================================ */
 
-const VERSION = "deepwire-v5";
+const VERSION = "deepwire-v6";
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
@@ -45,11 +45,14 @@ const SHELL_ASSETS = [
   "/ar/offline",
   "/en/offline",
   "/manifest.webmanifest",
+  "/manifest-en.webmanifest",
   "/brand/icon-192.png",
   "/brand/icon-512.png",
   "/brand/icon-maskable-512.png",
   "/brand/apple-touch-icon.png",
   "/brand/og-image.png",
+  "/brand/og-ar.png",
+  "/brand/og-en.png",
   "/logo.svg",
   "/ledger/AGENTS.md",
 ];

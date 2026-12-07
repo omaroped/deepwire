@@ -176,7 +176,7 @@ export async function generateMetadata({
     description: M.metaDescription,
     keywords: [...M.keywords],
     /* one manifest per locale: an installed English app is named and laid out in English */
-    manifest: locale === "en" ? "/manifest-en.webmanifest" : "/manifest.webmanifest",
+    manifest: M.manifest,
     applicationName: M.applicationName,
     appleWebApp: {
       capable: true,

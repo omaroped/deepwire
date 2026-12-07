@@ -20,6 +20,7 @@ export const ar = {
       siteName: "DeepWire عربي",
       ogAlt: "ديب وير — تقنية تُرى، لا تُقرأ فحسب",
       titleSuffix: " | ديب وير",
+      manifest: "/manifest.webmanifest",
     },
     common: {
       start: "ابدأ",

@@ -23,6 +23,8 @@ import { useCatalog, useCatalogLocale } from "@/components/platform/catalog-prov
  * page was served the client-reference poison. Do not re-export them
  * from a client module again. */
 import { TERMS_VERSION, TERMS_HASH } from "@/lib/terms";
+import Link from "next/link";
+import { localePath } from "@/lib/i18n/locale-path";
 
 const TERMS_KEY = "deepwire-terms-v1";
 
@@ -125,7 +127,14 @@ export function TermsBanner() {
         font: "inherit",
       }}
     >
-      <span style={{ color: "var(--ink, #222)", fontSize: 12, lineHeight: 1.6 }}>{d.common.termsNotice}</span>
+      <span style={{ color: "var(--ink, #222)", fontSize: 12, lineHeight: 1.6 }}>
+        {d.common.termsNotice}
+        {" · "}
+        {/* the notice names the privacy policy — link it (Dec 2026 legal pages) */}
+        <Link href={localePath(lang, "/privacy")} style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}>
+          {d.common.termsDetails}
+        </Link>
+      </span>
       {/* P04-B1 — the accept action gets the hover/focus affordance the
           inventory flags (row #133); styles live in globals.css (.terms-accept)
           so :hover/:focus-visible work — inline styles can't express them. */}

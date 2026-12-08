@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Open DeepWire · افتح الموقع
+    url: https://deepwire.vercel.app
+    about: Try the lessons first. جرّب الدروس أولاً.
+  - name: Security problem · مشكلة أمنية
+    url: https://github.com/omaroped/deepwire/security/advisories/new
+    about: Report vulnerabilities privately, never in a public issue. أبلغ عن الثغرات بشكل خاص.

@@ -1,0 +1,44 @@
+name: Bug · خطأ في الموقع
+description: Something looks broken, overlaps, does not move or does not respond. شيء معطّل أو متداخل أو لا يستجيب.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping! A screenshot is worth a thousand words.
+        شكراً لمساعدتك! لقطة الشاشة تغني عن ألف كلمة.
+  - type: input
+    id: url
+    attributes:
+      label: Page link · رابط الصفحة
+      placeholder: https://deepwire.vercel.app/ar/networking/tcp-udp
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: Step (if a lesson) · رقم الخطوة إن كان درساً
+      placeholder: "3 of 5 · ٣ من ٥"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? · ماذا حدث وماذا توقّعت؟
+    validations:
+      required: true
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Language · اللغة
+      options: ["العربية", "English", "Both · الاثنتان"]
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser · الجهاز والمتصفح
+      placeholder: "iPhone 13, Safari · Windows laptop, Chrome"
+  - type: textarea
+    id: shot
+    attributes:
+      label: Screenshot or recording · لقطة شاشة أو تسجيل
+      description: Drag an image here. اسحب الصورة إلى هنا.

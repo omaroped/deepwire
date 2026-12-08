@@ -1,0 +1,23 @@
+name: Idea or new lesson · فكرة أو درس جديد
+description: Suggest a concept to animate or a feature that would help learners. اقترح مفهوماً نحرّكه أو ميزة تساعد المتعلّمين.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea · الفكرة
+      description: What should a learner understand or be able to do afterwards? ماذا يجب أن يفهم المتعلّم بعدها؟
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: What would the animation show? · ماذا سيُظهر الرسم المتحرك؟
+      description: A sketch or a few sentences is enough. رسم بسيط أو بضع جمل يكفي.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help? · هل تستطيع المساعدة؟
+      options:
+        - label: I can write or review the Arabic text · أستطيع كتابة النص العربي أو مراجعته
+        - label: I can write code for it · أستطيع كتابة الكود

@@ -9,6 +9,24 @@
   <a href="LICENSE">MIT</a>
 </p>
 
+<p align="center">
+  <a href="https://deepwire.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/live-deepwire.vercel.app-b5462f?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f6f4e?style=flat-square"></a>
+  <img alt="Arabic first, English too" src="https://img.shields.io/badge/lang-%D8%B9%D8%B1%D8%A8%D9%8A%20%2B%20English-3a6ea5?style=flat-square">
+  <img alt="Installable PWA, works offline" src="https://img.shields.io/badge/PWA-works%20offline-6b4fa0?style=flat-square">
+  <a href="CONTRIBUTING.md"><img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-welcome-c08a1e?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <b>Learn networking, robotics and Python by watching them move. Free, open source, in Arabic and English.</b><br>
+  <b dir="rtl">تعلّم الشبكات والروبوتات وبايثون وأنت تشاهدها تتحرك. مجاني، مفتوح المصدر، بالعربية والإنجليزية.</b>
+</p>
+
+<p align="center">
+  <a href="https://deepwire.vercel.app/en/networking/tcp-udp"><img src="docs/brand/demo/tcp-udp-en.gif" alt="Animated DeepWire lesson: TCP versus UDP, from the two cards to the three-way handshake, retransmission, lost datagrams and the ports each protocol uses" width="720"></a><br>
+  <sub>A real lesson, recorded from the site: <a href="https://deepwire.vercel.app/en/networking/tcp-udp">TCP vs UDP</a>. Every concept works like this.</sub>
+</p>
+
 ## English
 
 **DeepWire** is an Arabic-first, right-to-left learning platform that teaches
@@ -43,6 +61,16 @@ English: switch with the `EN` / `ع` button, or open `/en` or `/ar` directly.
   geometry, no unreadable labels, no meaningless motion. Gates check them on
   every change.
 
+### Who it is for
+
+- Students and self-learners who think in Arabic and want technical ideas to
+  click before the jargon does.
+- Teachers who need a picture they can project instead of a slide of bullets.
+- Anyone in English who prefers seeing a protocol to reading about it.
+
+**Start here:** [open the site](https://deepwire.vercel.app), pick a module and
+press play. No account, no sign-up, no ads.
+
 ### Run it locally
 
 ```bash
@@ -64,6 +92,15 @@ required for local development.
 - `docs/brand/` brand assets · `scripts/gen-brand-assets.mjs` regenerates icons,
   share cards and the banner from `public/logo.svg`
 
+### Contribute
+
+Help is welcome at every size: a typo, a clearer Arabic sentence, a wrong fact,
+a bug on your phone, or a whole new lesson. Read [CONTRIBUTING.md](CONTRIBUTING.md),
+then pick an issue labelled
+[`good first issue`](https://github.com/omaroped/deepwire/labels/good%20first%20issue).
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md), and report security
+problems privately as described in [SECURITY.md](SECURITY.md).
+
 ## العربية
 
 <div dir="rtl">
@@ -80,7 +117,21 @@ required for local development.
 - **قوانين لا انطباعات**: كل رسم يخضع لقوانين مكتوبة في `LAWS.md` وتفحصها
   البوابات الآلية مع كل تغيير.
 
+<p align="center">
+  <a href="https://deepwire.vercel.app/ar/networking/tcp-udp"><img src="docs/brand/demo/tcp-udp-ar.gif" alt="درس متحرك من ديب وير: TCP مقابل UDP، من البطاقتين إلى المصافحة الثلاثية وإعادة الإرسال والحزم الضائعة" width="720"></a><br>
+  <sub>درس حقيقي مسجَّل من الموقع: <a href="https://deepwire.vercel.app/ar/networking/tcp-udp">TCP مقابل UDP</a>.</sub>
+</p>
+
+**لمن هذا؟** للطلاب ومن يتعلّم وحده ويفكّر بالعربية، وللمعلّمين الذين يحتاجون صورة
+تُعرض بدل شريحة مليئة بالنقاط. **ابدأ من هنا:** [افتح الموقع](https://deepwire.vercel.app/ar)،
+اختر وحدة واضغط تشغيل. بلا حساب ولا تسجيل ولا إعلانات.
+
 للتشغيل محلياً: `bun install` ثم `bun run dev` وافتح `http://localhost:3000`.
+
+**ساهم معنا:** كل مساعدة مرحَّب بها، من تصحيح حرف أو جملة عربية أوضح إلى درس جديد
+كامل. اقرأ [دليل المساهمة](CONTRIBUTING.md) وابدأ بمهمة عليها وسم
+[`good first issue`](https://github.com/omaroped/deepwire/labels/good%20first%20issue)،
+والتزم [بميثاق السلوك](CODE_OF_CONDUCT.md).
 
 </div>
 

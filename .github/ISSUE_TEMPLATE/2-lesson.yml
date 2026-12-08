@@ -1,0 +1,29 @@
+name: Lesson content or translation · محتوى درس أو ترجمة
+description: A wrong fact, an unclear sentence, or Arabic that does not read naturally. معلومة خاطئة أو جملة غير واضحة أو عربية غير سلسة.
+labels: ["documentation"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page link · رابط الصفحة
+      placeholder: https://deepwire.vercel.app/ar/python/py-loops
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text · النص الحالي
+      description: Copy it exactly. انسخه كما هو.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Suggested text · النص المقترح
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why? Source if it is a fact · لماذا؟ ومصدر إن كانت معلومة
+      placeholder: "RFC 9293 section 3.5 · the sentence reads like a literal translation"

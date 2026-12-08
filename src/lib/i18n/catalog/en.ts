@@ -74,7 +74,6 @@ export const en: Catalog = {
     journey: {
       title: "The learning journey",
       sub: "Walk the phases in order — every concept is five narrated steps plus a living ambient loop.",
-      conceptsSeen: "concepts completed",
       conceptsDone: (n: number): string => (n === 1 ? "1 concept completed" : `${n} concepts completed`),
       phaseProgress: "of concepts",
       notStarted: "Not started",

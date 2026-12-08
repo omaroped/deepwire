@@ -147,8 +147,11 @@ expect(
   headerSrc.includes("MODULE_IDS.map((m) => {") && headerSrc.includes('phoneGone ? "max-md:hidden" : ""')
 );
 expect(
-  "header: BOTH ring sets render (phone ring md:hidden, full ring max-md:hidden) with both sr-only counts",
-  (headerSrc.match(/place-items-center (?:max-)?md:hidden/g) ?? []).length === 2 &&
+  /* 2026-12 header polish: the progress ring became a 2 px bar along the
+     tab tile's foot; the law still pins BOTH sets (phone md:hidden, full
+     max-md:hidden), now as the two bar wrappers. */
+  "header: BOTH progress-bar sets render (phone bar md:hidden, full bar max-md:hidden) with both sr-only counts",
+  (headerSrc.match(/className="(?:max-)?md:hidden">\{bar\(n(?:All|Phone), (?:allIds|phoneIds)\.length\)\}/g) ?? []).length === 2 &&
     headerSrc.includes("sr-only max-md:hidden") &&
     headerSrc.includes("sr-only md:hidden")
 );

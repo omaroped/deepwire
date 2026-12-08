@@ -10,6 +10,8 @@ These bundled parts keep their own licenses:
 | IBM Plex Sans, IBM Plex Sans Arabic | `src/app/fonts/ibm-plex-*`, `public/fonts/` | SIL Open Font License 1.1 (`OFL.txt` in each folder) |
 | Tajawal | `src/app/fonts/tajawal/` | SIL Open Font License 1.1 (`OFL.txt`) |
 | JetBrains Mono | `src/app/fonts/jetbrains-mono/` | SIL Open Font License 1.1 (`OFL.txt`) |
+| Noto Kufi Arabic (hero headline, AR) | `src/app/fonts/noto-kufi-arabic/` | SIL Open Font License 1.1 (`OFL.txt`) |
+| Space Grotesk (hero headline, EN) | `src/app/fonts/space-grotesk/` | SIL Open Font License 1.1 (`OFL.txt`) |
 | npm dependencies | `package.json` | MIT, ISC, Apache-2.0, BSD and MPL-2.0 (each package carries its own license file) |
 
 ## Source excerpts

@@ -6,6 +6,8 @@
    ============================================================ */
 
 import React, { Suspense, useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
+import { usePathname } from "next/navigation";
 import { ArrowDown, Compass } from "lucide-react";
 import { t } from "@/lib/i18n/catalog";
 import { useCatalog } from "@/components/platform/catalog-provider";
@@ -117,6 +119,9 @@ function LiveTerminal({ titles, label }: { titles: string[]; label: string }) {
 
 /* ---------- hero ---------- */
 
+const KUFI_DISPLAY_700_URL = "/_next/static/media/NotoKufiArabic_Display_700-s.d72b7297.woff2";
+const GROTESK_DISPLAY_700_URL = "/_next/static/media/SpaceGrotesk_Latin_700-s.65d30d2b.woff2";
+
 export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () => void }) {
   const lang = useCatalogLocale();
   /* UI strings from the provider context (URL-locale catalog, store-aware on post-hydration toggles) instead of the eager
@@ -145,6 +150,22 @@ export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () =>
      on course switch is unchanged. */
   const Ambient = getCourseAmbientLoop(moduleId);
 
+  /* The headline's display face (.font-display): preload exactly the one
+     file this locale paints, here and not in the layout, so lesson routes
+     preload neither (font-first-load: no dead preloads). The hashed URLs
+     are checked against the build by tests/ci/font-first-load.test.mjs.
+     The pick reads the URL, not useCatalogLocale(): on /en the catalog
+     provider's Suspense fallback renders this subtree once with the AR
+     default context during SSR, and a preload is a side effect that
+     survives the discarded fallback (font-first-load caught a dead Kufi
+     preload on /en). */
+  const urlLocale = usePathname()?.startsWith("/en") ? "en" : "ar";
+  preload(urlLocale === "ar" ? KUFI_DISPLAY_700_URL : GROTESK_DISPLAY_700_URL, {
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  });
+
   return (
     <section className="relative overflow-hidden border-b border-[var(--hairline)]">
       {/* auras — inset-inline so they mirror */}
@@ -172,7 +193,7 @@ export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () =>
 
           <h1
             key={`title-${moduleId}-${lang}`}
-            className="dw-rise-solid mt-5 text-balance font-serif text-4xl font-bold leading-[1.35] text-[var(--ink)] sm:text-5xl sm:leading-[1.3]"
+            className="dw-rise-solid mt-5 text-balance font-display text-4xl font-bold leading-[1.35] text-[var(--ink)] sm:text-5xl sm:leading-[1.3]"
           >
             {d.hero.title}
           </h1>

@@ -80,5 +80,26 @@ for W in 400 700; do
   subset "$SRC/JetBrainsMono-$W.ttf" "$LATIN" "$OUT/jetbrains-mono/JetBrainsMono-Latin-$W.woff2"
 done
 
+# ---------- Hero display pair (2026-12 header/hero polish) ----------
+# The landing <h1> only (.font-display): Noto Kufi Arabic 700 for AR (a
+# geometric Kufi with a tech feel) + Space Grotesk 700 for EN. Both come
+# from variable fonts. Kufi keeps ONLY the Arabic letters, harakat,
+# Arabic punctuation/digits and ASCII space/punctuation (GSUB closure keeps
+# the contextual forms) — 9 KB, so it can be preloaded on the AR home
+# without growing the critical path much. layout.tsx declares the same
+# unicode-range so EN pages never fetch it.
+KUFI="U+0020-002F,U+003A-003F,U+00A0,U+060C,U+061B,U+061F,U+0621-0655,U+0660-066D,U+0670,U+067E,U+0686,U+06A4,U+06AF,U+06CC,U+200C-200F,U+2013-2014"
+mkdir -p "$OUT/noto-kufi-arabic" "$OUT/space-grotesk"
+fetch "https://raw.githubusercontent.com/google/fonts/main/ofl/notokufiarabic/NotoKufiArabic%5Bwght%5D.ttf" NotoKufiArabic-var.ttf
+fetch https://raw.githubusercontent.com/google/fonts/main/ofl/notokufiarabic/OFL.txt kufi-OFL.txt
+cp "$SRC/kufi-OFL.txt" "$OUT/noto-kufi-arabic/OFL.txt"
+instance "$SRC/NotoKufiArabic-var.ttf" "$SRC/NotoKufiArabic-700.ttf" "wght=700"
+subset "$SRC/NotoKufiArabic-700.ttf" "$KUFI" "$OUT/noto-kufi-arabic/NotoKufiArabic-Display-700.woff2"
+fetch "https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf" SpaceGrotesk-var.ttf
+fetch https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/OFL.txt spacegrotesk-OFL.txt
+cp "$SRC/spacegrotesk-OFL.txt" "$OUT/space-grotesk/OFL.txt"
+instance "$SRC/SpaceGrotesk-var.ttf" "$SRC/SpaceGrotesk-700.ttf" "wght=700"
+subset "$SRC/SpaceGrotesk-700.ttf" "$LATIN" "$OUT/space-grotesk/SpaceGrotesk-Latin-700.woff2"
+
 echo "=== vendored tree ==="
 find "$OUT" -type f | sort | xargs du -h

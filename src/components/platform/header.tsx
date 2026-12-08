@@ -99,8 +99,8 @@ export function Header({
         <span className="md:hidden">{bar(nPhone, phoneIds.length)}</span>
         <Icon className="relative -mt-0.5 h-4 w-4" strokeWidth={2} style={{ color: `var(${MODULES[m].accentVar})` }} />
         {/* BOTH counts in the accessible name, breakpoint-swapped */}
-        <span className="sr-only max-md:hidden">{`${nAll} ${d.journey.conceptsSeen}`}</span>
-        <span className="sr-only md:hidden">{`${nPhone} ${d.journey.conceptsSeen}`}</span>
+        <span className="sr-only max-md:hidden">{d.journey.conceptsDone(nAll)}</span>
+        <span className="sr-only md:hidden">{d.journey.conceptsDone(nPhone)}</span>
       </span>
     );
   };

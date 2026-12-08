@@ -221,9 +221,9 @@ try {
       expect(`@${width}${t}: every tab stop shows a visible focus indicator (violations: ${noRing.length})`, noRing.length === 0);
       if (noRing.length) console.log("   no-ring stops:", JSON.stringify(noRing.slice(0, 4)));
       const names = stops.map((s) => s.name).join(" | ");
-      expect(`@${width}${t}: theme toggle reached`, /تبديل السمة|السمة/.test(names));
+      expect(`@${width}${t}: theme toggle reached`, /تبديل المظهر|المظهر/.test(names));
       expect(`@${width}${t}: language toggle reached`, /English|العربية/.test(names));
-      expect(`@${width}${t}: a concept card CTA reached (start learning)`, stops.some((s) => /ابدأ|تعلم|Start|Learn/i.test(s.name || "")));
+      expect(`@${width}${t}: a concept card CTA reached (start learning)`, stops.some((s) => /ابدؤوا|ابدأ|تعلم|Start|Learn/i.test(s.name || "")));
     };
     for (const width of [1280, 390, 360]) {
       const ctx = await browser.newContext({ viewport: { width, height: width === 1280 ? 900 : 740 } });

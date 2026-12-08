@@ -8,7 +8,7 @@ title:
   ar: تقسيم الشبكات
   en: Subnetting
 tagline:
-  ar: فن تجزئة الفضاء العنواني
+  ar: فن تقسيم نطاق العناوين
   en: The art of splitting address space
 # phone scene passes the P1 bar (un-hide audit 2026-10-30, w2: 390+360 AR+EN, s1 chip containment law)
 phoneHidden: false

@@ -14,7 +14,7 @@ export const en: Catalog = {
       metaDescription: "An interactive Arabic-first learning platform explaining networking, robotics and Python through precise, reliable animation — DeepWire Arabic Edition.",
       keywords: ["education", "networking", "robotics", "python", "tech", "arabic", "DeepWire"],
       applicationName: "DeepWire",
-      siteName: "DeepWire Arabic",
+      siteName: "DeepWire",
       ogAlt: "DeepWire — technology seen, not just read",
       titleSuffix: " | DeepWire",
       manifest: "/manifest-en.webmanifest",
@@ -74,7 +74,7 @@ export const en: Catalog = {
     journey: {
       title: "The learning journey",
       sub: "Walk the phases in order — every concept is five narrated steps plus a living ambient loop.",
-      conceptsSeen: "concepts completed",
+      conceptsDone: (n: number): string => (n === 1 ? "1 concept completed" : `${n} concepts completed`),
       phaseProgress: "of concepts",
       notStarted: "Not started",
       inProgress: "In progress",
@@ -87,6 +87,7 @@ export const en: Catalog = {
     card: {
       guided: "Guided tour",
       loop: "Ambient loop",
+      loopChip: "∞ loop",
       difficulty: { 1: "Beginner", 2: "Intermediate", 3: "Advanced" },
     },
     concept: {
@@ -180,9 +181,9 @@ export const en: Catalog = {
         shortcutsOn: "Enable keyboard shortcuts",
       },
       search: {
-        glossary: "glossary مصطلحات",
+        glossary: "glossary مصطلحات معجم قاموس",
         dashboard: "progress dashboard تقدم لوحة",
-        theme: "theme سمة",
+        theme: "theme سمة مظهر فاتح داكن",
         language: "language لغة",
         shortcuts: "keyboard shortcuts",
       },

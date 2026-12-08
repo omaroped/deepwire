@@ -102,6 +102,7 @@ function CardIcon({ name, className }: { name: CardIconName; className: string }
 function AmbientPreview({ conceptId }: { conceptId: string }) {
   const [ref, inView] = useReveal<HTMLDivElement>("120px");
   const lang = useCatalogLocale();
+  const loopChip = useCatalog().ui.card.loopChip;
   /* module-level stable lazy wrapper; the placeholder grid holds the slot */
   const LazyLoop = useMemo(() => getLazyAmbientLoop(conceptId), [conceptId]);
   return (
@@ -118,7 +119,7 @@ function AmbientPreview({ conceptId }: { conceptId: string }) {
         <div className="dw-card-slot stage-grid-bg" />
       )}
       <span className="dw-card-loop" dir="ltr">
-        ∞ loop
+        {loopChip}
       </span>
     </div>
   );
@@ -306,10 +307,10 @@ export function Journey({ moduleId, onOpen }: { moduleId: ModuleId; onOpen: (id:
           </span>
           <span className="text-sm font-bold text-[var(--ink-2)]">
             <span className="md:hidden">
-              {seenPhone} {d.journey.conceptsSeen}
+              {d.journey.conceptsDone(seenPhone)}
             </span>
             <span className="max-md:hidden">
-              {seenAll} {d.journey.conceptsSeen}
+              {d.journey.conceptsDone(seenAll)}
             </span>
           </span>
         </div>

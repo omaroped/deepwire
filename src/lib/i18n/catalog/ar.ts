@@ -170,9 +170,9 @@ export const ar = {
       placeholder: "ابحثوا عن مفهوم أو مصطلح أو مسار…",
       searchLabel: "بحث",
       noResults: "لا نتائج — جرّبوا كلمة أخرى",
-      hintNav: "الأسهم للتنقّل",
-      hintSelect: "Enter للفتح",
-      hintEsc: "Esc للإغلاق",
+      hintNav: "للتنقّل",
+      hintSelect: "للفتح",
+      hintEsc: "للإغلاق",
       groups: {
         modules: "المسارات",
         concepts: "المفاهيم",

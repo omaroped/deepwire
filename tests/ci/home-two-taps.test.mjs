@@ -128,7 +128,10 @@ async function walkRow(page, { id, lang, vw, base }) {
       taps = 0;
       await home();
       await openDrawer();
-      const row = page.locator(`a[href="${expectedPath}"]`).locator("visible=true");
+      /* scoped to the drawer dialog: since the SEO pass the journey cards
+         are <a href> to the same lesson URL, so an unscoped match can hit
+         the card behind the drawer (two matches → strict-mode miss) */
+      const row = page.locator(`[role="dialog"] a[href="${expectedPath}"]`).locator("visible=true");
       if ((await row.count()) > 0) {
         await click(row);
         if (await landed()) return { taps, path: "drawer-row" };
